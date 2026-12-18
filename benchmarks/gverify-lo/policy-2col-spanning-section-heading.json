@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render": "/scratch/tmp/lo-one-31ayo77s/policy-2col-spanning-section-heading.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-msqroaf8/policy-2col-spanning-section-heading.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "47_margins"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,54 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.0,
-        "worst_dy": 41.2,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 62,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 62,
-            "n_out": 4,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 41.22,
-            "worst_over_tolerance": 12.8
-          }
-        ],
-        "n_out": 4,
-        "out_runs": [
-          {
-            "abs_pt": 41.22,
-            "dy": -41.22,
-            "size": 9.2,
-            "text": "employees, the procedure for applying fo"
-          },
-          {
-            "abs_pt": 41.22,
-            "dy": -41.22,
-            "size": 9.2,
-            "text": "This section sets out the entitlement to"
-          },
-          {
-            "abs_pt": 22.02,
-            "dy": -22.02,
-            "size": 24.0,
-            "text": "Leave and Attendance"
-          },
-          {
-            "abs_pt": 22.02,
-            "dy": -22.02,
-            "size": 9.6,
-            "text": "Entitlement, procedure and consequences "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -186,13 +146,13 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 1,
+      "source": 0,
       "render": 3,
       "ok": true
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 97,
+      "render": 100,
       "ok": true
     },
     "44_header_footer": {
@@ -212,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 2,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -243,9 +203,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 2,
+      "render": 3,
       "ok": true,
-      "detail": "source has no outline; render adds 2 entries (not scored)"
+      "detail": "source has no outline; render adds 3 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -287,18 +247,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 2,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 2,
-          "worst_pt": 273.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "policy-2col-spanning-section-heading",
   "source_file": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render_file": "/scratch/tmp/lo-one-31ayo77s/policy-2col-spanning-section-heading.pdf"
+  "render_file": "/scratch/tmp/lo-one-msqroaf8/policy-2col-spanning-section-heading.pdf"
 }

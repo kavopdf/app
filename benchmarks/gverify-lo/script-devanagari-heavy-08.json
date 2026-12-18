@@ -1,15 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render": "/scratch/tmp/lo-one-e1ldud3m/script-devanagari-heavy-08.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-x40bakp1/script-devanagari-heavy-08.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "10_font_sizes",
-    "17_matched_runs",
     "18_displacement",
-    "25_invisible_text",
-    "47_margins",
-    "60_text_column_right_edge"
+    "47_margins"
   ],
   "engine": "4c4ab5349244b4f2",
   "ok": false,
@@ -51,165 +48,51 @@
     },
     "17_matched_runs": {
       "source": 59,
-      "render": 41,
-      "ok": false
+      "render": 58,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -30.4,
-        "worst_dy": 70.5,
+        "med_dy": 0.8,
+        "worst_dy": 9.4,
         "med_dx": 0.8,
         "bad_pages": [
           0
         ],
-        "runs_matched": 41,
+        "runs_matched": 58,
         "pages": [
           {
             "page": 1,
-            "runs": 41,
-            "n_out": 22,
+            "runs": 58,
+            "n_out": 3,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 70.5,
-            "worst_over_tolerance": 22.38
+            "worst_pt": 9.4,
+            "worst_over_tolerance": 2.98
           }
         ],
-        "n_out": 22,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 70.5,
-            "dy": -70.5,
+            "abs_pt": 9.4,
+            "dy": -9.4,
             "size": 11.0,
             "text": "\u0905\u092d\u094d\u092f\u092f\u093e\u0938"
           },
           {
-            "abs_pt": 70.5,
-            "dy": -70.5,
+            "abs_pt": 9.4,
+            "dy": -9.4,
             "size": 9.0,
             "text": ": "
           },
           {
-            "abs_pt": 70.5,
-            "dy": -70.5,
+            "abs_pt": 9.4,
+            "dy": -9.4,
             "size": 11.0,
             "text": "\u0909\u092a\u0930\u094d\u092f\u0941\u0915\u094d\u0924 \u0936\u092c\u094d\u0926\u094b\u0902\u0902 \u0915\u094b \u0924\u0940\u0928 \u092c\u093e\u0930 \u0932\u093f\u0916\u093f\u090f \u0914\u0930 \u092a\u094d"
-          },
-          {
-            "abs_pt": 61.1,
-            "dy": -61.1,
-            "size": 11.0,
-            "text": "\u0932\u093f\u0916\u093f\u090f\u0964"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0936\u092c\u094d\u0926"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0938\u0902\u092f\u092f\u0941\u0915\u094d\u0924 \u092d\u093e\u0917"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0905\u0930\u094d\u0925"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0915\u0943\u0937\u094d\u0923"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0915\u093e\u0928\u094d\u0939\u093e"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0935\u093f\u0926\u094d\u092f\u093e\u0930\u094d\u0925\u0940"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u091b\u093e\u0924\u094d\u0930"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0909\u0926\u094d\u0918\u093e\u091f\u0928"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0906\u0930\u0902\u092d"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u092f"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0926\u0942\u0938\u0930\u093e"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0936\u094d\u0930\u0943\u0902\u0916\u0932\u093e"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0938\u093f\u0932\u0938\u093f\u0932\u093e"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u092a\u094d\u0930\u0936\u094d\u0928"
-          },
-          {
-            "abs_pt": 60.4,
-            "dy": -60.4,
-            "size": 11.0,
-            "text": "\u0938\u0935\u093e\u0932"
-          },
-          {
-            "abs_pt": 30.4,
-            "dy": -30.4,
-            "size": 11.0,
-            "text": "\u0928\u0940\u091a\u0947 \u0926\u0940 \u0917\u0908 \u0938\u093e\u0930\u0923\u0940 \u092e\u0947\u0902 \u0910\u0938\u0947 \u0936\u092c\u094d\u0926 \u0939\u0948\u0902 \u091c\u093f\u0928\u092e\u0947\u0902"
-          },
-          {
-            "abs_pt": 30.4,
-            "dy": -30.4,
-            "size": 11.0,
-            "text": "\u0938\u0902\u092f\u092f\u0941\u0915\u094d\u0924\u093e\u0915\u094d\u0937\u0930 \u0914\u0930 \u0906\u0927\u0947 \u0905\u0915\u094d\u0937\u0930 \u0935\u093e\u0932\u0947 \u0936\u092c\u094d\u0926"
-          },
-          {
-            "abs_pt": 7.7,
-            "dy": -7.7,
-            "size": 11.0,
-            "text": "\u0928"
           }
         ]
       }
@@ -221,12 +104,12 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 3,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "26_text_overlap": {
       "source": 3,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -256,7 +139,7 @@
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 98,
+      "render": 100,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -304,7 +187,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 95,
+      "render": 100,
       "ok": true
     },
     "44_header_footer": {
@@ -324,7 +207,7 @@
     },
     "47_margins": {
       "source": 0.8,
-      "render": 15,
+      "render": 19,
       "ok": false
     },
     "48_image_area": {
@@ -382,13 +265,13 @@
     },
     "59_shape_anchor": {
       "source": 33,
-      "render": 11,
+      "render": 15,
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -424,18 +307,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.8,
-      "worst_unregistered": 15,
+      "worst_unregistered": 19,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 15,
-          "worst_pt": 483.3
+          "unregistered": 19,
+          "worst_pt": 9.3
         }
       ]
     }
   },
   "document": "script-devanagari-heavy-08",
   "source_file": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-e1ldud3m/script-devanagari-heavy-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-x40bakp1/script-devanagari-heavy-08.pdf"
 }

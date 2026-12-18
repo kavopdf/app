@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-8u3q8zas/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/tmp/lo-one-muuz7ild/Account_Opening_Form_Fillable_filled.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -110,11 +110,11 @@
           {
             "page": 3,
             "runs": 149,
-            "n_out": 138,
+            "n_out": 121,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 24.35,
-            "worst_over_tolerance": 11.6
+            "worst_pt": 19.33,
+            "worst_over_tolerance": 9.2
           },
           {
             "page": 4,
@@ -171,7 +171,7 @@
             "worst_over_tolerance": 9.88
           }
         ],
-        "n_out": 956,
+        "n_out": 939,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -418,7 +418,7 @@
     },
     "23_line_pitch": {
       "source": 16.7,
-      "render": 12.8,
+      "render": 13.1,
       "ok": false
     },
     "25_invisible_text": {
@@ -473,7 +473,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 47,
+      "render": 45,
       "ok": true
     },
     "37_super_subscript": {
@@ -506,7 +506,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 93,
+      "render": 94,
       "ok": false
     },
     "44_header_footer": {
@@ -546,7 +546,7 @@
     },
     "51_field_values": {
       "source": 142,
-      "render": 113,
+      "render": 114,
       "ok": false,
       "detail": {
         "state": "asked",
@@ -584,7 +584,7 @@
     },
     "59_shape_anchor": {
       "source": 1358,
-      "render": 142,
+      "render": 158,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -641,8 +641,8 @@
         },
         {
           "page": 3,
-          "unregistered": 4,
-          "worst_pt": 121.5
+          "unregistered": 2,
+          "worst_pt": 32.9
         },
         {
           "page": 4,
@@ -664,5 +664,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-8u3q8zas/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-muuz7ild/Account_Opening_Form_Fillable_filled.pdf"
 }

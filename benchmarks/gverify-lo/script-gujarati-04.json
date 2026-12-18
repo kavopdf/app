@@ -1,13 +1,9 @@
 {
   "source": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render": "/scratch/tmp/lo-one-0ema1tau/script-gujarati-04.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-u3mpn4jr/script-gujarati-04.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "25_invisible_text",
-    "26_text_overlap",
     "43_within_10pt_x",
     "47_margins"
   ],
@@ -51,275 +47,22 @@
     },
     "17_matched_runs": {
       "source": 85,
-      "render": 66,
-      "ok": false
+      "render": 82,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -60.3,
-        "worst_dy": 61.8,
-        "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 66,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 66,
-            "n_out": 57,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 61.8,
-            "worst_over_tolerance": 19.62
-          }
-        ],
-        "n_out": 57,
-        "out_runs": [
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 10.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0aae\u0ab8\u0ab8\u0abe\u0ab2\u0abe \u0aaa\u0ac7\u0a95\u0ac7\u0a9f"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 10.0,
-            "text": "35.00"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 10.0,
-            "text": "420.00"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 10.0,
-            "text": "\u20b9 133.50"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0ab6\u0aac\u0acd\u0aa6\u0acb\u0aae\u0abe\u0a82"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 10.0,
-            "text": ": "
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0aac\u0ac7 \u0ab9\u0a9c\u0abe\u0ab0 \u0a86\u0aa0\u0ab8\u0ab8\u0acb \u0aa4\u0acd\u0ab0\u0aa3 \u0ab0\u0ac2\u0aaa\u0abf\u0aaf\u0abe \u0aaa\u0a9a\u0abe\u0ab8\u0ab8 \u0aaa\u0ac8\u0ab8\u0ab8\u0abe"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0aae\u0abe\u0ab2 \u0aae\u0ab3\u0acd\u0aaf\u0abe\u0aa8\u0ac0 \u0a96\u0abe\u0aa4\u0ab0\u0ac0 \u0aa5\u0a88 \u0a9b\u0ac7"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 9.0,
-            "text": ". "
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0aac\u0abf\u0ab2\u0aa8\u0ac0 \u0aa8\u0a95\u0ab2 \u0a97\u0acd\u0ab0\u0abe\u0ab9\u0a95\u0aa8\u0ac7 \u0a86\u0aaa\u0ab5\u0abe\u0aae\u0abe\u0a82 \u0a86\u0ab5\u0ac0 \u0a9b\u0ac7"
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 9.0,
-            "text": "."
-          },
-          {
-            "abs_pt": 61.8,
-            "dy": -61.8,
-            "size": 11.0,
-            "text": "\u0a85\u0aa7\u0abf\u0a95\u0ac3\u0aa4 \u0ab8\u0ab8\u0ab9\u0ac0 \u2014 \u0ab6\u0acd\u0ab0\u0ac0 \u0a89\u0aae\u0abf\u0aaf\u0abe \u0a9f\u0acd\u0ab0\u0ac7\u0aa1\u0ab0\u0acd\u0ab8"
-          },
-          {
-            "abs_pt": 61.3,
-            "dy": -61.3,
-            "size": 10.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 61.3,
-            "dy": -61.3,
-            "size": 10.0,
-            "text": "148.00"
-          },
-          {
-            "abs_pt": 61.3,
-            "dy": -61.3,
-            "size": 10.0,
-            "text": "740.00"
-          },
-          {
-            "abs_pt": 61.3,
-            "dy": -61.3,
-            "size": 11.0,
-            "text": "\u0ab8\u0ac2\u0ab0\u0acd\u0aaf\u0aae\u0ac1\u0a96\u0ac0 \u0aa4\u0ac7\u0ab2"
-          },
-          {
-            "abs_pt": 60.8,
-            "dy": -60.8,
-            "size": 11.0,
-            "text": "\u0a96\u0abe\u0a82\u0aa1"
-          },
-          {
-            "abs_pt": 60.8,
-            "dy": -60.8,
-            "size": 10.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 60.8,
-            "dy": -60.8,
-            "size": 10.0,
-            "text": "46.00"
-          },
-          {
-            "abs_pt": 60.8,
-            "dy": -60.8,
-            "size": 10.0,
-            "text": "460.00"
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0a9a\u0ac1\u0a95\u0ab5\u0aa3\u0ac0"
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 10.0,
-            "text": ": "
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0ab0\u0acb\u0a95\u0aa1   "
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 10.0,
-            "text": "|   "
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0aae\u0ac1\u0aa6\u0aa4"
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 10.0,
-            "text": ": "
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0aa4\u0abe\u0aa4\u0acd\u0a95\u0abe\u0ab2\u0abf\u0a95"
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0a95\u0ac1\u0ab2 \u0ab0\u0a95\u0aae"
-          },
-          {
-            "abs_pt": 60.5,
-            "dy": -60.5,
-            "size": 11.0,
-            "text": "\u0a9a\u0ac2\u0a95\u0ab5\u0ab5\u0abe\u0aa8\u0ac0 \u0ab0\u0a95\u0aae"
-          },
-          {
-            "abs_pt": 60.3,
-            "dy": -60.3,
-            "size": 10.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 60.3,
-            "dy": -60.3,
-            "size": 11.0,
-            "text": "\u0a98\u0a89\u0a82\u0aa8\u0acb \u0ab2\u0acb\u0a9f"
-          },
-          {
-            "abs_pt": 60.3,
-            "dy": -60.3,
-            "size": 10.0,
-            "text": "42.00"
-          },
-          {
-            "abs_pt": 60.3,
-            "dy": -60.3,
-            "size": 10.0,
-            "text": "1,050.00"
-          },
-          {
-            "abs_pt": 59.8,
-            "dy": -59.8,
-            "size": 11.0,
-            "text": "\u0a95\u0acd\u0ab0\u0aae"
-          },
-          {
-            "abs_pt": 59.8,
-            "dy": -59.8,
-            "size": 11.0,
-            "text": "\u0ab5\u0ab8\u0acd\u0aa4\u0ac1\u0aa8\u0ac1\u0a82 \u0aa8\u0abe\u0aae"
-          },
-          {
-            "abs_pt": 59.8,
-            "dy": -59.8,
-            "size": 11.0,
-            "text": "\u0a9c\u0aa5\u0acd\u0aa5\u0acb"
-          },
-          {
-            "abs_pt": 59.6,
-            "dy": -59.6,
-            "size": 10.0,
-            "text": "\u20b9 2,670.00"
-          },
-          {
-            "abs_pt": 59.6,
-            "dy": -59.6,
-            "size": 10.0,
-            "text": "\u20b9 2,803.50"
-          },
-          {
-            "abs_pt": 39.0,
-            "dy": -39.0,
-            "size": 11.0,
-            "text": "\u0a97\u0acd\u0ab0\u0abe\u0ab9\u0a95\u0aa8\u0ac1\u0a82 \u0aa8\u0abe\u0aae"
-          }
-        ]
+        "med_dy": 0.0,
+        "worst_dy": 1.8,
+        "med_dx": 0.2,
+        "bad_pages": [],
+        "runs_matched": 82,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -329,18 +72,13 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 5,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 18,
-      "ok": false,
-      "detail": {
-        "wrap": 6,
-        "line_on_line": 7,
-        "anchored": 5
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -364,7 +102,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 100,
+      "render": 91,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -374,7 +112,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "35_rotation": {
@@ -417,7 +155,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 77,
+      "render": 98,
       "ok": false
     },
     "44_header_footer": {
@@ -436,8 +174,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 0.9,
-      "render": 15,
+      "source": 0.2,
+      "render": 6,
       "ok": false
     },
     "48_image_area": {
@@ -495,7 +233,7 @@
     },
     "59_shape_anchor": {
       "source": 31,
-      "render": 13,
+      "render": 19,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -536,19 +274,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 0.9,
-      "worst_unregistered": 15,
+      "worst_median_pt": 0.2,
+      "worst_unregistered": 6,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 15,
-          "worst_pt": 494.6
+          "unregistered": 6,
+          "worst_pt": 23.3
         }
       ]
     }
   },
   "document": "script-gujarati-04",
   "source_file": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-0ema1tau/script-gujarati-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-u3mpn4jr/script-gujarati-04.pdf"
 }

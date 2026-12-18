@@ -1,16 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render": "/scratch/tmp/lo-one-my4k82k9/script-bengali-02.pdf",
-  "passed": 35,
+  "render": "/scratch/tmp/lo-one-fnhmpeka/script-bengali-02.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "26_text_overlap",
-    "34a_span_size_match",
     "43_within_10pt_x",
-    "47_margins",
-    "60_text_column_right_edge"
+    "47_margins"
   ],
   "engine": "4c4ab5349244b4f2",
   "ok": false,
@@ -52,70 +47,27 @@
     },
     "17_matched_runs": {
       "source": 32,
-      "render": 18,
-      "ok": false
+      "render": 29,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 243.9,
-        "med_dx": 2.6,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 18,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 18,
-            "n_out": 5,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 243.9,
-            "worst_over_tolerance": 63.35
-          }
-        ],
-        "n_out": 5,
-        "out_runs": [
-          {
-            "abs_pt": 243.9,
-            "dy": -243.9,
-            "size": 11.0,
-            "text": "\u0995\u09b2\u0995\u09be\u09a4\u09be \u09ed\u09e6\u09e6 \u09e6\u09e6\u09ec"
-          },
-          {
-            "abs_pt": 216.7,
-            "dy": -216.7,
-            "size": 11.0,
-            "text": "\u0995\u09b0\u09c7 \u0986\u09af\u09bc\u09cb\u099c\u09a8\u09c7\u09b0 \u09b8\u09bf\u09a6\u09cd\u09a7\u09be\u09a8\u09cd\u09a4 \u09a8\u09c7\u0993\u09af\u09bc\u09be \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964"
-          },
-          {
-            "abs_pt": 216.7,
-            "dy": -216.7,
-            "size": 11.0,
-            "text": "\u09b8\u09cd\u09ac\u09be\u0995\u09cd\u09b7\u09b0\u09bf\u09a4"
-          },
-          {
-            "abs_pt": 73.1,
-            "dy": -73.1,
-            "size": 12.5,
-            "text": ", "
-          },
-          {
-            "abs_pt": 36.2,
-            "dy": -36.2,
-            "size": 11.0,
-            "text": "\u09af\u09c7\u0996\u09be\u09a8\u09c7 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0\u09b0\u09be \u09a8\u09bf\u099c\u09c7\u09b0\u09be\u0987 \u099b\u099b\u09cb\u099f \u099b\u099b\u09cb\u099f \u09ae\u09a1"
-          }
-        ]
+        "worst_dy": 0.7,
+        "med_dx": 0.1,
+        "bad_pages": [],
+        "runs_matched": 29,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 0,
-      "render": 0,
+      "source": 32.4,
+      "render": 32.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -125,13 +77,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 12,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 0,
-        "anchored": 12
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -155,12 +102,12 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 83,
-      "ok": false
+      "render": 86,
+      "ok": true
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 94,
+      "render": 100,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -208,7 +155,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 67,
+      "render": 86,
       "ok": false
     },
     "44_header_footer": {
@@ -227,8 +174,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 5.1,
-      "render": 11,
+      "source": 0.1,
+      "render": 8,
       "ok": false
     },
     "48_image_area": {
@@ -290,9 +237,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -302,19 +249,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 5.1,
-      "worst_unregistered": 11,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 8,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 11,
-          "worst_pt": 64.2
+          "unregistered": 8,
+          "worst_pt": 26.1
         }
       ]
     }
   },
   "document": "script-bengali-02",
   "source_file": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-my4k82k9/script-bengali-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-fnhmpeka/script-bengali-02.pdf"
 }

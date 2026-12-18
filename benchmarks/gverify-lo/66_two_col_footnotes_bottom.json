@@ -1,17 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render": "/scratch/tmp/lo-one-3vbj7cq9/66_two_col_footnotes_bottom.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-weq5yhvu/66_two_col_footnotes_bottom.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap",
-    "43_within_10pt_x",
-    "47_margins",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -50,88 +44,27 @@
     },
     "17_matched_runs": {
       "source": 31,
-      "render": 30,
+      "render": 31,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 42.2,
+        "worst_dy": 0.7,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 30,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 30,
-            "n_out": 8,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 42.15,
-            "worst_over_tolerance": 13.69
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 42.15,
-            "dy": -42.15,
-            "size": 8.8,
-            "text": "per cent of the samples below the minimu"
-          },
-          {
-            "abs_pt": 31.49,
-            "dy": -31.49,
-            "size": 8.8,
-            "text": "dispersion across societies. Ten societi"
-          },
-          {
-            "abs_pt": 31.46,
-            "dy": -31.46,
-            "size": 8.8,
-            "text": "minimum of 4.0 per cent prescribed for c"
-          },
-          {
-            "abs_pt": 31.42,
-            "dy": -31.42,
-            "size": 8.8,
-            "text": "standard deviation of 0.61 percentage po"
-          },
-          {
-            "abs_pt": 30.86,
-            "dy": -30.86,
-            "size": 8.8,
-            "text": "has suspended procurement from one of th"
-          },
-          {
-            "abs_pt": 30.82,
-            "dy": -30.82,
-            "size": 8.8,
-            "text": "outcome."
-          },
-          {
-            "abs_pt": 20.79,
-            "dy": -20.79,
-            "size": 8.8,
-            "text": "societies concerned have been asked to i"
-          },
-          {
-            "abs_pt": 10.73,
-            "dy": -10.73,
-            "size": 8.8,
-            "text": "Two samples tested positive for starch a"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 31,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 10.7,
-      "render": 10.6,
+      "render": 10.7,
       "ok": true
     },
     "25_invisible_text": {
@@ -141,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 7,
-      "ok": false,
-      "detail": {
-        "wrap": 6,
-        "line_on_line": 1,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -224,8 +152,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 87,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 4,
@@ -244,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 4,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -306,9 +234,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -319,18 +247,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 4,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 4,
-          "worst_pt": 304.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "66_two_col_footnotes_bottom",
   "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render_file": "/scratch/tmp/lo-one-3vbj7cq9/66_two_col_footnotes_bottom.pdf"
+  "render_file": "/scratch/tmp/lo-one-weq5yhvu/66_two_col_footnotes_bottom.pdf"
 }

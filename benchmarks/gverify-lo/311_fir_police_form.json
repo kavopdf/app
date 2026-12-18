@@ -1,17 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render": "/scratch/tmp/lo-one-q_5r_qv7/311_fir_police_form.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-mano1woq/311_fir_police_form.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap",
-    "47_margins",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -50,47 +44,22 @@
     },
     "17_matched_runs": {
       "source": 72,
-      "render": 70,
+      "render": 72,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 35.0,
+        "worst_dy": 1.2,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 70,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 70,
-            "n_out": 2,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 35.0,
-            "worst_over_tolerance": 15.34
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 35.0,
-            "dy": -35.0,
-            "size": 8.0,
-            "text": "available for the period."
-          },
-          {
-            "abs_pt": 34.9,
-            "dy": -34.9,
-            "size": 6.5,
-            "text": "Signature / thumb impression of informan"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 72,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -105,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 6,
-      "ok": false,
-      "detail": {
-        "wrap": 6,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -188,7 +152,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 97,
+      "render": 99,
       "ok": true
     },
     "44_header_footer": {
@@ -208,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.5,
-      "render": 2,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -266,13 +230,13 @@
     },
     "59_shape_anchor": {
       "source": 61,
-      "render": 58,
-      "ok": false
+      "render": 59,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -308,18 +272,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.5,
-      "worst_unregistered": 2,
+      "worst_unregistered": 1,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 2,
-          "worst_pt": 44.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "311_fir_police_form",
   "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-q_5r_qv7/311_fir_police_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-mano1woq/311_fir_police_form.pdf"
 }

@@ -1,20 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/304_package_insert_small_print.pdf",
-  "render": "/scratch/tmp/lo-one-j7smbwc3/304_package_insert_small_print.pdf",
-  "passed": 34,
+  "render": "/scratch/tmp/lo-one-rsrwqai2/304_package_insert_small_print.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "26_text_overlap",
-    "34c_span_weight_match",
-    "42_justification_edges",
-    "43_within_10pt_x",
-    "47_margins",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -53,172 +44,27 @@
     },
     "17_matched_runs": {
       "source": 34,
-      "render": 25,
-      "ok": false
+      "render": 34,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -74.6,
-        "worst_dy": 199.3,
-        "med_dx": 94.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 25,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 25,
-            "n_out": 22,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 199.31,
-            "worst_over_tolerance": 91.85
-          }
-        ],
-        "n_out": 22,
-        "out_runs": [
-          {
-            "abs_pt": 199.31,
-            "dy": -199.31,
-            "size": 6.2,
-            "text": "Marketing authorisation holder: Shreeji "
-          },
-          {
-            "abs_pt": 181.21,
-            "dy": -181.21,
-            "size": 6.2,
-            "text": "starch glycolate, colloidal anhydrous si"
-          },
-          {
-            "abs_pt": 166.01,
-            "dy": -166.01,
-            "size": 6.2,
-            "text": "Each tablet contains 500 mg amoxicillin "
-          },
-          {
-            "abs_pt": 155.75,
-            "dy": -155.75,
-            "size": 6.2,
-            "text": "pharmacist."
-          },
-          {
-            "abs_pt": 155.75,
-            "dy": -155.75,
-            "size": 6.8,
-            "text": "6. Contents of the pack"
-          },
-          {
-            "abs_pt": 140.65,
-            "dy": -140.65,
-            "size": 6.2,
-            "text": "Keep out of the sight and reach of child"
-          },
-          {
-            "abs_pt": 130.39,
-            "dy": -130.39,
-            "size": 6.8,
-            "text": "5. How to store Amoxil"
-          },
-          {
-            "abs_pt": 130.39,
-            "dy": -130.39,
-            "size": 6.2,
-            "text": "10,000): serious allergic reactions, con"
-          },
-          {
-            "abs_pt": 115.19,
-            "dy": -115.19,
-            "size": 6.2,
-            "text": "thrush. Uncommon (up to 1 in 100): dizzi"
-          },
-          {
-            "abs_pt": 100.09,
-            "dy": -100.09,
-            "size": 6.2,
-            "text": "Like all medicines, this medicine can ca"
-          },
-          {
-            "abs_pt": 89.83,
-            "dy": -89.83,
-            "size": 6.2,
-            "text": "Do not crush or chew. Complete the full "
-          },
-          {
-            "abs_pt": 89.83,
-            "dy": -89.83,
-            "size": 6.8,
-            "text": "4. Possible side effects"
-          },
-          {
-            "abs_pt": 74.63,
-            "dy": -74.63,
-            "size": 6.2,
-            "text": "Always take this medicine exactly as you"
-          },
-          {
-            "abs_pt": 64.37,
-            "dy": -64.37,
-            "size": 6.2,
-            "text": "antibiotic with a yellowing of the skin "
-          },
-          {
-            "abs_pt": 64.37,
-            "dy": -64.37,
-            "size": 6.8,
-            "text": "3. How to take Amoxil"
-          },
-          {
-            "abs_pt": 49.27,
-            "dy": -49.27,
-            "size": 6.2,
-            "text": "Do not take Amoxil if you are allergic t"
-          },
-          {
-            "abs_pt": 39.01,
-            "dy": -39.01,
-            "size": 6.8,
-            "text": "2. What you need to know before you take"
-          },
-          {
-            "abs_pt": 39.01,
-            "dy": -39.01,
-            "size": 6.2,
-            "text": "urinary tract, the skin and soft tissue,"
-          },
-          {
-            "abs_pt": 23.81,
-            "dy": -23.81,
-            "size": 6.2,
-            "text": "Amoxil is an antibiotic that works by ki"
-          },
-          {
-            "abs_pt": 13.55,
-            "dy": -13.55,
-            "size": 6.2,
-            "text": "Read all of this leaflet carefully befor"
-          },
-          {
-            "abs_pt": 13.55,
-            "dy": -13.55,
-            "size": 6.2,
-            "text": "important information for you."
-          },
-          {
-            "abs_pt": 13.55,
-            "dy": -13.55,
-            "size": 6.8,
-            "text": "1. What Amoxil is and what it is used fo"
-          }
-        ]
+        "med_dy": -0.0,
+        "worst_dy": 0.1,
+        "med_dx": 0.1,
+        "bad_pages": [],
+        "runs_matched": 34,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 11.6,
-      "render": 9.4,
+      "source": 7.8,
+      "render": 7.8,
       "ok": true
     },
     "25_invisible_text": {
@@ -228,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 34,
-      "ok": false,
-      "detail": {
-        "wrap": 34,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -243,7 +84,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 1,
+      "render": 0,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -268,8 +109,8 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 40,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "35_rotation": {
       "source": 0,
@@ -305,14 +146,14 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 4,
+      "source": 0,
       "render": 3,
-      "ok": false
+      "ok": true
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 40,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 6,
@@ -330,9 +171,9 @@
       "ok": true
     },
     "47_margins": {
-      "source": 94.1,
-      "render": 15,
-      "ok": false
+      "source": 0.1,
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -393,9 +234,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -405,19 +246,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 94.1,
-      "worst_unregistered": 15,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 15,
-          "worst_pt": 274.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "304_package_insert_small_print",
   "source_file": "/scratch/work/p2w/corpus/304_package_insert_small_print.pdf",
-  "render_file": "/scratch/tmp/lo-one-j7smbwc3/304_package_insert_small_print.pdf"
+  "render_file": "/scratch/tmp/lo-one-rsrwqai2/304_package_insert_small_print.pdf"
 }

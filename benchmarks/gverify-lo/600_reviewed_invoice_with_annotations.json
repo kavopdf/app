@@ -1,15 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-_sdckwtv/600_reviewed_invoice_with_annotations.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-8wfm39q0/600_reviewed_invoice_with_annotations.pdf",
+  "passed": 40,
   "total": 44,
   "failed": [
     "18_displacement",
-    "26_text_overlap",
-    "47_margins",
     "50_annotation_text",
     "59_shape_anchor",
-    "60_text_column_right_edge",
     "62_table_columns"
   ],
   "engine": "4c4ab5349244b4f2",
@@ -52,7 +49,7 @@
     },
     "17_matched_runs": {
       "source": 56,
-      "render": 55,
+      "render": 56,
       "ok": true
     },
     "18_displacement": {
@@ -60,265 +57,169 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -21.4,
-        "worst_dy": 46.3,
+        "med_dy": 2.7,
+        "worst_dy": 22.0,
         "med_dx": 0.7,
         "bad_pages": [
           0
         ],
-        "runs_matched": 55,
+        "runs_matched": 56,
         "pages": [
           {
             "page": 1,
-            "runs": 55,
-            "n_out": 52,
+            "runs": 56,
+            "n_out": 24,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 46.29,
-            "worst_over_tolerance": 15.12
+            "worst_pt": 21.96,
+            "worst_over_tolerance": 7.84
           }
         ],
-        "n_out": 52,
+        "n_out": 24,
         "out_runs": [
           {
-            "abs_pt": 46.29,
-            "dy": -46.29,
-            "size": 22.1,
-            "text": "APPROVED"
-          },
-          {
-            "abs_pt": 42.34,
-            "dy": -42.34,
-            "size": 8.0,
-            "text": "3,510.00"
-          },
-          {
-            "abs_pt": 36.74,
-            "dy": -36.74,
+            "abs_pt": 21.96,
+            "dy": 21.96,
             "size": 8.0,
             "text": "4,680.00"
           },
           {
-            "abs_pt": 28.34,
-            "dy": -28.34,
+            "abs_pt": 9.34,
+            "dy": -9.34,
             "size": 8.0,
-            "text": "Taxable Value"
+            "text": "4,680.00"
           },
           {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 8.0,
-            "text": "39,000.00"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 8.0,
-            "text": "CGST 9%"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 8.0,
-            "text": "SGST 9%"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 9.0,
-            "text": "Total"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 9.0,
-            "text": "46,020.00"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 8.0,
-            "text": "Amount in words: Forty six thousand twen"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 8.0,
-            "text": "Bank: HDFC Bank, Andheri East   A/c 5020"
-          },
-          {
-            "abs_pt": 28.34,
-            "dy": -28.34,
-            "size": 11.0,
-            "text": "Checked against PO 4471. Quantity on lin"
-          },
-          {
-            "abs_pt": 27.34,
-            "dy": -27.34,
-            "size": 8.0,
-            "text": "GSTIN 27AABCS1429P1ZV     State Code 27"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "Copper wire 2.5 sq mm, 90 m coil"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "8544"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "1,850.00"
-          },
-          {
-            "abs_pt": 26.34,
-            "dy": -26.34,
-            "size": 8.0,
-            "text": "22,200.00"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "#"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "Description of Goods"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "HSN"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "Qty"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "Rate"
-          },
-          {
-            "abs_pt": 24.74,
-            "dy": -24.74,
-            "size": 8.0,
-            "text": "Amount"
-          },
-          {
-            "abs_pt": 23.34,
-            "dy": -23.34,
-            "size": 9.0,
-            "text": "12 November 2026"
-          },
-          {
-            "abs_pt": 21.44,
-            "dy": -21.44,
-            "size": 8.0,
-            "text": "5"
-          },
-          {
-            "abs_pt": 21.44,
-            "dy": -21.44,
-            "size": 8.0,
-            "text": "Earthing electrode, 1 m"
-          },
-          {
-            "abs_pt": 21.44,
-            "dy": -21.44,
-            "size": 8.0,
-            "text": "8538"
-          },
-          {
-            "abs_pt": 21.44,
-            "dy": -21.44,
-            "size": 8.0,
-            "text": "6"
-          },
-          {
-            "abs_pt": 21.44,
-            "dy": -21.44,
-            "size": 8.0,
-            "text": "780.00"
-          },
-          {
-            "abs_pt": 20.74,
-            "dy": -20.74,
-            "size": 8.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 20.74,
-            "dy": -20.74,
-            "size": 8.0,
-            "text": "Distribution board 8 way"
-          },
-          {
-            "abs_pt": 20.74,
-            "dy": -20.74,
-            "size": 8.0,
-            "text": "8537"
-          },
-          {
-            "abs_pt": 20.74,
-            "dy": -20.74,
+            "abs_pt": 7.66,
+            "dy": 7.66,
             "size": 8.0,
             "text": "2"
           },
           {
-            "abs_pt": 20.74,
-            "dy": -20.74,
+            "abs_pt": 7.66,
+            "dy": 7.66,
             "size": 8.0,
-            "text": "2,340.00"
+            "text": "PVC conduit 25 mm, ISI marked"
           },
           {
-            "abs_pt": 20.24,
-            "dy": -20.24,
+            "abs_pt": 7.66,
+            "dy": 7.66,
+            "size": 8.0,
+            "text": "3917"
+          },
+          {
+            "abs_pt": 7.66,
+            "dy": 7.66,
+            "size": 8.0,
+            "text": "40"
+          },
+          {
+            "abs_pt": 7.66,
+            "dy": 7.66,
+            "size": 8.0,
+            "text": "96.50"
+          },
+          {
+            "abs_pt": 7.66,
+            "dy": 7.66,
+            "size": 8.0,
+            "text": "3,860.00"
+          },
+          {
+            "abs_pt": 7.16,
+            "dy": 7.16,
             "size": 8.0,
             "text": "3"
           },
           {
-            "abs_pt": 20.24,
-            "dy": -20.24,
+            "abs_pt": 7.16,
+            "dy": 7.16,
             "size": 8.0,
             "text": "Modular switch 6 A, white"
           },
           {
-            "abs_pt": 20.24,
-            "dy": -20.24,
+            "abs_pt": 7.16,
+            "dy": 7.16,
             "size": 8.0,
             "text": "8536"
           },
           {
-            "abs_pt": 20.24,
-            "dy": -20.24,
+            "abs_pt": 7.16,
+            "dy": 7.16,
             "size": 8.0,
             "text": "25"
+          },
+          {
+            "abs_pt": 7.16,
+            "dy": 7.16,
+            "size": 8.0,
+            "text": "142.00"
+          },
+          {
+            "abs_pt": 7.16,
+            "dy": 7.16,
+            "size": 8.0,
+            "text": "3,550.00"
+          },
+          {
+            "abs_pt": 6.66,
+            "dy": 6.66,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 6.66,
+            "dy": 6.66,
+            "size": 8.0,
+            "text": "Distribution board 8 way"
+          },
+          {
+            "abs_pt": 6.66,
+            "dy": 6.66,
+            "size": 8.0,
+            "text": "8537"
+          },
+          {
+            "abs_pt": 6.66,
+            "dy": 6.66,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 6.66,
+            "dy": 6.66,
+            "size": 8.0,
+            "text": "2,340.00"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": 5.96,
+            "size": 8.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": 5.96,
+            "size": 8.0,
+            "text": "Earthing electrode, 1 m"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": 5.96,
+            "size": 8.0,
+            "text": "8538"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": 5.96,
+            "size": 8.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": 5.96,
+            "size": 8.0,
+            "text": "780.00"
           }
         ]
       }
@@ -335,13 +236,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 5,
-      "ok": false,
-      "detail": {
-        "wrap": 4,
-        "line_on_line": 1,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -412,13 +308,13 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 1,
+      "source": 0,
       "render": 3,
       "ok": true
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 93,
+      "render": 100,
       "ok": true
     },
     "44_header_footer": {
@@ -438,8 +334,8 @@
     },
     "47_margins": {
       "source": 0.8,
-      "render": 4,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -469,9 +365,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 2,
+      "render": 5,
       "ok": true,
-      "detail": "source has no outline; render adds 2 entries (not scored)"
+      "detail": "source has no outline; render adds 5 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -496,13 +392,13 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 0,
+      "render": 7,
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -523,18 +419,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.8,
-      "worst_unregistered": 4,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 4,
-          "worst_pt": 348.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-_sdckwtv/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-8wfm39q0/600_reviewed_invoice_with_annotations.pdf"
 }

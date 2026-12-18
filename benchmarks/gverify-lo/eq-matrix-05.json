@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
-  "render": "/scratch/tmp/lo-one-ty6gkj_o/eq-matrix-05.pdf",
+  "render": "/scratch/tmp/lo-one-ztsyrd58/eq-matrix-05.pdf",
   "passed": 30,
   "total": 42,
   "failed": [
@@ -57,7 +57,7 @@
     },
     "17_matched_runs": {
       "source": 183,
-      "render": 138,
+      "render": 142,
       "ok": false
     },
     "18_displacement": {
@@ -65,272 +65,272 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 52.8,
+        "med_dy": 0.1,
+        "worst_dy": 66.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 138,
+        "runs_matched": 142,
         "pages": [
           {
             "page": 1,
-            "runs": 138,
-            "n_out": 57,
-            "budget": 7,
+            "runs": 142,
+            "n_out": 50,
+            "budget": 8,
             "every_run_out": false,
-            "worst_pt": 52.82,
-            "worst_over_tolerance": 18.86
+            "worst_pt": 65.98,
+            "worst_over_tolerance": 17.29
           }
         ],
-        "n_out": 57,
+        "n_out": 50,
         "out_runs": [
           {
-            "abs_pt": 52.82,
-            "dy": -52.82,
-            "size": 8.0,
-            "text": "21"
-          },
-          {
-            "abs_pt": 52.78,
-            "dy": -52.78,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 33.07,
-            "dy": 33.07,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "0"
           },
           {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "6"
           },
           {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "1"
           },
           {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "6"
           },
           {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "1"
           },
           {
-            "abs_pt": 32.58,
-            "dy": 32.58,
+            "abs_pt": 65.98,
+            "dy": 65.98,
             "size": 10.9,
             "text": "0"
           },
           {
-            "abs_pt": 31.72,
-            "dy": -31.72,
+            "abs_pt": 54.78,
+            "dy": 54.78,
             "size": 10.9,
             "text": "1"
           },
           {
-            "abs_pt": 29.96,
-            "dy": -29.96,
-            "size": 10.9,
-            "text": "\uf8ee"
-          },
-          {
-            "abs_pt": 29.96,
-            "dy": -29.96,
-            "size": 10.9,
-            "text": "\uf8f9"
-          },
-          {
-            "abs_pt": 28.38,
-            "dy": -28.38,
-            "size": 8.0,
-            "text": "21"
-          },
-          {
-            "abs_pt": 22.92,
-            "dy": -22.92,
-            "size": 8.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 22.22,
-            "dy": -22.22,
-            "size": 8.0,
-            "text": "11"
-          },
-          {
-            "abs_pt": 22.22,
-            "dy": -22.22,
-            "size": 8.0,
-            "text": "22"
-          },
-          {
-            "abs_pt": 22.22,
-            "dy": -22.22,
+            "abs_pt": 46.92,
+            "dy": 46.92,
             "size": 10.9,
             "text": " \u2212"
           },
           {
-            "abs_pt": 20.58,
-            "dy": -20.58,
-            "size": 10.9,
-            "text": " a"
-          },
-          {
-            "abs_pt": 20.58,
-            "dy": -20.58,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 20.58,
-            "dy": -20.58,
-            "size": 10.9,
-            "text": "."
-          },
-          {
-            "abs_pt": 20.58,
-            "dy": -20.58,
-            "size": 10.9,
-            "text": "(2)"
-          },
-          {
-            "abs_pt": 19.52,
-            "dy": 19.52,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 19.52,
-            "dy": -19.52,
-            "size": 10.9,
-            "text": "1"
-          },
-          {
-            "abs_pt": 19.19,
-            "dy": 19.19,
-            "size": 8.0,
-            "text": "21"
-          },
-          {
-            "abs_pt": 18.08,
-            "dy": -18.08,
-            "size": 10.9,
-            "text": "(4)"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 10.9,
-            "text": "\uf8f0"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 10.9,
-            "text": "\uf8fb"
-          },
-          {
-            "abs_pt": 16.13,
-            "dy": -16.13,
-            "size": 8.0,
-            "text": "11"
-          },
-          {
-            "abs_pt": 15.43,
-            "dy": -15.43,
-            "size": 8.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 13.79,
-            "dy": -13.79,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 13.62,
-            "dy": 13.62,
-            "size": 10.9,
-            "text": " \u2212"
-          },
-          {
-            "abs_pt": 13.62,
-            "dy": 13.62,
+            "abs_pt": 46.92,
+            "dy": 46.92,
             "size": 10.9,
             "text": " ."
           },
           {
-            "abs_pt": 13.19,
-            "dy": -13.19,
+            "abs_pt": 40.14,
+            "dy": 40.14,
             "size": 10.9,
-            "text": "a"
+            "text": "(5)"
           },
           {
-            "abs_pt": 12.01,
-            "dy": -12.01,
-            "size": 8.0,
-            "text": "22"
-          },
-          {
-            "abs_pt": 10.38,
-            "dy": -10.38,
+            "abs_pt": 38.43,
+            "dy": 38.43,
             "size": 10.9,
-            "text": "a"
+            "text": "4"
           },
           {
-            "abs_pt": 7.97,
-            "dy": -7.97,
+            "abs_pt": 38.43,
+            "dy": 38.43,
+            "size": 10.9,
+            "text": "5"
+          },
+          {
+            "abs_pt": 38.43,
+            "dy": 38.43,
             "size": 10.9,
             "text": "0"
           },
           {
-            "abs_pt": 7.88,
-            "dy": -7.88,
+            "abs_pt": 38.43,
+            "dy": 38.43,
+            "size": 10.9,
+            "text": "5"
+          },
+          {
+            "abs_pt": 38.43,
+            "dy": 38.43,
+            "size": 10.9,
+            "text": "0"
+          },
+          {
+            "abs_pt": 38.43,
+            "dy": 38.43,
+            "size": 10.9,
+            "text": "4"
+          },
+          {
+            "abs_pt": 27.68,
+            "dy": 27.68,
+            "size": 10.9,
+            "text": "1"
+          },
+          {
+            "abs_pt": 25.83,
+            "dy": 25.83,
+            "size": 10.9,
+            "text": "0"
+          },
+          {
+            "abs_pt": 25.43,
+            "dy": 25.43,
+            "size": 10.9,
+            "text": "0"
+          },
+          {
+            "abs_pt": 25.42,
+            "dy": 25.42,
             "size": 10.9,
             "text": ","
           },
           {
-            "abs_pt": 7.47,
-            "dy": -7.47,
+            "abs_pt": 16.81,
+            "dy": 16.81,
             "size": 10.9,
-            "text": "0"
+            "text": "\uf8f0"
           },
           {
-            "abs_pt": 6.84,
-            "dy": 6.84,
+            "abs_pt": 16.81,
+            "dy": 16.81,
+            "size": 10.9,
+            "text": "\uf8fb"
+          },
+          {
+            "abs_pt": 15.32,
+            "dy": 15.32,
+            "size": 10.9,
+            "text": "(4)"
+          },
+          {
+            "abs_pt": 13.32,
+            "dy": -13.32,
+            "size": 10.9,
+            "text": "1"
+          },
+          {
+            "abs_pt": 10.17,
+            "dy": 10.17,
+            "size": 8.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 7.18,
+            "dy": 7.18,
+            "size": 8.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 7.18,
+            "dy": 7.18,
+            "size": 8.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 7.18,
+            "dy": 7.18,
+            "size": 8.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 7.18,
+            "dy": 7.18,
+            "size": 8.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 5.06,
+            "dy": 5.06,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 8.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
             "size": 10.9,
             "text": "det"
           },
           {
-            "abs_pt": 6.84,
-            "dy": 6.84,
+            "abs_pt": 5.02,
+            "dy": 5.02,
             "size": 10.9,
-            "text": " M"
+            "text": " A"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": " ="
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": "."
+          },
+          {
+            "abs_pt": 5.02,
+            "dy": 5.02,
+            "size": 10.9,
+            "text": "(2)"
+          },
+          {
+            "abs_pt": 4.53,
+            "dy": 4.53,
+            "size": 8.0,
+            "text": "\u2212"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 13.6,
-      "render": 32.2,
+      "render": 34.0,
       "ok": false
     },
     "25_invisible_text": {
@@ -340,11 +340,11 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 73,
+      "render": 86,
       "ok": false,
       "detail": {
-        "wrap": 70,
-        "line_on_line": 3,
+        "wrap": 77,
+        "line_on_line": 9,
         "anchored": 0
       }
     },
@@ -380,7 +380,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 76,
+      "render": 77,
       "ok": false
     },
     "35_rotation": {
@@ -417,13 +417,13 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 4,
+      "source": 5,
       "render": 3,
       "ok": false
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 83,
+      "render": 93,
       "ok": false
     },
     "44_header_footer": {
@@ -442,8 +442,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 2.5,
-      "render": 75,
+      "source": 0.8,
+      "render": 59,
       "ok": false
     },
     "48_image_area": {
@@ -517,19 +517,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 2.5,
-      "worst_unregistered": 75,
+      "worst_median_pt": 0.8,
+      "worst_unregistered": 59,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 75,
-          "worst_pt": 292.8
+          "unregistered": 59,
+          "worst_pt": 184.3
         }
       ]
     }
   },
   "document": "eq-matrix-05",
   "source_file": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-ty6gkj_o/eq-matrix-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-ztsyrd58/eq-matrix-05.pdf"
 }

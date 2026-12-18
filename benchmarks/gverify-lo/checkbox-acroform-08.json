@@ -1,17 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render": "/scratch/tmp/lo-one-anj2qedj/checkbox-acroform-08.pdf",
-  "passed": 34,
+  "render": "/scratch/tmp/lo-one-z2ec6fc2/checkbox-acroform-08.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "14_filled_shapes",
-    "18_displacement",
-    "26_text_overlap",
-    "43_within_10pt_x",
-    "47_margins",
-    "51_field_values",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
+    "14_filled_shapes"
   ],
   "engine": "4c4ab5349244b4f2",
   "ok": false,
@@ -53,196 +46,27 @@
     },
     "17_matched_runs": {
       "source": 32,
-      "render": 31,
+      "render": 32,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -102.4,
-        "worst_dy": 221.7,
+        "med_dy": 0.0,
+        "worst_dy": 2.6,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 31,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 31,
-            "n_out": 26,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 221.68,
-            "worst_over_tolerance": 84.45
-          }
-        ],
-        "n_out": 26,
-        "out_runs": [
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 10.5,
-            "text": "PART 3 - DECLARATION"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 9.5,
-            "text": "I confirm that the particulars furnished"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 10.5,
-            "text": "Signature: ______________________"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 10.5,
-            "text": "Date: 04 December 2024"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 8.5,
-            "text": "For office use only - membership cell"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 7.5,
-            "text": "Received by"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 7.5,
-            "text": "Verified by"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 7.5,
-            "text": "Date of receipt"
-          },
-          {
-            "abs_pt": 221.68,
-            "dy": -221.68,
-            "size": 7.5,
-            "text": "Remarks"
-          },
-          {
-            "abs_pt": 177.68,
-            "dy": -177.68,
-            "size": 10.5,
-            "text": "Consent to e-mail notices:"
-          },
-          {
-            "abs_pt": 177.68,
-            "dy": -177.68,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 177.68,
-            "dy": -177.68,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 140.38,
-            "dy": -140.38,
-            "size": 10.5,
-            "text": "Directory listing:"
-          },
-          {
-            "abs_pt": 139.68,
-            "dy": -139.68,
-            "size": 10.5,
-            "text": "Do not include"
-          },
-          {
-            "abs_pt": 102.38,
-            "dy": -102.38,
-            "size": 10.5,
-            "text": "Payment mode:"
-          },
-          {
-            "abs_pt": 102.38,
-            "dy": -102.38,
-            "size": 10.5,
-            "text": "Net banking"
-          },
-          {
-            "abs_pt": 102.38,
-            "dy": -102.38,
-            "size": 10.5,
-            "text": "Credit card"
-          },
-          {
-            "abs_pt": 102.38,
-            "dy": -102.38,
-            "size": 10.5,
-            "text": "Cheque"
-          },
-          {
-            "abs_pt": 102.38,
-            "dy": -102.38,
-            "size": 10.5,
-            "text": "UPI"
-          },
-          {
-            "abs_pt": 64.98,
-            "dy": -64.98,
-            "size": 10.5,
-            "text": "Renewal period:"
-          },
-          {
-            "abs_pt": 64.98,
-            "dy": -64.98,
-            "size": 10.5,
-            "text": "One year"
-          },
-          {
-            "abs_pt": 64.98,
-            "dy": -64.98,
-            "size": 10.5,
-            "text": "Two years"
-          },
-          {
-            "abs_pt": 64.98,
-            "dy": -64.98,
-            "size": 10.5,
-            "text": "Five years"
-          },
-          {
-            "abs_pt": 29.98,
-            "dy": -29.98,
-            "size": 10.0,
-            "text": "Membership number:"
-          },
-          {
-            "abs_pt": 29.98,
-            "dy": -29.98,
-            "size": 10.5,
-            "text": "PART 2 - RENEWAL OPTIONS"
-          },
-          {
-            "abs_pt": 27.38,
-            "dy": -27.38,
-            "size": 10.0,
-            "text": "LM-2017-33842"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 32,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 30.0,
-      "render": 25.0,
+      "source": 37.0,
+      "render": 37.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -252,13 +76,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 18,
-      "ok": false,
-      "detail": {
-        "wrap": 18,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -302,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -335,8 +154,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 48,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 2,
@@ -354,9 +173,9 @@
       "ok": true
     },
     "47_margins": {
-      "source": 46.9,
-      "render": 17,
-      "ok": false
+      "source": 0.1,
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -375,8 +194,8 @@
     },
     "51_field_values": {
       "source": 6,
-      "render": 5,
-      "ok": false,
+      "render": 6,
+      "ok": true,
       "detail": {
         "state": "asked",
         "widgets": 13,
@@ -413,13 +232,13 @@
     },
     "59_shape_anchor": {
       "source": 7,
-      "render": 0,
-      "ok": false
+      "render": 5,
+      "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -429,19 +248,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 46.9,
-      "worst_unregistered": 17,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 17,
-          "worst_pt": 362.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "checkbox-acroform-08",
   "source_file": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-anj2qedj/checkbox-acroform-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-z2ec6fc2/checkbox-acroform-08.pdf"
 }

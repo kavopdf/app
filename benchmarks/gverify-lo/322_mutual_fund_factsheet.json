@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render": "/scratch/tmp/lo-one-zz869p3p/322_mutual_fund_factsheet.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-ei_8jrrq/322_mutual_fund_factsheet.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -46,275 +44,22 @@
     },
     "17_matched_runs": {
       "source": 87,
-      "render": 86,
+      "render": 87,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -15.5,
-        "worst_dy": 16.0,
+        "med_dy": -1.2,
+        "worst_dy": 1.7,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 86,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 86,
-            "n_out": 68,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 16.0,
-            "worst_over_tolerance": 5.71
-          }
-        ],
-        "n_out": 68,
-        "out_runs": [
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 8.0,
-            "text": "Since inception"
-          },
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 8.0,
-            "text": "12.41"
-          },
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 8.0,
-            "text": "11.02"
-          },
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 8.0,
-            "text": "11.35"
-          },
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 8.0,
-            "text": "PORTFOLIO HOLDINGS (TOP 10)"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Bharti Airtel Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Telecom"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "4.12"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "ITC Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "FMCG"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "3.86"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Axis Bank Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Financial services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "3.42"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Maruti Suzuki India Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Automobile"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "3.11"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "SECTOR ALLOCATION"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "RISKOMETER"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Company"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Sector"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Weight (%)"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "HDFC Bank Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Financial services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "9.42"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Reliance Industries Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Oil and gas"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "8.11"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Infosys Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "IT services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "7.28"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "ICICI Bank Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Financial services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "6.94"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Larsen & Toubro Ltd"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Construction"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "5.42"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "Tata Consultancy Services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "IT services"
-          },
-          {
-            "abs_pt": 15.7,
-            "dy": -15.7,
-            "size": 8.0,
-            "text": "4.88"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 87,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -329,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -458,9 +203,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 3,
+      "render": 4,
       "ok": true,
-      "detail": "source has no outline; render adds 3 entries (not scored)"
+      "detail": "source has no outline; render adds 4 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 1,
@@ -534,5 +279,5 @@
   },
   "document": "322_mutual_fund_factsheet",
   "source_file": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-zz869p3p/322_mutual_fund_factsheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-ei_8jrrq/322_mutual_fund_factsheet.pdf"
 }

@@ -1,12 +1,9 @@
 {
   "source": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render": "/scratch/tmp/lo-one-w2svgtwo/script-malayalam-06.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-66ltx65s/script-malayalam-06.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "26_text_overlap",
     "43_within_10pt_x",
     "47_margins",
     "60_text_column_right_edge"
@@ -51,220 +48,27 @@
     },
     "17_matched_runs": {
       "source": 55,
-      "render": 39,
-      "ok": false
+      "render": 52,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -121.4,
-        "worst_dy": 395.0,
-        "med_dx": 21.3,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 39,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 39,
-            "n_out": 30,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 395.0,
-            "worst_over_tolerance": 94.34
-          }
-        ],
-        "n_out": 30,
-        "out_runs": [
-          {
-            "abs_pt": 395.0,
-            "dy": -395.0,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 363.2,
-            "dy": -363.2,
-            "size": 11.0,
-            "text": "\u0d2a\u0d30\u0d3f\u0d2a\u0d3e\u0d1f\u0d3f\u0d15\u0d7e \u0d28\u0d1f\u0d24\u0d4d\u0d24\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d \u0d05\u0d35\u0d7c \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d3f"
-          },
-          {
-            "abs_pt": 335.5,
-            "dy": -335.5,
-            "size": 11.0,
-            "text": "\u0d2f\u0d1c\u0d4d\u0d1e\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d2a\u0d19\u0d4d\u0d15\u0d46\u0d1f\u0d41\u0d24\u0d4d\u0d24 \u0d38\u0d28\u0d4d\u0d28\u0d26\u0d4d\u0d27\u0d2a\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 334.8,
-            "dy": -334.8,
-            "size": 11.0,
-            "text": "\u0d35\u0d30\u0d41\u0d02 \u0d26\u0d3f\u0d35\u0d38\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d7d \u0d38\u0d4d\u0d15\u0d42\u0d33\u0d41\u0d15\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d06\u0d36\u0d41\u0d2a\u0d24\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 334.8,
-            "dy": -334.8,
-            "size": 11.0,
-            "text": "\u0d3f \u0d2a\u0d30\u0d3f\u0d38\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d38\u0d2e\u0d3e\u0d28\u0d2e\u0d3e\u0d2f \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
-          },
-          {
-            "abs_pt": 300.5,
-            "dy": -300.5,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 299.9,
-            "dy": -299.9,
-            "size": 11.0,
-            "text": "\u0d24\u0d4d\u0d2f\u0d3e\u0d36 \u0d2a\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 299.9,
-            "dy": -299.9,
-            "size": 11.0,
-            "text": "\u0d15\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
-          },
-          {
-            "abs_pt": 270.9,
-            "dy": -270.9,
-            "size": 11.0,
-            "text": "\u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
-          },
-          {
-            "abs_pt": 270.3,
-            "dy": -270.3,
-            "size": 12.5,
-            "text": ". "
-          },
-          {
-            "abs_pt": 241.9,
-            "dy": -241.9,
-            "size": 11.0,
-            "text": "\u0d28\u0d4d\u0d26\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 241.9,
-            "dy": -241.9,
-            "size": 11.0,
-            "text": "\u0d19\u0d4d\u0d19\u0d7e \u0d06\u0d30\u0d02\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
-          },
-          {
-            "abs_pt": 179.3,
-            "dy": -179.3,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 179.3,
-            "dy": -179.3,
-            "size": 11.0,
-            "text": "\u0d38\u0d28\u0d4d\u0d28\u0d26\u0d4d\u0d27\u0d2a\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 179.1,
-            "dy": -179.1,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 150.4,
-            "dy": -150.4,
-            "size": 11.0,
-            "text": "\u0d28\u0d7d\u0d15\u0d23\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
-          },
-          {
-            "abs_pt": 150.4,
-            "dy": -150.4,
-            "size": 11.0,
-            "text": "\u0d1c\u0d48"
-          },
-          {
-            "abs_pt": 150.4,
-            "dy": -150.4,
-            "size": 11.0,
-            "text": "\u0d35\u0d2e\u0d3e\u0d32\u0d3f\u0d28\u0d4d\u0d2f\u0d02 \u0d15\u0d2e\u0d4d\u0d2a\u0d4b\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d \u0d06\u0d15\u0d4d\u0d15\u0d3f \u0d2e\u0d3e\u0d31\u0d4d\u0d31\u0d3e\u0d28\u0d41\u0d33\u0d4d\u0d33 "
-          },
-          {
-            "abs_pt": 149.1,
-            "dy": -149.1,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 121.4,
-            "dy": -121.4,
-            "size": 11.0,
-            "text": "\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d2a\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 11.0,
-            "text": "\u0d28\u0d4d\u0d26\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 11.0,
-            "text": "\u0d24\u0d4d\u0d24\u0d3f\u0d32\u0d47"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 11.0,
-            "text": "\u0d15\u0d4d\u0d15\u0d4d \u0d05\u0d2f\u0d1a\u0d4d\u0d1a\u0d41"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 11.0,
-            "text": "\u0d2a\u0d4d\u0d30"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 11.0,
-            "text": "\u0d26\u0d47\u0d36\u0d24\u0d4d\u0d24\u0d46 \u0d15\u0d3f\u0d23\u0d31\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d24\u0d24\u0d4b\u0d1f\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d35\u0d43\u0d24\u0d4d\u0d24\u0d3f\u0d2f\u0d3e\u0d15\u0d4d\u0d15\u0d3f"
-          },
-          {
-            "abs_pt": 86.5,
-            "dy": -86.5,
-            "size": 12.5,
-            "text": "."
-          },
-          {
-            "abs_pt": 81.9,
-            "dy": -81.9,
-            "size": 12.5,
-            "text": ". "
-          },
-          {
-            "abs_pt": 55.6,
-            "dy": -55.6,
-            "size": 12.5,
-            "text": ". "
-          },
-          {
-            "abs_pt": 29.2,
-            "dy": -29.2,
-            "size": 11.0,
-            "text": "\u0d24\u0d3f\u0d30\u0d41\u0d35\u0d28\u0d28\u0d4d\u0d24\u0d2a\u0d41\u0d30\u0d02 \u0d1c\u0d3f\u0d32\u0d4d\u0d32\u0d2f\u0d3f\u0d32\u0d46"
-          },
-          {
-            "abs_pt": 29.2,
-            "dy": -29.2,
-            "size": 11.0,
-            "text": " \u0d12\u0d30\u0d41 \u0d17\u0d4d\u0d30"
-          }
-        ]
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
+        "med_dx": 0.1,
+        "bad_pages": [],
+        "runs_matched": 52,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 0,
-      "render": 0,
+      "source": 34.2,
+      "render": 34.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -274,13 +78,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 51,
-      "ok": false,
-      "detail": {
-        "wrap": 37,
-        "line_on_line": 0,
-        "anchored": 14
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -304,7 +103,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 100,
+      "render": 96,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -357,7 +156,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 31,
+      "render": 90,
       "ok": false
     },
     "44_header_footer": {
@@ -376,8 +175,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 31.4,
-      "render": 35,
+      "source": 0.1,
+      "render": 17,
       "ok": false
     },
     "48_image_area": {
@@ -451,19 +250,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 31.4,
-      "worst_unregistered": 35,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 17,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 35,
-          "worst_pt": 329.6
+          "unregistered": 17,
+          "worst_pt": 23.6
         }
       ]
     }
   },
   "document": "script-malayalam-06",
   "source_file": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-w2svgtwo/script-malayalam-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-66ltx65s/script-malayalam-06.pdf"
 }

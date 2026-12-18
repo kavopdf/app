@@ -1,19 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/601_fillable_admission_form.pdf",
-  "render": "/scratch/tmp/lo-one-yce99zq1/601_fillable_admission_form.pdf",
-  "passed": 35,
+  "render": "/scratch/tmp/lo-one-bif1r_9m/601_fillable_admission_form.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "43_within_10pt_x",
-    "47_margins",
-    "51_field_values",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,136 +44,27 @@
     },
     "17_matched_runs": {
       "source": 23,
-      "render": 18,
-      "ok": false
+      "render": 23,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -118.4,
-        "worst_dy": 215.3,
+        "med_dy": 0.1,
+        "worst_dy": 1.9,
         "med_dx": -0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 18,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 18,
-            "n_out": 16,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 215.34,
-            "worst_over_tolerance": 76.91
-          }
-        ],
-        "n_out": 16,
-        "out_runs": [
-          {
-            "abs_pt": 215.34,
-            "dy": -215.34,
-            "size": 8.0,
-            "text": "Signature of applicant"
-          },
-          {
-            "abs_pt": 215.34,
-            "dy": -215.34,
-            "size": 8.0,
-            "text": "Date"
-          },
-          {
-            "abs_pt": 203.34,
-            "dy": -203.34,
-            "size": 8.0,
-            "text": "Caste certificate (if applicable)"
-          },
-          {
-            "abs_pt": 203.34,
-            "dy": -203.34,
-            "size": 9.0,
-            "text": "Declaration"
-          },
-          {
-            "abs_pt": 161.54,
-            "dy": -161.54,
-            "size": 9.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 143.34,
-            "dy": -143.34,
-            "size": 8.0,
-            "text": "Documents enclosed"
-          },
-          {
-            "abs_pt": 143.34,
-            "dy": -143.34,
-            "size": 8.0,
-            "text": "Class X marksheet"
-          },
-          {
-            "abs_pt": 141.54,
-            "dy": -141.54,
-            "size": 9.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 118.94,
-            "dy": -118.94,
-            "size": 15.0,
-            "text": "General"
-          },
-          {
-            "abs_pt": 117.94,
-            "dy": -117.94,
-            "size": 8.0,
-            "text": "Category"
-          },
-          {
-            "abs_pt": 91.94,
-            "dy": -91.94,
-            "size": 8.0,
-            "text": "Email address"
-          },
-          {
-            "abs_pt": 65.94,
-            "dy": -65.94,
-            "size": 8.0,
-            "text": "Mobile number"
-          },
-          {
-            "abs_pt": 39.94,
-            "dy": -39.94,
-            "size": 8.0,
-            "text": "Date of birth (DD/MM/YYYY)"
-          },
-          {
-            "abs_pt": 13.94,
-            "dy": -13.94,
-            "size": 8.0,
-            "text": "Academic Year 2026-27        Form No. __"
-          },
-          {
-            "abs_pt": 13.94,
-            "dy": -13.94,
-            "size": 8.0,
-            "text": "Full name of applicant"
-          },
-          {
-            "abs_pt": 13.94,
-            "dy": -13.94,
-            "size": 8.0,
-            "text": "Father's / Guardian's name"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 23,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 0,
-      "render": 0,
+      "source": 26.0,
+      "render": 26.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -191,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -226,7 +109,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 94,
+      "render": 100,
       "ok": true
     },
     "35_rotation": {
@@ -269,8 +152,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 56,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 3,
@@ -289,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 8,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -309,8 +192,8 @@
     },
     "51_field_values": {
       "source": 3,
-      "render": 0,
-      "ok": false,
+      "render": 3,
+      "ok": true,
       "detail": {
         "state": "asked",
         "widgets": 11,
@@ -347,13 +230,13 @@
     },
     "59_shape_anchor": {
       "source": 3,
-      "render": 0,
-      "ok": false
+      "render": 3,
+      "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -364,18 +247,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 8,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 8,
-          "worst_pt": 384.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "601_fillable_admission_form",
   "source_file": "/scratch/work/p2w/corpus/601_fillable_admission_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-yce99zq1/601_fillable_admission_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-bif1r_9m/601_fillable_admission_form.pdf"
 }

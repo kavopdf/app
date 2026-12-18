@@ -1,18 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
-  "render": "/scratch/tmp/lo-one-nf3f_vdu/checkbox-blank-05.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-7_vmvi94/checkbox-blank-05.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap",
-    "43_within_10pt_x",
-    "47_margins",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,220 +44,27 @@
     },
     "17_matched_runs": {
       "source": 34,
-      "render": 33,
+      "render": 34,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -165.4,
-        "worst_dy": 268.1,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 33,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 33,
-            "n_out": 30,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 268.08,
-            "worst_over_tolerance": 102.13
-          }
-        ],
-        "n_out": 30,
-        "out_runs": [
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 10.5,
-            "text": "Date: ______________"
-          },
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 8.5,
-            "text": "For office use only"
-          },
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 7.5,
-            "text": "Received by"
-          },
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 7.5,
-            "text": "Verified by"
-          },
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 7.5,
-            "text": "Date of receipt"
-          },
-          {
-            "abs_pt": 268.08,
-            "dy": -268.08,
-            "size": 7.5,
-            "text": "Remarks"
-          },
-          {
-            "abs_pt": 229.38,
-            "dy": -229.38,
-            "size": 10.5,
-            "text": "Payment mode:"
-          },
-          {
-            "abs_pt": 228.68,
-            "dy": -228.68,
-            "size": 10.5,
-            "text": "Cash"
-          },
-          {
-            "abs_pt": 228.68,
-            "dy": -228.68,
-            "size": 10.5,
-            "text": "Cheque"
-          },
-          {
-            "abs_pt": 228.68,
-            "dy": -228.68,
-            "size": 10.5,
-            "text": "Demand Draft"
-          },
-          {
-            "abs_pt": 228.68,
-            "dy": -228.68,
-            "size": 10.5,
-            "text": "UPI"
-          },
-          {
-            "abs_pt": 228.68,
-            "dy": -228.68,
-            "size": 9.5,
-            "text": "I declare that the information furnished"
-          },
-          {
-            "abs_pt": 197.38,
-            "dy": -197.38,
-            "size": 10.5,
-            "text": "Applied previously:"
-          },
-          {
-            "abs_pt": 197.38,
-            "dy": -197.38,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 197.38,
-            "dy": -197.38,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 165.38,
-            "dy": -165.38,
-            "size": 10.5,
-            "text": "Valid passport held:"
-          },
-          {
-            "abs_pt": 165.38,
-            "dy": -165.38,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 165.38,
-            "dy": -165.38,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 133.98,
-            "dy": -133.98,
-            "size": 10.5,
-            "text": "Marital status:"
-          },
-          {
-            "abs_pt": 133.98,
-            "dy": -133.98,
-            "size": 10.5,
-            "text": "Single"
-          },
-          {
-            "abs_pt": 133.98,
-            "dy": -133.98,
-            "size": 10.5,
-            "text": "Married"
-          },
-          {
-            "abs_pt": 133.98,
-            "dy": -133.98,
-            "size": 10.5,
-            "text": "Divorced"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 10.5,
-            "text": "Application number:"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 11.0,
-            "text": "Section 2 - Particulars"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 10.5,
-            "text": "Gender:"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 10.5,
-            "text": "Male"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 10.5,
-            "text": "Female"
-          },
-          {
-            "abs_pt": 101.98,
-            "dy": -101.98,
-            "size": 10.5,
-            "text": "Other"
-          },
-          {
-            "abs_pt": 67.98,
-            "dy": -67.98,
-            "size": 10.5,
-            "text": "Date of birth:"
-          },
-          {
-            "abs_pt": 33.98,
-            "dy": -33.98,
-            "size": 10.5,
-            "text": "Full name:"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 34,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
-      "source": 31.5,
-      "render": 27.5,
+      "source": 32.0,
+      "render": 32.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -274,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 20,
-      "ok": false,
-      "detail": {
-        "wrap": 20,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -324,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -351,14 +146,14 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 2,
+      "source": 0,
       "render": 3,
       "ok": true
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 42,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 3,
@@ -376,9 +171,9 @@
       "ok": true
     },
     "47_margins": {
-      "source": 39.0,
-      "render": 19,
-      "ok": false
+      "source": 0.1,
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -435,13 +230,13 @@
     },
     "59_shape_anchor": {
       "source": 5,
-      "render": 0,
-      "ok": false
+      "render": 5,
+      "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -451,19 +246,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 39.0,
-      "worst_unregistered": 19,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 19,
-          "worst_pt": 434.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "checkbox-blank-05",
   "source_file": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-nf3f_vdu/checkbox-blank-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-7_vmvi94/checkbox-blank-05.pdf"
 }

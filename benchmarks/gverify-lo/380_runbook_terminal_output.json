@@ -1,18 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/380_runbook_terminal_output.pdf",
-  "render": "/scratch/tmp/lo-one-z6o798gi/380_runbook_terminal_output.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-4btifod7/380_runbook_terminal_output.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap",
-    "43_within_10pt_x",
-    "47_margins",
-    "59_shape_anchor",
-    "60_text_column_right_edge"
-  ],
+  "failed": [],
   "engine": "4c4ab5349244b4f2",
-  "ok": false,
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,131 +44,22 @@
     },
     "17_matched_runs": {
       "source": 20,
-      "render": 19,
+      "render": 20,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -64.9,
-        "worst_dy": 91.0,
+        "med_dy": 0.1,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 19,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 19,
-            "n_out": 16,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 91.0,
-            "worst_over_tolerance": 41.89
-          }
-        ],
-        "n_out": 16,
-        "out_runs": [
-          {
-            "abs_pt": 91.0,
-            "dy": -91.0,
-            "size": 8.0,
-            "text": "Escalation: if the batch fails again, pa"
-          },
-          {
-            "abs_pt": 90.9,
-            "dy": -90.9,
-            "size": 6.5,
-            "text": "-- expected: DELETE 1"
-          },
-          {
-            "abs_pt": 90.9,
-            "dy": -90.9,
-            "size": 8.5,
-            "text": "4. Restart the loader and verify"
-          },
-          {
-            "abs_pt": 90.9,
-            "dy": -90.9,
-            "size": 6.5,
-            "text": "$ systemctl restart wms-loader && tail -"
-          },
-          {
-            "abs_pt": 90.9,
-            "dy": -90.9,
-            "size": 6.2,
-            "text": "2024-03-18T03:19:02+05:30 INFO  batch 7 "
-          },
-          {
-            "abs_pt": 77.9,
-            "dy": -77.9,
-            "size": 8.5,
-            "text": "3. Clear the conflicting rows"
-          },
-          {
-            "abs_pt": 77.9,
-            "dy": -77.9,
-            "size": 6.5,
-            "text": "psql -h wms-db -U loader -d wms -c \"DELE"
-          },
-          {
-            "abs_pt": 77.9,
-            "dy": -77.9,
-            "size": 6.5,
-            "text": "  WHERE pallet_id = 'PUN-044711' AND bat"
-          },
-          {
-            "abs_pt": 77.9,
-            "dy": -77.9,
-            "size": 6.2,
-            "text": "2024-03-18T03:12:44+05:30 ERROR  batch 7"
-          },
-          {
-            "abs_pt": 64.9,
-            "dy": -64.9,
-            "size": 6.2,
-            "text": "2024-03-18T03:12:44+05:30 ERROR   DETAIL"
-          },
-          {
-            "abs_pt": 52.4,
-            "dy": -52.4,
-            "size": 6.2,
-            "text": "2024-03-18T03:12:44+05:30 ERROR duplicat"
-          },
-          {
-            "abs_pt": 39.4,
-            "dy": -39.4,
-            "size": 8.5,
-            "text": "2. Inspect the last log lines"
-          },
-          {
-            "abs_pt": 39.4,
-            "dy": -39.4,
-            "size": 6.2,
-            "text": "2024-03-18T03:12:41+05:30 INFO  starting"
-          },
-          {
-            "abs_pt": 39.4,
-            "dy": -39.4,
-            "size": 6.2,
-            "text": "2024-03-18T03:12:43+05:30 WARN  retry 1 "
-          },
-          {
-            "abs_pt": 30.0,
-            "dy": -30.0,
-            "size": 7.0,
-            "text": "$ systemctl status wms-loader"
-          },
-          {
-            "abs_pt": 29.9,
-            "dy": -29.9,
-            "size": 7.0,
-            "text": "  Active: failed (Result: exit-code) sin"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 20,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -190,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 6,
-      "ok": false,
-      "detail": {
-        "wrap": 6,
-        "line_on_line": 0,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -205,7 +84,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -230,7 +109,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 95,
+      "render": 100,
       "ok": true
     },
     "35_rotation": {
@@ -267,14 +146,14 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 1,
+      "source": 0,
       "render": 3,
       "ok": true
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 79,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "44_header_footer": {
       "source": 4,
@@ -293,8 +172,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 5,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -351,13 +230,13 @@
     },
     "59_shape_anchor": {
       "source": 15,
-      "render": 2,
-      "ok": false
+      "render": 15,
+      "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -368,18 +247,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 5,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 5,
-          "worst_pt": 326.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "380_runbook_terminal_output",
   "source_file": "/scratch/work/p2w/corpus/380_runbook_terminal_output.pdf",
-  "render_file": "/scratch/tmp/lo-one-z6o798gi/380_runbook_terminal_output.pdf"
+  "render_file": "/scratch/tmp/lo-one-4btifod7/380_runbook_terminal_output.pdf"
 }

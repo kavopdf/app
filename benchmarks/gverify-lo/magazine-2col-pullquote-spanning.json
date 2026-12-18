@@ -1,10 +1,9 @@
 {
   "source": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render": "/scratch/tmp/lo-one-zy2ym_09/magazine-2col-pullquote-spanning.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-b65hkbto/magazine-2col-pullquote-spanning.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
-    "18_displacement",
     "43_within_10pt_x",
     "47_margins"
   ],
@@ -53,48 +52,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 40.0,
+        "worst_dy": 0.5,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 54,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 54,
-            "n_out": 3,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 39.95,
-            "worst_over_tolerance": 15.85
-          }
-        ],
-        "n_out": 3,
-        "out_runs": [
-          {
-            "abs_pt": 39.95,
-            "dy": -39.95,
-            "size": 7.2,
-            "text": "Words by MEERA NAIR   \u00b7   Photographs by"
-          },
-          {
-            "abs_pt": 25.95,
-            "dy": -25.95,
-            "size": 30.0,
-            "text": "The slow road to Spiti"
-          },
-          {
-            "abs_pt": 25.95,
-            "dy": -25.95,
-            "size": 11.0,
-            "text": "Six days, two passes, and a valley that "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -144,7 +112,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 98,
+      "render": 100,
       "ok": true
     },
     "35_rotation": {
@@ -187,7 +155,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 87,
+      "render": 91,
       "ok": false
     },
     "44_header_footer": {
@@ -207,7 +175,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 11,
+      "render": 9,
       "ok": false
     },
     "48_image_area": {
@@ -238,9 +206,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 3,
+      "render": 4,
       "ok": true,
-      "detail": "source has no outline; render adds 3 entries (not scored)"
+      "detail": "source has no outline; render adds 4 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -282,18 +250,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 11,
+      "worst_unregistered": 9,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 11,
-          "worst_pt": 278.8
+          "unregistered": 9,
+          "worst_pt": 18.3
         }
       ]
     }
   },
   "document": "magazine-2col-pullquote-spanning",
   "source_file": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-zy2ym_09/magazine-2col-pullquote-spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-b65hkbto/magazine-2col-pullquote-spanning.pdf"
 }

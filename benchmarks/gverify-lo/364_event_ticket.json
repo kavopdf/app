@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/364_event_ticket.pdf",
-  "render": "/scratch/tmp/lo-one-91lacm7m/364_event_ticket.pdf",
+  "render": "/scratch/tmp/lo-one-s52hk5zo/364_event_ticket.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 16.0,
+        "worst_dy": 3.2,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,33 +65,15 @@
           {
             "page": 1,
             "runs": 20,
-            "n_out": 7,
+            "n_out": 4,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 16.0,
-            "worst_over_tolerance": 6.99
+            "worst_pt": 3.2,
+            "worst_over_tolerance": 1.08
           }
         ],
-        "n_out": 7,
+        "n_out": 4,
         "out_runs": [
-          {
-            "abs_pt": 16.0,
-            "dy": -16.0,
-            "size": 7.5,
-            "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
-          },
-          {
-            "abs_pt": 15.9,
-            "dy": -15.9,
-            "size": 6.5,
-            "text": "Terms: entry subject to security screeni"
-          },
-          {
-            "abs_pt": 15.9,
-            "dy": -15.9,
-            "size": 6.5,
-            "text": "Carry a photo ID. Children below 12 not "
-          },
           {
             "abs_pt": 3.2,
             "dy": 3.2,
@@ -209,7 +191,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 95,
+      "render": 100,
       "ok": true
     },
     "44_header_footer": {
@@ -229,7 +211,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 1,
+      "render": 0,
       "ok": true
     },
     "48_image_area": {
@@ -260,9 +242,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 5,
+      "render": 6,
       "ok": true,
-      "detail": "source has no outline; render adds 5 entries (not scored)"
+      "detail": "source has no outline; render adds 6 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -287,7 +269,7 @@
     },
     "59_shape_anchor": {
       "source": 18,
-      "render": 17,
+      "render": 18,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -304,12 +286,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 1,
+      "worst_unregistered": 0,
       "margin_bad": [],
       "indent_bad": []
     }
   },
   "document": "364_event_ticket",
   "source_file": "/scratch/work/p2w/corpus/364_event_ticket.pdf",
-  "render_file": "/scratch/tmp/lo-one-91lacm7m/364_event_ticket.pdf"
+  "render_file": "/scratch/tmp/lo-one-s52hk5zo/364_event_ticket.pdf"
 }
