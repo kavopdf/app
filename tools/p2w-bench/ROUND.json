@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "fold-pitch measured: eq-matrix 2->1, Prakashan 12->11 on corpus docx; rebuilding corpus with p2w.pitchinline to test at scale",
-  "fixer_doing_since": 1797565315.5444634,
+  "fixer_doing": "p2w.py: scoring 62_two_col_newsletter_pull_q (2 in this pass)",
+  "fixer_doing_since": 1797565563.660005,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797565315.5444639,
+  "fixer_last_beat": 1797565563.6600056,
   "fixer_started": 1797564284.2588413,
   "history": [
     {

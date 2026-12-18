@@ -27988,3 +27988,4 @@
 {"t": 1797564440.125271, "ist": "08:57:20", "ev": "beat", "d": "Stage A: corpus built on d68eac4f, Google 4 refused / LO 0, reading findings before attempt"}
 {"t": 1797564934.1867082, "ist": "09:05:34", "ev": "beat", "d": "eq-matrix-05 Google 2->1 with the folded-pitch line box; testing the other three refusals"}
 {"t": 1797565315.5441864, "ist": "09:11:55", "ev": "beat", "d": "fold-pitch measured: eq-matrix 2->1, Prakashan 12->11 on corpus docx; rebuilding corpus with p2w.pitchinline to test at scale"}
+{"t": 1797565563.6596982, "ist": "09:16:03", "ev": "beat", "d": "p2w.py: scoring 62_two_col_newsletter_pull_q (2 in this pass)"}
