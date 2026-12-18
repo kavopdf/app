@@ -28175,3 +28175,4 @@
 {"t": 1797567314.4904418, "ist": "09:45:14", "ev": "beat", "d": "p2w.py: scoring 80_gstin_pan_cin_ifsc_table (4 in this pass)"}
 {"t": 1797567318.3715568, "ist": "09:45:18", "ev": "beat", "d": "p2w.py: scoring balance-sheet-two-columns-of (6 in this pass)"}
 {"t": 1797567322.251168, "ist": "09:45:22", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (8 in this pass)"}
+{"t": 1797567326.1777968, "ist": "09:45:26", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (10 in this pass)"}
