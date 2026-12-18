@@ -29812,3 +29812,7 @@
 {"t": 1797616232.9918468, "ist": "23:20:32", "ev": "beat", "d": "Google measurement of the same-baseline grouping arm on the three refusals"}
 {"t": 1797616746.683948, "ist": "23:29:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797616806.4795685, "ist": "23:30:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797618826.3382466, "ist": "00:03:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797618830.945115, "ist": "00:03:50", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797618830.9783354, "ist": "00:03:50", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797618835.5664983, "ist": "00:03:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
