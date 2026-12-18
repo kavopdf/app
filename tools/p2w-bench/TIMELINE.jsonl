@@ -29134,3 +29134,4 @@
 {"t": 1797583223.9652114, "ist": "14:10:23", "ev": "beat", "d": "re-measuring the Google leg on the tree engine, chunk 2 of 4"}
 {"t": 1797583434.4286108, "ist": "14:13:54", "ev": "beat", "d": "re-measuring the Google leg on the tree engine, chunk 3 of 4"}
 {"t": 1797583751.8266947, "ist": "14:19:11", "ev": "beat", "d": "full Google re-measure landed: 4 refused, 13 clean. A/B on the sz=2 commit that costs 8 documents a check"}
+{"t": 1797584309.1444857, "ist": "14:28:29", "ev": "beat", "d": "full-corpus Google re-measure at 4c4ab534 after the sz=2 revert, chunk 1 of 4"}
