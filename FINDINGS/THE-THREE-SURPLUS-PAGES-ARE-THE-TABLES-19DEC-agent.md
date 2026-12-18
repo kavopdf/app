@@ -131,3 +131,26 @@ in Google measures a document the pipeline never ships. This run made exactly th
 first probe and read 14 pages for a document that renders 12. Every arm above was re-measured
 through the post-merged file. A run that probes a raw `ConvertOne` output will report a refusal
 that does not exist, or miss one that does.
+
+---
+
+## The size of the excess, measured off both renders
+
+The rule spacing of the 24-row Annexure table on page 7, read from the two PDFs:
+
+    Google  page 7: 23 rules, row gaps 18.0 18.0 18.0 18.0 18.0 18.0 19.0 18.0 ...  last rule 605.5
+    LibreOffice page 7: 25 rules, row gaps 17.4 17.6 17.6 17.6 17.4 17.7 17.6 17.2 ...  last rule 794.4
+
+Google lays every row **~0.4-0.6 pt taller** than LibreOffice, and page 7 therefore ends 190 pt
+higher up - it holds two fewer rows and the rest of the table is pushed to the next sheet.
+
+0.4 pt a row is nothing on its own. It is decisive here because declared segment 7 is 836.5 pt
+of 841.9 (99.4 % full) and segment 8 is 800.1 of 841.9 (95.0 %). A 3 % row excess is ~44 pt over
+the document's 88 rows, and it lands on the two segments that have 5.4 pt and 41.8 pt of room.
+That is the remaining two pages: not a construct, an accumulation, on pages the writer filled to
+the last point.
+
+This is why the next fix must **make the content shorter**, not declare the row stricter. Arms C
+and H already proved `hRule="exact"` is ignored; arms D and G prove `cantSplit` and cell margins
+are not it. The one lever left with a measured effect is the cell population (arm G, 12 -> 11),
+and the two candidate ways to take the rest are written in "What this does NOT yet do" above.
