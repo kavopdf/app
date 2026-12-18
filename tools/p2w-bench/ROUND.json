@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "p2w.py: scoring 50_invoice_coloured_total_ro (10 in this pass)",
-  "fixer_doing_since": 1797567223.0240676,
+  "fixer_doing": "p2w.py: scoring 56_table_indented_from_margi (12 in this pass)",
+  "fixer_doing_since": 1797567226.7662206,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797567223.0240679,
+  "fixer_last_beat": 1797567226.7662208,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
