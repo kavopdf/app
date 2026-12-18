@@ -48,6 +48,17 @@ first; the row-height entry below predates the measurement that closed that fami
 next run owes it `score-slice.py` -> `rank.py` -> `regress.py --check` on ~180 changed one-sheet
 documents (`THE-AUTO-CONSTRUCT-WITH-THE-READERS-OWN-ADVANCE-CLEARS-SIX-GOOGLE-REFUSALS-15DEC-fixer.md` §5).
 
+**PAID, AND IT IS REFUSED — measured on the full corpus 18 Dec.** The pixel leg was run
+(`score-slice.py` until DONE on engine `5786b77f40f4dad6`, then `rank.py`): **182 documents worse,
+19 better, 42 unchanged**, and **0 of 244 LibreOffice page counts moved**. `eq-matrix-05` did clear in
+Google (2 -> 1, measured through Drive), and the arm still loses, because the construct changes where
+the glyph sits inside its own line box (`LINE_BASE * box`) without changing `before + line/20`: page
+counts are untouched and `share@5` collapses (`48_form_coloured_border_coloured_values` 0.00 -> 100.00,
+`script-devanagari-heavy-08` 1.69 -> 87.10, `newsletter-3col-header-footer` 6.31 -> 90.39). Read this
+row as REFUSED and do not rebuild it —
+`FINDINGS/18DEC-THE-AUTOBOX-ADVANCE-ARM-CLEARS-EQ-MATRIX-IN-GOOGLE-AND-COSTS-182-DOCUMENTS-fixer.md`.
+The lesson that generalises: **a page count that did not move is not evidence the pixel leg is safe.**
+
 ---
 
 ## 2. Cleared Google refusals, then refused on the LibreOffice leg — with the exact cost
