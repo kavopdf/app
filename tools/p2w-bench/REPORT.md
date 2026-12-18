@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 20:14 → running IST · 39 min**
+**18 Dec 2026 · slot 20:14 → 20:55 IST · 40 min**
 
 
 ## Clean count
@@ -95,44 +95,6 @@
 > tools stay in the tree with the measurements that justify them, and the family is closed with the
 > arithmetic that closes it so the next run does not spend a slot re-deriving it.
 
-### The run before this one said
-
->
->
-> The number every page-count arm in this repo rests on had never been measured, and this run
-> measured it: Google advances w:before + 1.2207 x size, floored at a 2.25 pt run, and ignores
-> w:line completely. That is 2.7466 pt a paragraph on this engine's own 1 pt carrier, on an empty
-> paragraph and on a 1 pt text run alike - three different paragraph shapes, identical to four
-> decimal places.
->
-> So the three refusals are not three defects. 552 paragraphs of 041122 are written at w:line="1"
-> with the whole pitch in w:before; LibreOffice advances the pitch and Google advances the pitch
-> plus 2.7466 pt, which is 1516 pt of growth on an 842 pt sheet. The documents overflow by roughly
-> what that arithmetic says they overflow by.
->
-> Four arms, and none of them moved a page. The first two are the ones that looked obvious - give
-> the paragraph mark its own size, and stop writing lineRule="exact" - and both are now refuted by
-> a number rather than by an opinion. The third deleted 378 paragraphs that declare no height and
-> draw nothing, which is 475 pt of measured pure waste on 041122, and it bought Prakashan an extra
-> sheet: that document's last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above it moved
-> a cantSplit row across a boundary. Shorter is not safer here. Any argument of the form "this can
-> only reduce the height" is true and does not predict the page count.
->
-> The fourth arm is the one with a mechanism: write the measured charge into w:line, so both readers
-> advance the pitch and LibreOffice's own output is identical by construction. It is right in the
-> body and wrong inside a w:tc, where the row's own w:trHeight governs and 55 tw of w:line replaced
-> 1 tw and every hRule="atLeast" row grew by it - pages 7 to 10 of the 041122 pair went from 686 and
-> 434 pt of content to 839 and 696. The rule is not wrong, its scope is. Body-only is the untested
-> remainder and it is the next run's first job.
->
-> Nothing landed on the engine, deliberately. The one change that had a mechanism was measurably
-> worse on the documents it was meant to fix, and an unmeasured engine change is what this pipeline
-> keeps paying for. What landed is the measurement, the tool that reproduces it in one Drive round
-> trip, and four refutations with numbers attached - so that the next arm can be built on 2.7466 pt
-> instead of on a guess at it.
-
-Accounts share 19% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -155,12 +117,12 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 20:14 → running · 39 min |
+| Slot window | 20:14 → 20:55 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
+| Tool beats | 61 |
 | Longest silence | **12.2 min** — from 20:15:17, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 31 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **35 min of 40 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -168,7 +130,7 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **2 min** | `#` |
 | fix - diagnose and change the engine | **14 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **12 min** | `########` |
@@ -185,7 +147,7 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A, AND THE NUMBER IS STILL 4 (Google 4 refused / LibreOffice 0, all 244 current on 4c4ab5349244b4f2). TWO ARMS WERE MEASURED THROUGH DRIVE THIS RUN AND BOTH ARE WORSE - DO NOT REBUILD THEM: hRule=exact on the ruled/recut rows gives 14/14/19/2, and removing w:cantSplit from the same rows gives 14/14/19/2, against a base of 12/12/11/2 (attempts 168, 169). The exact numbers reproduce attempt 148, which already ran that family at 08:22 today. The 1.158 em Google line floor was confirmed a fourth time on seven purpose-built documents (70 paragraphs declared at 0.65 pt still take 2 pages; 57 take 1, 58 take 2; at 20 pt, 32 already overflow) - it is a CONFIRMATION of FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-... and not a discovery. WHAT IS ACTUALLY LEFT, read from the record: eq-matrix-05 has seven measured clearing arms and every one either creates a new refusal or costs the pixel leg (lineRule=auto puts 300_prescription_rx on 2 pages; autoBox=advance takes the corpus 4 -> 20 refused; the 240pt w:before shave costs eq-matrix share5 23.67 -> 38.79) - so its page count is KNOWN and the blocker is the new refusal, not the count. The same-baseline fragment merge is NOT the next lever: it clears eq-matrix 2->1 four times and has been refused four times (12 Dec 4 LO regressions; 13 Dec LO share5 25.48->42.20; 18 Dec 29 documents failing more of Google's 42 checks; 16 Dec spec only). The open question is the CHARGE MODEL, not the constant: attempt 148 replaced GOOGLE_LINE_EM 1.18 with the measured 1.158 and made all three forms worse. Full numbers and every source: FINDINGS/18DEC-GOOGLES-LINE-FLOOR-IS-1.16x-THE-FONT-AND-TWO-ROW-ARMS-ARE-WORSE-18DEC-relay.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row and this paragraph supersedes the 'number is still 4' text that report.py was still printing. THE THREE: 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled (12 for 9) and Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN, WITH ITS CONTROL, IN ONE DRIVE PASS (releases bodycharge-18dec-relay / rowbucket-18dec-relay / rowbucketpage-18dec-relay, suffixes bc1 / rb1 / sp1): (1) the body-scoped line charge is REFUTED - 12/12/11 unchanged, because the paragraphs that cost these pages declare w:before=0 and there is nothing to pay the charge out of; (2) ONE BUCKET UNDER EVERY RULED ROW takes both forms 12 -> 11 and Prakashan 11 -> 11, LibreOffice page counts unchanged - it is the best measured arm on this class and it is NOT landed because blanket application moves LibreOffice ink 0.75 pt a row (past 5 pt tolerance from about row 8: the reason ROW_RUNG_MAX_ROWS=10 exists); (3) the page-scoped version of it buys nothing and at full dose is byte-identical, because the bucket's gain is CUMULATIVE across every page - do not rebuild the scope. THE NEW DEFECT, from the census of the two renders this run already paid for: in the bucket arm, 041122 p10 is a BLANK SHEET (0 words, 0 chars, 0 images) and p11 carries declared page 9's text and ALL 680 anchors on one sheet. So the anchor split is NOT a per-anchor charge - the bucket clears it - and the sheet that remains is empty. THE NEXT RUN'S FIRST JOB is that blank sheet: find the empty paragraph that carries the w:br type=page at the top of a page (the engine emits the break as its own paragraph) and measure whether attaching it as w:pageBreakBefore on the next paragraph, or folding it into the table's last row, removes it in Google - one release tag and one gpage.py call answers it. Second job: the bucket's LibreOffice cost is 0.75 pt a row, so a landing form must pay it out of something - measure whether the rows the engine declares are the page's own drawn pitch rounded UP to the 0.75 pt bucket, in which case the bucket lands the ink ON the pitch and the pixel leg gains instead of losing.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
