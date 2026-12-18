@@ -30029,3 +30029,4 @@
 {"t": 1797625832.3204055, "ist": "02:00:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797625841.3632445, "ist": "02:00:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797626493.194223, "ist": "02:11:33", "ev": "beat", "d": "control measured 12/12/11 on the tree's bytes; analysing 041122 table structure"}
+{"t": 1797626756.1125247, "ist": "02:15:56", "ev": "beat", "d": "hypothesis: Google ignores w:line=1 exact and lays one box per paragraph at the TableText style size; testing"}

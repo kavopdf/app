@@ -7,8 +7,8 @@
     "agents": [],
     "agents_for_claim": 1797625809.7313836
   },
-  "fixer_doing": "control measured 12/12/11 on the tree's bytes; analysing 041122 table structure",
-  "fixer_doing_since": 1797626493.194326,
+  "fixer_doing": "hypothesis: Google ignores w:line=1 exact and lays one box per paragraph at the TableText style size; testing",
+  "fixer_doing_since": 1797626756.1127698,
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797624263.0425887,
   "fixer_started": 0,
