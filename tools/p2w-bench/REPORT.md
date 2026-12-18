@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 13:59 → running IST · 56 min**
+**18 Dec 2026 · slot 13:59 → running IST · 1h 02m**
 
 
 ## Clean count
@@ -85,52 +85,17 @@
 > window is the removal of `7b38fcc0f`'s engine hunk, and it is recorded as `00_page_count` attempt 167
 > with outcome `reverted` — which is what it is: the previous run's arm undone, not a new arm kept. No
 > class was advanced.
-
-### The run before this one said
-
 >
->
->
->
-> The refusal count did not move because the four remaining refusals are four different deficits, and
-> the one document this run worked needed 3 pages, not 1.
->
-> Prakashan_Print_Fidelity_Handbook went from 12 pages to 11 for a 10-page source, and it is now 1 page
-> short. The arm that did it is a real general writer defect: `PdfToWord.rowTables` ended a key/value
-> table between two pairs of the same block, because `alignedStart` compares `get(0)` and on the
-> right-hand panel `get(0)` is a cell sorted first by a hundredth of a point of baseline, so the run
-> compared x=306 against x=40 and broke; and `rowGapOk` allows 16 pt where the pair gap is 16.07 pt.
-> Fixing that removed one stacked duplicate table and 4.8 pt of advance. The 18 Dec finding that named
-> this construct estimated 122 pt and a 4-column source row; both numbers were wrong (the source draws
-> a 2-column x 4-row panel, and the stacking costs 4.8 pt). A page that was over by 4.8 pt is exactly
-> the size of what the arm recovered, which is why 11 and not 10.
->
-> The other three refusals were not touched, on purpose. `041122` and its `Fillable` twin are 3 pages
-> over on a dense 9-page form whose growth the 17 Dec per-page census places across pages 1-8, not in
-> any one construct; nine single-construct arms were refuted on these documents earlier today, so
-> rebuilding one would have been a tenth reading of the same evidence. `eq-matrix-05` is 1 page over
-> and is the smallest, most tractable of the four, and this run spent its measurement budget on
-> landing the patch instead.
->
-> The reason the run spent 45 minutes measuring rather than 45 minutes trying a second arm is the
-> pipeline's own rule: an engine change on an unmeasured tree makes every number about the corpus
-> untrue, so the patch could not land until 243 documents were re-measured in Google and both halves
-> stamped. That is the cost of one landed change and it is now paid.
->
-> A second arm was measured and refuted in the same run, and it is the more useful result. The hand-off
-> called `-Dp2w.lineRule=auto` "the cheapest remaining refusal" because it was measured on
-> eq-matrix-05 alone. Measured on three documents it clears eq-matrix-05 (2 -> 1 page) and lays
-> `300_prescription_rx` on **2 pages for a 1-page source**, where the tree renders it at 1 and its store
-> record is `status: ok`. One refusal cleared and one created is a document getting worse, so the arm
-> was not landed. The flag changes 181 of 244 documents (161 with the `autoScope=single` narrowing the
-> code already documents for exactly this risk) and loses no content at all: counted across every
-> `word/*.xml` part, 160 changed documents have identical token counts and one gains two. This run's
-> own first diff read "14 documents losing 40 tokens" because it counted `word/document.xml` only - the
-> footer moves to a real `word/footer1.xml`. A probe that reads one part of a .docx and calls the
-> difference content loss is the same error as a refusal count read off an unbuilt corpus, and it is
-> recorded so the next run does not repeat it.
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+> **A second patch landed, and it is an instrument fix.** Chasing the 11-versus-12 page count on
+> `041122` found that `gcheck.py` renders a **release asset** while `gverify.collect()` stamps the record
+> with the engine in the **tree** — the same thing only while the tag holds the tree's build. The tag
+> this run measured first (`p2w-shaperun-full-18dec-relay`) still held the pre-revert `sz=2` build:
+> `word/document.xml` `e71e43fb` against this tree's `eb49bacc`. That is where the 08:53 record's
+> `pages 11` came from, and it moved a refusal count by one page with no engine change behind it.
+> `gcheck.py` now hashes `word/document.xml` in the asset and in the local build before uploading and
+> returns NOT MEASURED when they differ (`a66f5b950`). It compares that part and not the `.docx`, because
+> two builds of one engine give different container bytes and identical `document.xml` — the 17 Dec
+> non-determinism, which is not a mismatch.
 
 ## The txt
 
@@ -151,7 +116,7 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:59 → running · 56 min |
+| Slot window | 13:59 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 39 |
 | Longest silence | **10.1 min** — from 14:43:13, after `heartbeat from a run that does not hold fixer: re-measuring the LibreO` |
