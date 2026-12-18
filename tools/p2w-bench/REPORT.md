@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 27 row(s) that are not this tree's document vs 217 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 7.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 26 row(s) that are not this tree's document vs 218 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -45,8 +45,13 @@
 | 21:32 | **reverted** | 0/244 | BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives |
 | 21:36 | **reverted** | 0/244 | BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos |
 | 21:51 | **reverted** | 0/244 | FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed |
+| 22:05 | **reverted** | None/None | ARM A refuted on Google. autoPage rewrite box AUTO_LINE_EM*size -> 240 tw (the 'advance' identity, DocxWriter.spacing()) made the rewrite's own sum honest (041122 page 5 exact 16728, auto 33437 -> 16728, all 9 pages under 16836) but Google went 12 -> 14 pages. Cause: the auto construct emits w:line= |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage A, and the stage did not move: Google refused 3 of 244, LibreOffice refused 0 of 244, and three
 > constructs measured tonight were refuted rather than landed.
@@ -92,7 +97,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 6.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 7.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
