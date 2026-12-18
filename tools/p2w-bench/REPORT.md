@@ -93,56 +93,6 @@
 > understood down to a line of code, and the explanation four runs were working from has been
 > measured and found false.
 
-### The run before this one said
-
->
->
->
->
->
->
->
->
-> Nothing became clean, and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
-> before and after. What did move is the class: the row declaration is now bounded on BOTH sides by
-> measurement on the full corpus, not on three documents.
->
-> The arm came from the law the engine already writes down at `DocxWriter:109` -
-> `laidTw(d) = (round(d/15) + 1) * 15` - so Google never lays a declared `w:trHeight` at or below its
-> declaration, and the overrun accumulates down the table. Declaring `15 * round(v/15) - 8` puts the
-> laid height back on the height the page drew. Built, converted over all 244, measured in Google on
-> 244 of 244 documents, one fresh Drive name each.
->
-> It is worth exactly ONE sheet on the two Account forms (12 -> 11) and it makes three documents that
-> were fine render one page too many: 76_devanagari_table 1 -> 2, itr-computation-with-slab-table
-> 1 -> 2, table-across-page-break-repeated-header 3 -> 4. Google refusals 3 -> 6. Refuted.
->
-> The gated form - compensate only where `rowHeightTw == rowTwHere`, so the row was not raised by a
-> content floor - closes two of the three regressions and not the third, because the writer raises
-> `rowHeightTw` above the page's extent only for a RE-CUT table. On an ordinary table that equality
-> says nothing about whether the row's cell content is already taller than the band the page drew;
-> lower it and `hRule="atLeast"` lets the content win and the row is laid content-driven. The cell
-> charge (`cellBeforeTw + cellBoxTw`) is computed AFTER the row's `w:trHeight` is emitted, so a general
-> gate on it needs that emission reordered. That is the next arm, and it is a different arm.
->
-> So the row lattice is not the lever that clears the refusal. At 11 pages the two Account forms are
-> still two sheets over, and the charge that is left is the in-cell line box: 681 in-cell paragraphs
-> whose `w:before` sums 92,828 tw (4,641 pt) against `w:trHeight` summing 39,226 tw (1,961 pt), with
-> the line box resolving through the `TableText` 10 pt style rather than the 1 pt the run carries.
->
-> And underneath it, untouched and bigger than the refusal: these two forms render 46,880 of their
-> 50,206 characters at 1 pt against a source drawn at 6 pt, because `PdfToWord:2227` reads
-> `TextPosition.getFontSize()` where the drawn size is the `Tf` operand times the text matrix
-> (`/TT0 1 Tf`, `6 0 0 6 Tm`).
->
-> One more thing this run measured and the pipeline did not know: the two releases published at 21:38
-> and 21:43 UTC by the fixer run that died without a commit or a report - `arm-rowlattice-19dec` and
-> `arm-rowlattice-cellclamp-19dec` - are 11 / 11 / 11, the same three page counts as the arm this run
-> re-derived. Neither had ever been put in front of the other 241 documents, which is exactly where
-> the three regressions are.
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |

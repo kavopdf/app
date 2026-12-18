@@ -1,6 +1,3 @@
-# Fixer report - 2026-12-19 05:04
-
-```
 # P2W Fixer - Run Report
 
 **19 Dec 2026 · slot 05:04 → running IST · 1 min**
@@ -15,6 +12,56 @@
 | **1 check from clean** | **49** documents - one class fix finishes each outright |
 | 2 checks from clean | 44 documents |
 | 3 or more | 135 documents |
+
+## This run, in numbers
+
+| | |
+|---|---|
+| Stage | **A** - Google refused **3**, LibreOffice refused **0**, so no row but `[page-count]` is legal |
+| Row taken | `page-count:041122-Account_Opening_Form` (attempt 24, limit 5) |
+| Rows closed | **0** - the row stays open because a refusal still stands |
+| Patches in hand | **0** landed engine changes; **1** built, measured and reverted; **1** finding committed |
+| Google clean | **13** of 244 (`gverify.py --report`) |
+| LibreOffice clean | **68** documents (`gverify.py --matrix`, 241 scored pairs) |
+| Pending | **202** |
+| Run length | **~79 min** - platform start 03:59 IST; `RUN.json` restamped 05:04 when the slot was re-claimed, which is the open finding RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC |
+
+### The three refusals, measured this run
+
+| document | Google | source | LibreOffice |
+|---|---:|---:|---:|
+| 041122-Account_Opening_Form | **12** | 9 | 9 |
+| Account_Opening_Form_Fillable_filled | **12** | 9 | 9 |
+| Prakashan_Print_Fidelity_Handbook | **11** | 10 | 10 |
+
+### What was attempted, and what it measured
+
+1. **Found the duplicated text is not content.** Seven rows of FORM NO.60 carry the same words
+   twice: a welded run in the 10636-twip column, and 2/3/6/17 separate 1 pt paragraphs in the
+   456-twip (22.8 pt) trailing sliver. The source draws `Annexure-1` once, at x0=513.6.
+2. **Found the cause with a probe, not by reading.** `PdfToWord`'s ruled pass drops the page's
+   all-empty leading column and trims five arrays by `keep` - `cells`, `faces`, `firstX`, `firstY`,
+   `colours` - but not `pieces`, the per-cell line lists. Trace: `xsOrig` 4 columns, `keep=[1,2,3]`,
+   `piecesCols=4`, then `RULEDPARA r=22 c=2 n=17 cellText=<null>`. Every multi-line cell's
+   paragraphs land one column to the right of its own text.
+3. **Built the fix, measured both renderers.** Trim `pieces` with `keep`: duplicates **7 -> 0** in
+   both forms, LibreOffice **9 -> 9**, **Google 12 -> 12**.
+4. **That refutes the recorded diagnosis.** `DocxWriter:10278-10300` says those 17 paragraphs are
+   what take the row to 251.5 pt and cost the tenth sheet. Removed from the bytes, Google did not
+   move. The comment describes a defect the engine was producing, read back as intent.
+5. **The corpus refused the fix.** 24 documents change shape, **15 worse, 0 better**:
+   66_two_col_footnotes_bottom 2.92 -> 78.06, gst-invoice-horizontal-rules-only 0.38 -> 46.21,
+   eq-inline-01 6.16 -> 38.86, 600_reviewed_invoice_with_annotations 8.22 -> 38.53,
+   eq-matrix-05 23.67 -> 32.78, and ten more. **Reverted**; `regress.py --check` PASS on the
+   reverted tree, engine `4c4ab5349244b4f2`.
+
+### What the next run should take, and why
+
+The narrowing this points at is **not** "trim the model". It is: refuse to write a paragraph list
+into a cell whose own text is EMPTY - the sliver case - and leave every populated cell on its welded
+string exactly as it is. That removes only text the document should not contain and cannot lengthen
+a row, so it cannot add a page. It was not measured this run; it must be measured the same way:
+duplicates to 0, Google before and after, full corpus.
 
 ## Progress
 
@@ -93,56 +140,6 @@
 > understood down to a line of code, and the explanation four runs were working from has been
 > measured and found false.
 
-### The run before this one said
-
->
->
->
->
->
->
->
->
-> Nothing became clean, and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
-> before and after. What did move is the class: the row declaration is now bounded on BOTH sides by
-> measurement on the full corpus, not on three documents.
->
-> The arm came from the law the engine already writes down at `DocxWriter:109` -
-> `laidTw(d) = (round(d/15) + 1) * 15` - so Google never lays a declared `w:trHeight` at or below its
-> declaration, and the overrun accumulates down the table. Declaring `15 * round(v/15) - 8` puts the
-> laid height back on the height the page drew. Built, converted over all 244, measured in Google on
-> 244 of 244 documents, one fresh Drive name each.
->
-> It is worth exactly ONE sheet on the two Account forms (12 -> 11) and it makes three documents that
-> were fine render one page too many: 76_devanagari_table 1 -> 2, itr-computation-with-slab-table
-> 1 -> 2, table-across-page-break-repeated-header 3 -> 4. Google refusals 3 -> 6. Refuted.
->
-> The gated form - compensate only where `rowHeightTw == rowTwHere`, so the row was not raised by a
-> content floor - closes two of the three regressions and not the third, because the writer raises
-> `rowHeightTw` above the page's extent only for a RE-CUT table. On an ordinary table that equality
-> says nothing about whether the row's cell content is already taller than the band the page drew;
-> lower it and `hRule="atLeast"` lets the content win and the row is laid content-driven. The cell
-> charge (`cellBeforeTw + cellBoxTw`) is computed AFTER the row's `w:trHeight` is emitted, so a general
-> gate on it needs that emission reordered. That is the next arm, and it is a different arm.
->
-> So the row lattice is not the lever that clears the refusal. At 11 pages the two Account forms are
-> still two sheets over, and the charge that is left is the in-cell line box: 681 in-cell paragraphs
-> whose `w:before` sums 92,828 tw (4,641 pt) against `w:trHeight` summing 39,226 tw (1,961 pt), with
-> the line box resolving through the `TableText` 10 pt style rather than the 1 pt the run carries.
->
-> And underneath it, untouched and bigger than the refusal: these two forms render 46,880 of their
-> 50,206 characters at 1 pt against a source drawn at 6 pt, because `PdfToWord:2227` reads
-> `TextPosition.getFontSize()` where the drawn size is the `Tf` operand times the text matrix
-> (`/TT0 1 Tf`, `6 0 0 6 Tm`).
->
-> One more thing this run measured and the pipeline did not know: the two releases published at 21:38
-> and 21:43 UTC by the fixer run that died without a commit or a report - `arm-rowlattice-19dec` and
-> `arm-rowlattice-cellclamp-19dec` - are 11 / 11 / 11, the same three page counts as the arm this run
-> re-derived. Neither had ever been put in front of the other 241 documents, which is exactly where
-> the three regressions are.
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -193,8 +190,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
