@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 142,
+  "attempts": 143,
   "first_seen": null,
   "history": [
    {
@@ -257,6 +257,18 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 06:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "total": 244,
+    "reason": "ATTEMPT 143 (18DEC fixer): THE CELLGAP ARM MUST ALSO FIRE ON A PAGE THAT IS ALREADY OVER THE SHEET. DocxWriter.java:2545 gated shaveTableGaps twice against a page that fits: cellPinnedTw >= FOOTER_SHAVE_MIN_TW (1500) and written+extra <= budget. -Dp2w.debugBudget=1 on 041122: page 7 written=16922 extra=0 pinned=1335 budget=16841, page 8 written=16646 extra=237 pinned=1013 - both already over their own sheet (by 81 and 42 twips) and both refused by both guards. Changed the pair to `(pinned >= 1500 || (pinned > 0 && written+extra > budget))` and `written+extra <= budget + pinned`. BUILT AND MEASURED: the arm fires and pays IN FULL - CELLGAP grow=1335 paid=1335 on p7, grow=1013 paid=1013 on p8 (also grow=4710 paid=0 on Prakashan p8, grow=3904 paid=0 on eq-matrix - the gaps could not hold them). GOOGLE, live through gpage-local.py on the four refused documents: 041122 12->12, Fillable 12->12, Prakashan 12->12, eq-matrix-05 2->2. NO REFUSAL CLEARED. The layout moved the right way (041122 Google page 7 ink bottom 686.6 -> 661.1 pt, page 8 489.6 -> 457.4, page 9 733.1 -> 726.0) but the arm can give back 66.8 pt and the page is 209 pt over. REVERTED. NOTE: this is the same relaxation as the relay's arm 2b, which measured LibreOffice 9/9/10/1/1 -> 10/10/10/1/1, two NEW LO refusals - so it is now refuted on both legs."
    }
   ],
   "last": "2026-12-17 20:50",
