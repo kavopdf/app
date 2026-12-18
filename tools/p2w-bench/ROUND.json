@@ -4,15 +4,12 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      "PgC-01-DocxWriter-fragment-census",
-      "PgO-02-pod-ordering-census"
-    ],
-    "agents_for_claim": 1797615698.8649228
+    "agents": [],
+    "agents_for_claim": 1797618437.2198994
   },
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797616232.9921937,
-  "fixer_started": 0,
+  "fixer_started": 1797618437.2198994,
   "history": [
     {
       "at": "2026-12-04 22:08",
