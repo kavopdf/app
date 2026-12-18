@@ -29935,3 +29935,4 @@
 {"t": 1797621941.3961365, "ist": "00:55:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797621945.0215712, "ist": "00:55:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797623259.0251973, "ist": "01:17:39", "ev": "beat", "d": "found corpus cache built by stale classes, not the tree engine - force rebuilding"}
+{"t": 1797623719.1462536, "ist": "01:25:19", "ev": "beat", "d": "probing whether Google charges per anchored shape (2653 shapes ~ 2.6 sheets)"}
