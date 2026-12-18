@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-17T22:12:07",
- "engine": "a0fb1c6ac+9b5d7273a7",
+ "ran_at": "2026-12-18T06:21:44",
+ "engine": "edb810976+379404db53",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -24,14 +24,7 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [
-   {
-    "document": "itr-computation-with-slab-table",
-    "was": 80.12,
-    "now": 77.77,
-    "delta": -2.35
-   }
-  ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
@@ -40,6 +33,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine d68eac4fcd2fedff == tree d68eac4fcd2fedff"
+  "corpus stamp engine 4c4ab5349244b4f2 == tree 4c4ab5349244b4f2"
  ]
 }

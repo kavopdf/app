@@ -12,7 +12,7 @@ that cannot work.
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
-| rules-not-tables | 10 | 222.9% | boq-horizontal-rules-only 49.7%@5 p1 |
+| rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 19 | 174.8% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
 | none-identified | 126 | 2902.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
@@ -70,8 +70,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2326 | 33 | 0 |
 | bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
-| admission-form-labels-left-boxes-r | 26.99 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
+| admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
 | 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |

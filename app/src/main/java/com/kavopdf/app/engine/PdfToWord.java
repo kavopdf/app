@@ -9890,9 +9890,17 @@ public final class PdfToWord {
             // the spacing question of the entire run, so on a fee receipt - where the key/value
             // fields sit 26 pt and 32 pt above an 18 pt item grid - the page was one run and one
             // loose pair above the grid discarded the invoice with it.
-            while (j < rows.size() && rows.get(j).size() >= 2
-                    && alignedStart(rows.get(i), rows.get(j))
-                    && rowGapOk(rows, j - 1, j)) j++;
+            while (j < rows.size() && rows.get(j).size() >= 2) {
+                // sameBlockAcrossGap asks the block's own geometry, so it answers BOTH of the
+                // two questions a run asks of its next row - does it start where the run starts,
+                // and is it close enough to be the next row - and it may only do so once the run
+                // is already a table of three rows. Kept out of alignedStart and rowGapOk so a
+                // page that is not a key/value block reads exactly as it did before.
+                boolean sameBlock = sameBlockAcrossGap(rows, i, j);
+                if (!alignedStart(rows.get(i), rows.get(j)) && !sameBlock) break;
+                if (!rowGapOk(rows, j - 1, j) && !sameBlock) break;
+                j++;
+            }
             if (j - i >= 3 && shortCells(rows, i, j)) {
                 Table t = keyValuePanels(buildRowTable(rows, i, j));
                 // Every word of the lines the table covers must survive in its cells. A false
@@ -10371,6 +10379,46 @@ public final class PdfToWord {
         float gap = rows.get(b).get(0).y - rows.get(a).get(0).y;
         float size = rows.get(a).get(0).size;
         return gap <= Math.max(size * 2.4f, 16f);
+    }
+
+    /**
+     * True when the row at {@code j} is the next row of the SAME key/value block even though the
+     * page left a wider gap above it than {@link #rowGapOk} allows.
+     *
+     * <p>A record laid out as label/value pairs draws a label and its value one pitch apart and
+     * the next pair at a second, wider pitch. On the Prakashan handbook's record panel the label
+     * and its value sit 12-16 pt apart and the next pair starts 16.1 pt below: {@code rowGapOk}
+     * allows 16, so the run ended between two pairs of one block and the .docx carried TWO
+     * stacked tables where the page drew one - 6843 and 7347 twips wide, both at tblInd 794.
+     * That is a property of the block's geometry, not of the document, so the test here is the
+     * geometry:
+     *
+     * <ul>
+     *   <li>the run is already a table - three rows of it - so this can only extend one and can
+     *       never start one;</li>
+     *   <li>the next row's LEFT-MOST cell starts at the same x as the row above it, to within
+     *       2 pt, so a paragraph that happens to sit under a table is not swallowed. The left
+     *       edge, not {@code get(0)}: a row's cells are sorted by baseline then x, so a hundredth
+     *       of a point of baseline difference in the right-hand panel puts that panel's cell
+     *       first and the row then "starts" 266 pt to the right;</li>
+     *   <li>it carries the same number of cells as the row above it;</li>
+     *   <li>and the gap is still no more than a couple of row pitches of that block (capped at
+     *       36 pt), so a genuinely separate table below a blank band stays separate.</li>
+     * </ul>
+     */
+    private static boolean sameBlockAcrossGap(List<List<Line>> rows, int from, int j) {
+        if (j - from < 3) return false;
+        List<Line> prev = rows.get(j - 1), next = rows.get(j);
+        if (prev.isEmpty() || next.isEmpty()) return false;
+        if (next.size() != prev.size()) return false;
+        float px = Float.MAX_VALUE, nx = Float.MAX_VALUE;
+        for (Line c : prev) px = Math.min(px, c.x);
+        for (Line c : next) nx = Math.min(nx, c.x);
+        if (Math.abs(nx - px) > 2f) return false;
+        float gap = next.get(0).y - prev.get(0).y;
+        if (gap <= 0f) return false;
+        float cap = Math.min(Math.max(24f, prev.get(0).size * 2.4f), 36f);
+        return gap <= cap;
     }
 
     /** Every line the rows from..to cover, for the word-survival check. */

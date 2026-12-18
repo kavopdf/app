@@ -1,13 +1,44 @@
 {
- "changed": 5,
- "of": 244,
- "todo": [
-  "311_fir_police_form",
-  "353_admit_card",
-  "382_architecture_diagram",
-  "gst-invoice-multipage-item-table",
-  "itr-computation-with-slab-table"
- ],
- "engine": "d68eac4fcd2fedff",
- "at": "2026-12-17T22:13:00"
+"changed": [
+"300_prescription_rx",
+"330_cad_drawing_sheet",
+"353_admit_card",
+"382_architecture_diagram",
+"Prakashan_Print_Fidelity_Handbook",
+"gst-invoice-multipage-item-table",
+"hand-note-mixed-03",
+"hand-note-plain-02",
+"hand-note-ruled-01",
+"hand-note-stamp-04",
+"itr-computation-with-slab-table",
+"price-list-right-aligned-amounts",
+"scan-form-clean-05",
+"scan-form-shadow-06",
+"scan-receipt-07",
+"scan-tilted-08",
+"script-devanagari-heavy-08"
+],
+"unmeasured": [],
+"todo": [
+"300_prescription_rx",
+"330_cad_drawing_sheet",
+"353_admit_card",
+"382_architecture_diagram",
+"Prakashan_Print_Fidelity_Handbook",
+"gst-invoice-multipage-item-table",
+"hand-note-mixed-03",
+"hand-note-plain-02",
+"hand-note-ruled-01",
+"hand-note-stamp-04",
+"itr-computation-with-slab-table",
+"price-list-right-aligned-amounts",
+"scan-form-clean-05",
+"scan-form-shadow-06",
+"scan-receipt-07",
+"scan-tilted-08",
+"script-devanagari-heavy-08"
+],
+"of": 244,
+"at": "2026-12-18T06:22:17",
+"engine": "4c4ab5349244b4f2"
 }
