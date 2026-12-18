@@ -34,7 +34,17 @@ All five were pushed through Drive exactly as `GVERIFY-BRIEF.md` documents (plat
 
 Committed as `7b15aae2d`.
 
-### The instrument, refuted once
+### The instrument: CORRECTED 18 Dec by the `:10` run — it was the ARM, not the instrument
+
+> **CORRECTION, 18 Dec (the `:10` fixer run).** The paragraph below is wrong and is kept only so the
+> correction has something to point at. `14 / 14 / 19 / 2` is **the `-Dp2w.autoreserve=1200` build's
+> own render**, measured through the documented route: `041122` 14, `Fillable` 14, `Prakashan` 19,
+> `eq-matrix-05` 2. The sub-agent was not using a broken instrument; it was measuring this arm's
+> build, and the arm makes three of the four refusals worse. The 17 Dec run measured the same
+> documents through `GOOGLEDRIVE_UPLOAD_FROM_URL` and got 12/2/12/12/2/2/2, agreeing with the
+> documented route, so the two routes do not disagree on a build. **Do not repeat "never measure with
+> `UPLOAD_FROM_URL`"** — `probe-docx.sh` is built on that route and the claim would retire a working
+> tool. Evidence: `FINDINGS/18DEC-SEVEN-ARMS-REFUTED-AND-THE-RESERVE-IS-THE-BAD-NUMBER-18DEC-fixer.md` §3.
 
 A sub-agent on this run measured the same five on the same engine through `GOOGLEDRIVE_UPLOAD_FROM_URL`
 with `mime_type=application/vnd.google-apps.document` and got **14 / 14 / 19 / 2 / 2**. Those numbers
@@ -123,5 +133,8 @@ Dead arm. Do not rebuild it.
 2. The three forms and Prakashan are NOT a reserve problem: their surplus is 2653 anchored text boxes
    laid in flow by Google. That is a construct problem, and `041122` alone carries 665 images on one
    Google page.
-3. Never measure with `GOOGLEDRIVE_UPLOAD_FROM_URL` + `mime_type=google-apps.document`; it reports
-   14/14/19 where the documented route reports 12/12/12.
+3. ~~Never measure with `GOOGLEDRIVE_UPLOAD_FROM_URL` + `mime_type=google-apps.document`; it reports
+   14/14/19 where the documented route reports 12/12/12.~~ **WITHDRAWN 18 Dec: 14/14/19 is the
+   `autoreserve=1200` build, measured through the documented route. The route is fine; the arm is
+   worse. Do not land the reserve — see
+   `FINDINGS/18DEC-SEVEN-ARMS-REFUTED-AND-THE-RESERVE-IS-THE-BAD-NUMBER-18DEC-fixer.md` §3.**

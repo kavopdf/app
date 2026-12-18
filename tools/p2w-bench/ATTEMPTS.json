@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 153,
+  "attempts": 160,
   "first_seen": null,
   "history": [
    {
@@ -243,10 +243,45 @@
     "outcome": "reverted",
     "reason": "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 4",
     "total": null
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "2026-12-17 20:50",
-  "last_attempt": "2026-12-18T00:17Z",
+  "last_attempt": "2026-12-18T04:47Z",
   "last_engine": "edb810976",
   "last_moved": 0,
   "last_moved_from": "google",
