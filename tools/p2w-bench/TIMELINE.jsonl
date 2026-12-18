@@ -29141,3 +29141,8 @@
 {"t": 1797585123.6678808, "ist": "14:42:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797585123.6979117, "ist": "14:42:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797585127.3919482, "ist": "14:42:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585138.9535189, "ist": "14:42:18", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797585138.9773312, "ist": "14:42:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797585138.9974568, "ist": "14:42:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585142.6491342, "ist": "14:42:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797585193.9072237, "ist": "14:43:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: re-measuring the LibreOffice leg on the tree engine after the sz=2 revert"}

@@ -1,15 +1,15 @@
 {
  "name": "041122-Account_Opening_Form",
  "status": "page_count_refused",
- "pages": 11,
+ "pages": 12,
  "want": 9,
- "at": "2026-12-18T08:53:45",
+ "at": "2026-12-18T09:22:41",
  "extra_pages": [
   {
    "page": 10,
-   "words": 0,
-   "chars": 0,
-   "drawings": 1,
+   "words": 143,
+   "chars": 624,
+   "drawings": 5,
    "images": 0
   },
   {
@@ -17,7 +17,14 @@
    "words": 125,
    "chars": 259,
    "drawings": 142,
-   "images": 680
+   "images": 665
+  },
+  {
+   "page": 12,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 15
   }
  ],
  "export": "041122-Account_Opening_Form.refused.pdf",

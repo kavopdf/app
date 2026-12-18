@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
-  "render": "/scratch/tmp/lo-one-mp2zhgxc/legal-indian-court-03.pdf",
+  "render": "/scratch/tmp/lo-one-7_o28gfb/legal-indian-court-03.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "1961659919132442",
+  "engine": "4c4ab5349244b4f2",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -98,6 +98,12 @@
             "text": "20"
           },
           {
+            "abs_pt": 56.88,
+            "dy": -56.88,
+            "size": 8.5,
+            "text": "22"
+          },
+          {
             "abs_pt": 56.78,
             "dy": -56.78,
             "size": 8.5,
@@ -114,12 +120,6 @@
             "dy": -56.68,
             "size": 8.5,
             "text": "15"
-          },
-          {
-            "abs_pt": 56.68,
-            "dy": -56.68,
-            "size": 8.5,
-            "text": "22"
           },
           {
             "abs_pt": 56.38,
@@ -164,10 +164,16 @@
             "text": "2. The Defendants are carrying on busine"
           },
           {
-            "abs_pt": 50.68,
-            "dy": -50.68,
+            "abs_pt": 50.88,
+            "dy": -50.88,
             "size": 8.5,
             "text": "23"
+          },
+          {
+            "abs_pt": 49.78,
+            "dy": -49.78,
+            "size": 11.5,
+            "text": "2023 and 9 May 2023, particulars whereof"
           },
           {
             "abs_pt": 49.68,
@@ -176,26 +182,20 @@
             "text": "MOST RESPECTFULLY SHOWETH:"
           },
           {
-            "abs_pt": 49.68,
-            "dy": -49.68,
-            "size": 11.5,
-            "text": "2023 and 9 May 2023, particulars whereof"
-          },
-          {
             "abs_pt": 49.38,
             "dy": -49.38,
             "size": 11.5,
             "text": "manufacture and export of cotton fabrics"
           },
           {
-            "abs_pt": 45.38,
-            "dy": -45.38,
+            "abs_pt": 45.58,
+            "dy": -45.58,
             "size": 8.5,
             "text": "24"
           },
           {
-            "abs_pt": 45.38,
-            "dy": -45.38,
+            "abs_pt": 45.58,
+            "dy": -45.58,
             "size": 11.5,
             "text": "4. The Defendants accepted the said good"
           },
@@ -206,14 +206,14 @@
             "text": "14"
           },
           {
-            "abs_pt": 44.68,
-            "dy": -44.68,
+            "abs_pt": 44.78,
+            "dy": -44.78,
             "size": 8.5,
             "text": "25"
           },
           {
-            "abs_pt": 43.68,
-            "dy": -43.68,
+            "abs_pt": 43.78,
+            "dy": -43.78,
             "size": 11.5,
             "text": "Annexure P-4."
           },
@@ -230,14 +230,14 @@
             "text": "11"
           },
           {
-            "abs_pt": 38.68,
-            "dy": -38.68,
+            "abs_pt": 38.78,
+            "dy": -38.78,
             "size": 8.5,
             "text": "26"
           },
           {
-            "abs_pt": 37.58,
-            "dy": -37.58,
+            "abs_pt": 37.78,
+            "dy": -37.78,
             "size": 11.5,
             "text": "invoice value, or any part thereof, desp"
           },
@@ -266,26 +266,26 @@
             "text": "9"
           },
           {
+            "abs_pt": 33.48,
+            "dy": -33.48,
+            "size": 8.5,
+            "text": "27"
+          },
+          {
+            "abs_pt": 33.48,
+            "dy": -33.48,
+            "size": 11.5,
+            "text": "5. A sum of Rs. 18,64,500 (Rupees eighte"
+          },
+          {
             "abs_pt": 33.38,
             "dy": -33.38,
             "size": 8.5,
             "text": "12"
           },
           {
-            "abs_pt": 33.38,
-            "dy": -33.38,
-            "size": 8.5,
-            "text": "27"
-          },
-          {
-            "abs_pt": 33.38,
-            "dy": -33.38,
-            "size": 11.5,
-            "text": "5. A sum of Rs. 18,64,500 (Rupees eighte"
-          },
-          {
-            "abs_pt": 32.58,
-            "dy": -32.58,
+            "abs_pt": 32.78,
+            "dy": -32.78,
             "size": 8.5,
             "text": "28"
           },
@@ -302,8 +302,8 @@
             "text": "... Defendants"
           },
           {
-            "abs_pt": 31.58,
-            "dy": -31.58,
+            "abs_pt": 31.78,
+            "dy": -31.78,
             "size": 11.5,
             "text": "dated 18 January 2024."
           },
@@ -520,5 +520,5 @@
   },
   "document": "legal-indian-court-03",
   "source_file": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-mp2zhgxc/legal-indian-court-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-7_o28gfb/legal-indian-court-03.pdf"
 }

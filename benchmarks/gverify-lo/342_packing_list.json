@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/342_packing_list.pdf",
-  "render": "/scratch/tmp/lo-one-xid_be1g/342_packing_list.pdf",
+  "render": "/scratch/tmp/lo-one-nbkhvtbt/342_packing_list.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "1961659919132442",
+  "engine": "4c4ab5349244b4f2",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.2,
-        "worst_dy": 7.7,
+        "worst_dy": 3.6,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -69,18 +69,12 @@
             "n_out": 4,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 7.68,
-            "worst_over_tolerance": 3.38
+            "worst_pt": 3.58,
+            "worst_over_tolerance": 1.43
           }
         ],
         "n_out": 4,
         "out_runs": [
-          {
-            "abs_pt": 7.68,
-            "dy": -7.68,
-            "size": 6.5,
-            "text": "Authorised signatory"
-          },
           {
             "abs_pt": 3.58,
             "dy": -3.58,
@@ -92,6 +86,12 @@
             "dy": -3.5,
             "size": 7.0,
             "text": "MADE IN INDIA"
+          },
+          {
+            "abs_pt": 3.18,
+            "dy": -3.18,
+            "size": 6.5,
+            "text": "Authorised signatory"
           },
           {
             "abs_pt": 3.0,
@@ -319,5 +319,5 @@
   },
   "document": "342_packing_list",
   "source_file": "/scratch/work/p2w/corpus/342_packing_list.pdf",
-  "render_file": "/scratch/tmp/lo-one-xid_be1g/342_packing_list.pdf"
+  "render_file": "/scratch/tmp/lo-one-nbkhvtbt/342_packing_list.pdf"
 }
