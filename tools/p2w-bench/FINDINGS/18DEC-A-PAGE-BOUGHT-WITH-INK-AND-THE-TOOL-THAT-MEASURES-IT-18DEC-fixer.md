@@ -149,3 +149,31 @@ pushed to the next page there is the whole of this refusal, and it is not a line
 a block that will not split. `cantSplit` removal was measured on 15-18 Dec and made all three forms
 worse (11 → 19 on this one), so the mechanism is not the attribute — it is that Google moves a row
 whose declared height it cannot satisfy, and this document's rows declare 131 tw for 10.5 pt text.
+
+---
+
+## 8. Two more arms on `eq-matrix-05`, both refuted by the instrument (attempts 172 and 173)
+
+Both were built from the tree's own `eq-matrix-05.docx`, uploaded through the platform path and
+rendered by Google (`gpage-local.py`), then scored by `gdisp.py` against the same reference. The
+reference is unchanged: 2 pages, mean|dy| **196.33 pt**, 31 of 75 source lines matched, 44 missing.
+
+| arm | what it changed | pages | last-page ink | mean\|dy\| | verdict |
+|:--|:--|--:|--:|--:|:--|
+| HEAD | — | 2 | 183.3 pt | 196.33 | reference |
+| 172 fold | every `w:line` below 240 set to 240, `w:before` reduced by the same twips (121 declarations; `before+line` invariant for a reader that honours `exact`) | 2 | 93.7 pt | **318.02** | worse by 121.69 |
+| 173 hairline spacer | the two spacers' `w:line` 631 and 254 → 1, `w:before` untouched | 2 | 125.7 pt | **286.81** | worse by 90.48 |
+
+**172 is the important one and it closes a direction rather than a document.** Raising the
+declaration to 240 recovers 89.6 pt of page-2 ink and still does not clear, and it makes every
+matched line sit 122 pt further from where the page drew it. That is the same law the 18 Dec relay
+found from the other side ("charging Google LESS per line added two sheets"): **the declaration is
+not the lever, because Google is not reading it.** Below the floor it lays its own box; above the
+floor it lays what you asked, which is more than the page drew. There is no value of `w:line` that
+reproduces a 6.7 pt pitch on a 10.5 pt face.
+
+**173 says the spacers cannot pay either.** Their line is drawn at 21.6 % of its declaration, so
+removing it recovers 57 pt of the 94 pt overrun — half a page, and it moves the ink 90 pt.
+
+What both leave standing: the only lever that removes height Google charges is **fewer paragraphs**,
+not smaller declarations. That is §5's cross-`Para` merge, and it is still not built.

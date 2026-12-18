@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pexplore-01 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:18 | 08:10 | running |  |
-| 00_pexplore-02 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:25 | 08:10 | landed | FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md |
 | 00_pexplore-03 | 00_page_count | explore | what does 041122 hold that a renderer bills three extra sheets for: pe | 08:25 | 08:24 | landed | FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md |
 | 00_pA-07 | 00_page_count | A | why the shave on 330_cad_drawing_sheet stops 267 tw short, and one gen | 08:44 | 08:20 | running |  |
 | 00_pB-03 | 00_page_count | B | Google-side share5 of the four remaining refused documents, via gpage. | 08:44 | 08:20 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 00_pB-05 | 00_page_count | B | falsify the revert claim against the measurement store | 15:07 | store-audit.md: 15 of 244 google records have len(failed) != total-passed, 0 in LO, 49 docs fail exactly one check (all 18_displacement) | running |  |
 | 00_pcell dose scoped to row pitch-01 | 00_page_count | cell dose scoped to row pitch | does a cell fold that is a fraction of the row's own pitch clear eq-ma | 16:02 | 4 Drive page counts per variant: 12/12/11/2 base, and whether eq-matrix reaches 1 | running |  |
 | 00_pprior-arm audit-01 | 00_page_count | prior-arm audit | has the same-baseline merge ever been tried, what is the smallest meas | 16:09 | four answers with file paths, or 'not found' | running |  |
+| explA-01 | explore | A | diagnose why Google paginates the four refused documents - found the 7 | 17:23 | 17:05 | running |  |
+| explB-01 | explore | B | synthesise the whole page-count history: 43 distinct approaches, what  | 17:23 | 17:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:43` attempt 151 on 00_page_count -> reverted
-- `09:43` attempt 152 on 00_page_count -> reverted
-- `09:54` attempt 153 on 00_page_count -> reverted
-- `11:54` attempt 8 on page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved)
 - `11:55` agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / general-purpose - found the stacked-table writer defect in PdfToWord.rowTables and built the sameB
 - `12:05` attempt 10 on page-count:eq-matrix-05 -> reverted (0/244 moved)
 - `12:18` agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:09` agent deployed: 00_page_count / prior-arm audit - has the same-baseline merge ever been tried, what is the smallest measured count
 - `16:13` attempt 170 on 00_page_count -> reverted
 - `17:16` attempt 171 on 00_page_count -> reverted (0/4 moved)
+- `17:23` agent deployed: explore / A - diagnose why Google paginates the four refused documents - found the 768pt-vs-42
+- `17:23` agent deployed: explore / B - synthesise the whole page-count history: 43 distinct approaches, what is proven 
+- `17:25` attempt 172 on 00_page_count -> reverted (0/4 moved)
+- `17:25` attempt 173 on 00_page_count -> reverted (0/4 moved)
 
 ## Where the rest of the state lives
 

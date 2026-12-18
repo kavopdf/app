@@ -383,10 +383,6 @@
  "notes": [
   {
    "at": "14:33",
-   "text": "attempt 122 on 00_page_count -> reverted"
-  },
-  {
-   "at": "14:33",
    "text": "attempt 123 on 00_page_count -> reverted"
   },
   {
@@ -620,6 +616,10 @@
   {
    "at": "17:25",
    "text": "attempt 172 on 00_page_count -> reverted (0/4 moved)"
+  },
+  {
+   "at": "17:25",
+   "text": "attempt 173 on 00_page_count -> reverted (0/4 moved)"
   }
  ],
  "plan": "",
