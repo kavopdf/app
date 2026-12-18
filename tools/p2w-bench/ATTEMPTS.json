@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 146,
+  "attempts": 147,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 19:07",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the paid residue, scoped by the page's own ink room - Google refusals 7 -> 6"
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "ATTEMPT 128 (17DEC fixer), LANDED bdb3ed145: THE PAID RESIDUE, SCOPED BY THE PAGE'S OWN INK ROOM. A rewritten page that owes table growth above the FOOTER_SHAVE_MIN_TW floor with nothing paid (autoUnp",
-    "total": 244
-   },
    {
     "arm": "the pinned-growth nudge: a page the rewrite did NOT rescue, whose overrun is unpaid table growth >= FOOTER_SHAVE_MIN_TW and a residue in (0,400] twips, pays that residue evenly from its own w:before gaps with shaveEvenly, in full or not at all (!autoRewrote scope)",
     "at": "2026-12-17 20:50",
@@ -261,14 +249,26 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx",
     "total": 4
+   },
+   {
+    "at": "2026-12-18 08:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with ",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T00:17Z",
   "last_engine": "edb810976",
   "last_moved": 0,
-  "last_moved_from": "proxy",
-  "last_total": 4,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -385,12 +385,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx.googleExtraTw, while Google lays a line box for every paragraph it imports. Charge added at the size of the line the box carries (new maxSzPt(inner)), not at the 1 pt paragraph mark. IT IS THE RIGHT CHARGE: -Dp2w.debugBudget=1 goes extra=4560 -> 12445, a gain of 7885 tw = the sub-agent's predicted 394.25 pt, and written+extra = 20892 > 16836 so the per-page autoPage rewrite fires instead of being abandoned. LibreOffice page count unchanged at 1. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 30.52, max_pt 39.84 -> 75.84. The rewrite pays for the page in ink, exactly as the 17 Dec and 18 Dec line-rule arms did. The charge is correct and the construct it unlocks is the defect.",
+  "reason": "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with before=0, line=1 exact and a sz=2 paragraph mark, and adds nothing to ctx.googleExtraTw, so the page test is blind to it. First I measured what Google actually charges, with three purpose-built probes through Drive (upload -> Google Doc -> PDF export -> PyMuPDF), tools/p2w-bench/pgfloor.py: a paragraph whose run is 1 pt advances 2.587 pt, one whose run is 10.5 pt advances 12.163 pt, and before=159 tw (7.95 pt) adds to it exactly - Google's box is 1.158 em of the RUN size, with no floor. (The engine's own googleLineExcessTw uses 1.18 em with a hard 4 pt floor, so it OVER-charges below 3.4 pt and under-charges body text by 0.37 pt a line.) eq-matrix-05's 57 top-level paragraphs are 35 box wrappers + 22 flowed lines; the model billed 8447 tw of flow and 4560 tw of extra against a 16836 budget while Google lays those same paragraphs over 1063 pt of text. So the arm charged the wrapper at 1.158 em of its own text size (243 tw at 10.5 pt) instead of at 1f (79 tw, the arm refuted on 18 Dec as A98). BUILT AND MEASURED, ledger: eq-matrix-05 extra 4560 -> 12445 (written+extra+pinned 24796 against 16836); 041122 page 9 extra 79 -> 4977; Prakashan page 1 extra 0 -> 1860. GOOGLE, four Drive round trips on the built docx (upload -> copy as Google Doc -> export PDF -> delete): 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY REFUSAL WENT THE WRONG WAY OR STOOD. WHY: the arm does what the charge arms have always done - it pushes the page over the budget, the page is rewritten in the auto construct, and on these documents the auto construct is TALLER than the exact one (ledger: AUTOPAGE exact=16778 google=20649 auto=26760), so a page that was one sheet over becomes three. That is the mechanism behind the 182-document cost of the autoBox arm and it means no arm that raises the charge can clear a refusal while the rewrite it triggers lengthens the page. REVERTED, engine restored to HEAD.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -506,7 +507,8 @@
    "ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight - hPt] when rotDeg==0 and hPt < pageHeight, behind p2w.clampBottom=1. Built (engine 0d6792fa7257bb4e), corpus converted 244 in 1.6 min: ZERO of 244 document.xml change, so the arm is a NO-OP on the whole corpus and no render can move a page count. WHY: the only shapes in the corpus that run past the bottom edge are 041122's two page-covering rectangles at y=0 h=842.1 pt on an 841.89 pt sheet, and they are TALLER than the sheet, so the hPt < pageHeight guard - the only clamp that means anything, since a box taller than the page cannot be fitted onto it - excludes exactly the two shapes the arm was proposed for. Prakashan carries none; the corpus has no third case. This closes the 'paper-edge clamp' lead that FINDINGS/18DEC and the 18 Dec census named as the top untried arm: it is not untried now, and it has no subject. Engine reverted, corpus reconverted at HEAD d68eac4fcd2fedff, 0 of 244 differing from the recorded stamp.",
    "ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the full line it lays under exact. Built and converted all four Google refusals. LibreOffice page counts: 041122 9 -> 14, Fillable 9 -> 14, Prakashan 10 -> 12, eq-matrix-05 1 -> 1. REFUTED by a one-paragraph probe: LO will not lay a proportional line below HALF its natural height - w:line of 6, 12, 24, 48 and 120 twips all advance the same 5.70 pt at 10 pt text, only 240 (100 percent) advances the natural 11.80. The two renderers' floors are incompatible; no construct carries a sub-half-line pitch in both.",
    "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural in LibreOffice and before+r*size in Google, which are the same number; every tighter paragraph keeps its exact construct. Built, converted all four refusals. LibreOffice page counts UNCHANGED (9/9/10/1) - the gate works. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 32.39, Prakashan 68.53 -> 68.95, the other two unchanged. WHY: advance and baseline cannot both be matched with one attribute. Under exact the baseline sits at before + 0.8*line; under auto at before' + ascent. Matching the advance leaves (ascent - 0.8*box) ~ 0.22 em ~ 2.3 pt of vertical shift on every converted paragraph. That is the -2.27 pt the 17 Dec arm measured, and it is structural, not a bad constant.",
-   "ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx.googleExtraTw, while Google lays a line box for every paragraph it imports. Charge added at the size of the line the box carries (new maxSzPt(inner)), not at the 1 pt paragraph mark. IT IS THE RIGHT CHARGE: -Dp2w.debugBudget=1 goes extra=4560 -> 12445, a gain of 7885 tw = the sub-agent's predicted 394.25 pt, and written+extra = 20892 > 16836 so the per-page autoPage rewrite fires instead of being abandoned. LibreOffice page count unchanged at 1. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 30.52, max_pt 39.84 -> 75.84. The rewrite pays for the page in ink, exactly as the 17 Dec and 18 Dec line-rule arms did. The charge is correct and the construct it unlocks is the defect."
+   "ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx.googleExtraTw, while Google lays a line box for every paragraph it imports. Charge added at the size of the line the box carries (new maxSzPt(inner)), not at the 1 pt paragraph mark. IT IS THE RIGHT CHARGE: -Dp2w.debugBudget=1 goes extra=4560 -> 12445, a gain of 7885 tw = the sub-agent's predicted 394.25 pt, and written+extra = 20892 > 16836 so the per-page autoPage rewrite fires instead of being abandoned. LibreOffice page count unchanged at 1. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 30.52, max_pt 39.84 -> 75.84. The rewrite pays for the page in ink, exactly as the 17 Dec and 18 Dec line-rule arms did. The charge is correct and the construct it unlocks is the defect.",
+   "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with before=0, line=1 exact and a sz=2 paragraph mark, and adds nothing to ctx.googleExtraTw, so the page test is blind to it. First I measured what Google actually charges, with three purpose-built probes through Drive (upload -> Google Doc -> PDF export -> PyMuPDF), tools/p2w-bench/pgfloor.py: a paragraph whose run is 1 pt advances 2.587 pt, one whose run is 10.5 pt advances 12.163 pt, and before=159 tw (7.95 pt) adds to it exactly - Google's box is 1.158 em of the RUN size, with no floor. (The engine's own googleLineExcessTw uses 1.18 em with a hard 4 pt floor, so it OVER-charges below 3.4 pt and under-charges body text by 0.37 pt a line.) eq-matrix-05's 57 top-level paragraphs are 35 box wrappers + 22 flowed lines; the model billed 8447 tw of flow and 4560 tw of extra against a 16836 budget while Google lays those same paragraphs over 1063 pt of text. So the arm charged the wrapper at 1.158 em of its own text size (243 tw at 10.5 pt) instead of at 1f (79 tw, the arm refuted on 18 Dec as A98). BUILT AND MEASURED, ledger: eq-matrix-05 extra 4560 -> 12445 (written+extra+pinned 24796 against 16836); 041122 page 9 extra 79 -> 4977; Prakashan page 1 extra 0 -> 1860. GOOGLE, four Drive round trips on the built docx (upload -> copy as Google Doc -> export PDF -> delete): 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY REFUSAL WENT THE WRONG WAY OR STOOD. WHY: the arm does what the charge arms have always done - it pushes the page over the budget, the page is rewritten in the auto construct, and on these documents the auto construct is TALLER than the exact one (ledger: AUTOPAGE exact=16778 google=20649 auto=26760), so a page that was one sheet over becomes three. That is the mechanism behind the 182-document cost of the autoBox arm and it means no arm that raises the charge can clear a refusal while the rewrite it triggers lengthens the page. REVERTED, engine restored to HEAD."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

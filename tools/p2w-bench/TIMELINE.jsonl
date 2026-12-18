@@ -27862,3 +27862,8 @@
 {"t": 1797560914.989195, "ist": "07:58:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797560921.0243554, "ist": "07:58:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797561575.4652839, "ist": "08:09:35", "ev": "beat", "d": "Stage A: reading the fit ledger, measuring which corpus pages the model flags as over"}
+{"t": 1797562014.91459, "ist": "08:16:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797562019.9684165, "ist": "08:16:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797562022.7522223, "ist": "08:17:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797562022.7963266, "ist": "08:17:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797562026.4229748, "ist": "08:17:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
