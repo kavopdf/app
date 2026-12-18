@@ -28706,3 +28706,8 @@
 {"t": 1797575725.1658783, "ist": "12:05:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797575728.840986, "ist": "12:05:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797575732.4143252, "ist": "12:05:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575742.3193288, "ist": "12:05:42", "ev": "attempt", "d": "page-count:eq-matrix-05 -> reverted"}
+{"t": 1797575742.339982, "ist": "12:05:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797575742.3602905, "ist": "12:05:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575746.0116255, "ist": "12:05:46", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797575756.4229827, "ist": "12:05:56", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: eq-matrix-05 auto arm refuted (clears 2->1 but 300_prescription_rx 1->2, new refusal); tree reverted to 4c4ab534, google 4 refused"}
