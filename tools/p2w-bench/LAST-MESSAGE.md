@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 19:21 → running IST · 43 min**
+**18 Dec 2026 · slot 19:21 → 20:06 IST · 45 min**
 
 ## The stage, and the two numbers that decide it
 
@@ -21,13 +21,57 @@ Google refusals are `041122-Account_Opening_Form` (12 pages for 9),
 one patch (same-baseline fragments, `eq-matrix-05` 2 -> 1) and left the Google leg of the other 19
 documents it touched unmeasured; that debt is open and is named under "what remains".
 
-**Patches in hand:** one commit, `bc80d4973` — `tools/p2w-bench/pgcharge.py` (the measurement),
+**Patches in hand:** `bc80d4973` — `tools/p2w-bench/pgcharge.py` (the measurement),
 `fold-zeroparas.py` (committed, NOT wired into `corpus-convert.py`: arm 3 cost a document a sheet),
-the finding, and four attempt records. **Nothing landed on the engine** — `DocxWriter.java` is at
-HEAD. `regress.py --check` PASS, `regress-txt-gate.sh` PASS.
+the finding, and four attempt records. `f33338808` — both agents' findings. **Nothing landed on the
+engine** — `DocxWriter.java` is at HEAD. `regress.py --check` PASS, `regress-txt-gate.sh` PASS.
 
 **Rows closed: 0.** `[page-count]` taken four times, now 180 attempts. Pending untouched at 203;
 Stage A forbids taking it.
+
+## The charge, measured — the number this repo had been guessing at
+
+`pgfloor.py`'s own docstring: *"the per-paragraph charge Google actually applies is the single
+unknown behind every page-count arm in this repo, and nothing has measured it directly."*
+`pgcharge.py`, written this run, measures it in one Drive round trip a probe: N identical
+paragraphs, then one `MARK` paragraph, and the MARK's own y is N x the charge.
+
+| probe | N=0 | N=100 | N=300 | charge |
+|:--|--:|--:|--:|--:|
+| empty paragraph, hairline `w:line`, nothing inside | 9.71 | 284.37 | 833.68 | **2.7466 pt** |
+| the engine's own carrier (one anchored drawing) | 9.71 | 284.37 | 833.68 | **2.7466 pt** |
+| 1 pt text run, hairline `w:line` | 9.71 | 284.37 | 833.68 | **2.7466 pt** |
+
+By run size: 1 / 4 / 6 / 10 / 20 pt -> 2.7466 / 4.8828 / 7.3242 / 12.2070 / 24.4141 pt. A 1 pt run
+with `w:before` = 5 pt -> 7.7466 = 5 + 2.7466, so `w:before` adds on top.
+
+**Google advances `w:before + 1.2207 x size`, floored at a 2.25 pt run, and ignores `w:line`
+completely.** LibreOffice advances `w:before + w:line`. The engine writes `before = pitch - hairline`
+and `line = 1 tw`, so every line is 2.7466 pt too tall in Google — 552 paragraphs on `041122` alone,
+1 516 pt of growth on an 842 pt sheet.
+
+## Attempts — four, all on `[page-count]`, all measured through Drive, all reverted
+
+| # | arm | 041122 | twin | Prakashan | verdict |
+|--:|:--|--:|--:|--:|:--|
+| — | HEAD control (`armA-18dec-relay`, suffix `relayA1`) | 12 | 12 | 11 | reproduces the store |
+| 1 | `sz=2` on the 172 paragraph marks that state no size | 12 | 12 | 11 | **no effect** — Google's laid height 9262.0 pt both sides |
+| 2 | `-Dp2w.lineRule=auto` | 12 | — | — | **no effect** against a no-flag control also at 12 |
+| 3 | delete the 378 paragraphs that declare 0.05 pt and draw nothing | 12 | 12 | **12** | neutral on two, **one sheet worse** on Prakashan |
+| 4 | write the measured charge into `w:line` (`chargeinline`) | 12 | 12 | 11 | no page moved; pages 7-10 got **taller** |
+
+Arm 3 broke `Prakashan` because its last page ends at 818.9 of 842.0 pt: 27 pt off the pages above it
+moved a `cantSplit` row across a boundary. Arm 4 is right in the body and wrong inside a `w:tc`,
+where the row's own `w:trHeight` governs — 55 tw of `w:line` replaced 1 tw and every
+`hRule="atLeast"` row grew by it (pages 7-10 of the pair: `686.6 -> 839.3`, `434.4 -> 696.0`).
+**Body-only scoping is the untested remainder and the next run's first job.**
+
+## What remains
+
+1. Arm 4 scoped to body flow lines only — the one arm whose mechanism is measured and whose
+   LibreOffice output is identical by construction.
+2. `Prakashan` is 23 pt from fitting — the cheapest of the three, and the one this run broke.
+3. The `:50` run's debt: the Google 42-check leg of the 19 documents its merge touched.
 
 
 
@@ -50,7 +94,7 @@ Stage A forbids taking it.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (267 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (267 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -106,38 +150,6 @@ Stage A forbids taking it.
 > trip, and four refutations with numbers attached - so that the next arm can be built on 2.7466 pt
 > instead of on a guess at it.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
-> not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
-> a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
-> change today and moved every line of that document 63 pt further from where the page drew it. The
-> engine was not touched, and the count is still 4.
->
-> **The four refusals, in one table, each with a displacement number** — all four re-rendered through
-> Drive this run on the tree's own bytes, exports kept:
->
-> | document | source | render | matched | missing | mean\|dy\| | median | on-extra-page |
-> |:--|--:|--:|--:|--:|--:|--:|--:|
-> | eq-matrix-05 | 1 page | 2 | 31 of 75 | 44 | 196.33 pt | 160.44 | 16 |
-> | 041122-Account_Opening_Form | 9 | 12 | 920 of 1255 | 335 | 146.54 pt | 114.01 | 109 |
-> | Account_Opening_Form_Fillable_filled | 9 | 12 | 922 of 1269 | 347 | 139.90 pt | 101.61 | 109 |
-> | Prakashan_Print_Fidelity_Handbook | 10 | 11 | 509 of 834 | 325 | 85.84 pt | 31.19 | 47 |
->
-> Any arm on these must beat that `mean|dy|` and must not raise `missing`. **Prakashan is the closest
-> and the most informative:** its per-page ink bottoms in the render are 693.5, 269.4, 308.6, 499.8,
-> 774.8, 172.1, 832.7, 817.3, 101.8, 692.2, 835.0 against a source that fills every page to 828.2 —
-> **2 597 pt of dead space across the document** for one page of overflow. That is a block that will
-> not split, not a line-box deficit, and it is where the next run should go.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -151,18 +163,21 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Account form page count` | Explore | 20:06 | - | not recorded |
+| `Prakashan page count` | Explore | 20:06 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:21 → running · 43 min |
+| Slot window | 19:21 → 20:06 · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
+| Tool beats | 42 |
 | Longest silence | **31.1 min** — from 19:33:05, after `relay: verifying two page-count hypotheses in DocxWriter` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **40 min of 42 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **42 min of 45 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -170,8 +185,8 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

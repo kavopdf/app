@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 19:21 → running IST · 43 min**
+**18 Dec 2026 · slot 19:21 → 20:06 IST · 45 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (267 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (267 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -81,38 +81,6 @@
 > trip, and four refutations with numbers attached - so that the next arm can be built on 2.7466 pt
 > instead of on a guess at it.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
-> not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
-> a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
-> change today and moved every line of that document 63 pt further from where the page drew it. The
-> engine was not touched, and the count is still 4.
->
-> **The four refusals, in one table, each with a displacement number** — all four re-rendered through
-> Drive this run on the tree's own bytes, exports kept:
->
-> | document | source | render | matched | missing | mean\|dy\| | median | on-extra-page |
-> |:--|--:|--:|--:|--:|--:|--:|--:|
-> | eq-matrix-05 | 1 page | 2 | 31 of 75 | 44 | 196.33 pt | 160.44 | 16 |
-> | 041122-Account_Opening_Form | 9 | 12 | 920 of 1255 | 335 | 146.54 pt | 114.01 | 109 |
-> | Account_Opening_Form_Fillable_filled | 9 | 12 | 922 of 1269 | 347 | 139.90 pt | 101.61 | 109 |
-> | Prakashan_Print_Fidelity_Handbook | 10 | 11 | 509 of 834 | 325 | 85.84 pt | 31.19 | 47 |
->
-> Any arm on these must beat that `mean|dy|` and must not raise `missing`. **Prakashan is the closest
-> and the most informative:** its per-page ink bottoms in the render are 693.5, 269.4, 308.6, 499.8,
-> 774.8, 172.1, 832.7, 817.3, 101.8, 692.2, 835.0 against a source that fills every page to 828.2 —
-> **2 597 pt of dead space across the document** for one page of overflow. That is a block that will
-> not split, not a line-box deficit, and it is where the next run should go.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -126,18 +94,21 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Account form page count` | Explore | 20:06 | - | not recorded |
+| `Prakashan page count` | Explore | 20:06 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:21 → running · 43 min |
+| Slot window | 19:21 → 20:06 · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
+| Tool beats | 42 |
 | Longest silence | **31.1 min** — from 19:33:05, after `relay: verifying two page-count hypotheses in DocxWriter` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **40 min of 42 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **42 min of 45 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -145,8 +116,8 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
