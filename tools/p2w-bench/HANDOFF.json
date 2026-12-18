@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "00_pB-01",
-   "class": "00_page_count",
-   "angle": "B",
-   "question": "prove the measurement path: single-doc Google page count, single-doc engine convert, what is missing",
-   "expected": "05:28",
-   "deployed": "06:18",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-18T06:18"
-  },
-  {
-   "id": "eq-mA-01",
-   "class": "eq-matrix-05",
-   "angle": "A",
-   "question": "which element adds the second Google sheet: the hairline paragraph construct and the anchored carrier",
-   "expected": "07:02",
-   "deployed": "07:29",
-   "status": "landed",
-   "finding": "FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md",
-   "deployed_at": "2026-12-18T07:29",
-   "landed_at": "2026-12-18T07:30"
-  },
-  {
    "id": "googB-01",
    "class": "google-excess",
    "angle": "B",
@@ -268,15 +245,32 @@
    "finding": "FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md",
    "deployed_at": "2026-12-19T01:49",
    "landed_at": "2026-12-19T01:49"
+  },
+  {
+   "id": "textpagerow-size-01-01",
+   "class": "text-matrix-size",
+   "angle": "pagerow-size-01",
+   "question": "which expression produces Glyph.size, and what a getYScale patch does to the corpus",
+   "expected": "02:35",
+   "deployed": "03:19",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-19T03:19"
+  },
+  {
+   "id": "colupagestructure-census-02-01",
+   "class": "column-geometry",
+   "angle": "pagestructure-census-02",
+   "question": "where the surplus sheets of 041122 go, and an arm that removes the row staircase faithfully",
+   "expected": "03:20",
+   "deployed": "03:19",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-19T03:19"
   }
  ],
  "context": "Engine 4c4ab5349244b4f2; tree and store agree; 244 of 244 measured on it. Google 13 of 244 clean, LibreOffice 68 of 241 clean. Three page-count refusals. Two new tools carry the arms and their measurements: rowbucket.py (blanket, best measured: 12->11 on both forms) and rowbucket-page.py (scoped, refuted as a scope). A bare ConvertAll does NOT reproduce the store's artifact - the corpus path runs _merge_carriers and _merge_baselines post-write; build arms from corpus-slice.py --only, never from ConvertAll.",
  "history": [
-  {
-   "at": "06:22",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "07:33",
    "how": "released",
@@ -371,6 +365,11 @@
    "at": "01:50",
    "how": "released",
    "plan": ""
+  },
+  {
+   "at": "03:22",
+   "how": "released",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -381,29 +380,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN (relay 21:15, all with controls in one Drive pass, gpage-local.py on released bytes): (1) the BREAK-RUN CHARGE is REFUTED - giving a page-break paragraph's run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide) moves nothing: Google 12/12/11 unchanged, LibreOffice 9/9/10 unchanged. Google bills a break-only paragraph at its PARAGRAPH MARK. Do not spend a slot on the breaks. (2) THE ANCHOR CHARGE on top of it takes both forms 12 -> 11 reproducibly, and the census of that export answers the blank-sheet question: page 9 holds everything at 843.9 pt of an 842.0 pt sheet (2.0 pt OVER), the break paragraph is stranded on p10, the break pushes the panel to p11 and p10 is left empty. So the blank sheet is a 1.9-2.0 pt OVERFLOW, not a freed page - there is no freed page. A construct that takes ~2 pt off that page collapses it. NOT LANDED: it buys 11 and never 9, and it costs 8 documents one check each (59_shape_anchor x5, 46_text_crossing_rule, 44_header_footer, 25_invisible_text), which regress.py --check refuses. Do not re-derive it. (3) FONT FAMILY NAMES ARE NOT THE WRAP COUNT - every w:rFonts names a hyphenated family (Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu); de-hyphenating every name makes Prakashan WORSE, 11 -> 13, and leaves 041122 at 12. Google resolves those names. (4) MEASURED BY SUB-AGENT B, and it corrects the previous run's reading: nine explicit page breaks lock Prakashan at 10 pages, and a variant that removes 212 pt still renders 10 in LibreOffice - so shrinking Prakashan CANNOT push LO under 10; the cost of shrinking is CONTENT, not pagination. Its hRule=exact row arm passes the page test (>=155.8 pt off Google, need 95) and is disqualified because on Google it clamps away ~155 pt of Nastaliq and Arabic cards - a hidden overflow, not a fit. NEXT ARM on the two forms: a construct that shaves a page whose laid height misses the sheet, scoped on the RENDERER-MEASURED height, not ctx.budgetTw - the writer's own budget has been the wrong number at every attempt on this document. NEXT ARM on Prakashan: the 6801 twips of Google line-box excess is >=307 pt of WRAP COUNT, which no height construct can see; the font-name route is refuted, so the remaining untested term is the table's cell width / text-extent arithmetic.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 202 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN (relay 21:15, all with controls in one Drive pass, gpage-local.py on released bytes): (1) the BREAK-RUN CHARGE is REFUTED - giving a page-break paragraph's run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide) moves nothing: Google 12/12/11 unchanged, LibreOffice 9/9/10 unchanged. Google bills a break-only paragraph at its PARAGRAPH MARK. Do not spend a slot on the breaks. (2) THE ANCHOR CHARGE on top of it takes both forms 12 -> 11 reproducibly, and the census of that export answers the blank-sheet question: page 9 holds everything at 843.9 pt of an 842.0 pt sheet (2.0 pt OVER), the break paragraph is stranded on p10, the break pushes the panel to p11 and p10 is left empty. So the blank sheet is a 1.9-2.0 pt OVERFLOW, not a freed page - there is no freed page. A construct that takes ~2 pt off that page collapses it. NOT LANDED: it buys 11 and never 9, and it costs 8 documents one check each (59_shape_anchor x5, 46_text_crossing_rule, 44_header_footer, 25_invisible_text), which regress.py --check refuses. Do not re-derive it. (3) FONT FAMILY NAMES ARE NOT THE WRAP COUNT - every w:rFonts names a hyphenated family (Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu); de-hyphenating every name makes Prakashan WORSE, 11 -> 13, and leaves 041122 at 12. Google resolves those names. (4) MEASURED BY SUB-AGENT B, and it corrects the previous run's reading: nine explicit page breaks lock Prakashan at 10 pages, and a variant that removes 212 pt still renders 10 in LibreOffice - so shrinking Prakashan CANNOT push LO under 10; the cost of shrinking is CONTENT, not pagination. Its hRule=exact row arm passes the page test (>=155.8 pt off Google, need 95) and is disqualified because on Google it clamps away ~155 pt of Nastaliq and Arabic cards - a hidden overflow, not a fit. NEXT ARM on the two forms: a construct that shaves a page whose laid height misses the sheet, scoped on the RENDERER-MEASURED height, not ctx.budgetTw - the writer's own budget has been the wrong number at every attempt on this document. NEXT ARM on Prakashan: the 6801 twips of Google line-box excess is >=307 pt of WRAP COUNT, which no height construct can see; the font-name route is refuted, so the remaining untested term is the table's cell width / text-extent arithmetic.",
  "next_class": "",
  "notes": [
-  {
-   "at": "08:19",
-   "text": "agent deployed: 00_page_count / B - independent verification that the four source page counts are 9/9/10/1 and that "
-  },
-  {
-   "at": "08:24",
-   "text": "attempt 148 on 00_page_count -> reverted (0/244 moved)"
-  },
-  {
-   "at": "08:28",
-   "text": "attempt 149 on 00_page_count -> reverted (0/244 moved)"
-  },
-  {
-   "at": "09:38",
-   "text": "attempt 150 on 00_page_count -> reverted"
-  },
-  {
-   "at": "09:43",
-   "text": "attempt 151 on 00_page_count -> reverted"
-  },
   {
    "at": "09:43",
    "text": "attempt 152 on 00_page_count -> reverted"
@@ -621,14 +600,34 @@
    "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"
   },
   {
-   "at": "04:05",
-   "text": "attempt 24 on page-count:041122-Account_Opening_Form -> reverted (0/244 moved)"
+   "at": "03:19",
+   "text": "agent deployed: text-matrix-size / pagerow-size-01 - which expression produces Glyph.size, and what a getYScale patch does to the cor"
+  },
+  {
+   "at": "03:19",
+   "text": "agent deployed: column-geometry / pagestructure-census-02 - where the surplus sheets of 041122 go, and an arm that removes the row staircase"
+  },
+  {
+   "at": "03:21",
+   "text": "attempt 190 on 00_page_count -> reverted"
+  },
+  {
+   "at": "03:21",
+   "text": "attempt 191 on 00_page_count -> reverted"
+  },
+  {
+   "at": "03:22",
+   "text": "attempt 192 on 00_page_count -> reverted"
+  },
+  {
+   "at": "03:22",
+   "text": "attempt 193 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
  "run": {
-  "started": "03:16",
-  "ended": null,
-  "ended_how": null
+  "started": "02:29",
+  "ended": "03:22",
+  "ended_how": "released"
  }
 }

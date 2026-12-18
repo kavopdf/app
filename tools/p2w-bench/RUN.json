@@ -1,13 +1,16 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "page-count:041122-Account_Opening_Form",
+ "agents": [
+  "text-matrix size fix",
+  "row-inflation arm"
+ ],
+ "attempts": 6,
+ "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "03:22",
+ "ended_ts": 1797630769.0526142,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "03:16",
- "started_ts": 1797630399.7551377
+ "started": "02:00",
+ "started_ts": 1797625809.7313836
 }
