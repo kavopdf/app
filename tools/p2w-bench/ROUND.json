@@ -7,8 +7,8 @@
     "agents": [],
     "agents_for_claim": 1797625809.7313836
   },
-  "fixer_doing": "hypothesis: Google ignores w:line=1 exact and lays one box per paragraph at the TableText style size; testing",
-  "fixer_doing_since": 1797626756.1127698,
+  "fixer_doing": "landing the cache-vs-build control fix: 0/3 -> 3/3, negative control catches an altered doc",
+  "fixer_doing_since": 1797627086.1281054,
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797624263.0425887,
   "fixer_started": 0,
