@@ -28711,3 +28711,17 @@
 {"t": 1797575742.3602905, "ist": "12:05:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797575746.0116255, "ist": "12:05:46", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797575756.4229827, "ist": "12:05:56", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: eq-matrix-05 auto arm refuted (clears 2->1 but 300_prescription_rx 1->2, new refusal); tree reverted to 4c4ab534, google 4 refused"}
+{"t": 1797575630.8763814, "ist": "12:03:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575634.5315292, "ist": "12:03:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575714.576108, "ist": "12:05:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575726.8343015, "ist": "12:05:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575726.8681731, "ist": "12:05:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575739.0736752, "ist": "12:05:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575767.8591535, "ist": "12:06:07", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575780.1098523, "ist": "12:06:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575780.1433067, "ist": "12:06:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575792.3783658, "ist": "12:06:32", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575795.4407675, "ist": "12:06:35", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575807.6625152, "ist": "12:06:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575807.6943212, "ist": "12:06:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797575819.8814507, "ist": "12:06:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
