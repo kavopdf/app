@@ -27978,3 +27978,11 @@
 {"t": 1797562844.779216, "ist": "08:30:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797562847.6532402, "ist": "08:30:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797562853.2207422, "ist": "08:30:53", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797564286.4244094, "ist": "08:54:46", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797564286.4356623, "ist": "08:54:46", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 12 min, last heartbeat"}
+{"t": 1797564286.46219, "ist": "08:54:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797564286.4844818, "ist": "08:54:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797564293.3837783, "ist": "08:54:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797564296.9314308, "ist": "08:54:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797564300.3761384, "ist": "08:55:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797564440.125271, "ist": "08:57:20", "ev": "beat", "d": "Stage A: corpus built on d68eac4f, Google 4 refused / LO 0, reading findings before attempt"}
