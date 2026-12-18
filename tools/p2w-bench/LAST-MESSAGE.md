@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 20:14 → running IST · 32 min**
+**18 Dec 2026 · slot 20:14 → running IST · 39 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 1 engine over the 32 row(s) that are not this tree's document vs 212 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (268 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 32 row(s) that are not this tree's document vs 212 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (268 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -45,10 +45,57 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage A, and the stage did not move: Google refused 3 of 244, LibreOffice refused 0 of 244, and all
+> three constructs measured today either buy nothing or buy something that cannot be separated from
+> what it costs.
+>
+> **One bucket (0.75 pt) off every ruled row that still covers its cell takes the two forms from 12
+> pages to 11**, measured against a control released and rendered in the same Drive pass that
+> reproduced the store at 12 / 12 / 11. LibreOffice page counts do not move (9 / 9). So 59 pt of the
+> deficit is accumulated row bucket - and the census of the two renders this run had already paid for
+> refutes my own first reading of what is left. gpage.py keeps the PDF it exports, so the surplus
+> sheets identify themselves: control, 12 pages, p10 is row 33, p11 is declared page 9's text plus 665
+> anchors, p12 is the last carrier's 15; bucket arm, 11 pages, p9 is declared page 8 whole including
+> row 33, **p10 is a BLANK SHEET - 0 words, 0 characters, 0 images** - and p11 carries declared page
+> 9's text and **all 680 anchors on one sheet**. The anchor layer does not split because of a
+> per-anchor charge; the bucket puts all 680 together. What the bucket bought back, a blank sheet took.
+> 041122 is 11 pages of which 9 are real, and the next defect is that empty sheet, not the shape
+> layer.
+>
+> **The bucket cannot be scoped, and that is arithmetic rather than another render.** The gain is
+> cumulative: the blanket arm lowers 79 of 88 rows across every page and buys a page; the page-scoped
+> arm lowers the 15 eligible rows of the one page that overflows and buys nothing - and at full dose
+> on that page the output is byte-identical, because there are only 15 eligible rows there. A scope
+> that touches every page is the blanket arm, which moves LibreOffice ink 0.75 pt a row, past the
+> 5 pt tolerance from about row 8 down; that is what `ROW_RUNG_MAX_ROWS = 10` exists for, and it is
+> why the blanket form is not landed.
+>
+> **The body-scoped line charge is refuted structurally.** It is the one construct in the family that
+> cannot move the LibreOffice baseline (it writes the charge into `w:line` and takes it out of
+> `w:before`, so `before + line` is unchanged), which is exactly why it was worth the round trip. It
+> cannot reach these pages because the paragraphs that cost them declare `w:before = 0`: a carrier
+> declares `before=0, line=1` and Google lays 2.7466 pt on it, so there is nothing to pay the charge
+> out of and the guard skips it. Only 14, 15 and 30 paragraphs per document were eligible, and no page
+> moved.
+>
+> **One instrument fact worth more than the three attempts.** A bare `ConvertAll` does not produce the
+> document the store measured. The corpus path runs `_merge_carriers` and `_merge_baselines` as
+> post-write passes, and the difference is 37 190 bytes of `document.xml` on `041122` (4 026 209
+> against 3 989 019) starting exactly where the engine emits one carrier paragraph per anchored
+> drawing instead of folding them. Both arms today were built from the corpus path's own bytes, which
+> is why the control reproduced the store to the page. Any run that builds an arm with `ConvertAll` by
+> hand is measuring a document nobody has ever rendered.
+>
+> **What remains.** Three refusals, unchanged in count. Two of them are one page closer, and their
+> surplus is one blank sheet plus one page the bucket did not free; `Prakashan_Print_Fidelity_Handbook` (11 for 10) has no
+> measured lever at all - its extra sheet is body flow and the body charge does not move it. The three
+> tools stay in the tree with the measurements that justify them, and the family is closed with the
+> arithmetic that closes it so the next run does not spend a slot re-deriving it.
 
 ### The run before this one said
 
+>
+>
 > The number every page-count arm in this repo rests on had never been measured, and this run
 > measured it: Google advances w:before + 1.2207 x size, floored at a 2.25 pt run, and ignores
 > w:line completely. That is 2.7466 pt a paragraph on this engine's own 1 pt carrier, on an empty
@@ -81,6 +128,8 @@
 > trip, and four refutations with numbers attached - so that the next arm can be built on 2.7466 pt
 > instead of on a guess at it.
 
+Accounts share 19% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -94,13 +143,16 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Overflow model audit` | Explore | 20:53 | - | not recorded |
+| `Finding audit and probe plan` | Explore | 20:53 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:14 → running · 32 min |
+| Slot window | 20:14 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 56 |
 | Longest silence | **12.2 min** — from 20:15:17, after `pending.py: reading the pending gate` |
