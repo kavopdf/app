@@ -1,10 +1,8 @@
 # P2W Google Verify - Run Report
 
-**18 Dec 2026 · 12:30 IST · stage classify**
+**18 Dec 2026 · 13:27 IST · stage classify**
 
 > 244 of 244 measured in Google (240 scored, 4 refused on page count). Google passes every check on 13 of the 240 scored; LibreOffice on 68 of the 240 pairs measured on the same engine.
-
-This run found the stage was classify, so it took no new Google measurement. The capability table had been built while part of the LibreOffice half still described an older engine, so that half was re-measured first and both columns now sit on the engine in the tree. The regenerated table is committed.
 
 | check set | |
 |:--|--:|
@@ -35,3 +33,15 @@ This run found the stage was classify, so it took no new Google measurement. The
 
 The first row is the class to take: `18\_displacement`, 214 documents in Google against 23 in LibreOffice.
 
+
+## What this run did
+
+Nothing to measure, and it says so rather than inventing work. The Google half was already complete at
+244 of 244, and the LibreOffice half is on the engine in the tree at 244 of 244 pairs, so
+`--lo-stale` had an empty work list and re-measured 0 of 0 stale documents.
+
+The capability table was regenerated with `gverify.py --matrix`. It came out identical to the committed
+copy, so there is no diff to commit and none was made.
+
+Stage is `classify`: the class table is older than the results. That row belongs to the classifier
+cron, not this one. Measuring is finished until the engine moves again.
