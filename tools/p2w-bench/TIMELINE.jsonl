@@ -28114,3 +28114,4 @@
 {"t": 1797566640.9288769, "ist": "09:34:00", "ev": "beat", "d": "p2w.py: scoring one-page-rotated-180-degrees (12 in this pass)"}
 {"t": 1797566724.0421364, "ist": "09:35:24", "ev": "beat", "d": "score-slice: scoring, 268 s in"}
 {"t": 1797566738.0551934, "ist": "09:35:38", "ev": "beat", "d": "score-slice: slice 1 starting, 11 to go"}
+{"t": 1797566745.0145502, "ist": "09:35:45", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (2 in this pass)"}

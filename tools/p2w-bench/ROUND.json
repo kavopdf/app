@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "score-slice: slice 1 starting, 11 to go",
-  "fixer_doing_since": 1797566738.0552924,
+  "fixer_doing": "p2w.py: scoring landscape-page-inside-portra (2 in this pass)",
+  "fixer_doing_since": 1797566745.014619,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797566738.0552926,
+  "fixer_last_beat": 1797566745.0146194,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
