@@ -1,41 +1,7 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 13:44 -> running IST · 25 min**
+**18 Dec 2026 · slot 13:44 → 14:11 IST · 27 min**
 
-> **The ledger rows below are `report.py`'s own output and they describe the slot as the 13:37
-> re-claim left it** (`RUN.json`: `started 13:44, attempts 0, agents []`). A second fixer run
-> claimed this slot at 13:37 while this run still held it, and its claim reset the ledger. This
-> run's own two attempts are recorded in `ATTEMPTS.json` (`886dce831`) and are listed further down
-> with their commits; nothing in this report is taken from the reset ledger.
-
-## Which stage, and the two numbers that decide it
-
-    python3 tools/p2w-bench/pagecount.py | tail -3
-      Google refused 4, LibreOffice refused 0, refused by both 0, Google-only 4
-
-    python3 tools/p2w-bench/gverify.py --report | head -3
-      243 verified | 13 pass every check offered | 226 fail at least one | 4 refused (page count)
-      current against the engine in the tree (1961659919132442): google 243 of 243, libreoffice 244 of 244
-
-**STAGE A.** Google refused 4, LibreOffice refused 0, both measured on the engine in the tree.
-No other row was taken.
-
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** of 243 |
-| Documents clean in LibreOffice | **67** of 243 |
-
-Both read off `gverify.py --matrix`, which now prints `measured on 1961659919132442 / tree now
-1961659919132442` - the two halves on one engine for the first time today..
-
-## The four refusals
-
-| document | source | Google | LibreOffice | was (Google) |
-|---|---:|---:|---:|---:|
-| 041122-Account_Opening_Form | 9 | 11 | 9 | 12 |
-| Account_Opening_Form_Fillable_filled | 9 | 11 | 9 | 12 |
-| Prakashan_Print_Fidelity_Handbook | 10 | 11 | 10 | 11 |
-| eq-matrix-05 | 1 | 2 | 1 | 2 |
 
 ## Clean count
 
@@ -76,6 +42,8 @@ Both read off `gverify.py --matrix`, which now prints `measured on 1961659919132
 
 ### The run before this one said
 
+>
+>
 > The refusal count did not move because the four remaining refusals are four different deficits, and
 > the one document this run worked needed 3 pages, not 1.
 >
@@ -137,12 +105,12 @@ Both read off `gverify.py --matrix`, which now prints `measured on 1961659919132
 
 | | |
 |:--|:--|
-| Slot window | 13:44 → running · 26 min |
+| Slot window | 13:44 → 14:11 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 32 |
 | Longest silence | **18.6 min** — from 13:51:07, after `corpus-slice: 88 of 88 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **22 min of 25 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **22 min of 26 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,7 +118,8 @@ Both read off `gverify.py --matrix`, which now prints `measured on 1961659919132
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **6 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| build - compiling the engine | **6 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -169,81 +138,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-## Patches in hand, and which landed
-
-**Landed - `7b38fcc0f`.** The drawing run now carries its own size. `DocxWriter.shapeRun()` wrote
-`<w:r><w:drawing>` with no `w:rPr`, so the run inherited Calibri 11 pt inside a paragraph that
-declares a 1.2 pt mark, and Google billed 13.44 pt for every carrier. 041122 carries 2,653 of
-them. Giving the run `sz=2` takes **both account forms from 12 Google pages to 11**, text
-word-for-word identical on all 244 documents, LibreOffice 9 -> 9 on both, `regress.py --check`
-PASS and the txt gate PASSED on the full corpus, both legs re-measured on engine 1961659919132442.
-
-**Measured and reverted - attempt 9.** A row-level version of the glyph rule ("a table row whose
-every glyph another table already writes is not written again") removed the record panel's second
-copy from Prakashan page 10 - 8 tokens, 8,865 tw of duplicated flow, 1 of 244 documents changed.
-**Google 11 pages, unchanged**, and the gate refused it: dropping four rows turned their separators
-into four stray full-width hairline anchors (`3,168,000 x 6,350` EMU). Reverted; the 40 lines are
-in the finding so the next run can re-apply them with a rule that keeps the separator in the table.
-
-## Rows closed
-
-**0.** Both attempts lowered page counts (12 -> 11 on two documents) and neither cleared a refusal:
-11 is still not 9. The refusal count is 4 before and after.
-
-## Attempts, and on which rows
-
-| # | row | outcome | moved | what the measurement said |
-|---:|---|---|---:|---|
-| 9 | `page-count:Prakashan_Print_Fidelity_Handbook` | reverted | 0/244 | the duplicated record panel is 8,865 tw and worth **0 pages** in Google; the gate refused 4 new hairline anchors |
-| 166 | `00_page_count` | **kept** | 2/244 | the drawing run's own size: 041122 and its twin 12 -> 11 Google pages, text identical on all 244 |
-
-## The two agents
-
-Both deployed, both read-only, both landed a finding.
-
-* **eq-matrix-05's second sheet.** The carrier paragraph is 13.44 pt per shape in Google against
-  1.2 pt declared - 440.6 pt on eq-matrix-05's 36 carriers. The general fix removes 455.6 pt of
-  that flow and **still leaves eq-matrix-05 at 2 pages**: the residue is the two tables' own line
-  boxes (Google 258 pt against 65.25 pt of `trHeight`). `300_prescription_rx` is byte-identical
-  under the arm, so that change provably cannot break it - the earlier `lineRule=auto` arm broke it
-  through a different construct. `FINDINGS/18DEC-EQ-MATRIX-SECOND-SHEET-agent.md`.
-* **041122's three surplus sheets.** Its Google sheets 10/11/12 are a table that broke one row too
-  early, the "Details of Related Person" panel, and a sheet with **no text at all** (one fill
-  drawing, 15 image strips). This agent built the arm that landed and measured it before I did:
-  12 -> 11 on both, text identical (7,109 words before and after), LibreOffice 9 -> 9. It ran out
-  of its own budget before writing its finding file; the numbers are in the landed finding and in
-  this report, and its scripts (`carriers.py`, `honest.py`, `flow.py`) came back with it.
-
-## What it costs, and it is not hidden
-
-The clean set is identical - the same 13 documents, none crossed the line either way. One check
-moved on documents that were already failing: **8 documents lose one check in Google** (5 of them
-`59_shape_anchor`), **7 gain one or two**; in LibreOffice 32 gain a check and 2 lose one. Every
-document and check is named in
-`FINDINGS/18DEC-THE-DRAWING-RUN-CARRIES-ITS-OWN-SIZE-041122-12-TO-11-18DEC-relay.md`.
-
-## What remains
-
-The tenth sheet of each account form is now **blank** - 0 words, one full-page fill drawing, the
-panel on sheet 11 - and a blank surplus sheet is a different construct from the uncharged carrier.
-That is the next arm on this pair. Prakashan needs 1 page and eq-matrix-05 needs 1, and every
-construct named for them so far has been refuted with a number.
-
-## The pipeline itself
-
-The slot was taken from a dead claim at 12:22 and the store is now true on both legs for the first
-time in four runs. **A second fixer run claimed the slot at 13:37 while this run still held it**
-(`11ff34ef1 claim: fixer takes the slot`), so this run does not release a slot it no longer holds -
-it stands down on that and says so here rather than pretending it owns it.
-
-## How long the run took
-
-Claimed at **12:22 IST**, this report written at **14:45 IST** - **143 minutes** of this run's
-own slot (the header above is `report.py`'s reading of the slot the 13:37 re-claim opened, not
-this run's window): about 25 for the
-two corpus builds and the row-ink arm's measurement, about 21 for the first agent, about 23 for the
-second, about 25 for the full-corpus Google re-measure (243 documents through `gcheck.py` in four
-chunks) and about 10 for the LibreOffice leg (231 documents through `gverify.py --lo-stale`), the
-rest the gates, the four rebases and the store.

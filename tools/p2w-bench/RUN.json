@@ -2,8 +2,8 @@
  "started_ts": 1797581650.540946,
  "started": "13:44",
  "window_for_claim": 1797581650.540946,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797583272.6796234,
+ "ended": "14:11",
  "attempts": 0,
  "kept": 0,
  "agents": [

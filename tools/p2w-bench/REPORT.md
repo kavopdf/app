@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 13:44 → running IST · 26 min**
+**18 Dec 2026 · slot 13:44 → 14:11 IST · 27 min**
 
 
 ## Clean count
@@ -45,6 +45,8 @@
 
 ### The run before this one said
 
+>
+>
 > The refusal count did not move because the four remaining refusals are four different deficits, and
 > the one document this run worked needed 3 pages, not 1.
 >
@@ -106,12 +108,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:44 → running · 26 min |
+| Slot window | 13:44 → 14:11 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 32 |
 | Longest silence | **18.6 min** — from 13:51:07, after `corpus-slice: 88 of 88 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **22 min of 25 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **22 min of 26 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,7 +121,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **6 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| build - compiling the engine | **6 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
