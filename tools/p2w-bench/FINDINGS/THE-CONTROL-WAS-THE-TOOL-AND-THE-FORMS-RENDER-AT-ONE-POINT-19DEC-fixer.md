@@ -131,3 +131,46 @@ fixer's loop (OWNERSHIP.md §4b).
 * **And the 1 pt text is a separate, larger job than the page count** - it is why these two
   documents cannot be "one page-count fix from clean". Fixing it changes the size the table model
   lays out, so it must be measured on the full corpus, Google and LibreOffice, not on a sample.
+
+---
+
+## 5. Arm L clears all three refusals and must NOT be landed
+
+Measured this run, on the bytes, one Drive name per arm (`arm-rowfloor-all3`, suffix `rowfloor3`):
+
+    HEAD bytes                             12 / 12 / 11
+    arm L: every w:trHeight -> val="1" hRule="atLeast", every w:before -> 0
+                                            9 /  9 / 10      <- the source counts exactly
+
+**Google refusals 3 -> 0.** And it is a false fix, which is why it is not landed.
+
+Arm L does not shave the row floor, it deletes the table geometry: `hRule="atLeast" val="1"`
+lets Google lay each of the 88 rows at its own 0.75 pt lattice point, so the tables collapse to
+a sliver at the top of the sheet. The page count then matches because the flow no longer fills
+twelve sheets - not because the content was laid out correctly.
+
+The 42 checks say so, on `041122` scored against its source for the first time (it has always been
+refused, so it has never carried a score):
+
+    041122-Account_Opening_Form   GOOGLE 26/47
+    fails: 04_chars_missing 05_chars_extra 10_font_sizes 14_filled_shapes 17_matched_runs
+           18_displacement 23_line_pitch 32_stroke_lines 34a_span_size_match 37_super_subscript
+           38_list_markers 42_justification_edges 43_within_10pt_x 44_header_footer
+           45_char_accuracy 47_margins 59_shape_anchor 60_text_column_right_edge
+           62_table_columns 65_table_span_down 66_table_cell_width
+
+and against the corpus it would be the worst document in it:
+
+    scored documents 241, median 40 passes of its denominator, mean 40.2
+    documents at or below 26 passes: 0 of 241
+
+So a page-count arm that reaches 9 by collapsing the tables buys the refusal at the price of the
+document. **Do not build a fourth variant of it.** What is needed is an arm that reaches 9 while
+the rows still carry their source heights - i.e. one that stops Google inflating each declared row
+by its 0.75 pt lattice step WITHOUT discarding the declaration, which is the opposite of arm L.
+
+### The bound this run establishes, in one line
+
+The two forms cannot be "one page-count fix from clean": their text layer renders at 1 pt (§2) and
+their table geometry, kept faithfully, does not fit nine sheets in Google. Both have to be fixed,
+and the second one cannot be fixed by throwing the geometry away.
