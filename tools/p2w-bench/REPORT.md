@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 23:57 → running IST · 21 min**
+**19 Dec 2026 · slot 23:57 → running IST · 24 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 8.9 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 9.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,7 @@
 |--:|:--|--:|:--|
 | 00:14 | **reverted** | 0/None | ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty par |
 | 00:14 | **reverted** | 0/None | ARM 2 (armC): the same 173 empty in-cell filler paragraphs, but each given a real run <w:r><w:rPr><w:sz w:val=2/><w:szCs w:val=2/></w:rPr><w:t xml:space=preserve> </w:t></w:r> instead of only a paragr |
+| 00:20 | **reverted** | 0/None | ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured t |
 
 ## Why nothing moved, in this run's own words
 
@@ -51,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > The arm was not wrong; the control was. I built same-baseline fragment grouping, converted the three
 > refusals, and measured Google twice under unique names - the arm at 14/14/19 and a control built from
 > the same tree with no arm at 14/14/19. A neutral arm cannot close a gap, so nothing moved.
@@ -65,7 +68,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 8.9 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 9.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -83,12 +86,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:57 → running · 21 min |
+| Slot window | 23:57 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
+| Tool beats | 45 |
 | Longest silence | **10.9 min** — from 23:57:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **16 min of 20 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **18 min of 23 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,10 +99,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
 | fix - diagnose and change the engine | **5 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
+| record - attempt, handoff, class rows | **2 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
