@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797568265.0595682
   },
-  "fixer_doing": "7 arms measured and refuted on the 4 Google refusals; writing up",
-  "fixer_doing_since": 1797569215.3507717,
   "fixer_engine_at_claim": "edb810976",
   "fixer_last_beat": 1797569215.3507721,
-  "fixer_started": 1797568265.0595682,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
