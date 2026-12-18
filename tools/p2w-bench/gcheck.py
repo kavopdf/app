@@ -39,9 +39,46 @@ sys.path.insert(0, HERE)
 
 FOLDER_DEFAULT = "1qAl4xzzU-FOl6E2nAv8PuZ6GaBpjsXCA"
 REPO_DEFAULT = "kavopdf/app"
+OUT = "/scratch/work/p2w/out"   # the corpus build this tree emits, as corpus-convert.py writes it
 
 
-async def measure(stem, suffix, tag, repo, folder, keep):
+def _docxml(data):
+    """sha256 of `word/document.xml` in a .docx, or None. The part that decides the page count."""
+    import hashlib
+    import io
+    import zipfile
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+        return hashlib.sha256(z.read("word/document.xml")).hexdigest()[:16]
+    except Exception:
+        return None
+
+
+def _foreign_asset(stem, asset):
+    """A reason string when the release asset is not the bytes this tree emits, else None.
+
+    Cannot fetch the asset, or cannot find the local build: say nothing - an absence is not a
+    mismatch, and refusing on it would make the tool unusable where it has no evidence.
+    """
+    if asset is None:
+        return None
+    local = os.path.join(OUT, stem + ".docx")
+    if not os.path.exists(local):
+        return None
+    try:
+        with open(local, "rb") as f:
+            mine = _docxml(f.read())
+    except Exception:
+        return None
+    theirs = _docxml(asset)
+    if not mine or not theirs or mine == theirs:
+        return None
+    return ("asset-is-not-this-build: the release holds word/document.xml %s, this tree emits %s - "
+            "measuring it would stamp a verdict with an engine that did not produce the bytes"
+            % (theirs, mine))
+
+
+async def measure(stem, suffix, tag, repo, folder, keep, allow_foreign=False):
     """One document: upload -> convert -> export -> collect. Returns (stem, code, why)."""
     from sarvam_tools import (GOOGLEDRIVE_UPLOAD_FROM_URL, GOOGLEDRIVE_FIND_FILE,
                               GOOGLEDRIVE_COPY_FILE_ADVANCED,
@@ -63,7 +100,25 @@ async def measure(stem, suffix, tag, repo, folder, keep):
         if _why:
             return stem, None, "docx-malformed: " + _why
     except Exception:
-        pass
+        _asset = None
+    # THE ASSET MUST BE THE BUILD THE TREE EMITS, OR THE RECORD LIES ABOUT WHAT WAS MEASURED.
+    #
+    # `gverify.collect()` stamps the record with the engine in the TREE (`_engine_now()`), which is
+    # correct only when the bytes it renders came from that tree. Measured 18 Dec: a run measured
+    # release `p2w-shaperun-full-18dec-relay` - which holds the build from BEFORE `7b38fcc0f` was
+    # reverted - and its record for 041122-Account_Opening_Form was written as
+    # `engine 4c4ab5349244b4f2, pages 11`. The same tree builds that document at 12 pages (measured
+    # twice, same run). The asset's `word/document.xml` is e71e43fbecf3fd0a and the tree's is
+    # eb49bacc387c0f0b, so the record described bytes the tree does not emit, and a refusal count
+    # read off the store moved by one page with no engine change behind it.
+    #
+    # The zip container is NOT the test: two builds of this engine give different .docx bytes
+    # (timestamps) and identical `word/document.xml`. That part is what decides the page count, so
+    # that part is what is compared.
+    if not allow_foreign:
+        _why = _foreign_asset(stem, _asset)
+        if _why:
+            return stem, None, _why
     try:
         up = await GOOGLEDRIVE_UPLOAD_FROM_URL(
             source_url=base + stem + ".docx", name=name,
@@ -119,7 +174,8 @@ async def run(a):
 
     async def one(s):
         async with sem:
-            return await measure(s, a.suffix, a.tag, a.repo, a.folder, a.keep)
+            return await measure(s, a.suffix, a.tag, a.repo, a.folder, a.keep,
+                                getattr(a, "allow_foreign", False))
 
     res = await asyncio.gather(*[one(s) for s in stems])
     bad = 0
@@ -152,6 +208,10 @@ def main(argv):
     ap.add_argument("--stems-from", default="")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--allow-foreign", action="store_true", dest="allow_foreign",
+                    help="measure a release whose bytes are NOT this tree's build (a historical "
+                         "arm). The record is then stamped with the tree engine and is a lie; "
+                         "only use it to compare two builds, never to write a verdict.")
     a = ap.parse_args(argv)
     return asyncio.run(run(a))
 
