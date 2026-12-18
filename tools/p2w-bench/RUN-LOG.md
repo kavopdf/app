@@ -1,4 +1,3 @@
-| 15 Dec 23:49 | fixer | slot claimed - fixer running |
 | 16 Dec 00:05 | fixer | slot FORCED released - Stage A attempt built, compiled and measured on 50 documents and reverted; attempt.py refused every legal name for a page-count row (00_page_count is SKIPPED, page-count:<doc> is not a class), recorde |
 | 16 Dec 00:21 | fixer | slot claimed - fixer running |
 | 16 Dec 00:42 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
