@@ -383,10 +383,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "01:45",
-   "text": "agent deployed: 463MMP6ZW49PJVCRPFZZM86NYX per-segment payment plan for the three multi-sheet refusals: 5 of 7 segments payable, pages 5 and 6 hold 13,195 tw of debt with no w:before at all (Explore, completed) /  - "
-  },
-  {
    "at": "02:58",
    "text": "attempt 96 on 00_page_count -> lead"
   },
@@ -621,6 +617,10 @@
   {
    "at": "08:28",
    "text": "attempt 149 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "09:51",
+   "text": "attempt 150 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

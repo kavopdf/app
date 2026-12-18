@@ -1,106 +1,41 @@
-# 18 Dec 2026 — fixer report
+# 18 DEC FIXER - STAGE A, GOOGLE 4 REFUSED / LO 0, ONE ARM CLEARED A REFUSAL AND WAS REFUTED ON THE PIXEL LEG
 
-**slot 07:58 -> running IST · 32 min**
+**Stage A.** slot 08:54 -> running IST. Google refused **4**, LibreOffice refused **0** - both read live off `gverify.py --report`
+after the corpus was built and fully scored on this pod. While either is above zero the only legal row
+is `[page-count]`, and that is the only kind touched.
 
-## Which stage, and the two counts that decide it
+**No patch landed. No refusal count was lowered. The one arm that reached Google 4 -> 3 was refuted by
+its own pixel leg at corpus scale, reverted, and recorded as attempt 150.**
 
-**STAGE A.** Google refused **4 of 244**; LibreOffice refused **0 of 244**. Under OWNERSHIP §4 the only
-row that may be taken while either count is above zero is `[page-count]`, and that is the only row this run
-took.
+| | Google | LibreOffice |
+|---|---:|---:|
+| documents clean, every check offered | **13** | **68** |
+| documents refused (page count) | **4** | **0** |
 
-| | Google Docs (PRIMARY) | LibreOffice (SECONDARY) |
-|:--|--:|--:|
-| refused (page count) | **4 of 244** | **0 of 244** |
-| pass every check offered | **13 of 244** | **68 of 243 compared** |
-| measured on the engine in the tree | 244 of 244 (`d68eac4fcd2fedff`) | 244 of 244 |
+The four refusals, unchanged: `041122-Account_Opening_Form` 12/9, `Account_Opening_Form_Fillable_filled`
+12/9, `Prakashan_Print_Fidelity_Handbook` 12/10, `eq-matrix-05` 2/1.
 
-The four Google refusals, unchanged from claim:
+**What the pitch-in-line arm bought, before it was refuted:** `eq-matrix-05` 2 -> 1 (CLEARED,
+450 characters preserved, ink bottom 817.3 of 842.0 pt) and `Prakashan` 12 -> 11. **What it cost:**
+`410_form_xobject_reused` 0.00 -> 62.44, `417_rotate180_and_mirrored` 5.50 -> 66.79,
+`script-bengali-02` 2.84 -> 63.71 and four more. The 8-document pixel screen had read 8 of 8 "same".
+The cost is structural - preserving the advance while moving height into the box lifts every baseline
+by `0.2 * delta`, and cancelling the lift grows the advance by the same amount.
 
-| document | source pages | Google renders |
-|:--|--:|--:|
-| `041122-Account_Opening_Form` | 9 | 12 |
-| `Account_Opening_Form_Fillable_filled` | 9 | 12 |
-| `Prakashan_Print_Fidelity_Handbook` | 10 | 12 |
-| `eq-matrix-05` | 1 | 2 |
+**Left standing:** engine reverted to `d68eac4fcd2fedff`, corpus rebuilt on it, all 243 re-scored on
+HEAD, `regress.py --check` **PASS**. Finding:
+`FINDINGS/PITCH-IN-LINE-IS-REFUTED-AT-CORPUS-SCALE-18DEC-fixer.md`.
 
-Pending list: **150 rows**, 0 of them needing a decision. Untouched — Stage A blocks it.
+**New this run, and Stage-A work for the next one:** scoring HEAD's engine for the first time exposed
+`script-mixed-indian-07` at **32.46** against a frozen baseline of **6.39** - a regression hidden for
+weeks because `benchmarks/RANKING.csv` was measured on `7cef7b3b4a2da27c` and never on the engine in
+the tree.
 
-## Patches in hand, and which one landed
-
-**Three patches were built and measured. All three were refuted on the Google leg. No engine change
-landed.**
-
-| build | what changed | `041122` | `Fillable` | `Prakashan` | `eq-matrix-05` |
-|:--|:--|--:|--:|--:|--:|
-| **HEAD** | — | **12** | **12** | **12** | **2** |
-| 147 | charge the anchored text-box wrapper at the size of the text it carries (ledger extra 4 560 → 12 445) | 14 | 14 | 19 | 2 |
-| 148 | charge corrected to the measured Google box, 1.158 em, 4 pt floor removed (extra 4 560 → 4 483) | 14 | 14 | 19 | 2 |
-| 149 | the auto rewrite switched off entirely (`-Dp2w.noauto`) | 19 | 19 | 19 | 2 |
-
-Source page counts 9 / 9 / 10 / 1. All four numbers are the same four documents, the same route
-(upload → copy as a Google Doc → export PDF → delete), the same run. **HEAD is the best of the four and
-both directions away from it are worse.**
-
-* **The charge is not the lever, in either direction.** Raising it and lowering it by the same measured
-  amount give the identical 14/14/19/2, because what moves is *which* pages take the auto rewrite, and
-  every set other than HEAD's is worse. `eq-matrix-05`'s `word/document.xml` is byte-identical between HEAD
-  and 148 (`f8180b4ed88dd850`), so the charge does not touch its 2 pages at all.
-* **The rewrite is load-bearing.** Turning it off costs every multi-sheet form seven sheets, 12 → 19.
-
-**What landed:** the measurement and its instrument, not a fix —
-`FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-AND-THE-REWRITE-IS-TALLER-THAN-EXACT-18DEC-fixer.md`
-and `tools/p2w-bench/pgfloor.py`, commits `7f2cd78a8` and this one, pushed. `regress.py --check` PASS on
-the full corpus; `google-safe` PASS; the debt table unchanged.
-
-## Rows closed
-
-**Zero.** `00_page_count` stands at 149 attempts; the four refusals stand. A row closes only by an attempt
-that lands or by attempts that prove it cannot — this run produced three measured attempts, not a closure.
-
-## What the run established, in numbers
-
-The class has reasoned about Google's line charge for weeks without measuring it. It is measured now:
-
-* **Google's line box is 1.158 em of the RUN SIZE, with no floor.** Three purpose-built probes through
-  Drive: a 1 pt run advances **2.587 pt**, a 10.5 pt run advances **12.163 pt**, and `w:before` adds to it
-  exactly (7.95 + 2.535 = 10.485 against 10.535 measured).
-* The engine's `googleLineExcessTw` is 1.18 em with a hard **4 pt floor**, so it over-charges 1 pt text by
-  **55 %** (79 tw against Google's 51) and under-charges 10.5 pt body text by **3 %** (235 against 242).
-  **The charge model is not the 2.5× undercount the findings blame.**
-* The 2.5× is uncharged paragraphs: `eq-matrix-05` emits 57 top-level paragraphs, **35 of them box
-  wrappers charged nothing**, and 20 charge events totalling 4 560 tw are the whole of its ledger `extra`
-  against **1 063 pt** of text Google actually lays.
-* **Why 147 attempts have failed, and it is not the charge:** raising the charge pushes a page into the
-  auto construct, and on these documents the auto construct is **taller** than the exact one. The engine
-  prints it itself: `AUTOPAGE exact=16778 google=20649 budget=16836 auto=26760`. The rewrite inflates a
-  page instead of compressing it, so a page one sheet over becomes three. Any arm whose only effect is to
-  raise `googleExtraTw` is a net loss until the construct it triggers is shorter.
-* **The fit test is not a usable scope.** `-Dp2w.debugBudget=1` over all 244 documents (606 pages): **227
-  pages in 187 of 244 documents** are over `written + extra + pinned`, against 4 refusals. "Act on the pages
-  the model says are over" is 77 % of the corpus — the blast radius that cost the `autoBox` arm 182
-  documents.
-* **`spacingTw`'s table assumption holds.** All **2 444** rows in the **311** corpus tables carry a
-  `w:trHeight`, so skipping cell spacing in favour of the row height is not a defect. Checked because the
-  alternative would have been a large general one.
-
-## What remains
-
-Stage A, all four refusals, and the shape of the work is now pinned down rather than guessed: a page that
-Google overflows must be written with **fewer or shorter line boxes**, not with a different charge and not
-with the current auto construct. The named untried arm that fits that description is the same-baseline
-fragment merge (`16DEC-SAME-BASELINE-FRAGMENT-MERGE-SPEC-agent.md`), and this run's measurement says why
-the charge-based arms around it cannot substitute for it. `eq-matrix-05`'s page 1 draws 40 line bottoms at
-a **13.4 pt median gap** on a 841.89 pt sheet, and Google lays each of them as its own box, so the page
-carries 78 lines where the sheet holds 62.
-
-## How long the run took
-
-Claimed **07:58 IST**; report written while the slot is still open, **32 min** in. Slot released after this report.
 ---
 
-# The tool-owned body, verbatim (`python3 tools/p2w-bench/report.py`)
+# P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 07:58 → running IST · 32 min**
+**18 Dec 2026 · slot 08:54 → running IST · 57 min**
 
 
 ## Clean count
@@ -115,20 +50,21 @@ Claimed **07:58 IST**; report written while the slot is still open, **32 min** i
 
 ## Progress
 
-| Check-instances passing | **9662** of 10456 (92.4%) on 240 documents |
-| Check-instances still failing | **794** |
+| Check-instances passing | **9193** of 9945 (92.4%) on 228 documents |
+| Check-instances still failing | **752** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines over the 12 row(s) that are not this tree's document: 19282927258e6ed6=8, 7cef7b3b4a2da27c=4 vs those rows are a sum across builds; 232 row(s) are the tree's document; gverify-lo engines: 2 engines over the 48 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=3 vs those rows are a sum across builds; 196 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (60 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **240** re-measured on this engine - **0** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **228** re-measured on this engine - **12** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 12 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **4** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -139,11 +75,45 @@ Claimed **07:58 IST**; report written while the slot is still open, **32 min** i
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:17 | **reverted** | 0/244 | ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with |
-| 08:22 | **reverted** | 0/244 | ATTEMPT 148 (18DEC fixer): THE CHARGE CORRECTED TO THE MEASURED GOOGLE BOX, IN THE OPPOSITE DIRECTION TO 147. Change: GOOGLE_LINE_EM 1.18 -> 1.158 and the hard 4 pt floor removed from googleLineExcess |
-| 08:26 | **reverted** | 0/244 | ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behi |
+| 09:51 | **reverted** | 0/None | pitch-in-line (-Dp2w.pitchinline) folded into w:line by default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, forms 12/12 - refusals 4->3 - but the full-corpus pixel leg reads 1 document worse |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the one construct that cleared a Google refusal had a cost the pipeline had
+> never measured, and measuring it at full corpus scale is what refuted it.
+>
+> The pitch-in-line arm (`-Dp2w.pitchinline`, already in the tree gated OFF and never measured at
+> corpus scale) folds the line pitch out of `w:before` and into `w:line`. It works on the primary
+> renderer: eq-matrix-05 went 2 pages to 1 - CLEARED, against a control converted in the same session
+> - and Prakashan went 12 to 11. Google refusals 4 -> 3, content byte-identical.
+>
+> It is refuted by its own pixel leg. Landing it and scoring all 243 documents made rank.py read seven
+> documents displaced hard: 410_form_xobject_reused 0.00 -> 62.44, 417_rotate180_and_mirrored
+> 5.50 -> 66.79, script-bengali-02 2.84 -> 63.71, script-malayalam-06 5.29 -> 57.95, checkbox-blank-05
+> 0.00 -> 54.07, 20_numbered_list_separate_column_txtpos 0.02 -> 52.88, 412_page_labels_roman
+> 0.00 -> 52.76.
+>
+> The cost is structural, not a tuning error. A line's baseline is `before + 0.8 * box`. Moving the
+> pitch out of `before` and into the box lifts every baseline by `0.2 * delta`; cancelling that lift
+> makes the advance grow by the same amount. No setting preserves both, so a reader that ignores
+> `exact` cannot be charged the page's pitch without the text moving.
+>
+> The 8-document pixel screen read 8 of 8 "same" before the corpus pass, and so did the 6-document
+> screen on 16 Dec. A screen that size cannot see this arm's cost. That is the finding: the corpus pass
+> is not a formality, and the 16 Dec arm was correctly not landed.
+>
+> Three further arms were refuted without spending a build, each by a measurement rather than an
+> argument: routing ruled-table cell boxes to the page carrier has ZERO dose on these four documents
+> (0 of 2653/2656/502/36 anchors sits inside a w:tc); moving the final paragraph's anchors out of it
+> changes nothing (still 2 pages); and pinning the 11 `atLeast` rows exact at natural height changes
+> nothing (still 2 pages), as does stripping all 36 anchored shapes - so the surplus sheet is the text
+> flow, not the drawing objects.
+>
+> Separately, scoring HEAD's engine for the first time exposed a regression nobody could see while the
+> committed table was measured on an older engine: script-mixed-indian-07 renders 32.46 against a
+> frozen baseline of 6.39. That is Stage-A work for the next run and it is left visible, not frozen.
+
+### The run before this one said
 
 > The four Google page-count refusals were not cleared because the only construct the engine has
 > for a page it believes is over budget makes the page TALLER, not shorter.
@@ -164,6 +134,8 @@ Claimed **07:58 IST**; report written while the slot is still open, **32 min** i
 > eq-matrix-05 page 1 draws 40 line bottoms at a 13.4 pt median gap on an 841.89 pt sheet and Google
 > lays each as its own box, so the page carries 78 lines where the sheet holds 62.
 
+Accounts share 11% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -177,21 +149,18 @@ Claimed **07:58 IST**; report written while the slot is still open, **32 min** i
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-02` | ledger of every page-count arm tried and refuted, fr | 08:19 | - | - |
-| `00_pB-02` | independent verification that the four source page c | 08:19 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 32 min |
+| Slot window | 08:54 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 113 |
-| Longest silence | **10.9 min** — from 07:58:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 237 |
+| Longest silence | **8.2 min** — from 08:57:20, after `Stage A: corpus built on d68eac4f, Google 4 refused / LO 0, reading fi` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **25 min of 57 = 45%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -199,10 +168,16 @@ Claimed **07:58 IST**; report written while the slot is still open, **32 min** i
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
-| fix - diagnose and change the engine | **12 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `###################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 12 min, last heartbeat`
+- `eq-matrix-05 Google 2->1 with the folded-pitch line box; testing the other three refusals`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -221,3 +196,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
