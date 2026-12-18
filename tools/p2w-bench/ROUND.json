@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)",
-  "fixer_doing_since": 1797567591.6229677,
+  "fixer_doing": "score-slice: scoring, 109 s in",
+  "fixer_doing_since": 1797567667.7730784,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797567591.622968,
+  "fixer_last_beat": 1797567667.7730792,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
