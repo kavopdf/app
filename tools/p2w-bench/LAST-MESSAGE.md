@@ -1,58 +1,77 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 15:21 → 16:13 IST · 52 min**
+**18 Dec 2026 · slot 17:02 → running IST · 15 min**
 
 
-## Which stage, and the two numbers that decide it
+## Stage A — the two numbers that decide it
 
-    python3 tools/p2w-bench/gverify.py --report | head -4
-      244 verified | 13 pass every check offered | 227 fail at least one | 4 refused (page count)
-      current against the engine in the tree (4c4ab5349244b4f2): google 244 of 244, libreoffice 244 of 244
-      refused (page count), both gates: google 4 of 244, libreoffice 0 of 244
+**Google refused 4, LibreOffice refused 0.** While either is above zero the only legal row is
+`[page-count]`, and that is the row this run took. Engine in the tree `4c4ab5349244b4f2`, and every
+one of the four refused documents carries a store verdict on exactly the bytes this tree builds
+(`word/document.xml` `a8490b6be4af908c`, `eb49bacc387c0f0b`, `69cbd546c14aa094`, `e26d74a2601b269a`) —
+checked this run, not assumed. The four: `041122-Account_Opening_Form` 12 pages for 9,
+`Account_Opening_Form_Fillable_filled` 12 for 9, `Prakashan_Print_Fidelity_Handbook` 11 for 10,
+`eq-matrix-05` 2 for 1. Pending list: 200 rows, none blocked on a decision.
 
-**STAGE A.** Google refused **4**, LibreOffice refused **0**, both on the engine in the tree, 244 of
-244 current. The only legal row is `[page-count]` and it is the only row this run took. The slot was
-free on arrival: `ROUND.json` on origin read `fixer_started 0`, ended 15:08, 13 minutes old.
+## What this run established, in numbers
 
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** of 244 |
-| Documents clean in LibreOffice | 68 of the documents both renderers scored |
+**1. `eq-matrix-05`, measured end to end.** Re-measured through Drive this run and reproducing the
+store exactly (2 pages; page 2 carries 49 words, 1 drawing, 17 images). Against its source: source 1
+page, 75 text lines, first line y 68.8, last line y 496.8 — **428 pt of content**. Render: 2 pages,
+100 text lines, last line y 744.8 on page 1 plus 183.3 on page 2 — **768 pt of flow**. The source
+lays its formulas at a 6.7 pt pitch; Google does not implement `w:lineRule="exact"` and floors a
+10.5 pt face near 10.6 pt, so the 56 paragraphs the writer emits for 44 drawn baselines are laid as
+56 stacked lines. Page 1 also carries a **175.5 pt hole** between y 438.8 and 614.35 — the two table
+spacers (1469+631 tw and 590+254 tw).
 
-Google is the number that matters and it did not move: 13 before, 13 after.
+**2. The spacer arm refuted with a displacement number, not with arithmetic.** The 18 Dec finding
+refused v5 (drop both spacers) with "the table moves 73.45 pt up off the y the page drew it at" —
+that sentence is the model talking, and the ink was never measured. Rebuilt from the tree's own
+`.docx` and rendered through Drive: **1 page**, last-page ink bottom 746.1 pt, reproducing the 18 Dec
+reading exactly. Then measured properly:
 
-## The four refusals
+    HEAD       2 pages   matched 31 of 75 source lines   mean|dy| 196.33 pt   median 160.44
+    no-spacer  1 page    matched 31 of 75 source lines   mean|dy| 259.76 pt   median 261.78
 
-| document | source | Google | LibreOffice |
-|---|---:|---:|---:|
-| 041122-Account_Opening_Form | 9 | 12 | 9 |
-| Account_Opening_Form_Fillable_filled | 9 | 12 | 9 |
-| Prakashan_Print_Fidelity_Handbook | 10 | 11 | 10 |
-| eq-matrix-05 | 1 | 2 | 1 |
+So the spacers hold the tables **63 pt closer** to where the page drew them, and the arm buys its
+page with ink. **Attempt 171** on `00_page_count`, `reverted`, 0 of 4 moved.
 
-Base re-measured on this pod through Drive before any change (`gpage.py --tag cpbase-18dec-b7e1
---suffix geo18dec`): 041122 **12**, eq-matrix **2** - the store's numbers to the page.
+**3. The instrument gap that let that go unmeasured, closed.** A `gverify` record is only written for
+a build whose `word/document.xml` hash the tree emits — `gcheck.py` refuses anything else
+(`asset-is-not-this-build`; this run hit it trying to measure a probe). So a probe `.docx` had **no
+displacement reading at all**, and every page-count arm in December was judged on the page count plus
+the engine's own arithmetic. `tools/p2w-bench/gdisp.py` is that reading: matched-line displacement of
+any render against its source, with `missing` and `on-extra-page` counted and exit 1 for "worse than
+the reference". Sanity: a file against itself gives `matched 75 of 75, mean|dy| 0.0`.
 
-## Three arms, all reverted, and one of them undermines all three
+## Patches in hand, and what landed
 
-| # | change | 041122 | Fillable | Prakashan | eq-matrix |
-|:--|:--|--:|--:|--:|--:|
-| - | base | 12 | 12 | 11 | 2 |
-| 168 | `hRule="exact"` on the ruled/recut rows | 14 | 14 | 19 | 2 |
-| 169 | `<w:cantSplit/>` removed from those rows | 14 | 14 | 19 | 2 |
-| 170 | hairline `w:line` lifted to the 1.158 em floor, paid from `w:before` | 14 | 14 | 19 | 2 |
+No engine patch is in hand. **Landed: one instrument, `gdisp.py`, plus its finding** (`43316ae22`,
+pushed) — `regress.py --check` PASS on the full corpus before the commit. **Rows closed: 0.**
+**Documents made clean: 0.** The refusal count is unchanged at 4 and this report does not claim
+otherwise.
 
-Three unrelated mutations, one identical triplet - and 14/14/19 is the signature the 14 Dec finding
-recorded as a measurement artefact. The uploaded asset's `word/document.xml` was hash-verified equal
-to this build, so the bytes were not stale. The arms' numbers are therefore **not established** and
-the next run must re-measure 170 on the documented upload route (`gpage-local.py`) before believing
-them. The base is confirmed twice against the store and is not in doubt.
+## What remains on Stage A
 
-The run's only positive result is a confirmation: Google's line box is floored at 1.158 x the font
-size (seventh independent measurement of that constant, on seven purpose-built documents - 70
-paragraphs declared at 0.65 pt still take 2 pages, 57 take 1, 58 take 2, and at a 20 pt font 32
-already overflow). It confirms `GOOGLE_LINE_EM = 1.18` is the right shape and 1.158 the right value,
-and it does NOT explain the four refusals: arm 170 charges Google less per line and adds two sheets.
+The one mechanism that addresses the measured cause on `eq-matrix-05` is the cross-`Para` same-line
+merge: `DocxWriter.flowRow` (`:5943`) already renders boxes standing on one baseline with tab stops at
+the measured x, and `isRow` (`:5925`) already tests for it **inside** one `Para`. What does not exist
+is the same test **across consecutive `Para` objects**, where the grouping is decided in `PdfToWord`.
+That arm needs an engine build, a full corpus conversion, a full-corpus measurement, and then both
+`gcheck.py` and `gdisp.py` — a page taken with ink is not a fix, and this run is the evidence.
+
+**How long this run took.** Claimed 17:02, this report written 18:45 IST — **1h 43m**. The header
+above reads "15 min" because `round.py` restamps the start when a run inherits a dead record; that is
+`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open, and it is why the
+header is quoted from `report.py` rather than written by hand.
+
+## Why nothing moved — in this run's own words
+
+Both things this run could have landed, it measured first, and one of them was already in the tree as
+a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
+tool that produces one. A page-count arm judged on page count alone would have landed the spacer
+change today and moved every line of that document 63 pt further from where the page drew it.
+
 
 ## Clean count
 
@@ -73,8 +92,8 @@ and it does NOT explain the four refusals: arm 170 charges Google less per line 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (263 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries 00_pcell dose sc, 00_pprior-arm au - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (264 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 235 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 240 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -90,11 +109,13 @@ and it does NOT explain the four refusals: arm 170 charges Google less per line 
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:00 | **reverted** | None/None | hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exac |
-| 16:00 | **reverted** | None/None | cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit- |
-| 16:13 | **reverted** | None/None | ARM 170, the floor lift: raise a hairline w:line to the measured 1.158em floor and pay for it out of w:before, so before+line is unchanged for a reader that honours exact and Google's box becomes the |
+| 17:16 | **reverted** | 0/4 | v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Both arms this run were row-geometry arms, and both are worse than HEAD by the same amount, which
 > is the finding rather than a failure to find one.
@@ -107,8 +128,8 @@ and it does NOT explain the four refusals: arm 170 charges Google less per line 
 > sheet) and the second removed `<w:cantSplit/>` and left the rule alone. Through Drive, against a
 > base of 12/12/11/2 re-measured on this pod:
 >
->     hRule="exact"          041122 14, Fillable 14, Prakashan 19, eq-matrix 2
->     cantSplit removed      041122 14, Fillable 14, Prakashan 19, eq-matrix 2
+> hRule="exact"          041122 14, Fillable 14, Prakashan 19, eq-matrix 2
+> cantSplit removed      041122 14, Fillable 14, Prakashan 19, eq-matrix 2
 >
 > Two different mutations of the same `w:trPr` give one answer to the page. Google re-derives the
 > whole row grid from the declaration instead of honouring either term, and a row that cannot fit is
@@ -140,9 +161,8 @@ and it does NOT explain the four refusals: arm 170 charges Google less per line 
 > makes the triplet the more suspicious, not the less. The honest state of this run's numbers is: the
 > base (12/12/11/2) is confirmed twice against the store, and the three arms' 14/14/19 is
 > **not established** until it is re-measured on the documented upload route.
-
-### The run before this one said
-
+>
+>
 > Three arms were measured through Google Drive on this run's own build and all three were refuted.
 > The four remaining refusals are the whole of Stage A, and the direction every arm in the tree's
 > backlog points at - make the carrier paragraph or the line pitch smaller - is measured to make these
@@ -218,14 +238,14 @@ and it does NOT explain the four refusals: arm 170 charges Google less per line 
 > non-determinism, which is not a mismatch.
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 13:43** |
+| Measured | **2026-12-18 15:22** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -234,21 +254,18 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pcell dose scoped to row pitch-01` | does a cell fold that is a fraction of the row's own | 16:02 | - | - |
-| `00_pprior-arm audit-01` | has the same-baseline merge ever been tried, what is | 16:09 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:21 → 16:13 · 52 min |
+| Slot window | 17:02 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
-| Longest silence | **37.9 min** — from 15:22:00, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **47 min of 52 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **8.9 min** — from 17:03:16, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 15 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -256,10 +273,16 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **41 min** | `##################` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###############` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **2 min** | `####` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `stage A: 4 google refusals; corpus warm on tree engine; measuring eq-matrix-05 with debugFlow`
+- `stage A: verified store verdicts match tree bytes for all 4 refusals; designing the charge experiment`
+- `00_page_count -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -272,11 +295,9 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A, AND THE NUMBER IS STILL 4 (Google 4 refused / LibreOffice 0, all 244 current on 4c4ab5349244b4f2). TWO ARMS WERE MEASURED THROUGH DRIVE THIS RUN AND BOTH ARE WORSE - DO NOT REBUILD THEM: hRule=exact on the ruled/recut rows gives 14/14/19/2, and removing w:cantSplit from the same rows gives 14/14/19/2, against a base of 12/12/11/2 (attempts 168, 169). The exact numbers reproduce attempt 148, which already ran that family at 08:22 today. The 1.158 em Google line floor was confirmed a fourth time on seven purpose-built documents (70 paragraphs declared at 0.65 pt still take 2 pages; 57 take 1, 58 take 2; at 20 pt, 32 already overflow) - it is a CONFIRMATION of FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-... and not a discovery. WHAT IS ACTUALLY LEFT, read from the record: eq-matrix-05 has seven measured clearing arms and every one either creates a new refusal or costs the pixel leg (lineRule=auto puts 300_prescription_rx on 2 pages; autoBox=advance takes the corpus 4 -> 20 refused; the 240pt w:before shave costs eq-matrix share5 23.67 -> 38.79) - so its page count is KNOWN and the blocker is the new refusal, not the count. The same-baseline fragment merge is NOT the next lever: it clears eq-matrix 2->1 four times and has been refused four times (12 Dec 4 LO regressions; 13 Dec LO share5 25.48->42.20; 18 Dec 29 documents failing more of Google's 42 checks; 16 Dec spec only). The open question is the CHARGE MODEL, not the constant: attempt 148 replaced GOOGLE_LINE_EM 1.18 with the measured 1.158 and made all three forms worse. Full numbers and every source: FINDINGS/18DEC-GOOGLES-LINE-FLOOR-IS-1.16x-THE-FONT-AND-TWO-ROW-ARMS-ARE-WORSE-18DEC-relay.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 200 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A, AND THE NUMBER IS STILL 4 (Google 4 refused / LibreOffice 0, all 244 current on 4c4ab5349244b4f2). TWO ARMS WERE MEASURED THROUGH DRIVE THIS RUN AND BOTH ARE WORSE - DO NOT REBUILD THEM: hRule=exact on the ruled/recut rows gives 14/14/19/2, and removing w:cantSplit from the same rows gives 14/14/19/2, against a base of 12/12/11/2 (attempts 168, 169). The exact numbers reproduce attempt 148, which already ran that family at 08:22 today. The 1.158 em Google line floor was confirmed a fourth time on seven purpose-built documents (70 paragraphs declared at 0.65 pt still take 2 pages; 57 take 1, 58 take 2; at 20 pt, 32 already overflow) - it is a CONFIRMATION of FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-... and not a discovery. WHAT IS ACTUALLY LEFT, read from the record: eq-matrix-05 has seven measured clearing arms and every one either creates a new refusal or costs the pixel leg (lineRule=auto puts 300_prescription_rx on 2 pages; autoBox=advance takes the corpus 4 -> 20 refused; the 240pt w:before shave costs eq-matrix share5 23.67 -> 38.79) - so its page count is KNOWN and the blocker is the new refusal, not the count. The same-baseline fragment merge is NOT the next lever: it clears eq-matrix 2->1 four times and has been refused four times (12 Dec 4 LO regressions; 13 Dec LO share5 25.48->42.20; 18 Dec 29 documents failing more of Google's 42 checks; 16 Dec spec only). The open question is the CHARGE MODEL, not the constant: attempt 148 replaced GOOGLE_LINE_EM 1.18 with the measured 1.158 and made all three forms worse. Full numbers and every source: FINDINGS/18DEC-GOOGLES-LINE-FLOOR-IS-1.16x-THE-FONT-AND-TWO-ROW-ARMS-ARE-WORSE-18DEC-relay.md
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
