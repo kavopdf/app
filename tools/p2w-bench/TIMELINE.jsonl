@@ -29810,3 +29810,5 @@
 {"t": 1797615906.6142468, "ist": "23:15:06", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1797615909.2333353, "ist": "23:15:09", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1797616232.9918468, "ist": "23:20:32", "ev": "beat", "d": "Google measurement of the same-baseline grouping arm on the three refusals"}
+{"t": 1797616746.683948, "ist": "23:29:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797616806.4795685, "ist": "23:30:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
