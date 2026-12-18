@@ -1,28 +1,31 @@
-**gverify: measuring is finished on both renderers. The stage is `classify`, and the capability table is already current.**
+# gverify - 18 Dec 2026
 
-Nothing was left to measure, so this run added no documents. `--plan` prints 0 to go and `--lo-stale` prints 0 of 0 stale, so the Google half and the LibreOffice half both stand on the engine in the tree. I regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from `--matrix` and it came out byte-identical to the committed copy, so the table needed no new commit - rewriting it would have produced an empty diff.
+**Stage: classify.** The Google side is complete and the capability table is regenerated and committed.
 
-| stage | corpus | scored | refused | fail at least one | pass every check |
-|---|---:|---:|---:|---:|---:|
-| classify | 244 | 240 | 4 | 227 | 13 |
+244 documents measured through Google: 241 scored, 3 refused on page count. 13 pass every check offered, 228 fail at least one.
 
-The pair, same instrument, same source:
+| | LibreOffice | Google Docs |
+|---|---:|---:|
+| pass every check offered | 68 of 241 | 13 of 241 |
 
-| renderer | pass every check |
-|---|---:|
-| LibreOffice | 68 of 240 |
-| Google Docs | 13 of 240 |
+Both halves now sit on the tree engine: Google 241 of 241 pairs, LibreOffice 241 of 241 pairs. The LibreOffice backlog is cleared - the two stale results were re-measured in this run, so the table compares one engine with one engine.
 
-Top failing checks, Google against LibreOffice - every one of them is a construct LibreOffice honours and Google does not:
+## Which checks cost the most documents
 
 | check | LibreOffice fails | Google fails |
 |---|---:|---:|
-| `18\_displacement` | 136 | 213 |
-| `59\_shape\_anchor` | 76 | 76 |
-| `23\_line\_pitch` | 14 | 60 |
-| `04\_chars\_missing` | 6 | 57 |
-| `60\_text\_column\_right\_edge` | 25 | 50 |
+| `18_displacement` | 137 | 214 |
+| `59_shape_anchor` | 47 | 76 |
+| `23_line_pitch` | 15 | 61 |
+| `04_chars_missing` | 6 | 58 |
+| `60_text_column_right_edge` | 26 | 51 |
+| `17_matched_runs` | 12 | 49 |
+| `45_char_accuracy` | 2 | 42 |
+| `13_text_colours` | 9 | 41 |
+| `47_margins` | 31 | 39 |
 
-The 4 refusals are page-count refusals and stay counted separately, never as passes.
+Three constructs Google drops outright and LibreOffice honours: `51_field_values` (2 documents), `31_pages_lost_their_text` (1), `34b_span_colour_match` (1). Two go the other way: `14_filled_shapes` (4) and `34a_span_size_match` (2).
 
-**Why the stage is still `classify`, and whose work that is:** the classifier's own table is older than the newest commit that touched `benchmarks/gverify`, so `stage.py` will keep saying `classify` until the classifier run rewrites it. That is not a measurement hole - every document has both renders - and it is not this cron's work. I stop here.
+The 3 refusals are page-count, not layout: 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled each render 12 pages for 9, Prakashan_Print_Fidelity_Handbook renders 11 for 10.
+
+**Next:** classify the 228 failing documents into classes - the classifier cron's stage, not this one.
