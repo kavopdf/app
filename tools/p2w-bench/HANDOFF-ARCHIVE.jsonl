@@ -1547,3 +1547,10 @@
 {"_list": "agents", "_entry": {"angle": "A", "class": "page", "deployed": "20:17", "deployed_at": "2026-12-16T20:17", "expected": "20:02", "finding": "FINDINGS/16DEC-PAGE-COUNT-SHORTLIST-NO-PIXEL-COST-agent.md", "id": "pageA-01", "landed_at": "2026-12-16T20:17", "question": "which construct clears a refusal with no pixel cost", "status": "landed"}}
 {"_list": "notes", "_entry": {"at": "21:24", "text": "attempt 86 on 00_page_count -> reverted (0/15 moved)"}}
 {"_list": "notes", "_entry": {"at": "21:31", "text": "agent deployed: 00_page_count / A - where the surplus height of the 12-for-9 refusals comes from, per bucket in poin"}}
+{"_list": "notes", "_entry": {"at": "21:31", "text": "agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket"}}
+{"_list": "notes", "_entry": {"at": "22:45", "text": "attempt 86 on 00_page_count -> reverted (4/9 moved)"}}
+{"_list": "agents", "_entry": {"angle": "B", "class": "gate", "deployed": "20:17", "deployed_at": "2026-12-16T20:17", "expected": "20:05", "finding": "FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md", "id": "gateB-01", "landed_at": "2026-12-16T20:18", "question": "adversarial audit of this run's three findings", "status": "landed"}}
+{"_list": "notes", "_entry": {"at": "22:46", "text": "attempt 88 on 00_page_count -> reverted (4/9 moved)"}}
+{"_list": "agents", "_entry": {"angle": "A", "class": "00_page_count", "deployed": "21:31", "deployed_at": "2026-12-16T21:31", "expected": "21:00", "finding": "FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md", "id": "00_pA-04", "question": "where the surplus height of the 12-for-9 refusals comes from, per bucket in points", "status": "landed", "landed_at": "2026-12-18T06:18"}}
+{"_list": "notes", "_entry": {"at": "22:52", "text": "attempt 89 on 00_page_count -> reverted (0/2 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:37", "text": "attempt 90 on 00_page_count -> reverted (0/9 moved)"}}

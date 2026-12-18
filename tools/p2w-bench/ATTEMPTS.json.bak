@@ -1,56 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 141,
+  "attempts": 145,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 14:33",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "PROVEN AND NOT LANDED: clamping the trailing w:before from 358 tw clears script-devanagari-heavy-08 2->1 in a real Google render at 205 tw (ink bottom 840.9 of 841.9) and does NOT clear it at the 241 ",
-    "total": null
-   },
-   {
-    "at": "2026-12-17 15:30",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717-",
-    "total": 7
-   },
-   {
-    "at": "2026-12-17 16:37",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
-    },
-    "completed": null,
-    "moved": 2,
-    "outcome": "reverted",
-    "reason": "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto onl",
-    "total": null
-   },
-   {
-    "at": "2026-12-17 17:26",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 127 (17DEC relay): ABANDON A REWRITE THAT LANDS OVER THE SHEET. The existing abandon rule tests the SIGN of the rewrite's own sum and only inside pinnedOnlyRewrite; this one tests it against t",
-    "total": 7
-   },
    {
     "at": "17 Dec 19:06",
     "moved": null,
@@ -257,14 +209,62 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 06:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight",
+    "total": 244
+   },
+   {
+    "at": "2026-12-18 06:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 143 (18DEC fixer): THE CELLGAP ARM MUST ALSO FIRE ON A PAGE THAT IS ALREADY OVER THE SHEET. DocxWriter.java:2545 gated shaveTableGaps twice against a page that fits: cellPinnedTw >= FOOTER_SHAVE_MIN_TW (1500) and written+extra <= budget. -Dp2w.debugBudget=1 on 041122: page 7 written=16922 extra=0 pinned=1335 budget=16841, page 8 written=16646 extra=237 pinned=1013 - both already over their own sheet (by 81 and 42 twips) and both refused by both guards. Changed the pair to `(pinned >= 1500 || (pinned > 0 && written+extra > budget))` and `written+extra <= budget + pinned`. BUILT AND MEASURED: the arm fires and pays IN FULL - CELLGAP grow=1335 paid=1335 on p7, grow=1013 paid=1013 on p8 (also grow=4710 paid=0 on Prakashan p8, grow=3904 paid=0 on eq-matrix - the gaps could not hold them). GOOGLE, live through gpage-local.py on the four refused documents: 041122 12->12, Fillable 12->12, Prakashan 12->12, eq-matrix-05 2->2. NO REFUSAL CLEARED. The layout moved the right way (041122 Google page 7 ink bottom 686.6 -> 661.1 pt, page 8 489.6 -> 457.4, page 9 733.1 -> 726.0) but the arm can give back 66.8 pt and the page is 209 pt over. REVERTED. NOTE: this is the same relaxation as the relay's arm 2b, which measured LibreOffice 9/9/10/1/1 -> 10/10/10/1/1, two NEW LO refusals - so it is now refuted on both legs.",
+    "total": 244
+   },
+   {
+    "at": "2026-12-18 07:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the ful",
+    "total": 4
+   },
+   {
+    "at": "2026-12-18 07:19",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural i",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T00:17Z",
   "last_engine": "edb810976",
-  "last_moved": 1,
-  "last_moved_from": "google",
-  "last_total": 244,
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 4,
   "outcomes": [
    "kept",
    "error",
@@ -377,12 +377,15 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e. the paragraph's whole pitch is under one line box, write the auto construct; every other paragraph keeps HEAD's exact construct byte for byte). Built, corpus converted (244 in 1.4 min). FOOTPRINT: 8 of 244 document.xml change. MEASURED THROUGH DRIVE (gpage.py, release p2w-flooronly-18dec-relay, all 8): eq-matrix-05 2 -> 1 page, REFUSAL CLEARED. But bank-statement-horizontal-rules-only 1 -> 2 NEWLY REFUSED, script-devanagari-heavy-08 2, itr 2, 330_cad 2 (unchanged, already refused), and the three forms 041122 12 -> 17, Fillable 12 -> 17, Prakashan 12 -> 15. So 4 refused -> 5 with three documents much worse. REFUTED, and it refutes the SHAPE of the arm rather than a dose: a form's NORMAL 11 pt line at a 12 pt pitch (240 tw) is already under one 1.15 em box (253 tw), so 'only the degenerate fragment' selects most of a dense form's body, and on those paragraphs the auto form drops the w:before the exact form was charging. Both this arm and attempt 140 clear eq-matrix-05 and both are killed by the SAME document: bank-statement-horizontal-rules-only, a sheet whose every body paragraph is a floored fragment - the one page in the corpus where the auto construct's licence has no solution anywhere. A future arm on this row needs a PAGE-level test (every top-level paragraph floored -> keep exact), not a per-paragraph one; the counter exists in loAutoDeficitTw(xml,out) out[1] but the rewrite back to exact does not. The flag was reverted from the tree by the commit gate (unmeasured engine); the arm is recorded in FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md. Engine unchanged, corpus reconverted at HEAD d68eac4fcd2fedff, 0 of 244 differing from the recorded stamp.",
+  "reason": "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural in LibreOffice and before+r*size in Google, which are the same number; every tighter paragraph keeps its exact construct. Built, converted all four refusals. LibreOffice page counts UNCHANGED (9/9/10/1) - the gate works. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 32.39, Prakashan 68.53 -> 68.95, the other two unchanged. WHY: advance and baseline cannot both be matched with one attribute. Under exact the baseline sits at before + 0.8*line; under auto at before' + ascent. Matching the advance leaves (ascent - 0.8*box) ~ 0.22 em ~ 2.3 pt of vertical shift on every converted paragraph. That is the -2.27 pt the 17 Dec arm measured, and it is structural, not a bad constant.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -494,7 +497,10 @@
    "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);'. 041122 page 9's 63 text-bearing paragraphs are 62 anchored boxes + 1 flowed line: one line hit the zero-gap anchor rule (flowFromBox:7067, err 20.24pt >= ZERO_GAP_FLOOR_PT 6.0) which sets ctx.positioned and routes the rest of the page through the uncharged anchorShape path. BUILT (engine 92c26f647ab553a9, corpus 244 in 1.6 min). MEASURED: page 9's ledger extra 79 -> 4977 = 63 x 79 exactly, and the page is finally seen at google=17369 against a 16841 budget - but 4898 tw of it is in absolutely positioned boxes the flow cannot move, so it stays 528 tw over. GOOGLE, five Drive renders this run: 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2 - UNCHANGED from HEAD (12/12/12/2/2). LibreOffice: 9/9/10/1/1 - unchanged, so unlike arms 1+2+3 and 2b this one is LO-safe and is refuted on Google alone. Engine reverted to 562b4558250de5d3, corpus rebuilt, regress.py --check PASS.",
    "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=99 5/3476/19842 AUTOPAGE/9. N=2 returns 2 of 62 boxes and the page stays 4384 tw UNDER budget, so the fit test still cannot see it - the flowed line's own positioner error is 20.22 pt, the same miss Annexure-2 had, so the next row re-trips the rule. N=99 moves page 9's 18 labels by median -117.20 pt (worst -192.65), drops the ink floor 839.1 -> 415.1 of 841.9, and makes 8 colliding pairs. Corpus (244, converted): only 15 documents have any zero-gap anchor, N=2 changes 7/244 docxml, N=99 11/244, no page count moves - but N=99 adds a LibreOffice page to Prakashan (10->11) and N=2 makes 311_fir_police_form LOSE its last line (14 words). Refuted: the escalation cannot be narrowed usefully. Engine left at 562b4558250de5d3, regress.py --check PASS.",
    "THE HAIRLINE RESERVE TIER (commit c3e1ff785): a rewritten page whose own overrun is no more than the reserve already in use (p2w.autoreserve 400) is paid at p2w.hairreserve 1200. itr-computation-with-slab-table Google 2 -> 1 page, refusal cleared, 44/47 checks. Narrowing measured: ungated 1200 touched 47 of 244, overrun<=1200 touched 10, overrun<=reserve touches 5. The other 4 changed documents keep their Google check count exactly (5/5,5/5,3/3,4/4) and their page count; LO 1/1/1/4/1 all at source. regress.py --check PASS full corpus.",
-   "ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e. the paragraph's whole pitch is under one line box, write the auto construct; every other paragraph keeps HEAD's exact construct byte for byte). Built, corpus converted (244 in 1.4 min). FOOTPRINT: 8 of 244 document.xml change. MEASURED THROUGH DRIVE (gpage.py, release p2w-flooronly-18dec-relay, all 8): eq-matrix-05 2 -> 1 page, REFUSAL CLEARED. But bank-statement-horizontal-rules-only 1 -> 2 NEWLY REFUSED, script-devanagari-heavy-08 2, itr 2, 330_cad 2 (unchanged, already refused), and the three forms 041122 12 -> 17, Fillable 12 -> 17, Prakashan 12 -> 15. So 4 refused -> 5 with three documents much worse. REFUTED, and it refutes the SHAPE of the arm rather than a dose: a form's NORMAL 11 pt line at a 12 pt pitch (240 tw) is already under one 1.15 em box (253 tw), so 'only the degenerate fragment' selects most of a dense form's body, and on those paragraphs the auto form drops the w:before the exact form was charging. Both this arm and attempt 140 clear eq-matrix-05 and both are killed by the SAME document: bank-statement-horizontal-rules-only, a sheet whose every body paragraph is a floored fragment - the one page in the corpus where the auto construct's licence has no solution anywhere. A future arm on this row needs a PAGE-level test (every top-level paragraph floored -> keep exact), not a per-paragraph one; the counter exists in loAutoDeficitTw(xml,out) out[1] but the rewrite back to exact does not. The flag was reverted from the tree by the commit gate (unmeasured engine); the arm is recorded in FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md. Engine unchanged, corpus reconverted at HEAD d68eac4fcd2fedff, 0 of 244 differing from the recorded stamp."
+   "ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e. the paragraph's whole pitch is under one line box, write the auto construct; every other paragraph keeps HEAD's exact construct byte for byte). Built, corpus converted (244 in 1.4 min). FOOTPRINT: 8 of 244 document.xml change. MEASURED THROUGH DRIVE (gpage.py, release p2w-flooronly-18dec-relay, all 8): eq-matrix-05 2 -> 1 page, REFUSAL CLEARED. But bank-statement-horizontal-rules-only 1 -> 2 NEWLY REFUSED, script-devanagari-heavy-08 2, itr 2, 330_cad 2 (unchanged, already refused), and the three forms 041122 12 -> 17, Fillable 12 -> 17, Prakashan 12 -> 15. So 4 refused -> 5 with three documents much worse. REFUTED, and it refutes the SHAPE of the arm rather than a dose: a form's NORMAL 11 pt line at a 12 pt pitch (240 tw) is already under one 1.15 em box (253 tw), so 'only the degenerate fragment' selects most of a dense form's body, and on those paragraphs the auto form drops the w:before the exact form was charging. Both this arm and attempt 140 clear eq-matrix-05 and both are killed by the SAME document: bank-statement-horizontal-rules-only, a sheet whose every body paragraph is a floored fragment - the one page in the corpus where the auto construct's licence has no solution anywhere. A future arm on this row needs a PAGE-level test (every top-level paragraph floored -> keep exact), not a per-paragraph one; the counter exists in loAutoDeficitTw(xml,out) out[1] but the rewrite back to exact does not. The flag was reverted from the tree by the commit gate (unmeasured engine); the arm is recorded in FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md. Engine unchanged, corpus reconverted at HEAD d68eac4fcd2fedff, 0 of 244 differing from the recorded stamp.",
+   "ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight - hPt] when rotDeg==0 and hPt < pageHeight, behind p2w.clampBottom=1. Built (engine 0d6792fa7257bb4e), corpus converted 244 in 1.6 min: ZERO of 244 document.xml change, so the arm is a NO-OP on the whole corpus and no render can move a page count. WHY: the only shapes in the corpus that run past the bottom edge are 041122's two page-covering rectangles at y=0 h=842.1 pt on an 841.89 pt sheet, and they are TALLER than the sheet, so the hPt < pageHeight guard - the only clamp that means anything, since a box taller than the page cannot be fitted onto it - excludes exactly the two shapes the arm was proposed for. Prakashan carries none; the corpus has no third case. This closes the 'paper-edge clamp' lead that FINDINGS/18DEC and the 18 Dec census named as the top untried arm: it is not untried now, and it has no subject. Engine reverted, corpus reconverted at HEAD d68eac4fcd2fedff, 0 of 244 differing from the recorded stamp.",
+   "ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the full line it lays under exact. Built and converted all four Google refusals. LibreOffice page counts: 041122 9 -> 14, Fillable 9 -> 14, Prakashan 10 -> 12, eq-matrix-05 1 -> 1. REFUTED by a one-paragraph probe: LO will not lay a proportional line below HALF its natural height - w:line of 6, 12, 24, 48 and 120 twips all advance the same 5.70 pt at 10 pt text, only 240 (100 percent) advances the natural 11.80. The two renderers' floors are incompatible; no construct carries a sub-half-line pitch in both.",
+   "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural in LibreOffice and before+r*size in Google, which are the same number; every tighter paragraph keeps its exact construct. Built, converted all four refusals. LibreOffice page counts UNCHANGED (9/9/10/1) - the gate works. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 32.39, Prakashan 68.53 -> 68.95, the other two unchanged. WHY: advance and baseline cannot both be matched with one attribute. Under exact the baseline sits at before + 0.8*line; under auto at before' + ascent. Matching the advance leaves (ascent - 0.8*box) ~ 0.22 em ~ 2.3 pt of vertical shift on every converted paragraph. That is the -2.27 pt the 17 Dec arm measured, and it is structural, not a bad constant."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

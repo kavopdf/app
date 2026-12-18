@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → running IST · 35 min**
+**18 Dec 2026 · slot 06:55 → running IST · 36 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,7 @@
 |--:|:--|--:|:--|
 | 07:17 | **reverted** | 0/4 | ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the ful |
 | 07:19 | **reverted** | 0/4 | ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural i |
+| 07:31 | **reverted** | 0/4 | ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx |
 
 ## Why nothing moved, in this run's own words
 
@@ -71,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → running · 35 min |
+| Slot window | 06:55 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
+| Tool beats | 57 |
 | Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 36 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,6 +89,7 @@
 | build - compiling the engine | **3 min** | `##` |
 | fix - diagnose and change the engine | **8 min** | `######` |
 | measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

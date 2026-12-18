@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → running IST · 35 min**
+**18 Dec 2026 · slot 06:55 → running IST · 36 min**
 
 Stage **A**. Google refused **4**, LibreOffice refused **0** - while either is above zero the only
 legal row is `[page-count]`, so that is the only kind of work this run took.
@@ -27,7 +27,7 @@ legal row is `[page-count]`, so that is the only kind of work this run took.
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,13 +49,14 @@ second gate that decides whether a document survives Word.
     Google refused: Prakashan_Print_Fidelity_Handbook      renders 12, source 10
     Google refused: eq-matrix-05                           renders 2, source 1
 
-Two arms, both built, converted and measured on all four. Neither landed; both are recorded in
-`ATTEMPTS.json` against `00_page_count` as attempts 144 and 145, with their numbers.
+Three arms, all built, converted and measured. None landed; all three are recorded in `ATTEMPTS.json`
+against `00_page_count` as attempts 144, 145 and 146, with their numbers.
 
 | attempt | change | LibreOffice pages | pixel leg (share@5) | verdict |
 |---|---|---|---|---|
 | 144 | hairline kept, `lineRule="exact"` -> `"auto"` | 041122 9 -> **14**, Fillable 9 -> **14**, Prakashan 10 -> **12**, eq-matrix-05 1 -> 1 | not reached | refuted |
 | 145 | `w:line="240"` `auto`, only where the remainder does not floor | **9 / 9 / 10 / 1, unchanged** | eq-matrix-05 23.67 -> **32.39**, Prakashan 68.53 -> **68.95** | refuted |
+| 146 | charge `anchorShape`'s carrier paragraph to `googleExtraTw` at the carried line's size | eq-matrix-05 **1, unchanged** | eq-matrix-05 23.67 -> **30.52**, max_pt 39.84 -> **75.84** | refuted |
 
 A one-paragraph probe through LibreOffice settles why. At 10 pt text, `w:lineRule="auto"` with
 `w:line` of 6, 12, 24, 48 and 120 twips **all advance the same 5.70 pt**; only 240 twips advances
@@ -98,21 +99,30 @@ fires, while the live Google render puts content at 841.58 pt of a 759.45 pt bod
 Google excess is about 190 pt short of the real one on this document. The rewrite machinery is the
 right shape; its input is wrong.
 
-## Handed to the next run, measured but not built
+## Attempt 146 - the arm the numbers said to build, and what it proved
 
-A read-only sub-agent reproduced the budget ledger and located the missing term. `anchorShape`
-(`DocxWriter.java:8486`) emits one carrier paragraph per anchored shape - 35 of them on
-`eq-matrix-05` page 1 - each holding one drawing and no text, and charges it 1 twip and zero Google
-excess, while Google lays a line box for every paragraph it imports. The missing charge is
-**7885 tw = 394.25 pt**, against 191.45 pt of slack. Charged at the carried line's size it makes the
-per-page `autoPage` rewrite fire; charged at the paragraph mark's 1 pt it is inert, which is the arm
-the repo already measured as inert.
+A read-only sub-agent reproduced the budget ledger and located the term the engine does not charge.
+`anchorShape` (`DocxWriter.java:8486`) emits one one-twip carrier paragraph per anchored shape - 35
+of them on `eq-matrix-05` page 1 - each holding one drawing and no text, and adds nothing to
+`googleExtraTw`, while Google lays a line box for every paragraph it imports. Charged at the carried
+line's size (not at the 1 pt paragraph mark, which is the arm the repo already measured as inert),
+the ledger moves **exactly** as predicted:
 
-It was not built this run: the same measurement says the rewrite moves the ink (485.0 -> 612.7 pt on
-this document), and whether the *benchmark* file even carries the 35 carriers is unsettled -
-`merge-anchor-carriers.py` folds 32 of them after the write. Both are written up in
-`FINDINGS/18DEC-THE-UNCHARGED-ANCHOR-CARRIER-IS-THE-MISSING-190PT-18DEC-fixer.md`, with the blast
+    before   written=8447 flow=8425 extra=4560  pinned=3904 cellGrow=3904 budget=16836
+    after    written=8447 flow=8425 extra=12445 pinned=3904 cellGrow=3904 budget=16836
+
+a gain of 7885 tw = 394.25 pt, and `written + extra = 20892 > 16836`, so the per-page `autoPage`
+rewrite fires instead of being abandoned. LibreOffice still renders 1 page.
+
+**It is refuted on the pixel leg**: `eq-matrix-05` share@5 23.67 -> 30.52, max_pt 39.84 -> 75.84.
+The charge is correct and the construct it unlocks is the defect - the rewrite pays for the page in
+ink, which is the same trade the two line-rule arms made. Written up in
+`FINDINGS/18DEC-THE-UNCHARGED-ANCHOR-CARRIER-IS-THE-MISSING-190PT-18DEC-fixer.md` with the blast
 radius (78 of 244 documents, 1505 carriers) and what would overturn it.
+
+What that leaves: the four refusals need a page representation whose ink does not move when it is
+compressed - anchored text, not a flowed paragraph - or they stay refused. That is the next arm, and
+it is a bigger one than a `w:spacing` change.
 
 ## The txt
 
@@ -129,12 +139,12 @@ radius (78 of 244 documents, 1505 carriers) and what would overturn it.
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → running · 35 min |
+| Slot window | 06:55 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
+| Tool beats | 57 |
 | Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 36 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
@@ -145,6 +155,7 @@ radius (78 of 244 documents, 1505 carriers) and what would overturn it.
 | build - compiling the engine | **3 min** | `##` |
 | fix - diagnose and change the engine | **8 min** | `######` |
 | measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 
 The window above is report.py's, and it is short: this run claimed the slot at 06:56 and is writing
 this at 08:35 IST. `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` records the
