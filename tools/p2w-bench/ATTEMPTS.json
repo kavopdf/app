@@ -2160,7 +2160,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 11,
+  "attempts": 18,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2246,10 +2246,45 @@
     "outcome": "reverted",
     "reason": "ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured t",
     "total": null
+   },
+   {
+    "at": "2026-12-19 01:33",
+    "outcome": "reverted",
+    "reason": "arm A: HEAD baseline re-measured through the documented Drive route - Google 12, LO 9, source 9 (control reproduces the store)"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm B: remove 2581 of 2653 anchored shapes (97%) - Google 12 -> 12. Google does not charge per anchored shape"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm C: every trHeight hRule atLeast -> exact (88 rows) - Google 12 -> 12. Google ignores hRule=exact and grows the row to its content"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm D: remove all 88 cantSplit - Google 12 -> 12. An unsplittable row is not what displaces the page"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm E: -Dp2w.pitchinline=1 through the full post-merge path - Google 12 -> 17. Refuted, and worse"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm F: delete all 26 tables - Google 12 -> 9. The three surplus pages are the tables, nothing else in the document"
+   },
+   {
+    "at": "2026-12-19 01:34",
+    "outcome": "reverted",
+    "reason": "arm G: zero w:before on all 485 cell paragraphs - Google 12 -> 11. One of the three surplus pages is cell before"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T19:12Z",
+  "last_attempt": "2026-12-18T20:04Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
