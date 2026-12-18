@@ -1,4 +1,3 @@
-| 15 Dec 03:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 15 Dec 04:20 | fixer | slot FORCED released - no reason given |
 | 15 Dec 04:20 | fixer | slot claimed - fixer running |
 | 15 Dec 04:46 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
@@ -198,3 +197,4 @@
 | 18 Dec 09:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 09:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 09:54 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 18 Dec 10:01 | fixer | slot claimed - fixer running |

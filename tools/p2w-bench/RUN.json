@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Explore: Google-leg trace - which tool produces Google verdi",
-  "Explore: empty-page mechanism - breakPage is dead code on HE"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "09:44",
- "ended_ts": 1797567242.762075,
+ "started_ts": 1797568265.0595682,
+ "started": "10:01",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "09:13",
- "started_ts": 1797565430.1101854
+ "needs_human": 0
 }
