@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 2 engines over the 46 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=1 vs those rows are a sum across builds; 198 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (259 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,9 @@
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
