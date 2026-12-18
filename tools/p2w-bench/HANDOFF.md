@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:33` attempt 123 on 00_page_count -> reverted
 - `14:33` attempt 124 on 00_page_count -> reverted
 - `15:30` attempt 125 on 00_page_count -> reverted (0/7 moved)
 - `17:01` attempt 126 on 00_page_count -> reverted (1/7 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:29` agent deployed: google-excess / B - why the engine's predicted Google excess is 190 pt short: the uncharged anchorSh
 - `07:30` agent landed: eq-matrix-05 / A -> FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md
 - `07:32` attempt 146 on 00_page_count -> reverted (0/4 moved)
+- `08:17` attempt 147 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
