@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 185,
+  "attempts": 186,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 13:41",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the drawing run carries sz=2 like its carrier paragraph - 041122 and its twin 12 -"
-    },
-    "completed": 0,
-    "moved": 2,
-    "outcome": "kept",
-    "reason": "KEPT: the drawing run now carries sz=2 like its carrier paragraph. 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled both 12 -> 11 Google pages (gpage.py, own build, release p2w-sha",
-    "total": 244
-   },
    {
     "at": "2026-12-18 14:42",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 21:51",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -392,12 +392,13 @@
    "lead",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f).",
+  "reason": "FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed that Google cannot resolve those, falls back to a substitute font, and that the wider substitute is the wrap count the engine's model cannot see (307 of Prakashan's 6801 twips of excess must be wrap, not line boxes). Measured: de-hyphenating every name (041122 135 names, Prakashan 3153) makes Prakashan WORSE - 11 -> 13 pages (tag armE_prakashan_r2145, last page ink 11.2) - and leaves 041122 at 12. So the hyphenated names are being resolved, not substituted, and the space form is a different (taller) face. Refuted in one round trip; the wrap-count term is still unexplained and is not font naming.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -539,7 +540,8 @@
    "ARM B, ONE BUCKET UNDER EVERY RULED ROW (rowbucket.py: an atLeast w:trHeight is lowered by 15 tw where it still covers the cell's own sum of before+line, so Google's staircase lays the declaration). Released as rowbucket-18dec-relay, suffix rb1, measured in one Drive pass against the same-run control: 041122-Account_Opening_Form 12 -> 11, Account_Opening_Form_Fillable_filled 12 -> 11, Prakashan_Print_Fidelity_Handbook 11 -> 11. 79/77/66 rows lowered of 88/93/79. LibreOffice page counts 9/9/10 unchanged. NOT landed: the two forms are still refused (11 vs 9) - the remaining sheet is the anchored shape layer of declared page 9, which the bucket does not touch - and blanket application moves LibreOffice ink 0.75 pt a row, past the 5 pt tolerance from about row 8, which is what ROW_RUNG_MAX_ROWS=10 exists for (very-long-single-column-table 2.36 -> 38.84). The landing form is the same bucket SCOPED to the page whose Google laid height exceeds the sheet, at ROW_RUNG_UNDER_TW=15, using ctx.googleExtraTw vs pageBudgetTw.",
    "ARM C, the bucket SCOPED BY THE PAGE-OVERFLOW MODEL (rowbucket-page.py: split the body at w:br type=page, compute each declared page's Google laid height with the measured law before+1.2207*max(2.25,size) and max(laid(trHeight), cell content), and lower atLeast rows only on a page whose height exceeds the sheet, only up to the computed excess). Dry run over the 244: 6 documents touched, 53 rows - blast radius small, which is the point. Measured (rowbucketpage-18dec-relay, suffix sp1): 041122 12 -> 12, Fillable 12 -> 12, and the four other touched documents 59_landscape 2, landscape-page 3, newsletter-3col 1, script-tamil-01 1 all unchanged. REFUTED as a scoping criterion: the model's excess on the 041122 page is ~11 pt, so 15 rows were lowered, and the page needs the ~59 pt the blanket arm spends on 79 rows (which does buy 11 pages). The model under-reads the overflow, so the scope must be the engine's own page-fit judgement (ctx.googleExtraTw vs pageBudgetTw), not a re-derivation of it.",
    "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives that run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide; 8 on 041122, 8 on Fillable, 9 on Prakashan). Measured with gpage-local.py on released bytes, one Drive round trip each, control and arm in the same pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11, last-page ink bottom 11.2 pt both sides on the forms. LibreOffice on the same bytes: 9/9, 9/9, 10/10 - identical. So Google bills a break-only paragraph at its PARAGRAPH MARK, not at its run: the 13.44 pt per carrier measured on eq-matrix-05 does not transfer to a w:br run, and the break paragraph is already free. The 8 breaks on 041122 cost it nothing. Refuted in both renderers; the pass is not wired in.",
-   "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f)."
+   "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f).",
+   "FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed that Google cannot resolve those, falls back to a substitute font, and that the wider substitute is the wrap count the engine's model cannot see (307 of Prakashan's 6801 twips of excess must be wrap, not line boxes). Measured: de-hyphenating every name (041122 135 names, Prakashan 3153) makes Prakashan WORSE - 11 -> 13 pages (tag armE_prakashan_r2145, last page ink 11.2) - and leaves 041122 at 12. So the hyphenated names are being resolved, not substituted, and the space form is a different (taller) face. Refuted in one round trip; the wrap-count term is still unexplained and is not font naming."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
