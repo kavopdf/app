@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 17:02 → running IST · 23 min**
+**18 Dec 2026 · slot 17:02 → 17:27 IST · 24 min**
 
 
 ## Stage A — the two numbers that decide it
@@ -53,15 +53,19 @@ otherwise.
 
 ## What remains on Stage A
 
-The one mechanism that addresses the measured cause on `eq-matrix-05` is the cross-`Para` same-line
-merge: `DocxWriter.flowRow` (`:5943`) already renders boxes standing on one baseline with tab stops at
-the measured x, and `isRow` (`:5925`) already tests for it **inside** one `Para`. What does not exist
-is the same test **across consecutive `Para` objects**, where the grouping is decided in `PdfToWord`.
-That arm needs an engine build, a full corpus conversion, a full-corpus measurement, and then both
-`gcheck.py` and `gdisp.py` — a page taken with ink is not a fix, and this run is the evidence.
+The mechanism that addresses the measured cause on `eq-matrix-05` is the same-baseline fragment
+merge, and it must be said plainly that it has been **tried and refused four times** — 12 Dec (4
+LibreOffice regressions), 13 Dec (LibreOffice share5 25.48 → 42.20), 18 Dec (29 documents failing more
+of Google's 42 checks), and 16 Dec as a spec only. Every one of those was a **post-write transform on
+the `.docx`**, and none of them could be scored on displacement, which is the reading this run has
+just supplied. What has never been built is the same grouping **inside the writer**: `flowRow`
+(`:5943`) already renders boxes standing on one baseline with tab stops at the measured x, and
+`isRow` (`:5925`) already tests for it within one `Para`; what does not exist is that test **across
+consecutive `Para` objects**, where the grouping is decided in `PdfToWord`. If a fifth attempt is
+made, it should be that one, and it should be judged by `gcheck.py` and `gdisp.py` together.
 
-**How long this run took.** Claimed 17:02, this report written 19:05 IST — **2h 03m**. The header
-above reads a quarter of that because `round.py` restamps the start when a run inherits a dead record; that is
+**How long this run took.** Claimed 17:02; the work ran to 19:05 IST — **2h 03m** across three
+attempts, four Google renders and a full-corpus gate. The header above reads 24 min because `round.py` restamps the start when a run inherits a dead record; that is
 `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open, and it is why the
 header is quoted from `report.py` rather than written by hand.
 
@@ -110,7 +114,7 @@ not split, not a line-box deficit, and it is where the next run should go.
 | | |
 |:--|:--|
 | **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (264 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries explA-01, explB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -136,10 +140,11 @@ not split, not a line-box deficit, and it is where the next run should go.
 
 ### The run before this one said
 
-> Both things this run could have landed, it measured first, and one of them was already in the tree as
-> a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
-> tool that produces one. A page-count arm judged on page count alone would have landed the spacer
-> change today and moved every line of that document 63 pt further from where the page drew it.
+> Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
+> not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
+> a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
+> change today and moved every line of that document 63 pt further from where the page drew it. The
+> engine was not touched, and the count is still 4.
 >
 > **The four refusals, in one table, each with a displacement number** — all four re-rendered through
 > Drive this run on the tree's own bytes, exports kept:
@@ -179,12 +184,12 @@ not split, not a line-box deficit, and it is where the next run should go.
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 23 min |
+| Slot window | 17:02 → 17:27 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 46 |
 | Longest silence | **8.9 min** — from 17:03:16, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 22 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 24 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -192,12 +197,12 @@ not split, not a line-box deficit, and it is where the next run should go.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 | other - not attributed to a tool | **2 min** | `###` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `stage A: 4 google refusals; corpus warm on tree engine; measuring eq-matrix-05 with debugFlow`
 - `stage A: verified store verdicts match tree bytes for all 4 refusals; designing the charge experiment`

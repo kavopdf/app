@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 17:02 → running IST · 23 min**
+**18 Dec 2026 · slot 17:02 → 17:27 IST · 24 min**
 
 
 ## Clean count
@@ -52,10 +52,11 @@
 
 ### The run before this one said
 
-> Both things this run could have landed, it measured first, and one of them was already in the tree as
-> a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
-> tool that produces one. A page-count arm judged on page count alone would have landed the spacer
-> change today and moved every line of that document 63 pt further from where the page drew it.
+> Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
+> not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
+> a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
+> change today and moved every line of that document 63 pt further from where the page drew it. The
+> engine was not touched, and the count is still 4.
 >
 > **The four refusals, in one table, each with a displacement number** — all four re-rendered through
 > Drive this run on the tree's own bytes, exports kept:
@@ -95,12 +96,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 23 min |
+| Slot window | 17:02 → 17:27 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 46 |
 | Longest silence | **8.9 min** — from 17:03:16, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 22 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 24 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,12 +109,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 | other - not attributed to a tool | **2 min** | `###` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `stage A: 4 google refusals; corpus warm on tree engine; measuring eq-matrix-05 with debugFlow`
 - `stage A: verified store verdicts match tree bytes for all 4 refusals; designing the charge experiment`
