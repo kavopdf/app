@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:46` attempt 183 on 00_page_count -> reverted (0/244 moved)
-- `21:32` attempt 184 on 00_page_count -> reverted (0/244 moved)
 - `21:36` attempt 185 on 00_page_count -> reverted (0/244 moved)
 - `21:51` attempt 186 on 00_page_count -> reverted (0/244 moved)
 - `21:52` agent deployed: 00_page_count / A - the 2 pt on page 9 - a general construct that shaves a page whose laid height mi
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:21` attempt 191 on 00_page_count -> reverted
 - `03:22` attempt 192 on 00_page_count -> reverted
 - `03:22` attempt 193 on 00_page_count -> reverted
+- `04:33` attempt 194 on 00_page_count -> reverted (0/3 moved)
+- `04:33` attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 

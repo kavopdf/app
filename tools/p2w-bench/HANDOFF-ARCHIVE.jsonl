@@ -1624,3 +1624,5 @@
 {"_list": "notes", "_entry": {"at": "07:32", "text": "attempt 146 on 00_page_count -> reverted (0/4 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:17", "text": "attempt 147 on 00_page_count -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:19", "text": "agent deployed: 00_page_count / A - ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 D"}}
+{"_list": "notes", "_entry": {"at": "09:43", "text": "attempt 152 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "09:54", "text": "attempt 153 on 00_page_count -> reverted"}}

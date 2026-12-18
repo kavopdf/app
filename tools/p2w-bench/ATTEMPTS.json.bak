@@ -1,68 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 189,
+  "attempts": 194,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 17:25",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tre",
-    "total": 4
-   },
-   {
-    "at": "2026-12-18 17:25",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "THE TWO TABLE SPACERS' PHANTOM LINE HEIGHT (w:line 631 and 254 -> 1, w:before untouched), on the tree's eq-matrix-05.docx. Still 2 pages; last-page ink bottom 183.3 -> 125.7 pt, so it recovers about 5",
-    "total": 4
-   },
-   {
-    "at": "2026-12-18 18:15",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS b",
-    "total": 3
-   },
-   {
-    "at": "2026-12-18 18:17",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "SUPERSEDES attempt 174 of this same run. The same-baseline merge was landed mid-run and reverted before the slot closed: it clears eq-matrix-05 2 -> 1 (measured, control reproduces the store) and regr",
-    "total": 4
-   },
-   {
-    "at": "2026-12-18 18:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "416_many_tiny_pages measured in Google with the same-baseline merge applied - 299 merges on the 300-page document: renders 300 pages, exactly its source (last-page ink bottom 90.7 pt). The largest bla",
-    "total": 4
-   },
    {
     "at": "2026-12-18 19:40",
     "changed": {
@@ -214,14 +154,74 @@
     "outcome": "reverted",
     "reason": "ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) in",
     "total": null
+   },
+   {
+    "at": "2026-12-19 03:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "4 Google arms on the 3 page-count refusals, each on its own Drive name. Control reproduces 12/12/11 on the tree's bytes. w:sz 2->12 (6pt): 15 pages. TableText style 1pt: 12 pages (inert). Arm L (trHei",
+    "total": null
+   },
+   {
+    "at": "2026-12-19 03:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "arm: every w:sz 2 -> 12 (emit 6pt on 041122). Built and measured: Google 12 -> 15 pages. REFUTED - enlarging the size makes the refusal worse, so no arm that doses the declared size can clear it. The ",
+    "total": null
+   },
+   {
+    "at": "2026-12-19 03:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "arm: TableText style w:sz 20 -> 2 (1pt). Built and measured: Google 12 -> 12. REFUTED - Google does not lay one box per paragraph at the paragraph style's size, so the style is inert and the surplus i",
+    "total": null
+   },
+   {
+    "at": "2026-12-19 03:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "arm: row staircase declared 8 twips under Google's lattice point, bucket from the cumulative height, every row keeping its source height. Built and measured: Google 11/11/11, LibreOffice 9/9/10, 04112",
+    "total": null
+   },
+   {
+    "at": "2026-12-19 04:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google cl",
+    "total": 3
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T17:11Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
-  "last_moved_from": "proxy",
-  "last_total": 244,
+  "last_moved_from": "google",
+  "last_total": 3,
   "outcomes": [
    "kept",
    "error",
@@ -366,12 +366,17 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) instead of one paragraph per fragment. Google: 041122 12->14, twin 12->14, Prakashan 11->19 under suffix rg18d; the CONTROL built from the same tree with no arm under suffix ph18d returned the SAME 14/14/19, so the arm moved nothing in either direction. LO 9/9/10 both sides. Reverted, engine at HEAD. What the control exposed: the store's 12/12/11 for these three carries docxml eb49bacc/69cbd546/447288bd on engine 4c4ab5349244b4f2, and a clean build of that same engine hash emits 15b405aa/f5c3ef90/deff649e - different bytes, 1452 vs 1273 paragraphs - so the control is not reproducible. New tool cache-vs-build.py: 3 of 4 (the refusals) and 2 of 14 (random) do not rebuild to the cached bytes. Finding committed.",
+  "reason": "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -515,7 +520,12 @@
    "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives that run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide; 8 on 041122, 8 on Fillable, 9 on Prakashan). Measured with gpage-local.py on released bytes, one Drive round trip each, control and arm in the same pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11, last-page ink bottom 11.2 pt both sides on the forms. LibreOffice on the same bytes: 9/9, 9/9, 10/10 - identical. So Google bills a break-only paragraph at its PARAGRAPH MARK, not at its run: the 13.44 pt per carrier measured on eq-matrix-05 does not transfer to a w:br run, and the break paragraph is already free. The 8 breaks on 041122 cost it nothing. Refuted in both renderers; the pass is not wired in.",
    "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f).",
    "FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed that Google cannot resolve those, falls back to a substitute font, and that the wider substitute is the wrap count the engine's model cannot see (307 of Prakashan's 6801 twips of excess must be wrap, not line boxes). Measured: de-hyphenating every name (041122 135 names, Prakashan 3153) makes Prakashan WORSE - 11 -> 13 pages (tag armE_prakashan_r2145, last page ink 11.2) - and leaves 041122 at 12. So the hyphenated names are being resolved, not substituted, and the space form is a different (taller) face. Refuted in one round trip; the wrap-count term is still unexplained and is not font naming.",
-   "ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) instead of one paragraph per fragment. Google: 041122 12->14, twin 12->14, Prakashan 11->19 under suffix rg18d; the CONTROL built from the same tree with no arm under suffix ph18d returned the SAME 14/14/19, so the arm moved nothing in either direction. LO 9/9/10 both sides. Reverted, engine at HEAD. What the control exposed: the store's 12/12/11 for these three carries docxml eb49bacc/69cbd546/447288bd on engine 4c4ab5349244b4f2, and a clean build of that same engine hash emits 15b405aa/f5c3ef90/deff649e - different bytes, 1452 vs 1273 paragraphs - so the control is not reproducible. New tool cache-vs-build.py: 3 of 4 (the refusals) and 2 of 14 (random) do not rebuild to the cached bytes. Finding committed."
+   "ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) instead of one paragraph per fragment. Google: 041122 12->14, twin 12->14, Prakashan 11->19 under suffix rg18d; the CONTROL built from the same tree with no arm under suffix ph18d returned the SAME 14/14/19, so the arm moved nothing in either direction. LO 9/9/10 both sides. Reverted, engine at HEAD. What the control exposed: the store's 12/12/11 for these three carries docxml eb49bacc/69cbd546/447288bd on engine 4c4ab5349244b4f2, and a clean build of that same engine hash emits 15b405aa/f5c3ef90/deff649e - different bytes, 1452 vs 1273 paragraphs - so the control is not reproducible. New tool cache-vs-build.py: 3 of 4 (the refusals) and 2 of 14 (random) do not rebuild to the cached bytes. Finding committed.",
+   "4 Google arms on the 3 page-count refusals, each on its own Drive name. Control reproduces 12/12/11 on the tree's bytes. w:sz 2->12 (6pt): 15 pages. TableText style 1pt: 12 pages (inert). Arm L (trHeight 1 + before 0): 9/9/10 - clears all three, but 041122 scores 26/47 against a corpus median of 40, so it deletes the table geometry. Agents: the staircase is 63.0pt of a 2525.7pt deficit; a faithful full removal gives 11/11/11 and 24/47. Next arm is column geometry. Also landed the cache-vs-build control fix (0/3 -> 3/3).",
+   "arm: every w:sz 2 -> 12 (emit 6pt on 041122). Built and measured: Google 12 -> 15 pages. REFUTED - enlarging the size makes the refusal worse, so no arm that doses the declared size can clear it. The 1pt is already the engine's own fit.",
+   "arm: TableText style w:sz 20 -> 2 (1pt). Built and measured: Google 12 -> 12. REFUTED - Google does not lay one box per paragraph at the paragraph style's size, so the style is inert and the surplus is not a style-size artefact.",
+   "arm: row staircase declared 8 twips under Google's lattice point, bucket from the cumulative height, every row keeping its source height. Built and measured: Google 11/11/11, LibreOffice 9/9/10, 041122 scores 24/47 = HEAD's 24/47. REFUTED as a fix - removes the whole 63.0pt staircase and the refusal stands, because the deficit is 2525.7pt.",
+   "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -2160,13 +2170,8 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 23,
+  "attempts": 24,
   "history": [
-   {
-    "at": "2026-12-12 03:23",
-    "outcome": "reverted",
-    "reason": "Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard break landing wrong, not a height overrun."
-   },
    {
     "at": "2026-12-13 12:32",
     "changed": {
@@ -2303,6 +2308,18 @@
     "outcome": "reverted",
     "reason": "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, la",
     "total": null
+   },
+   {
+    "at": "2026-12-19 04:05",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page",
+    "total": 244
    }
   ],
   "last": null,
@@ -2310,21 +2327,23 @@
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 30,
+  "last_total": 244,
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
    "reverted",
    "reverted"
   ],
-  "reason": "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD.",
+  "reason": "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed.",
   "reasons": [
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
    "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
    "ARM 2 (armC): the same 173 empty in-cell filler paragraphs, but each given a real run <w:r><w:rPr><w:sz w:val=2/><w:szCs w:val=2/></w:rPr><w:t xml:space=preserve> </w:t></w:r> instead of only a paragraph-mark rPr - the hypothesis being that Google ignores the paragraph mark and takes the smallest RUN on the line. Byte probe on the HEAD build, Drive -> Google Doc -> PDF export -> PyMuPDF count. GOOGLE 12 -> 12. INERT, and WORSE inside the last page: its content bottom moved 791.6 -> 822.4 pt (the run ADDED a line box, it did not shrink one). 173 tokens added. Proved wrong: a 1 pt run does not lower Google's minimum line box for an empty paragraph; the charge is a fixed floor that neither w:sz nor a run can move.",
    "ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured that page as 2.0 pt over the sheet, so 5.6 pt of declared height (80 -> 72 tw on all 62) should have collapsed the empty 12th sheet. Byte probe on the HEAD build, Drive -> Google Doc -> PDF -> PyMuPDF. GOOGLE 12 -> 12 AND THE RENDER DID NOT MOVE AT ALL: g11's content bottom is 791.6 pt before and 791.6 pt after, all twelve sheet bottoms identical to the HEAD leg. Tokens unchanged 4476. Declared pages 9 -> 9, so LibreOffice cannot move either. Proved wrong: w:line in this range does not reach Google's page at all - Google lays 1.18 em regardless of the declared value, so no dose of the declared pitch on these paragraphs can move a Google page. That closes the shave-the-pitch family for this document with a measurement rather than an inference.",
-   "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD."
+   "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD.",
+   "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed."
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",

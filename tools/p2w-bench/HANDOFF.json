@@ -384,10 +384,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "09:54",
-   "text": "attempt 153 on 00_page_count -> reverted"
-  },
-  {
    "at": "11:54",
    "text": "attempt 8 on page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved)"
   },
@@ -622,6 +618,10 @@
   {
    "at": "04:33",
    "text": "attempt 194 on 00_page_count -> reverted (0/3 moved)"
+  },
+  {
+   "at": "04:33",
+   "text": "attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)"
   }
  ],
  "plan": "",
