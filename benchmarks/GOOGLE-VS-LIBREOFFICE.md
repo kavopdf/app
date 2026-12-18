@@ -2,13 +2,13 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 67 of 240 pass every check offered
+    LibreOffice : 68 of 240 pass every check offered
     Google Docs : 13 of 240 pass every check offered
 
 ## Which engine each half was measured on
 
     measured on        : the bytes this tree builds - both halves, 240 of 240 pairs
-    tree now           : 1961659919132442
+    tree now           : 4c4ab5349244b4f2
     Google on the tree engine      : 240 of 240 pairs
     LibreOffice on the tree engine : 240 of 240 pairs
 
@@ -16,7 +16,7 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 137 | 213 | **Google** |
+| `18_displacement` | 136 | 213 | **Google** |
 | `04_chars_missing` | 6 | 57 | **Google** |
 | `23_line_pitch` | 14 | 60 | **Google** |
 | `45_char_accuracy` | 1 | 41 | **Google** |
@@ -24,7 +24,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `13_text_colours` | 9 | 41 | **Google** |
 | `59_shape_anchor` | 47 | 76 | **Google** |
 | `60_text_column_right_edge` | 25 | 50 | **Google** |
-| `44_header_footer` | 10 | 28 | **Google** |
+| `44_header_footer` | 9 | 28 | **Google** |
 | `25_invisible_text` | 4 | 14 | **Google** |
 | `47_margins` | 30 | 38 | **Google** |
 | `10_font_sizes` | 2 | 8 | **Google** |
