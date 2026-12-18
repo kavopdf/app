@@ -269,16 +269,6 @@
  "context": "Engine 4c4ab5349244b4f2; tree and store agree; 244 of 244 measured on it. Google 13 of 244 clean, LibreOffice 68 of 241 clean. Three page-count refusals. Two new tools carry the arms and their measurements: rowbucket.py (blanket, best measured: 12->11 on both forms) and rowbucket-page.py (scoped, refuted as a scope). A bare ConvertAll does NOT reproduce the store's artifact - the corpus path runs _merge_carriers and _merge_baselines post-write; build arms from corpus-slice.py --only, never from ConvertAll.",
  "history": [
   {
-   "at": "02:38",
-   "how": "released",
-   "plan": ""
-  },
-  {
-   "at": "03:51",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "05:50",
    "how": "forced",
    "plan": ""
@@ -365,6 +355,16 @@
   },
   {
    "at": "23:11",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "23:34",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "23:34",
    "how": "forced",
    "plan": ""
   }
@@ -623,8 +623,8 @@
  ],
  "plan": "",
  "run": {
-  "started": "23:11",
-  "ended": null,
-  "ended_how": null
+  "started": "23:34",
+  "ended": "23:34",
+  "ended_how": "forced"
  }
 }
