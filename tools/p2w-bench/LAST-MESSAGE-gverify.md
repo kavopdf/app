@@ -1,48 +1,37 @@
-# Google verification — capability table written, stage still `classify`
+# P2W Google Verify - Run Report
 
-**Stage: classify.** 244 documents in the corpus, 244 measured through Google, 240 scored, 227 fail
-at least one check, 4 refused on page count.
+**18 Dec 2026 · 12:30 IST · stage classify**
 
-The LibreOffice half is no longer behind. Both halves now read **240 of 240 pairs on the tree engine
-`d68eac4fcd2fedff`**, so every row of the table is a real pair and not a comparison across engines.
+> 244 of 244 measured in Google (240 scored, 4 refused on page count). Google passes every check on 13 of the 240 scored; LibreOffice on 68 of the 240 pairs measured on the same engine.
 
-| pass every check offered | LibreOffice | Google Docs |
-|---|---:|---:|
-| of 240 scored | 68 | 13 |
+This run found the stage was classify, so it took no new Google measurement. The capability table had been built while part of the LibreOffice half still described an older engine, so that half was re-measured first and both columns now sit on the engine in the tree. The regenerated table is committed.
 
-## Which check fails how many documents (Google)
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **76 of 240** |
+## Measured
 
-| check | docs |
-|---|---:|
-| `18_displacement` | 214 |
-| `59_shape_anchor` | 76 |
-| `23_line_pitch` | 61 |
-| `04_chars_missing` | 57 |
-| `60_text_column_right_edge` | 50 |
-| `17_matched_runs` | 48 |
-| `13_text_colours` | 41 |
-| `45_char_accuracy` | 41 |
-| `47_margins` | 38 |
-| `44_header_footer` | 27 |
-| `43_within_10pt_x` | 22 |
-| `05_chars_extra` | 16 |
-| `25_invisible_text` | 13 |
-| `35_rotation` | 12 |
-| `26_text_overlap` | 12 |
+| | |
+|:--|--:|
+| scored | **240** |
+| refused on page count | **4** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **68** of 240 |
 
-The remaining checks each fail between 6 and 1 documents. `18_displacement` alone costs 214 of the 227
-failing documents, and Google is the stricter renderer on it (LibreOffice fails 136).
+## Checks Google fails and LibreOffice does not
 
-## Refused, and what that blocks
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **214** | 23 |
+| `59\_shape\_anchor` | **76** | 9 |
+| `23\_line\_pitch` | **61** | 1 |
+| `04\_chars\_missing` | **57** | 0 |
+| `17\_matched\_runs` | **48** | 2 |
+| `60\_text\_column\_right\_edge` | **50** | 8 |
+| `45\_char\_accuracy` | **41** | 0 |
+| `47\_margins` | **38** | 4 |
 
-4 documents are refused by Google on page count: `041122-Account_Opening_Form` and
-`Account_Opening_Form_Fillable_filled` render 12 pages for a source of 9,
-`Prakashan_Print_Fidelity_Handbook` renders 12 for 10, and `eq-matrix-05` renders 2 for 1. LibreOffice
-refuses none. A refusal is not a pass, and both gates must read 0 before any other row may be taken.
+The first row is the class to take: `18\_displacement`, 214 documents in Google against 23 in LibreOffice.
 
-## Next
-
-`stage.py` still says **classify 227 failing documents - the table is older than the results**. That
-label is the classifier's own file (`benchmarks/DEFECT-CLASSES-GOOGLE.md`), not this capability table,
-so it is the classifier cron's slot to take. This run's deliverable is committed: the capability table
-and both result stores, 240 of 240 on each side.
