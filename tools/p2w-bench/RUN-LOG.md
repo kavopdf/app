@@ -1,5 +1,3 @@
-| 15 Dec 04:47 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
-| 15 Dec 03:54 | fixer | slot claimed - fixer running |
 | 15 Dec 04:40 | fixer | attempt 00_page_count -> reverted (0/243 moved) |
 | 15 Dec 05:03 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
 | 15 Dec 05:03 | fixer | slot FORCED released - no reason given |
@@ -199,3 +197,4 @@
 | 18 Dec 11:54 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved) |
 | 18 Dec 12:00 | fixer | slot FORCED released - relay 18dec: STAGE A, google 4 refused / lo 0; no engine change of mine; two agents measured, correction recorded (the :50 sandbox was alive) |
 | 18 Dec 12:05 | fixer | attempt page-count:eq-matrix-05 -> reverted (0/244 moved) |
+| 18 Dec 12:18 | fixer | attempt page-count:eq-matrix-05 -> reverted (0/244 moved) |

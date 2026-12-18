@@ -3513,7 +3513,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3573,23 +3573,37 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 12:05",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal clear",
+    "total": 244
    }
   ],
   "kept": false,
   "last": null,
   "last_attempt": "2026-12-17T19:12Z",
-  "last_engine": "88337c44c",
+  "last_engine": "25fe506b0",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack.",
+  "reason": "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal cleared, one created, so not landed. 161 of 244 docx changed; 0 documents lose a text token across all word parts (the 14-document 'loss' was this run's own probe reading only document.xml; the footer moves to word/footer1.xml).",
   "reasons": [
    "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
-   "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack."
+   "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack.",
+   "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal cleared, one created, so not landed. 161 of 244 docx changed; 0 documents lose a text token across all word parts (the 14-document 'loss' was this run's own probe reading only document.xml; the footer moves to word/footer1.xml)."
   ],
   "reset_at": "2026-12-15T17:14Z",
   "skipped_at": "13 Dec 19:35",
