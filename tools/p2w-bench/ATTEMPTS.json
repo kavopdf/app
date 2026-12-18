@@ -2160,7 +2160,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 18,
+  "attempts": 19,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2281,10 +2281,15 @@
     "at": "2026-12-19 01:34",
     "outcome": "reverted",
     "reason": "arm G: zero w:before on all 485 cell paragraphs - Google 12 -> 11. One of the three surplus pages is cell before"
+   },
+   {
+    "at": "2026-12-19 01:37",
+    "outcome": "reverted",
+    "reason": "arm H: cell before=0 AND 88 trHeight hRule=exact together - Google 12 -> 11, identical to arm G, so exact adds nothing. Cell margins are 0 on all 26 tables, so padding is not the rest"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-18T20:04Z",
+  "last_attempt": "2026-12-18T20:07Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",

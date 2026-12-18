@@ -1,89 +1,7 @@
-# Fixer report - 2026-12-18 23:57
-
-```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 23:57 → 00:21 IST · 24 min**
+**19 Dec 2026 · slot 00:55 → running IST · 42 min**
 
-
-## The stage, and the two numbers that decide it
-
-**STAGE A.** Google is above zero, so `00_page_count` was the only legal row and no other kind of
-work was taken.
-
-| | Google Docs (primary) | LibreOffice (secondary) |
-|---|---|---|
-| refused (page count) | **3 of 244** | **0 of 244** |
-| pass every check offered | **13** | **68** |
-| measured on the tree engine `4c4ab534` | 244 of 244 | 244 of 244 |
-
-Google is the number that matters and it is the one behind: 13 clean against LibreOffice's 68, and
-the 3 refusals LibreOffice does not have — `041122-Account_Opening_Form` (12 for 9),
-`Account_Opening_Form_Fillable_filled` (12 for 9), `Prakashan_Print_Fidelity_Handbook` (11 for 10).
-
-## Patches in hand, and what landed
-
-**No engine patch in hand, and nothing landed to the engine.** All three attempts were byte probes on
-the HEAD build, so there was no engine change to commit and no claim of one. What was committed is
-the evidence: one findings file, three attempt records and the sub-agent ledger. Every commit was
-pushed with `regress.py --check` green on the full corpus.
-
-## Rows closed
-
-**0.** Three attempts recorded on `page-count:041122-Account_Opening_Form` — attempts 9, 10 and 11,
-all `reverted`. The row stays open.
-
-## The attempts, and what each measured
-
-Measured through the documented Drive route — `upload` → `GOOGLEDRIVE_CREATE_FILE` →
-`GOOGLEDRIVE_DOWNLOAD_FILE` (application/pdf) → PyMuPDF — with the HEAD build as the before-leg
-measured today: **Google 12 pages, LibreOffice 9, source 9.** Every Drive copy was deleted.
-
-| arm | change | Google pages | verdict |
-|---|---|---|---|
-| 1 | `sz=2` paragraph mark on the 173 empty in-cell filler paragraphs | **12 → 12** | inert; 4476 tokens unchanged |
-| 2 | a real 1 pt run in the same 173 paragraphs | **12 → 12** | inert and worse: last sheet's bottom 791.6 → 822.4 pt |
-| 3 | `w:line` 80 → 72 tw on the 62 tail paragraphs of declared page 9 | **12 → 12** | render identical to 0.1 pt on all twelve sheets |
-
-Arm 1 refuted that Google scales an empty paragraph's charge by the paragraph mark's `w:sz`; arm 2
-that it takes the smallest run on the line — together they kill the suggestion carried into this run
-("merge the in-cell spacers"), since **172 of the 173 are the cell's only paragraph**. Arm 3 is the
-sharpest: 5.6 pt of declared height was removed from a page measured 2.0 pt over, and **not one
-sheet bottom moved**, so `w:line` in this range does not reach Google's page at all.
-
-## What the run established
-
-The sheet map of 041122, measured for the first time: sources 1–6 are exact; sources 7, 8 and 9 each
-spill a tail onto a new sheet, and the last spill is an **empty** sheet. The 12-for-9 is three
-independent overruns, not one page over by three — which is why every arm so far moved one and left
-two.
-
-Then the arithmetic: declared page 7 is 832.45 pt of a 841.9 pt page, and g7 + g8 together hold the
-whole of source page 7 at ~1121 pt — **1.33 sheets**. It cannot fit one sheet at the pitch this
-writer declares, wherever a break is placed. The excess is the writer's hairline `w:line` against
-Google's 1.18 em line box on every line, and `DocxWriter:1980` records that the cell form of that
-charge is deliberately kept out of the page-break test because putting it in rewrote 183 documents
-of the 233 that fit today. **The three refusals are exactly the documents where that charge crosses
-the page.** What is left is a construct that changes how many lines Google lays, not how tall each
-one is.
-
-## What remains
-
-* **Stage A: 3 Google refusals, 0 LibreOffice refusals.** Not moved this run.
-* Pending: 201 rows, 229 closeable by a patch, 5 blocked on a Google measurement.
-* Unmeasured debt: none by `gverify.py --report` (244 of 244 current). `grestamp.py --stamp` refused
-  — *"the proof describes df613ed43f1a90a6, the tree is 4c4ab5349244b4f2 - re-prove, do not guess"*
-  — while `corpus-changed.py --record` reported 24 `.docx` changed since its last record. Those two
-  disagree; the findings file says which tool owns which and warns against re-rendering 24 documents
-  on the strength of the weaker number.
-
-## How long the run took
-
-Claimed 23:57, released 00:21 — **24 minutes**, 50 tool beats. Two sub-agents were deployed in the
-first ten minutes, one on the account-form overflow and one on Prakashan, and both returned before
-any change was made; both are recorded in the handoff ledger.
-
----
 
 ## Clean count
 
@@ -104,8 +22,8 @@ any change was made; both are recorded in the handoff ledger.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 9.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 8 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -115,17 +33,54 @@ any change was made; both are recorded in the handoff ledger.
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:14 | **reverted** | 0/None | ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty par |
-| 00:14 | **reverted** | 0/None | ARM 2 (armC): the same 173 empty in-cell filler paragraphs, but each given a real run <w:r><w:rPr><w:sz w:val=2/><w:szCs w:val=2/></w:rPr><w:t xml:space=preserve> </w:t></w:r> instead of only a paragr |
-| 00:20 | **reverted** | 0/None | ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured t |
+| 01:33 | **reverted** | None/None | arm A: HEAD baseline re-measured through the documented Drive route - Google 12, LO 9, source 9 (control reproduces the store) |
+| 01:34 | **reverted** | None/None | arm B: remove 2581 of 2653 anchored shapes (97%) - Google 12 -> 12. Google does not charge per anchored shape |
+| 01:34 | **reverted** | None/None | arm C: every trHeight hRule atLeast -> exact (88 rows) - Google 12 -> 12. Google ignores hRule=exact and grows the row to its content |
+| 01:34 | **reverted** | None/None | arm D: remove all 88 cantSplit - Google 12 -> 12. An unsplittable row is not what displaces the page |
+| 01:34 | **reverted** | None/None | arm E: -Dp2w.pitchinline=1 through the full post-merge path - Google 12 -> 17. Refuted, and worse |
+| 01:34 | **reverted** | None/None | arm F: delete all 26 tables - Google 12 -> 9. The three surplus pages are the tables, nothing else in the document |
+| 01:34 | **reverted** | None/None | arm G: zero w:before on all 485 cell paragraphs - Google 12 -> 11. One of the three surplus pages is cell before |
+| 01:37 | **reverted** | None/None | arm H: cell before=0 AND 88 trHeight hRule=exact together - Google 12 -> 11, identical to arm G, so exact adds nothing. Cell margins are 0 on all 26 tables, so padding is not the rest |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the mechanism was in the wrong population, and this run's job was to
+> find out which one.
+>
+> Three runs before this one measured the **paragraph** population on these three refusals:
+> the paragraph mark on the empty in-cell fillers, a real 1 pt run in the same fillers, and the
+> declared `w:line` of the tail paragraphs. All three were inert. The 23:57 run closed with the
+> conclusion that what is left is "a construct that changes how many lines Google lays, not how
+> tall each one is" - which is right about the construct and pointed the next run at the obvious
+> candidate, the 2653 anchored shapes.
+>
+> Arm B killed that: 97 % of the shapes removed, Google still renders 12.
+>
+> Arm F answered it instead. Delete the 26 tables and nothing else, and Google renders exactly
+> the source's 9 pages. So the surplus sheets are the tables, and every previous arm was measuring
+> a population that contributes none of them.
+>
+> Arm G found the first third of it: the 681 cell paragraphs carry 4461 pt of `w:before` between
+> them, on rows declared `hRule="atLeast"` that Google grows to its own content. Zeroing it takes
+> 12 to 11. Arm C and arm H say Google ignores `hRule="exact"`, so the row cannot be pinned from
+> the declaration - the content has to get shorter. Arms D and H say `cantSplit` and cell padding
+> are not it either.
+>
+> That leaves two pages, and the arithmetic says where they are: declared segment 7 is 836.5 pt of
+> 841.9 and segment 8 is 800.1 of 841.9, so both spill on any growth at all. The cell `before` is
+> one page; the other two are inside the tables and are not the row declaration, not `cantSplit`,
+> not cell margins, and not the shapes.
+>
+> No patch is in hand, and none is claimed. What is in hand is the localisation, and it is the
+> first time this document has been pinned to one population in four runs.
+
+### The run before this one said
 
 > Three arms, all refuted, and the refutations are the result rather than a failure to produce one.
 >
@@ -156,9 +111,8 @@ any change was made; both are recorded in the handoff ledger.
 > many lines Google lays**, not how tall each one is — and the two routes to that are fewer lines or a
 > smaller em, both of which the 42 checks read as fidelity loss. Nothing this run tried could have
 > closed a row, and the run says so rather than dressing three inert probes as progress.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -172,14 +126,16 @@ any change was made; both are recorded in the handoff ledger.
 > class can be judged until the control is re-measured on the bytes the tree actually builds. That is
 > what this run hands the next one: cache-vs-build.py, which converts and compares, and a rate - 3 of 4
 > on the refusals, 2 of 14 at random.
+>
+> Accounts share 9% of their significant words - a different account (the cut is 50%).
 
-Accounts share 9% of their significant words - a different account (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 9.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 10.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -188,21 +144,18 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-01` | which code path emits the in-cell empty filler and w | 00:17 | 00:17 | not recorded |
-| `pageB-01` | which declared page of Prakashan Google splits, and  | 00:17 | 00:18 | 1 min |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:57 → 00:21 · 24 min |
+| Slot window | 00:55 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
-| Longest silence | **10.9 min** — from 23:57:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 24 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **21.9 min** — from 00:55:45, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **40 min of 41 = 98%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -210,10 +163,16 @@ Accounts share 9% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
-| fix - diagnose and change the engine | **5 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
-| record - attempt, handoff, class rows | **2 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **8 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `found corpus cache built by stale classes, not the tree engine - force rebuilding`
+- `probing whether Google charges per anchored shape (2653 shapes ~ 2.6 sheets)`
+- `writing the finding: the 3 surplus pages are the tables, not the line boxes`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -233,8 +192,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

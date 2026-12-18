@@ -29945,3 +29945,10 @@
 {"t": 1797624254.293274, "ist": "01:34:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797624257.9928837, "ist": "01:34:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797624263.042537, "ist": "01:34:23", "ev": "beat", "d": "writing the finding: the 3 surplus pages are the tables, not the line boxes"}
+{"t": 1797624430.9335356, "ist": "01:37:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624440.9213276, "ist": "01:37:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797624446.5657465, "ist": "01:37:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797624448.2599075, "ist": "01:37:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797624453.8235376, "ist": "01:37:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797624473.0715227, "ist": "01:37:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797624478.6899292, "ist": "01:37:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
