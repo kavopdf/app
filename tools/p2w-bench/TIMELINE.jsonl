@@ -29595,3 +29595,11 @@
 {"t": 1797601928.9678867, "ist": "19:22:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797601932.611475, "ist": "19:22:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797602585.7271268, "ist": "19:33:05", "ev": "beat", "d": "relay: verifying two page-count hypotheses in DocxWriter"}
+{"t": 1797604452.8067648, "ist": "20:04:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797604456.4887705, "ist": "20:04:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797604477.409508, "ist": "20:04:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797604483.110951, "ist": "20:04:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797604518.2232049, "ist": "20:05:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797604524.0194938, "ist": "20:05:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797604527.3711562, "ist": "20:05:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797604533.037999, "ist": "20:05:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

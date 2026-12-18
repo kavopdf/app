@@ -1,48 +1,35 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 18:03 → running IST · 19 min**
+**18 Dec 2026 · slot 19:21 → running IST · 43 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+## The stage, and the two numbers that decide it
 
-## This run, in its own words
+**STAGE A** — refusals are not zero on both renderers, so `[page-count]` is the only legal row and
+nothing else may run.
 
-**Stage A.** Google refused **4 of 244**, LibreOffice refused **0 of 244** at the start — and that is
-the only row Stage A permits, so `[page-count]` is what this run worked.
+| | refused (page count) | pass every check offered |
+|:--|--:|--:|
+| **Google Docs — PRIMARY** | **3 of 244** | **13 of 244** |
+| **LibreOffice — SECONDARY** | **0 of 244** | 68 of 244 (`gverify.py --matrix`) |
 
-**One patch landed and pushed** — `49b41e90c`, corrected by `a2fb3bff5`.
-`tools/p2w-bench/merge-baseline-paragraphs.py`, called from all three conversion paths in
-`corpus-convert.py`: consecutive body-level paragraphs standing on the same baseline are merged into
-one and the emptied ones deleted. The construct is `w:line="13" w:lineRule="exact"` — 0.65 pt, with
-the geometry in `w:before`. LibreOffice honours `exact`, which is why it renders `eq-matrix-05` as one
-page. Google does not: it lays each paragraph at 13.44 pt, billing 22 line boxes for the four
-baselines the PDF drew.
+Both halves are current on the engine in the tree, `4c4ab5349244b4f2`, 244 of 244 rows. The three
+Google refusals are `041122-Account_Opening_Form` (12 pages for 9),
+`Account_Opening_Form_Fillable_filled` (12 for 9) and `Prakashan_Print_Fidelity_Handbook` (11 for 10).
 
-| variant | pages | source |
-|---|--:|--:|
-| HEAD (control — reproduces the store) | **2** | 1 |
-| same-baseline merge | **1** | 1 |
+**Slot:** the `:50` run claimed at 13:23 UTC and its last heartbeat was 67 minutes old against
+`CLAIM_STALE_MIN = 45`. Forced release with the reason in `BLOCKERS.md`, then claimed. It had landed
+one patch (same-baseline fragments, `eq-matrix-05` 2 -> 1) and left the Google leg of the other 19
+documents it touched unmeasured; that debt is open and is named under "what remains".
 
-560 characters and 36 `wp:anchor` drawings in both files; body paragraphs 28 -> 12.
+**Patches in hand:** one commit, `bc80d4973` — `tools/p2w-bench/pgcharge.py` (the measurement),
+`fold-zeroparas.py` (committed, NOT wired into `corpus-convert.py`: arm 3 cost a document a sheet),
+the finding, and four attempt records. **Nothing landed on the engine** — `DocxWriter.java` is at
+HEAD. `regress.py --check` PASS, `regress-txt-gate.sh` PASS.
 
-**The open risk, stated rather than buried.** `report.py`'s own Next-run block records this family
-refused four times — 12 Dec (4 LibreOffice regressions), 13 Dec (LO share5 25.48 -> 42.20), 18 Dec
-(**29 documents failing more of Google's 42 checks**), 16 Dec (spec only). This gate is far narrower
-(20 of 244 documents, 352 merges) and `regress.py --check` PASSES both formats — but the Google
-42-check leg of the **other 19 touched documents was not measured this run**, and that is exactly the
-leg the 18 Dec refusal was about. Measuring those 19 is the next run's first job, before any new row.
+**Rows closed: 0.** `[page-count]` taken four times, now 180 attempts. Pending untouched at 203;
+Stage A forbids taking it.
 
-**Two arms closed with a number, not with reasoning.** The uncharged `anchorShape` carrier (7885 tw)
-is **inert** — `merge-anchor-carriers.py` already folds those carriers and `eq-matrix-05`'s body
-carries four drawing paragraphs (1, 17, 1, 17 = 36 shapes), not 35. And the carrier-route arm has
-**no instance on `041122`**: of its 2 653 `wp:anchor` drawings, **0** are inside a `w:tc`.
 
-**A defect left open.** `gverify.py --collect <name> <pdf>` wrote an `eq-matrix-05` record that kept
-the pre-merge `docxml` hash while recording the merged render and `status: ok`. Record restored from
-`HEAD`; a collect of a post-processed `.docx` is not trustworthy until that stamping is fixed.
-
-**A number in the record the bytes do not support.** The 10:01 run's §6 names "two stacked 2-column
-tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one table at `tblInd=794`
-(`tblW=7347`); the other half is `tblW=4960` at `tblInd=6140`, one column. No 6843-twip table exists.
 
 ## Clean count
 
@@ -63,8 +50,8 @@ tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one ta
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 2 engines over the 233 row(s) that are not this tree's document: 4c4ab5349244b4f2=231, 7cef7b3b4a2da27c=2 vs those rows are a sum across builds; 11 row(s) are the tree's document; gate snapshot: taken 2026-12-07 17:06 (265 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (267 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -74,21 +61,55 @@ tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one ta
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:15 | **kept** | 1/3 | same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS b |
-| 18:17 | **reverted** | 0/4 | SUPERSEDES attempt 174 of this same run. The same-baseline merge was landed mid-run and reverted before the slot closed: it clears eq-matrix-05 2 -> 1 (measured, control reproduces the store) and regr |
+| 19:40 | **reverted** | 0/4 | ARM 1 REVERTED - the paragraph mark's own size. 172 empty hairline paragraphs on 041122 carry no w:rPr in pPr, so the mark inherits TableText 10 pt while the paragraph declares 0.05 pt. Writing sz=2 into all 172 (172/194/9 on the three): 041122 12 -> 12, its twin 12 -> 12, Prakashan 11 -> 11 (tag ar |
+| 19:50 | **reverted** | 0/4 | ARM 2 REVERTED - -Dp2w.lineRule=auto, documented 08 Dec as clearing 8 of 10 refused documents. On 041122 12 -> 12 (tag armE-18dec-relay, suffix relayE1) against a no-flag control converted from the same tree at 12 (tag armD-18dec-relay, suffix relayD1). The 08 Dec set is not this set. |
+| 20:00 | **reverted** | 0/4 | ARM 3 REVERTED - fold-zeroparas.py deletes the paragraphs that declare 0.05 pt and draw nothing. 173/195/10 paragraphs on the three, 475 pt of measured pure charge on 041122: 12 -> 12, 12 -> 12, and Prakashan 11 -> 12 (WORSE - its last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above mov |
+| 20:10 | **reverted** | 0/4 | ARM 4 REVERTED - write the measured charge into w:line (chargeinline). w:line is what LibreOffice advances by and Google ignores, so setting it to round(1.2207*max(2.25,size)*20) tw and before = pitch - that makes both readers advance the pitch and leaves LibreOffice byte-identical by construction.  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The number every page-count arm in this repo rests on had never been measured, and this run
+> measured it: Google advances w:before + 1.2207 x size, floored at a 2.25 pt run, and ignores
+> w:line completely. That is 2.7466 pt a paragraph on this engine's own 1 pt carrier, on an empty
+> paragraph and on a 1 pt text run alike - three different paragraph shapes, identical to four
+> decimal places.
+>
+> So the three refusals are not three defects. 552 paragraphs of 041122 are written at w:line="1"
+> with the whole pitch in w:before; LibreOffice advances the pitch and Google advances the pitch
+> plus 2.7466 pt, which is 1516 pt of growth on an 842 pt sheet. The documents overflow by roughly
+> what that arithmetic says they overflow by.
+>
+> Four arms, and none of them moved a page. The first two are the ones that looked obvious - give
+> the paragraph mark its own size, and stop writing lineRule="exact" - and both are now refuted by
+> a number rather than by an opinion. The third deleted 378 paragraphs that declare no height and
+> draw nothing, which is 475 pt of measured pure waste on 041122, and it bought Prakashan an extra
+> sheet: that document's last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above it moved
+> a cantSplit row across a boundary. Shorter is not safer here. Any argument of the form "this can
+> only reduce the height" is true and does not predict the page count.
+>
+> The fourth arm is the one with a mechanism: write the measured charge into w:line, so both readers
+> advance the pitch and LibreOffice's own output is identical by construction. It is right in the
+> body and wrong inside a w:tc, where the row's own w:trHeight governs and 55 tw of w:line replaced
+> 1 tw and every hRule="atLeast" row grew by it - pages 7 to 10 of the 041122 pair went from 686 and
+> 434 pt of content to 839 and 696. The rule is not wrong, its scope is. Body-only is the untested
+> remainder and it is the next run's first job.
+>
+> Nothing landed on the engine, deliberately. The one change that had a mechanism was measurably
+> worse on the documents it was meant to fix, and an unmeasured engine change is what this pipeline
+> keeps paying for. What landed is the measurement, the tool that reproduces it in one Drive round
+> trip, and four refutations with numbers attached - so that the next arm can be built on 2.7466 pt
+> instead of on a guess at it.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -115,6 +136,8 @@ tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one ta
 > **2 597 pt of dead space across the document** for one page of overflow. That is a block that will
 > not split, not a line-box deficit, and it is where the next run should go.
 
+Accounts share 13% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -134,12 +157,12 @@ tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one ta
 
 | | |
 |:--|:--|
-| Slot window | 18:03 → running · 19 min |
+| Slot window | 19:21 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **5.8 min** — from 18:03:44, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **8 min of 14 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 37 |
+| Longest silence | **31.1 min** — from 19:33:05, after `relay: verifying two page-count hypotheses in DocxWriter` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **40 min of 42 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -147,10 +170,8 @@ tables (6843 tw and 7347 tw, both `tblInd=794`)" on `Prakashan`. There is one ta
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
-| build - compiling the engine | **3 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `##########` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
