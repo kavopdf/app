@@ -1,16 +1,13 @@
 {
- "agents": [
-  "eq-mA-01",
-  "googB-01"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "07:33",
- "ended_ts": 1797559396.522628,
+ "started_ts": 1797560884.223817,
+ "started": "07:58",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "06:55",
- "started_ts": 1797557156.143943
+ "needs_human": 0
 }
