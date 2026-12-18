@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → running IST · 36 min**
+**18 Dec 2026 · slot 06:55 → running IST · 37 min**
 
 Stage **A**. Google refused **4**, LibreOffice refused **0** - while either is above zero the only
 legal row is `[page-count]`, so that is the only kind of work this run took.
@@ -74,18 +74,18 @@ arm measured, and it does not shrink for any choice of box.
 
 One, and it landed: `a4ef219c0` -
 `tools/p2w-bench/FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md`.
-It carries the probe, both arms' measurements and the arithmetic, so the next run does not rebuild
+It carries the probe, all three arms' measurements and the arithmetic, so the next run does not rebuild
 them. The commit gate printed **PASS**, `google-safe : no construct Google ignores has spread`, and
 the debt ratchet allowed its one movement.
 
 No engine change landed, deliberately. `OWNERSHIP.md` 4b: a number is only true for the engine it
-was measured on, and every engine commit resets that clock. Neither arm was landable, so committing
+was measured on, and every engine commit resets that clock. No arm was landable, so committing
 one would have cost a full re-measurement of the corpus for nothing.
 
 ## Rows closed
 
-**0.** Two attempts made, both refuted with a number, neither closed a row. `pending.py` reads 150
-rows and 0 blocked on a Google measurement.
+**0.** Three attempts made, all three refuted with a number, none closed a row. `pending.py` reads
+150 rows and 0 blocked on a Google measurement.
 
 ## Where the next run starts
 
@@ -139,21 +139,21 @@ it is a bigger one than a `w:spacing` change.
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → running · 36 min |
+| Slot window | 06:55 → 07:33 · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 62 |
 | Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 36 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 37 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **3 min** | `##` |
-| fix - diagnose and change the engine | **8 min** | `######` |
+| fix - diagnose and change the engine | **8 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 
