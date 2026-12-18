@@ -5368,7 +5368,18 @@ public final class DocxWriter {
         long offX = Math.round(s.xPt * EMU_PER_PT);
         long offY = Math.round(s.topPt * EMU_PER_PT);
         int relHeight = 100000000 + (id & 0xFFFF);
-        sb.append("<w:r><w:drawing>")
+        // THE RUN'S OWN SIZE, NOT THE PARAGRAPH MARK'S.
+        //
+        // The paragraph above carries w:line="1" exact and a sz=2 paragraph mark, and the writer
+        // charges 1.2 pt for the carrier on that basis. The run that holds the drawing carried no
+        // rPr at all, so it inherited docDefaults - Calibri 11 pt - and a renderer that bills the
+        // RUN's line box, which is what Google Docs does, laid every one of these carriers at
+        // 13.44 pt instead of 1.2. Measured 18 Dec on 041122-Account_Opening_Form, which has 2,653
+        // drawing runs (680 of them on its ninth sheet): giving the run the size the paragraph
+        // already declares takes Google from 12 pages to 11 for a 9-page source, and its twin
+        // Account_Opening_Form_Fillable_filled from 12 to 11, with the text word-for-word identical
+        // (7,109 words before and after) and LibreOffice 9 -> 9 on both.
+        sb.append("<w:r><w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr><w:drawing>")
                 .append("<wp:anchor distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\"")
                 .append(" simplePos=\"0\" relativeHeight=\"").append(relHeight).append("\"")
                 .append(" behindDoc=\"1\" locked=\"0\" layoutInCell=\"1\" allowOverlap=\"1\">")

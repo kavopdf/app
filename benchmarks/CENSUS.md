@@ -29,7 +29,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 041122-Account_Opening_Form | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
 | itr-computation-with-slab-table | 77.77 | 0.0 | -43.2 | 7.0 | 13.0% |
 | 77_arabic_rtl_document | 73.12 | 0.5 | 32.2 | 20.0 | 1.0% |
-| legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 13.0 | 3.0% |
+| legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 14.0 | 3.0% |
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
