@@ -113,3 +113,24 @@ current however far the tree moves.
 
 No detector was silenced, no document exempted, no check loosened, nothing deleted, and the engine
 is at HEAD.
+
+---
+
+## 6. Second agent's census: what could make two pods disagree (read-only, no proof)
+
+Every ordering in `DocxWriter`/`PdfToWord` is source-determined and stable *within* a run — the only
+identity-hashed map that is ever iterated is `PdfToWord.copyForWrite()`:756, which orders remap calls
+and nothing else. So the candidates that can differ between pods are not sort orders:
+
+* **`PdfToWord`:7091–7112, the GC/OOM retry ladder** (`System.gc()` between attempts). This pod has
+  1607 MiB. A build that takes a retry branch produces a different document, and nothing in the
+  engine hash or the store records which branch ran. **This is the top candidate.**
+* **68 `p2w.*` `System.getProperty` switches** (`DocxWriter`:175, 177, 254, 278, 300, 320, 490, 519,
+  1631 …; `PdfToWord`:855, 856, 5132–5134, 9335). The cache key includes the flag string, so a
+  *recorded* flag would be caught — an *unrecorded* JVM default would not.
+* No file-system dependence: no font enumeration, no fontconfig call, no asset-directory read.
+
+Discriminating measurement for the next run: a per-page table of (`lines.size()`, box count,
+`<w:p>` count) diffed between two pods. The first page that diverges says whether the line builder
+(`toLines`:4151, the `prevY` chain) or the writer's row decision changed. And check the retry ladder's
+own log line first — it costs one grep.

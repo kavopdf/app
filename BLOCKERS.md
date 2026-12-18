@@ -1343,3 +1343,20 @@ Evidence the holder was dead, not quiet:
 - stage A still needs 3 Google refusals cleared.
 Relay released with --force and claimed. Fix for the cause: a run must release the slot as its last act,
 and a run whose LAST-MESSAGE.md is already pushed must not hold the claim.
+
+## 2026-12-18 23:35 IST - OPEN BLOCKER: the store's control does not rebuild (found by this relay run)
+`gverify._record_current()` calls a row current when `record["engine"] == engine_now()`, and
+`engine_now()` hashes only the engine's `.java`. It cannot see that the build produces a different
+document. Measured this run on 041122-Account_Opening_Form: store says docxml eb49bacc / 1273
+paragraphs / Google 12 pages on engine 4c4ab5349244b4f2; a clean build of that same engine hash
+emits 15b405aa / 1452 paragraphs and Google renders it at 14 pages, twice, under two names.
+`fonts-fetch.sh` changed nothing.
+`tools/p2w-bench/cache-vs-build.py` (new) converts and compares: 3 of 4 on the three refusals plus
+320, 2 of 14 on a random sample. So all three Google refusals are non-reproducing, and about one
+document in seven elsewhere is.
+WHY IT BLOCKS: every page-count arm is judged against 12/12/11 while the tree builds 14/14/19, so an
+arm can be scored as a win or a loss on a control nobody can rebuild. Until the moved documents are
+re-measured on the tree's own build and written into the store, Stage A cannot be closed honestly.
+WHAT WOULD CLEAR IT: run `cache-vs-build.py --all`, re-measure Google pages for every MOVED document
+on the tree's build, and make the currency rule refuse a row whose bytes a fresh build does not
+reproduce.

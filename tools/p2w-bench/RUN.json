@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "PgC-01-DocxWriter-fragment-census",
+  "PgO-02-pod-ordering-census"
+ ],
  "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
