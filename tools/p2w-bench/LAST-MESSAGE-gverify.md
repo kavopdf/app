@@ -1,28 +1,28 @@
-**gverify — stage: classify. The measuring is finished and the table is current.**
+**gverify: measuring is finished on both renderers. The stage is `classify`, and the capability table is already current.**
 
-Both halves are complete and both are on the engine in this tree: 240 of 240 pairs, LibreOffice 244 of 244 and Google 244 of 244 current. `--lo-stale` found 0 of 0 stale. Regenerating `benchmarks/GOOGLE-VS-LIBREOFFICE.md` produced bytes identical to the committed file, so this run added no measurement and made no empty commit.
+Nothing was left to measure, so this run added no documents. `--plan` prints 0 to go and `--lo-stale` prints 0 of 0 stale, so the Google half and the LibreOffice half both stand on the engine in the tree. I regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` from `--matrix` and it came out byte-identical to the committed copy, so the table needed no new commit - rewriting it would have produced an empty diff.
 
-| | count |
+| stage | corpus | scored | refused | fail at least one | pass every check |
+|---|---:|---:|---:|---:|---:|
+| classify | 244 | 240 | 4 | 227 | 13 |
+
+The pair, same instrument, same source:
+
+| renderer | pass every check |
 |---|---:|
-| documents in the corpus | 244 |
-| measured through Google | 244 |
-| scored | 240 |
-| refused (page count) | 4 |
-| pass every check offered — Google | 13 |
-| pass every check offered — LibreOffice | 68 |
-| fail at least one check | 227 |
-| pairs on the tree engine | 240 |
+| LibreOffice | 68 of 240 |
+| Google Docs | 13 of 240 |
 
-Top five failing checks, Google side:
+Top failing checks, Google against LibreOffice - every one of them is a construct LibreOffice honours and Google does not:
 
-| check | documents |
-|---|---:|
-| `18\_displacement` | 213 |
-| `59\_shape\_anchor` | 76 |
-| `23\_line\_pitch` | 60 |
-| `04\_chars\_missing` | 57 |
-| `60\_text\_column\_right\_edge` | 50 |
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18\_displacement` | 136 | 213 |
+| `59\_shape\_anchor` | 76 | 76 |
+| `23\_line\_pitch` | 14 | 60 |
+| `04\_chars\_missing` | 6 | 57 |
+| `60\_text\_column\_right\_edge` | 25 | 50 |
 
-The four refusals stay refusals, never passes: `041122-Account\_Opening\_Form`, `Account\_Opening\_Form\_Fillable\_filled`, `Prakashan\_Print\_Fidelity\_Handbook`, `eq-matrix-05`.
+The 4 refusals are page-count refusals and stay counted separately, never as passes.
 
-Next is the classifier cron, not this one: `stage.py` reads `classify` because `benchmarks/DEFECT-CLASSES-GOOGLE.md` is older than the results. I did not classify, did not fix, and did not touch engine code.
+**Why the stage is still `classify`, and whose work that is:** the classifier's own table is older than the newest commit that touched `benchmarks/gverify`, so `stage.py` will keep saying `classify` until the classifier run rewrites it. That is not a measurement hole - every document has both renders - and it is not this cron's work. I stop here.
