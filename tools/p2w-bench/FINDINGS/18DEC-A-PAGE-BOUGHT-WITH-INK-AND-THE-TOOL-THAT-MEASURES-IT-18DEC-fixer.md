@@ -122,3 +122,30 @@ drops a line is visible rather than invisible.
 Build the cross-`Para` merge, publish the build, and run it through `gcheck.py` **and** `gdisp.py`.
 If it takes `eq-matrix-05` to 1 page with `mean|dy|` at or below HEAD's 196.33, this finding's
 conclusion is wrong about that arm and it should land.
+
+---
+
+## 7. The four refusals, measured with the new instrument (the baseline the next arm must beat)
+
+All four were re-rendered through Drive on the tree's own bytes this run (`gcheck.py --tag
+base-18dec-fixer --suffix base18f`), and the refused exports kept. `gdisp.py` against each source:
+
+| document | source pages | render pages | source text lines | matched | missing | mean\|dy\| | median | on-extra-page |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| eq-matrix-05 | 1 | 2 | 75 | 31 | 44 | 196.33 | 160.44 | 16 |
+| 041122-Account_Opening_Form | 9 | 12 | 1255 | 920 | 335 | 146.54 | 114.01 | 109 |
+| Account_Opening_Form_Fillable_filled | 9 | 12 | 1269 | 922 | 347 | 139.90 | 101.61 | 109 |
+| Prakashan_Print_Fidelity_Handbook | 10 | 11 | 834 | 509 | 325 | 85.84 | 31.19 | 47 |
+
+**Any arm on these must beat the `mean|dy|` in that column**, and `missing` must not rise — a
+page-count "fix" that drops 335 lines is not a fix. This is the first time the four have been put in
+one table with a displacement number each; until now a refusal had a page count and nothing else.
+
+`Prakashan` is the closest and it is worth the next run's attention: its per-page ink bottoms in the
+render are **693.5, 269.4, 308.6, 499.8, 774.8, 172.1, 832.7, 817.3, 101.8, 692.2, 835.0** against a
+source that fills every page to 828.2. Pages 2, 3, 6 and 9 end at 269, 308, 172 and 102 pt — **2 597
+pt of dead space across the document**, far more than the one page it is over. Whatever is being
+pushed to the next page there is the whole of this refusal, and it is not a line-box deficit: it is
+a block that will not split. `cantSplit` removal was measured on 15-18 Dec and made all three forms
+worse (11 → 19 on this one), so the mechanism is not the attribute — it is that Google moves a row
+whose declared height it cannot satisfy, and this document's rows declare 131 tw for 10.5 pt text.
