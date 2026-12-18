@@ -1,8 +1,3 @@
-| 14 Dec 18:59 | fixer | slot claimed - fixer running |
-| 14 Dec 19:16 | fixer | attempt page-count:bus-timetable-station-left-times-right -> reverted (0/? moved) |
-| 14 Dec 19:16 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
-| 14 Dec 19:17 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
-| 14 Dec 19:42 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> lead (1/? moved) |
 | 14 Dec 19:42 | fixer | attempt page-count:59_landscape_mixed_portrait -> lead (1/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (1/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/? moved) |
@@ -200,3 +195,6 @@
 | 18 Dec 03:51 | fixer | slot FORCED released - no reason given |
 | 18 Dec 04:07 | baseline | slot claimed - baseline running |
 | 18 Dec 05:50 | fixer | slot FORCED released - no reason given |
+| 18 Dec 06:16 | fixer | slot FORCED released - no reason given |
+| 18 Dec 06:16 | fixer | slot claimed - fixer running |
+| 18 Dec 06:16 | fixer | attempt 00_page_count -> reverted (1/244 moved) |

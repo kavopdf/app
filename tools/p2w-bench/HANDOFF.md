@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 02:53 |
-| ended | 05:50 |
-| how it ended | forced |
+| started | 06:16 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:44` agent deployed: 00_page_count / B - Google-side share5 of the four remaining refused documents, via gpage.py
 - `10:15` attempt 113 on 00_page_count -> reverted
 - `10:16` attempt 114 on 00_page_count -> reverted
 - `10:20` attempt 115 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:58` attempt 137 on 00_page_count -> reverted
 - `02:37` attempt 138 on 00_page_count -> reverted
 - `03:44` attempt 139 on 00_page_count -> kept (1/244 moved)
+- `06:16` attempt 141 on 00_page_count -> reverted (1/244 moved)
 
 ## Where the rest of the state lives
 
