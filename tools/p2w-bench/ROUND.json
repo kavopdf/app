@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797583622.1370478
   },
-  "fixer_doing": "full-corpus Google re-measure at 4c4ab534, chunk 3 of 4",
-  "fixer_doing_since": 1797584732.6319838,
   "fixer_engine_at_claim": "7b38fcc0f",
   "fixer_last_beat": 1797584732.6319845,
-  "fixer_started": 1797585138.953601,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
