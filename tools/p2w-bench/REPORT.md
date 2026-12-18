@@ -45,134 +45,97 @@
 | 05:47 | **reverted** | 1/None | REFUTED on the pixel leg, measured on the full corpus. Google leg: eq-matrix-05 2 pages -> 1 (source 1), measured through Drive on the same source PDF (engine 400e9f32acb53a06), 30/42 checks pass. LibreOffice page counts: unchanged on all four refused documents and on the whole corpus (0 of 244 page |
 | 06:16 | **reverted** | 1/244 | ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e |
 | 06:22 | **reverted** | 0/244 | ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight |
+| 06:29 | **reverted** | 0/244 | ATTEMPT 143 (18DEC fixer): THE CELLGAP ARM MUST ALSO FIRE ON A PAGE THAT IS ALREADY OVER THE SHEET. DocxWriter.java:2545 gated shaveTableGaps twice against a page that fits: cellPinnedTw >= FOOTER_SHAVE_MIN_TW (1500) and written+extra <= budget. -Dp2w.debugBudget=1 on 041122: page 7 written=16922 ex |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
+> STAGE A, and the four refusals were measured live on this run's own build before anything was
+> attempted: platform `upload` -> `GOOGLEDRIVE_UPLOAD_FILE` -> `GOOGLEDRIVE_COPY_FILE_ADVANCED` as a
+> Google Doc -> export -> page count, through `gpage-local.py`. They came back **12 / 12 / 12 / 2** on
+> the `.docx` the tree's engine emitted (`corpus-convert.py --status`: 244 cached, engine
+> `d68eac4fcd2fedff` = the tree). The stored verdicts are current, not stale.
+>
+> ## The arm that was built, measured on both renderers, and reverted
+>
+> Attempt 143. `DocxWriter.java:2545` gated `shaveTableGaps` twice against a page that FITS:
+> `cellPinnedTw >= FOOTER_SHAVE_MIN_TW` (1500) and `written + extra <= budget`. On `041122` source
+> page 7 the ledger reads `written=16922 extra=0 pinned=1335 budget=16841` and page 8 reads
+> `written=16646 extra=237 pinned=1013` — both already over their own sheet and refused by both
+> guards. The change was the principled form of the same relaxation the previous run tried: a page the
+> model already places past the paper pays its own pinned table growth whatever its size, because the
+> floor's evidence (325_demat_holdings_statement, 888 twips, a page Google renders correctly) is all
+> from pages that fit.
+>
+> It fires and it pays in full: `CELLGAP grow=1335 paid=1335 written=15587` and
+> `grow=1013 paid=1013 written=15633`. Four Drive renders after it: **12 / 12 / 12 / 2 — unchanged.**
+> The layout moved the right way (Google page 7 ink bottom 686.6 -> 661.1 pt, page 9 733.1 -> 726.0)
+> and the count did not. Reverted, and the previous run's own record is why it had to be: its arm 2b is
+> this same relaxation, and it measured **LibreOffice 9/9/10/1/1 -> 10/10/10/1/1, two new LO refusals.**
+> Paying pinned growth out of cell gaps changes where the tables break, and the sheet it costs lands in
+> the renderer that was correct.
+>
+> ## What was refuted by measurement, so the next run does not rebuild it
+>
+> * **The duplicate cell is real and is not the cause.** Seven cells in `041122` hold the same text as
+>   the cell to their left, modulo spaces, inside a **456-twip (22.8 pt) tail column** — row 1 is 224
+>   characters against 224, row 22 (the Verification block) 1 329 against 1 329. Under
+>   `w:lineRule="exact"` the narrow copy costs 0.05 pt a line; under Google's reader it costs a line
+>   box a glyph. The probe that emptied all seven moved Google's page 7 from **686.6 to 770.9 pt** —
+>   84 pt of real cost — and the document still rendered **12 pages** (page 8 shrank 489.6 -> 68.2).
+>   A fidelity defect worth its own fix; not a page-count lever.
+> * **The table is not too tall as written.** A row-height clamp that stops a row at the sheet's own
+>   bottom fired on nothing: `041122` page 7's table declares `Σ trHeight = 16303 tw = 815 pt` of a
+>   841.9 pt sheet.
+> * **The deficit is per row and the model cannot see it.** Rows 0..21 of that table declare **542 pt**
+>   and Google lays them at **751 pt** — **209 pt** the ledger does not contain. That is why the shave
+>   arms keep failing by dose (66.8 pt given back against 209 pt owed) and why the page's `extra` reads
+>   0: a charge added on top of `written` cannot find a deficit `written` does not contain.
+>
+> ## Where the four stand
+>
+> * `041122` / `Fillable` are one document twice (identical section geometry, identical surplus-page
+>   census to the byte). Source pages 7, 8 and 9 each split; the overflow is 209 pt of unmodelled row
+>   height on page 7 and a smaller overrun on 8 and 9.
+> * `eq-matrix-05` is not this mechanism: 36 `wp:anchor` drawings on three zero-height carriers, and
+>   LibreOffice renders the same bytes as **1 page with last ink 496.60 against the source's 496.81**.
+>   Google page 2 carries **17 images, 53 characters, 0 words**.
+> * `Prakashan` ends the same way — page 12 is **0 words, 1 drawing, 22 images**, a colophon that is
+>   nothing but anchored shapes alone on a sheet. The two shape-only endings are one mechanism and the
+>   smallest of the three to attack.
+>
+> The next arm is the row height itself: count Google's laid extent against the declared `trHeight` row
+> by row on `041122` page 7. 209 pt over 22 rows on a 17.3 pt pitch is a per-row line-box term, and it
+> is the same deficit `script-devanagari-heavy-08` carries.
 >
 >
+> ## Four Drive probes on section 7, and one hypothesis of mine refuted
 >
+> | probe | what changed | Google page 7 ink bottom | page 8 |
+> |:--|:--|--:|--:|
+> | HEAD | - | 686.6 | 489.6 pt, 21 blocks |
+> | 4 | row heights x 0.95 | 677.5 | 489.6 pt, 21 blocks |
+> | 2 | the 7 duplicate cells emptied | **773.9** | 68.4 pt, 4 blocks |
+> | 5 | duplicates emptied **and** rows x 0.945 | 755.9 | 68.4 pt, 4 blocks |
 >
-> This run was STAGE A and took `[page-count]` rows, as the order requires. It closed none.
+> The duplicate cells are the dominant term: 84 pt of page 7 and 421 pt of content off page 8. The row
+> heights are not - 5.5 % off every row moves page 7 by 18 pt and changes no page count. After both,
+> **86 pt of room remain on page 7 and the row that spills needs 41.4 pt**, and it spills anyway.
 >
-> **Google refused 5 -> 5. LibreOffice refused 0 -> 0. Google clean 13 -> 13.**
+> I first reported that row as carrying a page-relative anchored box that Google bills to its host - a
+> real mechanism this engine documents at `DocxWriter.java:8471`. **It is refuted for this row: the row
+> contains zero `<w:drawing>` elements.** The page number `7` in it is plain text. I corrected the
+> finding rather than leave the claim standing.
 >
-> ## The slot was held by a claim that never beat
+> What is measured and general is elsewhere: the engine routes anchored boxes out of `columnPage` cells
+> into the page's carrier (`ctx.inColumn`, `anchorShape:8488`) and does **not** do so for a
+> **ruled-table** cell - and `041122` section 7 is a ruled table. That asymmetry is untested. The three
+> shape-only sheets (`041122` p12: 0 words / 15 images, `Prakashan` p12: 0 words / 22 images,
+> `eq-matrix-05` p2: 17 images / 53 characters) are exactly the shape the `401_trifold` measurement says
+> the carrier route clears.
 >
-> A run claimed the fixer slot at 19:30:08Z, wrote no heartbeat and no commit, and the
-> `CLAIM_NO_BEAT_GRACE_MIN` window (15 min) expired at 19:45:08Z. `--claim-fixer` reaped it and this
-> run took the slot. No forced release, no rival stood down.
->
-> ## The pod arrived cold and every number above was false until it was built
->
-> `gverify.py --report` on the cold pod printed "1 verified | 0 refused" and `classpick.py` printed
-> "google 5 refused". Two tools, one state, opposite answers - because 243 of 244 verdicts had no
-> `.docx` on the pod and no engine to build one. `corpus-fetch.sh` (244 PDFs, 0 missing),
-> `build-engine.sh` (no javac on the image; JDK fetched from Adoptium, engine built in 7 s) and
-> `corpus-convert.py --ensure` (244 in 1.7 min) turned the same store into "236 verified, 5 refused".
-> A run that plans against the first number is working a corpus of one.
->
-> ## The arm: the three uncharged routes, built and measured on both renderers
->
-> `FINDINGS/17DEC-THE-UNCHARGED-TAIL-THREE-MULTI-PAGE-OVERFLOWS-agent.md` named three general changes
-> and predicted `041122`/`Fillable` 12 -> 10 from change 1 alone and -> 9 from 1+2+3, `Prakashan`
-> 12 -> 11 -> 10. It was never built. This run built it in four combinations.
->
-> | build | 041122 | Fillable | Prakashan | eq-matrix | itr | LibreOffice |
-> |:--|--:|--:|--:|--:|--:|:--|
-> | HEAD control | 12 | 12 | 12 | 2 | 2 | 9/9/10/1/1 |
-> | 1 - charge the carrier in `flushShapes` | 12 | 12 | 12 | 2 | 2 | 9/9/10/1/1 |
-> | 1+2 - + close the shave scope | 12 | 12 | 12 | 2 | 2 | 9/9/10/1/1 |
-> | 1+2+3 - + close the rewrite scope | not rendered | | | | | **10/10/10/1/1 - 2 NEW LO REFUSALS** |
-> | 2b - floor relaxed when the page is already over | not rendered | | | | | **10/10/10/1/1 - 2 NEW LO REFUSALS** |
->
-> Every Google number is a Drive render taken this run: platform `upload` ->
-> `GOOGLEDRIVE_UPLOAD_FILE` -> `GOOGLEDRIVE_COPY_FILE_ADVANCED` as a Google Doc ->
-> `GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` -> page count, through `gpage-local.py`. Every LibreOffice
-> number is `soffice --headless --convert-to pdf` on the same `.docx` this engine emitted. The last two
-> builds were stopped at the LO leg: they turn `041122` and `Fillable` (source 9) into LibreOffice
-> refusals, and Stage A requires both counts at zero, so a Drive render would have bought a number for a
-> build already disqualified. The report says so instead of implying a number it does not have.
->
-> ## Why change 1 changes nothing, in the engine's own ledger
->
-> `-Dp2w.debugBudget=1 -Dp2w.debugFlow=1` on `041122`, arm 1+2:
->
-> page 7  written=16922 extra=0    pinned=1335 budget=16841
-> page 8  written=16646 extra=237  pinned=1013 budget=16841
-> page 9  written=12392 extra=79   pinned=16   budget=16841
->
-> The carrier charge is **79 tw (3.95 pt)**, and page 9's `extra` reads **79 before and after** - so the
-> carrier is not the emitter that wrote its 62 uncharged lines, which is the one link the 17 Dec file
-> could not close. That link is now excluded by measurement rather than by reading.
->
-> `FOOTER_SHAVE_MIN_TW` is **1500** (`DocxWriter.java:1690`) and the two over-sheet pages on `041122`
-> carry **1335** and **1013**: change 2 cannot fire on either, because the growth is under the floor and
-> the scope above it already excluded pages that are over. Relaxing the floor for a page already over
-> the sheet is the principled form of the same change - the floor was measured on documents that PASS -
-> and it does fire (`CELLGAP grow=1335 paid=1335`, `grow=1013 paid=1013`, written 15587 and 15633) at the
-> cost of a LibreOffice page. Paying pinned growth out of cell gaps changes how the tables break, and the
-> extra sheet lands in the renderer that was correct before.
->
-> ## What is left
->
-> The count of pages the writer leaves over the sheet still equals the count of surplus sheets, and both
-> ways to act on it are now closed by measurement: the charge is too small to see, and the shave big
-> enough to see costs LibreOffice a page. The next arm is the question the 17 Dec file left open - which
-> emitter writes 62 text-bearing hairline paragraphs on `041122` page 9 while charging one line - and
-> `flushShapes` is now excluded from the answer.
->
-> The tree is reverted to `562b4558250de5d3`, the corpus rebuilt on it, and `regress.py --check` reads
-> **PASS**: "txt : no document worse than baseline", "google-safe : no construct Google ignores has
-> spread". Attempt 136 in `ATTEMPTS.json`.
->
-> ## The fifth build, and it is the one to keep
->
-> A read-only sub-agent closed the link the 17 Dec file left open: page 9's 63 text-bearing paragraphs
-> are **62 anchored text boxes and 1 flowed line**. One line trips the zero-gap anchor rule
-> (`flowFromBox:7067`), which sets `ctx.positioned` and routes the rest of the page through
-> `anchorShape` - an emitter that charged nothing. Charging it (`if (!ctx.autoPage) ctx.googleExtraTw +=
-> googleLineExcessTw(1f);`) moves page 9's ledger from `extra=79` to **4977 = 63 x 79** and finally
-> makes the page visible at `google=17369` against a `16841` budget. Five Drive renders: **12 / 12 / 12
-> / 2 / 2, unchanged**, and LibreOffice 9/9/10/1/1 unchanged. The charge is right and it is not
-> sufficient: 4898 of those twips sit in absolutely positioned boxes the flow cannot move, so the page
-> stays 528 tw over after any re-lay. That refutes the charge as a page-count lever and points at
-> `PAGE_POSITION_ON_ANCHOR` itself - a question about the 21 overlaps it was introduced to fix, not
-> about a charge.
->
-> ## Correction the audit forced, on this run's own arm
->
-> An adversarial sub-agent reproduced every number here except one. `FOOTER_SHAVE_MIN_TW` = 1500, the
-> pinned growth of 1335 and 1013, the inert scope gate, the relaxed floor paying in full, and the store's
-> `236 verified | 13 pass | 5 refused` all reproduced. Two things did not survive as written:
->
-> * Dropping **only** `googleExtraTwSeen > 0` — floor and scope untouched — also makes LibreOffice render
-> `041122` and `Fillable` at 10 for 9. Two independent edits each cost the page; the table above shows
-> one.
-> * Arm A's `extra=4977` is real ledger arithmetic and describes a document the pipeline does not ship:
-> `corpus-convert.py` merges the anchored carriers after the write (191 raw, 12 merged), so the 63 line
-> boxes arm A charges are not in the bytes Google rendered. The emitter is still the finding; the
-> number is not a description of the shipped page.
->
-> The audit also records two defects in the record rather than in the arms: `attempt.py` truncates a
-> reason to 200 characters, so these attempts do not carry their numbers; and `PATCHES/` holds no patch
-> for any of the five builds, so none of them can be rebuilt from the repo.
->
-> ## And the sixth build says the escalation is not the defect either
->
-> Narrowing `PAGE_POSITION_ON_ANCHOR` was the obvious next lever, so a second sub-agent took it. N=2
-> returns 2 of page 9's 62 boxes and leaves the page **4384 tw under** budget — the flowed line's own
-> positioner error is 20.22 pt, the same miss `Annexure-2` had, so the next row re-trips the rule. N=99
-> moves the page's labels by a median −117.20 pt and collides 8 pairs. Corpus: 15 documents carry any
-> zero-gap anchor, N=2 changes 7 of 244 and makes `311_fir_police_form` lose its last line; N=99 adds a
-> LibreOffice page to `Prakashan`. Both are refusals, not trades.
->
-> So the next run's question is narrower than this run's: `041122` page 9 is 4384 tw under its own budget
-> and still renders 12 sheets, and the gap is in what the anchored boxes cost Google, not in how many
-> there are.
+> The engine also already carries a `clampWrapInset` guard written for this very document and row
+> ("row 1 is declared 1702 tw (85.1 pt) and laid 280.2 pt"), and the document still refuses - so that
+> guard is present and insufficient, not missing. That is where the next run starts.
 
 ## The txt
 
