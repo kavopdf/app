@@ -1,4 +1,3 @@
-| 15 Dec 13:43 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
 | 15 Dec 14:17 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
 | 15 Dec 13:00 | fixer | slot claimed - fixer running |
 | 15 Dec 15:14 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 18 Dec 16:00 | fixer | attempt 00_page_count -> reverted |
 | 18 Dec 16:13 | fixer | attempt 00_page_count -> reverted |
 | 18 Dec 17:03 | fixer | slot claimed - fixer running |
+| 18 Dec 17:16 | fixer | attempt 00_page_count -> reverted (0/4 moved) |

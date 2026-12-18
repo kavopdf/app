@@ -1,0 +1,124 @@
+# A page is not a fix if it is bought with ink — and until now nothing measured the ink
+
+18 Dec 2026, `:50` fixer, Stage A (`00_page_count`). Google refused **4** of 244, LibreOffice **0**
+of 244 at the start of this run. One attempt recorded (171, `reverted`), one tool written, nothing
+landed in the engine.
+
+---
+
+## 1. The starting state is verified, not assumed
+
+Before measuring anything, the store was checked against the bytes the tree actually builds:
+
+    $ python3 -c "sha256(word/document.xml) of /scratch/work/p2w/out/<stem>.docx"
+      vs benchmarks/gverify/<stem>.json["docxml"]
+
+    eq-matrix-05                       tree a8490b6be4af908c   store a8490b6be4af908c   MATCH
+    041122-Account_Opening_Form        tree eb49bacc387c0f0b   store eb49bacc387c0f0b   MATCH
+    Account_Opening_Form_Fillable_filled tree 69cbd546c14aa094 store 69cbd546c14aa094   MATCH
+    Prakashan_Print_Fidelity_Handbook  tree e26d74a2601b269a   store e26d74a2601b269a   MATCH
+
+So the 4 / 0 reading is a verdict on the engine in the tree (`4c4ab5349244b4f2`), not on a fossil.
+This is the check `18DEC-THE-ASSET-IS-NOT-THE-BUILD` had to be written for; it passes today.
+
+    python3 tools/p2w-bench/gverify.py --report | head -4
+      244 verified | 13 pass every check offered | 227 fail at least one | 4 refused (page count)
+      refused (page count), both gates: google 4 of 244, libreoffice 0 of 244
+
+## 2. What `eq-matrix-05` actually is, measured on the live render
+
+The refused export was re-taken through Drive this run (`gcheck.py --tag base-18dec-fixer
+--suffix base18f`), reproducing the store exactly: **2 pages, page 2 carrying 49 words, 1 drawing,
+17 images**. From that export and the source:
+
+| | source | HEAD render |
+|:--|--:|--:|
+| pages | 1 | 2 |
+| text lines | 75 | 100 |
+| first text line y | 68.8 pt | 83.4 pt |
+| last text line y | 496.8 pt | 744.8 pt (page 1) + 183.3 pt (page 2) |
+
+The source lays its formulas at a **6.7 pt pitch**; Google lays a 10.5 pt face at no less than about
+**10.6 pt**, and it does not implement `w:lineRule="exact"`. The writer emits **56 top-level
+paragraphs** for the region the page draws on 44 baselines, so Google stacks fragments the page drew
+side by side. Page 1 also carries a **175.5 pt hole** between y 438.8 and 614.35 — the two table
+spacers (1469+631 tw and 590+254 tw).
+
+This agrees with `18DEC-EQ-MATRIX-IS-18-PARAGRAPHS-ON-4-LINES-NOT-ITS-TEXT-BOXES` and adds the
+end-to-end span: **768 pt of flow for 428 pt of source content.**
+
+## 3. Attempt 171 — the spacer arm, re-measured, REFUTED with a number it did not have
+
+`18DEC-…-THE-18-PARAGRAPHS-ON-4-LINES` records v5 (drop both spacers) as **1 page** and refuses it
+with arithmetic: *"the table moves 73.45 pt up off the y the page drew it at."* That sentence is
+the model talking. The same arm was rebuilt this run from the tree's own `.docx` and put in front of
+Google through the platform upload path (`gpage-local.py`):
+
+    eqm_nospacer18f      1 page   lastpage_ink_bottom=746.1 pt      (identical to the 18 Dec v5)
+
+and then the displacement was measured, which nothing had done:
+
+    $ python3 tools/p2w-bench/gdisp.py --source corpus/eq-matrix-05.pdf \
+          --render gd/eq-matrix-05.refused.pdf --render gpage-local-eqm_nospacer18f.pdf
+
+      eq-matrix-05.pdf          1 page(s)  75 text line(s)  ink bottom 496.8 pt
+      eq-matrix-05.refused.pdf  2 page(s)  matched 31 of 75  mean|dy| 196.33  median 160.44  max 365.05  missing 44  on-extra-page 16
+      gpage-local-eqm_nospacer18f.pdf  1 page(s)  matched 31 of 75  mean|dy| 259.76  median 261.78  max 444.72  missing 44  on-extra-page 0
+      verdict: nospacer is WORSE than HEAD on displacement (+63.43 pt mean) though it is 1 page(s)
+               fewer - a page bought with ink is not a fix
+
+**The 18 Dec verdict was right and its reason was wrong.** The spacers do not hold the tables "where
+the page drew them" — everything in this render already sits 150-260 pt below the source. They hold
+the tables **63 pt closer** to where the page drew them. Removing them trades one page for 63 pt of
+extra drift on every matched line.
+
+Attempt recorded: `attempt.py --class 00_page_count --outcome reverted --moved 0 --total 4` → **#171**.
+
+## 4. The gap this exposes, and the tool that closes it
+
+Every page-count arm in December was judged on two numbers: the page count, and the engine's own
+arithmetic about the flow. The 42 checks that would have said where the ink landed run only on a
+`gverify` record, and a record is only written for a build whose `word/document.xml` hash the tree
+emits — `gcheck.py` refuses anything else by design (`asset-is-not-this-build`). So a probe built by
+editing one document's `.docx` — the cheap way to test a mechanism — had **no displacement reading
+at all**, and an arm could only be judged on the page count plus a model's opinion.
+
+`tools/p2w-bench/gdisp.py` is that reading. It matches each source text line to the render line
+carrying the same text at the nearest x and reports `mean|dy|`, `median`, `max`, the count of source
+lines that are missing from the render, and how many matched lines fell onto an extra page. The
+first `--render` is the reference; a later one is `WORSE` when its `mean|dy|` rises by more than
+`--tolerance` (default 1.0 pt), and the exit code is 1.
+
+    python3 tools/p2w-bench/gdisp.py --source <source.pdf> --render <reference.pdf> --render <arm.pdf> [--json out.json]
+
+Sanity, on the same file twice — a matcher that cannot reproduce a document must not be trusted:
+
+    $ gdisp.py --source corpus/eq-matrix-05.pdf --render corpus/eq-matrix-05.pdf --render gd/…refused.pdf
+      eq-matrix-05.pdf  1 page(s)  matched 75 of 75  mean|dy| 0.0  median 0.0  max 0.0  missing 0
+
+**It is a text-line instrument.** A page whose content is drawn as vector art or images carries no
+text lines and cannot be scored by it; `missing` is printed precisely so a page-count "fix" that
+drops a line is visible rather than invisible.
+
+## 5. What is still open on this document, and what is not worth rebuilding
+
+* **Not worth rebuilding:** the spacers (this finding, with a number), the anchor carriers as the
+  cost of the overrun (`v1`/`v2` in the 18 Dec finding moved all 36 drawings onto page 1 and the
+  page count did not move), and every `w:lineRule` variant (closed 15 Dec).
+* **Still open, and the only mechanism that addresses the measured cause:** the writer emits one
+  paragraph per fragment where the page drew one line. Google charges a line box for each. Merging
+  boxes whose vertical intervals overlap into one `flowRow` paragraph is the change that removes
+  line boxes rather than paying them — `DocxWriter.flowRow` (`:5943`) already renders such a group
+  with tab stops at the measured x, and `isRow` (`:5925`) already tests for it inside one `Para`.
+  What does not exist is the same test **across consecutive `Para` objects**, where the grouping is
+  decided in `PdfToWord`.
+* **The honest limit:** on this document the source pitch (6.7 pt) is below Google's floor
+  (~10.6 pt). Stacking is what the writer must do to keep LibreOffice faithful, and stacking is
+  what Google charges for. A fix here has to reduce the number of stacked paragraphs, not their
+  declared heights.
+
+## 6. How to overturn this finding
+
+Build the cross-`Para` merge, publish the build, and run it through `gcheck.py` **and** `gdisp.py`.
+If it takes `eq-matrix-05` to 1 page with `mean|dy|` at or below HEAD's 196.33, this finding's
+conclusion is wrong about that arm and it should land.
