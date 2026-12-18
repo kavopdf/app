@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 23:57 → running IST · 24 min**
+**19 Dec 2026 · slot 23:57 → 00:21 IST · 24 min**
 
 
 ## Clean count
@@ -48,10 +48,40 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Three arms, all refuted, and the refutations are the result rather than a failure to produce one.
+>
+> The class asks a question that the docx cannot answer: how many line boxes Google will lay on a
+> page. This run answered it two ways and both say the same thing.
+>
+> **The declared pitch is not the number.** Arm 3 took 5.6 pt of declared height off a page the prior
+> run had measured as 2.0 pt over its sheet, and the Google render did not move at all — every one of
+> the twelve sheet content bottoms was identical to the HEAD leg to 0.1 pt. Google lays its own
+> 1.18 em line box whatever `w:line` says in this range. So every arm that doses the declared pitch
+> — bucket, shave, reserve, gap, `autoSlack`, `autoEm` — was dosing a number Google never reads. That
+> is why eight previous attempts each moved the count by exactly one page and none cleared it.
+>
+> **The empty paragraphs are not the number either.** Arms 1 and 2 tried to cheapen the 173 empty
+> in-cell filler paragraphs, by the paragraph mark's `w:sz` and then by a real 1 pt run. Both returned
+> 12. And the census showed why there was nothing to gain: 172 of the 173 are the cell's only
+> paragraph, so the DOCX schema requires them, and the suggestion this run was handed ("merge the
+> in-cell spacers") had nothing to merge.
+>
+> **What the arithmetic leaves.** Source page 7 of 041122 lays out at ~1121 pt in Google against an
+> 842 pt sheet — 1.33 sheets — while LibreOffice fits the same content in 829.5 pt. The gap is the
+> line-box model, on every line, and the engine already models it exactly (`googleLineExcessTw`,
+> `DocxWriter:6486`). It is deliberately kept out of the page-break test because putting it in
+> rewrote 183 documents of the 233 that fit today (`DocxWriter:1980`). So the pipeline is not missing
+> a measurement; it is declining to act on one it has, for a reason it measured.
+>
+> That is the honest state of the class: clearing these three needs a construct that changes **how
+> many lines Google lays**, not how tall each one is — and the two routes to that are fewer lines or a
+> smaller em, both of which the 42 checks read as fidelity loss. Nothing this run tried could have
+> closed a row, and the run says so rather than dressing three inert probes as progress.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > The arm was not wrong; the control was. I built same-baseline fragment grouping, converted the three
@@ -63,6 +93,8 @@
 > class can be judged until the control is re-measured on the bytes the tree actually builds. That is
 > what this run hands the next one: cache-vs-build.py, which converts and compares, and a rate - 3 of 4
 > on the refusals, 2 of 14 at random.
+
+Accounts share 9% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -86,12 +118,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:57 → running · 24 min |
+| Slot window | 23:57 → 00:21 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
+| Tool beats | 50 |
 | Longest silence | **10.9 min** — from 23:57:41, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 23 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **18 min of 24 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,7 +131,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
 | fix - diagnose and change the engine | **5 min** | `#######` |
 | measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
 | record - attempt, handoff, class rows | **2 min** | `###` |
