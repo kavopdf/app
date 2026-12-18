@@ -1,4 +1,3 @@
-| 16 Dec 03:53 | fixer | slot claimed - fixer running |
 | 16 Dec 04:26 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 04:38 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
 | 16 Dec 04:40 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
@@ -198,3 +197,5 @@
 | 19 Dec 04:33 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/1 moved) |
 | 19 Dec 04:52 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/1 moved) |
 | 19 Dec 05:04 | fixer | slot claimed - fixer running |
+| 19 Dec 05:07 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |
+| 19 Dec 05:08 | fixer | slot FORCED released - ONE attempt, fully measured, recorded (attempt 27 in ATTEMPTS.json, page-count:041122): found the untrimmed pieces root cause with a probe, built the fix, measured Google 12->12 and LO 9->9, then meas |

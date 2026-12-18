@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:04 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:07 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:14` attempt 9 on page-count:041122-Account_Opening_Form -> reverted
 - `00:14` attempt 10 on page-count:041122-Account_Opening_Form -> reverted
 - `00:17` agent deployed: page-count:041122-Account_Opening_Form / A - which code path emits the in-cell empty filler and where the 3 extra sheets come
 - `00:17` agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / B - which declared page of Prakashan Google splits, and what sameBlockAcrossGap did
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:51` agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md
 - `04:51` agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md
 - `04:52` attempt 26 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
+- `05:07` attempt 27 on page-count:041122-Account_Opening_Form -> reverted
 
 ## Where the rest of the state lives
 
