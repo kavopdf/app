@@ -29019,3 +29019,7 @@
 {"t": 1797581321.9311116, "ist": "13:38:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
 {"t": 1797581360.6557345, "ist": "13:39:20", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: scoring, 166 s in"}
 {"t": 1797581466.3607533, "ist": "13:41:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797581468.7332325, "ist": "13:41:08", "ev": "attempt", "d": "00_page_count -> kept"}
+{"t": 1797581468.759792, "ist": "13:41:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797581468.7803435, "ist": "13:41:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797581472.53023, "ist": "13:41:12", "ev": "beat", "d": "classrow.py: refreshing the class file"}

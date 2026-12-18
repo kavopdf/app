@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 164,
+  "attempts": 165,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 07:19",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural i",
-    "total": 4
-   },
    {
     "at": "2026-12-18 07:31",
     "changed": {
@@ -183,12 +171,24 @@
     "outcome": "kept",
     "reason": "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 ma",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 13:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FRAGMENT ROW REGROUP, POST-WRITE FORM: clears eq-matrix-05 (2 -> 1 pages, Google refused 4 -> 3 of 244, LibreOffice 0) but regress.py --check REFUSES it - 29 documents fail MORE of Google's 42 checks ",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T04:53Z",
   "last_engine": "25fe506b0",
-  "last_moved": 1,
+  "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
@@ -316,12 +316,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 matrix row arrives as six paragraphs each written w:line=13 lineRule=exact; Google does not implement lineRule=exact, so each costs a full line box and the row is laid as six stacked lines. tools/p2w-bench/fragrow.py regroups consecutive one-box paragraphs standing on one drawn line; corpus-convert.py calls it after merge-anchor-carriers on all three conversion paths. 38 of 244 documents change. All 38 rendered by Google Docs through the release-asset path (gcheck.py writes the store): 34 at their source page count, the 3 other refused documents unchanged, eq-matrix-05 2 -> 1. LibreOffice re-measured for all 38: 0 refused. regress.py --check PASS. The engine arm (mergeLineParas in DocxWriter) was built and REFUTED first: making the page fit the model makes the writer flow the lines it had anchored and Google renders 206.5 -> 316.7 pt of surplus ink. Do not move this into the writer.",
+  "reason": "FRAGMENT ROW REGROUP, POST-WRITE FORM: clears eq-matrix-05 (2 -> 1 pages, Google refused 4 -> 3 of 244, LibreOffice 0) but regress.py --check REFUSES it - 29 documents fail MORE of Google's 42 checks (304_package_insert_small_print 2->6, 392_statistical_console_output 3->6, 417_rotate180_and_mirrored 1->4, 600_reviewed_invoice_with_annotations 4->7, +25 more). 38 of 244 documents change; all 38 were rendered through the release-asset path and 34 come back at their source page count, so the page count is safe and the FIDELITY is not. Cause: the regroup decides one-drawn-line from the fragment's own w:before because the emitted docx carries no baseline, which is right for eq-matrix (a.right == 11.x exactly) and wrong for the 29. Reverted; corpus rebuilt at HEAD, all 38 store rows re-measured from HEAD assets, --report reads 244 verified / 13 clean / 4 refused again. fragrow.py committed as the instrument only, not wired in. The engine form was refuted earlier for a different reason (206.5 -> 316.7 pt surplus ink).",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -446,7 +447,8 @@
    "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill and outline, page-space subpaths) plus the pageBreakBefore pass, engine rebuilt and corpus rebuilt: 041122 renders 12 pages, source 9. The same two transforms applied to the same bytes by hand, but with prstGeom shapes DROPPED instead of carried, render 10 pages - and that 10 is not a fix: prstGeom shapes carry geometry in an attribute and have no a:path, so the merge deleted all 31 ellipses on the form (HEAD prst=ellipse 31 -> coalesced 0), which are its radio buttons and round bullets. Two pages came back because painted content went away. The engine implementation had the same defect (ellipse=0 in the emitted docx) and gained nothing, so it was reverted, not repaired. What would overturn this: a merge that converts prstGeom (rect = four points, ellipse = four bezier segments) into custGeom paths and proves the painted set unchanged before any page count is read.",
    "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted.",
    "MERGE ONE DRAWN LINE INTO ONE PARAGRAPH: mechanism proven at the docx level, engine arm refuted. eq-matrix-05 renders 2 pages at HEAD; merging its 18 fragment paragraphs (one per text fragment, each w:line=13 lineRule=exact, which Google ignores so each costs a full line box) into the 4 the source draws took the surplus sheet's ink from 206.5pt to 93.7pt, and merging all 18 into one rendered the document at 1 page. Moving all 36 anchored drawings onto page 1 left it at 2 pages, so the boxes are not the cost (corrects 18DEC-THE-FOUR-REFUSALS). Engine arm mergeLineParas built and converted: 9 merges fire, and Google renders 2 pages with the surplus sheet's ink 206.5 -> 316.7pt, because the merge makes the page fit the model and the writer then flows the lines it had anchored. Reverted; DocxWriter.java at HEAD, corpus untouched. Also measured: Prakashan's surplus sheet is SECTION 06 (render page 9 is its tail), not the colophon carrier the earlier runs attacked.",
-   "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 matrix row arrives as six paragraphs each written w:line=13 lineRule=exact; Google does not implement lineRule=exact, so each costs a full line box and the row is laid as six stacked lines. tools/p2w-bench/fragrow.py regroups consecutive one-box paragraphs standing on one drawn line; corpus-convert.py calls it after merge-anchor-carriers on all three conversion paths. 38 of 244 documents change. All 38 rendered by Google Docs through the release-asset path (gcheck.py writes the store): 34 at their source page count, the 3 other refused documents unchanged, eq-matrix-05 2 -> 1. LibreOffice re-measured for all 38: 0 refused. regress.py --check PASS. The engine arm (mergeLineParas in DocxWriter) was built and REFUTED first: making the page fit the model makes the writer flow the lines it had anchored and Google renders 206.5 -> 316.7 pt of surplus ink. Do not move this into the writer."
+   "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 matrix row arrives as six paragraphs each written w:line=13 lineRule=exact; Google does not implement lineRule=exact, so each costs a full line box and the row is laid as six stacked lines. tools/p2w-bench/fragrow.py regroups consecutive one-box paragraphs standing on one drawn line; corpus-convert.py calls it after merge-anchor-carriers on all three conversion paths. 38 of 244 documents change. All 38 rendered by Google Docs through the release-asset path (gcheck.py writes the store): 34 at their source page count, the 3 other refused documents unchanged, eq-matrix-05 2 -> 1. LibreOffice re-measured for all 38: 0 refused. regress.py --check PASS. The engine arm (mergeLineParas in DocxWriter) was built and REFUTED first: making the page fit the model makes the writer flow the lines it had anchored and Google renders 206.5 -> 316.7 pt of surplus ink. Do not move this into the writer.",
+   "FRAGMENT ROW REGROUP, POST-WRITE FORM: clears eq-matrix-05 (2 -> 1 pages, Google refused 4 -> 3 of 244, LibreOffice 0) but regress.py --check REFUSES it - 29 documents fail MORE of Google's 42 checks (304_package_insert_small_print 2->6, 392_statistical_console_output 3->6, 417_rotate180_and_mirrored 1->4, 600_reviewed_invoice_with_annotations 4->7, +25 more). 38 of 244 documents change; all 38 were rendered through the release-asset path and 34 come back at their source page count, so the page count is safe and the FIDELITY is not. Cause: the regroup decides one-drawn-line from the fragment's own w:before because the emitted docx carries no baseline, which is right for eq-matrix (a.right == 11.x exactly) and wrong for the 29. Reverted; corpus rebuilt at HEAD, all 38 store rows re-measured from HEAD assets, --report reads 244 verified / 13 clean / 4 refused again. fragrow.py committed as the instrument only, not wired in. The engine form was refuted earlier for a different reason (206.5 -> 316.7 pt surplus ink)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
