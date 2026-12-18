@@ -382,10 +382,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:27",
-   "text": "attempt 121 on 00_page_count -> lead"
-  },
-  {
    "at": "14:33",
    "text": "attempt 122 on 00_page_count -> reverted"
   },
@@ -620,6 +616,10 @@
   {
    "at": "17:23",
    "text": "agent deployed: explore / B - synthesise the whole page-count history: 43 distinct approaches, what is proven "
+  },
+  {
+   "at": "17:25",
+   "text": "attempt 172 on 00_page_count -> reverted (0/4 moved)"
   }
  ],
  "plan": "",
