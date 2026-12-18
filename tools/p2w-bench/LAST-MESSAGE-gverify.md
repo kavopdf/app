@@ -1,47 +1,39 @@
-# P2W Google Verify - Run Report
+**The Google side is complete: 244 of 244 measured.** The one document this run had left, `352\_certificate\_ornate\_border`, was rendered by Google, collected and scored; with it `stage.py` moved from `measure-google` to `classify`.
 
-**18 Dec 2026 · 13:27 IST · stage classify**
-
-> 244 of 244 measured in Google (240 scored, 4 refused on page count). Google passes every check on 13 of the 240 scored; LibreOffice on 68 of the 240 pairs measured on the same engine.
-
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **76 of 240** |
-## Measured
+## This run
 
 | | |
-|:--|--:|
-| scored | **240** |
-| refused on page count | **4** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **68** of 240 |
+|---|---:|
+| corpus | 244 |
+| measured through Google | 244 |
+| scored | 240 |
+| refused, page count | 4 |
+| failing at least one check | 227 |
+| pass every check offered | 13 |
 
-## Checks Google fails and LibreOffice does not
+The four refusals are unchanged and are not passes: `041122-Account_Opening_Form` and its `Fillable` twin render 11 pages for 9, `Prakashan_Print_Fidelity_Handbook` 11 for 10, `eq-matrix-05` 2 for 1.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **214** | 23 |
-| `59\_shape\_anchor` | **76** | 9 |
-| `23\_line\_pitch` | **61** | 1 |
-| `04\_chars\_missing` | **57** | 0 |
-| `17\_matched\_runs` | **48** | 2 |
-| `60\_text\_column\_right\_edge` | **50** | 8 |
-| `45\_char\_accuracy` | **41** | 0 |
-| `47\_margins` | **38** | 4 |
+## What Google fails, the five heaviest checks
 
-The first row is the class to take: `18\_displacement`, 214 documents in Google against 23 in LibreOffice.
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18\_displacement` | 213 | 137 |
+| `59\_shape\_anchor` | 76 | 47 |
+| `23\_line\_pitch` | 60 | 14 |
+| `04\_chars\_missing` | 57 | 6 |
+| `60\_text\_column\_right\_edge` | 50 | 25 |
 
+Every one of those is a construct LibreOffice honours and Google drops, which is the pair the fixer acts on.
 
-## What this run did
+## The capability table, both renderers, 240 documents
 
-Nothing to measure, and it says so rather than inventing work. The Google half was already complete at
-244 of 244, and the LibreOffice half is on the engine in the tree at 244 of 244 pairs, so
-`--lo-stale` had an empty work list and re-measured 0 of 0 stale documents.
+| | passes every check offered |
+|---|---:|
+| LibreOffice | 67 |
+| Google Docs | 13 |
 
-The capability table was regenerated with `gverify.py --matrix`. It came out identical to the committed
-copy, so there is no diff to commit and none was made.
+Both halves now sit on the engine in the tree: Google 240 of 240 pairs, LibreOffice 240 of 240 pairs. The table is written to `benchmarks/GOOGLE-VS-LIBREOFFICE.md` and committed.
 
-Stage is `classify`: the class table is older than the results. That row belongs to the classifier
-cron, not this one. Measuring is finished until the engine moves again.
+## Stage
+
+`classify`. The Google measurement is finished and the class table is older than the results: 227 documents fail at least one check and the classifier cron groups those failures from here. This cron's measuring is done and no engine code was touched.
