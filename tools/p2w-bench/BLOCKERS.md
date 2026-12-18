@@ -6760,3 +6760,65 @@ was overwritten; the engine in the tree is theirs (`25fe506b0`, hash `4c4ab53492
 The defect this exposes is in the heartbeat, not in the reaping rule: a run that works for 55 minutes
 without beating is indistinguishable from a dead one, and the beacon is the only witness. The next
 run should make `attempt.py` and every long measurement beat, so that silence means death again.
+
+## 18 Dec 12:05 IST — watchdog: nothing stopped, two flat rows, and no cron tool to move a cron with
+
+**`health.py --stalled` exits 0 and prints "nothing is stopped".** Five rows: measure-google
+`unreadable` (1 of 244, 0.1 h), matrix `done` (244 of 244, 7.5 h), classify `waiting` (7.2 h), fix
+`moving` (14 attempts in 3 h, 0.1 h), txt `moving` (233 clean, 11 failing, 0.1 h). Nothing was
+released and nothing was reopened this pass, and that is correct rather than lazy: `round.py --phase`
+prints `fix`, so STEP 4C (`--reopen`, which needs a phase that is done) does not apply, and the slot
+is not dead — the last fixer freed it cleanly at 06:30 UTC (`489faa294` "release: fixer frees the
+slot") and `ROUND.json` carries a beacon 0.3 h old, so STEP 4D (`--release-fixer --force`) would have
+cut into a slot that is free or freshly claimed, not a dead one.
+
+**Both flat rows, with the fixer's attempt count beside them.** `progress.py` says today already had a
+row and appended nothing. 2026-12-17 -> 2026-12-18: .docx open 157 -> 157 (no change), .txt failing
+11 -> 11 (no change), Google measured 239 -> 240 (+1), Google clean 13 -> 13 (no change). The fixer's
+count for the same window is **14 attempts in 3 h** (`health.py`). So the flat rows are not idleness:
+`git log` since 00:00 IST today holds 660 commits, including seven-to-nine measured page-count arms
+refuted per run (`fe4b567bd`), one arm that cleared eq-matrix-05 on Google and was refuted at corpus
+scale (`8756f5bff`), and one patch kept (`25fe506b0`, a key/value block as one table — Prakashan 12 ->
+11 pages in Google). A kept patch that moves a page count but not a check is why 157 does not move.
+
+**STEP 5 — trigger not met this pass, so nothing is parked and nothing is re-decided.** The rule is a
+stall older than 24 h that *nothing* moved. Something moved inside 24 h: Google measured 239 -> 240,
+refusals 7 -> 4 (17 Dec finding `17DEC-THE-MODEL-IS-SHORT-ON-ITS-OWN-REFUSED-PAGES-7-LEFT-17DEC-fixer.md`
+against the 06:14 beacon "Stage A: google 4 refused"), and one engine patch landed. `00_page_count`
+therefore stays unparked and `classpick.py --exhaust` is not run: parking the only legal STAGE A row
+while refusals are above zero would leave the pipeline no legal row at all (OWNERSHIP.md §4), which is
+a stopped pipeline dressed as a decision. What would overturn it: a full day in which Google measured,
+the refusal count and .docx open are all unchanged, or a pass where every arm is refuted with no
+untried arm left. Note the .txt leg cannot move while refusals are above zero — the same §4 gate
+forbids any row but page-count — so the 11 is held by the order, not by a defect.
+
+**measure-google is unreadable here, and I did not rebuild it.** The row is `unreadable` with its own
+reason: 243 of 244 verdicts carry a `word/document.xml` hash whose .docx is not on this pod. This pass
+did not run `corpus-fetch.sh` / `jdk-fetch.sh` / `pod-prep.sh` to build it, because the watchdog does
+not measure — so this row is reported as the tool prints it, not as "cannot be built". The 09:13 relay
+on this date measured that all three do work from a pod (244 PDFs, 0 missing, 6 s; JDK 17, 4 s; 244
+conversions, 2 min 21 s), and the earlier "no JVM, cannot build" claim in this file was wrong and is
+already corrected. The substitute instrument is the Google count in PROGRESS.md, which moved 239 ->
+240.
+
+**No cron tool — a missing tool, not a decision.** `cron` is not in this run's tool list:
+`tool_call(name="cron", arguments={"action":"list"})` returns `TOOL_NOT_FOUND`, "'cron' is not
+available", and `tool_search` for cron returns only Netlify, Hugging Face, Drive, Slides and Sheets
+matches. So STEP 3 and STEP 4A/4B cannot run and did not run: no cron state was read, nothing was
+paused, resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched,
+and no cron was left paused. The calls it would have made, in the brief's order: `cron(action="list")`;
+then `cron(action="runs", cron_id=<id>)` for both fixer crons, ids read from HEALTH-BRIEF's table and
+never from memory; then `cron(action="pause", cron_id=<id>)` followed by `cron(action="resume",
+cron_id=<id>)` once per stalled stage for a stale `next_fire_at`; and `cron(action="delete",
+cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only for a
+zombie run whose newest run is `running`, `ended_at` null and started over an hour ago with the slot
+free.
+
+This has a cost the repository can show even without the platform. `ROUND.json` carries
+`classifier_last_beat` 74.5 h old and `baseline_last_beat` 62.6 h old against a classify row that has
+read `waiting` for 7.2 h and a matrix row `done` for 7.5 h. Whether those two crons are enabled and
+firing is the one question this pipeline cannot answer from inside itself, and the stage that answers
+it (`classify`) is exactly the stage with no beat for three days. The fixer and the relay are the two
+whose liveness the repository does witness: the slot was claimed and freed twice today and one run
+landed an engine patch, so the fixer is alive on repository evidence. The classifier and baseline are
+unverified, and that gap is a missing tool, not a judgement call for a person.
