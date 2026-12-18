@@ -111,3 +111,55 @@ the height the renderer actually laid on that page (`gpage-ink.py` gives the lai
 then treat a page as over-declared. The anchors finding (attempt 150: stripping all 2653 anchors
 still renders 11 pages for a 9-page source) stands; this correction is about the census, not about
 that measurement.
+
+## 5. The two agents this run deployed: the census arithmetic, and the signature's real size
+
+Both ran inside this slot on the pipeline's own converted corpus (engine `d68eac4fcd2fedff`, 244
+documents converted, stamp written). Numbers below are theirs, quoted; the commands are in
+`tools/p2w-bench/ingap-census.py` and the two CSVs beside it.
+
+### 5a. `pgcensus` adds `w:trHeight` to every in-cell paragraph - it is not a writer that failed to charge
+
+`probe-docx/041122-HEAD-268e6cef.docx` reproduces the brief's page-8 figure exactly (103099 tw from
+one 33-row, 33-`cantSplit` table). Decomposed from the same XML:
+
+    103099 tw = 14810 (Σ w:trHeight) + 35509 (Σ w:before over 203 in-cell paragraphs)
+                + 52780 (203 x 260, the mark box it substitutes for lineRule="exact")
+
+So the census is **double counting**: it charges the rows' declared heights AND every paragraph
+inside them, and it replaces each `w:line="1" lineRule="exact"` (0.05 pt) with a 260 tw (13 pt) mark
+box. Against the source PDF, measured from page 8's own drawn rules (34 long horizontals, 33 bands,
+table height **742.05 pt**): **the docx's Σ trHeight is 740.50 pt - 0.2 % below the page.** The
+writer's row geometry is faithful; the census's per-page figure is 6.96x the table's own height and
+6.95x the source's, and the document total 20418 pt is 2.70x the 7577 pt LibreOffice lays (9 sheets)
+and 2.02x Google's 10104 pt (12 sheets).
+
+**Read as: the "the writer never charged those blocks against a sheet" instruction is withdrawn.**
+The declarations are right; what is wrong is the height the writer puts INSIDE the rows - see 5b.
+
+### 5b. The in-cell gap is corpus-wide, and 041122 is only 30th
+
+Ratio = Σ `w:before` over in-cell paragraphs / Σ `w:trHeight`, over every top-level table, on all 244
+converted documents (152 have a top-level table; 92 have none):
+
+| n=152 | min | p10 | p25 | median | p75 | p90 | max |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| ratio | 0.087 | 0.573 | 0.826 | **1.489** | 2.133 | 3.062 | 9.953 |
+
+**99 of 152 exceed 1.0 and 44 exceed 2.0.** Worst: `375_attendance_register` 9.95 (13 rows, 208 pt of
+rows, 2070 pt of in-cell gaps), `390_wide_data_appendix` 8.56, `372_timesheet_grid` 5.65,
+`table-across-page-break-repeated-header` 5.24. Of the four refused documents: `eq-matrix-05` **3.88
+(8th of 152)**, `041122` **2.27 (30th)**, its filled twin 2.20 (34th), `Prakashan` 1.27 (85th).
+
+And the zero-height carrier paragraphs (`w:line="1" lineRule="exact"` inside a cell) are a *different*
+population from the gap leaders - the top five gap documents contain none. Corpus-wide the construct
+appears in 60 of the 152 documents, 1845 paragraphs, and **`041122` (568) and the filled twin (560)
+hold 61 % of them.**
+
+**What that means for the next arm:** the two 12-page forms are the corpus's outlier in one specific
+construct - 568 in-cell one-twip exact paragraphs, each of which a renderer that does not implement
+`exact` bills a full line box. That is a *different* lever from `w:before` shaving (which is what every
+refused dose arm was), and it is the one the corpus census points at. The engine already documents
+that cell (`DocxWriter.java` ~10290) and pays it by compressing gaps; what is untested is whether the
+568 paragraphs can be merged into the row's own single line instead of being written as 568 separate
+one-twip paragraphs.
