@@ -953,5 +953,21 @@
   "ended_source": "last heartbeat",
   "ended_how": "killed - cleared by a force release",
   "duration_min": 30.0
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "page-count:Prakashan_Print_Fidelity_Handbook",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797577513.7099123,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "12:22",
+  "started_ts": 1797576724.564802,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 13.2
  }
 ]

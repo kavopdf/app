@@ -384,10 +384,6 @@
  "notes": [
   {
    "at": "07:26",
-   "text": "attempt 105 on 00_page_count -> reverted (2/7 moved)"
-  },
-  {
-   "at": "07:26",
    "text": "attempt 106 on 00_page_count -> reverted (0/7 moved)"
   },
   {
@@ -621,6 +617,10 @@
   {
    "at": "12:35",
    "text": "attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)"
+  },
+  {
+   "at": "13:13",
+   "text": "attempt 163 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

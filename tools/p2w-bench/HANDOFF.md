@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 12:22 |
+| started | 12:54 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:16` attempt 141 on 00_page_count -> reverted (1/244 moved)
 - `06:18` agent deployed: 00_page_count / A - read-only census of the three 12-page forms: which untried general arm, where in
 - `06:18` agent deployed: 00_page_count / B - prove the measurement path: single-doc Google page count, single-doc engine conv
 - `06:18` agent landed: 00_page_count / A -> FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:18` agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in
 - `12:18` attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)
 - `12:35` attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)
+- `13:13` attempt 163 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 

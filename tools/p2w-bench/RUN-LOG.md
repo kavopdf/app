@@ -1,5 +1,3 @@
-| 15 Dec 06:47 | classifier | slot claimed - classifier running |
-| 15 Dec 07:54 | fixer | slot claimed - fixer running |
 | 15 Dec 09:33 | classifier | slot claimed - classifier running |
 | 15 Dec 09:59 | fixer | slot claimed - fixer running |
 | 15 Dec 10:48 | fixer | slot FORCED released - no reason given |
@@ -198,3 +196,5 @@
 | 18 Dec 12:22 | fixer | slot claimed - fixer running |
 | 18 Dec 12:22 | fixer | slot claimed - fixer running |
 | 18 Dec 12:35 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved) |
+| 18 Dec 12:54 | fixer | slot claimed - fixer running |
+| 18 Dec 13:13 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
