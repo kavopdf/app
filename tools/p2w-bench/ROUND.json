@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "03:20",
+        "claim": 1797630399.7551377,
+        "result": "TextPosition.getYScale() is Tf x Tm x CTM (1.0/6.0/6.0 measured); PdfToWord:2231 is the one wrong expression; patch emits 6/6.5pt but takes 041122 to Google 29 / LO 23; blast radius 21 of 244",
+        "role": "Explore",
+        "title": "text-matrix size fix"
+      },
+      {
+        "at": "03:20",
+        "claim": 1797630399.7551377,
+        "result": "staircase is 63.0pt of a 2525.7pt deficit; surplus is a cantSplit table pushed because Google's cells wrap taller; faithful staircase removal gives Google 11/11/11 and score 24/47; next arm is column geometry",
+        "role": "Explore",
+        "title": "row-inflation arm"
+      }
+    ],
     "agents_for_claim": 1797630399.7551377
   },
   "fixer_doing": "report",
