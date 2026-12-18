@@ -29782,3 +29782,7 @@
 {"t": 1797615700.8053877, "ist": "23:11:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797615700.8408668, "ist": "23:11:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797615706.4729514, "ist": "23:11:46", "ev": "beat", "d": "relay: claimed, reading stage A numbers"}
+{"t": 1797615712.0696948, "ist": "23:11:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797615716.0250037, "ist": "23:11:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797615719.7601583, "ist": "23:11:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797615750.4977138, "ist": "23:12:30", "ev": "beat", "d": "pod-prep: corpus, jdk, libs, engine compile"}
