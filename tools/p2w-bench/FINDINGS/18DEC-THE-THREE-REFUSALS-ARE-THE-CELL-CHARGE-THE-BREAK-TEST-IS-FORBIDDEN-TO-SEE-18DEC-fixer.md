@@ -210,3 +210,26 @@ the sheet map before dosing.**
   corpus-changed is right, 24 documents carry a verdict taken on bytes that are no longer on disk.
   `grestamp` cannot arbitrate because its own proof is stale. **Re-prove first, then decide** — do
   not re-render 24 documents in Google on the strength of the weaker of the two numbers.
+
+---
+
+## 9. Arm 3 (measured after §5-6) — the declared pitch does not reach Google at all
+
+The prior run measured declared page 9 of 041122 as **2.0 pt over** an 842.0 pt sheet. So 5.6 pt of
+declared height should collapse the empty twelfth sheet. Declared page 9 carries **62 paragraphs at
+`w:line="80"` (4.0 pt) `w:lineRule="exact"`** — the form's tail labels and the footer digit. Set all
+62 to `w:line="72"` (3.6 pt): 5.6 pt off the page, 0 tokens changed, declared pages still 9, so
+LibreOffice cannot move.
+
+**Result: Google 12 -> 12, and the render did not move at all.** Every one of the twelve sheet
+content bottoms is identical to the HEAD leg, to 0.1 pt — g11 reads 791.6 pt before and after.
+
+**That is the most useful number this run produced.** It says `w:line` in this range does not reach
+Google's page: Google lays its own 1.18 em line box whatever the declared value says. So:
+
+* no dose of the declared pitch can move a Google page on this document, which is why every
+  `w:line`-based arm on this class returned the same count; and
+* the engine's `googleLineExcessTw` is not an estimate to be tuned — it is the whole of the gap, and
+  it is already modelled. `DocxWriter:1980` keeps it out of the break test for a measured reason.
+
+The only construct left is one that changes how many lines Google lays, not how tall each one is.

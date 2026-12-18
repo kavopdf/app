@@ -1,4 +1,3 @@
-| 16 Dec 01:13 | fixer | attempt page-count:330_cad_drawing_sheet -> lead (0/? moved) |
 | 16 Dec 01:13 | fixer | attempt page-count:eq-matrix-05 -> lead (0/? moved) |
 | 16 Dec 01:27 | fixer | attempt page-count:itr-computation-with-slab-table -> lead (0/? moved) |
 | 16 Dec 01:29 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
@@ -198,3 +197,4 @@
 | 18 Dec 23:57 | fixer | slot claimed - fixer running |
 | 19 Dec 00:14 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 19 Dec 00:14 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |
+| 19 Dec 00:20 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |

@@ -1615,3 +1615,4 @@
 {"_list": "agents", "_entry": {"id": "pagegoogle-render-census-01", "class": "page-count", "angle": "google-render-census", "question": "Which documents does Google refuse, and where exactly does the render break on each?", "expected": "A per-document census with want/got and the extra page's own geometry", "deployed": "00:44", "status": "running", "finding": "", "deployed_at": "2026-12-18T00:44"}}
 {"_list": "notes", "_entry": {"at": "06:18", "text": "agent landed: 00_page_count / A -> FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md"}}
 {"_list": "notes", "_entry": {"at": "06:22", "text": "attempt 142 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:19", "text": "attempt 145 on 00_page_count -> reverted (0/4 moved)"}}
