@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:07` agent deployed: 00_page_count / B - falsify the revert claim against the measurement store
-- `16:00` attempt 168 on 00_page_count -> reverted
 - `16:00` attempt 169 on 00_page_count -> reverted
 - `16:02` agent deployed: 00_page_count / cell dose scoped to row pitch - does a cell fold that is a fraction of the row's own pitch clear eq-matrix 05 wi
 - `16:09` agent deployed: 00_page_count / prior-arm audit - has the same-baseline merge ever been tried, what is the smallest measured count
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:52` agent deployed: 00_page_count / A - the 2 pt on page 9 - a general construct that shaves a page whose laid height mi
 - `21:52` agent deployed: 00_page_count / B - Prakashan's 95 pt - is the multiscript table fittable without shrinking, and doe
 - `23:30` attempt 189 on 00_page_count -> reverted
+- `00:14` attempt 9 on page-count:041122-Account_Opening_Form -> reverted
+- `00:14` attempt 10 on page-count:041122-Account_Opening_Form -> reverted
 
 ## Where the rest of the state lives
 

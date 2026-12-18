@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:16",
-   "text": "attempt 141 on 00_page_count -> reverted (1/244 moved)"
-  },
-  {
    "at": "06:18",
    "text": "agent deployed: 00_page_count / A - read-only census of the three 12-page forms: which untried general arm, where in"
   },
@@ -619,6 +615,10 @@
   {
    "at": "00:14",
    "text": "attempt 9 on page-count:041122-Account_Opening_Form -> reverted"
+  },
+  {
+   "at": "00:14",
+   "text": "attempt 10 on page-count:041122-Account_Opening_Form -> reverted"
   }
  ],
  "plan": "",
