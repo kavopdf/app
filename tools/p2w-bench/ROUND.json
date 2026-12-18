@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797593572.5623329
   },
-  "fixer_doing": "stage A: 4 google refusals; corpus warm on tree engine; measuring eq-matrix-05 with debugFlow",
-  "fixer_doing_since": 1797594128.4542835,
+  "fixer_doing": "stage A: verified store verdicts match tree bytes for all 4 refusals; designing the charge experiment",
+  "fixer_doing_since": 1797594198.3066618,
   "fixer_engine_at_claim": "5b83db014",
-  "fixer_last_beat": 1797594128.454284,
+  "fixer_last_beat": 1797594198.3066623,
   "fixer_started": 1797593572.5623329,
   "history": [
     {
