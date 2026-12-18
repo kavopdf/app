@@ -29936,3 +29936,12 @@
 {"t": 1797621945.0215712, "ist": "00:55:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797623259.0251973, "ist": "01:17:39", "ev": "beat", "d": "found corpus cache built by stale classes, not the tree engine - force rebuilding"}
 {"t": 1797623719.1462536, "ist": "01:25:19", "ev": "beat", "d": "probing whether Google charges per anchored shape (2653 shapes ~ 2.6 sheets)"}
+{"t": 1797624231.149464, "ist": "01:33:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797624235.929344, "ist": "01:33:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624239.6725326, "ist": "01:33:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624243.3461928, "ist": "01:34:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624246.949753, "ist": "01:34:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624250.6347969, "ist": "01:34:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624254.293274, "ist": "01:34:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624257.9928837, "ist": "01:34:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797624263.042537, "ist": "01:34:23", "ev": "beat", "d": "writing the finding: the 3 surplus pages are the tables, not the line boxes"}
