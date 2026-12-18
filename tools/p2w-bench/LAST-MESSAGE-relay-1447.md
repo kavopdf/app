@@ -4,6 +4,64 @@
 
 
 
+## Which stage, and the two numbers that decide it
+
+    python3 tools/p2w-bench/gverify.py --report | head -4
+      243 verified | 13 pass every check offered | 226 fail at least one | 4 refused (page count)
+      current against the engine in the tree (1961659919132442): google 243 of 243, libreoffice 244 of 244
+      refused (page count), both gates: google 4 of 243, libreoffice 0 of 244
+
+**STAGE A.** Google refused **4**, LibreOffice refused **0**, both measured on the engine this run
+built and measured on. The only legal row is `[page-count]`; no other row was taken. The slot was
+**free** when this run arrived (`ROUND.json` on origin: `fixer_started 0`, last beat 101.8 min old).
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** of 243 |
+| Documents clean in LibreOffice | **67** of 243 |
+
+## The four refusals, and the base this run measured itself
+
+| document | source | Google | LibreOffice | was |
+|---|---:|---:|---:|---:|
+| 041122-Account_Opening_Form | 9 | 11 | 9 | 11 |
+| Account_Opening_Form_Fillable_filled | 9 | 11 | 9 | 11 |
+| Prakashan_Print_Fidelity_Handbook | 10 | 11 | 10 | 11 |
+| eq-matrix-05 | 1 | 2 | 1 | 2 |
+
+The base was measured on this pod through Drive (`gpage.py`, release `headbase-18dec-relay2`) before
+any change, and it reproduced the store to the page, so every arm below is comparable to it.
+
+## The three arms, each a Drive count on this pod's own build
+
+| # | change | 041122 | Fillable | Prakashan | eq-matrix | outcome |
+|:--|:--|--:|--:|--:|--:|:--|
+| - | HEAD base | 11 | 11 | 11 | 2 | - |
+| 167 | `sz=2` on the `anchoredPicture()` and `anchorShape()` drawing runs | 12 | 12 | 13 | 2 | **reverted** |
+| 168 | flow-only pitch fold: 150 tw of `w:before` into `w:line`, cells untouched | 12 | 12 | 11 | 2 | **reverted** |
+| agent | pitch fold, flow **and** cells (own sandbox, own tags) | 15 | 15 | 12 | **1** | not landed |
+
+What the three together establish, and what the next run should take:
+
+1. **`sz=2` does not generalise.** Good on `shapeRun()` (12 -> 11 yesterday), bad on the other two
+   page-anchored emitters (+1 sheet on three documents).
+2. **`eq-matrix-05` 2 -> 1 is reachable, and the clearing half is the TABLE CELL** - not the carrier,
+   not the flow line. At a flat 150 tw it costs the three forms four sheets each. What is left is a
+   cell dose scoped to a fraction of the row's own pitch; the cell-only variant is the control.
+3. **Shrinking a carrier paragraph's line box adds sheets.** Two arms moved it that way and both made
+   it worse - the opposite sign to what the carrier theory predicts.
+
+Full write-up: `FINDINGS/18DEC-THE-CARRIER-AND-PITCH-DIRECTION-IS-REFUTED-ON-THREE-ARMS-18DEC-relay.md`.
+
+## Gates, on the tree as it is left
+
+    regress.py --check                        PASS - nothing got worse in both formats
+    txt-gate/regress-txt-gate.sh              GATE PASSED
+    corpus-convert.py --status                244 cached, engine 1961659919132442 (this run's build)
+
+`DocxWriter.java` was returned to HEAD; nothing was left applied. Attempts 167 and 168 are in
+`ATTEMPTS.json` as `reverted`, with these numbers.
+
 ## Clean count
 
 | | |
@@ -138,7 +196,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 |:--|:--|
 | Slot window | 13:59 → 15:08 · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
+| Tool beats | 51 |
 | Longest silence | **10.1 min** — from 14:43:13, after `heartbeat from a run that does not hold fixer: re-measuring the LibreO` |
 | Silences over 2 min | 11 |
 | Time with no tool call | **65 min of 69 = 94%** - every minute outside a tool call; a run that is working calls tools |
