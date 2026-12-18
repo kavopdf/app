@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "pitch-in-line refuted at corpus scale (410_form_xobject 0.00->62.44), reverted; re-scoring corpus on HEAD to restore measured state",
-  "fixer_doing_since": 1797566978.5903716,
+  "fixer_doing": "score-slice: slice 1 starting, 163 to go",
+  "fixer_doing_since": 1797566984.5155108,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797566978.590372,
+  "fixer_last_beat": 1797566984.515511,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
