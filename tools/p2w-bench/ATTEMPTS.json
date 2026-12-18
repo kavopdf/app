@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 186,
+  "attempts": 188,
   "first_seen": null,
   "history": [
    {
@@ -242,11 +242,31 @@
     "outcome": "reverted",
     "reason": "FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 22:40",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 22:41",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 22:05",
+    "outcome": "reverted",
+    "reason": "ARM A refuted on Google. autoPage rewrite box AUTO_LINE_EM*size -> 240 tw (the 'advance' identity, DocxWriter.spacing()) made the rewrite's own sum honest (041122 page 5 exact 16728, auto 33437 -> 16728, all 9 pages under 16836) but Google went 12 -> 14 pages. Cause: the auto construct emits w:line=\"240\" lineRule=\"auto\", and Google lays max(240, natural) = 12 pt minimum, so each of the 937 sub-point fragments that carry this document is charged 12 pt. Reverted to HEAD; no source change landed."
+   },
+   {
+    "at": "2026-12-18 22:10",
+    "outcome": "reverted",
+    "reason": "ARM B refuted on Google. p2w.pitchinline=1 (whole pitch into w:line, w:before=0) on 041122-Account_Opening_Form: engine model 9 pages, Google 12 -> 19 pages. With no w:before at all Google lays its own minimum per line and nothing compensates. Property only, no source change landed."
    }
   ],
   "last": "2026-12-17 20:50",
-  "last_attempt": "2026-12-18T20:10Z",
-  "last_engine": "5b83db014",
+  "last_attempt": "2026-12-18T17:11Z",
+  "last_engine": "4c4ab5349244b4f2",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
