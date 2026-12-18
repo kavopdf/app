@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pexplore-03 | 00_page_count | explore | what does 041122 hold that a renderer bills three extra sheets for: pe | 08:25 | 08:24 | landed | FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md |
 | 00_pA-07 | 00_page_count | A | why the shave on 330_cad_drawing_sheet stops 267 tw short, and one gen | 08:44 | 08:20 | running |  |
 | 00_pB-03 | 00_page_count | B | Google-side share5 of the four remaining refused documents, via gpage. | 08:44 | 08:20 | running |  |
 | Spil-01 | Spill discriminator: pageInkBottomPt room (254 vs 2614) separates 330 from 406 |  |  | 17:26 |  | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | 00_pprior-arm audit-01 | 00_page_count | prior-arm audit | has the same-baseline merge ever been tried, what is the smallest meas | 16:09 | four answers with file paths, or 'not found' | running |  |
 | explA-01 | explore | A | diagnose why Google paginates the four refused documents - found the 7 | 17:23 | 17:05 | running |  |
 | explB-01 | explore | B | synthesise the whole page-count history: 43 distinct approaches, what  | 17:23 | 17:05 | running |  |
+| 00_pA-05 | 00_page_count | A | every page-count arm already tried, per document, with its measured be | 18:23 | 18:33 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:18` agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in
 - `12:18` attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)
 - `12:35` attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)
 - `13:13` attempt 163 on 00_page_count -> reverted (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:25` attempt 173 on 00_page_count -> reverted (0/4 moved)
 - `18:15` attempt 174 on 00_page_count -> kept (1/3 moved)
 - `18:17` attempt 175 on 00_page_count -> reverted (0/4 moved)
+- `18:23` agent deployed: 00_page_count / A - every page-count arm already tried, per document, with its measured before/after
 
 ## Where the rest of the state lives
 

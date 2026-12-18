@@ -1592,3 +1592,5 @@
 {"_list": "notes", "_entry": {"at": "14:33", "text": "attempt 122 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "14:33", "text": "attempt 123 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "14:33", "text": "attempt 124 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "15:30", "text": "attempt 125 on 00_page_count -> reverted (0/7 moved)"}}
+{"_list": "agents", "_entry": {"id": "00_pexplore-03", "class": "00_page_count", "angle": "explore", "question": "what does 041122 hold that a renderer bills three extra sheets for: per-page carrier census and every Google-only charge in the file", "expected": "08:24", "deployed": "08:25", "status": "landed", "finding": "FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md", "deployed_at": "2026-12-17T08:25", "landed_at": "2026-12-17T08:25"}}
