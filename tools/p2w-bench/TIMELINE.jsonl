@@ -29848,3 +29848,8 @@
 {"t": 1797618458.1583722, "ist": "23:57:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797618461.7909532, "ist": "23:57:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797619117.5953822, "ist": "00:08:37", "ev": "beat", "d": "stage A: probing 041122 in-cell empty paragraphs in Google"}
+{"t": 1797619434.7469928, "ist": "00:13:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797619437.465917, "ist": "00:13:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797619437.51756, "ist": "00:13:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797619441.3520198, "ist": "00:14:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797619445.0932448, "ist": "00:14:05", "ev": "beat", "d": "pending.py: reading the pending gate"}

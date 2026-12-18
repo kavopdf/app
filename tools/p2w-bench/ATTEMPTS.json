@@ -2160,7 +2160,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2210,20 +2210,34 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 00:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty par",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-17T19:12Z",
-  "last_engine": "cb833d054",
+  "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 30,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
+  "reason": "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
   "reasons": [
-   "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer."
+   "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
+   "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz."
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",
