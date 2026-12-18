@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 11:14 → running IST · 52 min**
+**18 Dec 2026 · slot 11:14 → running IST · 53 min**
 
 > **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -104,12 +104,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:14 → running · 52 min |
+| Slot window | 11:14 → running · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 213 |
+| Tool beats | 215 |
 | Longest silence | **4.6 min** — from 11:18:13, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **11 min of 49 = 24%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 49 = 20%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,11 +117,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#####` |
-| fix - diagnose and change the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 

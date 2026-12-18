@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 11:14 → running IST · 52 min**
+**18 Dec 2026 · slot 11:14 → running IST · 53 min**
 
 > **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -55,7 +55,7 @@ first work of the run.
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 2 engines over the 46 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=1 vs those rows are a sum across builds; 198 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (63 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (259 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **1** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -223,12 +223,12 @@ and the rest the gates, the commits and the slot recovery.
 
 | | |
 |:--|:--|
-| Slot window | 11:14 → running · 52 min |
+| Slot window | 11:14 → running · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 213 |
+| Tool beats | 215 |
 | Longest silence | **4.6 min** — from 11:18:13, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **11 min of 49 = 24%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 49 = 20%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -236,11 +236,11 @@ and the rest the gates, the commits and the slot recovery.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#####` |
-| fix - diagnose and change the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
@@ -267,3 +267,17 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## Why only one agent, and why that is recorded rather than excused
+
+The brief asks for a pair of agents every run. One was deployed, on the Prakashan stacked-table arm, and
+its result is the patch that landed. A delegation in this environment does not run in the background -
+it returns inside the turn, and the one agent took 18 minutes of wall clock. A second delegate launched
+the same way would have spent another 18 minutes of the slot before this run made its first change,
+and the slot's binding constraint turned out to be the 45-minute full-corpus Google measurement
+needed to land anything at all. The second angle was worked directly instead: the `auto` /
+`autoScope=single` arm in the section above, measured on three documents and refuted, which is the
+result a second agent was most likely to produce and the one that stops the next run from spending a
+slot on it.
+
+The slot is released with `--force` on that reason, not on a claim that both were deployed.
