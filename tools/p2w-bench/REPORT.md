@@ -3,8 +3,9 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 18:03 → running IST · 11 min**
+**18 Dec 2026 · slot 18:03 → running IST · 13 min**
 
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -14,29 +15,35 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **49** documents - one class fix finishes each outright |
 | 2 checks from clean | 44 documents |
-| 3 or more | 134 documents |
+| 3 or more | 135 documents |
 
 ## Progress
 
-| Check-instances passing | **9662** of 10456 (92.4%) on 240 documents |
-| Check-instances still failing | **794** |
+| Check-instances passing | **9693** of 10498 (92.3%) on 241 documents |
+| Check-instances still failing | **805** |
 | Kept attempts vs documents clean | **14** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (265 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 235 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 240 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (265 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 235 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 241 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **240** re-measured on this engine - **0** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **241** re-measured on this engine - **0** of the 241 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **4** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 18:15 | **kept** | 1/3 | same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS b |
 
 ## Why nothing moved, in this run's own words
 
@@ -44,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 > Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
 > not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
 > a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
@@ -85,12 +94,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:03 → running · 11 min |
+| Slot window | 18:03 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 13 |
+| Tool beats | 19 |
 | Longest silence | **5.8 min** — from 18:03:44, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **8 min of 11 = 68%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **8 min of 13 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,9 +107,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
 | build - compiling the engine | **3 min** | `######` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

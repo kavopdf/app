@@ -1,13 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 174,
+  "attempts": 175,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 10:17",
-    "outcome": "reverted",
-    "reason": ""
-   },
    {
     "at": "2026-12-18 10:17",
     "outcome": "reverted",
@@ -186,14 +181,26 @@
     "outcome": "kept",
     "reason": "same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS b",
     "total": 3
+   },
+   {
+    "at": "2026-12-18 18:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "SUPERSEDES attempt 174 of this same run. The same-baseline merge was landed mid-run and reverted before the slot closed: it clears eq-matrix-05 2 -> 1 (measured, control reproduces the store) and regr",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T04:53Z",
   "last_engine": "5b83db014",
-  "last_moved": 1,
+  "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 3,
+  "last_total": 4,
   "outcomes": [
    "kept",
    "error",
@@ -329,12 +336,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS both formats.",
+  "reason": "SUPERSEDES attempt 174 of this same run. The same-baseline merge was landed mid-run and reverted before the slot closed: it clears eq-matrix-05 2 -> 1 (measured, control reproduces the store) and regress.py --check PASSES both formats, but the Google 42-check leg of the other 19 touched documents was not measured, and report.py's own Next-run block records this family refused four times - 12 Dec 4 LO regressions, 13 Dec LO share5 25.48 -> 42.20, 18 Dec 29 documents failing more of Google's 42 checks, 16 Dec spec only. Tool committed and switched off; gverify --collect also mis-stamped the record with the pre-merge docxml hash, record restored from HEAD. Refusals unchanged at google 4 / lo 0.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -469,7 +477,8 @@
    "v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source rises from mean|dy| 194.8 pt (31 lines) to 253.4 pt - the spacers hold the tables where the page drew them, so the clear is bought with ink. Not a fix; confirms the 18 Dec v5 verdict with a displacement number it did not have.",
    "FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tree's own eq-matrix-05.docx, rendered through Drive: still 2 pages, and matched-line displacement WORSE - mean|dy| 196.33 -> 318.02 pt over the same 31 lines. Raising the declaration to 240 does not make Google lay less; Google already ignored the declaration and laid its own box, so the change only adds the difference back. Refutes the 'fold the pitch into the line' arm on the Google leg with a displacement number.",
    "THE TWO TABLE SPACERS' PHANTOM LINE HEIGHT (w:line 631 and 254 -> 1, w:before untouched), on the tree's eq-matrix-05.docx. Still 2 pages; last-page ink bottom 183.3 -> 125.7 pt, so it recovers about 57 pt of the 94 pt overrun and clears nothing, and matched-line displacement is WORSE - mean|dy| 196.33 -> 286.81 pt. The spacer's line is only drawn at 21.6% by Google, so removing it cannot pay a page, and it does move the ink.",
-   "same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS both formats."
+   "same-baseline paragraph fragments merged by a post-processor: eq-matrix-05 2 -> 1 Google pages, the fourth of four refusals cleared to 3. 20 documents touched on the corpus, 352 merges, regress PASS both formats.",
+   "SUPERSEDES attempt 174 of this same run. The same-baseline merge was landed mid-run and reverted before the slot closed: it clears eq-matrix-05 2 -> 1 (measured, control reproduces the store) and regress.py --check PASSES both formats, but the Google 42-check leg of the other 19 touched documents was not measured, and report.py's own Next-run block records this family refused four times - 12 Dec 4 LO regressions, 13 Dec LO share5 25.48 -> 42.20, 18 Dec 29 documents failing more of Google's 42 checks, 16 Dec spec only. Tool committed and switched off; gverify --collect also mis-stamped the record with the pre-merge docxml hash, record restored from HEAD. Refusals unchanged at google 4 / lo 0."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

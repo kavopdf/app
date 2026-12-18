@@ -1,23 +1,14 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 56962c14b attempt: 00_page_count -> kept (1 of 244)
-date:   2026-12-18T08:01Z
+commit: f4e824900 attempt: 00_page_count -> reverted (0 of 4)
+date:   2026-12-18T12:47Z
 
   engine fingerprint : e6c78f00f6be9c61
   scope of the change: docx, txt   (scope.py: both)
   docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
                a rise is judged as a regression, as before
   google-leg : all 244 results carry the engine in the tree
-  docx: 29 document(s) fail MORE of Google's 42 checks than the committed results:
-  304_package_insert_small_print  2 -> 6 failing
-  311_fir_police_form  5 -> 6 failing
-  317_rti_response  3 -> 5 failing
-  335_msds_safety_data_sheet  5 -> 6 failing
-  372_timesheet_grid  3 -> 4 failing
-  380_runbook_terminal_output  5 -> 6 failing
-  392_statistical_console_output  3 -> 6 failing
-  407_id_card_front_back  3 -> 6 failing
-  417_rotate180_and_mirrored  1 -> 4 failing
-  600_reviewed_invoice_with_annotations  4 -> 7 failing
+  docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
+  eq-matrix-05  11 -> 47 failing
 Google is the renderer the user opens. LibreOffice agreeing is not a defence. - cannot check
   txt : no document worse than baseline
   debt ratchet: 162 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json

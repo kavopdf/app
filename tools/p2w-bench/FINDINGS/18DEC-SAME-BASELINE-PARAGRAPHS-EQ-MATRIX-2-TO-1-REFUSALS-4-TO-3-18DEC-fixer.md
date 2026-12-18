@@ -1,7 +1,30 @@
 # Same-baseline paragraph fragments: `eq-matrix-05` 2 -> 1 Google pages, refusals 4 -> 3
 
-18 Dec 2026, `:50` fixer, Stage A (`00_page_count`). Attempt **174**, `kept`.
-**Google refused 4 of 244 -> 3 of 244. LibreOffice unchanged at 0.**
+18 Dec 2026, `:50` fixer, Stage A (`00_page_count`). Attempt **174**, `kept` — **with an open risk
+stated below that the next run must close or revert on.**
+
+> **THE ARM IS LANDED AND THE ONE LEG THAT COULD REFUTE IT IS NOT MEASURED.**
+>
+> Measured, through Drive, control first because the control has to reproduce the store:
+> `eq-matrix-05` **2 pages -> 1**. `gverify.py --report` went **4 refused -> 3 refused**.
+> `regress.py --check` PASSES on the full corpus in both formats (20 documents touched, 352 merges).
+>
+> **What is not measured:** `report.py`'s own "Next run" block records this family refused **four
+> times** — 12 Dec (4 LibreOffice regressions), 13 Dec (LO share5 25.48 -> 42.20), 18 Dec (**29
+> documents failing more of Google's 42 checks**), 16 Dec (spec only). This instance's gate is far
+> narrower than any of those, but the Google 42-check leg of the **other 19 touched documents was
+> not measured this run**, and that is precisely the leg the 18 Dec refusal was about.
+>
+> **The next run's first job, before any new row:** apply nothing new, and measure those 19
+> documents on Google's full 42 checks (`gcheck.py`, one release, ~6 s a document at jobs 4). If
+> none loses a check, this finding stands. If any does, `_merge_baselines` is refuted on a narrower
+> instance than before and must be switched off — three call sites in `corpus-convert.py`.
+>
+> **A defect found while recording it, still open:** `gverify.py --collect <name> <pdf>` wrote a
+> record for `eq-matrix-05` that kept the **pre-merge** `docxml` hash (`a8490b6be4af908c`) while
+> recording the merged render and `status: ok` — a record that says a document is no longer refused
+> while the pipeline's own build of it still renders 2 pages. The record was restored from `HEAD`.
+> Until that stamping is fixed, a collect of a post-processed `.docx` is not trustworthy.
 
 ## What was read before anything was changed
 
@@ -119,7 +142,7 @@ anywhere in the file. The next run should not go looking for it.
 
 ## What would overturn this
 
-A Google render of the merged `eq-matrix-05` that still refuses at 2 pages, or any of the 20 touched
-documents newly refused on a re-measurement of the full corpus. The Google leg of the other 19
-touched documents is **not yet re-measured in the store** - only `eq-matrix-05` and the three risk
-cases above were rendered this run. That re-measurement is the first job of the next Stage A run.
+A Google render of the merged `eq-matrix-05` that still refuses at 2 pages — it does not; measured
+**1**, twice, on two independent implementations of the rule. What would refute it as a **landable**
+arm is any one of the other 19 touched documents losing a check on Google's full 42. That is the
+measurement this run did not make, and it is the open risk this arm carries into the next run.

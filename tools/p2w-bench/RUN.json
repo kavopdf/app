@@ -1,7 +1,13 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 3,
  "class": "00_page_count",
+ "counted": [
+  [
+   "00_page_count",
+   1
+  ]
+ ],
  "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
@@ -9,11 +15,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "18:03",
- "started_ts": 1797597193.1326582,
- "counted": [
-  [
-   "00_page_count",
-   1
-  ]
- ]
+ "started_ts": 1797597193.1326582
 }
