@@ -187,8 +187,17 @@ def status():
     m, c = _load(MANIFEST), _load(CHANGED)
     print("  manifest     : %d documents, recorded %s" % (len(m.get("docx") or {}), m.get("at") or "never"))
     print("  changed list : %d of %d, at %s" % (len(c.get("todo") or []), c.get("of") or 0, c.get("at") or "never"))
-    print("  changed      : %d" % len(c.get("changed") or []))
-    print("  never measured: %d" % len(c.get("unmeasured") or []))
+    # `changed` IS A COUNT, NOT A LIST. record() writes it as an int, so len() on it raised
+    # TypeError: object of type 'int' has no len() - measured 18 Dec, `--status` died on every
+    # call and printed two of its four lines before the traceback. A status command that crashes
+    # is worse than no status command: the reader sees the manifest line, assumes the rest is
+    # empty, and never learns how many documents actually moved.
+    _ch = c.get("changed")
+    _ch = _ch if isinstance(_ch, int) else len(_ch or [])
+    _un = c.get("unmeasured")
+    _un = _un if isinstance(_un, int) else len(_un or [])
+    print("  changed      : %d" % _ch)
+    print("  never measured: %d" % _un)
     return 0
 
 
