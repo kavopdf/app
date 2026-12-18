@@ -152,3 +152,34 @@ construct is replaced by a page-shortening one, every charge arm is a net loss.
     java -cp out:... -Dp2w.debugBudget=1 -Dp2w.dbgCharge=1 ConvertOne <doc>.pdf /tmp/out
     # the corpus-wide over-budget count
     java -cp out:... -Dp2w.debugBudget=1 ConvertAll /scratch/work/p2w/corpus /tmp/bud 2>&1 | grep BUDGET
+
+---
+
+## 7. Three arms, one table: the engine is already at the best of the four configurations measured
+
+All four numbers below are the same four documents, the same route (upload → copy as a Google Doc →
+export PDF → delete), the same day.
+
+| build | what changed | `041122` | `Fillable` | `Prakashan` | `eq-matrix-05` |
+|:--|:--|--:|--:|--:|--:|
+| **HEAD** | — | **12** | **12** | **12** | **2** |
+| 147 | charge the anchored-box wrapper at the size of its text (extra 4 560 → 12 445) | 14 | 14 | 19 | 2 |
+| 148 | charge corrected to the measured box, 1.158 em, no 4 pt floor (extra 4 560 → 4 483) | 14 | 14 | 19 | 2 |
+| 149 | the auto rewrite switched off entirely (`-Dp2w.noauto`) | 19 | 19 | 19 | 2 |
+
+Source page counts are 9 / 9 / 10 / 1. **HEAD is the best of the four and both directions away from it are
+worse.** Two facts follow, and both close a family of arms:
+
+* **The charge is not the lever, in either direction.** Raising it and lowering it by the same measured
+  amount give the identical 14/14/19/2, because what actually moves is *which* pages take the auto
+  rewrite, and every set other than HEAD's is worse. `eq-matrix-05`'s `word/document.xml` is byte-identical
+  between HEAD and 148 (`f8180b4ed88dd850`), so its 2 pages are untouched by the charge at all.
+* **The rewrite is load-bearing.** Turning it off costs every multi-sheet form seven sheets: 12 → 19. This
+  is `17DEC-THE-REWRITE-IS-LOAD-BEARING-ON-THE-FORM-DOCS` confirmed from the other side, and it means the
+  construct may be improved but may not be removed.
+
+**What is left, stated as a test rather than a hope:** the only quantity that can still move a Google page
+count is the **number and height of the line boxes the page lays**. `eq-matrix-05` page 1 draws 40 line
+bottoms at a 13.4 pt median gap and page 2 another 38, so the document carries 78 lines where an 841.89 pt
+sheet holds 62 — the surplus sheet is 16 lines of matrix fragments, and the same-baseline fragment merge is
+the only named arm that removes lines without moving a box.

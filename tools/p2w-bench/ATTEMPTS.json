@@ -1,44 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 147,
+  "attempts": 149,
   "first_seen": null,
   "history": [
-   {
-    "arm": "the pinned-growth nudge: a page the rewrite did NOT rescue, whose overrun is unpaid table growth >= FOOTER_SHAVE_MIN_TW and a residue in (0,400] twips, pays that residue evenly from its own w:before gaps with shaveEvenly, in full or not at all (!autoRewrote scope)",
-    "at": "2026-12-17 20:50",
-    "attempt": 129,
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "8221e6778"
-    },
-    "completed": 0,
-    "docs_reached": 1,
-    "finding": "FINDINGS/17DEC-THE-75-TWIP-RESIDUE-IS-NOT-THE-SPILL-TWO-DOSES-AND-BOTH-STILL-2-PAGES-17DEC-relay.md",
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "MEASURED BOTH LEGS. eq-matrix-05 is 75 twips over its own sheet by the engine's ledger (written 8447 + extra 4560 + pinned 3904 vs 16836) and every arm above it is blind (CELLGAP paid 0, AUTOPAGE ABANDONED 'the rewrite paid nothing', even-shave reads -3829 slack, paid-residue needs a rewrite). The arm paid the residue in full (75 requested, 92 paid) and LibreOffice IMPROVED 23.87 -> 21.48, but Google still renders 2 pages (Drive, release p2w-pinnudge-17dec, suffix r17p, docx_content_sha256 34a2732f...). DOSE PROBE with -Dp2w.pinnedNudgeDose: 400 tw -> LO 28.78, 1200 tw -> LO 45.70 and Google STILL 2 pages (release p2w-nudge1200, suffix r17q). A 60 pt shave does not clear it, and shaveEvenly cannot pay 2400 at all. The page is more than 60 pt over what the model says and the ink cannot pay for it. Blast radius 1 of 244."
-   },
-   {
-    "arm": "the trailing-gap payment: when shaveLastBodyGap returns 0 (its subject is the raw size-2 w:before, which on a page ending in a paragraph after a table is a CELL gap it then refuses), the page's own trailing top-level gap pays the whole dose from GOOGLE_UNDERCOUNT_TW - judgedSlackTw, in full or not at all, capped at TRAILING_PAY_MAX_TW = 400",
-    "at": "2026-12-17 21:05",
-    "attempt": 130,
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "HEAD f1677753fed3c331"
-    },
-    "completed": 1,
-    "docs_reached": 1,
-    "finding": "FINDINGS/17DEC-THE-TRAILING-GAP-PAYS-AND-ITS-SUBJECT-WAS-A-CELL-GAP-17DEC-fixer.md",
-    "google_leg": "40 of 47 scored; displacement worst 200.38 pt, 23 of 23 runs out",
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2 of 33 w:before, is the last CELL gap (260 tw, tableDepth 1) while the page's own trailing gap sits at index size-1 (358 tw, tableDepth 0) and 203 < 358. Drive render of the arm: 1 page, last ink 838.42 of 842. UNCAPPED blast radius was 4 of 244 and it BROKE checkbox-blank-05 (LO 42/42 -> 40/42, new 18_displacement and 26_text_overlap) while buying nothing on the other two; the three unhelped documents need 561, 837 and 1358 tw, the helped one needs 203, so TRAILING_PAY_MAX_TW=400 separates them by measurement. CAPPED blast radius: 1 of 244. Google: refused -> scored 40/47. LO cost, stated: 45/47 -> 44/47, 18_displacement newly fails with 3 runs at 9.4 pt (2.98 pt over tolerance) - the trailing sentence moves up 10.15 pt. That cost is forced: the minimum shave that fits the sheet is 6.65 pt, so no dose clears this Google refusal inside the 6.42 pt displacement tolerance. Google is primary; a refusal is the page the user opens being the wrong number of pages. CORRECTED same run: the GOOGLE leg of this commit reads 40 of 47 SCORED, not clean - displacement med_dy 189.6 pt, worst 200.38 pt, 23 of 23 runs out, budget 2. That is the NotoSerifDevanagari substitution laid at 1.555 em against the 1.18 em charged, not this 10.15 pt shave, but HEAD was page_count_refused so no like-for-like before-state exists and it is stated rather than resolved. An adversarial audit also holds that the arm makes the mistake it diagnoses: it takes the LAST w:before and tests only tableDepthAt, where shaveLastGap own javadoc says the last gap is often a footer band - which is why its sibling takes size-2. The next arm on this page should walk back to the last gap OUTSIDE a table instead. TRAILING_PAY_MAX_TW=400 is a four-point fit and gates only the fallback.",
-    "total": 244
-   },
    {
     "arm": "the trailing-gap payment WITHOUT the cap, over all four documents it reaches",
     "at": "2026-12-17 21:40",
@@ -261,11 +225,39 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with ",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 08:22",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 148 (18DEC fixer): THE CHARGE CORRECTED TO THE MEASURED GOOGLE BOX, IN THE OPPOSITE DIRECTION TO 147. Change: GOOGLE_LINE_EM 1.18 -> 1.158 and the hard 4 pt floor removed from googleLineExcess",
+    "total": 244
+   },
+   {
+    "at": "2026-12-18 08:26",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behi",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T00:17Z",
-  "last_engine": "edb810976",
+  "last_engine": "edb810976+c7d31f38a9",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 244,
@@ -386,12 +378,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with before=0, line=1 exact and a sz=2 paragraph mark, and adds nothing to ctx.googleExtraTw, so the page test is blind to it. First I measured what Google actually charges, with three purpose-built probes through Drive (upload -> Google Doc -> PDF export -> PyMuPDF), tools/p2w-bench/pgfloor.py: a paragraph whose run is 1 pt advances 2.587 pt, one whose run is 10.5 pt advances 12.163 pt, and before=159 tw (7.95 pt) adds to it exactly - Google's box is 1.158 em of the RUN size, with no floor. (The engine's own googleLineExcessTw uses 1.18 em with a hard 4 pt floor, so it OVER-charges below 3.4 pt and under-charges body text by 0.37 pt a line.) eq-matrix-05's 57 top-level paragraphs are 35 box wrappers + 22 flowed lines; the model billed 8447 tw of flow and 4560 tw of extra against a 16836 budget while Google lays those same paragraphs over 1063 pt of text. So the arm charged the wrapper at 1.158 em of its own text size (243 tw at 10.5 pt) instead of at 1f (79 tw, the arm refuted on 18 Dec as A98). BUILT AND MEASURED, ledger: eq-matrix-05 extra 4560 -> 12445 (written+extra+pinned 24796 against 16836); 041122 page 9 extra 79 -> 4977; Prakashan page 1 extra 0 -> 1860. GOOGLE, four Drive round trips on the built docx (upload -> copy as Google Doc -> export PDF -> delete): 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY REFUSAL WENT THE WRONG WAY OR STOOD. WHY: the arm does what the charge arms have always done - it pushes the page over the budget, the page is rewritten in the auto construct, and on these documents the auto construct is TALLER than the exact one (ledger: AUTOPAGE exact=16778 google=20649 auto=26760), so a page that was one sheet over becomes three. That is the mechanism behind the 182-document cost of the autoBox arm and it means no arm that raises the charge can clear a refusal while the rewrite it triggers lengthens the page. REVERTED, engine restored to HEAD.",
+  "reason": "ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behind -Dp2w.noauto, so the build writes HEAD's exact layout everywhere and never enters the auto construct. MEASURED: all four convert at their SOURCE page count in LibreOffice (9/9/10/1), so the LO leg is untouched and this is a Google-only question. GOOGLE, four Drive round trips on the built docx: 041122 12 -> 19, Fillable 12 -> 19, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY MULTI-SHEET FORM LOST SEVEN SHEETS. WHAT THIS PROVES, with 147 and 148 beside it: the auto rewrite is LOAD-BEARING - HEAD 12, rewrite off 19 - and the charge is not a lever in either direction (147 up 14, 148 down 14). The four configurations measured today on the same four documents are HEAD 12/12/12/2, charge raised 14/14/19/2, charge lowered 14/14/19/2, rewrite off 19/19/19/2. HEAD IS THE BEST OF THE FOUR, so the next run must not tune the charge and must not remove the rewrite; the remaining gain can only come from laying FEWER or SHORTER line boxes on the page (eq-matrix-05 page 1 carries 78 line bottoms where the 841.89 pt sheet holds 62 at its own 13.4 pt median gap). REVERTED, engine restored to HEAD.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -508,7 +502,9 @@
    "ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the full line it lays under exact. Built and converted all four Google refusals. LibreOffice page counts: 041122 9 -> 14, Fillable 9 -> 14, Prakashan 10 -> 12, eq-matrix-05 1 -> 1. REFUTED by a one-paragraph probe: LO will not lay a proportional line below HALF its natural height - w:line of 6, 12, 24, 48 and 120 twips all advance the same 5.70 pt at 10 pt text, only 240 (100 percent) advances the natural 11.80. The two renderers' floors are incompatible; no construct carries a sub-half-line pitch in both.",
    "ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural in LibreOffice and before+r*size in Google, which are the same number; every tighter paragraph keeps its exact construct. Built, converted all four refusals. LibreOffice page counts UNCHANGED (9/9/10/1) - the gate works. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 32.39, Prakashan 68.53 -> 68.95, the other two unchanged. WHY: advance and baseline cannot both be matched with one attribute. Under exact the baseline sits at before + 0.8*line; under auto at before' + ascent. Matching the advance leaves (ascent - 0.8*box) ~ 0.22 em ~ 2.3 pt of vertical shift on every converted paragraph. That is the -2.27 pt the 17 Dec arm measured, and it is structural, not a bad constant.",
    "ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx.googleExtraTw, while Google lays a line box for every paragraph it imports. Charge added at the size of the line the box carries (new maxSzPt(inner)), not at the 1 pt paragraph mark. IT IS THE RIGHT CHARGE: -Dp2w.debugBudget=1 goes extra=4560 -> 12445, a gain of 7885 tw = the sub-agent's predicted 394.25 pt, and written+extra = 20892 > 16836 so the per-page autoPage rewrite fires instead of being abandoned. LibreOffice page count unchanged at 1. REFUTED on the pixel leg: eq-matrix-05 share5 23.67 -> 30.52, max_pt 39.84 -> 75.84. The rewrite pays for the page in ink, exactly as the 17 Dec and 18 Dec line-rule arms did. The charge is correct and the construct it unlocks is the defect.",
-   "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with before=0, line=1 exact and a sz=2 paragraph mark, and adds nothing to ctx.googleExtraTw, so the page test is blind to it. First I measured what Google actually charges, with three purpose-built probes through Drive (upload -> Google Doc -> PDF export -> PyMuPDF), tools/p2w-bench/pgfloor.py: a paragraph whose run is 1 pt advances 2.587 pt, one whose run is 10.5 pt advances 12.163 pt, and before=159 tw (7.95 pt) adds to it exactly - Google's box is 1.158 em of the RUN size, with no floor. (The engine's own googleLineExcessTw uses 1.18 em with a hard 4 pt floor, so it OVER-charges below 3.4 pt and under-charges body text by 0.37 pt a line.) eq-matrix-05's 57 top-level paragraphs are 35 box wrappers + 22 flowed lines; the model billed 8447 tw of flow and 4560 tw of extra against a 16836 budget while Google lays those same paragraphs over 1063 pt of text. So the arm charged the wrapper at 1.158 em of its own text size (243 tw at 10.5 pt) instead of at 1f (79 tw, the arm refuted on 18 Dec as A98). BUILT AND MEASURED, ledger: eq-matrix-05 extra 4560 -> 12445 (written+extra+pinned 24796 against 16836); 041122 page 9 extra 79 -> 4977; Prakashan page 1 extra 0 -> 1860. GOOGLE, four Drive round trips on the built docx (upload -> copy as Google Doc -> export PDF -> delete): 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY REFUSAL WENT THE WRONG WAY OR STOOD. WHY: the arm does what the charge arms have always done - it pushes the page over the budget, the page is rewritten in the auto construct, and on these documents the auto construct is TALLER than the exact one (ledger: AUTOPAGE exact=16778 google=20649 auto=26760), so a page that was one sheet over becomes three. That is the mechanism behind the 182-document cost of the autoBox arm and it means no arm that raises the charge can clear a refusal while the rewrite it triggers lengthens the page. REVERTED, engine restored to HEAD."
+   "ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with before=0, line=1 exact and a sz=2 paragraph mark, and adds nothing to ctx.googleExtraTw, so the page test is blind to it. First I measured what Google actually charges, with three purpose-built probes through Drive (upload -> Google Doc -> PDF export -> PyMuPDF), tools/p2w-bench/pgfloor.py: a paragraph whose run is 1 pt advances 2.587 pt, one whose run is 10.5 pt advances 12.163 pt, and before=159 tw (7.95 pt) adds to it exactly - Google's box is 1.158 em of the RUN size, with no floor. (The engine's own googleLineExcessTw uses 1.18 em with a hard 4 pt floor, so it OVER-charges below 3.4 pt and under-charges body text by 0.37 pt a line.) eq-matrix-05's 57 top-level paragraphs are 35 box wrappers + 22 flowed lines; the model billed 8447 tw of flow and 4560 tw of extra against a 16836 budget while Google lays those same paragraphs over 1063 pt of text. So the arm charged the wrapper at 1.158 em of its own text size (243 tw at 10.5 pt) instead of at 1f (79 tw, the arm refuted on 18 Dec as A98). BUILT AND MEASURED, ledger: eq-matrix-05 extra 4560 -> 12445 (written+extra+pinned 24796 against 16836); 041122 page 9 extra 79 -> 4977; Prakashan page 1 extra 0 -> 1860. GOOGLE, four Drive round trips on the built docx (upload -> copy as Google Doc -> export PDF -> delete): 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY REFUSAL WENT THE WRONG WAY OR STOOD. WHY: the arm does what the charge arms have always done - it pushes the page over the budget, the page is rewritten in the auto construct, and on these documents the auto construct is TALLER than the exact one (ledger: AUTOPAGE exact=16778 google=20649 auto=26760), so a page that was one sheet over becomes three. That is the mechanism behind the 182-document cost of the autoBox arm and it means no arm that raises the charge can clear a refusal while the rewrite it triggers lengthens the page. REVERTED, engine restored to HEAD.",
+   "ATTEMPT 148 (18DEC fixer): THE CHARGE CORRECTED TO THE MEASURED GOOGLE BOX, IN THE OPPOSITE DIRECTION TO 147. Change: GOOGLE_LINE_EM 1.18 -> 1.158 and the hard 4 pt floor removed from googleLineExcessTw, so the model charges max(0.5, size)*1.158 - hairline, which is what three Drive probes measured (1 pt run advances 2.587 pt, 10.5 pt run advances 12.163 pt, both 1.158 em; before adds exactly). The old model over-charged 1 pt text by 55 pct (79 tw against Google's 51) and under-charged 10.5 pt by 3 pct. MEASURED, ledger: 041122 page 9 extra 79 -> 22 and page 8 237 -> 66 and page 7 stops appearing at all (it now fits, so it is no longer rewritten); eq-matrix-05 extra 4560 -> 4483; Prakashan extra 1860 -> 1348 on one page, 7423 -> 6669 on another. Fewer pages take the auto construct. GOOGLE, four Drive round trips on the built docx: 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2 - IDENTICAL to attempt 147, which RAISED the same charge. Byte check: eq-matrix-05's word/document.xml is unchanged from HEAD (f8180b4ed88dd850 both), 041122's is different from both HEAD (15b405aa11771585) and 147 (5a1058f1409006aa). WHAT THIS PROVES: the charge is not the lever in EITHER direction. Raising it and lowering it by the same measured amount give the same worse page count, because what moves is WHICH pages take the auto rewrite, and every set other than HEAD's is worse. The charge-model correction is still correct on its own account and is recorded in FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-...-18DEC-fixer.md, but it cannot be landed: it changes 041122 from 12 to 14. REVERTED.",
+   "ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behind -Dp2w.noauto, so the build writes HEAD's exact layout everywhere and never enters the auto construct. MEASURED: all four convert at their SOURCE page count in LibreOffice (9/9/10/1), so the LO leg is untouched and this is a Google-only question. GOOGLE, four Drive round trips on the built docx: 041122 12 -> 19, Fillable 12 -> 19, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY MULTI-SHEET FORM LOST SEVEN SHEETS. WHAT THIS PROVES, with 147 and 148 beside it: the auto rewrite is LOAD-BEARING - HEAD 12, rewrite off 19 - and the charge is not a lever in either direction (147 up 14, 148 down 14). The four configurations measured today on the same four documents are HEAD 12/12/12/2, charge raised 14/14/19/2, charge lowered 14/14/19/2, rewrite off 19/19/19/2. HEAD IS THE BEST OF THE FOUR, so the next run must not tune the charge and must not remove the rewrite; the remaining gain can only come from laying FEWER or SHORTER line boxes on the page (eq-matrix-05 page 1 carries 78 line bottoms where the 841.89 pt sheet holds 62 at its own 13.4 pt median gap). REVERTED, engine restored to HEAD."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

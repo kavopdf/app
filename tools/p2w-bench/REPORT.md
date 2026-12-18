@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 07:58 → running IST · 21 min**
+**18 Dec 2026 · slot 07:58 → running IST · 32 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 08:17 | **reverted** | 0/244 | ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with |
+| 08:22 | **reverted** | 0/244 | ATTEMPT 148 (18DEC fixer): THE CHARGE CORRECTED TO THE MEASURED GOOGLE BOX, IN THE OPPOSITE DIRECTION TO 147. Change: GOOGLE_LINE_EM 1.18 -> 1.158 and the hard 4 pt floor removed from googleLineExcess |
+| 08:26 | **reverted** | 0/244 | ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behi |
 
 ## Why nothing moved, in this run's own words
 
@@ -78,18 +80,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-02` | ledger of every page-count arm tried and refuted, fr | 08:19 | - | - |
+| `00_pB-02` | independent verification that the four source page c | 08:19 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 21 min |
+| Slot window | 07:58 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 113 |
 | Longest silence | **10.9 min** — from 07:58:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 19 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -97,9 +102,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **7 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
+| fix - diagnose and change the engine | **12 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 

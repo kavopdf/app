@@ -1,6 +1,6 @@
 # 18 Dec 2026 — fixer report
 
-**slot 07:58 -> running IST · 21 min**
+**slot 07:58 -> running IST · 32 min**
 
 ## Which stage, and the two counts that decide it
 
@@ -27,33 +27,35 @@ Pending list: **150 rows**, 0 of them needing a decision. Untouched — Stage A 
 
 ## Patches in hand, and which one landed
 
-**One patch was built and measured. It was refuted and reverted. No engine change landed.**
+**Three patches were built and measured. All three were refuted on the Google leg. No engine change
+landed.**
 
-**Attempt 147 — the anchored text-box wrapper charged at the size of the text it carries.**
-`anchorShape` emits one wrapper paragraph per anchored box (before=0, `line="1" exact`, `sz=2`) and added
-nothing to the page's Google ledger, so the fit test was blind to it. Measured ledger after the change:
-`eq-matrix-05` extra **4 560 → 12 445**; `041122` page 9 **79 → 4 977**; `Prakashan` page 1 **0 → 1 860**.
+| build | what changed | `041122` | `Fillable` | `Prakashan` | `eq-matrix-05` |
+|:--|:--|--:|--:|--:|--:|
+| **HEAD** | — | **12** | **12** | **12** | **2** |
+| 147 | charge the anchored text-box wrapper at the size of the text it carries (ledger extra 4 560 → 12 445) | 14 | 14 | 19 | 2 |
+| 148 | charge corrected to the measured Google box, 1.158 em, 4 pt floor removed (extra 4 560 → 4 483) | 14 | 14 | 19 | 2 |
+| 149 | the auto rewrite switched off entirely (`-Dp2w.noauto`) | 19 | 19 | 19 | 2 |
 
-Google, four Drive round trips on the built `.docx` (upload → copy as a Google Doc → export PDF → delete):
+Source page counts 9 / 9 / 10 / 1. All four numbers are the same four documents, the same route
+(upload → copy as a Google Doc → export PDF → delete), the same run. **HEAD is the best of the four and
+both directions away from it are worse.**
 
-| document | Google HEAD | Google arm 147 | |
-|:--|--:|--:|:--|
-| `041122-Account_Opening_Form` | 12 | **14** | worse |
-| `Account_Opening_Form_Fillable_filled` | 12 | **14** | worse |
-| `Prakashan_Print_Fidelity_Handbook` | 12 | **19** | worse |
-| `eq-matrix-05` | 2 | **2** | unchanged |
+* **The charge is not the lever, in either direction.** Raising it and lowering it by the same measured
+  amount give the identical 14/14/19/2, because what moves is *which* pages take the auto rewrite, and
+  every set other than HEAD's is worse. `eq-matrix-05`'s `word/document.xml` is byte-identical between HEAD
+  and 148 (`f8180b4ed88dd850`), so the charge does not touch its 2 pages at all.
+* **The rewrite is load-bearing.** Turning it off costs every multi-sheet form seven sheets, 12 → 19.
 
-No refusal cleared, three documents worse. Reverted; engine restored to HEAD. Committed as a FINDING, not
-as a fix.
-
-**What did land:** `FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-AND-THE-REWRITE-IS-TALLER-THAN-EXACT-18DEC-fixer.md`
-and the instrument that produced it, `tools/p2w-bench/pgfloor.py`. Commit `7f2cd78a8`, pushed. `regress.py
---check` PASS on the full corpus; `google-safe` PASS; the debt table is unchanged.
+**What landed:** the measurement and its instrument, not a fix —
+`FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-AND-THE-REWRITE-IS-TALLER-THAN-EXACT-18DEC-fixer.md`
+and `tools/p2w-bench/pgfloor.py`, commits `7f2cd78a8` and this one, pushed. `regress.py --check` PASS on
+the full corpus; `google-safe` PASS; the debt table unchanged.
 
 ## Rows closed
 
-**Zero.** `00_page_count` stands at 147 attempts; the four refusals stand. A row closes only by an attempt
-that lands or by attempts that prove it cannot — this run produced one measured attempt, not a closure.
+**Zero.** `00_page_count` stands at 149 attempts; the four refusals stand. A row closes only by an attempt
+that lands or by attempts that prove it cannot — this run produced three measured attempts, not a closure.
 
 ## What the run established, in numbers
 
@@ -93,13 +95,12 @@ carries 78 lines where the sheet holds 62.
 
 ## How long the run took
 
-Claimed **07:58 IST**; report written while the slot is still open, **21 min** in. Slot released after this report.
-
+Claimed **07:58 IST**; report written while the slot is still open, **32 min** in. Slot released after this report.
 ---
 
 # The tool-owned body, verbatim (`python3 tools/p2w-bench/report.py`)
 
-**18 Dec 2026 · slot 07:58 → running IST · 20 min**
+**18 Dec 2026 · slot 07:58 → running IST · 32 min**
 
 
 ## Clean count
@@ -121,8 +122,8 @@ Claimed **07:58 IST**; report written while the slot is still open, **21 min** i
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -139,6 +140,8 @@ Claimed **07:58 IST**; report written while the slot is still open, **21 min** i
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 08:17 | **reverted** | 0/244 | ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with |
+| 08:22 | **reverted** | 0/244 | ATTEMPT 148 (18DEC fixer): THE CHARGE CORRECTED TO THE MEASURED GOOGLE BOX, IN THE OPPOSITE DIRECTION TO 147. Change: GOOGLE_LINE_EM 1.18 -> 1.158 and the hard 4 pt floor removed from googleLineExcess |
+| 08:26 | **reverted** | 0/244 | ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behi |
 
 ## Why nothing moved, in this run's own words
 
@@ -174,18 +177,21 @@ Claimed **07:58 IST**; report written while the slot is still open, **21 min** i
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-02` | ledger of every page-count arm tried and refuted, fr | 08:19 | - | - |
+| `00_pB-02` | independent verification that the four source page c | 08:19 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 20 min |
+| Slot window | 07:58 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 113 |
 | Longest silence | **10.9 min** — from 07:58:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 19 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -193,9 +199,9 @@ Claimed **07:58 IST**; report written while the slot is still open, **21 min** i
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **7 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
+| fix - diagnose and change the engine | **12 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
