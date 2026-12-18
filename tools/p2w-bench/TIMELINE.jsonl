@@ -28138,3 +28138,4 @@
 {"t": 1797567072.5710099, "ist": "09:41:12", "ev": "beat", "d": "p2w.py: scoring 317_rti_response (4 in this pass)"}
 {"t": 1797567076.585979, "ist": "09:41:16", "ev": "beat", "d": "p2w.py: scoring 320_balance_sheet_statutory (6 in this pass)"}
 {"t": 1797567080.4430394, "ist": "09:41:20", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (8 in this pass)"}
+{"t": 1797567084.3421826, "ist": "09:41:24", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (10 in this pass)"}
