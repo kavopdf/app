@@ -1,23 +1,7 @@
-# P2W fixer - 19 Dec 2026 · slot 04:13 -> 04:52 IST · 38 min
+# P2W Fixer - Run Report
 
-**Stage A. Google refused 3 of 244, LibreOffice refused 0 of 244. Nothing landed.**
+**19 Dec 2026 · slot 05:04 → running IST · 0 min**
 
-Clean, side by side, both halves current on the engine in the tree (`4c4ab5349244b4f2`):
-
-    Google       13 of 244 pass every check offered
-    LibreOffice  68/241 pairs pass every check offered (the 241 documents that carry both halves)
-    measurement  google 244 of 244 current, libreoffice 244 of 244 current
-                 (LO read 233 of 244 when this run started; gverify.py --lo-stale closed the 11-document gap)
-
-No patch is in hand that could be committed. I built a size arm, measured it in both renderers, and did
-not land it because it is a regression on the LO leg and clears nothing on Google:
-
-    HEAD      Google 12 (refused)   LibreOffice  9 (clean)
-    2.0 pt    Google 10 (refused)   LibreOffice 10 (refused)   <- LO 0 -> 3 refusals
-
-Three attempts recorded this run - `00_page_count` #194, `page-count:041122-Account_Opening_Form` #25
-and #26 - all `reverted`, 0 moved, 0 kept. (report.py's move row counts four attempt rows in its
-window; one was written at 04:05, before this slot claimed.)
 
 ## Clean count
 
@@ -38,8 +22,8 @@ window; one was written at 04:05, before this slot claimed.)
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 13.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 13.7 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,15 +33,7 @@ window; one was written at 04:05, before this slot claimed.)
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 04:33 | **reverted** | 0/3 | SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google cl |
-| 04:33 | **reverted** | 0/1 | Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (14 |
-| 04:52 | **reverted** | 0/1 | ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
@@ -65,6 +41,8 @@ window; one was written at 04:05, before this slot claimed.)
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -111,7 +89,7 @@ window; one was written at 04:05, before this slot claimed.)
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 13.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 13.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -120,21 +98,16 @@ window; one was written at 04:05, before this slot claimed.)
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-02` | are the table columns wide enough to hold the source | 04:51 | 04:51 | not recorded |
-| `pageB-02` | what construct emits the duplicated right-margin tex | 04:51 | 04:51 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:13 → 04:52 · 38 min |
+| Slot window | 05:04 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
-| Longest silence | **16.8 min** — from 04:34:14, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **33 min of 38 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,10 +115,7 @@ window; one was written at 04:05, before this slot claimed.)
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
-| build - compiling the engine | **1 min** | `##` |
-| fix - diagnose and change the engine | **16 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -164,68 +134,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-## What this run measured, and why no arm was landed
-
-Seven fresh Google page counts (one new Drive name each) and eight LibreOffice renders, on
-`041122-Account_Opening_Form` and its Fillable twin, every build differing from HEAD in `w:sz` only:
-
-| declared size | 1.0 pt | 2.0 pt | 2.5 pt | 4.0 pt | 6.0 pt | source |
-|:--|--:|--:|--:|--:|--:|--:|
-| Google pages | 12 | 10 | 10 | 13 | 15 | 9 |
-| LibreOffice pages | 9 | 10 | 10 | 10 | 12 | 9 |
-
-1. **The refusal is Google's font-size floor, not a height dose.** The document declares 1 pt on 1,445
-   runs - 40,143 of its 50,206 characters - against a source drawn at 6 pt. LibreOffice lays 1.00 pt;
-   Google lays the same bytes at **2.25 pt**, the text 1.80x wider, so every page fitted at 1 pt
-   overflows. Read off the Google exports: sz2 -> 2.25 pt, sz4 -> 2.25 pt, sz5 -> 2.50 pt, sz8 -> 4.00 pt,
-   sz12 -> 6.00 pt.
-2. **The page count is U-shaped in the emitted size, minimum 10 at 2.0-2.5 pt, in both renderers.**
-   No size reaches 9, so no size dose can clear this.
-3. **At 2.0-2.5 pt the two renderers agree** - 10/10 on both Account forms, the first time they have -
-   and the residual sheet is section 7's `FORM NO.60` table, ~104 pt of content over the sheet in both.
-   Lowering all 88 `w:trHeight` to `15*round(v/15)-8` leaves LibreOffice at 10: every row is
-   `hRule="atLeast"` and content-floored, so the row staircase is inert for a second, independent reason.
-4. **LibreOffice is not a general proxy for Google.** `Prakashan_Print_Fidelity_Handbook` has 36 runs at
-   1 pt of 1,319 and still disagrees (LO 10, Google 11) at its normal 6-10 pt sizes.
-
-Written up in `FINDINGS/THE-REFUSAL-IS-GOOGLES-FONT-FLOOR-NOT-A-HEIGHT-DOSE-19DEC-relay.md`, committed
-and pushed. Attempts recorded: `00_page_count` #194 and `page-count:041122-Account_Opening_Form` #25,
-both `reverted`, 0 moved. Rows closed: 0.
-
-**Next arm, corrected by this measurement:** not a height and not a size - the true drawn size
-(`getYScale` at `PdfToWord:2231`) *and* a table whose content fits the sheet at that size, in one
-change. At 6 pt both renderers overflow (15 / 12), so the columns do not hold the source's text at the
-source's size; that is the unbuilt half. Free instrument for that work: on the two Account forms at
-2.0-2.5 pt LibreOffice's page count equals Google's, so geometry can be iterated locally instead of at
-~1,000 Drive calls a corpus - to be re-confirmed per document, because it is not a proxy in general.
-
-## Two agents, and what they measured (both landed in FINDINGS/)
-
-Both ran on their own clone at the same engine build and their write-ups are committed:
-`FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md` and
-`FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md`.
-
-**Agent A - the columns are NOT too narrow. The 19 Dec column-geometry attribution is refuted.**
-At the source's true 6 pt the docx renders 12 pages in LibreOffice (9 at HEAD). The page-7 table's
-single text column is **531.8 pt** wide against the source's whole 465.2 pt table, so the same cell
-takes **fewer** lines, not more: source 3 lines / variant 1 line, line ratio **0.33**. Isolated font
-substitution is **1.10x**, nowhere near enough to explain a wrap. The surplus at 6 pt is instead the
-row declaration holding content: `hRule="atLeast"` rows of 40.9 / 85.3 / 65.0 / 65.0 pt for 1 / 3 / 2 / 2
-lines, plus **one paragraph per source line each carrying ~10.8 pt of `w:before`**. That charge is
-independent of font size, which is why the page count does not fall below 10 at any size - and it is
-the one term no height arm has dosed.
-
-**Agent B - a phantom 22.8 pt right-margin column, 2 of 244 documents.** The third column of the page
-layout table (`tblGrid` 363 / 10636 / 456 tw) ends exactly at the paper edge at x 573.0 pt and holds a
-line-by-line **duplicate** of the body text at 1 pt, one paragraph per source line, in 7 cells / 37
-paragraphs. It is faithful to delete: the source draws that text once, in the body. Census over 244
-docx: **2 documents** (041122 and its Fillable twin), 14 cells / 74 paragraphs, 14 of 14 duplicating
-text already in the same row. Deleting it in LibreOffice moves **no page count** (9 -> 9, 80 margin
-lines on page 7 -> 1, the page number), so it is not the LO cause; in Google a 22.8 pt column at the
-2.25 pt clamp is untested and is the obvious next probe.
-
-**The next arm, sharpened by both:** the in-cell `w:before`, one per source line, ~10.8 pt, size-
-independent. The 19 Dec run measured a cell-`w:before` clamp as "byte-for-byte identical pagination,
-that lever is inert" while measuring the rows as declaration-driven; Agent A measures the same rows as
-content-floored by that very sum. **Those two readings cannot both be true, and resolving that
-contradiction is the first job of the next run** - before any further arm is built on either.
