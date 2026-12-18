@@ -383,10 +383,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "08:44",
-   "text": "agent deployed: 00_page_count / B - Google-side share5 of the four remaining refused documents, via gpage.py"
-  },
-  {
    "at": "10:15",
    "text": "attempt 113 on 00_page_count -> reverted"
   },
@@ -621,6 +617,10 @@
   {
    "at": "15:07",
    "text": "agent deployed: 00_page_count / B - falsify the revert claim against the measurement store"
+  },
+  {
+   "at": "16:00",
+   "text": "attempt 168 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

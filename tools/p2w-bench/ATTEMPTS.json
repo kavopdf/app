@@ -1,22 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 168,
+  "attempts": 169,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 08:26",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behi",
-    "total": 244
-   },
    {
     "at": "2026-12-18 09:38",
     "changed": {
@@ -181,6 +167,18 @@
     "outcome": "reverted",
     "reason": "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exac",
     "total": null
+   },
+   {
+    "at": "2026-12-18 16:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-",
+    "total": null
    }
   ],
   "last": "2026-12-17 20:50",
@@ -318,12 +316,13 @@
    "reverted",
    "kept",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exact also clips, as 16DEC ROW-HEIGHT-EXACT-16DEC recorded; this re-measures it on the four current refusals and confirms it.",
+  "reason": "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -452,7 +451,8 @@
    "FRAGMENT ROW REGROUP, POST-WRITE FORM: clears eq-matrix-05 (2 -> 1 pages, Google refused 4 -> 3 of 244, LibreOffice 0) but regress.py --check REFUSES it - 29 documents fail MORE of Google's 42 checks (304_package_insert_small_print 2->6, 392_statistical_console_output 3->6, 417_rotate180_and_mirrored 1->4, 600_reviewed_invoice_with_annotations 4->7, +25 more). 38 of 244 documents change; all 38 were rendered through the release-asset path and 34 come back at their source page count, so the page count is safe and the FIDELITY is not. Cause: the regroup decides one-drawn-line from the fragment's own w:before because the emitted docx carries no baseline, which is right for eq-matrix (a.right == 11.x exactly) and wrong for the 29. Reverted; corpus rebuilt at HEAD, all 38 store rows re-measured from HEAD assets, --report reads 244 verified / 13 clean / 4 refused again. fragrow.py committed as the instrument only, not wired in. The engine form was refuted earlier for a different reason (206.5 -> 316.7 pt surplus ink).",
    "KEPT: the drawing run now carries sz=2 like its carrier paragraph. 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled both 12 -> 11 Google pages (gpage.py, own build, release p2w-shaperun-18dec-relay), text word-for-word identical on all 244 documents, LibreOffice 9 -> 9 on both, regress.py --check PASS and txt gate PASS on the full corpus re-measured on this engine (243/243 scored, RANKING republished, --stamp earned). Prakashan 11 and eq-matrix-05 2 unchanged.",
    "full-corpus Google re-measure: 7b38fcc0f's global sz=2 drawing run costs 8 documents one check each (5x59_shape_anchor, 46_text_crossing_rule, 44_header_footer, 25_invisible_text) and buys no clean page (041122 pair 12->11, still refused at 9) - reverted; refusals 4 google / 0 lo unchanged",
-   "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exact also clips, as 16DEC ROW-HEIGHT-EXACT-16DEC recorded; this re-measures it on the four current refusals and confirms it."
+   "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exact also clips, as 16DEC ROW-HEIGHT-EXACT-16DEC recorded; this re-measures it on the four current refusals and confirms it.",
+   "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
