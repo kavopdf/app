@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 08:54 |
-| ended | still running |
-| how it ended | - |
+| started | 09:13 |
+| ended | 09:43 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:26` attempt 127 on 00_page_count -> reverted (0/7 moved)
-- `19:07` attempt 128 on 00_page_count -> kept (1/244 moved)
 - `23:23` attempt 133 on 00_page_count -> reverted
 - `00:44` agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e
 - `00:49` agent deployed: lineRule / independent-replication - Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 witho
@@ -90,7 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:19` agent deployed: 00_page_count / B - independent verification that the four source page counts are 9/9/10/1 and that 
 - `08:24` attempt 148 on 00_page_count -> reverted (0/244 moved)
 - `08:28` attempt 149 on 00_page_count -> reverted (0/244 moved)
-- `09:51` attempt 150 on 00_page_count -> reverted
+- `09:38` attempt 150 on 00_page_count -> reverted
+- `09:43` attempt 151 on 00_page_count -> reverted
+- `09:43` attempt 152 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 
