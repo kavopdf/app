@@ -386,10 +386,6 @@
  "notes": [
   {
    "at": "08:19",
-   "text": "agent deployed: 00_page_count / A - ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 D"
-  },
-  {
-   "at": "08:19",
    "text": "agent deployed: 00_page_count / B - independent verification that the four source page counts are 9/9/10/1 and that "
   },
   {
@@ -623,6 +619,10 @@
   {
    "at": "02:11",
    "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"
+  },
+  {
+   "at": "04:05",
+   "text": "attempt 24 on page-count:041122-Account_Opening_Form -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

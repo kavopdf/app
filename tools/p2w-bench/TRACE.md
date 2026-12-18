@@ -6,35 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 17 Dec 09:46 | fixer | build-engine | started |
-| 17 Dec 09:46 | fixer | build-engine | engine built in 7s |
-| 17 Dec 10:07 | fixer | build-engine | started |
-| 17 Dec 10:07 | fixer | build-engine | engine built in 7s |
-| 17 Dec 10:09 | fixer | build-engine | started |
-| 17 Dec 10:09 | fixer | build-engine | engine built in 7s |
-| 17 Dec 10:11 | fixer | build-engine | started |
-| 17 Dec 10:11 | fixer | build-engine | engine built in 7s |
-| 17 Dec 10:13 | fixer | build-engine | started |
-| 17 Dec 10:14 | fixer | build-engine | engine built in 8s |
-| 17 Dec 10:15 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
-| 17 Dec 10:16 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
-| 17 Dec 10:18 | fixer | build-engine | started |
-| 17 Dec 10:18 | fixer | build-engine | engine built in 8s |
-| 17 Dec 10:20 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
-| 17 Dec 10:20 | fixer | build-engine | started |
-| 17 Dec 10:21 | fixer | build-engine | engine built in 8s |
-| 17 Dec 10:57 | fixer | claim | fixer claimed the slot |
-| 17 Dec 11:07 | fixer | build-engine | started |
-| 17 Dec 11:07 | fixer | build-engine | engine built in 7s |
-| 17 Dec 11:17 | fixer | build-engine | started |
-| 17 Dec 11:17 | fixer | build-engine | engine built in 8s |
-| 17 Dec 11:19 | fixer | build-engine | started |
-| 17 Dec 11:19 | fixer | build-engine | engine built in 7s |
-| 17 Dec 11:21 | fixer | attempt | 00_page_count -> reverted |
-| 17 Dec 11:22 | fixer | attempt | 00_page_count -> reverted |
-| 17 Dec 11:22 | fixer | build-engine | started |
-| 17 Dec 11:22 | fixer | build-engine | engine built in 7s |
-| 17 Dec 11:24 | fixer | build-engine | started |
 | 17 Dec 11:24 | fixer | build-engine | engine built in 7s |
 | 17 Dec 11:26 | fixer | attempt | 00_page_count -> reverted |
 | 17 Dec 12:01 | fixer | claim | fixer claimed the slot |
@@ -406,3 +377,32 @@
 | 19 Dec 02:29 | fixer | build-engine | started |
 | 19 Dec 02:29 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 02:29 | fixer | claim | fixer claimed the slot |
+| 19 Dec 03:14 | fixer | build-engine | started |
+| 19 Dec 03:14 | fixer | build-engine | engine built in 7s |
+| 19 Dec 03:16 | fixer | build-engine | started |
+| 19 Dec 03:16 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 03:16 | fixer | build-engine | started |
+| 19 Dec 03:16 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 03:16 | fixer | build-engine | started |
+| 19 Dec 03:16 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 03:16 | fixer | claim | fixer claimed the slot |
+| 19 Dec 03:16 | fixer | stale-claim | fixer slot was stale (47 min) - the previous run ended without releasing it |
+| 19 Dec 03:26 | fixer | build-engine | started |
+| 19 Dec 03:27 | fixer | build-engine | engine built in 8s |
+| 19 Dec 03:27 | fixer | build-engine | started |
+| 19 Dec 03:27 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 03:54 | fixer | build-engine | started |
+| 19 Dec 03:54 | fixer | build-engine | engine built in 7s |
+| 19 Dec 03:54 | fixer | build-engine | started |
+| 19 Dec 03:54 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 04:02 | fixer | build-engine | started |
+| 19 Dec 04:02 | fixer | build-engine | engine built in 8s |
+| 19 Dec 04:02 | fixer | build-engine | started |
+| 19 Dec 04:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 04:04 | fixer | build-engine | started |
+| 19 Dec 04:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 04:05 | fixer | build-engine | started |
+| 19 Dec 04:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 04:05 | fixer | build-engine | started |
+| 19 Dec 04:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 04:05 | fixer | attempt | page-count:041122-Account_Opening_Form -> reverted (0/244 moved) |

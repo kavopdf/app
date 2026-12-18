@@ -1,6 +1,3 @@
-| 16 Dec 02:13 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
-| 16 Dec 02:26 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
-| 16 Dec 02:28 | fixer | attempt page-count:300_prescription_rx -> lead (1/? moved) |
 | 16 Dec 03:14 | fixer | slot FORCED released - no reason given |
 | 16 Dec 03:15 | fixer | slot claimed - fixer running |
 | 16 Dec 03:41 | fixer | slot FORCED released - no reason given |
@@ -199,3 +196,5 @@
 | 19 Dec 02:11 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 19 Dec 02:00 | fixer | slot claimed - fixer running |
 | 19 Dec 02:29 | fixer | slot claimed - fixer running |
+| 19 Dec 03:16 | fixer | slot claimed - fixer running |
+| 19 Dec 04:05 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/244 moved) |
