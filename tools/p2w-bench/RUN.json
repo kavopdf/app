@@ -9,8 +9,8 @@
  "ended": "01:50",
  "ended_ts": 1797625248.338638,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "00:55",
- "started_ts": 1797621920.986058
+ "needs_human": 0
 }
