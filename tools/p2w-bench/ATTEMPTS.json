@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 169,
+  "attempts": 170,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 09:38",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "THREE ARMS MEASURED ON THE RENDERER THAT DECIDES, ALL REFUTED; HEAD kept. (1) VECTOR-SHAPE COALESCING: 041122-Account_Opening_Form carries 2463 anchored vector shapes (2463 wp:anchor, 31 of them prstG",
-    "total": null
-   },
    {
     "at": "2026-12-18 09:43",
     "changed": {
@@ -179,6 +167,18 @@
     "outcome": "reverted",
     "reason": "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-",
     "total": null
+   },
+   {
+    "at": "2026-12-18 16:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "ARM 170, the floor lift: raise a hairline w:line to the measured 1.158em floor and pay for it out of w:before, so before+line is unchanged for a reader that honours exact and Google's box becomes the ",
+    "total": null
    }
   ],
   "last": "2026-12-17 20:50",
@@ -317,12 +317,13 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term.",
+  "reason": "ARM 170, the floor lift: raise a hairline w:line to the measured 1.158em floor and pay for it out of w:before, so before+line is unchanged for a reader that honours exact and Google's box becomes the model's own advance. 404 of 041122's paragraphs moved from line=1 to line=23 with before down 22 tw. Google: 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, tag floorlift-18dec-relay, and the uploaded asset's word/document.xml was hash-verified equal to this build, so the bytes measured were these. The mechanism the arm tests is therefore refuted: charging Google LESS per line added two sheets. NOTE FOR THE NEXT RUN: all three arms this run (168 exact, 169 no-cantSplit, 170 floor lift) return the identical triplet 14/14/19/2 on documents that share nothing but a rebuilt layout, and 14/14/19 is the signature FINDINGS/14DEC-THE-FLOORED-EXACT-ARM-ADDS-17-GOOGLE-REFUSALS recorded as an artefact. Re-measure 170 on the documented upload route before believing the 14.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -452,7 +453,8 @@
    "KEPT: the drawing run now carries sz=2 like its carrier paragraph. 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled both 12 -> 11 Google pages (gpage.py, own build, release p2w-shaperun-18dec-relay), text word-for-word identical on all 244 documents, LibreOffice 9 -> 9 on both, regress.py --check PASS and txt gate PASS on the full corpus re-measured on this engine (243/243 scored, RANKING republished, --stamp earned). Prakashan 11 and eq-matrix-05 2 unchanged.",
    "full-corpus Google re-measure: 7b38fcc0f's global sz=2 drawing run costs 8 documents one check each (5x59_shape_anchor, 46_text_crossing_rule, 44_header_footer, 25_invisible_text) and buys no clean page (041122 pair 12->11, still refused at 9) - reverted; refusals 4 google / 0 lo unchanged",
    "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exact also clips, as 16DEC ROW-HEIGHT-EXACT-16DEC recorded; this re-measures it on the four current refusals and confirms it.",
-   "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term."
+   "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term.",
+   "ARM 170, the floor lift: raise a hairline w:line to the measured 1.158em floor and pay for it out of w:before, so before+line is unchanged for a reader that honours exact and Google's box becomes the model's own advance. 404 of 041122's paragraphs moved from line=1 to line=23 with before down 22 tw. Google: 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, tag floorlift-18dec-relay, and the uploaded asset's word/document.xml was hash-verified equal to this build, so the bytes measured were these. The mechanism the arm tests is therefore refuted: charging Google LESS per line added two sheets. NOTE FOR THE NEXT RUN: all three arms this run (168 exact, 169 no-cantSplit, 170 floor lift) return the identical triplet 14/14/19/2 on documents that share nothing but a rebuilt layout, and 14/14/19 is the signature FINDINGS/14DEC-THE-FLOORED-EXACT-ARM-ADDS-17-GOOGLE-REFUSALS recorded as an artefact. Re-measure 170 on the documented upload route before believing the 14."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

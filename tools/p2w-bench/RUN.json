@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "00_pcell dose scoped to row pitch-01",
+  "00_pprior-arm audit-01"
+ ],
+ "attempts": 3,
  "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,
