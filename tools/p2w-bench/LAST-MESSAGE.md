@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 17:02 → running IST · 15 min**
+**18 Dec 2026 · slot 17:02 → running IST · 20 min**
 
 
 ## Stage A — the two numbers that decide it
@@ -72,6 +72,22 @@ a finding that refused it. What is new is that the refusal now has a number and 
 tool that produces one. A page-count arm judged on page count alone would have landed the spacer
 change today and moved every line of that document 63 pt further from where the page drew it.
 
+**The four refusals, in one table, each with a displacement number** — all four re-rendered through
+Drive this run on the tree's own bytes, exports kept:
+
+| document | source | render | matched | missing | mean\|dy\| | median | on-extra-page |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| eq-matrix-05 | 1 page | 2 | 31 of 75 | 44 | 196.33 pt | 160.44 | 16 |
+| 041122-Account_Opening_Form | 9 | 12 | 920 of 1255 | 335 | 146.54 pt | 114.01 | 109 |
+| Account_Opening_Form_Fillable_filled | 9 | 12 | 922 of 1269 | 347 | 139.90 pt | 101.61 | 109 |
+| Prakashan_Print_Fidelity_Handbook | 10 | 11 | 509 of 834 | 325 | 85.84 pt | 31.19 | 47 |
+
+Any arm on these must beat that `mean|dy|` and must not raise `missing`. **Prakashan is the closest
+and the most informative:** its per-page ink bottoms in the render are 693.5, 269.4, 308.6, 499.8,
+774.8, 172.1, 832.7, 817.3, 101.8, 692.2, 835.0 against a source that fills every page to 828.2 —
+**2 597 pt of dead space across the document** for one page of overflow. That is a block that will
+not split, not a line-box deficit, and it is where the next run should go.
+
 
 ## Clean count
 
@@ -117,129 +133,10 @@ change today and moved every line of that document 63 pt further from where the 
 
 ### The run before this one said
 
-> Both arms this run were row-geometry arms, and both are worse than HEAD by the same amount, which
-> is the finding rather than a failure to find one.
->
-> `041122-Account_Opening_Form` renders 12 pages for a 9-page source, and Google's page 3 of it holds
-> 565 characters where the source's page 3 holds 5610 - the page ends at y=381 with 460 pt of the
-> sheet unused. That reads like a table row that could not fit and was pushed whole to the next page,
-> which is what `w:cantSplit` does. So the first arm flipped the row rule to `hRule="exact"` (the arm
-> the engine's own comment at `DocxWriter:9770-9781` records as the fix for a row that grows past the
-> sheet) and the second removed `<w:cantSplit/>` and left the rule alone. Through Drive, against a
-> base of 12/12/11/2 re-measured on this pod:
->
-> hRule="exact"          041122 14, Fillable 14, Prakashan 19, eq-matrix 2
-> cantSplit removed      041122 14, Fillable 14, Prakashan 19, eq-matrix 2
->
-> Two different mutations of the same `w:trPr` give one answer to the page. Google re-derives the
-> whole row grid from the declaration instead of honouring either term, and a row that cannot fit is
-> not what breaks these pages: letting it split costs two sheets on each form.
->
-> What the run did establish is the constant that every arm in the tree's backlog has been guessing
-> at. Google's line box is floored at 1.15-1.17 x the font size and `w:line` is not read below it. A
-> probe of 70 identical paragraphs declared at `w:line="13"` (0.65 pt each, 45 pt in total) still
-> takes 2 pages; at 57 paragraphs the same document takes 1, at 58 it takes 2; 70 paragraphs declared
-> at `w:line="240"` take 2 as well, so the declaration is ignored entirely below the floor; and 32
-> paragraphs at a 20 pt font already overflow, so the floor moves with the size. This engine carries a
-> line's advance in `w:before` with a hairline `w:line`, so every such paragraph costs Google about
-> 11.5 pt more than the model charges it, on every page - `041122` has 625 paragraphs at
-> `w:line="1"`, and `eq-matrix-05` renders 64 lines to y=801 on page 1 where its source has 93 lines
-> ending at y=496.8. That is the mechanism behind all four refusals, and it is why every lever that
-> only redistributes `before` and `line` - fold, pitch-box, cell dose, and both arms above - leaves
-> the page count where it was or makes it worse: the model's arithmetic changes and Google's does not.
->
-> A third arm was built to test the floor law directly: raise each hairline `w:line` to the measured
-> 1.158 em floor and take the difference out of `w:before`, so `before + line` is unchanged for a
-> reader that honours `exact` and Google's box becomes the model's own advance. On `041122` that moved
-> 404 paragraphs from `w:line="1"` to `w:line="23"`. It rendered 14/14/19/2 - charging Google LESS per
-> line added two sheets, so the law describes Google's line box correctly and does not explain these
-> four documents.
->
-> All three arms returned the identical triplet 14/14/19/2 on three unrelated mutations, and 14/14/19
-> is the signature the 14 Dec finding recorded as a measurement artefact. The uploaded asset's
-> `word/document.xml` was hash-verified equal to this build, so the bytes were not stale - and that
-> makes the triplet the more suspicious, not the less. The honest state of this run's numbers is: the
-> base (12/12/11/2) is confirmed twice against the store, and the three arms' 14/14/19 is
-> **not established** until it is re-measured on the documented upload route.
->
->
-> Three arms were measured through Google Drive on this run's own build and all three were refuted.
-> The four remaining refusals are the whole of Stage A, and the direction every arm in the tree's
-> backlog points at - make the carrier paragraph or the line pitch smaller - is measured to make these
-> documents worse, not better.
->
-> Arm 1 gave the two remaining page-anchored drawing emitters the `sz=2` run size that `shapeRun()`
-> already carries. It is the same rule that took the 041122 pair 12 -> 11 yesterday, and on the other
-> two emitters it costs a sheet on three documents (11 -> 12, 11 -> 12, 11 -> 13). The rule is real and
-> its scope was wrong; that is now written down with numbers.
->
-> Arm 2, run by a commissioned agent in its own sandbox, folded line pitch out of `w:before` into
-> `w:line` - invariant for LibreOffice - both on flow lines and inside table cells. It reached
-> `eq-matrix-05` 2 -> 1, which is the first clear of that document in this run's evidence, and it cost
-> the three multi-sheet forms four sheets each (11 -> 15). The clearing half is the CELL.
->
-> Arm 3 was the arm arm 2 left untested: the same fold on flow lines only, cells untouched. It cleared
-> nothing and cost two documents a sheet (11 -> 12). Together the three arms say the lever on
-> `eq-matrix-05` is a cell dose, and that a flat cell dose cannot land because it wrecks the forms.
->
-> Nothing landed because no arm met the non-negotiable: no document may get worse. A run that landed
-> the cell fold would have moved the refusal count from 4 to 6, not 4 to 3.
->
->
-> **STAGE A. Google 4 refused, LibreOffice 0 refused — and the first job was the measurement itself.**
->
-> At claim time `gverify.py --report` read `27 verified | 0 refused (page count)`, and that zero was a
-> lie about the corpus rather than a fact about it: 217 of the 244 records were on an older engine, and
-> the 27 that were current happened to contain no refused document. OWNERSHIP §4b is explicit — an
-> unmeasured tree means no number about the corpus is true, and the only work is re-measuring it. So
-> this run measured all 244 in Google through `gcheck.py` (four chunks, `--jobs 6`, release
-> `p2w-shaperun-full-18dec-relay`), then the LibreOffice half (`--lo-stale`, all 231 stale). The true
-> Google count is **4 refused, not 0**, and 13 clean.
->
-> That measurement is what turned a two-document arm into a visible loss. `7b38fcc0f` (18 Dec 08:10)
-> put a global `<w:sz w:val="2"/>` on every anchored-shape run for a measurement on `041122` and its
-> twin alone. Measured on all 244 it costs **eight documents exactly one check each** — five of them
-> `59_shape_anchor`, the rest `46_text_crossing_rule`, `44_header_footer` and `25_invisible_text` — and
-> it buys **no clean page**: the pair it was written for goes 12 → 11 pages against a 9-page source and
-> is still refused either way. An A/B on the same ten documents with only that hunk reverted (release
-> `nosz2-18dec-fixer`) returns all eight to their committed pass count. So the hunk is reverted
-> (`5b83db014`), the commit's finding and timeline kept, and `regress.py --check` passes on the full
-> corpus: nothing got worse in either format.
->
-> **Why no document became clean.** The four refusals are four different deficits and none of them is
-> one construct away. `041122` and its `Fillable` twin are three pages over on a 9-page form whose 2,653
-> drawing runs already pay 1.2 pt each; the 17 Dec census places the growth across pages 1–8, not in one
-> construct. `Prakashan` is 11 for 10. `eq-matrix-05` is 2 for 1 and is 18 paragraphs on 4 lines, not
-> its 36 text boxes — both arms on it are refuted in the engine. The cost of one landed engine change is
-> now paid: both halves are measured on `4c4ab5349244b4f2`, 244 of 244 current.
->
-> **Two defects this run hit, both measured.** (1) The `041122` record written at 08:53 by a concurrent
-> run read 11 pages on this same engine; the same build measured twice in this run reads 12. The cause is
-> the next paragraph and it is not the 17 Dec non-determinism: the tag that record was measured from held
-> a different build. I re-measured and committed the 12. (2) `runclock.py` printed
-> `claimed 09:12, elapsed 11 min` for a run that claimed at 08:29; the window is still restamped by
-> whoever claims next, which is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
-> still open. This run's true duration is about 58 minutes.
->
-> **The self-check's "kept change with no kept record" is the revert.** The one code commit in this
-> window is the removal of `7b38fcc0f`'s engine hunk, and it is recorded as `00_page_count` attempt 167
-> with outcome `reverted` — which is what it is: the previous run's arm undone, not a new arm kept. No
-> class was advanced.
->
-> **A second patch landed, and it is an instrument fix.** Chasing the 11-versus-12 page count on
-> `041122` found that `gcheck.py` renders a **release asset** while `gverify.collect()` stamps the record
-> with the engine in the **tree** — the same thing only while the tag holds the tree's build. The tag
-> this run measured first (`p2w-shaperun-full-18dec-relay`) still held the pre-revert `sz=2` build:
-> `word/document.xml` `e71e43fb` against this tree's `eb49bacc`. That is where the 08:53 record's
-> `pages 11` came from, and it moved a refusal count by one page with no engine change behind it.
-> `gcheck.py` now hashes `word/document.xml` in the asset and in the local build before uploading and
-> returns NOT MEASURED when they differ (`a66f5b950`). It compares that part and not the `.docx`, because
-> two builds of one engine give different container bytes and identical `document.xml` — the 17 Dec
-> non-determinism, which is not a mismatch.
->
-> Accounts share 16% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 21% of their significant words - a different account (the cut is 50%).
+> Both things this run could have landed, it measured first, and one of them was already in the tree as
+> a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
+> tool that produces one. A page-count arm judged on page count alone would have landed the spacer
+> change today and moved every line of that document 63 pt further from where the page drew it.
 
 ## The txt
 
@@ -260,7 +157,7 @@ change today and moved every line of that document 63 pt further from where the 
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 15 min |
+| Slot window | 17:02 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 19 |
 | Longest silence | **8.9 min** — from 17:03:16, after `pending.py: reading the pending gate` |
