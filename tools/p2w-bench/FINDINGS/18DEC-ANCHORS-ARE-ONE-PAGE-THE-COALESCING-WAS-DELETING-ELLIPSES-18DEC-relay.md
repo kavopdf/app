@@ -113,3 +113,40 @@ converter. This run used the documented route for all 11 renders.
     one Google render (upload + create + export)     20-30 s
     one document converted + merged                  ~11 s
     full-corpus Google measurement                   2-3 h (the bar for any construct change)
+
+## 6. Correction to section 1, and the census the next run should start from
+
+The break carrier is written in **two** places, and only one of them is live on HEAD:
+
+    :2357-2364   the page loop's "else" branch - ONE CARRIER PER SOURCE PAGE BOUNDARY   <- live
+    :1815-1831   breakPage(), called only from flowRow :6034 and flowFromBox :7051,
+                 both inside `if (fit == null)`, and fitPage returns null only at :1797
+                 under BREAK_WHEN_UNFITTABLE, which is false at :552                <- DEAD CODE
+
+So `041122`'s eight carriers are the page loop's, one per boundary, and `breakPage()` never ran on
+it. The arm in section 1 was still applied to the right bytes (the pass keys on the carrier's exact
+XML, whichever branch wrote it), but the next run should know that the budget guard is not the
+producer and `-Dp2w.breakwhenunfittable` is not a lever here.
+
+`tools/p2w-bench/pgcensus.py` was written this run for exactly this question - a per-page census of
+the emitted `word/document.xml`, charging each block the way a renderer that ignores
+`w:line="1" exact` would:
+
+    python3 tools/p2w-bench/pgcensus.py 041122-Account_Opening_Form.docx --pages
+    python3 tools/p2w-bench/pgcensus.py 041122-Account_Opening_Form.docx --empty
+    python3 tools/p2w-bench/pgcensus.py 041122-Account_Opening_Form.docx --page 10
+
+Its first run on this document says something no earlier finding records: **the writer's own declared
+flow per page is 2 to 6 times the sheet.**
+
+    pg  blocks  words  declared_pt   (sheet is 842)
+     1      89   3395      3778.8
+     2      60   3661      1365.3
+     3      15   5440       876.5
+     7       4   6281      2645.2
+     8       6   3094      5247.9
+     9      21   1922      3149.7
+
+A page that declares 5248 pt of flow on an 842 pt sheet is not over by a hairline and is not paying a
+reserve - it is a page whose blocks the writer never charged against a sheet at all. That, and not the
+anchors, is where the next run's first hour belongs: `--empty` and `--page N` name the block.
