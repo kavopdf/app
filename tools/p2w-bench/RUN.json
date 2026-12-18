@@ -1,15 +1,13 @@
 {
- "started_ts": 1797581650.540946,
- "started": "13:44",
- "window_for_claim": 1797581650.540946,
- "ended_ts": 1797583272.6796234,
- "ended": "14:11",
+ "started_ts": 1797582541.5676198,
+ "started": "13:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
  "attempts": 0,
  "kept": 0,
- "agents": [
-  "eq-m-01",
-  "00_pA-03",
-  "00_pB-04"
- ],
- "docs_improved": 0
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
