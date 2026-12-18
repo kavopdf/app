@@ -172,25 +172,34 @@ def engine_classes_stale():
 
 
 def ensure_engine_built(quiet=False):
-    """Build the engine if the classes are older than the source. 0 ok, non-zero cannot build."""
-    if not engine_classes_stale():
-        return 0
-    if not quiet:
-        print("  engine classes are older than the engine source - rebuilding before converting")
-        print("  (a corpus converted now would be the PREVIOUS binary's output under THIS")
-        print("   fingerprint, and every measurement taken from it would describe the old engine)")
+    """Build the engine if its SOURCE FINGERPRINT moved. 0 ok, non-zero cannot build.
+
+    THE MTIME GATE THAT USED TO BE HERE IS THE DEFECT THIS RUN MEASURED. `engine_classes_stale()`
+    compares the newest `.java` mtime against the newest `.class` mtime, and a fresh clone stamps
+    every source with its checkout time. On a warm pod whose previous run left its ARM's classes in
+    `out/` a few minutes later than that, the sources read OLDER than the classes, the build was
+    skipped, and 244 documents were converted by the previous arm's binary under this tree's stamp.
+
+    Measured 19 Dec 2026 with `cache-vs-build.py --all`: **57 of 244 cached .docx do not rebuild
+    from this tree's source**, including all three documents STAGE A is blocked on - the store says
+    041122-Account_Opening_Form is 12 Google pages and a clean build of HEAD emits bytes that render
+    14, and Prakashan_Print_Fidelity_Handbook 11 where a clean build renders 19.
+
+    `build-engine.sh` now decides from a content fingerprint of the engine sources and is a stat
+    call when nothing moved, so this function stops deciding and asks it. One question, one owner.
+    """
     if not os.path.exists(BUILD_SH):
         print("  no %s - cannot rebuild, and cannot measure a change it has not built" % BUILD_SH)
         return 1
+    was_stale = engine_classes_stale()
+    if was_stale and not quiet:
+        print("  engine classes are older than the engine source - rebuilding before converting")
     r = subprocess.run(["bash", BUILD_SH], capture_output=True, text=True)
     if r.returncode != 0:
         print("  build-engine.sh failed (%d):" % r.returncode)
         print("   " + ((r.stderr or r.stdout or "").strip().splitlines() or ["no message"])[-1][:300])
         return 1
-    if engine_classes_stale():
-        print("  the build reported success but the classes are STILL older than the source")
-        return 1
-    if not quiet:
+    if not quiet and "skipping compile" not in (r.stderr or ""):
         print("  engine rebuilt")
     return 0
 

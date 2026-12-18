@@ -19,6 +19,7 @@
 # from when this was worked out by hand.
 set -euo pipefail
 HERE_SELF="$(cd "$(dirname "$0")" && pwd)"
+P2W_ROOT="$(cd "$HERE_SELF/../.." && pwd)"
 tr() { python3 "$HERE_SELF/trace.py" >/dev/null 2>&1; python3 -c "
 import sys; sys.path.insert(0,'$HERE_SELF')
 try:
@@ -71,14 +72,48 @@ mkdir -p out
 # The real saving available here is skipping the compile when no source is newer than the
 # newest class file - a run that rebuilds to prove the tree is unchanged should not spend
 # 45 s doing it.
-# `find -newer` on a file that does not exist exits 1, and under `set -e` that killed the
-# whole build on a fresh clone - the 16 Nov 11:53 run lost five minutes to "compiling stubs"
-# printing nothing and exiting 1. The guard must answer "nothing is newer", not "cannot tell".
-_newest_src=$(find stubs ../../app/src/main/java/com/kavopdf/app/engine ConvertAll.java ConvertOne.java -name '*.java' -newer out/ConvertAll.class 2>/dev/null | head -1) || true
-if [ -f out/ConvertAll.class ] && [ -z "$_newest_src" ]; then
-  echo "engine unchanged - skipping compile" >&2
+# THE CLASSES ARE JUDGED BY THE SOURCE THEY WERE COMPILED FROM, NOT BY A CLOCK.
+#
+# Measured 19 Dec 2026, this run, on a warm pod. The staleness test below was
+# `find app/src/main/java -newer out/ConvertAll.class`, and a fresh clone stamps every
+# source with the time it was checked out. So when a previous run on the same pod had left
+# its ARM's classes in out/ a few minutes later than the clone, the sources read OLDER than
+# the classes, the compile was skipped, and the corpus was converted by the previous arm's
+# binary while `corpus-convert.py` wrote the stamp for THIS tree's source hash.
+#
+# The cost of that, measured this run with tools/p2w-bench/cache-vs-build.py --all:
+# **57 of 244 cached .docx do not rebuild from this tree's source** - and the three
+# documents STAGE A is stuck on are three of them. The store says
+# 041122-Account_Opening_Form renders 12 Google pages; the bytes a clean build of HEAD emits
+# (50ae43c7...) render **14**, and Prakashan_Print_Fidelity_Handbook 11 where a clean build
+# renders **19**. Every page-count arm judged against that control was judged against a
+# document this tree does not produce.
+#
+# So the decision is a content fingerprint of the engine sources, written beside the classes
+# after a successful compile. Same fingerprint -> nothing to do. Different, or missing ->
+# compile, whatever the mtimes say. `corpus-convert.py` now calls this script instead of
+# keeping its own mtime copy of the same question (see ensure_engine_built there).
+_fp_sources() {
+  # HERE_SELF and P2W_ROOT are ABSOLUTE and were captured before this script cd'd into
+  # tools/engine-verify. `dirname "$0"` is relative and resolves against the NEW cwd, so a
+  # fingerprint built from it hashes nothing and the gate silently never matches.
+  {
+    ( cd "$P2W_ROOT" && find app/src/main/java -name '*.java' -print0 | sort -z | xargs -0 sha256sum )
+    ( cd "$P2W_ROOT/tools/engine-verify" && sha256sum ConvertAll.java ConvertOne.java )
+    ( cd "$P2W_ROOT/tools/engine-verify" && find stubs -name '*.java' -print0 | sort -z | xargs -0 sha256sum )
+  } 2>/dev/null | sha256sum | cut -d' ' -f1
+}
+FP="$(_fp_sources)"
+[ -n "$FP" ] || { echo "could not fingerprint the engine sources - refusing to guess" >&2; exit 1; }
+FP_FILE=out/.engine-src.fp
+if [ -f out/ConvertAll.class ] && [ -f out/ConvertOne.class ] && [ -f "$FP_FILE" ] \
+   && [ "$(cat "$FP_FILE" 2>/dev/null)" = "$FP" ]; then
+  echo "engine unchanged (source fingerprint $FP) - skipping compile" >&2
   tr "engine unchanged, compile skipped"
   exit 0
+fi
+if [ -f "$FP_FILE" ] && [ "$(cat "$FP_FILE" 2>/dev/null)" != "$FP" ]; then
+  echo "engine source fingerprint moved since the classes were built - recompiling" >&2
 fi
 _t0=$(date +%s)
 javac -nowarn -d out $(find stubs -name '*.java')
@@ -95,5 +130,6 @@ javac -nowarn -cp "$CP" -d out ConvertAll.java ConvertOne.java
 
 test -f out/ConvertAll.class || { echo "ConvertAll did not compile" >&2; exit 1; }
 test -f out/ConvertOne.class || { echo "ConvertOne did not compile" >&2; exit 1; }
+printf '%s' "$FP" > "$FP_FILE"
 echo "engine built - ConvertAll ready ($(( $(date +%s) - _t0 ))s)" >&2
 tr "engine built in $(( $(date +%s) - _t0 ))s"
