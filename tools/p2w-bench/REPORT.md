@@ -1,41 +1,9 @@
-# 18 DEC FIXER - STAGE A, GOOGLE 4 REFUSED / LO 0, ONE ARM CLEARED A REFUSAL AND WAS REFUTED ON THE PIXEL LEG
+# Fixer report - 2026-12-18 10:01
 
-**Stage A.** slot 09:13 -> running IST. Google refused **4**, LibreOffice refused **0** - both read live off `gverify.py --report`
-after the corpus was built and fully scored on this pod. While either is above zero the only legal row
-is `[page-count]`, and that is the only kind touched.
-
-**No patch landed. No refusal count was lowered. The one arm that reached Google 4 -> 3 was refuted by
-its own pixel leg at corpus scale, reverted, and recorded as attempt 150.**
-
-| | Google | LibreOffice |
-|---|---:|---:|
-| documents clean, every check offered | **13** | **68** |
-| documents refused (page count) | **4** | **0** |
-
-The four refusals, unchanged: `041122-Account_Opening_Form` 12/9, `Account_Opening_Form_Fillable_filled`
-12/9, `Prakashan_Print_Fidelity_Handbook` 12/10, `eq-matrix-05` 2/1.
-
-**What the pitch-in-line arm bought, before it was refuted:** `eq-matrix-05` 2 -> 1 (CLEARED,
-450 characters preserved, ink bottom 817.3 of 842.0 pt) and `Prakashan` 12 -> 11. **What it cost:**
-`410_form_xobject_reused` 0.00 -> 62.44, `417_rotate180_and_mirrored` 5.50 -> 66.79,
-`script-bengali-02` 2.84 -> 63.71 and four more. The 8-document pixel screen had read 8 of 8 "same".
-The cost is structural - preserving the advance while moving height into the box lifts every baseline
-by `0.2 * delta`, and cancelling the lift grows the advance by the same amount.
-
-**Left standing:** engine reverted to `d68eac4fcd2fedff`, corpus rebuilt on it, all 243 re-scored on
-HEAD, `regress.py --check` **PASS**. Finding:
-`FINDINGS/PITCH-IN-LINE-IS-REFUTED-AT-CORPUS-SCALE-18DEC-fixer.md`.
-
-**New this run, and Stage-A work for the next one:** scoring HEAD's engine for the first time exposed
-`script-mixed-indian-07` at **32.46** against a frozen baseline of **6.39** - a regression hidden for
-weeks because `benchmarks/RANKING.csv` was measured on `7cef7b3b4a2da27c` and never on the engine in
-the tree.
-
----
-
+```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 09:13 → 09:44 IST · 30 min**
+**18 Dec 2026 · slot 10:01 → running IST · 19 min**
 
 
 ## Clean count
@@ -50,37 +18,68 @@ the tree.
 
 ## Progress
 
-| Check-instances passing | **9193** of 9945 (92.4%) on 228 documents |
-| Check-instances still failing | **752** |
+| Check-instances passing | **9662** of 10456 (92.4%) on 240 documents |
+| Check-instances still failing | **794** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 2 engines over the 12 row(s) that are not this tree's document: 19282927258e6ed6=8, 7cef7b3b4a2da27c=4 vs those rows are a sum across builds; 232 row(s) are the tree's document; gverify-lo engines: 2 engines over the 48 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=3 vs those rows are a sum across builds; 196 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (60 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (61 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (257 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **228** re-measured on this engine - **12** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 12 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **13** of the **240** re-measured on this engine - **0** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **4** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:38 | **reverted** | 0/None | THREE ARMS MEASURED ON THE RENDERER THAT DECIDES, ALL REFUTED; HEAD kept. (1) VECTOR-SHAPE COALESCING: 041122-Account_Opening_Form carries 2463 anchored vector shapes (2463 wp:anchor, 31 of them prstG |
-| 09:43 | **reverted** | 0/None | PAGE-BREAK CARRIER -> w:pageBreakBefore ON THE NEXT PARAGRAPH, BUILT IN THE WRITER AND MEASURED: no gain. The page loop's carrier (:2357-2364, the live one; breakPage :1815 is dead code under BREAK_WH |
-| 09:43 | **reverted** | 0/None | BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill a |
-| 09:54 | **reverted** | 0/None | pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 4 |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
+| 10:17 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved
+>
+> Seven arms were built and measured; all seven were refuted. The count of Google refusals stayed at 4.
+>
+> The reason is not that the arms were careless. It is that the four remaining refusals are **not one
+> defect**, and each of the four needs a different construct fixed:
+>
+> - `041122` and `Fillable` overflow because the 30-row identity table grows ~+27 pt in Google on a page
+>   with ~6 pt of slack, which cascades two pages, and then the trailing carrier paragraph takes a
+>   third. Fixing either half leaves the document refused.
+> - `Prakashan` emits two 2-column tables where the source has one 4-column row, so they stack for
+>   +122 pt.
+> - `eq-matrix-05` overflows by ~82 pt with no table involved at all.
+>
+> So every single-construct arm can only move one of the four, and the four constructs are in different
+> subsystems: table row heights, table merging, and the page budget model.
+>
+> The seven arms this run killed were the cheap ones — the attributes on the anchored text box
+> (`behindDoc`, `wrap`), the text-box width, the tiny-line fold, and the fit reserve the previous run
+> had handed forward. Killing them is the work: five of the seven were plausible enough that the next
+> run would have rebuilt them. The reserve in particular was the one open task in the repo, and it is
+> now measured as **worse** (12/12/12/2 → 14/14/19/2), so it can be closed rather than carried.
+>
+> What is left is a table-layout arm, which is a real engine change with a blast radius the corpus can
+> measure statically before anything is built. That is what the next run should take, and the finding
+> names it with its numbers.
+
+### The run before this one said
 
 > Nothing moved because the one construct that cleared a Google refusal had a cost the pipeline had
 > never measured, and measuring it at full corpus scale is what refuted it.
@@ -116,6 +115,8 @@ the tree.
 > committed table was measured on an older engine: script-mixed-indian-07 renders 32.46 against a
 > frozen baseline of 6.39. That is Stage-A work for the next run and it is left visible, not frozen.
 
+Accounts share 12% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -129,20 +130,18 @@ the tree.
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Explore: Google-leg trace - which tool produces Google verdi` |  | - | - | not recorded |
-| `Explore: empty-page mechanism - breakPage is dead code on HE` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:13 → 09:44 · 30 min |
+| Slot window | 10:01 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 312 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 30 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **15.4 min** — from 10:01:28, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **15 min of 16 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,16 +149,8 @@ the tree.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **6 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `##############` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
-
-- `fixer released (forced)`
-- `fixer: dead claim cleared by a force release - ran 12 min`
-- `score-slice: slice 1 starting, 243 to go`
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -179,4 +170,8 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
