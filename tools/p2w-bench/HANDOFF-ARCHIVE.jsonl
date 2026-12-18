@@ -1576,3 +1576,10 @@
 {"_list": "agents", "_entry": {"id": "00_pA-05", "class": "00_page_count", "angle": "A", "question": "why four one-sheet documents render as two pages in Google - built the engine, converted all four, named the charge site", "expected": "23:05", "deployed": "05:22", "status": "running", "finding": "", "deployed_at": "2026-12-17T05:22"}}
 {"_list": "notes", "_entry": {"at": "08:44", "text": "agent deployed: 00_page_count / A - why the shave on 330_cad_drawing_sheet stops 267 tw short, and one general rule "}}
 {"_list": "agents", "_entry": {"id": "00_pA-06", "class": "00_page_count", "angle": "A", "question": "why three multi-sheet documents render 12 sheets for 9 in Google and 9 in LibreOffice - the uncharged tail and the two emitters", "expected": "23:15", "deployed": "05:22", "status": "running", "finding": "", "deployed_at": "2026-12-17T05:22"}}
+{"_list": "notes", "_entry": {"at": "08:44", "text": "agent deployed: 00_page_count / B - Google-side share5 of the four remaining refused documents, via gpage.py"}}
+{"_list": "notes", "_entry": {"at": "10:15", "text": "attempt 113 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "10:16", "text": "attempt 114 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "consA-01", "class": "construct", "angle": "A", "question": "design a per-page switch that writes anchored txbx boxes as flowed paragraphs - produced a concrete design but with three fabricated FINDINGS citations, discarded", "expected": "06:35", "deployed": "06:13", "status": "running", "finding": "", "deployed_at": "2026-12-17T06:13"}}
+{"_list": "notes", "_entry": {"at": "10:20", "text": "attempt 115 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "reviB-01", "class": "review", "angle": "B", "question": "attack that design - verified the code anchors by hand: spacingTw 706 skips txbxContent, anchorShape 8246 is the only txbx writer, six positioned sites not three", "expected": "06:37", "deployed": "06:13", "status": "running", "finding": "", "deployed_at": "2026-12-17T06:13"}}
+{"_list": "notes", "_entry": {"at": "11:21", "text": "attempt 116 on 00_page_count -> reverted"}}

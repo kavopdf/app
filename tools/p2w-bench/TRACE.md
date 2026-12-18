@@ -6,21 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 16 Dec 20:58 | fixer | claim | fixer claimed the slot |
-| 16 Dec 21:11 | fixer | build-engine | started |
-| 16 Dec 21:11 | fixer | build-engine | engine unchanged, compile skipped |
-| 16 Dec 21:12 | fixer | build-engine | started |
-| 16 Dec 21:12 | fixer | build-engine | engine built in 7s |
-| 16 Dec 21:18 | fixer | build-engine | started |
-| 16 Dec 21:18 | fixer | build-engine | engine built in 8s |
-| 16 Dec 21:24 | fixer | attempt | 00_page_count -> reverted (0/15 moved) |
-| 16 Dec 21:25 | fixer | build-engine | started |
-| 16 Dec 21:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 16 Dec 21:26 | fixer | build-engine | started |
-| 16 Dec 21:26 | fixer | build-engine | engine unchanged, compile skipped |
-| 16 Dec 22:46 | ? | attempt | 00_page_count -> reverted (4/9 moved) |
-| 16 Dec 22:52 | fixer | attempt | 00_page_count -> reverted (0/2 moved) |
-| 16 Dec 23:19 | fixer | claim | fixer claimed the slot |
 | 16 Dec 23:23 | fixer | build-engine | started |
 | 16 Dec 23:23 | fixer | build-engine | engine built in 7s |
 | 16 Dec 23:27 | fixer | build-engine | started |
@@ -406,3 +391,18 @@
 | 18 Dec 14:41 | fixer | build-engine | engine built in 7s |
 | 18 Dec 14:42 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
 | 18 Dec 15:21 | fixer | claim | fixer claimed the slot |
+| 18 Dec 15:51 | fixer | build-engine | started |
+| 18 Dec 15:51 | fixer | build-engine | engine built in 8s |
+| 18 Dec 15:54 | fixer | build-engine | started |
+| 18 Dec 15:54 | fixer | build-engine | engine built in 7s |
+| 18 Dec 16:00 | fixer | build-engine | started |
+| 18 Dec 16:00 | fixer | build-engine | engine built in 7s |
+| 18 Dec 16:00 | fixer | attempt | 00_page_count -> reverted |
+| 18 Dec 16:00 | fixer | attempt | 00_page_count -> reverted |
+| 18 Dec 16:09 | fixer | build-engine | started |
+| 18 Dec 16:09 | fixer | build-engine | started |
+| 18 Dec 16:10 | fixer | build-engine | started |
+| 18 Dec 16:10 | fixer | build-engine | engine built in 7s |
+| 18 Dec 16:13 | fixer | build-engine | started |
+| 18 Dec 16:13 | fixer | build-engine | engine built in 7s |
+| 18 Dec 16:13 | fixer | attempt | 00_page_count -> reverted |

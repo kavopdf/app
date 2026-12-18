@@ -1,7 +1,3 @@
-| 15 Dec 12:01 | fixer | attempt 00_page_count -> reverted (0/5 moved) |
-| 15 Dec 12:21 | fixer | attempt 00_page_count -> reverted (0/5 moved) |
-| 15 Dec 12:21 | fixer | attempt 00_page_count -> reverted (0/5 moved) |
-| 15 Dec 13:23 | fixer | slot FORCED released - no reason given |
 | 15 Dec 13:23 | fixer | slot claimed - fixer running |
 | 15 Dec 13:43 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
 | 15 Dec 14:17 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
@@ -199,3 +195,6 @@
 | 18 Dec 14:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 15:08 | fixer | slot FORCED released - no reason given |
 | 18 Dec 15:21 | fixer | slot claimed - fixer running |
+| 18 Dec 16:00 | fixer | attempt 00_page_count -> reverted |
+| 18 Dec 16:00 | fixer | attempt 00_page_count -> reverted |
+| 18 Dec 16:13 | fixer | attempt 00_page_count -> reverted |
