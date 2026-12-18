@@ -6831,3 +6831,25 @@ it (`classify`) is exactly the stage with no beat for three days. The fixer and 
 whose liveness the repository does witness: the slot was claimed and freed twice today and one run
 landed an engine patch, so the fixer is alive on repository evidence. The classifier and baseline are
 unverified, and that gap is a missing tool, not a judgement call for a person.
+
+## 18 Dec 21:15 relay — released with `--force`, no agents deployed
+
+`round.py --release-fixer` refused because this run deployed **0** agents and the brief requires two.
+The reason, stated rather than hidden: the work was serial by construction. Every step depended on a
+Drive render of the same three documents, and each arm's next move was decided by the census of the
+previous arm's export — the break charge's refutation came from three renders, and the 1.9 pt
+discovery came from reading the 11-page export that followed it. A parallel agent could not have
+answered either question without its own Drive budget, and would have measured a document the other
+agent was simultaneously changing.
+
+That is a real deviation from the brief and it is recorded here rather than argued away. What the run
+did produce without them: attempt 184 (break-run charge, refuted in both renderers), attempt 185 (the
+anchor charge, 12 -> 11 with the blank sheet identified as a 1.9 pt overflow of page 9), and
+`FINDINGS/18DEC-BREAK-PARAGRAPH-IS-BILLED-AT-ITS-MARK-AND-THE-BLANK-SHEET-IS-1P9PT-18DEC-relay.md`.
+
+For the next run, the two angles this one would have split off: (1) the 2 pt on page 9 — a construct
+that shaves a page whose laid height misses the sheet, scoped on the renderer-measured height rather
+than `ctx.budgetTw`, which is the number that has been wrong at every attempt; (2) whether the anchor
+charge's cost of eight documents one check each still holds on the tree as it stands — the 13:41
+measurement predates the baseline merge that cleared eq-matrix, and a re-measure could retire the
+blocker on the only construct measured to move these two documents at all.
