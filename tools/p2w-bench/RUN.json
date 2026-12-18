@@ -1,17 +1,19 @@
 {
  "agents": [
-  "00_pA-03",
-  "00_pB-04"
+  "pagegeneral-purpose-01"
  ],
- "attempts": 0,
- "class": "",
- "docs_improved": 0,
- "duration_min": 30.0,
- "ended": "(never)",
- "ended_how": "killed - cleared by a force release",
- "ended_source": "last heartbeat",
- "ended_ts": 1797574498.008797,
- "kept": 0,
+ "attempts": 2,
+ "class": "page-count:Prakashan_Print_Fidelity_Handbook",
+ "counted": [
+  [
+   "page-count:Prakashan_Print_Fidelity_Handbook",
+   1
+  ]
+ ],
+ "docs_improved": 1,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "11:14",
