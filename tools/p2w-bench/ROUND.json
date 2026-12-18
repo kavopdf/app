@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "Stage A: corpus built on d68eac4f, Google 4 refused / LO 0, reading findings before attempt",
-  "fixer_doing_since": 1797564440.1255589,
+  "fixer_doing": "eq-matrix-05 Google 2->1 with the folded-pitch line box; testing the other three refusals",
+  "fixer_doing_since": 1797564934.187022,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797564440.1255593,
+  "fixer_last_beat": 1797564934.1870227,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
