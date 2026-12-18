@@ -29336,3 +29336,4 @@
 {"t": 1797593596.584361, "ist": "17:03:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797594128.4540305, "ist": "17:12:08", "ev": "beat", "d": "stage A: 4 google refusals; corpus warm on tree engine; measuring eq-matrix-05 with debugFlow"}
 {"t": 1797594198.3063602, "ist": "17:13:18", "ev": "beat", "d": "stage A: verified store verdicts match tree bytes for all 4 refusals; designing the charge experiment"}
+{"t": 1797594298.8372853, "ist": "17:14:58", "ev": "beat", "d": "stage A: eq-matrix-05 root cause measured - Google lays 46 lines where source draws 27; fragment stacking is the deficit"}
