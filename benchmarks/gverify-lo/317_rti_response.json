@@ -1,11 +1,18 @@
 {
   "source": "/scratch/work/p2w/corpus/317_rti_response.pdf",
-  "render": "/scratch/tmp/lo-one-1umbz5k8/317_rti_response.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-a8zmvt4y/317_rti_response.pdf",
+  "passed": 36,
   "total": 42,
-  "failed": [],
+  "failed": [
+    "17_matched_runs",
+    "18_displacement",
+    "26_text_overlap",
+    "43_within_10pt_x",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
   "engine": "4c4ab5349244b4f2",
-  "ok": true,
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -44,27 +51,148 @@
     },
     "17_matched_runs": {
       "source": 26,
-      "render": 26,
-      "ok": true
+      "render": 20,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.1,
+        "med_dy": -97.0,
+        "worst_dy": 187.4,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 26,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 20,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 20,
+            "n_out": 18,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 187.42,
+            "worst_over_tolerance": 53.55
+          }
+        ],
+        "n_out": 18,
+        "out_runs": [
+          {
+            "abs_pt": 187.42,
+            "dy": -187.42,
+            "size": 10.0,
+            "text": "Department of Commercial Taxes"
+          },
+          {
+            "abs_pt": 172.42,
+            "dy": -172.42,
+            "size": 10.0,
+            "text": "within 30 days under Section 19(1) of th"
+          },
+          {
+            "abs_pt": 172.42,
+            "dy": -172.42,
+            "size": 10.0,
+            "text": "Yours faithfully,"
+          },
+          {
+            "abs_pt": 172.42,
+            "dy": -172.42,
+            "size": 10.0,
+            "text": "Sd/-"
+          },
+          {
+            "abs_pt": 172.42,
+            "dy": -172.42,
+            "size": 10.0,
+            "text": "Public Information Officer"
+          },
+          {
+            "abs_pt": 152.02,
+            "dy": -152.02,
+            "size": 10.0,
+            "text": "domain under Section 8(2) of the Act."
+          },
+          {
+            "abs_pt": 137.72,
+            "dy": -137.72,
+            "size": 10.0,
+            "text": "departmental portal and are not being fu"
+          },
+          {
+            "abs_pt": 97.02,
+            "dy": -97.02,
+            "size": 10.0,
+            "text": "1. The number of registrations cancelled"
+          },
+          {
+            "abs_pt": 97.02,
+            "dy": -97.02,
+            "size": 10.0,
+            "text": "4,412."
+          },
+          {
+            "abs_pt": 97.02,
+            "dy": -97.02,
+            "size": 10.0,
+            "text": "2. The number of appeals filed against s"
+          },
+          {
+            "abs_pt": 97.02,
+            "dy": -97.02,
+            "size": 10.0,
+            "text": "February 2024, the information sought is"
+          },
+          {
+            "abs_pt": 76.62,
+            "dy": -76.62,
+            "size": 10.0,
+            "text": "Madam,"
+          },
+          {
+            "abs_pt": 54.34,
+            "dy": -54.34,
+            "size": 10.0,
+            "text": "Flat 402, Palm Meadows, Whitefield, Beng"
+          },
+          {
+            "abs_pt": 54.34,
+            "dy": -54.34,
+            "size": 9.5,
+            "text": "Sub: Reply to application under the Righ"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 10.0,
+            "text": "To"
+          },
+          {
+            "abs_pt": 39.34,
+            "dy": -39.34,
+            "size": 10.0,
+            "text": "Ms. Ananya Rao"
+          },
+          {
+            "abs_pt": 15.12,
+            "dy": -15.12,
+            "size": 9.0,
+            "text": "No. CT/RTI/2024/00871"
+          },
+          {
+            "abs_pt": 15.07,
+            "dy": -15.07,
+            "size": 9.5,
+            "text": "Date: 18 March 2024"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 21.0,
-      "render": 21.0,
+      "render": 15.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -74,8 +202,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 14,
+      "ok": false,
+      "detail": {
+        "wrap": 12,
+        "line_on_line": 0,
+        "anchored": 2
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -132,7 +265,7 @@
     },
     "38_list_markers": {
       "source": 5,
-      "render": 5,
+      "render": 6,
       "ok": true
     },
     "39_image_position": {
@@ -152,8 +285,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
-      "ok": true
+      "render": 70,
+      "ok": false
     },
     "44_header_footer": {
       "source": 2,
@@ -172,8 +305,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
-      "ok": true
+      "render": 6,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -234,9 +367,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -247,12 +380,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 6,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 6,
+          "worst_pt": 411.4
+        }
+      ]
     }
   },
   "document": "317_rti_response",
   "source_file": "/scratch/work/p2w/corpus/317_rti_response.pdf",
-  "render_file": "/scratch/tmp/lo-one-1umbz5k8/317_rti_response.pdf"
+  "render_file": "/scratch/tmp/lo-one-a8zmvt4y/317_rti_response.pdf"
 }

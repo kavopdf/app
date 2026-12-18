@@ -147,3 +147,57 @@ fragments **and leaves the carriers alone**, while the engine's own routing deci
 carriers into flow once the page fits. **Any future arm on this must merge the fragment paragraphs
 without changing the page's fit test** — or must anchor the merged row, not flow it. The engine
 change was reverted; `DocxWriter.java` is at HEAD and the corpus is untouched.
+
+---
+
+## 8. The post-write arm was built, measured on the whole corpus, and REFUSED. This is the number.
+
+The regroup was then written as a post-write step (`corpus-convert.py` calling `fragrow.py`
+after `merge-anchor-carriers`), which keeps the engine's routing untouched, so it is the probe
+rather than the refuted engine arm. The corpus was rebuilt and every changed document measured.
+
+**38 of 244 documents change** (`fragrow.py --census` reports 48 carrying the pattern; 38 actually
+have two fragments that share a line). Each was rendered by Google Docs through the release-asset
+path, and the page counts were written into the store by `gcheck.py`:
+
+    refusals    Google 4 -> 3 of 244     LibreOffice 0 -> 0
+    clean       13 -> 13                 denominator 244, not 207
+    eq-matrix-05                        2 -> 1 pages   CLEARED
+    041122 / Fillable / Prakashan       12 / 12 / 11  unchanged
+    the other 34 changed documents      all at their source page count
+
+**And `regress.py --check` REFUSED it**, on the leg that matters more than the page count:
+
+    docx: 29 document(s) fail MORE of Google's 42 checks than the committed results:
+      304_package_insert_small_print  2 -> 6 failing
+      311_fir_police_form             5 -> 6
+      317_rti_response                3 -> 5
+      335_msds_safety_data_sheet      5 -> 6
+      372_timesheet_grid              3 -> 4
+      380_runbook_terminal_output     5 -> 6
+      392_statistical_console_output  3 -> 6
+      407_id_card_front_back          3 -> 6
+      417_rotate180_and_mirrored      1 -> 4
+      600_reviewed_invoice_with_annotations 4 -> 7   (+19 more)
+
+So the arm buys one page count with 29 documents' fidelity. **That is the trade the class is not
+allowed to make**, and the gate stopped it, which is the gate working. The change was reverted, the
+corpus rebuilt at HEAD, and the 38 store rows re-measured from HEAD assets: `--report` reads
+`244 verified | 13 pass every check | 4 refused` again.
+
+### Why it is wrong in general, and what would make it right
+
+The regroup decides "one drawn line" from the fragment's own `w:before`, because the emitted `.docx`
+carries no baseline. That is enough for `eq-matrix-05` — whose fragments are contiguous along x, one
+`a` touching its own `11` at `x = right` to the hundredth of a point — and it is wrong for the 29,
+where the fragments are separate visual lines that happen to declare a similar `w:before`.
+
+The test that would separate them is the one only the engine has: **two fragments are one word when
+the second's `x` equals the first's `right`**. On `eq-matrix-05` that is exact (`a.right = 295.05353`,
+`11.x = 295.054`). Nothing in the emitted XML carries it, so the rule has to be applied where the
+`Box` geometry is - and there it hits the routing problem in §7 unless the page's fit test is
+evaluated on the unmerged list.
+
+`tools/p2w-bench/fragrow.py` is committed as the instrument, not as the fix: `--census` is cheap and
+read-only and answers "how many documents carry this pattern", `--regroup` reproduces every number
+above. It is NOT wired into the pipeline.

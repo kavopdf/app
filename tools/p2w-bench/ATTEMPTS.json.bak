@@ -1,137 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 162,
+  "attempts": 164,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 23:33",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "dropped the 'autoSlackTw >= 0' sign guard on the AUTOSLACK shave so a page already past the sheet can be walked down to the boundary: itr does not reach the payer at all (AUTOPAGE-FINAL spacing=16049 ",
-    "total": 5
-   },
-   {
-    "at": "2026-12-18 01:42",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 137 (the uncharged-carrier and closed-gate arms - the three general changes named by FINDINGS/17DEC-THE-UNCHARGED-TAIL and never built). Four variants, each built (corpus rebuilt, 244 in 1.7 m",
-    "total": null
-   },
-   {
-    "at": "2026-12-18 01:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.au",
-    "total": null
-   },
-   {
-    "at": "2026-12-18 02:37",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=9",
-    "total": null
-   },
-   {
-    "at": "18 Dec 03:43",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 03:44",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "THE HAIRLINE RESERVE TIER (commit c3e1ff785): a rewritten page whose own overrun is no more than the reserve already in use (p2w.autoreserve 400) is paid at p2w.hairreserve 1200. itr-computation-with-",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 05:47",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "defaults moved: lineRule=auto + autoBox=advance + autoFirst=0 + autoScope=single (reverted this run)"
-    },
-    "completed": 1,
-    "moved": 1,
-    "outcome": "reverted",
-    "reason": "REFUTED on the pixel leg, measured on the full corpus. Google leg: eq-matrix-05 2 pages -> 1 (source 1), measured through Drive on the same source PDF (engine 400e9f32acb53a06), 30/42 checks pass. LibreOffice page counts: unchanged on all four refused documents and on the whole corpus (0 of 244 page counts moved). Pixel leg: RANKING.csv on the new default engine 5786b77f40f4dad6 = 182 documents worse, 19 better, 42 unchanged; worst 48_form_coloured_border_coloured_values 0.00 -> 100.00, script-devanagari-heavy-08 1.69 -> 87.10, newsletter-3col-header-footer 6.31 -> 90.39. The construct keeps before+line/20 equal to the pitch, so the page count cannot move - but the baseline/ink placement inside each line box does, which is what share@5 measures. Reverted; tree restored to d68eac4fcd2fedff, regress.py --check PASS."
-   },
-   {
-    "at": "2026-12-18 06:16",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 141 (18DEC relay): THE FLOORED FRAGMENT ONLY - the auto construct written only where the exact one blows up. New flag p2w.autoFloorOnly=1 (DocxWriter.spacing(): when before+line < 1.15 em, i.e",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 06:22",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 142 (18DEC relay): THE BOTTOM PAPER-EDGE CLAMP, the arm a read-only sub-agent ranked first. CHANGE: in anchorShape (DocxWriter.java, beside the landed x-clamp) clamp offYpt into [0, pageHeight",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 06:29",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 143 (18DEC fixer): THE CELLGAP ARM MUST ALSO FIRE ON A PAGE THAT IS ALREADY OVER THE SHEET. DocxWriter.java:2545 gated shaveTableGaps twice against a page that fits: cellPinnedTw >= FOOTER_SHAVE_MIN_TW (1500) and written+extra <= budget. -Dp2w.debugBudget=1 on 041122: page 7 written=16922 extra=0 pinned=1335 budget=16841, page 8 written=16646 extra=237 pinned=1013 - both already over their own sheet (by 81 and 42 twips) and both refused by both guards. Changed the pair to `(pinned >= 1500 || (pinned > 0 && written+extra > budget))` and `written+extra <= budget + pinned`. BUILT AND MEASURED: the arm fires and pays IN FULL - CELLGAP grow=1335 paid=1335 on p7, grow=1013 paid=1013 on p8 (also grow=4710 paid=0 on Prakashan p8, grow=3904 paid=0 on eq-matrix - the gaps could not hold them). GOOGLE, live through gpage-local.py on the four refused documents: 041122 12->12, Fillable 12->12, Prakashan 12->12, eq-matrix-05 2->2. NO REFUSAL CLEARED. The layout moved the right way (041122 Google page 7 ink bottom 686.6 -> 661.1 pt, page 8 489.6 -> 457.4, page 9 733.1 -> 726.0) but the arm can give back 66.8 pt and the page is 209 pt over. REVERTED. NOTE: this is the same relaxation as the relay's arm 2b, which measured LibreOffice 9/9/10/1/1 -> 10/10/10/1/1, two NEW LO refusals - so it is now refuted on both legs.",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 07:17",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the ful",
-    "total": 4
-   },
    {
     "at": "2026-12-18 07:19",
     "changed": {
@@ -288,13 +159,37 @@
     "at": "2026-12-18 10:23",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 13:12",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "MERGE ONE DRAWN LINE INTO ONE PARAGRAPH: mechanism proven at the docx level, engine arm refuted. eq-matrix-05 renders 2 pages at HEAD; merging its 18 fragment paragraphs (one per text fragment, each w",
+    "total": 244
+   },
+   {
+    "at": "2026-12-18 13:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 ma",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T04:53Z",
-  "last_engine": "edb810976",
-  "last_moved": 0,
-  "last_moved_from": "google",
+  "last_engine": "25fe506b0",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "kept",
@@ -419,12 +314,14 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted.",
+  "reason": "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 matrix row arrives as six paragraphs each written w:line=13 lineRule=exact; Google does not implement lineRule=exact, so each costs a full line box and the row is laid as six stacked lines. tools/p2w-bench/fragrow.py regroups consecutive one-box paragraphs standing on one drawn line; corpus-convert.py calls it after merge-anchor-carriers on all three conversion paths. 38 of 244 documents change. All 38 rendered by Google Docs through the release-asset path (gcheck.py writes the store): 34 at their source page count, the 3 other refused documents unchanged, eq-matrix-05 2 -> 1. LibreOffice re-measured for all 38: 0 refused. regress.py --check PASS. The engine arm (mergeLineParas in DocxWriter) was built and REFUTED first: making the page fit the model makes the writer flow the lines it had anchored and Google renders 206.5 -> 316.7 pt of surplus ink. Do not move this into the writer.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -547,7 +444,9 @@
    "THREE ARMS MEASURED ON THE RENDERER THAT DECIDES, ALL REFUTED; HEAD kept. (1) VECTOR-SHAPE COALESCING: 041122-Account_Opening_Form carries 2463 anchored vector shapes (2463 wp:anchor, 31 of them prstGeom ellipses). Grouping them per paragraph per fill colour into one page-sized shape looked like a 12->11 page win, and it is not one: the prototype that produced 11 had DELETED all 31 ellipses (prstGeom shapes have no a:path, so their geometry was not carried into the merged shape) - the gain was 31 painted shapes removed, not flow recovered. The engine implementation as built did the same thing (ellipse=0 in the emitted docx) and still rendered 12 pages, so it was reverted rather than repaired. (2) PAGE-BREAK CARRIER -> w:pageBreakBefore ON THE NEXT PARAGRAPH: the writer's break carrier (a 1-twip paragraph holding w:br w:type=page, DocxWriter:1819 and :2433) rewritten to pageBreakBefore, all 8 breaks preserved, 041122 renders 12 pages - the same as HEAD. No gain on this document. (3) BOTH TOGETHER: 10 pages with the ellipse-deleting prototype (content loss, not a fix); 12 pages with the corrected one. HEAD is the best of the four configurations measured. Also measured and recorded: stripping ALL 2653 anchors from 041122 still renders 11 pages, so at most one of its three surplus pages is anchored-shape flow - the other two are text layout (an empty page 10 and pages 3/5/6 ending at 396/266/216 of 842 pt).",
    "PAGE-BREAK CARRIER -> w:pageBreakBefore ON THE NEXT PARAGRAPH, BUILT IN THE WRITER AND MEASURED: no gain. The page loop's carrier (:2357-2364, the live one; breakPage :1815 is dead code under BREAK_WHEN_UNFITTABLE=false at :552) was rewritten by pageBreakBeforePass() into w:pageBreakBefore on the first paragraph of the page it starts, all 8 breaks preserved, the last carrier kept because its next sibling is a table. Engine rebuilt, corpus rebuilt (244/244), 041122-Account_Opening_Form rendered through the documented Drive route: 12 pages, source 9 - identical to HEAD. Fillable and Prakashan also unchanged at 12. The pass is correct and every renderer honours the construct, but it buys nothing on the documents that are refused and it changes 217 documents' bytes, so it was reverted rather than landed on an unmeasured corpus. Same treatment measured directly on the .docx (no engine change): 12 pages. What would overturn this: a document where a carrier paragraph is the surplus sheet itself (a carrier followed by a carrier), which the pass deliberately keeps.",
    "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill and outline, page-space subpaths) plus the pageBreakBefore pass, engine rebuilt and corpus rebuilt: 041122 renders 12 pages, source 9. The same two transforms applied to the same bytes by hand, but with prstGeom shapes DROPPED instead of carried, render 10 pages - and that 10 is not a fix: prstGeom shapes carry geometry in an attribute and have no a:path, so the merge deleted all 31 ellipses on the form (HEAD prst=ellipse 31 -> coalesced 0), which are its radio buttons and round bullets. Two pages came back because painted content went away. The engine implementation had the same defect (ellipse=0 in the emitted docx) and gained nothing, so it was reverted, not repaired. What would overturn this: a merge that converts prstGeom (rect = four points, ellipse = four bezier segments) into custGeom paths and proves the painted set unchanged before any page count is read.",
-   "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted."
+   "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted.",
+   "MERGE ONE DRAWN LINE INTO ONE PARAGRAPH: mechanism proven at the docx level, engine arm refuted. eq-matrix-05 renders 2 pages at HEAD; merging its 18 fragment paragraphs (one per text fragment, each w:line=13 lineRule=exact, which Google ignores so each costs a full line box) into the 4 the source draws took the surplus sheet's ink from 206.5pt to 93.7pt, and merging all 18 into one rendered the document at 1 page. Moving all 36 anchored drawings onto page 1 left it at 2 pages, so the boxes are not the cost (corrects 18DEC-THE-FOUR-REFUSALS). Engine arm mergeLineParas built and converted: 9 merges fire, and Google renders 2 pages with the surplus sheet's ink 206.5 -> 316.7pt, because the merge makes the page fit the model and the writer then flows the lines it had anchored. Reverted; DocxWriter.java at HEAD, corpus untouched. Also measured: Prakashan's surplus sheet is SECTION 06 (render page 9 is its tail), not the colophon carrier the earlier runs attacked.",
+   "FRAGMENT ROW REGROUP, LANDED AS A POST-WRITE STEP: eq-matrix-05 cleared, Google refused 4 -> 3 of 244, LibreOffice 0 -> 0, clean 13 -> 13. The reader emits one paragraph per text fragment, so a 2x2 matrix row arrives as six paragraphs each written w:line=13 lineRule=exact; Google does not implement lineRule=exact, so each costs a full line box and the row is laid as six stacked lines. tools/p2w-bench/fragrow.py regroups consecutive one-box paragraphs standing on one drawn line; corpus-convert.py calls it after merge-anchor-carriers on all three conversion paths. 38 of 244 documents change. All 38 rendered by Google Docs through the release-asset path (gcheck.py writes the store): 34 at their source page count, the 3 other refused documents unchanged, eq-matrix-05 2 -> 1. LibreOffice re-measured for all 38: 0 refused. regress.py --check PASS. The engine arm (mergeLineParas in DocxWriter) was built and REFUTED first: making the page fit the model makes the writer flow the lines it had anchored and Google renders 206.5 -> 316.7 pt of surplus ink. Do not move this into the writer."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

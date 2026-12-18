@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-le9j_t1y/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-odftmj7b/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -63,12 +63,12 @@
     },
     "17_matched_runs": {
       "source": 1110,
-      "render": 990,
+      "render": 986,
       "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 9,
+      "render": 10,
       "ok": false,
       "detail": {
         "med_dy": -0.0,
@@ -77,6 +77,7 @@
         "bad_pages": [
           0,
           1,
+          2,
           3,
           4,
           5,
@@ -85,34 +86,43 @@
           8,
           9
         ],
-        "runs_matched": 990,
+        "runs_matched": 986,
         "pages": [
           {
             "page": 1,
-            "runs": 74,
-            "n_out": 12,
+            "runs": 73,
+            "n_out": 37,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 203.96,
-            "worst_over_tolerance": 91.82
+            "worst_pt": 254.26,
+            "worst_over_tolerance": 114.63
           },
           {
             "page": 2,
             "runs": 123,
-            "n_out": 1,
+            "n_out": 11,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 58.91,
             "worst_over_tolerance": 18.3
           },
           {
+            "page": 3,
+            "runs": 104,
+            "n_out": 11,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 84.93,
+            "worst_over_tolerance": 25.41
+          },
+          {
             "page": 4,
-            "runs": 54,
-            "n_out": 25,
+            "runs": 53,
+            "n_out": 26,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 368.45,
-            "worst_over_tolerance": 154.81
+            "worst_pt": 399.65,
+            "worst_over_tolerance": 167.92
           },
           {
             "page": 5,
@@ -125,8 +135,8 @@
           },
           {
             "page": 6,
-            "runs": 72,
-            "n_out": 1,
+            "runs": 71,
+            "n_out": 2,
             "budget": 4,
             "every_run_out": false,
             "worst_pt": 128.82,
@@ -169,7 +179,7 @@
             "worst_over_tolerance": 49.08
           }
         ],
-        "n_out": 536,
+        "n_out": 584,
         "out_runs": [
           {
             "abs_pt": 430.29,
@@ -178,152 +188,152 @@
             "text": "\u2713"
           },
           {
-            "abs_pt": 368.45,
-            "dy": -368.45,
+            "abs_pt": 399.65,
+            "dy": -399.65,
             "size": 7.4,
             "text": "Q4 \u2014 Oct to Dec"
           },
           {
-            "abs_pt": 368.45,
-            "dy": -368.45,
+            "abs_pt": 399.65,
+            "dy": -399.65,
             "size": 7.4,
             "text": "76.0"
           },
           {
-            "abs_pt": 368.45,
-            "dy": -368.45,
+            "abs_pt": 399.65,
+            "dy": -399.65,
             "size": 7.4,
             "text": "53.7"
           },
           {
-            "abs_pt": 368.45,
-            "dy": -368.45,
+            "abs_pt": 399.65,
+            "dy": -399.65,
             "size": 7.4,
             "text": "22.3"
           },
           {
-            "abs_pt": 368.45,
-            "dy": -368.45,
+            "abs_pt": 399.65,
+            "dy": -399.65,
             "size": 6.8,
             "text": "Extrapolated"
           },
           {
-            "abs_pt": 367.97,
-            "dy": -367.97,
+            "abs_pt": 399.17,
+            "dy": -399.17,
             "size": 6.8,
             "text": "Peak gap"
           },
           {
-            "abs_pt": 367.96,
-            "dy": -367.96,
+            "abs_pt": 399.16,
+            "dy": -399.16,
             "size": 7.4,
             "text": "Q3 \u2014 Jul to Sep"
           },
           {
-            "abs_pt": 367.96,
-            "dy": -367.96,
+            "abs_pt": 399.16,
+            "dy": -399.16,
             "size": 7.4,
             "text": "62.3"
           },
           {
-            "abs_pt": 367.96,
-            "dy": -367.96,
+            "abs_pt": 399.16,
+            "dy": -399.16,
             "size": 7.4,
             "text": "45.7"
           },
           {
-            "abs_pt": 367.96,
-            "dy": -367.96,
+            "abs_pt": 399.16,
+            "dy": -399.16,
             "size": 7.4,
             "text": "16.6"
           },
           {
-            "abs_pt": 367.48,
-            "dy": -367.48,
+            "abs_pt": 398.68,
+            "dy": -398.68,
             "size": 7.4,
             "text": "Q2 \u2014 Apr to Jun"
           },
           {
-            "abs_pt": 367.48,
-            "dy": -367.48,
+            "abs_pt": 398.68,
+            "dy": -398.68,
             "size": 7.4,
             "text": "53.3"
           },
           {
-            "abs_pt": 367.48,
-            "dy": -367.48,
+            "abs_pt": 398.68,
+            "dy": -398.68,
             "size": 7.4,
             "text": "38.3"
           },
           {
-            "abs_pt": 367.48,
-            "dy": -367.48,
+            "abs_pt": 398.68,
+            "dy": -398.68,
             "size": 7.4,
             "text": "15.0"
           },
           {
-            "abs_pt": 367.48,
-            "dy": -367.48,
+            "abs_pt": 398.68,
+            "dy": -398.68,
             "size": 6.8,
             "text": "Spread widening"
           },
           {
-            "abs_pt": 367.0,
-            "dy": -367.0,
+            "abs_pt": 398.2,
+            "dy": -398.2,
             "size": 6.8,
             "text": "Baseline quarter"
           },
           {
-            "abs_pt": 366.99,
-            "dy": -366.99,
+            "abs_pt": 398.19,
+            "dy": -398.19,
             "size": 7.4,
             "text": "Q1 \u2014 Jan to Mar"
           },
           {
-            "abs_pt": 366.99,
-            "dy": -366.99,
+            "abs_pt": 398.19,
+            "dy": -398.19,
             "size": 7.4,
             "text": "43.7"
           },
           {
-            "abs_pt": 366.99,
-            "dy": -366.99,
+            "abs_pt": 398.19,
+            "dy": -398.19,
             "size": 7.4,
             "text": "33.0"
           },
           {
-            "abs_pt": 366.99,
-            "dy": -366.99,
+            "abs_pt": 398.19,
+            "dy": -398.19,
             "size": 7.4,
             "text": "10.7"
           },
           {
-            "abs_pt": 366.48,
-            "dy": -366.48,
+            "abs_pt": 397.68,
+            "dy": -397.68,
             "size": 7.1,
             "text": "Period"
           },
           {
-            "abs_pt": 366.48,
-            "dy": -366.48,
+            "abs_pt": 397.68,
+            "dy": -397.68,
             "size": 7.1,
             "text": "Series A"
           },
           {
-            "abs_pt": 366.48,
-            "dy": -366.48,
+            "abs_pt": 397.68,
+            "dy": -397.68,
             "size": 7.1,
             "text": "Series B"
           },
           {
-            "abs_pt": 366.48,
-            "dy": -366.48,
+            "abs_pt": 397.68,
+            "dy": -397.68,
             "size": 7.1,
             "text": "Spread"
           },
           {
-            "abs_pt": 366.48,
-            "dy": -366.48,
+            "abs_pt": 397.68,
+            "dy": -397.68,
             "size": 7.1,
             "text": "Note"
           },
@@ -421,17 +431,17 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 53,
+      "render": 32,
       "ok": false
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 107,
+      "render": 106,
       "ok": false,
       "detail": {
-        "wrap": 5,
+        "wrap": 16,
         "line_on_line": 80,
-        "anchored": 22
+        "anchored": 10
       }
     },
     "27_text_off_page": {
@@ -476,7 +486,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 9,
+      "render": 12,
       "ok": true
     },
     "37_super_subscript": {
@@ -503,13 +513,13 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 16,
+      "source": 17,
       "render": 15,
       "ok": false
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 98,
+      "render": 97,
       "ok": false
     },
     "44_header_footer": {
@@ -529,7 +539,7 @@
     },
     "47_margins": {
       "source": 1.1,
-      "render": 22,
+      "render": 23,
       "ok": false
     },
     "48_image_area": {
@@ -560,9 +570,9 @@
     },
     "52_outline": {
       "source": 39,
-      "render": 78,
+      "render": 75,
       "ok": false,
-      "detail": "structure differs: 39 -> 78 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
+      "detail": "structure differs: 39 -> 75 entries; missing [(1, 'Print FidelityHandbook'), (1, 'Contents and summary'), (2, 'Contents'), (2, 'At a glance')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
     },
     "53_embedded_faces": {
       "source": 27,
@@ -587,12 +597,12 @@
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 256,
+      "render": 250,
       "ok": false
     },
     "60_text_column_right_edge": {
       "source": 1,
-      "render": 2,
+      "render": 4,
       "ok": false
     },
     "61_blank_not_filled": {
@@ -629,23 +639,23 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 1.1,
-      "worst_unregistered": 22,
+      "worst_unregistered": 23,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 22,
-          "worst_pt": 161.7
+          "unregistered": 23,
+          "worst_pt": 248.4
         },
         {
           "page": 2,
-          "unregistered": 15,
-          "worst_pt": 19.1
+          "unregistered": 17,
+          "worst_pt": 248.4
         },
         {
           "page": 3,
-          "unregistered": 10,
-          "worst_pt": 35.0
+          "unregistered": 13,
+          "worst_pt": 536.4
         },
         {
           "page": 7,
@@ -672,5 +682,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-le9j_t1y/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-odftmj7b/Prakashan_Print_Fidelity_Handbook.pdf"
 }

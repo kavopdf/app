@@ -1,9 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render": "/scratch/tmp/lo-one-bsbahr_v/69_two_col_legal_numbered_clauses.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-u0vs0y8i/69_two_col_legal_numbered_clauses.pdf",
+  "passed": 37,
   "total": 42,
   "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "43_within_10pt_x",
     "47_margins",
     "60_text_column_right_edge"
   ],
@@ -52,17 +55,59 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 3.5,
+        "worst_dy": 20.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 52,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 52,
+            "n_out": 6,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 20.35,
+            "worst_over_tolerance": 6.84
+          }
+        ],
+        "n_out": 6,
         "out_runs": [
+          {
+            "abs_pt": 20.35,
+            "dy": -20.35,
+            "size": 8.5,
+            "text": "Schedule I within twenty four hours."
+          },
+          {
+            "abs_pt": 10.15,
+            "dy": -10.15,
+            "size": 8.5,
+            "text": "thereafter."
+          },
+          {
+            "abs_pt": 10.12,
+            "dy": -10.12,
+            "size": 8.5,
+            "text": "2."
+          },
+          {
+            "abs_pt": 10.12,
+            "dy": -10.12,
+            "size": 8.5,
+            "text": "register, and shall furnish a receipt in"
+          },
+          {
+            "abs_pt": 10.1,
+            "dy": -10.1,
+            "size": 8.5,
+            "text": "The job worker shall receive, weigh and "
+          },
           {
             "abs_pt": 3.47,
             "dy": 3.47,
@@ -84,8 +129,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
-      "ok": true
+      "render": 4,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 4,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -162,8 +212,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 98,
-      "ok": true
+      "render": 94,
+      "ok": false
     },
     "44_header_footer": {
       "source": 4,
@@ -182,7 +232,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 2,
+      "render": 4,
       "ok": false
     },
     "48_image_area": {
@@ -257,12 +307,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 2,
+      "worst_unregistered": 4,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 2,
+          "unregistered": 4,
           "worst_pt": 231.6
         }
       ]
@@ -270,5 +320,5 @@
   },
   "document": "69_two_col_legal_numbered_clauses",
   "source_file": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render_file": "/scratch/tmp/lo-one-bsbahr_v/69_two_col_legal_numbered_clauses.pdf"
+  "render_file": "/scratch/tmp/lo-one-u0vs0y8i/69_two_col_legal_numbered_clauses.pdf"
 }

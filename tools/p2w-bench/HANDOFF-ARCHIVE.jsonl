@@ -1562,3 +1562,5 @@
 {"_list": "notes", "_entry": {"at": "06:13", "text": "agent deployed: construct / A - design a per-page switch that writes anchored txbx boxes as flowed paragraphs - "}}
 {"_list": "notes", "_entry": {"at": "06:13", "text": "agent deployed: review / B - attack that design - verified the code anchors by hand: spacingTw 706 skips txbx"}}
 {"_list": "notes", "_entry": {"at": "07:26", "text": "attempt 105 on 00_page_count -> reverted (2/7 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:26", "text": "attempt 106 on 00_page_count -> reverted (0/7 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:27", "text": "attempt 107 on 00_page_count -> reverted (1/7 moved)"}}

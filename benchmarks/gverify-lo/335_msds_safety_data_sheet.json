@@ -1,284 +1,534 @@
 {
- "source": "/scratch/work/p2w/corpus/335_msds_safety_data_sheet.pdf",
- "render": "/scratch/tmp/lo-one-o_4l0sh2/335_msds_safety_data_sheet.pdf",
- "passed": 47,
- "total": 47,
- "failed": [],
- "engine": "7cef7b3b4a2da27c",
- "ok": true,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
+  "source": "/scratch/work/p2w/corpus/335_msds_safety_data_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-iznm3s4p/335_msds_safety_data_sheet.pdf",
+  "passed": 43,
+  "total": 47,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
+  "engine": "4c4ab5349244b4f2",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 6,
+      "render": 6,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 4,
+      "render": 4,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 26370,
+      "render": 26484,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 47,
+      "render": 44,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": -72.6,
+        "worst_dy": 92.7,
+        "med_dx": 0.3,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 44,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 44,
+            "n_out": 37,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 92.7,
+            "worst_over_tolerance": 40.75
+          }
+        ],
+        "n_out": 37,
+        "out_runs": [
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "2-Butoxyethanol"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "111-76-2"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "5 - 8%"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Acute tox. 4"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Non-ionic surfactant"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "68439-46-3"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "3 - 5%"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Eye dam. 1"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 6.5,
+            "text": "9-16: physical properties, stability, to"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Component"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "CAS no."
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Concentration"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Hazard class"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Sodium hydroxide"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "1310-73-2"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "8 - 12%"
+          },
+          {
+            "abs_pt": 92.7,
+            "dy": -92.7,
+            "size": 7.2,
+            "text": "Skin corr. 1A"
+          },
+          {
+            "abs_pt": 82.8,
+            "dy": -82.8,
+            "size": 8.0,
+            "text": "Store in a cool, well ventilated place, "
+          },
+          {
+            "abs_pt": 82.8,
+            "dy": -82.8,
+            "size": 7.0,
+            "text": "8. EXPOSURE CONTROLS"
+          },
+          {
+            "abs_pt": 82.8,
+            "dy": -82.8,
+            "size": 8.0,
+            "text": "Wear chemical splash goggles, nitrile gl"
+          },
+          {
+            "abs_pt": 82.8,
+            "dy": -82.8,
+            "size": 7.0,
+            "text": "7. HANDLING AND STORAGE"
+          },
+          {
+            "abs_pt": 72.6,
+            "dy": -72.6,
+            "size": 8.0,
+            "text": "Absorb with inert material, collect in a"
+          },
+          {
+            "abs_pt": 72.6,
+            "dy": -72.6,
+            "size": 8.0,
+            "text": "gases."
+          },
+          {
+            "abs_pt": 72.5,
+            "dy": -72.5,
+            "size": 7.0,
+            "text": "6. ACCIDENTAL RELEASE MEASURES"
+          },
+          {
+            "abs_pt": 62.3,
+            "dy": -62.3,
+            "size": 8.0,
+            "text": "cases seek medical attention."
+          },
+          {
+            "abs_pt": 62.3,
+            "dy": -62.3,
+            "size": 7.0,
+            "text": "5. FIRE FIGHTING MEASURES"
+          },
+          {
+            "abs_pt": 62.3,
+            "dy": -62.3,
+            "size": 8.0,
+            "text": "Use water spray, foam, dry powder or car"
+          },
+          {
+            "abs_pt": 52.1,
+            "dy": -52.1,
+            "size": 8.0,
+            "text": "rinse cautiously for several minutes and"
+          },
+          {
+            "abs_pt": 41.8,
+            "dy": -41.8,
+            "size": 8.0,
+            "text": "water to 100%."
+          },
+          {
+            "abs_pt": 41.8,
+            "dy": -41.8,
+            "size": 7.0,
+            "text": "4. FIRST AID MEASURES"
+          },
+          {
+            "abs_pt": 41.8,
+            "dy": -41.8,
+            "size": 8.0,
+            "text": "Inhalation: move to fresh air. Skin cont"
+          },
+          {
+            "abs_pt": 31.6,
+            "dy": -31.6,
+            "size": 8.0,
+            "text": "DANGER."
+          },
+          {
+            "abs_pt": 31.6,
+            "dy": -31.6,
+            "size": 8.0,
+            "text": "Sodium hydroxide (CAS 1310-73-2) 8-12%; "
+          },
+          {
+            "abs_pt": 31.5,
+            "dy": -31.5,
+            "size": 7.0,
+            "text": "3. COMPOSITION"
+          },
+          {
+            "abs_pt": 21.3,
+            "dy": -21.3,
+            "size": 8.0,
+            "text": "Chemicals Pvt Ltd, Pune 410501. Emergenc"
+          },
+          {
+            "abs_pt": 21.3,
+            "dy": -21.3,
+            "size": 7.0,
+            "text": "2. HAZARD IDENTIFICATION"
+          },
+          {
+            "abs_pt": 21.3,
+            "dy": -21.3,
+            "size": 8.0,
+            "text": "Causes severe skin burns and eye damage."
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 13.0,
+      "render": 13.0,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 17,
+      "ok": false,
+      "detail": {
+        "wrap": 17,
+        "line_on_line": 0,
+        "anchored": 0
+      }
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 8,
+      "render": 8,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 98,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.3,
+      "render": 6,
+      "ok": false
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 1,
+      "ok": true,
+      "detail": "source has no outline; render adds 1 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 23,
+      "render": 23,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 1,
+      "render": 0,
+      "ok": false
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "62_table_columns": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "63_table_rows": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "64_table_span_across": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "65_table_span_down": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "66_table_cell_width": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    }
   },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.3,
+      "worst_unregistered": 6,
+      "margin_bad": [],
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 6,
+          "worst_pt": 44.1
+        }
+      ]
+    }
   },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 26370,
-   "render": 26484,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 47,
-   "render": 47,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "med_dy": 0.0,
-    "worst_dy": 0.4,
-    "med_dx": 0.1,
-    "bad_pages": [],
-    "runs_matched": 47,
-    "pages": [],
-    "n_out": 0,
-    "out_runs": []
-   }
-  },
-  "23_line_pitch": {
-   "source": 13.0,
-   "render": 13.0,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 16,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.1,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 23,
-   "render": 23,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "335_msds_safety_data_sheet",
- "source_file": "/scratch/work/p2w/corpus/335_msds_safety_data_sheet.pdf",
- "render_file": "/scratch/tmp/lo-one-o_4l0sh2/335_msds_safety_data_sheet.pdf",
- "docxml": "75ab6071d1c7003a445611b595e1825df9d3fe23b9b0b4205eb379b56c49ca9f"
+  "document": "335_msds_safety_data_sheet",
+  "source_file": "/scratch/work/p2w/corpus/335_msds_safety_data_sheet.pdf",
+  "render_file": "/scratch/tmp/lo-one-iznm3s4p/335_msds_safety_data_sheet.pdf"
 }
