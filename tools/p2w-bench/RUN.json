@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "00_pA-04",
+  "00_pB-05"
+ ],
  "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
