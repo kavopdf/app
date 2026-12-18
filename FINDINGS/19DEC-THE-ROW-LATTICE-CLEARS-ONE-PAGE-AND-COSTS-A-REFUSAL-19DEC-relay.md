@@ -85,3 +85,17 @@ against the other 241 documents, which is where the three regressions are.
   forms render 46,880 of their 50,206 characters at 1 pt against a source drawn at 6 pt, because
   `PdfToWord:2227` reads `TextPosition.getFontSize()` (the unscaled text-space size) where the
   drawn size is `Tf` x the text matrix (`/TT0 1 Tf`, `6 0 0 6 Tm`).
+
+## What the run that closed at 21:52 UTC measured, and how it fits
+
+`FINDINGS/THE-LAST-PAGE-IS-COLUMN-GEOMETRY-NOT-THE-ROW-STAIRCASE-19DEC-fixer.md` (same night, other
+slot) measures Google's whole per-row lattice inflation on `041122` at **63.0 pt over all 88 rows**,
+against a 841.9 pt sheet and 2525.7 pt of surplus: 2.5 % of the deficit. Its ink-extent census puts
+1193.0 pt of dead band on the Google export against 347.0 pt on the source, and the last sheet is
+blank above 636.0 pt.
+
+That is consistent with everything measured here and it sharpens the reading: the one sheet this arm
+gives back is NOT 63 pt of recovered height - it is a pagination shift, a table that no longer falls
+just over a sheet boundary. Which is also why it cannot go below 11 and why three other documents
+move the other way when the same nudge is applied to them. The row declaration is a 2.5 % lever on a
+class whose deficit is column geometry; it is not the arm that clears the refusal.
