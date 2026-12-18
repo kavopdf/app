@@ -29137,3 +29137,7 @@
 {"t": 1797584309.1444857, "ist": "14:28:29", "ev": "beat", "d": "full-corpus Google re-measure at 4c4ab534 after the sz=2 revert, chunk 1 of 4"}
 {"t": 1797584517.869573, "ist": "14:31:57", "ev": "beat", "d": "full-corpus Google re-measure at 4c4ab534, chunk 2 of 4"}
 {"t": 1797584732.6317043, "ist": "14:35:32", "ev": "beat", "d": "full-corpus Google re-measure at 4c4ab534, chunk 3 of 4"}
+{"t": 1797585120.9222145, "ist": "14:42:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797585123.6678808, "ist": "14:42:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797585123.6979117, "ist": "14:42:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585127.3919482, "ist": "14:42:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
