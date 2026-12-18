@@ -28141,3 +28141,4 @@
 {"t": 1797567084.3421826, "ist": "09:41:24", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (10 in this pass)"}
 {"t": 1797567088.1770883, "ist": "09:41:28", "ev": "beat", "d": "p2w.py: scoring 331_pid_diagram (12 in this pass)"}
 {"t": 1797567103.9780593, "ist": "09:41:43", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (2 in this pass)"}
+{"t": 1797567107.894409, "ist": "09:41:47", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (4 in this pass)"}
