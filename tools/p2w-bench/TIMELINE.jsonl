@@ -27688,3 +27688,19 @@
 {"t": 1797554800.8827553, "ist": "06:16:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797554800.90331, "ist": "06:16:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797554804.5187337, "ist": "06:16:44", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797554820.3548806, "ist": "06:17:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554824.0924768, "ist": "06:17:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554827.6721957, "ist": "06:17:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554840.371323, "ist": "06:17:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797554846.0399022, "ist": "06:17:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797554848.7971892, "ist": "06:17:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797554854.4923613, "ist": "06:17:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797554891.5229177, "ist": "06:18:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797554891.5432572, "ist": "06:18:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554898.708387, "ist": "06:18:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797554898.7384477, "ist": "06:18:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554902.2952297, "ist": "06:18:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797554902.3211367, "ist": "06:18:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797554905.8424041, "ist": "06:18:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797554905.8681803, "ist": "06:18:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797555136.4675186, "ist": "06:22:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
