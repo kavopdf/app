@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "05:06",
-        "claim": 1797633163.1602716,
-        "result": "read 1049 FINDINGS + ATTEMPTS.json for the 3 page-count refusals: 23 attempts on 041122, 7 on the Fillable, 9 on Prakashan, class 00_page_count parked at 193; named the 456tw trailing column as the population to explain",
-        "role": "Explore",
-        "title": "refusal evidence digest"
-      },
-      {
-        "at": "05:06",
-        "claim": 1797633163.1602716,
-        "result": "REFUTED the 'Google lays more columns than declared' hypothesis with numbers: 0 of 26 tables in 041122 exceed the 11906tw usable width, 0 rows have more tc than gridCol, and 315 of 365 gridCols are under 400tw - the wrapping happens inside under-wide grids, so the surplus is not a width overrun",
-        "role": "general-purpose",
-        "title": "table column width probe"
-      }
-    ],
-    "agents_for_claim": 1797633163.1602716
+    "agents": [],
+    "agents_for_claim": 1797637772.2925632
   },
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797634007.6312828,
-  "fixer_started": 0,
+  "fixer_started": 1797637772.2925632,
   "history": [
     {
       "at": "2026-12-04 22:08",
