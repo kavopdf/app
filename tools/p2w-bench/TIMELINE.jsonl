@@ -28812,3 +28812,7 @@
 {"t": 1797577520.7244232, "ist": "12:35:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797577523.2002635, "ist": "12:35:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797577523.2513154, "ist": "12:35:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797577527.6498098, "ist": "12:35:27", "ev": "attempt", "d": "page-count:Prakashan_Print_Fidelity_Handbook -> reverted"}
+{"t": 1797577527.6748922, "ist": "12:35:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797577527.6964505, "ist": "12:35:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797577531.4032924, "ist": "12:35:31", "ev": "beat", "d": "classrow.py: refreshing the class file"}

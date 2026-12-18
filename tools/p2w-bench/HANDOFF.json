@@ -383,10 +383,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:13",
-   "text": "agent deployed: review / B - attack that design - verified the code anchors by hand: spacingTw 706 skips txbx"
-  },
-  {
    "at": "07:26",
    "text": "attempt 105 on 00_page_count -> reverted (2/7 moved)"
   },
@@ -621,6 +617,10 @@
   {
    "at": "12:18",
    "text": "attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)"
+  },
+  {
+   "at": "12:35",
+   "text": "attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
