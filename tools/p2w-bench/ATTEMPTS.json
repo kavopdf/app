@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 171,
+  "attempts": 172,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 09:43",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill a",
-    "total": null
-   },
    {
     "at": "2026-12-18 09:54",
     "changed": {
@@ -179,6 +167,18 @@
     "outcome": "reverted",
     "reason": "v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source",
     "total": 4
+   },
+   {
+    "at": "2026-12-18 17:25",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tre",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
@@ -319,12 +319,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source rises from mean|dy| 194.8 pt (31 lines) to 253.4 pt - the spacers hold the tables where the page drew them, so the clear is bought with ink. Not a fix; confirms the 18 Dec v5 verdict with a displacement number it did not have.",
+  "reason": "FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tree's own eq-matrix-05.docx, rendered through Drive: still 2 pages, and matched-line displacement WORSE - mean|dy| 196.33 -> 318.02 pt over the same 31 lines. Raising the declaration to 240 does not make Google lay less; Google already ignored the declaration and laid its own box, so the change only adds the difference back. Refutes the 'fold the pitch into the line' arm on the Google leg with a displacement number.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -456,7 +457,8 @@
    "hRule=exact on the ruled/recut table writer (DocxWriter:9780): Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag rowexact-18dec-relay. Blanket exact also clips, as 16DEC ROW-HEIGHT-EXACT-16DEC recorded; this re-measures it on the four current refusals and confirms it.",
    "cantSplit removed from the ruled/recut table rows (DocxWriter:9780), hRule left atLeast: Google 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, measured through gpage.py tag nosplit-18dec-relay. A row that cannot fit is NOT what breaks these pages: letting it split costs two sheets on each form. Same numbers as the exact arm, which is the evidence that Google re-derives the whole row grid when the trPr loses either term.",
    "ARM 170, the floor lift: raise a hairline w:line to the measured 1.158em floor and pay for it out of w:before, so before+line is unchanged for a reader that honours exact and Google's box becomes the model's own advance. 404 of 041122's paragraphs moved from line=1 to line=23 with before down 22 tw. Google: 041122 12->14, Fillable 12->14, Prakashan 11->19, eq-matrix 2->2, tag floorlift-18dec-relay, and the uploaded asset's word/document.xml was hash-verified equal to this build, so the bytes measured were these. The mechanism the arm tests is therefore refuted: charging Google LESS per line added two sheets. NOTE FOR THE NEXT RUN: all three arms this run (168 exact, 169 no-cantSplit, 170 floor lift) return the identical triplet 14/14/19/2 on documents that share nothing but a rebuilt layout, and 14/14/19 is the signature FINDINGS/14DEC-THE-FLOORED-EXACT-ARM-ADDS-17-GOOGLE-REFUSALS recorded as an artefact. Re-measure 170 on the documented upload route before believing the 14.",
-   "v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source rises from mean|dy| 194.8 pt (31 lines) to 253.4 pt - the spacers hold the tables where the page drew them, so the clear is bought with ink. Not a fix; confirms the 18 Dec v5 verdict with a displacement number it did not have."
+   "v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source rises from mean|dy| 194.8 pt (31 lines) to 253.4 pt - the spacers hold the tables where the page drew them, so the clear is bought with ink. Not a fix; confirms the 18 Dec v5 verdict with a displacement number it did not have.",
+   "FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tree's own eq-matrix-05.docx, rendered through Drive: still 2 pages, and matched-line displacement WORSE - mean|dy| 196.33 -> 318.02 pt over the same 31 lines. Raising the declaration to 240 does not make Google lay less; Google already ignored the declaration and laid its own box, so the change only adds the difference back. Refutes the 'fold the pitch into the line' arm on the Google leg with a displacement number."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
