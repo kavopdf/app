@@ -28690,3 +28690,13 @@
 {"t": 1797575375.785998, "ist": "11:59:35", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797575398.5820334, "ist": "11:59:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797575404.2724955, "ist": "12:00:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797575415.5647593, "ist": "12:00:15", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797575416.063916, "ist": "12:00:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797575426.528287, "ist": "12:00:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575430.5043344, "ist": "12:00:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575444.595559, "ist": "12:00:44", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797575444.6215115, "ist": "12:00:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797575444.642265, "ist": "12:00:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797575448.245901, "ist": "12:00:48", "ev": "killed", "d": "fixer: dead claim cleared by a force release - ran 30 min"}
+{"t": 1797575453.7618954, "ist": "12:00:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797575459.5264146, "ist": "12:00:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

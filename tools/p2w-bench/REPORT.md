@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 11:14 → running IST · 45 min**
+**18 Dec 2026 · slot 11:14 → 11:44 IST · 30 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 2 engines over the 46 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=1 vs those rows are a sum across builds; 198 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (259 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -67,12 +67,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:14 → running · 45 min |
+| Slot window | 11:14 → 11:44 · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 196 |
+| Tool beats | 138 |
 | Longest silence | **4.6 min** — from 11:18:13, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **7 min of 42 = 16%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 1 |
+| Time with no tool call | **4 min of 28 = 16%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,17 +80,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `measuring the corpus on the patched engine 4c4ab534 (78/243); patch in hand: Prakashan 12->11 pages in Google,`
-- `fixer released (dead claim, not this run's)`
-- `relay: slot taken from dead :50 claim; Stage A on the 4 Google page-count refusals`
+| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
