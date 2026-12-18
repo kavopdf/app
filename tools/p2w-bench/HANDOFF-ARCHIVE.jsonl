@@ -1632,3 +1632,4 @@
 {"_list": "agents", "_entry": {"id": "00_pA-02", "class": "00_page_count", "angle": "A", "question": "ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 Dec findings; returned 199 rows and 8 named untried arms", "expected": "08:04", "deployed": "08:19", "status": "running", "finding": "", "deployed_at": "2026-12-18T08:19"}}
 {"_list": "notes", "_entry": {"at": "12:05", "text": "attempt 10 on page-count:eq-matrix-05 -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "12:18", "text": "agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in"}}
+{"_list": "notes", "_entry": {"at": "12:18", "text": "attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)"}}

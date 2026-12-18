@@ -1,4 +1,4 @@
-# P2W fixer - 19 Dec 2026 · slot 04:13 -> running IST · 38 min
+# P2W fixer - 19 Dec 2026 · slot 04:13 -> 04:52 IST · 38 min
 
 **Stage A. Google refused 3 of 244, LibreOffice refused 0 of 244. Nothing landed.**
 
@@ -14,6 +14,10 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 
     HEAD      Google 12 (refused)   LibreOffice  9 (clean)
     2.0 pt    Google 10 (refused)   LibreOffice 10 (refused)   <- LO 0 -> 3 refusals
+
+Three attempts recorded this run - `00_page_count` #194, `page-count:041122-Account_Opening_Form` #25
+and #26 - all `reverted`, 0 moved, 0 kept. (report.py's move row counts four attempt rows in its
+window; one was written at 04:05, before this slot claimed.)
 
 ## Clean count
 
@@ -35,7 +39,7 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - .txt age: measured 13.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -53,6 +57,7 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 |--:|:--|--:|:--|
 | 04:33 | **reverted** | 0/3 | SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google cl |
 | 04:33 | **reverted** | 0/1 | Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (14 |
+| 04:52 | **reverted** | 0/1 | ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,6 +65,8 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing became clean, and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
@@ -122,12 +129,12 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 
 | | |
 |:--|:--|
-| Slot window | 04:13 → running · 38 min |
+| Slot window | 04:13 → 04:52 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 58 |
+| Tool beats | 71 |
 | Longest silence | **16.8 min** — from 04:34:14, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **33 min of 37 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **33 min of 38 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,9 +142,9 @@ not land it because it is a regression on the LO leg and clears nothing on Googl
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
 | build - compiling the engine | **1 min** | `##` |
-| fix - diagnose and change the engine | **16 min** | `#################` |
+| fix - diagnose and change the engine | **16 min** | `################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
