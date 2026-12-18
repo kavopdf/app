@@ -1,10 +1,23 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "id": "4MZH6AKR1M8H0SVR4BQ54ZABQS",
+   "title": "Three 12-page refusals",
+   "goal": "why 041122 / Fillable / Prakashan render 12 pages in Google",
+   "result": "LO renders 9/9/10 = source counts; store counts are one engine behind but the docxml hashes match the tree; the table is the construct for the forms, the two stacked tables for Prakashan"
+  },
+  {
+   "id": "6MD7PCAKZ09ETAC96MV2BCGSND",
+   "title": "Pitch-in-line blast radius",
+   "goal": "can the pitch-in-line arm be gated to exclude its 7 displaced documents",
+   "result": "a gate exists that provably excludes all 7 (byte-identical output) but at that gate the arm is ~44 pt short of clearing eq-matrix-05 - the trade is not repairable"
+  }
+ ],
  "attempts": 9,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "10:24",
+ "ended_ts": 1797569694.3905509,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
