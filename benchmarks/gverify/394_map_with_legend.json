@@ -2,7 +2,7 @@
  "name": "394_map_with_legend",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:19:18",
+ "at": "2026-12-18T09:00:19",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -122,7 +122,7 @@
    }
   ]
  },
- "docxml": "c4df8a3a17cf541e1126b5987a8979cf2423da6e8fcd484486dc3eb33e460ff9",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "91fd15818e80329a66e6804da3b0936dfe249ce248f4d7654ec6cccda2beb6fc",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

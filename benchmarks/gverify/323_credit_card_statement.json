@@ -2,7 +2,7 @@
  "name": "323_credit_card_statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:15:49",
+ "at": "2026-12-18T08:57:17",
  "passed": 36,
  "total": 47,
  "failed": [
@@ -281,7 +281,7 @@
    }
   ]
  },
- "docxml": "56a11dbede245288d955d5027a201ee8538fb4cb6f2e8950a9c41af390b6670a",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "d057d7a0455939cfe1f3ad7f684c37453293746989fb81361c32e938d5eb04de",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

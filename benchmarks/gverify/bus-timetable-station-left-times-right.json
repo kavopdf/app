@@ -2,7 +2,7 @@
  "name": "bus-timetable-station-left-times-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:23:39",
+ "at": "2026-12-18T09:04:31",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -271,7 +271,7 @@
    }
   ]
  },
- "docxml": "aff5c9fa749a2cd5a95768a759039dfc3a7cee2ae45a7ef209189fcffd95c75e",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "f2845f5f047b6530cb98caa249b74acbf42eaa2fe7b6231d70a67c566268ed9b",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

@@ -2,7 +2,7 @@
  "name": "policy-2col-spanning-section-heading",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:27:16",
+ "at": "2026-12-18T09:07:48",
  "passed": 33,
  "total": 42,
  "failed": [
@@ -81,7 +81,7 @@
    }
   ]
  },
- "docxml": "2ec04b792a30b8364ebe9f01b21782af442cd0264e392b016ce4557f6ae392f5",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "b8aa90865768e4718341d5febebd991d71c2909e3b814cd63fadd510f69b8d95",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

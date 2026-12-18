@@ -2,7 +2,7 @@
  "name": "price-list-right-aligned-amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:27:20",
+ "at": "2026-12-18T09:07:55",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -273,7 +273,7 @@
    }
   ]
  },
- "docxml": "d4204b4c4ea1b35e42f2f4ec2268d05cdebfe02b6ddb3bf49cc6b5e8754f48cf",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "95ce900d586078eb0b757b355a15c45a07cc068ab9cb9a22a125c6424ca66243",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

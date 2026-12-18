@@ -2,7 +2,7 @@
  "name": "10_stamp_as_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:13:14",
+ "at": "2026-12-18T08:55:22",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "docxml": "e3fb8a5a25a178f66583fcbaa5b7fd7a5d317b549eae0c36c1e7e41bb9d34703",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "a6a41642d7251151511b83c45f208f595178bfe81d11188b1aa50ab1230dca89",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

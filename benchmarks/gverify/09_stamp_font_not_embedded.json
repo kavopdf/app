@@ -2,7 +2,7 @@
  "name": "09_stamp_font_not_embedded",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:13:13",
+ "at": "2026-12-18T08:55:21",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -21,7 +21,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "8ccda6e441527677c28c0373085d5169e0026d907c179c41cb472791a08d1e05",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "f1abb60e0719324d3648c46823649bac326512ddfb9372eb82d10734e9312e1f",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

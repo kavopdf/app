@@ -2,7 +2,7 @@
  "name": "05_round_company_seal_curved_text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:13:00",
+ "at": "2026-12-18T09:10:20",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -30,7 +30,7 @@
    }
   ]
  },
- "docxml": "e9b7be4ec2a45980a69c61c28eb0fa24d846e7a0b5e2935dadf3094d42c3f1fd",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "ece5b4a850d7048aa56ff202c93cbe0984c80091880bf52a6e08d05c52aedcf3",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

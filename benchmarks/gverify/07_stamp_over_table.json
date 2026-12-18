@@ -2,7 +2,7 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:13:00",
+ "at": "2026-12-18T09:10:21",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -277,7 +277,7 @@
    }
   ]
  },
- "docxml": "689be3b9449bf5e4a4c1289d6260492b0f7ccbd6e022235a181426313a4dffc1",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "8b910c2814a413e1bccda4c8b36669e392d3a1d680248746e8e7dc97bbeba0a7",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

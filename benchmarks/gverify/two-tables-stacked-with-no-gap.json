@@ -2,7 +2,7 @@
  "name": "two-tables-stacked-with-no-gap",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:29:19",
+ "at": "2026-12-18T09:09:35",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -271,7 +271,7 @@
    }
   ]
  },
- "docxml": "823a32739dd524a9db0156988dcf5096600b947fa5416417216bb054a3f61c80",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "d2cbde82f8cbf208bcfcaee20c5f5d63ba49b73b78ccf7f5e4d12aa4a674c21f",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

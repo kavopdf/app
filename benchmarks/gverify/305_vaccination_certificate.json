@@ -2,7 +2,7 @@
  "name": "305_vaccination_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:15:02",
+ "at": "2026-12-18T08:56:36",
  "passed": 39,
  "total": 47,
  "failed": [
@@ -212,7 +212,7 @@
    }
   ]
  },
- "docxml": "085de065c65689d803a64e78b0b6f006a8afb4f292c30f1e6124fc923341710d",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "9178c272822a6196c89a2a364cb53ea49435d5d004c2323f87fa8ae3fb5acd35",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

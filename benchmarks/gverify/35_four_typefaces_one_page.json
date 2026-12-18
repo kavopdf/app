@@ -2,7 +2,7 @@
  "name": "35_four_typefaces_one_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:17:49",
+ "at": "2026-12-18T08:59:10",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "docxml": "769cb0463a10915300e8a92854aae869de535e60dc5cc32b719b85b7ca497e97",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "1ad3aa13919c8433c326b613249b89fd3018e4f6616f80cffa594ccc92b32ffe",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

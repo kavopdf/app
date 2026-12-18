@@ -2,7 +2,7 @@
  "name": "16_right_aligned_amounts_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:13:35",
+ "at": "2026-12-18T08:55:39",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -271,7 +271,7 @@
    }
   ]
  },
- "docxml": "55b7ed6bdce46befc49360fd3a58cbcf848bee2b762c5fa2a3b958134edb7ff4",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "8e4acb04b8fd6802077fb5fb60fceddbd4320f9d6abb615b22f454466cafa557",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

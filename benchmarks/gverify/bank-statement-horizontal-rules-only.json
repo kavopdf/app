@@ -2,7 +2,7 @@
  "name": "bank-statement-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:23:24",
+ "at": "2026-12-18T09:04:16",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -273,7 +273,7 @@
    }
   ]
  },
- "docxml": "34c11ba2c9217de0566ec00f2153e4100f0abe491bff3f005358e0bc2e0e761d",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "11dcafe9955dfa13f60a5f76c070492d95d24fb7c55aea442ef31e6d9622322f",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

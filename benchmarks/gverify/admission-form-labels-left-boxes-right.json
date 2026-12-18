@@ -2,7 +2,7 @@
  "name": "admission-form-labels-left-boxes-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:22:52",
+ "at": "2026-12-18T09:03:50",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -237,7 +237,7 @@
    }
   ]
  },
- "docxml": "636cf215240053af1db126122d157b07f8de93ab4b7b9106d11a4f0c1b194580",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "ff7c4eb30a01744221236961f39024ce8244ae605bddb89f0c73da92b3131cf5",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

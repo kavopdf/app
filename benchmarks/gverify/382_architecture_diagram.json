@@ -2,8 +2,8 @@
  "name": "382_architecture_diagram",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:18:48",
- "passed": 40,
+ "at": "2026-12-18T08:59:56",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
@@ -200,7 +200,7 @@
    }
   ]
  },
- "docxml": "24408600819d29fb25d048a0d4b01049bead3f5967e7e68c6e22ef263fae4878",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "e885296ea74cd2f17001a88444b4ead458a788d58372c63cfa864b2a96bb5e9e",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

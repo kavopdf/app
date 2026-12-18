@@ -2,8 +2,8 @@
  "name": "59_landscape_mixed_portrait",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:21:24",
- "passed": 39,
+ "at": "2026-12-18T09:02:39",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
@@ -237,7 +237,7 @@
    }
   ]
  },
- "docxml": "817108f99a8770d3c3dba67c5a497771aae7e104698a68ca4dca7c605a6de6ed",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "65354eb88c16f28be63a39a9ccbc543474de9b7346058e021a4b5478eb366baa",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

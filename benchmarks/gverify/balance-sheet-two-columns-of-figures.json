@@ -2,7 +2,7 @@
  "name": "balance-sheet-two-columns-of-figures",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:23:10",
+ "at": "2026-12-18T09:04:04",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "docxml": "7e2d93d8019519d1ebef544703496f0f1c6dfb242af45ad079d14bd1d20ef83e",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "e7c96be0ed7dedfeb09c8dc9eba80a5c4dc0bdee3f12cb41fdd90bec789cf9f0",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

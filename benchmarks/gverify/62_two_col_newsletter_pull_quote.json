@@ -2,7 +2,7 @@
  "name": "62_two_col_newsletter_pull_quote",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-18T08:21:49",
+ "at": "2026-12-18T09:02:53",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -29,7 +29,7 @@
    }
   ]
  },
- "docxml": "9025a885fc59f478713a170168fe29467cac519db34ae9c5700559a42d7c86c5",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "286cc8fd3a6058cf6b0b69c01b4324bf8d1631b292354dd143ba37350e93b4fb",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

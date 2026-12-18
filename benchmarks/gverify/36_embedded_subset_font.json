@@ -2,7 +2,7 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:18:13",
+ "at": "2026-12-18T08:59:26",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -164,7 +164,7 @@
    }
   ]
  },
- "docxml": "959c959f26fe75d3210603e03bcc6235b5d1d08ba1a9ab519e69ed1fdbe37883",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "9ed4b72c0ece8a955ed93e85ff555b10cbaeac7b14caf298e99051b5d18a631e",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

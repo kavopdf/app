@@ -2,7 +2,7 @@
  "name": "checkbox-mixed-07",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:23:53",
+ "at": "2026-12-18T09:04:35",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -115,7 +115,7 @@
    }
   ]
  },
- "docxml": "841e05369cf63b0dfe915720604b3e5a39445fe5fbdc7c35f1f7496b63e5e658",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "d4aaad5e0d2f64c95aa1d4f712a66c75b9e49fc360bae692d52d503a4169a6aa",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

@@ -2,7 +2,7 @@
  "name": "payslip-label-left-amount-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:27:10",
+ "at": "2026-12-18T09:07:46",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -274,7 +274,7 @@
    }
   ]
  },
- "docxml": "eb577172ea3277ae3e6c98bea586d69ccb09465ebb44010783966a2ea3e7d4f6",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "a136ce339e914240102fbc23b5dfe8bb0a251283a37359b5bfd995c6ca5936ef",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

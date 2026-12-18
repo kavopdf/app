@@ -2,8 +2,8 @@
  "name": "script-devanagari-heavy-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:28:41",
- "passed": 39,
+ "at": "2026-12-18T09:08:43",
+ "passed": 40,
  "total": 47,
  "failed": [
   "04_chars_missing",
@@ -176,7 +176,7 @@
    }
   ]
  },
- "docxml": "d47bb53a1b0b97f16641a713c917241202dc0fefa2bef6a9d29e1d20b2442c11",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "1b92ff0295585c58227b893c3263fd8030298103c17779dcd019642a8a143ec0",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

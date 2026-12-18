@@ -2,7 +2,7 @@
  "name": "27_two_column_left_short_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:14:19",
+ "at": "2026-12-18T08:56:08",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -103,7 +103,7 @@
    }
   ]
  },
- "docxml": "971de60a11a9823fca78bea8259e82237a72d4daea1b6142a02d7af35ac74845",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "c4e6a22f9b0159833e0c9e230e871248e9a63b86f57cc154177e9f0b663d671d",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

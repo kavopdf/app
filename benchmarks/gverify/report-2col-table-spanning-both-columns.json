@@ -2,7 +2,7 @@
  "name": "report-2col-table-spanning-both-columns",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:27:38",
+ "at": "2026-12-18T09:08:02",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -271,7 +271,7 @@
    }
   ]
  },
- "docxml": "8760510fe68dc6fbdf43c6093bebb5b6b133055825996078750de52cc182d739",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "e78950e6e79415987ebec5029044e9532c0b93ab41897de7771a0494e95d04c8",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

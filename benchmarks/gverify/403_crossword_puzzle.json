@@ -2,8 +2,8 @@
  "name": "403_crossword_puzzle",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:19:38",
- "passed": 41,
+ "at": "2026-12-18T09:00:52",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement"
@@ -157,7 +157,7 @@
    }
   ]
  },
- "docxml": "626176f3d4c386e3c64118aea49393fb0030ae3cf7c93ce3ceffea2f240f2417",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "d0a5d5f2e3375ef03ca616bce3b5d1ca5078963226a0a15d6354d6be0a3c62c9",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }

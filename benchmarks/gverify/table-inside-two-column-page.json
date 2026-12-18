@@ -2,7 +2,7 @@
  "name": "table-inside-two-column-page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:29:02",
+ "at": "2026-12-18T09:09:19",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "docxml": "a9b6f5e90bbbbf2ca926f2b72159044465bec3280b9beb3963e2e0331331d888",
- "engine": "1961659919132442",
- "checks": "410325-1797576497"
+ "docxml": "2ca9353fea0e8dfd6786d9e214808c3b1f056025010c7577b007680f3f18e267",
+ "engine": "4c4ab5349244b4f2",
+ "checks": "410325-1797582387"
 }
