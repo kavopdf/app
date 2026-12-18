@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 8,
+ "agents": [
+  "pagestructure-census-01",
+  "pagerow-height-code-01"
+ ],
+ "attempts": 11,
  "class": "",
  "docs_improved": 0,
  "ended": null,

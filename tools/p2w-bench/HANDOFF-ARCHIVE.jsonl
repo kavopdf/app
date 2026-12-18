@@ -1616,3 +1616,9 @@
 {"_list": "notes", "_entry": {"at": "06:18", "text": "agent landed: 00_page_count / A -> FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md"}}
 {"_list": "notes", "_entry": {"at": "06:22", "text": "attempt 142 on 00_page_count -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "07:19", "text": "attempt 145 on 00_page_count -> reverted (0/4 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:29", "text": "agent deployed: eq-matrix-05 / A - which element adds the second Google sheet: the hairline paragraph construct and"}}
+{"_list": "agents", "_entry": {"id": "lineindependent-replication-01", "class": "lineRule", "angle": "independent-replication", "question": "Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 without moving LibreOffice?", "expected": "Four page counts, or a refutation", "deployed": "00:49", "status": "running", "finding": "", "deployed_at": "2026-12-18T00:49"}}
+{"_list": "notes", "_entry": {"at": "07:29", "text": "agent deployed: google-excess / B - why the engine's predicted Google excess is 190 pt short: the uncharged anchorSh"}}
+{"_list": "agents", "_entry": {"id": "00_pA-01", "class": "00_page_count", "angle": "A", "question": "read-only census of the three 12-page forms: which untried general arm, where in DocxWriter, and every refuted arm with its killing measurement", "expected": "05:25", "deployed": "06:18", "status": "running", "finding": "", "deployed_at": "2026-12-18T06:18"}}
+{"_list": "notes", "_entry": {"at": "07:30", "text": "agent landed: eq-matrix-05 / A -> FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md"}}
+{"_list": "notes", "_entry": {"at": "07:32", "text": "attempt 146 on 00_page_count -> reverted (0/4 moved)"}}

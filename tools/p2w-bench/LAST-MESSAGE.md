@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 00:55 → running IST · 42 min**
+**19 Dec 2026 · slot 00:55 → running IST · 54 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 10.3 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 8 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 11 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,8 +47,47 @@
 | 01:34 | **reverted** | None/None | arm F: delete all 26 tables - Google 12 -> 9. The three surplus pages are the tables, nothing else in the document |
 | 01:34 | **reverted** | None/None | arm G: zero w:before on all 485 cell paragraphs - Google 12 -> 11. One of the three surplus pages is cell before |
 | 01:37 | **reverted** | None/None | arm H: cell before=0 AND 88 trHeight hRule=exact together - Google 12 -> 11, identical to arm G, so exact adds nothing. Cell margins are 0 on all 26 tables, so padding is not the rest |
+| 01:48 | **reverted** | None/None | arm I: every trHeight v -> 15*floor(v/15)-8 (the Google 0.75pt row staircase, laidTw(d)=(round(d/15)+1)*15) - declared 1961.3 -> 1902.0 pt, Google 12 -> 10. FIRST ARM IN FOUR RUNS TO CLEAR MORE THAN O |
+| 01:48 | **reverted** | None/None | arm J: one bucket lower, v -> 15*floor(v/15)-15 - Google 12 -> 10, identical to arm I. The row-height gain saturates at 10 |
+| 01:48 | **reverted** | None/None | arm K: arm I + arm G (cell before zeroed) - Google 12 -> 10, identical to arm I alone. The last page is neither the row height nor the cell before |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing became clean, but the document moved, and it moved further than in any of the four
+> runs before this one.
+>
+> Three runs had measured the **paragraph** population on these refusals - paragraph marks on the
+> empty in-cell fillers, a real 1 pt run in them, and the declared `w:line` of the tail paragraphs.
+> All inert. The 23:57 run closed pointing the next run at "a construct that changes how many lines
+> Google lays", and the obvious candidate was the 2653 anchored shapes.
+>
+> Arm B killed that: 97 % of the shapes removed, Google still 12.
+>
+> Arm F answered it instead. Delete the 26 tables and nothing else and Google renders the source's
+> 9 pages. Every previous arm had been measuring a population that contributes none of the surplus.
+>
+> Arm G found a third of it: 681 cell paragraphs carrying 4461 pt of `w:before` on rows declared
+> `hRule="atLeast"`. 12 to 11.
+>
+> The second agent then found the law the engine already writes down at `DocxWriter:109`:
+> `laidTw(d) = (round(d/15) + 1) * 15`. Google lays every declared `w:trHeight` at the next 0.75 pt
+> lattice point plus one pixel, so it never lays a row at or below its declaration - +62.95 pt over
+> this document's 88 rows, against 47.2 pt of room on the two segments that are 99.4 % and 95.0 %
+> full.
+>
+> Arm I applied that: declare 8 twips under the lattice point. **12 to 10 pages.** First arm in
+> four runs to clear more than one surplus page.
+>
+> It is not 9, so the row is open and nothing is claimed as fixed. Arms J and K bound what is left:
+> a further bucket buys nothing, and the cell `before` does not compound with it. One page is still
+> inside the tables and is neither the row height nor the cell `before` - and that, with the lattice
+> rule ready to land at `DocxWriter:9560` / `:9643-9646`, is the next run's start.
+>
+> No engine change is in hand, because the lattice rule touches 152 of 244 documents and the Google
+> leg for that cannot be measured in one slot. Landing it unmeasured is the failure mode OWNERSHIP
+> names first.
+
+### The run before this one said
 
 > Nothing moved because the mechanism was in the wrong population, and this run's job was to
 > find out which one.
@@ -79,9 +118,8 @@
 >
 > No patch is in hand, and none is claimed. What is in hand is the localisation, and it is the
 > first time this document has been pinned to one population in four runs.
-
-### The run before this one said
-
+>
+>
 > Three arms, all refuted, and the refutations are the result rather than a failure to produce one.
 >
 > The class asks a question that the docx cannot answer: how many line boxes Google will lay on a
@@ -128,14 +166,16 @@
 > on the refusals, 2 of 14 at random.
 >
 > Accounts share 9% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 27% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 10.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 10.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -144,18 +184,21 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pagestructure-census-01` | What in the 041122 docx produces the 3 surplus Googl | 01:49 | 01:49 | not recorded |
+| `pagerow-height-code-01` | Why does Google lay each table row 0.4pt taller than | 01:49 | 01:49 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 42 min |
+| Slot window | 00:55 → running · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 42 |
 | Longest silence | **21.9 min** — from 00:55:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **40 min of 41 = 98%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **50 min of 54 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -163,9 +206,9 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | fix - diagnose and change the engine | **8 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `################` |
 | other - not attributed to a tool | **2 min** | `#` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
