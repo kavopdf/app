@@ -47,6 +47,8 @@
 
 >
 >
+>
+>
 > The refusal count did not move because the four remaining refusals are four different deficits, and
 > the one document this run worked needed 3 pages, not 1.
 >
