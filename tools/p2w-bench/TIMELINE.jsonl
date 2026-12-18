@@ -28206,3 +28206,7 @@
 {"t": 1797567575.1755028, "ist": "09:49:35", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)"}
 {"t": 1797567591.6229079, "ist": "09:49:51", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)"}
 {"t": 1797567667.7727914, "ist": "09:51:07", "ev": "beat", "d": "score-slice: scoring, 109 s in"}
+{"t": 1797567698.7966979, "ist": "09:51:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797567700.9028773, "ist": "09:51:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797567700.9323182, "ist": "09:51:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797567704.821743, "ist": "09:51:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
