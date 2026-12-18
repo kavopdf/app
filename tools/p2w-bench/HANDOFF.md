@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:07` agent deployed: 00_page_count / A - where do 041122's three surplus pages come from - per-page flow census from the 
 - `15:07` agent deployed: 00_page_count / B - falsify the revert claim against the measurement store
 - `16:00` attempt 168 on 00_page_count -> reverted
 - `16:00` attempt 169 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:51` attempt 186 on 00_page_count -> reverted (0/244 moved)
 - `21:52` agent deployed: 00_page_count / A - the 2 pt on page 9 - a general construct that shaves a page whose laid height mi
 - `21:52` agent deployed: 00_page_count / B - Prakashan's 95 pt - is the multiscript table fittable without shrinking, and doe
+- `23:30` attempt 189 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

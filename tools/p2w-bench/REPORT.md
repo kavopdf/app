@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-18 21:15
+# Fixer report - 2026-12-18 23:11
 
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 21:15 → 21:53 IST · 37 min**
+**18 Dec 2026 · slot 23:11 → running IST · 20 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 7.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 26 row(s) that are not this tree's document vs 218 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,62 +42,25 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:32 | **reverted** | 0/244 | BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives |
-| 21:36 | **reverted** | 0/244 | BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos |
-| 21:51 | **reverted** | 0/244 | FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed |
-| 22:05 | **reverted** | None/None | ARM A refuted on Google. autoPage rewrite box AUTO_LINE_EM*size -> 240 tw (the 'advance' identity, DocxWriter.spacing()) made the rewrite's own sum honest (041122 page 5 exact 16728, auto 33437 -> 16728, all 9 pages under 16836) but Google went 12 -> 14 pages. Cause: the auto construct emits w:line= |
+| 23:30 | **reverted** | 0/None | ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) in |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> Stage A, and the stage did not move: Google refused 3 of 244, LibreOffice refused 0 of 244, and three
-> constructs measured tonight were refuted rather than landed.
+> The arm was not wrong; the control was. I built same-baseline fragment grouping, converted the three
+> refusals, and measured Google twice under unique names - the arm at 14/14/19 and a control built from
+> the same tree with no arm at 14/14/19. A neutral arm cannot close a gap, so nothing moved.
 >
-> **The break paragraph is not a lever, and that is new.** The engine writes each declared page break as
-> a paragraph whose mark declares `sz=2` and `line=1 exact`, but whose run carries no `<w:rPr>` and so
-> inherits Calibri 11 pt - the identical shape to the anchor carrier Google bills at 13.44 pt. Giving
-> that run the mark's own size moved nothing: Google 12 / 12 / 11, LibreOffice 9 / 9 / 10, control and
-> arm in the same pass. Google bills a break-only paragraph at its paragraph mark, so 041122's eight
-> breaks cost it nothing and no future run should spend a slot on them.
->
-> **The blank sheet on the two forms is a 1.9 pt overflow, not a freed page.** The anchor charge (the
-> reverted `7b38fcc0f` construct, rebuilt as a post-write pass) on top of the break charge takes both
-> forms 12 -> 11, reproducibly, and the census of that export answers the question the last finding left
-> open: page 9 holds everything at **843.9 pt of an 842.0 pt sheet**, so the break paragraph that ends
-> it is stranded on page 10, the break pushes the panel to page 11, and page 10 is left empty. There is
-> no freed page; there are 19 twips of overflow, and a construct that takes 2 pt off page 9 collapses the
-> blank sheet entirely.
->
-> **The anchor charge still cannot land.** It buys 11 and never 9, and it costs eight documents one check
-> each, which `regress.py --check` refuses by rule. I tried to take the missing 2 pt more cheaply, by
-> folding page-anchored carrier paragraphs into adjacent text paragraphs - a page-anchored shape takes no
-> room in the flow, so its host paragraph is an artefact of the writer. Measured on the document's own
-> XML before spending a Drive round trip: **one carrier per document** has a text-bearing neighbour; the
-> rest sit beside tables. That reaches 1.2 pt of the 1.9 pt needed, so it was not rendered.
->
-> **And the one lead big enough to explain the class is dead too.** Every `w:rFonts` in these documents
-> names a hyphenated family (`Noto-Serif`, `Noto-Sans`, `Noto-Nastaliq-Urdu`), and a sub-agent showed the
-> unexplained wrap count - 307 of Prakashan's 6801 twips - is the only term large enough to be it.
-> De-hyphenating every name made Prakashan **worse**, 11 -> 13 pages, and left 041122 at 12. Google is
-> resolving those names; the space form is a taller face.
->
-> **What remains, and two corrections to my own reading.** The two forms need three sheets each and the
-> only measured lever buys one at a cost of eight documents; their next arm is a construct that shaves a
-> page whose laid height misses the sheet, scoped on the renderer-measured height rather than
-> `ctx.budgetTw`, which has been the wrong number at every attempt. For Prakashan, the second sub-agent
-> measured that my worry was wrong: nine explicit page breaks lock it at 10 pages, and a variant that
-> removes 212 pt still renders 10 in LibreOffice - the cost of shrinking it is content, not pagination.
-> Its `hRule="exact"` row arm passes the page test and is disqualified for the right reason: it clamps
-> away 155 pt of Nastaliq and Arabic cards, which is a hidden overflow and not a fix.
+> But the control was supposed to read 12/12/11, which is what the store says. It did not, and a clean
+> build of the same engine hash emits different bytes (1452 paragraphs against 1273). So no arm on this
+> class can be judged until the control is re-measured on the bytes the tree actually builds. That is
+> what this run hands the next one: cache-vs-build.py, which converts and compares, and a rate - 3 of 4
+> on the refusals, 2 of 14 at random.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 7.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 8.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -106,21 +69,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-06` | the 2 pt on page 9 - a general construct that shaves | 21:52 | - | - |
-| `00_pB-03` | Prakashan's 95 pt - is the multiscript table fittabl | 21:52 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:15 → 21:53 · 37 min |
+| Slot window | 23:11 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
-| Longest silence | **13.5 min** — from 21:38:02, after `heartbeat from a run that does not hold fixer: relay: writing the repo` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 37 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 44 |
+| Longest silence | **8.6 min** — from 23:20:32, after `Google measurement of the same-baseline grouping arm on the three refu` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,17 +88,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **5 min** | `###` |
-| fix - diagnose and change the engine | **25 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **1 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: stage A, google refused 3, investigating 00_page_count`
-- `00_page_count -> reverted`
-- `heartbeat from a run that does not hold fixer: relay: writing the report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

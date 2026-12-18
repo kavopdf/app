@@ -1,111 +1,83 @@
-# 18 Dec fixer run — STAGE A, two page-count arms refuted on Google, the wall is now named
+# P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 21:15 → 21:53 IST · 37 min** — that is `report.py`'s window, the slot
-*before* this one (its own row is written when a run releases the slot). This run claimed at 21:54
-and ran to 22:48, 54 minutes, reported in full below.
+**18 Dec 2026 · slot 23:11 → running IST · 20 min**
 
-**Stage: A.** The two numbers that decide it: **Google refused 3 of 244, LibreOffice refused 0 of 244.**
-Google is above zero, so no other row may be taken (OWNERSHIP.md §4). I took `00_page_count` and
-nothing else.
 
-## Where the corpus stands
+## Clean count
 
-| | measured | of |
-|---|--:|--:|
-| **Google Docs** — pass every check offered | **13** | 244 |
-| **LibreOffice** — pass every check offered | **68** | 241 pairs |
-| Google refused (page count) | 3 | 244 |
-| LibreOffice refused (page count) | 0 | 244 |
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **49** documents - one class fix finishes each outright |
+| 2 checks from clean | 44 documents |
+| 3 or more | 135 documents |
 
-The three Google refusals, unchanged this run:
+## Progress
 
-- `041122-Account_Opening_Form` — renders 12, source 9
-- `Account_Opening_Form_Fillable_filled` — renders 12, source 9
-- `Prakashan_Print_Fidelity_Handbook` — renders 11, source 10
+| Check-instances passing | **9693** of 10498 (92.3%) on 241 documents |
+| Check-instances still failing | **805** |
+| Kept attempts vs documents clean | **14** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **41** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
+| Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **13** of the **241** re-measured on this engine - **0** of the 241 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
-Google 13 against LibreOffice 68 is the same gap the brief warns about: 55 documents LibreOffice
-calls fine and Google does not. Google is the number that matters and it did not move.
+## What was tried
 
-## Patches in hand: none landed. Two built, measured, refuted.
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 23:30 | **reverted** | 0/None | ARM: same-baseline fragment grouping in para() - consecutive boxes sharing one baseline are emitted through the existing flowRow construct (one w:p, a tab stop per fragment's measured x, one pitch) in |
 
-Both were attempts on `00_page_count` (attempts 187 and 188 in `ATTEMPTS.json`), both measured on a
-real Google render, both reverted because Google got worse. The instrument was validated first —
-`gpage.py` on the HEAD `.docx` returned **12 / 12 / 11**, exactly the store's verdicts — so the two
-arm numbers below are comparable to that baseline.
+## Why nothing moved, in this run's own words
 
-**ARM A — make 240 the default `autoBox` (the "advance identity"). Google 12 → 14. Refuted.**
-The engine model was *right* by its own arithmetic: the rewrite's page height went from 33 437 tw
-(a 2.0x page, the em box) to 16 728 tw, the exact page's own height, and all nine pages landed
-under the 16 836-tw sheet. Google returned **14**. The auto construct emits `w:line="240"
-lineRule="auto"` and Google lays a 12 pt floor per line; on a document built from 937 sub-point
-fragments that is a 12 pt charge each. Release `p2w-arm-box240-18dec-fixer`.
-
-**ARM B — `p2w.pitchinline=1` (whole pitch into `w:line`, `w:before="0"`). Google 12 → 19. Refuted.**
-Property only, no source change. With no `w:before` there is nothing to compensate and Google lays
-its floor on all 937 fragments. Release `p2w-arm-pitchinline-18dec-fixer`.
-
-**Landed:** one FINDING, committed and pushed (`4da43ad8a`) —
-`tools/p2w-bench/FINDINGS/THE-HAIRLINE-CANNOT-BE-RESOLVED-TWO-ARMS-REFUTED-ON-GOOGLE-18DEC-fixer.md`.
-It carries both arm numbers, the engine's own debug ledger for the nine pages, and the measurement
-that the two Account-form `.docx` are byte-identical to the judged bytes.
-
-## What the run proved, in one line each
-
-1. The hairline construct is already the least-bad option. Moving the box up costs 2 pages, removing
-   `w:before` costs 7. No constant in `spacing()` can fix this class.
-2. Google's floor is **per paragraph, not per line**. So the quantity to reduce is paragraph count:
-   the remaining route is to coalesce the 937 one-point fragments that share a baseline into single
-   paragraphs with several runs. That changes no ink, and it has not been attempted.
-3. `Prakashan_Print_Fidelity_Handbook` is a different carrier of the same law — 8–9 sub-point
-   `exact`-line fragments inside a `w:cantSplit` table cell, where `spacingTw` charges cell
-   paragraphs nothing. Its `writtenTw` is 92.75 pt **under** budget while Google needs 71.5 pt more
-   than the sheet, so neither Account-form arm can reach it. It needs a per-face line-height table
-   (`Noto-Nastaliq-Urdu` measured at 2.26–2.75 em on its own export).
-
-## Rows closed this run
-
-**0.** Two attempts made and recorded, neither landed. Nothing was exempted, no check was loosened,
-no detector silenced. `regress.py --check` passed on the full corpus both times (243 of 244 LO-leg
-results on the tree engine, docx and txt both "no document worse"), so the tree is clean — it is
-simply no further forward on page count.
-
-## What remains
-
-- 3 Google page-count refusals (above). Stage A ends when that reads 0; Stage B (201 pending rows)
-  and Stage C (new document fixing to 243 of 244) are both still behind it.
-- Pending list: **201**, of which 229 closeable by a patch, 5 blocked on a Google measurement,
-  23 with no verdict.
-
-## How long the run took
-
-Claimed the slot at 21:54 IST, report written at 22:48 IST — **54 minutes**, of which about 15 were
-Google round trips (one instrument check on three documents, then one per arm).
+> The arm was not wrong; the control was. I built same-baseline fragment grouping, converted the three
+> refusals, and measured Google twice under unique names - the arm at 14/14/19 and a control built from
+> the same tree with no arm at 14/14/19. A neutral arm cannot close a gap, so nothing moved.
+>
+> But the control was supposed to read 12/12/11, which is what the store says. It did not, and a clean
+> build of the same engine hash emits different bytes (1452 paragraphs against 1273). So no arm on this
+> class can be judged until the control is re-measured on the bytes the tree actually builds. That is
+> what this run hands the next one: cache-vs-build.py, which converts and compares, and a rate - 3 of 4
+> on the refusals, 2 of 14 at random.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 7.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 8.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Timing
+## Subagents
 
-These rows are `report.py`'s, copied as it printed them. Note what they are: `report.py` publishes
-the **previous** slot (21:15 → 21:53), because this run's own row is written when it releases the
-slot. This run claimed at 21:54 and is reported above at 54 minutes.
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
+## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:15 → 21:53 · 37 min |
+| Slot window | 23:11 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
-| Longest silence | **13.5 min** — from 21:38:02, after `heartbeat from a run that does not hold fixer: relay: writing the repo` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 37 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 44 |
+| Longest silence | **8.6 min** — from 23:20:32, after `Google measurement of the same-baseline grouping arm on the three refu` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,14 +85,26 @@ slot. This run claimed at 21:54 and is reported above at 54 minutes.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **5 min** | `###` |
-| fix - diagnose and change the engine | **25 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **1 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `######` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+## Best results this round
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 
-- `relay: stage A, google refused 3, investigating 00_page_count`
-- `00_page_count -> reverted`
-- `heartbeat from a run that does not hold fixer: relay: writing the report`
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN (relay 21:15, all with controls in one Drive pass, gpage-local.py on released bytes): (1) the BREAK-RUN CHARGE is REFUTED - giving a page-break paragraph's run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide) moves nothing: Google 12/12/11 unchanged, LibreOffice 9/9/10 unchanged. Google bills a break-only paragraph at its PARAGRAPH MARK. Do not spend a slot on the breaks. (2) THE ANCHOR CHARGE on top of it takes both forms 12 -> 11 reproducibly, and the census of that export answers the blank-sheet question: page 9 holds everything at 843.9 pt of an 842.0 pt sheet (2.0 pt OVER), the break paragraph is stranded on p10, the break pushes the panel to p11 and p10 is left empty. So the blank sheet is a 1.9-2.0 pt OVERFLOW, not a freed page - there is no freed page. A construct that takes ~2 pt off that page collapses it. NOT LANDED: it buys 11 and never 9, and it costs 8 documents one check each (59_shape_anchor x5, 46_text_crossing_rule, 44_header_footer, 25_invisible_text), which regress.py --check refuses. Do not re-derive it. (3) FONT FAMILY NAMES ARE NOT THE WRAP COUNT - every w:rFonts names a hyphenated family (Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu); de-hyphenating every name makes Prakashan WORSE, 11 -> 13, and leaves 041122 at 12. Google resolves those names. (4) MEASURED BY SUB-AGENT B, and it corrects the previous run's reading: nine explicit page breaks lock Prakashan at 10 pages, and a variant that removes 212 pt still renders 10 in LibreOffice - so shrinking Prakashan CANNOT push LO under 10; the cost of shrinking is CONTENT, not pagination. Its hRule=exact row arm passes the page test (>=155.8 pt off Google, need 95) and is disqualified because on Google it clamps away ~155 pt of Nastaliq and Arabic cards - a hidden overflow, not a fit. NEXT ARM on the two forms: a construct that shaves a page whose laid height misses the sheet, scoped on the RENDERER-MEASURED height, not ctx.budgetTw - the writer's own budget has been the wrong number at every attempt on this document. NEXT ARM on Prakashan: the 6801 twips of Google line-box excess is >=307 pt of WRAP COUNT, which no height construct can see; the font-name route is refuted, so the remaining untested term is the table's cell width / text-extent arithmetic.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

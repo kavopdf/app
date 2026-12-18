@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "02:37",
-   "text": "attempt 138 on 00_page_count -> reverted"
-  },
-  {
    "at": "03:44",
    "text": "attempt 139 on 00_page_count -> kept (1/244 moved)"
   },
@@ -619,6 +615,10 @@
   {
    "at": "21:52",
    "text": "agent deployed: 00_page_count / B - Prakashan's 95 pt - is the multiscript table fittable without shrinking, and doe"
+  },
+  {
+   "at": "23:30",
+   "text": "attempt 189 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

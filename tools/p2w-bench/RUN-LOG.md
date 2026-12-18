@@ -1,4 +1,3 @@
-| 16 Dec 00:05 | fixer | slot FORCED released - Stage A attempt built, compiled and measured on 50 documents and reverted; attempt.py refused every legal name for a page-count row (00_page_count is SKIPPED, page-count:<doc> is not a class), recorde |
 | 16 Dec 00:21 | fixer | slot claimed - fixer running |
 | 16 Dec 00:42 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
 | 16 Dec 00:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
@@ -198,3 +197,4 @@
 | 18 Dec 21:51 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 23:11 | fixer | slot FORCED released - no reason given |
 | 18 Dec 23:11 | fixer | slot claimed - fixer running |
+| 18 Dec 23:30 | fixer | attempt 00_page_count -> reverted (0/? moved) |
