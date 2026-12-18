@@ -156,6 +156,23 @@ the remaining room cannot be broken**. The refuted arm "drop all 88 `cantSplit` 
 every one of them document-wide; the narrower form — release `cantSplit` only on a row whose declared
 height exceeds the room the page will actually have — has not been measured.
 
+**BUT RELEASING IT DOES NOT CLEAR THE PAGE, AND THAT IS THE REAL ANSWER.** g7 + g8 are together the
+whole of source page 7 (g8 opens on its `Veri&not;cation I, ______` block and g9 opens on source page
+8's `Instruction:`). Their content bottoms are 686.6 pt and 434.4 pt, so **source page 7 lays out at
+~1121 pt in Google against a 842 pt sheet — 1.33 sheets.** It cannot fit one sheet at the declared
+pitches no matter where a break is put. The 25-33 % excess is the writer's `w:line` pitch (the source's
+own baseline pitch, hairline boxes) against Google's 1.18 em line box, applied to every line on the
+page.
+
+So the honest statement of the class is:
+
+> Source page 7 of 041122 needs 1.33 Google sheets at the pitch this writer declares. Clearing the
+> refusal therefore requires the page's content to be laid ~25 % shorter, and **every construct that
+> shortens it is one the 42 checks measure as fidelity loss** — which is why the eight previous
+> attempts all moved the count by one page and none cleared it.
+
+That is not a shave, a bucket, a reserve or a gap. It is the line pitch itself.
+
 ## 6. What is left, stated so the next run does not re-derive it
 
 The only lever that survives §2 and §3 is **fewer declared lines, or a smaller declared em, on the
