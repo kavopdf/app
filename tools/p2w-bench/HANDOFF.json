@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "17:26",
-   "text": "attempt 127 on 00_page_count -> reverted (0/7 moved)"
-  },
-  {
    "at": "19:07",
    "text": "attempt 128 on 00_page_count -> kept (1/244 moved)"
   },
@@ -619,6 +615,10 @@
   {
    "at": "20:40",
    "text": "attempt 181 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "20:40",
+   "text": "attempt 182 on 00_page_count -> lead (2/244 moved)"
   }
  ],
  "plan": "",
