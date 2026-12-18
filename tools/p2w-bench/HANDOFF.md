@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:35` attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)
 - `13:13` attempt 163 on 00_page_count -> reverted (0/244 moved)
 - `13:31` attempt 164 on 00_page_count -> kept (1/244 moved)
 - `13:37` attempt 165 on 00_page_count -> reverted (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:17` attempt 175 on 00_page_count -> reverted (0/4 moved)
 - `18:23` agent deployed: 00_page_count / A - every page-count arm already tried, per document, with its measured before/after
 - `18:30` agent deployed: 00_page_count / B - the exact list, class split and gcheck command for the 24 documents the merge to
+- `18:32` attempt 176 on 00_page_count -> lead (0/4 moved)
 
 ## Where the rest of the state lives
 
