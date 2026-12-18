@@ -30032,3 +30032,9 @@
 {"t": 1797626756.1125247, "ist": "02:15:56", "ev": "beat", "d": "hypothesis: Google ignores w:line=1 exact and lays one box per paragraph at the TableText style size; testing"}
 {"t": 1797627086.12784, "ist": "02:21:26", "ev": "beat", "d": "landing the cache-vs-build control fix: 0/3 -> 3/3, negative control catches an altered doc"}
 {"t": 1797627106.0942998, "ist": "02:21:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797627544.2240586, "ist": "02:29:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: writing the full report"}
+{"t": 1797627546.0521932, "ist": "02:29:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797627560.113261, "ist": "02:29:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797627560.1550856, "ist": "02:29:20", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797627560.175398, "ist": "02:29:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797627565.5911298, "ist": "02:29:25", "ev": "beat", "d": "report"}
