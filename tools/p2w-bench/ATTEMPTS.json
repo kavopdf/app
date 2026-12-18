@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 176,
+  "attempts": 180,
   "first_seen": null,
   "history": [
    {
@@ -200,10 +200,58 @@
     "outcome": "lead",
     "reason": "416_many_tiny_pages measured in Google with the same-baseline merge applied - 299 merges on the 300-page document: renders 300 pages, exactly its source (last-page ink bottom 90.7 pt). The largest bla",
     "total": 4
+   },
+   {
+    "at": "2026-12-18 19:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "HEAD"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 1 REVERTED - the paragraph mark's own size. 172 empty hairline paragraphs on 041122 carry no w:rPr in pPr, so the mark inherits TableText 10 pt while the paragraph declares 0.05 pt. Writing sz=2 into all 172 (172/194/9 on the three): 041122 12 -> 12, its twin 12 -> 12, Prakashan 11 -> 11 (tag armB-18dec-relay, suffix relayB1), and Google's laid height did not move at all - 9262.0 pt both sides. Refuted by the probe written the same run: Google bills the PARAGRAPH 2.7466 pt, not the mark.",
+    "total": 4
+   },
+   {
+    "at": "2026-12-18 19:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "HEAD"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 2 REVERTED - -Dp2w.lineRule=auto, documented 08 Dec as clearing 8 of 10 refused documents. On 041122 12 -> 12 (tag armE-18dec-relay, suffix relayE1) against a no-flag control converted from the same tree at 12 (tag armD-18dec-relay, suffix relayD1). The 08 Dec set is not this set.",
+    "total": 4
+   },
+   {
+    "at": "2026-12-18 20:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "HEAD"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 3 REVERTED - fold-zeroparas.py deletes the paragraphs that declare 0.05 pt and draw nothing. 173/195/10 paragraphs on the three, 475 pt of measured pure charge on 041122: 12 -> 12, 12 -> 12, and Prakashan 11 -> 12 (WORSE - its last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above moved a cantSplit row across a boundary and bought a sheet). Tag armF-18dec-relay.",
+    "total": 4
+   },
+   {
+    "at": "2026-12-18 20:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "HEAD"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 4 REVERTED - write the measured charge into w:line (chargeinline). w:line is what LibreOffice advances by and Google ignores, so setting it to round(1.2207*max(2.25,size)*20) tw and before = pitch - that makes both readers advance the pitch and leaves LibreOffice byte-identical by construction. Measured on the three (tag armG-18dec-relay, suffix relayG1): 12/12/11, no page moved, and page bottoms 7-10 got TALLER (686.6 -> 839.3, 434.4 -> 696.0). The rule is right in the body and wrong inside a w:tc, where the row's own w:trHeight governs: 55 tw of w:line replaced 1 tw and every hRule=atLeast row grew by it. Scope to body flow lines is the untested remainder.",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
-  "last_attempt": "2026-12-18T04:53Z",
+  "last_attempt": "2026-12-18T20:10Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
