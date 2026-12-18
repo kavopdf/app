@@ -29146,3 +29146,18 @@
 {"t": 1797585138.9974568, "ist": "14:42:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797585142.6491342, "ist": "14:42:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797585193.9072237, "ist": "14:43:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: re-measuring the LibreOffice leg on the tree engine after the sz=2 revert"}
+{"t": 1797585801.0722575, "ist": "14:53:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585804.9169612, "ist": "14:53:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585808.6297083, "ist": "14:53:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797585824.585047, "ist": "14:53:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585830.4895704, "ist": "14:53:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797585832.5178385, "ist": "14:53:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585838.2528472, "ist": "14:53:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797585861.6989636, "ist": "14:54:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585867.4787927, "ist": "14:54:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797585880.733498, "ist": "14:54:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585886.5076447, "ist": "14:54:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797585898.8940039, "ist": "14:54:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585904.7544885, "ist": "14:55:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797585922.265295, "ist": "14:55:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797585928.1959245, "ist": "14:55:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
