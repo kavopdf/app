@@ -27752,3 +27752,4 @@
 {"t": 1797557183.0972633, "ist": "06:56:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797557189.9506748, "ist": "06:56:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797557822.7346003, "ist": "07:07:02", "ev": "beat", "d": "attempt 144: autohair rule refuted on LO (probe: LO floors auto line height at 50% of natural); testing pitchinline next"}
+{"t": 1797557834.3647997, "ist": "07:07:14", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
