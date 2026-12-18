@@ -1,4 +1,3 @@
-| 14 Dec 19:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (1/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> lead (1/? moved) |
