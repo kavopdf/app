@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 06:16 |
-| ended | still running |
-| how it ended | - |
+| ended | 06:22 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,10 +36,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-01 | 00_page_count | B | the images-only last sheet on 041122/Fillable/Prakashan: the anchor ca | 18:55 | 18:35 | running |  |
-| pageA-01 | page | A | which construct clears a refusal with no pixel cost | 20:17 | 20:02 | landed | FINDINGS/16DEC-PAGE-COUNT-SHORTLIST-NO-PIXEL-COST-agent.md |
 | gateB-01 | gate | B | adversarial audit of this run's three findings | 20:17 | 20:05 | landed | FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md |
-| 00_pA-04 | 00_page_count | A | where the surplus height of the 12-for-9 refusals comes from, per buck | 21:31 | 21:00 | running |  |
+| 00_pA-04 | 00_page_count | A | where the surplus height of the 12-for-9 refusals comes from, per buck | 21:31 | 21:00 | landed | FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md |
 | 00_pB-02 | 00_page_count | B | where the surplus height of the six single-sheet refusals comes from,  | 21:31 | 21:05 | running |  |
 | pageExplore-01 | page-count | Explore | read FIXER-BRIEF and the 16DEC arm findings and return which page-coun | 00:34 | 18:52 | running |  |
 | pageExplore-02 | page-count | Explore | explain 041122's 665-image sheet and the early break on page 3 from th | 00:37 | 19:09 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | Prin-01 | Printed-vs-emitted audit: AUTOPAGE auto= is pre-shave; 041122 pages 5-6 emitted 1674/1399 over |  |  | 17:26 |  | running |  |
 | pagegoogle-render-census-01 | page-count | google-render-census | Which documents does Google refuse, and where exactly does the render  | 00:44 | A per-document census with want/got and the extra page's own geometry | running |  |
 | lineindependent-replication-01 | lineRule | independent-replication | Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages  | 00:49 | Four page counts, or a refutation | running |  |
+| 00_pA-01 | 00_page_count | A | read-only census of the three 12-page forms: which untried general arm | 06:18 | 05:25 | running |  |
+| 00_pB-01 | 00_page_count | B | prove the measurement path: single-doc Google page count, single-doc e | 06:18 | 05:28 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:15` attempt 113 on 00_page_count -> reverted
-- `10:16` attempt 114 on 00_page_count -> reverted
-- `10:20` attempt 115 on 00_page_count -> reverted
-- `11:21` attempt 116 on 00_page_count -> reverted
 - `11:22` attempt 117 on 00_page_count -> reverted
 - `11:26` attempt 118 on 00_page_count -> reverted
 - `13:50` attempt 120 on 00_page_count -> reverted (0/7 moved)
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:37` attempt 138 on 00_page_count -> reverted
 - `03:44` attempt 139 on 00_page_count -> kept (1/244 moved)
 - `06:16` attempt 141 on 00_page_count -> reverted (1/244 moved)
+- `06:18` agent deployed: 00_page_count / A - read-only census of the three 12-page forms: which untried general arm, where in
+- `06:18` agent deployed: 00_page_count / B - prove the measurement path: single-doc Google page count, single-doc engine conv
+- `06:18` agent landed: 00_page_count / A -> FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md
+- `06:22` attempt 142 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
