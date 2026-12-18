@@ -102,3 +102,37 @@ did not build.
    a different reason.
 2. A Drive render of 041122 where the shape-layer sheet is whole at 11 pages — that would mean the
    split is caused by the flow above it, not by the anchors.
+
+---
+
+## 5. Arm C — the same bucket, scoped by a page-overflow model. REFUTED as a scope.
+
+`tools/p2w-bench/rowbucket-page.py`. The scope is the right idea (Arm B cannot land corpus-wide),
+so the question is whether a post-write pass can compute the scope itself: split the body at
+`w:br type="page"`, lay each declared page with the measured law, and lower atLeast rows only on a
+page whose laid height exceeds the sheet, only up to the computed excess.
+
+    dry run over the corpus      6 documents touched, 53 rows lowered
+    measured (rowbucketpage-18dec-relay, suffix sp1)
+      041122-Account_Opening_Form            12 -> 12
+      Account_Opening_Form_Fillable_filled   12 -> 12
+      59_landscape_mixed_portrait             2 ->  2
+      landscape-page-inside-portrait-document 3 ->  3
+      newsletter-3col-header-footer           1 ->  1
+      script-tamil-01                         1 ->  1
+
+The blast radius is what it should be and the page is not recovered: the model reads the 041122
+page as ~11 pt over, so it lowers 15 rows, and the page needs the ~59 pt the blanket arm spends on
+79 rows. **A re-derivation of the overflow under-reads it; the scope has to be the engine's own
+page-fit numbers** (`ctx.googleExtraTw` against `pageBudgetTw`, `DocxWriter` :2593, :2626, :2914),
+which is where this belongs and where it was not built.
+
+## 6. Where the three refusals stand after this run
+
+    document                                  source  HEAD  best measured   construct
+    041122-Account_Opening_Form                  9     12   11               bucket, blanket
+    Account_Opening_Form_Fillable_filled         9     12   11               bucket, blanket
+    Prakashan_Print_Fidelity_Handbook           10     11   11               -
+
+Two of the three are one page from a construct that is measured and one scoping decision away from
+landing. The third has no measured lever at all.
