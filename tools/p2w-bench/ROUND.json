@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797618437.2198994
   },
-  "fixer_doing": "stage A: probing 041122 in-cell empty paragraphs in Google",
-  "fixer_doing_since": 1797619117.595485,
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797619117.5954852,
-  "fixer_started": 1797619846.9493892,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
