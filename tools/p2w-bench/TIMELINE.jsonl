@@ -29509,3 +29509,10 @@
 {"t": 1797598825.2099156, "ist": "18:30:25", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797598859.132499, "ist": "18:30:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797598859.1651645, "ist": "18:30:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797598913.5221202, "ist": "18:31:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797598915.396488, "ist": "18:31:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797598915.4391747, "ist": "18:31:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797598919.2499676, "ist": "18:31:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797598925.2878559, "ist": "18:32:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797598925.3393943, "ist": "18:32:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797598929.1151118, "ist": "18:32:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
