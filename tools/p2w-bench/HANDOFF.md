@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:15` attempt 174 on 00_page_count -> kept (1/3 moved)
 - `18:17` attempt 175 on 00_page_count -> reverted (0/4 moved)
 - `18:23` agent deployed: 00_page_count / A - every page-count arm already tried, per document, with its measured before/after
 - `18:30` agent deployed: 00_page_count / B - the exact list, class split and gcheck command for the 24 documents the merge to
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:49` agent deployed: page-count / row-height-code - Why does Google lay each table row 0.4pt taller than LibreOffice, and what is th
 - `01:49` agent landed: pagestructure-census-01 /  -> FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md
 - `01:49` agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md
+- `02:11` attempt 23 on page-count:041122-Account_Opening_Form -> reverted
 
 ## Where the rest of the state lives
 

@@ -385,10 +385,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "08:17",
-   "text": "attempt 147 on 00_page_count -> reverted (0/244 moved)"
-  },
-  {
    "at": "08:19",
    "text": "agent deployed: 00_page_count / A - ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 D"
   },
@@ -623,6 +619,10 @@
   {
    "at": "01:49",
    "text": "agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md"
+  },
+  {
+   "at": "02:11",
+   "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"
   }
  ],
  "plan": "",

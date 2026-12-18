@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 00:55 → running IST · 54 min**
+**19 Dec 2026 · slot 00:55 → 01:50 IST · 55 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
 | Document-moves this run | **0** — 11 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -33,7 +33,7 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
 
 ## What was tried
 
@@ -52,6 +52,31 @@
 | 01:48 | **reverted** | None/None | arm K: arm I + arm G (cell before zeroed) - Google 12 -> 10, identical to arm I alone. The last page is neither the row height nor the cell before |
 
 ## Why nothing moved, in this run's own words
+
+> The three page-count refusals are not three defects. They are one: the engine writes text into a
+> table cell at a size and a measure the page never used, and Google lays the extra lines while the
+> row is `cantSplit` and `atLeast`, so the row grows and the table spills.
+>
+> Measured on 041122-Account_Opening_Form, Google's export of this build's own bytes: the FORM NO.60
+> table's rows 17-21 are declared 29.1 / 41.0 / 41.0 / 40.8 pt and laid 52 / 73 / 58 / 57 pt. The
+> growth is one cell per row - a 456 twip (22.8 pt) trailing column carrying a truncated copy of the
+> description at 1 pt, which Google lays as 8-9 lines of 2.7 pt each where the model charges 24 twips
+> (1.2 pt) a line. 92 such cells exist in the corpus and every one of them is in these two documents.
+> LibreOffice charges the same 1.2 pt and does not grow, which is why this is 9 sheets there and 12 in
+> Google: the LO leg cannot see this class at all.
+>
+> The arm that followed from that diagnosis - `w:noWrap` on every cell set below 2.5 pt - changed the
+> bytes and moved no page: 14 / 14 / 19 before and after, measured in Google on this pod's own build.
+> So the wrapping is not what charges the row; the cell's CONTENT is. The next form must ask why a
+> truncated copy of the description is written into a rule sliver at all, not how to stop it wrapping.
+>
+> And the control itself is in doubt: the store's numbers reproduce from the cache (12 / 12 / 11) while
+> a clean build of the same source renders 14 / 14 / 19 in Google. `cache-vs-build.py --all` reports
+> 187 of 244 cached .docx rebuilding to the cache and 57 not. Until the pipeline names which binary the
+> cache is, every page-count arm is judged against a document nobody can rebuild - which is the
+> mechanical reason this class has survived four runs.
+
+### The run before this one said
 
 > Nothing became clean, but the document moved, and it moved further than in any of the four
 > runs before this one.
@@ -86,9 +111,8 @@
 > No engine change is in hand, because the lattice rule touches 152 of 244 documents and the Google
 > leg for that cannot be measured in one slot. Landing it unmeasured is the failure mode OWNERSHIP
 > names first.
-
-### The run before this one said
-
+>
+>
 > Nothing moved because the mechanism was in the wrong population, and this run's job was to
 > find out which one.
 >
@@ -168,14 +192,16 @@
 > Accounts share 9% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 27% of their significant words - a different account (the cut is 50%).
 
-Accounts share 27% of their significant words - a different account (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 10.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 10.8 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -193,12 +219,12 @@ Accounts share 27% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 54 min |
+| Slot window | 00:55 → 01:50 · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 47 |
 | Longest silence | **21.9 min** — from 00:55:45, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **50 min of 54 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **50 min of 55 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -207,11 +233,11 @@ Accounts share 27% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **8 min** | `####` |
+| fix - diagnose and change the engine | **8 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **39 min** | `################` |
 | other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `found corpus cache built by stale classes, not the tree engine - force rebuilding`
 - `probing whether Google charges per anchored shape (2653 shapes ~ 2.6 sheets)`
@@ -236,3 +262,23 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## This run (relay 19 Dec, 01:15 -> 01:45 IST)
+
+**Stage A, and it stayed Stage A. Nothing on the corpus moved; one thing in the pipeline did.**
+
+* **Landed** (`d25b0dd18`): `build-engine.sh` judged staleness by mtime, and a fresh clone stamps every
+  source with its checkout time - so on a warm pod the previous run's arm classes read newer than
+  HEAD's sources, the compile was skipped, and the corpus was converted by the arm's binary under this
+  tree's stamp. It now fingerprints the engine sources by content (`out/.engine-src.fp`);
+  `corpus-convert.ensure_engine_built()` asks it instead of keeping a second mtime copy of the question.
+  Verified: first call compiles, second skips, a content edit compiles, the revert compiles, a bare
+  `touch` correctly skips.
+* **Refuted and reverted**: `w:noWrap` on the 92 table cells set below 2.5 pt (all of them in the two
+  Account forms). The FORM NO.60 rows grow in Google for the reason the diagnosis says, but the
+  construct moves no page - 14 / 14 / 19 before and after, `gpage.py` suffix `anw1`. Engine at HEAD.
+* **The control is in doubt**: the store's numbers reproduce from the cache (12 / 12 / 11 on this
+  build's own released bytes), while a clean build of the same source renders 14 / 14 / 19 in Google.
+  `cache-vs-build.py --all`: 187 of 244 rebuild to the cache, 57 do not. Written up in
+  `FINDINGS/19DEC-THE-CACHE-IS-CONVERTED-BY-A-CLASS-FILES-WE-CANNOT-NAME-19DEC-relay.md`, with what is
+  NOT established: which of the two the app ships, and therefore whether the clean count describes the tree.

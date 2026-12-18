@@ -1622,3 +1622,4 @@
 {"_list": "agents", "_entry": {"id": "00_pA-01", "class": "00_page_count", "angle": "A", "question": "read-only census of the three 12-page forms: which untried general arm, where in DocxWriter, and every refuted arm with its killing measurement", "expected": "05:25", "deployed": "06:18", "status": "running", "finding": "", "deployed_at": "2026-12-18T06:18"}}
 {"_list": "notes", "_entry": {"at": "07:30", "text": "agent landed: eq-matrix-05 / A -> FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md"}}
 {"_list": "notes", "_entry": {"at": "07:32", "text": "attempt 146 on 00_page_count -> reverted (0/4 moved)"}}
+{"_list": "notes", "_entry": {"at": "08:17", "text": "attempt 147 on 00_page_count -> reverted (0/244 moved)"}}
