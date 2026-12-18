@@ -1,8 +1,9 @@
 {
  "agents": [
-  "pagegeneral-purpose-01"
+  "pagegeneral-purpose-01",
+  "pagegeneral-purpose-02"
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "page-count:eq-matrix-05",
  "counted": [
   [

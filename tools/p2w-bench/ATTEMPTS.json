@@ -3513,7 +3513,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 10,
+  "attempts": 11,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3585,6 +3585,18 @@
     "outcome": "reverted",
     "reason": "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal clear",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 12:18",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "second agent: five scope tests over all 244 docx. The spacer/emptiness property is INVERTED (eq-matrix-05 has 2 empty top-level paragraphs of 25, 300_prescription_rx has 3 of 16) and every threshold t",
+    "total": 244
    }
   ],
   "kept": false,
@@ -3597,13 +3609,15 @@
   "outcomes": [
    "reverted",
    "lead",
+   "reverted",
    "reverted"
   ],
-  "reason": "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal cleared, one created, so not landed. 161 of 244 docx changed; 0 documents lose a text token across all word parts (the 14-document 'loss' was this run's own probe reading only document.xml; the footer moves to word/footer1.xml).",
+  "reason": "second agent: five scope tests over all 244 docx. The spacer/emptiness property is INVERTED (eq-matrix-05 has 2 empty top-level paragraphs of 25, 300_prescription_rx has 3 of 16) and every threshold that fires on eq-matrix-05 also fires on Prakashan (T=0.7752 > eq's 0.6908), which auto takes 13->19. No document property separates them, so the auto construct cannot be scoped. Also corrects this run's brief: eq-matrix-05 is not spacer-dominated, it has 20 of 25 paragraphs carrying flowed text and a hairline line box.",
   "reasons": [
    "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
    "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack.",
-   "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal cleared, one created, so not landed. 161 of 244 docx changed; 0 documents lose a text token across all word parts (the 14-document 'loss' was this run's own probe reading only document.xml; the footer moves to word/footer1.xml)."
+   "lineRule=auto (+autoScope=single) clears eq-matrix-05 2->1 but lays 300_prescription_rx on 2 pages for a 1-page source, where HEAD renders it at 1 and its store record is status ok - one refusal cleared, one created, so not landed. 161 of 244 docx changed; 0 documents lose a text token across all word parts (the 14-document 'loss' was this run's own probe reading only document.xml; the footer moves to word/footer1.xml).",
+   "second agent: five scope tests over all 244 docx. The spacer/emptiness property is INVERTED (eq-matrix-05 has 2 empty top-level paragraphs of 25, 300_prescription_rx has 3 of 16) and every threshold that fires on eq-matrix-05 also fires on Prakashan (T=0.7752 > eq's 0.6908), which auto takes 13->19. No document property separates them, so the auto construct cannot be scoped. Also corrects this run's brief: eq-matrix-05 is not spacer-dominated, it has 20 of 25 paragraphs carrying flowed text and a hairline line box."
   ],
   "reset_at": "2026-12-15T17:14Z",
   "skipped_at": "13 Dec 19:35",
