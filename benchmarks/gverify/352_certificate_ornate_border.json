@@ -2,7 +2,7 @@
  "name": "352_certificate_ornate_border",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:12",
+ "at": "2026-12-18T08:59:22",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -13,8 +13,8 @@
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 3.3,
-  "worst_dy": 10.2,
+  "med_dy": 2.0,
+  "worst_dy": 8.9,
   "med_dx": -0.0,
   "bad_pages": [
    0
@@ -24,54 +24,42 @@
    {
     "page": 1,
     "runs": 12,
-    "n_out": 6,
+    "n_out": 4,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 10.19,
-    "worst_over_tolerance": 4.48
+    "worst_pt": 8.89,
+    "worst_over_tolerance": 3.91
    }
   ],
-  "n_out": 6,
+  "n_out": 4,
   "out_runs": [
    {
-    "abs_pt": 10.19,
-    "dy": 10.19,
+    "abs_pt": 8.89,
+    "dy": 8.89,
     "size": 6.5,
     "text": "Certificate no. MIT/APWA/2024/04471"
    },
    {
-    "abs_pt": 8.35,
-    "dy": 8.35,
+    "abs_pt": 7.06,
+    "dy": 7.06,
     "size": 8.0,
     "text": "Dr. S. Iyer, Director"
    },
    {
-    "abs_pt": 8.35,
-    "dy": 8.35,
+    "abs_pt": 7.06,
+    "dy": 7.06,
     "size": 8.0,
     "text": "Prof. A. Bose, Programme Head"
    },
    {
-    "abs_pt": 4.86,
-    "dy": 4.86,
+    "abs_pt": 3.57,
+    "dy": 3.57,
     "size": 8.5,
     "text": "Awarded at Bengaluru on this 18th day of"
-   },
-   {
-    "abs_pt": 4.05,
-    "dy": 4.05,
-    "size": 10.0,
-    "text": "assessment."
-   },
-   {
-    "abs_pt": 3.55,
-    "dy": 3.55,
-    "size": 10.0,
-    "text": "conducted from 08 January 2024 to 15 Mar"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a5f118bfd56c31b1f56cb97b238a929cbb1eb1662e0ef6332fe268b806e2d286"
+ "docxml": "9b810f88f79facdffcf08d0b7dd95aa424ff8f31fceb306d7fd4e7d248a95ccc",
+ "engine": "1961659919132442",
+ "checks": "410325-1797584165"
 }
