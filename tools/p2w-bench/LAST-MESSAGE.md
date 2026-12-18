@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 17:02 → running IST · 20 min**
+**18 Dec 2026 · slot 17:02 → running IST · 23 min**
 
 
 ## Stage A — the two numbers that decide it
@@ -34,7 +34,7 @@ reading exactly. Then measured properly:
     no-spacer  1 page    matched 31 of 75 source lines   mean|dy| 259.76 pt   median 261.78
 
 So the spacers hold the tables **63 pt closer** to where the page drew them, and the arm buys its
-page with ink. **Attempt 171** on `00_page_count`, `reverted`, 0 of 4 moved.
+page with ink. **Attempt 171** on `00_page_count`, `reverted`, 0 of 4 moved. Two further arms on the same document, both built from the tree's own `.docx` and both refuted by the same instrument (attempts 172, 173): folding every sub-floor `w:line` up to 240 with `w:before` reduced by the same twips is still 2 pages and **318.02 pt** mean|dy|; taking the two spacers' phantom line down to a hairline is still 2 pages and **286.81 pt**. The declaration is not the lever, because Google is not reading it.
 
 **3. The instrument gap that let that go unmeasured, closed.** A `gverify` record is only written for
 a build whose `word/document.xml` hash the tree emits — `gcheck.py` refuses anything else
@@ -60,17 +60,18 @@ is the same test **across consecutive `Para` objects**, where the grouping is de
 That arm needs an engine build, a full corpus conversion, a full-corpus measurement, and then both
 `gcheck.py` and `gdisp.py` — a page taken with ink is not a fix, and this run is the evidence.
 
-**How long this run took.** Claimed 17:02, this report written 18:45 IST — **1h 43m**. The header
-above reads "15 min" because `round.py` restamps the start when a run inherits a dead record; that is
+**How long this run took.** Claimed 17:02, this report written 19:05 IST — **2h 03m**. The header
+above reads a quarter of that because `round.py` restamps the start when a run inherits a dead record; that is
 `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open, and it is why the
 header is quoted from `report.py` rather than written by hand.
 
 ## Why nothing moved — in this run's own words
 
-Both things this run could have landed, it measured first, and one of them was already in the tree as
-a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
-tool that produces one. A page-count arm judged on page count alone would have landed the spacer
-change today and moved every line of that document 63 pt further from where the page drew it.
+Three arms, three refusals, and each one was already in the tree as a finding or a hunch that could
+not be scored. What is new is that each refusal now carries a displacement number and the pipeline has
+a tool that produces one — a page-count arm judged on page count alone would have landed the spacer
+change today and moved every line of that document 63 pt further from where the page drew it. The
+engine was not touched, and the count is still 4.
 
 **The four refusals, in one table, each with a displacement number** — all four re-rendered through
 Drive this run on the tree's own bytes, exports kept:
@@ -108,8 +109,8 @@ not split, not a line-box deficit, and it is where the next run should go.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (264 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 235 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 240 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (264 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries explA-01, explB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -126,6 +127,8 @@ not split, not a line-box deficit, and it is where the next run should go.
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:16 | **reverted** | 0/4 | v5 reproduced on the tree bytes through Drive: dropping the two table-spacer paragraphs (1469+631 and 590+254 tw) takes eq-matrix-05 from 2 pages to 1, but matched-line displacement against the source |
+| 17:25 | **reverted** | 0/4 | FOLD EVERY SUB-FLOOR w:line INTO w:before (line<240 -> 240, before reduced by the same twips, so before+line is invariant for a reader that honours exact; 121 declarations changed). Built from the tre |
+| 17:25 | **reverted** | 0/4 | THE TWO TABLE SPACERS' PHANTOM LINE HEIGHT (w:line 631 and 254 -> 1, w:before untouched), on the tree's eq-matrix-05.docx. Still 2 pages; last-page ink bottom 183.3 -> 125.7 pt, so it recovers about 5 |
 
 ## Why nothing moved, in this run's own words
 
@@ -137,6 +140,22 @@ not split, not a line-box deficit, and it is where the next run should go.
 > a finding that refused it. What is new is that the refusal now has a number and the pipeline has a
 > tool that produces one. A page-count arm judged on page count alone would have landed the spacer
 > change today and moved every line of that document 63 pt further from where the page drew it.
+>
+> **The four refusals, in one table, each with a displacement number** — all four re-rendered through
+> Drive this run on the tree's own bytes, exports kept:
+>
+> | document | source | render | matched | missing | mean\|dy\| | median | on-extra-page |
+> |:--|--:|--:|--:|--:|--:|--:|--:|
+> | eq-matrix-05 | 1 page | 2 | 31 of 75 | 44 | 196.33 pt | 160.44 | 16 |
+> | 041122-Account_Opening_Form | 9 | 12 | 920 of 1255 | 335 | 146.54 pt | 114.01 | 109 |
+> | Account_Opening_Form_Fillable_filled | 9 | 12 | 922 of 1269 | 347 | 139.90 pt | 101.61 | 109 |
+> | Prakashan_Print_Fidelity_Handbook | 10 | 11 | 509 of 834 | 325 | 85.84 pt | 31.19 | 47 |
+>
+> Any arm on these must beat that `mean|dy|` and must not raise `missing`. **Prakashan is the closest
+> and the most informative:** its per-page ink bottoms in the render are 693.5, 269.4, 308.6, 499.8,
+> 774.8, 172.1, 832.7, 817.3, 101.8, 692.2, 835.0 against a source that fills every page to 828.2 —
+> **2 597 pt of dead space across the document** for one page of overflow. That is a block that will
+> not split, not a line-box deficit, and it is where the next run should go.
 
 ## The txt
 
@@ -151,18 +170,21 @@ not split, not a line-box deficit, and it is where the next run should go.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `explA-01` | diagnose why Google paginates the four refused docum | 17:23 | - | - |
+| `explB-01` | synthesise the whole page-count history: 43 distinct | 17:23 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 20 min |
+| Slot window | 17:02 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 19 |
+| Tool beats | 41 |
 | Longest silence | **8.9 min** — from 17:03:16, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 15 = 57%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **14 min of 22 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -170,10 +192,10 @@ not split, not a line-box deficit, and it is where the next run should go.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
-| other - not attributed to a tool | **2 min** | `####` |
+| other - not attributed to a tool | **2 min** | `###` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
@@ -192,7 +214,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 200 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A, AND THE NUMBER IS STILL 4 (Google 4 refused / LibreOffice 0, all 244 current on 4c4ab5349244b4f2). TWO ARMS WERE MEASURED THROUGH DRIVE THIS RUN AND BOTH ARE WORSE - DO NOT REBUILD THEM: hRule=exact on the ruled/recut rows gives 14/14/19/2, and removing w:cantSplit from the same rows gives 14/14/19/2, against a base of 12/12/11/2 (attempts 168, 169). The exact numbers reproduce attempt 148, which already ran that family at 08:22 today. The 1.158 em Google line floor was confirmed a fourth time on seven purpose-built documents (70 paragraphs declared at 0.65 pt still take 2 pages; 57 take 1, 58 take 2; at 20 pt, 32 already overflow) - it is a CONFIRMATION of FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-... and not a discovery. WHAT IS ACTUALLY LEFT, read from the record: eq-matrix-05 has seven measured clearing arms and every one either creates a new refusal or costs the pixel leg (lineRule=auto puts 300_prescription_rx on 2 pages; autoBox=advance takes the corpus 4 -> 20 refused; the 240pt w:before shave costs eq-matrix share5 23.67 -> 38.79) - so its page count is KNOWN and the blocker is the new refusal, not the count. The same-baseline fragment merge is NOT the next lever: it clears eq-matrix 2->1 four times and has been refused four times (12 Dec 4 LO regressions; 13 Dec LO share5 25.48->42.20; 18 Dec 29 documents failing more of Google's 42 checks; 16 Dec spec only). The open question is the CHARGE MODEL, not the constant: attempt 148 replaced GOOGLE_LINE_EM 1.18 with the measured 1.158 and made all three forms worse. Full numbers and every source: FINDINGS/18DEC-GOOGLES-LINE-FLOOR-IS-1.16x-THE-FONT-AND-TWO-ROW-ARMS-ARE-WORSE-18DEC-relay.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 202 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A, AND THE NUMBER IS STILL 4 (Google 4 refused / LibreOffice 0, all 244 current on 4c4ab5349244b4f2). TWO ARMS WERE MEASURED THROUGH DRIVE THIS RUN AND BOTH ARE WORSE - DO NOT REBUILD THEM: hRule=exact on the ruled/recut rows gives 14/14/19/2, and removing w:cantSplit from the same rows gives 14/14/19/2, against a base of 12/12/11/2 (attempts 168, 169). The exact numbers reproduce attempt 148, which already ran that family at 08:22 today. The 1.158 em Google line floor was confirmed a fourth time on seven purpose-built documents (70 paragraphs declared at 0.65 pt still take 2 pages; 57 take 1, 58 take 2; at 20 pt, 32 already overflow) - it is a CONFIRMATION of FINDINGS/18DEC-GOOGLES-LINE-BOX-IS-1-158-EM-MEASURED-... and not a discovery. WHAT IS ACTUALLY LEFT, read from the record: eq-matrix-05 has seven measured clearing arms and every one either creates a new refusal or costs the pixel leg (lineRule=auto puts 300_prescription_rx on 2 pages; autoBox=advance takes the corpus 4 -> 20 refused; the 240pt w:before shave costs eq-matrix share5 23.67 -> 38.79) - so its page count is KNOWN and the blocker is the new refusal, not the count. The same-baseline fragment merge is NOT the next lever: it clears eq-matrix 2->1 four times and has been refused four times (12 Dec 4 LO regressions; 13 Dec LO share5 25.48->42.20; 18 Dec 29 documents failing more of Google's 42 checks; 16 Dec spec only). The open question is the CHARGE MODEL, not the constant: attempt 148 replaced GOOGLE_LINE_EM 1.18 with the measured 1.158 and made all three forms worse. Full numbers and every source: FINDINGS/18DEC-GOOGLES-LINE-FLOOR-IS-1.16x-THE-FONT-AND-TWO-ROW-ARMS-ARE-WORSE-18DEC-relay.md
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
