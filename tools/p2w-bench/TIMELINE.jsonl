@@ -28096,3 +28096,4 @@
 {"t": 1797566516.1862469, "ist": "09:31:56", "ev": "beat", "d": "p2w.py: scoring purchase-order (12 in this pass)"}
 {"t": 1797566522.4004493, "ist": "09:32:02", "ev": "beat", "d": "p2w.py: scoring report-2col-table-spanning-b (2 in this pass)"}
 {"t": 1797566529.7211318, "ist": "09:32:09", "ev": "beat", "d": "p2w.py: scoring salary-slip-factory-wages (4 in this pass)"}
+{"t": 1797566536.63926, "ist": "09:32:16", "ev": "beat", "d": "p2w.py: scoring scan-form-shadow-06 (6 in this pass)"}
