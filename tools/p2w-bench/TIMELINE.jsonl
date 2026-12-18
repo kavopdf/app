@@ -28154,3 +28154,4 @@
 {"t": 1797567159.5172713, "ist": "09:42:39", "ev": "beat", "d": "p2w.py: scoring 380_runbook_terminal_output (12 in this pass)"}
 {"t": 1797567175.0839155, "ist": "09:42:55", "ev": "beat", "d": "p2w.py: scoring 383_api_docs_page (2 in this pass)"}
 {"t": 1797567178.9608095, "ist": "09:42:58", "ev": "beat", "d": "p2w.py: scoring 390_wide_data_appendix (4 in this pass)"}
+{"t": 1797567182.717729, "ist": "09:43:02", "ev": "beat", "d": "p2w.py: scoring 393_spectrum_peak_table (6 in this pass)"}
