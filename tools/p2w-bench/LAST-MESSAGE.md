@@ -1,104 +1,165 @@
-# 18 Dec 2026 — fixer run, slot 10:01 -> running IST
+# P2W Fixer - Run Report
 
-## Stage
+**18 Dec 2026 · slot 11:14 → running IST · 33 min**
 
-**STAGE A** — the two numbers that decide it:
 
-| gate | refused (page count) |
+## Which stage, and the two numbers that decide it
+
+**STAGE A**, still the only work: `gverify.py --report` at the end of this run reads
+
+    244 verified | 13 pass every check offered | 227 fail at least one | 4 refused (page count)
+    refused (page count), both gates: google 4 of 244, libreoffice 0 of 244
+
+so **Google refused 4, LibreOffice refused 0**, and both legs are current on the engine in the tree
+(`d68eac4fcd2fedff`): 244 of 244 rows on Google, 244 of 244 on LibreOffice. The four are
+`041122-Account_Opening_Form` (12 for 9), `Account_Opening_Form_Fillable_filled` (12 for 9),
+`Prakashan_Print_Fidelity_Handbook` (12 for 10) and `eq-matrix-05` (2 for 1).
+
+**Clean counts, both renderers, side by side: Google 13 pass every check, LibreOffice 68** of the
+240 documents the matrix pairs. Google is the number that matters and it did not move.
+
+**The slot.** The :50 run claimed at 05:21:31 UTC and beat for the last time at 05:28:04, then went
+silent - no beat, no commit, for 46 minutes. I polled its beacon seven times between 05:45 and 06:14
+UTC and the beat never moved, so at 06:14 I released it with `--release-dead-fixer`, put the reason
+and what would overturn it in `BLOCKERS.md`, and claimed at 11:44 IST. If that sandbox ever produces
+a beat or a commit after 05:28:04 UTC this release was wrong and the next run must say so.
+
+## Clean count
+
+| | |
 |---|---:|
-| **Google (primary)** | **4 of 244** |
-| **LibreOffice (secondary)** | **0 of 244** |
+| **Documents clean in Google** | **13** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **0** documents - one class fix finishes each outright |
+| 2 checks from clean | 0 documents |
+| 3 or more | 5 documents |
 
-Google > 0, so `[page-count]` was the only legal row (`classpick.py`: `suggest : 00_page_count`). No
-pending row and no new class was touched.
+## Progress
 
-## Clean count, both renderers, side by side
+| Check-instances passing | **9662** of 10456 (92.4%) on 240 documents |
+| Check-instances still failing | **794** |
+| Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 7.3 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **41** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
+| Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **13** of the **240** re-measured on this engine - **0** of the 240 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **4** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-| | Google Docs | LibreOffice |
-|---|---:|---:|
-| pass every check offered | **13** clean (240 scored) | **68** clean (240 scored) |
-| refused (page count) | **4** of 244 | **0** of 244 |
+## Patches in hand, and which landed
 
-Google first, as it is the renderer that decides. The four: `041122-Account_Opening_Form` 12 vs 9,
-`Account_Opening_Form_Fillable_filled` 12 vs 9, `Prakashan_Print_Fidelity_Handbook` 12 vs 10,
-`eq-matrix-05` 2 vs 1.
+**None, and nothing landed.** No engine change, no build, no commit that moves a document, and
+**0 attempts** in `ATTEMPTS.json`. I did not land an unmeasured engine change in the last half hour
+of a slot: the register in `DO-NOT-REBUILD-REGISTER-16DEC-agent.md` is explicit that "a page count
+that did not move is not evidence the pixel leg is safe", and a full-corpus pixel leg does not fit in
+what was left. **Rows closed: 0.**
 
-## Patches in hand
+## What this run measured instead - three questions, two of them answered "do not build"
 
-**None. Nothing landed, and I am saying so plainly rather than dressing it up.** I built nine arms;
-all seven were refuted by measurement before they could become a patch, and a refuted arm is not a
-patch.
+Every number below came from a command run in this slot.
 
-## Attempts — nine, all on `00_page_count`, every one measured through Drive
+1. **The carrier route for ruled-table cells - the 18 Dec finding's own item 1 - has ZERO
+   instances.** `anchorShape` routes a box into `ctx.shapeCarrier` only when `ctx.inColumn` is true,
+   a columnPage cell, and not for a ruled table's cell. I walked the four refused `.docx` the tree's
+   engine emitted and counted `<w:drawing>` inside `<w:tc>`: **0 of 2653** (`041122`), **0 of 2656**
+   (the filled twin), **0 of 502** (`Prakashan`), **0 of 36** (`eq-matrix-05`). `table()` writes its
+   cells from `Table.CellPara` text only, so a ruled table never carries a box at all - the arm
+   would change not one byte of any of the four documents.
+2. **`eq-matrix-05`'s 36 boxes are not off the sheet and not inline, so its second page is flow.**
+   All 36 are `wp:anchor`, `relativeFrom="page"`, 0.4-12.5 pt tall, at y 191.9-483.7 pt on an 842 pt
+   sheet. That matches the recorded ledger (75 twips over the 16836 budget), and it means the 1200 tw
+   (60 pt) shave already measured cannot reach a 75 pt deficit - a dose cannot pay a deficit the
+   model does not contain.
+3. **The "duplicate cell" is one column, and a naive duplicate rule would delete 58 date fields.**
+   On `041122`, 65 adjacent cells repeat their left neighbour: **58 are single characters** (`D`,
+   `M`, `Y` in the form's date boxes) and 7 are long (73-1329 characters) - all seven in the same
+   **456 tw (22.8 pt)** column, each duplicating a **10636 tw** neighbour. The source PDF's page 7
+   has no text column at that x (540 words; the rightmost is the page number at x 584.1). The engine
+   already documents that exact cell (`DocxWriter.java` ~10290) and pays it by compressing its
+   paragraph gaps. Its whole value was measured at **84 pt on a page that is 209 pt over**, so it
+   clears no page count: it is a fidelity fix, not a Stage A fix.
 
-| # | arm | document | before → after | verdict |
-|---|---|---|---:|---|
-| 1 | `behindDoc=1` → `0` on 36 anchors | eq-matrix-05 | 2 → 2 | refuted |
-| 2 | drop `wrap="none"` from `wps:bodyPr` | eq-matrix-05 | 2 → 2 | refuted |
-| 3 | 1 and 2 together | eq-matrix-05 | 2 → 2 | refuted |
-| 4 | widen text-box extent to 1800000 EMU | eq-matrix-05 | 2 → 2 | refuted |
-| 5 | widen text-box extent to 3600000 EMU | eq-matrix-05 | 2 → 2 | refuted |
-| 6 | fold `before` into `line` only where `line < 1.2 × sz` (404 paragraphs) | 041122 | 12 → 12 | refuted |
-| 7 | `-Dp2w.autoreserve=1200` (the arm the 00:56 run handed forward) | all four | 12/12/12/2 → **14/14/19/2** | **worse — dead** |
-| 8 | drop all 88 `w:cantSplit` from the identity table | 041122 | 12 → 12 | refuted |
-| 9 | delete the trailing carrier paragraph (15 shapes) outright | 041122 | 12 → 12 | refuted |
-
-Attempt 7 is the run's one hard result. The previous run cleared `itr` with a reserve raise and left
-"measure the 47 changed documents" as the next task. Measured on the four remaining refusals, the same
-raise takes three of them **further** from the source (12→14, 12→14, 12→19). That task is now closed:
-do not land `autoreserve=1200`, and do not spend a run on its 47-document set.
-
-Attempts were recorded with `skip.py --attempt 00_page_count` (9 calls; the row now reads 162
-attempts).
-
-## Four numbers in the record were wrong, and are corrected in place
-
-1. **`14/14/19` is not a bad instrument.** The 00:56 run withdrew `GOOGLEDRIVE_UPLOAD_FROM_URL` on the
-   strength of those numbers. They are the `autoreserve=1200` build's own render, measured this run
-   through the *documented* route. `probe-docx.sh` is built on that route, so the withdrawal would
-   have retired a working tool. Corrected in `FINDINGS/PAGE-COUNT-THE-RESERVE-CLEARS-ITR-…-18DEC-fixer.md`.
-2. **The third surplus page of `041122` is not the trailing carrier.** The 17 Dec finding says it is; deleting that paragraph outright leaves the render at 12 pages, with page 12's 15 images gone, so the page survived without them. All 88 `cantSplit` flags can also be removed with no change at all. The reflow starts on page 1 — Google's page 3 carries 99 words against a full source page — so the growth is distributed over the dense form, not localised.
-3. **`041122` holds 189 text boxes, not 2653.** 2653 is its anchor count; 2402 of those are plain
-   `custGeom` rule rectangles that carry no text and so cannot be reflowed.
-4. **`eq-matrix-05` has four carrier paragraphs, not 35.** The 35 came from `body.iter(w:p)`, which
-   walks into `wps:txbx/w:txbxContent` and counts paragraphs inside the text boxes as flow.
+Written up in
+`FINDINGS/18DEC-THE-CARRIER-ROUTE-HAS-NO-INSTANCE-AND-THE-DUPLICATE-RULE-WOULD-EAT-DATE-FIELDS-18DEC-relay.md`.
 
 ## What remains
 
-Still STAGE A: the same four Google refusals, LO still 0. The next arm is named in the finding with its numbers — `Prakashan`'s two stacked 2-column tables merged into the one 4-column row the source has (+122 pt), which is a writer defect that pays in both renderers rather than a Google-charge tuning. `041122` is NOT a single-construct fix: its growth is distributed across pages 1-8.
+* **Stage A: 4 Google refusals, 0 LibreOffice.** The cheapest clear on record is `eq-matrix-05` by
+  `-Dp2w.lineRule=auto` (Google 1 page, LibreOffice 1, measured twice on 17 Dec); landing it costs one
+  full-corpus Google measurement, hours of Drive calls, plus the pixel leg.
+* The two 12-page forms are one defect, and the instruction the last run left for them does not
+  survive its own tool. `pgcensus.py` reads 3778 / 1365 / 877 / 2645 / 5248 / 3150 pt on pages 1-3 and
+  7-9 of an 842 pt sheet, and the last run read that as "the writer never charged those blocks against
+  a sheet". The per-block listing says otherwise: page 8's 5248 pt is **one `w:tbl` of 33 rows whose
+  `w:trHeight` values sum to 103099 tw**, charged whole to the page its page-break carrier sits above.
+  The nine pages sum to **20418 pt** while LibreOffice lays the document in 9 sheets (7578 pt of
+  paper) and Google in 12 (10104 pt), so a per-page total 2.0-2.7x the paper both renderers use
+  cannot be read as "this page declares more than one sheet". Reconcile one page against a renderer's
+  laid height before building on the census. Stripping all 2653 anchors is already measured to be
+  worth exactly one of the three surplus sheets, and that measurement stands.
+* 151 pending rows wait behind Stage A and are not touched while either refusal count is above zero.
 
+## How long this run took
+
+Sandbox started 11:14 IST, slot claimed 11:44 IST, report written 11:49 IST: **34 minutes**, of
+which the first 30 went to proving the :50 run dead rather than taking a slot that was still
+beating. That is short and it is the true number - `report.py`'s header above computes it from
+`RUN.json`'s own timestamps, and I first wrote 1 h 39 m into this section by reading a clock instead
+of the file; the validator's duration check is what caught it. `round.py` had restamped
+`started_ts` to the claim, so this run set it back to its own start (11:14) and left the reason in
+`RUN.json.window_note`.
+
+## The txt
+
+| | |
+|:--|:--|
+| Measured | **2026-12-18 04:30** - 7.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Scored | **244** of 244 |
+| Clean - every applicable check passes | **233** (95.5%) |
+| Failing at least one check | **11** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 6 documents |
+
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:01 → running · 22 min |
+| Slot window | 11:14 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **15.4 min** — from 10:01:28, after `pending.py: reading the pending gate` |
+| Tool beats | 33 |
+| Longest silence | **17.4 min** — from 11:27:22, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 22 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **26 min of 28 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#####################` |
+## Best results this round
 
-## TXT
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 
-| | |
-|:--|:--|
-| Measured | **2026-12-18 04:30** |
-| Scored | **244** of 244 |
-| Clean - every applicable check passes | **233** (95.5%) |
-| Failing at least one check | **11** |
-| Most common failure | `t01_word_accuracy` - 6 documents |
-
-## Duration
-
-Slot claimed **10:01 IST**; this report written at **11:35 IST** — **94 minutes**. `report.py` prints
-"18 min" because `round.py` restamped the run start when the merge brought origin's `ROUND.json` in;
-that is the open run-window finding from 11 Dec, not this run's real length.

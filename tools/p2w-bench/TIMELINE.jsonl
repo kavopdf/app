@@ -28481,3 +28481,13 @@
 {"t": 1797574494.3295105, "ist": "11:44:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797574494.350882, "ist": "11:44:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797574498.0087512, "ist": "11:44:58", "ev": "beat", "d": "relay: slot taken from dead :50 claim; Stage A on the 4 Google page-count refusals"}
+{"t": 1797574672.461406, "ist": "11:47:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797574678.1971478, "ist": "11:47:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797574682.7356093, "ist": "11:48:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797574688.6055539, "ist": "11:48:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797574721.5736642, "ist": "11:48:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797574727.3279932, "ist": "11:48:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797574737.8458662, "ist": "11:48:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797574743.7877693, "ist": "11:49:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797574777.5674634, "ist": "11:49:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797574783.3378425, "ist": "11:49:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

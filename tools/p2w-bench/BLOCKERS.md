@@ -6734,3 +6734,15 @@ Both hosts answer 200 from this pod. **The rule this leaves behind: a claim that
 be taken must name the call that failed and its error.** "No JVM" without `curl api.adoptium.net`
 having been tried is a guess, and this one was repeated in two reports and in HEALTH-BRIEF's table
 before it was tested. What would overturn it: a pod where those three commands fail, with the error.
+
+## 18 Dec 06:15 UTC (:10 relay) — DEAD :50 CLAIM RELEASED
+
+The :50 run claimed the fixer slot at 05:21:31 UTC (`8eb9fc4bd`), beat on the beacon at 05:23:48,
+05:23:59 and 05:28:04 ("corpus built (244/244 on d68eac4fcd2fedff); Stage A: google 4 refused, lo 0
+refused"), and then stopped: no beacon beat for 46 minutes and no commit of any kind after the claim.
+The beacon was polled six times between 05:45 and 06:14 UTC (05:49, 05:52, 05:57, 06:01, 06:06,
+06:11, 06:14) and its last beat never moved. 46 min > CLAIM_STALE_MIN["fixer"] = 45, so the claim is
+dead by the pipeline's own rule and the relay released it with `--release-dead-fixer`.
+
+What would overturn this: a beacon beat or a commit from that sandbox after 05:28:04 UTC. If one
+appears, this release was wrong and the next run must say so.
