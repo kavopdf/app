@@ -6899,3 +6899,68 @@ into a live claim, not a dead one. Nothing was released and nothing was reopened
 `classifier_last_beat` 10.16 h old, while the matrix row is done and the classify row is superseded —
 both stages have no unit left to produce, so neither stale beacon is stopping the pipeline. They are
 also the two crons this run cannot inspect, because it has no cron tool.
+
+## 19 Dec 03:07 IST watchdog — a dead fixer claim, an honest refusal, and why the class is not parked
+
+**Stopped: the fixer slot.** Claimed at 02:00 IST (commit fc58d140a). Last beat 02:29 IST (e648b972e,
+and it is the newest beat on refs/heads/beacon-fixer too, so the beacon branch carries nothing newer).
+The run's own report commit 67accefc0 is the tip of main. ROUND.json on origin still carries
+fixer_started 02:00, fixer_last_beat 02:29, fixer_doing "report", agents empty; RUN.json carries
+ended_ts null and attempts 0. No beat for over half an hour, and the report is the step before the
+release in FIXER-BRIEF's handoff order — a run that committed its report and stopped at the last step.
+
+**What was tried.** `python3 tools/p2w-bench/round.py --release-fixer --force` printed:
+
+    refused: 0 agent(s) with --force, and no unresolved blocker from today.
+
+Read round.py:1628: with fewer than two agents a force release needs a table row in this file that
+carries today's date, is not resolved, and contains one of a fixed set of phrases — broken build, drive
+blocked, no findings, empty list, cannot reach drive. A dead claim is none of those, and writing one of
+them to unlock the tool would be a false blocker. Not done.
+
+**What I decided.** Nothing released, and the slot is not abandoned. round.py's own fixer stale window
+(CLAIM_STALE_MIN) expires this claim at 03:14 IST — last beat 02:29 plus the window — and the next
+fixer claim closes the dead record itself; RUN-HISTORY already carries records closed "found dead, no
+beat" and "last heartbeat" by exactly that path. The :10 relay at 03:10 will read the slot as still
+live and stand down, so the work resumes at the :50 slot at 03:50. Cost of leaving it: the work resumes
+at 03:50 rather than 03:10. Cost of forcing it: a blocker written that is not true, or a release into a
+run that may still be alive. **What would overturn this:** a beat landing before 03:14 (the run is
+alive and this reading was wrong), or the same claim still held at 03:50 with the slot not reaped
+(then the reap itself is the defect to fix).
+
+**Both flat rows, with the fixer's attempt count beside them.** progress.py appended nothing — the
+2026-12-18 row already exists — and printed .docx open 157 -> 157 no change, .txt failing 11 -> 11 no
+change, Google measured 239 -> 241, Google clean 13 -> 13 no change. The fixer's count for the same
+window is **15 attempt(s) in 3 h**, up from the 8 the 00:02 pass recorded. .docx open has read 157 on
+every committed row since 11 Dec, Google clean 13 since 10 Dec, .txt failing 11 since 08 Dec. Those
+rows cannot move while 3 Google refusals stand: OWNERSHIP.md §4 allows no row but page-count until
+refusals are zero, and page-count is exactly what the 3 refusals are.
+
+**STEP 5 — the class is not parked, and the evidence says why.** The 02:00 run proved the page count IS
+reachable: arm L (every w:trHeight to val=1 hRule=atLeast, every w:before to 0) took the three
+refusals to the source counts exactly, Google refusals 3 -> 0. It then proved that arm must not land,
+because it deletes the table geometry instead of shaving its floor — 041122, scored for the first time,
+reads 26 of 47 with the table-geometry checks failing, and no document in the 241 scored sits at or
+below that. So the wall is not the page count; it is reaching it while the rows keep their declared
+heights. `classpick.py --exhaust` would park a class that has a named, measured next arm, so it was not
+run. **What would overturn the no-park decision:** a full day in which Google measured, the Google
+refusal count and .docx open are all unchanged; or a measurement showing no arm reaches the source page
+count with the declared row heights kept.
+
+**One instrument defect, recorded and not acted on.** The same finding measured that a store row can
+stay CURRENT through a change to the document it names: engine_now() hashes app/.../engine/*.java only,
+so tools/engine-verify/ConvertAll.java and merge-*.py sit outside it, and grestamp.py --stamp is still
+not in the fixer's loop (OWNERSHIP.md §4b). A watchdog does not measure, so this pass did not run
+grestamp; it records that the currency check has a named blind spot and that the carry-forward the
+brief already prescribes is the fix.
+
+**No cron tool — a missing tool, not a decision.** `cron` is not in this run's tool list. So no cron
+state was read, nothing was paused, resumed, deleted or recreated, no cron id changed, the table in
+HEALTH-BRIEF.md is untouched, and no cron was left paused. A paused or zombie cron cannot be moved by
+automation from this run. The calls it would have made, in the brief's order: `cron(action="list")`;
+then `cron(action="runs", cron_id=<id>)` for both fixer crons, ids read from HEALTH-BRIEF's table and
+never from memory; then `cron(action="pause", cron_id=<id>)` followed by `cron(action="resume",
+cron_id=<id>)` once per stalled stage for a stale `next_fire_at`; and `cron(action="delete",
+cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only for a
+zombie run whose newest run is `running`, `ended_at` null and started over an hour ago with the slot
+free. None of that was possible, so the slot above is left to round.py's own window.

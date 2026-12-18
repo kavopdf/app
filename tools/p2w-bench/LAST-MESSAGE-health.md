@@ -1,18 +1,18 @@
 # P2W Watchdog - Run Report
 
-**19 Dec 2026 · 00:02 IST**
+**19 Dec 2026 · 03:09 IST**
 
-> Nothing is stopped.
+> No stage is stopped. One fixer slot is held by a run that stopped beating, and it clears on round.py's own window rather than by force.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 5.8 h |
-| matrix | done | 244 of 244 (233 on the engine in the tree) | 5.5 h |
-| classify | superseded |  | 4.2 h |
-| fix | moving | 8 attempt(s) in 3 h | 0.5 h |
-| txt | moving | 233 clean, 11 failing | 8.7 h |
+| measure-google | done | 244 of 244 | 8.9 h |
+| matrix | done | 244 of 244 (233 on the engine in the tree) | 8.7 h |
+| classify | superseded |  | 7.3 h |
+| fix | moving | 15 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 11.8 h |
 
 ## Trend
 
@@ -23,18 +23,32 @@
 | .docx open | 157 | **157** | no change |
 | .txt failing | 11 | **11** | no change |
 
-## Round, slot, and the rules that did not fire
+## What this pass did
 
-round.py --phase prints fix, with classes still open, so the reopen rule cannot apply: it needs a phase that is done. The fixer slot was claimed minutes before this pass read it — empty agent list, claim commit at the tip — so the release rule would have cut into a live claim, not a dead one. Nothing was released and nothing was reopened, and that is a reading of the evidence rather than an omission.
+* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase, pending.py and classpick.py.
+* Tried the one release the tools allow, and it refused. The refusal is honest, so nothing was forced.
+* Wrote the dead claim, the two flat rows and the park decision into BLOCKERS.md, and committed them.
+* progress.py appended no row, because 2026-12-18 already had one. Nothing new to commit there.
+* This run has no cron tool, so no cron state was read and no cron was paused, resumed, deleted or recreated.
 
-## Two flat rows
+## The slot
 
-The .docx open row is 157 -> 157 and the .txt failing row is 11 -> 11, and the fixer's count for the same window is 8 attempt(s) in 3 h. That is not idleness: the slot was claimed and freed several times this evening and one engine patch landed. The .txt 11 has read 11 on eleven consecutive committed rows; it is held by the ordering rule, which permits no row but page-count while refusals stand above zero, and stage.py counts 3 refused of 241 scored. Google measured moved 239 -> 241 inside the last day, so the park rule — a stall older than a day that nothing moved — is not met: nothing was parked and classpick.py --exhaust was not run.
+The fixer claimed at 02:00 and last beat at 02:29. The beacon branch carries no newer beat, and the run's own report commit is the tip of main. ROUND.json still shows the claim with its end null. round.py's fixer stale window expires that claim at 03:14, and the next fixer claim closes the dead record itself, which is the path RUN-HISTORY already shows working. So the work resumes at the 03:50 slot and not at 03:10: the relay will read the slot as still live and stand down.
+
+Forcing it was tried first and refused: with fewer than two agents, a force release needs a blocker from today matching a fixed set of phrases, and a dead claim is none of them. Writing one of those phrases would have been a false blocker to unlock a tool, so it was not done.
+
+## The two flat rows, with the fixer's attempt count beside them
+
+.docx open has read 157 on every committed row since 11 Dec, Google clean 13 since 10 Dec, .txt failing 11 since 08 Dec. The fixer's count for the same window is 15 attempt(s) in 3 h, up from what the 00:02 pass recorded. Those rows cannot move while 3 Google refusals stand: the ordering rule allows no row but page-count until refusals are zero, and page-count is exactly what the 3 refusals are.
+
+## The park decision, and the evidence
+
+The 02:00 run proved the page count is reachable. An arm that flattens every row floor took the 3 refusals to the source page counts exactly. It then proved that arm must not land, because it deletes the table geometry instead of shaving its floor: the document comes out worst in the corpus, with the table-geometry checks failing, and nothing in the 241 scored corpus sits as low. So the wall is not the page count, it is reaching the page count with the rows keeping their declared heights. Parking a class that has a named, measured next arm would be a park on paperwork, so classpick.py --exhaust was not run.
 
 ## No cron tool
 
-cron is not in this run's tool list. tool_call on cron with action list returns TOOL_NOT_FOUND, "'cron' is not available", and tool_search returns only Netlify, Hugging Face, Drive, Sheets and Slides matches. So no cron state was read, nothing was paused, resumed, deleted or recreated, no cron id changed, and the table in HEALTH-BRIEF.md is untouched. A paused or zombie cron cannot be moved by automation from this run. The calls it would have made: action list; then action runs with each fixer cron id read from HEALTH-BRIEF's table; then pause and resume once per stalled stage for a stale next_fire_at; then delete and create, with the same name, schedule and prompt, only for a zombie whose newest run is running with no end clock.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation from here. The calls it would have made, with ids read from HEALTH-BRIEF's table and never from memory: cron action list; cron action runs for both fixer crons; pause then resume once per stalled stage for a stale next fire time; and delete then create only for a zombie whose newest run is running, ended null, and started over an hour ago with the slot free. None of that was possible, so the slot is left to round.py's window.
 
-## Unwatched
+## What would overturn this
 
-The baseline beacon has not beaten for over three days and the classifier's is recent, while matrix is done and classify is superseded — neither stage has a unit left to produce, so neither stale beacon is stopping the pipeline. Both are the crons this run cannot inspect without a cron tool, and both are recorded in BLOCKERS.md.
+A beat on the fixer slot before 03:14, which would mean the run is alive and this reading was wrong. Or the same claim still held at 03:50 with the slot not reaped, which would make the reap itself the defect. Or a full day in which Google measured, the Google refusal count and .docx open are all unchanged, which would park the class on that evidence.
