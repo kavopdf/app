@@ -28014,3 +28014,4 @@
 {"t": 1797565626.4221323, "ist": "09:17:06", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
 {"t": 1797565628.4868603, "ist": "09:17:08", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1797565630.5073953, "ist": "09:17:10", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1797565635.5083318, "ist": "09:17:15", "ev": "beat", "d": "relay: pod built (244 PDFs, JDK 17, engine compiled) - finishing corpus conversion"}
