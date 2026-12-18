@@ -1,13 +1,16 @@
 {
- "started_ts": 1797636870.765481,
- "started": "05:04",
- "ended_ts": null,
- "ended": null,
+ "agents": [
+  "refusal evidence digest",
+  "table column width probe"
+ ],
+ "attempts": 1,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "05:04",
+ "started_ts": 1797636870.765481
 }
