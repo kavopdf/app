@@ -28196,3 +28196,4 @@
 {"t": 1797567417.0959194, "ist": "09:46:57", "ev": "beat", "d": "p2w.py: scoring table-inside-two-column-page (10 in this pass)"}
 {"t": 1797567421.2198205, "ist": "09:47:01", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (12 in this pass)"}
 {"t": 1797567435.8698099, "ist": "09:47:15", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (2 in this pass)"}
+{"t": 1797567440.5986114, "ist": "09:47:20", "ev": "beat", "d": "p2w.py: scoring 59_landscape_mixed_portrait (4 in this pass)"}
