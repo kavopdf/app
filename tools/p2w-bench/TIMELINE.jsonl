@@ -29787,3 +29787,4 @@
 {"t": 1797615719.7601583, "ist": "23:11:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797615750.4977138, "ist": "23:12:30", "ev": "beat", "d": "pod-prep: corpus, jdk, libs, engine compile"}
 {"t": 1797615804.4204695, "ist": "23:13:24", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797615821.6873062, "ist": "23:13:41", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
