@@ -3,8 +3,8 @@
   "text-matrix size fix",
   "row-inflation arm"
  ],
- "attempts": 2,
- "class": "",
+ "attempts": 3,
+ "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
