@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → running IST · 25 min**
+**18 Dec 2026 · slot 06:55 → running IST · 35 min**
 
 Stage **A**. Google refused **4**, LibreOffice refused **0** - while either is above zero the only
 legal row is `[page-count]`, so that is the only kind of work this run took.
@@ -26,7 +26,7 @@ legal row is `[page-count]`, so that is the only kind of work this run took.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -98,6 +98,22 @@ fires, while the live Google render puts content at 841.58 pt of a 759.45 pt bod
 Google excess is about 190 pt short of the real one on this document. The rewrite machinery is the
 right shape; its input is wrong.
 
+## Handed to the next run, measured but not built
+
+A read-only sub-agent reproduced the budget ledger and located the missing term. `anchorShape`
+(`DocxWriter.java:8486`) emits one carrier paragraph per anchored shape - 35 of them on
+`eq-matrix-05` page 1 - each holding one drawing and no text, and charges it 1 twip and zero Google
+excess, while Google lays a line box for every paragraph it imports. The missing charge is
+**7885 tw = 394.25 pt**, against 191.45 pt of slack. Charged at the carried line's size it makes the
+per-page `autoPage` rewrite fire; charged at the paragraph mark's 1 pt it is inert, which is the arm
+the repo already measured as inert.
+
+It was not built this run: the same measurement says the rewrite moves the ink (485.0 -> 612.7 pt on
+this document), and whether the *benchmark* file even carries the 35 carriers is unsettled -
+`merge-anchor-carriers.py` folds 32 of them after the write. Both are written up in
+`FINDINGS/18DEC-THE-UNCHARGED-ANCHOR-CARRIER-IS-THE-MISSING-190PT-18DEC-fixer.md`, with the blast
+radius (78 of 244 documents, 1505 carriers) and what would overturn it.
+
 ## The txt
 
 | | |
@@ -113,23 +129,23 @@ right shape; its input is wrong.
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → running · 25 min |
+| Slot window | 06:55 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 50 |
 | Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 24 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **3 min** | `###` |
-| fix - diagnose and change the engine | **8 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **3 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
 
 The window above is report.py's, and it is short: this run claimed the slot at 06:56 and is writing
-this at 08:10 IST. `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` records the
+this at 08:35 IST. `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` records the
 cause - round.py restamps the start when it inherits a dead record - and it is still open.

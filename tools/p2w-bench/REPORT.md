@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → running IST · 26 min**
+**18 Dec 2026 · slot 06:55 → running IST · 35 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -49,96 +49,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> STAGE A, and the four refusals were measured live on this run's own build before anything was
-> attempted: platform `upload` -> `GOOGLEDRIVE_UPLOAD_FILE` -> `GOOGLEDRIVE_COPY_FILE_ADVANCED` as a
-> Google Doc -> export -> page count, through `gpage-local.py`. They came back **12 / 12 / 12 / 2** on
-> the `.docx` the tree's engine emitted (`corpus-convert.py --status`: 244 cached, engine
-> `d68eac4fcd2fedff` = the tree). The stored verdicts are current, not stale.
->
-> ## The arm that was built, measured on both renderers, and reverted
->
-> Attempt 143. `DocxWriter.java:2545` gated `shaveTableGaps` twice against a page that FITS:
-> `cellPinnedTw >= FOOTER_SHAVE_MIN_TW` (1500) and `written + extra <= budget`. On `041122` source
-> page 7 the ledger reads `written=16922 extra=0 pinned=1335 budget=16841` and page 8 reads
-> `written=16646 extra=237 pinned=1013` — both already over their own sheet and refused by both
-> guards. The change was the principled form of the same relaxation the previous run tried: a page the
-> model already places past the paper pays its own pinned table growth whatever its size, because the
-> floor's evidence (325_demat_holdings_statement, 888 twips, a page Google renders correctly) is all
-> from pages that fit.
->
-> It fires and it pays in full: `CELLGAP grow=1335 paid=1335 written=15587` and
-> `grow=1013 paid=1013 written=15633`. Four Drive renders after it: **12 / 12 / 12 / 2 — unchanged.**
-> The layout moved the right way (Google page 7 ink bottom 686.6 -> 661.1 pt, page 9 733.1 -> 726.0)
-> and the count did not. Reverted, and the previous run's own record is why it had to be: its arm 2b is
-> this same relaxation, and it measured **LibreOffice 9/9/10/1/1 -> 10/10/10/1/1, two new LO refusals.**
-> Paying pinned growth out of cell gaps changes where the tables break, and the sheet it costs lands in
-> the renderer that was correct.
->
-> ## What was refuted by measurement, so the next run does not rebuild it
->
-> * **The duplicate cell is real and is not the cause.** Seven cells in `041122` hold the same text as
-> the cell to their left, modulo spaces, inside a **456-twip (22.8 pt) tail column** — row 1 is 224
-> characters against 224, row 22 (the Verification block) 1 329 against 1 329. Under
-> `w:lineRule="exact"` the narrow copy costs 0.05 pt a line; under Google's reader it costs a line
-> box a glyph. The probe that emptied all seven moved Google's page 7 from **686.6 to 770.9 pt** —
-> 84 pt of real cost — and the document still rendered **12 pages** (page 8 shrank 489.6 -> 68.2).
-> A fidelity defect worth its own fix; not a page-count lever.
-> * **The table is not too tall as written.** A row-height clamp that stops a row at the sheet's own
-> bottom fired on nothing: `041122` page 7's table declares `Σ trHeight = 16303 tw = 815 pt` of a
-> 841.9 pt sheet.
-> * **The deficit is per row and the model cannot see it.** Rows 0..21 of that table declare **542 pt**
-> and Google lays them at **751 pt** — **209 pt** the ledger does not contain. That is why the shave
-> arms keep failing by dose (66.8 pt given back against 209 pt owed) and why the page's `extra` reads
-> 0: a charge added on top of `written` cannot find a deficit `written` does not contain.
->
-> ## Where the four stand
->
-> * `041122` / `Fillable` are one document twice (identical section geometry, identical surplus-page
-> census to the byte). Source pages 7, 8 and 9 each split; the overflow is 209 pt of unmodelled row
-> height on page 7 and a smaller overrun on 8 and 9.
-> * `eq-matrix-05` is not this mechanism: 36 `wp:anchor` drawings on three zero-height carriers, and
-> LibreOffice renders the same bytes as **1 page with last ink 496.60 against the source's 496.81**.
-> Google page 2 carries **17 images, 53 characters, 0 words**.
-> * `Prakashan` ends the same way — page 12 is **0 words, 1 drawing, 22 images**, a colophon that is
-> nothing but anchored shapes alone on a sheet. The two shape-only endings are one mechanism and the
-> smallest of the three to attack.
->
-> The next arm is the row height itself: count Google's laid extent against the declared `trHeight` row
-> by row on `041122` page 7. 209 pt over 22 rows on a 17.3 pt pitch is a per-row line-box term, and it
-> is the same deficit `script-devanagari-heavy-08` carries.
->
->
-> ## Four Drive probes on section 7, and one hypothesis of mine refuted
->
-> | probe | what changed | Google page 7 ink bottom | page 8 |
-> |:--|:--|--:|--:|
-> | HEAD | - | 686.6 | 489.6 pt, 21 blocks |
-> | 4 | row heights x 0.95 | 677.5 | 489.6 pt, 21 blocks |
-> | 2 | the 7 duplicate cells emptied | **773.9** | 68.4 pt, 4 blocks |
-> | 5 | duplicates emptied **and** rows x 0.945 | 755.9 | 68.4 pt, 4 blocks |
->
-> The duplicate cells are the dominant term: 84 pt of page 7 and 421 pt of content off page 8. The row
-> heights are not - 5.5 % off every row moves page 7 by 18 pt and changes no page count. After both,
-> **86 pt of room remain on page 7 and the row that spills needs 41.4 pt**, and it spills anyway.
->
-> I first reported that row as carrying a page-relative anchored box that Google bills to its host - a
-> real mechanism this engine documents at `DocxWriter.java:8471`. **It is refuted for this row: the row
-> contains zero `<w:drawing>` elements.** The page number `7` in it is plain text. I corrected the
-> finding rather than leave the claim standing.
->
-> What is measured and general is elsewhere: the engine routes anchored boxes out of `columnPage` cells
-> into the page's carrier (`ctx.inColumn`, `anchorShape:8488`) and does **not** do so for a
-> **ruled-table** cell - and `041122` section 7 is a ruled table. That asymmetry is untested. The three
-> shape-only sheets (`041122` p12: 0 words / 15 images, `Prakashan` p12: 0 words / 22 images,
-> `eq-matrix-05` p2: 17 images / 53 characters) are exactly the shape the `401_trifold` measurement says
-> the carrier route clears.
->
-> The engine also already carries a `clampWrapInset` guard written for this very document and row
-> ("row 1 is declared 1702 tw (85.1 pt) and laid 280.2 pt"), and the document still refuses - so that
-> guard is present and insufficient, not missing. That is where the next run starts.
-
 ## The txt
 
 | | |
@@ -152,18 +62,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `eq-mA-01` | which element adds the second Google sheet: the hair | 07:29 | 07:30 | 1 min |
+| `googB-01` | why the engine's predicted Google excess is 190 pt s | 07:29 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → running · 26 min |
+| Slot window | 06:55 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 50 |
 | Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 24 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -171,10 +84,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **3 min** | `###` |
-| fix - diagnose and change the engine | **8 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **3 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

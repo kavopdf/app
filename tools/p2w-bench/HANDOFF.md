@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gateB-01 | gate | B | adversarial audit of this run's three findings | 20:17 | 20:05 | landed | FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md |
-| 00_pA-04 | 00_page_count | A | where the surplus height of the 12-for-9 refusals comes from, per buck | 21:31 | 21:00 | landed | FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md |
 | 00_pB-02 | 00_page_count | B | where the surplus height of the six single-sheet refusals comes from,  | 21:31 | 21:05 | running |  |
 | pageExplore-01 | page-count | Explore | read FIXER-BRIEF and the 16DEC arm findings and return which page-coun | 00:34 | 18:52 | running |  |
 | pageExplore-02 | page-count | Explore | explain 041122's 665-image sheet and the early break on page 3 from th | 00:37 | 19:09 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | lineindependent-replication-01 | lineRule | independent-replication | Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages  | 00:49 | Four page counts, or a refutation | running |  |
 | 00_pA-01 | 00_page_count | A | read-only census of the three 12-page forms: which untried general arm | 06:18 | 05:25 | running |  |
 | 00_pB-01 | 00_page_count | B | prove the measurement path: single-doc Google page count, single-doc e | 06:18 | 05:28 | running |  |
+| eq-mA-01 | eq-matrix-05 | A | which element adds the second Google sheet: the hairline paragraph con | 07:29 | 07:02 | landed | FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md |
+| googB-01 | google-excess | B | why the engine's predicted Google excess is 190 pt short: the uncharge | 07:29 | 08:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:22` attempt 117 on 00_page_count -> reverted
-- `11:26` attempt 118 on 00_page_count -> reverted
-- `13:50` attempt 120 on 00_page_count -> reverted (0/7 moved)
-- `14:27` attempt 121 on 00_page_count -> lead
 - `14:33` attempt 122 on 00_page_count -> reverted
 - `14:33` attempt 123 on 00_page_count -> reverted
 - `14:33` attempt 124 on 00_page_count -> reverted
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:18` agent deployed: 00_page_count / B - prove the measurement path: single-doc Google page count, single-doc engine conv
 - `06:18` agent landed: 00_page_count / A -> FINDINGS/18DEC-TWO-ARMS-CLEAR-EQ-MATRIX-AND-BANK-STATEMENT-KILLS-BOTH-relay.md
 - `06:22` attempt 142 on 00_page_count -> reverted (0/244 moved)
+- `07:19` attempt 145 on 00_page_count -> reverted (0/4 moved)
+- `07:29` agent deployed: eq-matrix-05 / A - which element adds the second Google sheet: the hairline paragraph construct and
+- `07:29` agent deployed: google-excess / B - why the engine's predicted Google excess is 190 pt short: the uncharged anchorSh
+- `07:30` agent landed: eq-matrix-05 / A -> FINDINGS/18DEC-NO-SPACING-CONSTRUCT-CAN-CARRY-A-HAIRLINE-IN-BOTH-RENDERERS-18DEC-fixer.md
 
 ## Where the rest of the state lives
 
