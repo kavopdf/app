@@ -6,6 +6,10 @@
  "ended": null,
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "eq-m-01",
+  "00_pA-03",
+  "00_pB-04"
+ ],
  "docs_improved": 0
 }
