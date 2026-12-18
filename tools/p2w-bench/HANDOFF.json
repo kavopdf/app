@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:23",
-   "text": "attempt 133 on 00_page_count -> reverted"
-  },
-  {
    "at": "00:44",
    "text": "agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e"
   },
@@ -619,6 +615,10 @@
   {
    "at": "20:46",
    "text": "attempt 183 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "21:32",
+   "text": "attempt 184 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
