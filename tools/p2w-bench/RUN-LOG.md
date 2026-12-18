@@ -1,4 +1,3 @@
-| 14 Dec 22:57 | fixer | slot claimed - fixer running |
 | 14 Dec 23:18 | fixer | slot FORCED released - no reason given |
 | 14 Dec 23:18 | fixer | slot claimed - fixer running |
 | 14 Dec 23:36 | fixer | attempt regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved) |
@@ -198,3 +197,5 @@
 | 18 Dec 08:17 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 08:24 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 08:28 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
+| 18 Dec 09:13 | fixer | slot FORCED released - no reason given |
+| 18 Dec 09:13 | fixer | slot claimed - fixer running |

@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797565430.1101854
   },
+  "fixer_doing": "relay: claimed, reading live numbers",
+  "fixer_doing_since": 1797565437.1366544,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797561575.4655526,
+  "fixer_last_beat": 1797565437.1366546,
   "fixer_started": 1797565430.1101854,
   "history": [
     {
