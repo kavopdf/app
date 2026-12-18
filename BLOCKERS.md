@@ -1333,3 +1333,13 @@ at 17:49:41Z with no claim held, and claim()'s beacon test accepts any beacon at
 stamp - so a relay's startup beat certifies a dead run's slot for up to CLAIM_STALE_MIN. Recorded
 here as a pipeline defect and fixed in this run (heartbeat no longer pushes the slot beacon from a
 sandbox that holds no claim; it writes an unclaimed ref that claim() ignores).
+
+## 2026-12-18 23:12 IST - relay force-release: dead claim from the 21:53 run
+Evidence the holder was dead, not quiet:
+- its final act was `0ba607eb9 17:19:19Z 18dec fixer: LAST-MESSAGE.md` (a run's closing commit),
+- its beacon `2bb261e5 17:20:29Z beacon: fixer beat at 22:50` is the terminal beat, not a working beat,
+- no `claim: fixer takes the slot` commit after 17:19Z and `fixer_started` unchanged at 16:23:44Z,
+  so the 22:50 cron beat, found the slot busy and stood down - nothing has worked for 20 min,
+- stage A still needs 3 Google refusals cleared.
+Relay released with --force and claimed. Fix for the cause: a run must release the slot as its last act,
+and a run whose LAST-MESSAGE.md is already pushed must not hold the claim.
