@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797565430.1101854
   },
-  "fixer_doing": "relay: two-arm page-count fix built (pageBreakBefore + shape coalescing) - compiling engine and rebuilding corpus",
-  "fixer_doing_since": 1797566305.9056017,
+  "fixer_doing": "corpus-slice: 10 of 228 converted",
+  "fixer_doing_since": 1797566322.916454,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797566305.9056022,
+  "fixer_last_beat": 1797566322.9164546,
   "fixer_started": 1797565430.1101854,
   "history": [
     {
