@@ -1,7 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 02:00 → running IST · 30 min**
-
+**19 Dec 2026 · slot 02:00 → running IST · 1h 20m**
 
 
 ## Stage
@@ -26,8 +25,7 @@ The three refusals, re-measured this run on the bytes this tree emits, on fresh 
 with `ConvertOne`; the corpus is built by `ConvertAll` + `ReadingOrder` + the two merges, and those
 fold 179 paragraphs out of `041122` (1452 -> 1273) and 368 out of `Prakashan` (1271 -> 900) — exactly
 the cache's counts and exactly the `docxml` the store recorded. So it reported a control failure that
-was its own defect, and the 00:55 run spent its arms on that conclusion ("no arm on this class can be
-judged").
+was its own defect, and the 00:55 run spent its arms on that conclusion.
 
     before   0 of 3 rebuild to the cache                       exit 1
     after    3 of 3 rebuild to the DOCUMENT                     exit 0
@@ -40,14 +38,15 @@ Committed and pushed (`9eb44eddb`, finding `0dd9ac3cf`).
 ## Attempts
 
 **1 recorded** on `page-count:041122-Account_Opening_Form` (23/5, held open), plus **4 Google
-measurements**, each on its own Drive name so no two arms can be confused:
+measurements** by this run and **2 agents** working the class for the whole slot.
 
 | Arm | Google pages | What it measured |
 |:--|--:|:--|
 | control, HEAD bytes | **12** | the store's 12 is true of this tree's bytes |
 | every `w:sz` 2 -> 12 (6 pt) | **15** | font size is not the lever; enlarging it is worse |
 | `TableText` style 10 pt -> 1 pt | **12** | the style size is inert |
-| L: every `w:trHeight` -> 1, every `w:before` -> 0 | **9** | clears the refusal — and must not land |
+| L: every `w:trHeight` -> 1, every `w:before` -> 0 | **9 / 9 / 10** | clears the refusal — and must not land |
+| row staircase removed faithfully (agent) | **11 / 11 / 11** | removes all 63.0 pt — refusal still stands |
 
 Rows closed: **0**. No refusal count moved. Google 3, LibreOffice 0, before and after.
 
@@ -57,15 +56,12 @@ Arm L takes all three refusals to exactly the source counts — **9 / 9 / 10**, 
 It is a false fix and it is not landed.
 
 `hRule="atLeast" val="1"` does not shave the row floor, it deletes the table geometry: Google lays
-all 88 rows at its own 0.75 pt lattice point and the tables collapse to a sliver. The page count
-matches because the flow stops filling twelve sheets, not because the content was laid out.
-`041122`, scored against its source for the first time (it has always been refused), reads **26/47**
-with 21 named fails, most of them table geometry: `62_table_columns`, `65_table_span_down`,
-`66_table_cell_width`, `59_shape_anchor`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`.
+all 88 rows at its own 0.75 pt lattice point and the tables collapse to a sliver. `041122`, scored
+against its source for the first time (it has always been refused), reads **26/47** with 21 named
+fails, most of them table geometry.
 
-And against the corpus it would be the worst document in it: **241 scored documents, median 40
-passes, mean 40.2, and zero at or below 26.** What is needed is the opposite arm — one that stops
-Google's per-row 0.75 pt lattice step while the rows still carry their source heights.
+Against the corpus it would be the worst document in it: **241 scored documents, median 40 passes,
+mean 40.2, and zero at or below 26.**
 
 ## What this run found that the next run must not re-learn
 
@@ -79,15 +75,9 @@ The cause is in the page's own operators:
     6 0 0 6 71.3276 493.7383 Tm
     (\(Father Name is mandatory, if PAN is not provided\))Tj
 
-The drawn size is 1 x 6 = 6 pt. `PdfToWord:2227` takes the size from `TextPosition.getFontSize()`,
+The drawn size is 1 x 6 = 6 pt. `PdfToWord:2231` takes the size from `TextPosition.getFontSize()`,
 the **unscaled** text-space size, and its comment states the belief that this equals
 `getFontSizeInPt()` "without the rounding" — true only when the text matrix does not scale.
-
-A patch to the second, hand-written content-stream walker compiled clean and moved nothing (rebuilt
-`041122`: `w:sz="2"` 1445 times, 1273 paragraphs, unchanged), because the table model does not read
-that walker. It was reverted. **The live site is `PdfToWord:2227` and is unchanged.** This is a
-content defect bigger than the refusal that hides it: these two documents cannot be "one page-count
-fix from clean".
 
 **One store row was stale and nothing noticed.** `Prakashan`'s row holds `docxml e26d74a2...` (903 p)
 while the tree emits `447288bd...` (900 p); `merge-baseline-paragraphs.py` landed 56 minutes after
@@ -96,16 +86,62 @@ the row was measured. `engine_now()` hashes `app/.../engine/*.java` only, so it 
 names. `gverify.py --report` still reads `244 of 244` current. `grestamp.py --stamp` is the mechanism
 for this and is still not in the fixer's loop.
 
+## The two agents, and the hypothesis they overturned
+
+Both ran the whole slot and both changed the answer.
+
+**The staircase is 0.07 of a page.** Google's entire per-row lattice inflation over all 88 rows is
+**63.0 pt**; three surplus sheets are 2525.7 pt. Every height arm this class has ever run — the rung,
+the bucket, arm I, arm J, arm L — has been dosing 2.5 % of the deficit. That is why each moved the
+count by one page and stopped.
+
+**Where the sheets go.** Ink extent per page on the Google export of `041122` against the source:
+
+    pages 1-6   reproduce the source within 1.0 pt of the last ink row
+    page 7      159.0 pt dead      page 8   277.0 pt dead, no source page
+    page 9      108.0 pt dead      page 10  730.0 pt dead, no source page
+    page 12     636.0 pt of blank above the first ink
+
+    dead band 1540.0 pt on Google against 347.0 on the source = 1193.0 pt wasted
+
+**The mechanism is a non-splitting table pushed.** Row rules matched Google against LibreOffice on
+page 7: Google is **+118.6 pt** lower by row 22, of which **8.2 pt is the staircase and 110.4 pt is
+five rows Google lays 17-32 pt taller than LibreOffice lays the same cells in the same bytes**.
+Table `@400`'s 23rd row is 231.5 pt and `cantSplit`; from 675.5 it needs 909 pt of an 841.9 pt page,
+so Google pushes it and everything after onto page 8 — one push per segment, which is exactly why
+segments 7, 8 and 9 each overflow by one sheet. `62_table_columns` reads **23 against the source's
+14** and `66_table_cell_width` **9 against 3**: the columns are not the source's, so the cells wrap
+into more lines.
+
+**And an arm that removes the staircase in full, faithfully, does not clear the refusal.** Every
+`w:trHeight` declared 8 twips under the bucket Google lays, bucket taken from the cumulative height,
+every row keeping its source height: **Google 11 / 11 / 11**, LibreOffice 9 / 9 / 10, score
+**24 / 47 — the same failing set as HEAD's 24 / 47**. Not landed: a faithful repair of the wrong
+thing, and it would cost every row of every table 8 twips of declared height.
+
+**So the next arm is not a height arm.** It is the column geometry of `@400` and `@407`.
+
+The other agent settled the 1 pt question at its source: `TextPosition.getYScale()` is exactly
+`Tf x Tm x CTM`, unrounded — measured `getFontSize()=1.0`, `getFontSizeInPt()=6.0`,
+`getYScale()=6.0` on this document, with the model holding 1.0. So `PdfToWord:2231` is the one wrong
+expression and the bug is fixable in a line. **It must not land alone:** with the true sizes the table
+model lays all 88 rows taller and `041122` goes **Google 12 -> 29, LibreOffice 9 -> 23** (fillable
+12 -> 30). Blast radius **21 of 244** documents, 19 of them with unchanged page counts and identical
+non-space character counts. The size fix and the geometry fix have to arrive together.
+
 ## What remains
 
-* **Stage A, 3 Google refusals.** The mechanism is localised to the table row height and the cell
-  `w:before`; ruled out by measurement, not reasoning: text size (15 pages at 6 pt), the style size
-  (inert), 97 % of the 2653 anchored shapes (inert, prior run), `hRule="exact"` (clips, then refuses),
-  `cantSplit` (inert), cell margins (already 0).
+* **Stage A, 3 Google refusals.** The mechanism is now localised to the COLUMN GEOMETRY of the two
+  large tables, not the row height: the staircase is 63.0 pt of a 2525.7 pt deficit and removing all
+  of it leaves the refusal standing. Ruled out by measurement, not reasoning: the row staircase (full
+  removal, 11/11/11), the cell `w:before` (inert once clamped), text size (15 pages at 6 pt), the
+  style size (inert), 97 % of the 2653 anchored shapes (inert, prior run), `hRule="exact"` (clips,
+  then refuses), `cantSplit` (inert), cell margins (already 0).
 * **Stage B, 202 pending rows.** Untouched, correctly — they wait for Stage A.
 * **Stage C, 231 documents from clean in Google.** Not reached.
-* The 1 pt text on the two forms, which is a corpus-wide-blast-radius fix and must be measured on the
-  full corpus in Google and LibreOffice, not on a sample.
+* The 1 pt text on the two forms: the fix is one line at `PdfToWord:2231` (`getYScale()`), blast
+  radius 21 of 244, and it must land WITH the table-geometry fix or it takes these documents to 29
+  and 23 pages.
 
 ## Clean count
 
@@ -126,7 +162,7 @@ for this and is still not in the fixer's loop.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 11.1 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 12.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -147,6 +183,27 @@ for this and is still not in the fixer's loop.
 
 ## Why nothing moved, in this run's own words
 
+> Nothing became clean and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
+> before and after. What moved is the instrument and the class.
+>
+> Four runs were stuck on a control failure - "a clean build of the same engine hash emits different
+> bytes, 1452 paragraphs against 1273" - and had concluded that no arm on this class could be judged.
+> That was the tool. `cache-vs-build.py` built with `ConvertOne`, which is not how the corpus is
+> built, so it compared the tree against a document the corpus never produces. Fixed and measured:
+> 0 of 3 -> 3 of 3, 20 of 20 on a wider sample, and an altered document is still caught.
+>
+> Then the measurements, and they overturned this run's own starting hypothesis. The row staircase
+> the class has chased for four runs is 63.0 pt of a 2525.7 pt deficit. Removing all of it,
+> faithfully, gives 11/11/11 and a score of 24/47 - the same as HEAD. The surplus is a non-splitting
+> table pushed because Google's cells wrap taller than LibreOffice's in the same bytes, and the
+> columns are 23 where the source has 14.
+>
+> And the thing the refusal has been hiding: these two forms render 46,880 characters at 1 pt
+> against a source drawn at 6, because the size lives in the text matrix and `PdfToWord:2231` reads
+> the `Tf` operand. That is fixable in one line and must not land alone.
+
+### The run before this one said
+
 > Nothing became clean, and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
 > before and after. What did move is the instrument, and the class.
 >
@@ -166,9 +223,8 @@ for this and is still not in the fixer's loop.
 > against a source drawn at 6. Their size is in the text matrix (`/TT0 1 Tf`, `6 0 0 6 Tm`) and
 > `PdfToWord:2227` reads the `Tf` operand. That is a content defect, not a page-count defect, and it
 > is why these documents are not one page-count fix from clean.
-
-### The run before this one said
-
+>
+>
 > The three page-count refusals are not three defects. They are one: the engine writes text into a
 > table cell at a size and a measure the page never used, and Google lays the extra lines while the
 > row is `cantSplit` and `atLeast`, so the row grows and the table spills.
@@ -316,7 +372,7 @@ for this and is still not in the fixer's loop.
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 11.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 12.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -325,18 +381,21 @@ for this and is still not in the fixer's loop.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `textpagerow-size-01-01` | which expression produces Glyph.size, and what a get | 03:19 | - | - |
+| `colupagestructure-census-02-01` | where the surplus sheets of 041122 go, and an arm th | 03:19 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:00 → running · 30 min |
+| Slot window | 02:00 → running · 1h 20m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **10.8 min** — from 02:00:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 29 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 37 |
+| Longest silence | **38.1 min** — from 02:29:25, after `report` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **77 min of 79 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -344,9 +403,9 @@ for this and is still not in the fixer's loop.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **10 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
+| fix - diagnose and change the engine | **10 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `#################` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 5 distinct beat(s) that matched no phase. They said:
@@ -366,7 +425,7 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN (relay 21:15, all with controls in one Drive pass, gpage-local.py on released bytes): (1) the BREAK-RUN CHARGE is REFUTED - giving a page-break paragraph's run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide) moves nothing: Google 12/12/11 unchanged, LibreOffice 9/9/10 unchanged. Google bills a break-only paragraph at its PARAGRAPH MARK. Do not spend a slot on the breaks. (2) THE ANCHOR CHARGE on top of it takes both forms 12 -> 11 reproducibly, and the census of that export answers the blank-sheet question: page 9 holds everything at 843.9 pt of an 842.0 pt sheet (2.0 pt OVER), the break paragraph is stranded on p10, the break pushes the panel to p11 and p10 is left empty. So the blank sheet is a 1.9-2.0 pt OVERFLOW, not a freed page - there is no freed page. A construct that takes ~2 pt off that page collapses it. NOT LANDED: it buys 11 and never 9, and it costs 8 documents one check each (59_shape_anchor x5, 46_text_crossing_rule, 44_header_footer, 25_invisible_text), which regress.py --check refuses. Do not re-derive it. (3) FONT FAMILY NAMES ARE NOT THE WRAP COUNT - every w:rFonts names a hyphenated family (Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu); de-hyphenating every name makes Prakashan WORSE, 11 -> 13, and leaves 041122 at 12. Google resolves those names. (4) MEASURED BY SUB-AGENT B, and it corrects the previous run's reading: nine explicit page breaks lock Prakashan at 10 pages, and a variant that removes 212 pt still renders 10 in LibreOffice - so shrinking Prakashan CANNOT push LO under 10; the cost of shrinking is CONTENT, not pagination. Its hRule=exact row arm passes the page test (>=155.8 pt off Google, need 95) and is disqualified because on Google it clamps away ~155 pt of Nastaliq and Arabic cards - a hidden overflow, not a fit. NEXT ARM on the two forms: a construct that shaves a page whose laid height misses the sheet, scoped on the RENDERER-MEASURED height, not ctx.budgetTw - the writer's own budget has been the wrong number at every attempt on this document. NEXT ARM on Prakashan: the 6801 twips of Google line-box excess is >=307 pt of WRAP COUNT, which no height construct can see; the font-name route is refuted, so the remaining untested term is the table's cell width / text-extent arithmetic.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 202 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED THIS RUN (relay 21:15, all with controls in one Drive pass, gpage-local.py on released bytes): (1) the BREAK-RUN CHARGE is REFUTED - giving a page-break paragraph's run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide) moves nothing: Google 12/12/11 unchanged, LibreOffice 9/9/10 unchanged. Google bills a break-only paragraph at its PARAGRAPH MARK. Do not spend a slot on the breaks. (2) THE ANCHOR CHARGE on top of it takes both forms 12 -> 11 reproducibly, and the census of that export answers the blank-sheet question: page 9 holds everything at 843.9 pt of an 842.0 pt sheet (2.0 pt OVER), the break paragraph is stranded on p10, the break pushes the panel to p11 and p10 is left empty. So the blank sheet is a 1.9-2.0 pt OVERFLOW, not a freed page - there is no freed page. A construct that takes ~2 pt off that page collapses it. NOT LANDED: it buys 11 and never 9, and it costs 8 documents one check each (59_shape_anchor x5, 46_text_crossing_rule, 44_header_footer, 25_invisible_text), which regress.py --check refuses. Do not re-derive it. (3) FONT FAMILY NAMES ARE NOT THE WRAP COUNT - every w:rFonts names a hyphenated family (Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu); de-hyphenating every name makes Prakashan WORSE, 11 -> 13, and leaves 041122 at 12. Google resolves those names. (4) MEASURED BY SUB-AGENT B, and it corrects the previous run's reading: nine explicit page breaks lock Prakashan at 10 pages, and a variant that removes 212 pt still renders 10 in LibreOffice - so shrinking Prakashan CANNOT push LO under 10; the cost of shrinking is CONTENT, not pagination. Its hRule=exact row arm passes the page test (>=155.8 pt off Google, need 95) and is disqualified because on Google it clamps away ~155 pt of Nastaliq and Arabic cards - a hidden overflow, not a fit. NEXT ARM on the two forms: a construct that shaves a page whose laid height misses the sheet, scoped on the RENDERER-MEASURED height, not ctx.budgetTw - the writer's own budget has been the wrong number at every attempt on this document. NEXT ARM on Prakashan: the 6801 twips of Google line-box excess is >=307 pt of WRAP COUNT, which no height construct can see; the font-name route is refuted, so the remaining untested term is the table's cell width / text-extent arithmetic.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
