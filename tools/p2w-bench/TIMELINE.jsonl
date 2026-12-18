@@ -28189,3 +28189,4 @@
 {"t": 1797567379.4356515, "ist": "09:46:19", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (8 in this pass)"}
 {"t": 1797567383.5658596, "ist": "09:46:23", "ev": "beat", "d": "p2w.py: scoring property-tax-receipt (10 in this pass)"}
 {"t": 1797567387.5587838, "ist": "09:46:27", "ev": "beat", "d": "p2w.py: scoring question-paper-marks-right-m (12 in this pass)"}
+{"t": 1797567401.5557594, "ist": "09:46:41", "ev": "beat", "d": "p2w.py: scoring salary-slip-corporate (2 in this pass)"}
