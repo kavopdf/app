@@ -6853,3 +6853,49 @@ than `ctx.budgetTw`, which is the number that has been wrong at every attempt; (
 charge's cost of eight documents one check each still holds on the tree as it stands — the 13:41
 measurement predates the baseline merge that cleared eq-matrix, and a re-measure could retire the
 blocker on the only construct measured to move these two documents at all.
+
+## 19 Dec 00:02 IST watchdog — nothing stopped, two flat rows, no cron tool
+
+health.py: measure-google done 244 of 244 (5.8 h), matrix done 244 of 244 with 233 on the engine in the
+tree (5.5 h), classify superseded (4.2 h), fix moving 8 attempt(s) in 3 h (0.5 h), txt moving 233 clean
+11 failing (8.7 h). health.py --stalled prints "nothing is stopped". stage.py: 241 scored, 3 refused,
+228 documents still failing a check. round.py --phase prints `fix`, with classes still open.
+
+**Both flat rows, with the fixer's attempt count beside them.** progress.py appended nothing (the
+2026-12-18 row was already committed) and printed 2026-12-17 -> 2026-12-18: .docx open 157 -> 157 no
+change, .txt failing 11 -> 11 no change, Google measured 239 -> 241 (+2), Google clean 13 -> 13 no
+change. The fixer's count for the same window is **8 attempt(s) in 3 h**. The flat .docx row is not
+idleness: the slot was claimed and released repeatedly this evening (`dcd2f8e6d` claim at the tip,
+`fa5848d95` release, `ee1021e41` release before it), and the fix row's own age is 0.5 h. The .txt 11
+has now read 11 on eleven consecutive committed rows (2026-12-08 through 2026-12-18); it cannot move
+while refusals are above zero, because the ordering rule in OWNERSHIP.md permits no row but page-count
+until then, and stage.py counts 3 refused of 241 scored.
+
+**The park rule is not triggered, so nothing is parked and nothing is re-decided.** The rule is a stall
+older than a day that nothing moved. Google measured moved 239 -> 241 inside the last day and refusals
+stand at 3, so `classpick.py --exhaust` was not run and the page-count class stays open. What would
+overturn it: a full day in which Google measured, the refusal count and .docx open are all unchanged.
+
+**No cron tool — a missing tool, not a decision.** `cron` is not in this run's tool list:
+`tool_call(name="cron", arguments={"action":"list"})` returns `TOOL_NOT_FOUND`, "'cron' is not
+available", and `tool_search` for cron returns only Netlify, Hugging Face, Drive, Sheets and Slides
+matches. So no cron state was read, nothing was paused, resumed, deleted or recreated, no cron id
+changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused. A paused or zombie
+cron cannot be moved by automation from this run. The calls it would have made, in the brief's order:
+`cron(action="list")`; then `cron(action="runs", cron_id=<id>)` for both fixer crons, ids read from
+HEALTH-BRIEF's table and never from memory; then `cron(action="pause", cron_id=<id>)` followed by
+`cron(action="resume", cron_id=<id>)` once per stalled stage for a stale `next_fire_at`; and
+`cron(action="delete", cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)` only for a zombie run whose newest run is `running`, `ended_at` null and started over
+an hour ago with the slot free.
+
+**The reopen and release rules did not fire, and that is evidence rather than absence.** `round.py
+--phase` prints `fix`, so `--reopen` (which needs a phase that is done) cannot apply. `ROUND.json`
+shows the slot claimed minutes before this pass read it — `fixer_started` newer than `fixer_last_beat`,
+`agents` empty, the claim commit `dcd2f8e6d` at the tip — so `--release-fixer --force` would have cut
+into a live claim, not a dead one. Nothing was released and nothing was reopened.
+
+**Unwatched, reported, not acted on.** `baseline_last_beat` is 74.59 h old (over three days) and
+`classifier_last_beat` 10.16 h old, while the matrix row is done and the classify row is superseded —
+both stages have no unit left to produce, so neither stale beacon is stopping the pipeline. They are
+also the two crons this run cannot inspect, because it has no cron tool.
