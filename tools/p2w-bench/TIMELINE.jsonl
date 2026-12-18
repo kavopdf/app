@@ -28665,3 +28665,28 @@
 {"t": 1797575225.8054967, "ist": "11:57:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797575236.358259, "ist": "11:57:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797575242.0506678, "ist": "11:57:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797575290.3742144, "ist": "11:58:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797575307.1081197, "ist": "11:58:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797575307.4605591, "ist": "11:58:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797575307.850657, "ist": "11:58:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797575327.4420624, "ist": "11:58:47", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797575327.7859154, "ist": "11:58:47", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797575328.147437, "ist": "11:58:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797575328.5995364, "ist": "11:58:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797575329.1062205, "ist": "11:58:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797575329.608608, "ist": "11:58:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797575330.0492282, "ist": "11:58:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797575330.492523, "ist": "11:58:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797575334.5699804, "ist": "11:58:54", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797575342.3436859, "ist": "11:59:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797575342.6813767, "ist": "11:59:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797575345.2109945, "ist": "11:59:05", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797575351.8160963, "ist": "11:59:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797575374.0058496, "ist": "11:59:34", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1797575374.1383593, "ist": "11:59:34", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1797575374.2125814, "ist": "11:59:34", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1797575375.6954699, "ist": "11:59:35", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1797575375.7537863, "ist": "11:59:35", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1797575375.785998, "ist": "11:59:35", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1797575398.5820334, "ist": "11:59:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797575404.2724955, "ist": "12:00:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

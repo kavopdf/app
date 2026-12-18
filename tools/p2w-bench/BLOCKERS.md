@@ -6746,3 +6746,17 @@ dead by the pipeline's own rule and the relay released it with `--release-dead-f
 
 What would overturn this: a beacon beat or a commit from that sandbox after 05:28:04 UTC. If one
 appears, this release was wrong and the next run must say so.
+
+### CORRECTION, 12:30 IST — that :50 sandbox was alive, and it landed a patch at 06:23:49
+
+The release above was made on the pipeline's own rule (46 min of silence > 45) and the rule was
+followed correctly, but the OUTCOME was wrong and this file must say so: at **06:23:49 UTC** the same
+sandbox pushed `25fe506b0` — "docx: a key/value block is one table, not two - Prakashan 12 -> 11
+pages in Google" — followed by `954f529fe` (attempt kept) and `1aee0c7b5` (its report) at 06:27:23.
+So it was working through a 55-minute stretch with no beacon beat, and between 06:14:46 (my claim)
+and 06:28 two runs worked the same tree. No commit of mine touched the engine, so nothing of theirs
+was overwritten; the engine in the tree is theirs (`25fe506b0`, hash `4c4ab5349244b4f2`).
+
+The defect this exposes is in the heartbeat, not in the reaping rule: a run that works for 55 minutes
+without beating is indistinguishable from a dead one, and the beacon is the only witness. The next
+run should make `attempt.py` and every long measurement beat, so that silence means death again.

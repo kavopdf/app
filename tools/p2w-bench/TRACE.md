@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 16 Dec 16:19 | fixer | attempt | page-count:itr-computation-with-slab-table -> reverted |
-| 16 Dec 16:20 | fixer | attempt | page-count:itr-computation-with-slab-table -> reverted |
-| 16 Dec 16:25 | classifier | claim | classifier claimed the slot |
-| 16 Dec 16:59 | fixer | claim | fixer claimed the slot |
-| 16 Dec 17:00 | fixer | build-engine | started |
-| 16 Dec 17:01 | fixer | build-engine | engine built in 8s |
 | 16 Dec 17:10 | fixer | build-engine | started |
 | 16 Dec 17:10 | fixer | build-engine | engine built in 8s |
 | 16 Dec 17:10 | fixer | build-engine | started |
@@ -409,3 +403,6 @@
 | 18 Dec 11:54 | fixer | attempt | page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved) |
 | 18 Dec 11:49 | fixer | commit-gate | started |
 | 18 Dec 11:57 | fixer | commit-gate | started |
+| 18 Dec 11:57 | fixer | build-engine | started |
+| 18 Dec 11:58 | fixer | build-engine | engine built in 7s |
+| 18 Dec 12:00 | fixer | commit-gate | started |

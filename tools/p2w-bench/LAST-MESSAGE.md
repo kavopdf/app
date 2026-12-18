@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 11:14 → running IST · 42 min**
+**18 Dec 2026 · slot 11:14 → running IST · 44 min**
 
 
 ## Which stage, and the two numbers that decide it
@@ -10,19 +10,29 @@
     244 verified | 13 pass every check offered | 227 fail at least one | 4 refused (page count)
     refused (page count), both gates: google 4 of 244, libreoffice 0 of 244
 
-so **Google refused 4, LibreOffice refused 0**, and both legs are current on the engine in the tree
-(`d68eac4fcd2fedff`): 244 of 244 rows on Google, 244 of 244 on LibreOffice. The four are
+so **Google refused 4, LibreOffice refused 0**. All of this run's measurements were taken on
+`d68eac4fcd2fedff`, when both legs were current on it (244 of 244 rows each). **The engine then moved
+under this run:** the :50 sandbox was alive and pushed `25fe506b0` at 06:23:49 UTC ("a key/value block
+is one table, not two - Prakashan 12 -> 11 pages in Google"), so the tree now hashes
+`4c4ab5349244b4f2` and `gverify --report` says google 244 of 244 current but **libreoffice 198 of
+244** - the two halves are no longer on one engine, and a LibreOffice pass rate across them is a
+comparison across engines. Google's count is unchanged by that patch: still **4 refused, 13 clean**.
+The four are
 `041122-Account_Opening_Form` (12 for 9), `Account_Opening_Form_Fillable_filled` (12 for 9),
 `Prakashan_Print_Fidelity_Handbook` (12 for 10) and `eq-matrix-05` (2 for 1).
 
 **Clean counts, both renderers, side by side: Google 13 pass every check, LibreOffice 68** of the
 240 documents the matrix pairs. Google is the number that matters and it did not move.
 
-**The slot.** The :50 run claimed at 05:21:31 UTC and beat for the last time at 05:28:04, then went
-silent - no beat, no commit, for 46 minutes. I polled its beacon seven times between 05:45 and 06:14
-UTC and the beat never moved, so at 06:14 I released it with `--release-dead-fixer`, put the reason
-and what would overturn it in `BLOCKERS.md`, and claimed at 11:44 IST. If that sandbox ever produces
-a beat or a commit after 05:28:04 UTC this release was wrong and the next run must say so.
+**The slot, and a correction I owe.** The :50 run claimed at 05:21:31 UTC and beat for the last time
+at 05:28:04, then went silent - no beat, no commit, for 46 minutes. I polled its beacon seven times
+between 05:45 and 06:14 UTC, the beat never moved, so at 06:14 I released it with
+`--release-dead-fixer` and claimed at 11:44 IST. **That call was wrong in outcome:** the same sandbox
+pushed `25fe506b0` at 06:23:49, so it was working through a 55-minute stretch with no beacon beat, and
+from 06:14:46 to 06:28 two runs worked the same tree. Nothing of mine touched the engine, so nothing
+of theirs was overwritten. The rule was followed correctly and the *heartbeat* is the defect: a run
+that works for 55 minutes without beating is indistinguishable from a dead one. That is written into
+`BLOCKERS.md` with the timestamps, and the next run should make every long measurement beat.
 
 ## Clean count
 
@@ -38,13 +48,13 @@ a beat or a commit after 05:28:04 UTC this release was wrong and the next run mu
 
 | Check-instances passing | **9662** of 10456 (92.4%) on 240 documents |
 | Check-instances still failing | **794** |
-| Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **14** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 7.3 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (62 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -58,7 +68,8 @@ a beat or a commit after 05:28:04 UTC this release was wrong and the next run mu
 
 ## Patches in hand, and which landed
 
-**None, and nothing landed.** No engine change, no build, no commit that moves a document, and
+**None of mine, and nothing of mine landed.** The one patch that landed today is the :50 sandbox's
+`25fe506b0` (Prakashan 12 -> 11 pages in Google, still refused at 11 for a 10-page source). No engine change, no build, no commit that moves a document, and
 **0 attempts** in `ATTEMPTS.json`. I did not land an unmeasured engine change in the last half hour
 of a slot: the register in `DO-NOT-REBUILD-REGISTER-16DEC-agent.md` is explicit that "a page count
 that did not move is not evidence the pixel leg is safe", and a full-corpus pixel leg does not fit in
@@ -144,7 +155,7 @@ of the file; the validator's duration check is what caught it. `round.py` had re
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 04:30** - 7.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 11:52** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -162,12 +173,12 @@ of the file; the validator's duration check is what caught it. `round.py` had re
 
 | | |
 |:--|:--|
-| Slot window | 11:14 → running · 42 min |
+| Slot window | 11:14 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
-| Longest silence | **17.4 min** — from 11:27:22, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 40 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 196 |
+| Longest silence | **4.6 min** — from 11:18:13, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 42 = 16%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -175,8 +186,17 @@ of the file; the validator's duration check is what caught it. `round.py` had re
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `measuring the corpus on the patched engine 4c4ab534 (78/243); patch in hand: Prakashan 12->11 pages in Google,`
+- `fixer released (dead claim, not this run's)`
+- `relay: slot taken from dead :50 claim; Stage A on the 4 Google page-count refusals`
 
 ## Best results this round
 

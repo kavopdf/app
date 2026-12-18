@@ -1,18 +1,18 @@
 {
- "started_ts": 1797572696.0,
- "started": "11:14",
- "ended_ts": null,
- "ended": null,
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [
   "00_pA-03",
   "00_pB-04"
  ],
- "obstacles_cleared": 0,
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "11:14",
+ "started_ts": 1797572696.0,
  "window_for_claim": 1797572696.0,
  "window_note": "relay 18dec: started_ts set to this sandbox's own start (11:14 IST). round.py restamped it to the claim (11:44) when the slot was taken from the dead :50 claim, so the header read 2 min over a 96-minute run - the 11 Dec run-window finding."
 }
