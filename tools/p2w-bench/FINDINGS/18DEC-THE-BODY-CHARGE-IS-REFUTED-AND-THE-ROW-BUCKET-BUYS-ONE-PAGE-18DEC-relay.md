@@ -136,3 +136,24 @@ which is where this belongs and where it was not built.
 
 Two of the three are one page from a construct that is measured and one scoping decision away from
 landing. The third has no measured lever at all.
+
+---
+
+## 7. And the scope cannot be widened into a landing form either — measured
+
+Arm C was re-run at FULL dose on the flagged page (`--full`: every eligible row on a page the
+model flags, not only up to the modelled excess). The output is **byte-identical** to Arm C's on
+all six documents, because the flagged page of `041122` carries only **15** eligible rows out of
+the 88 in the document.
+
+That is the answer to the whole family, and it is arithmetic rather than another render: **the
+bucket does not work by repairing the page that overflows, it works by taking 0.75 pt off every
+row of every table in the document, cumulatively.** The blanket arm lowers 79 of 88 rows and buys
+a page; the page-scoped arm lowers 15 and buys nothing. A scope that only touches overflowing
+pages therefore cannot buy the page, and a scope that touches every page is the blanket arm, which
+moves LibreOffice ink 0.75 pt a row.
+
+So the bucket is a construct whose Google gain and whose LibreOffice cost are the same 0.75 pt a
+row, and there is no scope that separates them. **Do not rebuild it.** What it does prove is the
+size of the deficit: the two forms are 2 pages over, not 3, and one of those two is 59 pt of
+accumulated row bucket.

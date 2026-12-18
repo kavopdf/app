@@ -112,7 +112,7 @@ def pages_of(body):
     return pages
 
 
-def transform(path, out_path, dry=False):
+def transform(path, out_path, dry=False, full=False):
     zin = zipfile.ZipFile(path)
     root = etree.fromstring(zin.read(DOCXML))
     body = root.find(W + "body")
@@ -131,6 +131,8 @@ def transform(path, out_path, dry=False):
             continue
         over += 1
         excess = h - sheet
+        if full:
+            excess = 1e9          # --full: every eligible row on a flagged page, not just the excess
         saved = 0.0
         for k in kids:
             if etree.QName(k).localname != "tbl":
@@ -169,6 +171,8 @@ def main():
     ap.add_argument("--out", dest="outdir", required=True)
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--full", action="store_true",
+                    help="lower EVERY eligible row on a flagged page, not only up to the modelled excess")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     docs = 0
@@ -179,7 +183,7 @@ def main():
             continue
         if a.only and a.only not in name:
             continue
-        o, n = transform(os.path.join(a.indir, name), os.path.join(a.outdir, name), a.dry)
+        o, n = transform(os.path.join(a.indir, name), os.path.join(a.outdir, name), a.dry, a.full)
         if n:
             touched.append((name, o, n))
             rows += n
