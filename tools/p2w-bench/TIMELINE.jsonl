@@ -29132,3 +29132,4 @@
 {"t": 1797582564.743104, "ist": "13:59:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797583040.7932923, "ist": "14:07:20", "ev": "beat", "d": "re-measuring the Google leg on the tree engine, chunk 1 of 4"}
 {"t": 1797583223.9652114, "ist": "14:10:23", "ev": "beat", "d": "re-measuring the Google leg on the tree engine, chunk 2 of 4"}
+{"t": 1797583434.4286108, "ist": "14:13:54", "ev": "beat", "d": "re-measuring the Google leg on the tree engine, chunk 3 of 4"}
