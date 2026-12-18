@@ -28759,3 +28759,4 @@
 {"t": 1797576751.5249436, "ist": "12:22:31", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797576757.0907357, "ist": "12:22:37", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797576759.9752178, "ist": "12:22:39", "ev": "beat", "d": "relay 12:22: slot claimed, reading handoff for Stage A"}
+{"t": 1797577038.7514286, "ist": "12:27:18", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
