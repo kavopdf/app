@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797565430.1101854
   },
-  "fixer_doing": "relay: pod built (244 PDFs, JDK 17, engine compiled) - finishing corpus conversion",
-  "fixer_doing_since": 1797565635.5084298,
+  "fixer_doing": "relay: two-arm page-count fix built (pageBreakBefore + shape coalescing) - compiling engine and rebuilding corpus",
+  "fixer_doing_since": 1797566305.9056017,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797565635.5084302,
+  "fixer_last_beat": 1797566305.9056022,
   "fixer_started": 1797565430.1101854,
   "history": [
     {

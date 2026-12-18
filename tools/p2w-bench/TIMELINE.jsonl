@@ -28015,3 +28015,6 @@
 {"t": 1797565628.4868603, "ist": "09:17:08", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1797565630.5073953, "ist": "09:17:10", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1797565635.5083318, "ist": "09:17:15", "ev": "beat", "d": "relay: pod built (244 PDFs, JDK 17, engine compiled) - finishing corpus conversion"}
+{"t": 1797565797.3449664, "ist": "09:19:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797565800.9726112, "ist": "09:20:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797566305.9053516, "ist": "09:28:25", "ev": "beat", "d": "relay: two-arm page-count fix built (pageBreakBefore + shape coalescing) - compiling engine and rebuilding corpus"}
