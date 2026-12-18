@@ -29709,3 +29709,4 @@
 {"t": 1797609074.043457, "ist": "21:21:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797609077.7710843, "ist": "21:21:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797609084.0175085, "ist": "21:21:24", "ev": "beat", "d": "relay: stage A, google refused 3, investigating 00_page_count"}
+{"t": 1797609128.9366505, "ist": "21:22:08", "ev": "beat", "d": "corpus-slice: 10 of 80 converted"}
