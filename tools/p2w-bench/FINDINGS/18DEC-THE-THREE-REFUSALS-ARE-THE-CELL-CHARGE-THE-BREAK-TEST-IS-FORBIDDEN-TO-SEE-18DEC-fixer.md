@@ -133,7 +133,30 @@ paragraph**. There is nothing to merge.
 
 ---
 
-## 5. What is left, stated so the next run does not re-derive it
+## 5. The census, taken — page 7's spill is one `cantSplit` row that no longer fits
+
+Measured directly from the HEAD bytes (page 7 carries one table, 24 rows):
+
+    page 7 table     16 649 tw = 832.45 pt of a 841.9 pt page -> 9.45 pt of headroom
+    row 23                     231.5 pt   atLeast   cantSplit
+    row 24                      41.4 pt   atLeast   cantSplit
+    all 24 rows                cantSplit
+
+And from the Google render: **g7's content stops at 686.6 pt**, so 155.3 pt of the sheet is empty
+when the content moves to g8. Row 23 needs 231.5 pt and cannot split, so it is pushed whole.
+
+That is the mechanism of page 7's split, and it is arithmetic rather than inference:
+
+    headroom on declared page 7                      9.45 pt
+    Google's growth over the 21 rows that precede it ~12 pt each  = ~250 pt
+    room left on g7 when the spill happens          155.3 pt   <  231.5 pt  (row 23)
+
+So the page does not overflow because it is over-full. It overflows because **a row too tall to fit
+the remaining room cannot be broken**. The refuted arm "drop all 88 `cantSplit` (12 -> 12)" dropped
+every one of them document-wide; the narrower form — release `cantSplit` only on a row whose declared
+height exceeds the room the page will actually have — has not been measured.
+
+## 6. What is left, stated so the next run does not re-derive it
 
 The only lever that survives §2 and §3 is **fewer declared lines, or a smaller declared em, on the
 three pages that spill** — and both cost fidelity, which the 42 checks measure. Concretely, the
@@ -149,14 +172,14 @@ untested options are:
    construction. This has not been measured. It is the one arm that answers the objection in §3
    rather than ignoring it.
 
-## 6. A number in the findings that does not agree with another finding
+## 7. A number in the findings that does not agree with another finding
 
 For Prakashan, `18DEC-PRAKASHANS-SURPLUS-SHEET-IS-SECTION-06-NOT-THE-CARRIER` puts the surplus on
 declared page 8, and the rowbucket/body-charge finding says declared page 9. A run reading the
 second one will census the wrong page. Both are prose; neither carries a sheet map like §1. **Take
 the sheet map before dosing.**
 
-## 7. What was NOT done, said plainly
+## 8. What was NOT done, said plainly
 
 * No engine change was made, so there is no patch in hand and nothing to commit but this file and
   the two attempt records.
