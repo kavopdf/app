@@ -1,6 +1,8 @@
+**Stage A. Google refused 3 of 244, LibreOffice refused 0 of 244 — unchanged, so nothing outside `[page-count]` may run. Clean: 13 in Google, 11 on the LibreOffice proxy.** Two attempts, both measured on released bytes against a control rendered in the same Drive pass, both refuted: the page-break run's inherited 11 pt is not what Google bills (12/12/11 unchanged, LibreOffice 9/9/10 unchanged), and the anchor charge that takes both forms 12 → 11 leaves page 9 at 843.9 pt of an 842.0 pt sheet, so the blank sheet is a 1.9 pt overflow rather than a freed page. Neither can land: the first moves nothing, the second buys 11 and never 9 and costs eight documents a check.
+
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 20:14 → 20:55 IST · 40 min**
+**18 Dec 2026 · slot 21:15 → running IST · 23 min**
 
 
 ## Clean count
@@ -22,8 +24,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 32 row(s) that are not this tree's document vs 212 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (268 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 6.3 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 27 row(s) that are not this tree's document vs 217 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,64 +41,55 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:40 | **reverted** | 0/244 | ARM A, the BODY-SCOPED line charge (bodycharge.py: w:line := round(1.2207*max(2.25,size)*20), w:before := before - the difference, so the LibreOffice advance before+line is unchanged by construction). |
-| 20:40 | **lead** | 2/244 | ARM B, ONE BUCKET UNDER EVERY RULED ROW (rowbucket.py: an atLeast w:trHeight is lowered by 15 tw where it still covers the cell's own sum of before+line, so Google's staircase lays the declaration). R |
-| 20:46 | **reverted** | 0/244 | ARM C, the bucket SCOPED BY THE PAGE-OVERFLOW MODEL (rowbucket-page.py: split the body at w:br type=page, compute each declared page's Google laid height with the measured law before+1.2207*max(2.25,s |
+| 21:32 | **reverted** | 0/244 | BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives |
+| 21:36 | **reverted** | 0/244 | BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos |
 
 ## Why nothing moved, in this run's own words
 
-> Stage A, and the stage did not move: Google refused 3 of 244, LibreOffice refused 0 of 244, and all
-> three constructs measured today either buy nothing or buy something that cannot be separated from
-> what it costs.
+> Stage A, and the stage did not move: Google refused 3 of 244, LibreOffice refused 0 of 244, and both
+> constructs measured tonight were refuted rather than landed.
 >
-> **One bucket (0.75 pt) off every ruled row that still covers its cell takes the two forms from 12
-> pages to 11**, measured against a control released and rendered in the same Drive pass that
-> reproduced the store at 12 / 12 / 11. LibreOffice page counts do not move (9 / 9). So 59 pt of the
-> deficit is accumulated row bucket - and the census of the two renders this run had already paid for
-> refutes my own first reading of what is left. gpage.py keeps the PDF it exports, so the surplus
-> sheets identify themselves: control, 12 pages, p10 is row 33, p11 is declared page 9's text plus 665
-> anchors, p12 is the last carrier's 15; bucket arm, 11 pages, p9 is declared page 8 whole including
-> row 33, **p10 is a BLANK SHEET - 0 words, 0 characters, 0 images** - and p11 carries declared page
-> 9's text and **all 680 anchors on one sheet**. The anchor layer does not split because of a
-> per-anchor charge; the bucket puts all 680 together. What the bucket bought back, a blank sheet took.
-> 041122 is 11 pages of which 9 are real, and the next defect is that empty sheet, not the shape
-> layer.
+> **The break paragraph is not a lever, and that is new.** `DocxWriter` writes each declared page break
+> as a paragraph whose mark declares `sz=2` and `line=1 exact`, but whose run carries no `<w:rPr>` at
+> all, so it inherits Calibri 11 pt. That is the identical shape to the anchor carrier that Google was
+> measured to bill at 13.44 pt per paragraph, and it looked like 98 pt of free height on 041122 across
+> its eight breaks. It is not: giving the run the mark's own size moved nothing at all - Google 12 / 12
+> / 11, LibreOffice 9 / 9 / 10, control and arm rendered in the same pass. Google bills a break-only
+> paragraph at its **paragraph mark**, which already declares 1 pt, so the breaks cost the document
+> nothing and no future run should spend a slot on them.
 >
-> **The bucket cannot be scoped, and that is arithmetic rather than another render.** The gain is
-> cumulative: the blanket arm lowers 79 of 88 rows across every page and buys a page; the page-scoped
-> arm lowers the 15 eligible rows of the one page that overflows and buys nothing - and at full dose
-> on that page the output is byte-identical, because there are only 15 eligible rows there. A scope
-> that touches every page is the blanket arm, which moves LibreOffice ink 0.75 pt a row, past the
-> 5 pt tolerance from about row 8 down; that is what `ROW_RUNG_MAX_ROWS = 10` exists for, and it is
-> why the blanket form is not landed.
+> **The blank sheet on the two forms is a 1.9 pt overflow, not a freed page.** The anchor charge (the
+> reverted `7b38fcc0f` construct, rebuilt as a post-write pass) on top of the break charge takes both
+> forms 12 -> 11, reproducibly. The census of that 11-page export is the answer to the question the last
+> finding left open: page 9 holds everything at **843.9 pt of an 842.0 pt sheet**, so the break
+> paragraph that ends it is stranded on page 10, the break pushes the panel to page 11, and page 10 is
+> left with nothing on it. The earlier reading - that the arm freed a page and a blank sheet took it -
+> is wrong by the arithmetic: there is no freed page, there are 19 twips of overflow on one page, and a
+> construct that takes 2 pt off page 9 collapses the blank sheet entirely.
 >
-> **The body-scoped line charge is refuted structurally.** It is the one construct in the family that
-> cannot move the LibreOffice baseline (it writes the charge into `w:line` and takes it out of
-> `w:before`, so `before + line` is unchanged), which is exactly why it was worth the round trip. It
-> cannot reach these pages because the paragraphs that cost them declare `w:before = 0`: a carrier
-> declares `before=0, line=1` and Google lays 2.7466 pt on it, so there is nothing to pay the charge
-> out of and the guard skips it. Only 14, 15 and 30 paragraphs per document were eligible, and no page
-> moved.
+> **And the anchor charge still cannot land, which is why it is not the route.** It buys 11 and never 9,
+> and it costs eight documents one check each - `59_shape_anchor` on five, `46_text_crossing_rule`,
+> `44_header_footer`, `25_invisible_text` on three more - which `regress.py --check` refuses by rule. I
+> tried to take the missing 2 pt a cheaper way, by folding page-anchored carrier paragraphs into
+> adjacent text paragraphs, on the principle that a page-anchored shape takes no room in the flow and
+> its host paragraph is an artefact of the writer. Measured on the document's own XML before spending a
+> Drive round trip: **one carrier per document** has a text-bearing neighbour; the rest sit beside
+> tables. That reaches 1.2 pt of the 1.9 pt needed, so it was not rendered.
 >
-> **One instrument fact worth more than the three attempts.** A bare `ConvertAll` does not produce the
-> document the store measured. The corpus path runs `_merge_carriers` and `_merge_baselines` as
-> post-write passes, and the difference is 37 190 bytes of `document.xml` on `041122` (4 026 209
-> against 3 989 019) starting exactly where the engine emits one carrier paragraph per anchored
-> drawing instead of folding them. Both arms today were built from the corpus path's own bytes, which
-> is why the control reproduced the store to the page. Any run that builds an arm with `ConvertAll` by
-> hand is measuring a document nobody has ever rendered.
->
-> **What remains.** Three refusals, unchanged in count. Two of them are one page closer, and their
-> surplus is one blank sheet plus one page the bucket did not free; `Prakashan_Print_Fidelity_Handbook` (11 for 10) has no
-> measured lever at all - its extra sheet is body flow and the body charge does not move it. The three
-> tools stay in the tree with the measurements that justify them, and the family is closed with the
-> arithmetic that closes it so the next run does not spend a slot re-deriving it.
+> **What remains, and the shape of it.** The two forms need three sheets each and the only measured
+> lever buys one at a cost of eight documents; their next arm is a construct that shaves a page whose
+> laid height misses the sheet by a few points, scoped by the renderer-measured height rather than the
+> writer's own budget - the number that has been wrong on this document at every attempt.
+> `Prakashan_Print_Fidelity_Handbook` (11 for 10) still has no measured lever: its surplus is section 06
+> splitting on a multiscript table whose lines Google wraps more times than the model can see, and every
+> change that shrinks its flow risks pushing LibreOffice under 10 pages, which would trade a Google
+> refusal for a LibreOffice one. Google is primary; that trade is not a fix.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** |
+| Measured | **2026-12-18 15:22** - 6.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -105,21 +98,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Overflow model audit` | Explore | 20:53 | - | not recorded |
-| `Finding audit and probe plan` | Explore | 20:53 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:14 → 20:55 · 40 min |
+| Slot window | 21:15 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
-| Longest silence | **12.2 min** — from 20:15:17, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **35 min of 40 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 38 |
+| Longest silence | **9.2 min** — from 21:22:54, after `corpus-slice: 80 of 80 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **15 min of 22 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -127,11 +117,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **2 min** | `#` |
-| fix - diagnose and change the engine | **14 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **5 min** | `#####` |
+| fix - diagnose and change the engine | **13 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `relay: stage A, google refused 3, investigating 00_page_count`
+- `00_page_count -> reverted`
+- `heartbeat from a run that does not hold fixer: relay: writing the report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -150,3 +146,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
