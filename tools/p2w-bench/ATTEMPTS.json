@@ -2170,20 +2170,8 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 25,
+  "attempts": 26,
   "history": [
-   {
-    "at": "2026-12-16 14:26",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "no engine change - byte-level arm on the emitted .docx"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "FULL-PAGE-EXTENT ANCHORS ARE NOT THE CHARGE. 041122 carries 2653 wp:anchor drawings, all behindDoc, all relativeFrom=page, all inside one sheet (max page-relative y 835.7 pt of 841.9); 17 of them declare wp:extent 7559993x10692003 EMU - the whole A4 page - for a custGeom that draws a line or a box. Clamping those 17 extents (and their a:ext) to 1 EMU: Google 12 -> 12 (gpage-local.py, tag extent16dec, this run), LibreOffice 9 -> 9. Refuted - the page-sized declaration is not what makes Google lay 12 sheets for 9.",
-    "total": null
-   },
    {
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
@@ -2320,6 +2308,18 @@
     "outcome": "reverted",
     "reason": "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (14",
     "total": 1
+   },
+   {
+    "at": "2026-12-19 04:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google ",
+    "total": 1
    }
   ],
   "last": null,
@@ -2335,9 +2335,10 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size.",
+  "reason": "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it.",
   "reasons": [
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
    "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
@@ -2345,7 +2346,8 @@
    "ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured that page as 2.0 pt over the sheet, so 5.6 pt of declared height (80 -> 72 tw on all 62) should have collapsed the empty 12th sheet. Byte probe on the HEAD build, Drive -> Google Doc -> PDF -> PyMuPDF. GOOGLE 12 -> 12 AND THE RENDER DID NOT MOVE AT ALL: g11's content bottom is 791.6 pt before and 791.6 pt after, all twelve sheet bottoms identical to the HEAD leg. Tokens unchanged 4476. Declared pages 9 -> 9, so LibreOffice cannot move either. Proved wrong: w:line in this range does not reach Google's page at all - Google lays 1.18 em regardless of the declared value, so no dose of the declared pitch on these paragraphs can move a Google page. That closes the shave-the-pitch family for this document with a measurement rather than an inference.",
    "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD.",
    "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed.",
-   "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size."
+   "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size.",
+   "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it."
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",
