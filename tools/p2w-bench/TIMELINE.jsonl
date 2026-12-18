@@ -28038,3 +28038,4 @@
 {"t": 1797566151.694892, "ist": "09:25:51", "ev": "beat", "d": "corpus re-measure 84/243 on the landed pitch-in-line engine; regress gate refuses until all 243"}
 {"t": 1797566155.0442736, "ist": "09:25:55", "ev": "beat", "d": "score-slice: slice 1 starting, 159 to go"}
 {"t": 1797566164.2336187, "ist": "09:26:04", "ev": "beat", "d": "p2w.py: scoring 380_runbook_terminal_output (2 in this pass)"}
+{"t": 1797566168.2537172, "ist": "09:26:08", "ev": "beat", "d": "p2w.py: scoring 382_architecture_diagram (4 in this pass)"}
