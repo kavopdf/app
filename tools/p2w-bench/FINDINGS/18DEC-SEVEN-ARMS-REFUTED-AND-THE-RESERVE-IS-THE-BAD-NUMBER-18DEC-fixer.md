@@ -111,6 +111,8 @@ the tree's own build, so the only variable is the construct.
 | 5 | widen to 3600000 EMU | eq-matrix-05 | 2 | 2 | no effect |
 | 6 | fold `before` into `line` only where `line < 1.2 × sz` (404 paragraphs) | 041122 | 12 | 12 | no effect |
 | 7 | `-Dp2w.autoreserve=1200` (section 3) | 4 docs | 12/12/12/2 | 14/14/19/2 | **worse** |
+| 8 | drop all 88 `w:cantSplit` from the 30-row identity table | 041122 | 12 | 12 | no effect |
+| 9 | delete the trailing carrier paragraph (15 anchored shapes) outright | 041122 | 12 | 12 | no effect |
 
 Arm 4 and 5 were built to test a specific hypothesis this run formed from the render: Google places
 each text box's text at the anchor's x and y (measured: `posOffset` 3524847 EMU = 277.6 pt, Google
@@ -130,13 +132,27 @@ leading in `w:before="188"`) is inside that set and folding it does not recover 
 
 ## 5. What is left, with the numbers
 
+**Arms 8 and 9 refute this run's own first reading of the record, so the reading is withdrawn.** The
+17 Dec finding says `041122`'s third surplus page "is a second, separate construct: body child 428 …
+carrying 15 anchored text boxes … It is pushed to a fresh page." It is not. Deleting that paragraph
+outright leaves the render at **12 pages**, and the pages differ exactly where they should — page 12
+carries 15 images before and **0** after — so the deletion took effect and the page survived without
+them. Likewise all 88 `cantSplit` flags can be removed from the identity table with **no change to the
+page count at all**: Google does not push that table by refusing to split a row.
+
+The per-page census says why. Google's page 3 carries **99 words** where the source page 3 is full,
+and page 5 carries 1812. The reflow starts on **page 1**, not at the table on page 8 — the growth is
+distributed over the whole dense form, not localised in one construct. That is the same conclusion the
+pitch-in-line arm reached from the other direction, and it is why every single-construct arm on this
+document has died.
+
 The four refusals are one class and it is not the reserve, not the carrier count, not the text-box
-width, and not the tiny-line construct. From the per-page census the previous runs already measured,
-the surplus is:
+width, not `cantSplit`, and not the tiny-line construct. From the per-page census the previous runs
+already measured, the surplus is:
 
 * `041122` / `Fillable` — p10 = the notes block of source p8 (143 words), p11 = all of source p9,
-  p12 = 0 words. The table above the notes grows ~+27 pt in Google over 30 rows and the page has
-  ~6 pt of slack, so a 6 pt growth cascades two pages.
+  p12 = 0 words. **The surplus is not the table's `cantSplit` and not the trailing carrier (arms 8, 9);
+it accumulates across pages 1–8.**
 * `Prakashan` — p11 = all of section 08 (170 words), p12 = 0 words. Section 08 opens with two
   2-column tables (6843 tw and 7347 tw, both `tblInd=794`) emitted where the source has one 4-column
   row, so they stack for +122 pt.
@@ -152,20 +168,17 @@ sheet — they are stacked, not side by side, and the defect is that they are tw
 ## 6. The next arm, stated so the next run does not re-find any of this
 
 The one construct that survives every refutation above is the **row-height growth on
-`trHeight atLeast` + `cantSplit` tables**: `041122`'s 30-row identity table, `Prakashan`'s two
-stacked tables. In `041122` the engine's own model already disagrees with the declaration — declared
-sum 14,810 tw against a laid sum of 15,255 tw — and Google grows it further. It is the construct that
-turns a 6 pt growth into two pages.
-
-That is a layout arm on the table model, not a Google-charge arm, and it has a blast radius the
-corpus can measure statically before anything is built: every document whose page ends in such a
-table. Build it behind a flag, measure the four refusals first (four Drive round trips, ~2 minutes on
-the documented route), and only then the corpus.
+`trHeight atLeast` tables** — but only as a *contributor*, not as the switch: arm 8 removed every
+`cantSplit` and moved nothing, so the table's indivisibility is not the mechanism and the growth is
+accumulated over the whole form. `Prakashan` is the cleanest remaining single construct and should be
+taken first: its two stacked 2-column tables (6843 tw and 7347 tw, both `tblInd=794`) should be one
+4-column row, and that is a writer defect that pays **+122 pt** in both renderers, not a Google-charge
+tuning.
 
 ## 7. What this run did not do
 
-It did not lower the refusal count. It closed no row. It landed no engine change, because the seven
+It did not lower the refusal count. It closed no row. It landed no engine change, because the nine
 arms it built were all refuted by measurement and a refuted arm is not a patch. What it did do is
-remove the 00:56 run's one open task (the reserve, section 3), refute six constructs that would
-otherwise be rebuilt (section 4), and correct three numbers in the record (sections 1, 2, 5) that were
-being used to steer the next arm.
+remove the 00:56 run's one open task (the reserve, section 3), refute eight constructs that would
+otherwise be rebuilt (sections 4 and 5), and correct four numbers in the record (sections 1, 2, 5)
+that were being used to steer the next arm — including one this run wrote itself and then refuted.

@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 10:01 → running IST · 19 min**
+**18 Dec 2026 · slot 10:01 → running IST · 22 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (61 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (257 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 9 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,6 +49,8 @@
 | 10:17 | **reverted** | None/None |  |
 | 10:17 | **reverted** | None/None |  |
 | 10:17 | **reverted** | None/None |  |
+| 10:23 | **reverted** | None/None |  |
+| 10:23 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
@@ -79,44 +81,6 @@
 > measure statically before anything is built. That is what the next run should take, and the finding
 > names it with its numbers.
 
-### The run before this one said
-
-> Nothing moved because the one construct that cleared a Google refusal had a cost the pipeline had
-> never measured, and measuring it at full corpus scale is what refuted it.
->
-> The pitch-in-line arm (`-Dp2w.pitchinline`, already in the tree gated OFF and never measured at
-> corpus scale) folds the line pitch out of `w:before` and into `w:line`. It works on the primary
-> renderer: eq-matrix-05 went 2 pages to 1 - CLEARED, against a control converted in the same session
-> - and Prakashan went 12 to 11. Google refusals 4 -> 3, content byte-identical.
->
-> It is refuted by its own pixel leg. Landing it and scoring all 243 documents made rank.py read seven
-> documents displaced hard: 410_form_xobject_reused 0.00 -> 62.44, 417_rotate180_and_mirrored
-> 5.50 -> 66.79, script-bengali-02 2.84 -> 63.71, script-malayalam-06 5.29 -> 57.95, checkbox-blank-05
-> 0.00 -> 54.07, 20_numbered_list_separate_column_txtpos 0.02 -> 52.88, 412_page_labels_roman
-> 0.00 -> 52.76.
->
-> The cost is structural, not a tuning error. A line's baseline is `before + 0.8 * box`. Moving the
-> pitch out of `before` and into the box lifts every baseline by `0.2 * delta`; cancelling that lift
-> makes the advance grow by the same amount. No setting preserves both, so a reader that ignores
-> `exact` cannot be charged the page's pitch without the text moving.
->
-> The 8-document pixel screen read 8 of 8 "same" before the corpus pass, and so did the 6-document
-> screen on 16 Dec. A screen that size cannot see this arm's cost. That is the finding: the corpus pass
-> is not a formality, and the 16 Dec arm was correctly not landed.
->
-> Three further arms were refuted without spending a build, each by a measurement rather than an
-> argument: routing ruled-table cell boxes to the page carrier has ZERO dose on these four documents
-> (0 of 2653/2656/502/36 anchors sits inside a w:tc); moving the final paragraph's anchors out of it
-> changes nothing (still 2 pages); and pinning the 11 `atLeast` rows exact at natural height changes
-> nothing (still 2 pages), as does stripping all 36 anchored shapes - so the surplus sheet is the text
-> flow, not the drawing objects.
->
-> Separately, scoring HEAD's engine for the first time exposed a regression nobody could see while the
-> committed table was measured on an older engine: script-mixed-indian-07 renders 32.46 against a
-> frozen baseline of 6.39. That is Stage-A work for the next run and it is left visible, not frozen.
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -136,12 +100,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 10:01 → running · 19 min |
+| Slot window | 10:01 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 18 |
 | Longest silence | **15.4 min** — from 10:01:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **15 min of 16 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **21 min of 22 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -149,8 +113,8 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
