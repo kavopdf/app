@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797571291.4798799
   },
-  "fixer_doing": "relay: slot taken from dead :50 claim; Stage A on the 4 Google page-count refusals",
-  "fixer_doing_since": 1797574498.0087967,
   "fixer_engine_at_claim": "edb810976",
   "fixer_last_beat": 1797574498.008797,
-  "fixer_started": 1797576513.2854745,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
