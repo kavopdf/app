@@ -6708,3 +6708,29 @@ cleared a Google refusal since the last parking test, and the arms refuted on th
 leg were refuted for cost, not reach. What would overturn it: an arm that keeps its LibreOffice pixel
 leg and still cannot move a page count on Google; .docx open moving off 157 with no refusal clearing;
 or the refusal count standing with no untried arm left.
+
+## 18 Dec 09:13 IST - relay: the slot was dead, and "measure-google is blind" was false
+
+**The slot was released by force, with the numbers.** `ROUND.json` on origin at 09:12 IST:
+`fixer_started` 08:54, `fixer_last_beat` 08:09 - a claim with **no beat after it**, 63.9 minutes stale
+against `CLAIM_STALE_MIN["fixer"] = 45`. The 08:54 claim committed one thing ("claim: fixer takes the
+slot") and nothing else in 19 minutes, and its own beat never advanced. `--release-fixer --force`
+printed "releasing after 18 minute(s) with 3 attempt(s)", which is the attempt ledger's count for the
+class, not the dead run's work.
+
+**The 09:07 watchdog said the slot was live and that the Google leg cannot be built. Both were
+wrong, and the second one has cost every run since 07 Dec its measurement.**
+
+    claim with a beacon behind it   -> the beacon is 08:09, BEFORE the 08:54 claim. Age is read from
+                                       fixer_last_beat, not from fixer_started.
+    no JVM, no corpus PDFs, --ensure cannot build
+                                    -> corpus-fetch.sh: 244 PDFs, 0 missing, 6 s
+                                       jdk-fetch.sh: JDK 17 from api.adoptium.net, 4 s
+                                       pod-prep.sh: libs from repo1.maven.org + engine + 244
+                                       conversions, 2 min 21 s
+                                       gverify --report: 244 of 244 current on BOTH legs
+
+Both hosts answer 200 from this pod. **The rule this leaves behind: a claim that a measurement cannot
+be taken must name the call that failed and its error.** "No JVM" without `curl api.adoptium.net`
+having been tried is a guess, and this one was repeated in two reports and in HEALTH-BRIEF's table
+before it was tested. What would overturn it: a pod where those three commands fail, with the error.
