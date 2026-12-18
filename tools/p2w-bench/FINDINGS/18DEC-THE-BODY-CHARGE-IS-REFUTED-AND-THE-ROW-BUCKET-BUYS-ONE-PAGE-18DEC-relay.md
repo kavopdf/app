@@ -157,3 +157,46 @@ So the bucket is a construct whose Google gain and whose LibreOffice cost are th
 row, and there is no scope that separates them. **Do not rebuild it.** What it does prove is the
 size of the deficit: the two forms are 2 pages over, not 3, and one of those two is 59 pt of
 accumulated row bucket.
+
+---
+
+## 8. The census of the two renders this run already paid for — and it refutes §6's reading
+
+`gpage.py` keeps the PDF it exported, so the surplus sheets of both arms can be identified for
+nothing. `gverify.py::_page_census`'s own four fields (PyMuPDF, on Google's own export):
+
+    control (12 pages, release bodycharge-18dec-relay, bctl-)
+      p7  483 words 2694 chars  28 drawings   0 images
+      p8  523 words 2659 chars   8 drawings  26 images
+      p9  436 words 2033 chars  44 drawings   9 images
+      p10 143 words  624 chars   5 drawings   0 images   <- row 33
+      p11 125 words  259 chars 142 drawings 665 images   <- declared page 9's text + 665 anchors
+      p12   0 words    0 chars   1 drawing   15 images   <- the last carrier's 15 anchors
+
+    bucket arm (11 pages, release rowbucket-18dec-relay, buck-)
+      p9  579 words 2657 chars  45 drawings   9 images   <- declared page 8 whole, row 33 included
+      p10   0 words    0 chars   1 drawing    0 images   <- A BLANK SHEET
+      p11 125 words  259 chars 142 drawings 680 images   <- declared page 9's text + ALL 680 anchors
+
+Two things follow, and the first one contradicts what §6 of this finding says.
+
+1. **The anchored shape layer does not split because of a per-anchor charge.** In the bucket arm all
+   680 anchors sit on ONE sheet, with declared page 9's 259 characters, exactly as the source drew
+   them. In the control they are split 665 / 15 because the flow above them had moved. So the
+   sentence "no construct in this repository reaches that" is wrong: the bucket reaches it. What the
+   bucket did not do is remove the sheet the split was sitting on.
+2. **The bucket's page was row 33 (p10 in the control, gone in the arm), and it cost one blank
+   sheet** — p10 of the arm carries 0 characters and 0 images. So 041122 is now 11 pages made of
+   9 real ones, one blank sheet, and one surplus. The blank sheet is the next defect, it is new
+   information, and it is not a table row.
+
+**This is why the count is 11 and not 10:** the arm fixed the row and the anchor split and bought
+nothing back, because a sheet with nothing on it took the page the row had freed.
+
+## 9. Correction to §6 and §7 above
+
+§6 says "the two forms are 2 pages over, not 3". At HEAD they are **3** over (12 for 9); the bucket
+arm makes them **2** over. §7's "one of those two is 59 pt of accumulated row bucket" charges the
+same 59 pt twice — once to the row and once to the sheet it did not free. The measured statement is
+the census above: one sheet of the three is row 33, one is the blank sheet the arm created, and the
+anchor split is a consequence of the flow, not a defect of its own.

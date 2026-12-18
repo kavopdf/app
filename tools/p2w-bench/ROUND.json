@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "20:53",
+        "claim": 1797605098.3731353,
+        "result": "rowbucket-page.py under-reads: it omits the row's rule (the engine charges content+rule, DocxWriter writtenRowsTw), the row bucket on rows it already counts, and cantSplit semantics; the right model is a greedy row packer, not a page total. Concluded a post-write pass cannot beat the engine's own ctx.googleExtraTw/pageBudgetTw accumulation.",
+        "role": "Explore",
+        "title": "Overflow model audit"
+      },
+      {
+        "at": "20:53",
+        "claim": 1797605098.3731353,
+        "result": "Flagged every inference in the finding as fact: the 'deficit is 2 pages' sentence (it is 3 at HEAD), the double-charged 59 pt in \u00a77, and ROW_RUNG_UNDER_TW quoted as 15 when the engine has 10. Left a numbered, cheapest-first probe plan for the shape-layer split.",
+        "role": "Explore",
+        "title": "Finding audit and probe plan"
+      }
+    ],
     "agents_for_claim": 1797605098.3731353
   },
   "fixer_doing": "corpus-slice: 1 of 1 converted",
