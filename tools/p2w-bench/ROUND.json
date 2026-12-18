@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797621920.986058
   },
-  "fixer_doing": "writing the finding: the 3 surplus pages are the tables, not the line boxes",
-  "fixer_doing_since": 1797624263.0425882,
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797624263.0425887,
-  "fixer_started": 1797621920.986058,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
