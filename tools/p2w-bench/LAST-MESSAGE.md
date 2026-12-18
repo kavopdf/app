@@ -1,3 +1,38 @@
+# 18 DEC FIXER - STAGE A, GOOGLE 4 REFUSED / LO 0, ONE ARM CLEARED A REFUSAL AND WAS REFUTED ON THE PIXEL LEG
+
+**Stage A.** slot 09:13 -> running IST. Google refused **4**, LibreOffice refused **0** - both read live off `gverify.py --report`
+after the corpus was built and fully scored on this pod. While either is above zero the only legal row
+is `[page-count]`, and that is the only kind touched.
+
+**No patch landed. No refusal count was lowered. The one arm that reached Google 4 -> 3 was refuted by
+its own pixel leg at corpus scale, reverted, and recorded as attempt 150.**
+
+| | Google | LibreOffice |
+|---|---:|---:|
+| documents clean, every check offered | **13** | **68** |
+| documents refused (page count) | **4** | **0** |
+
+The four refusals, unchanged: `041122-Account_Opening_Form` 12/9, `Account_Opening_Form_Fillable_filled`
+12/9, `Prakashan_Print_Fidelity_Handbook` 12/10, `eq-matrix-05` 2/1.
+
+**What the pitch-in-line arm bought, before it was refuted:** `eq-matrix-05` 2 -> 1 (CLEARED,
+450 characters preserved, ink bottom 817.3 of 842.0 pt) and `Prakashan` 12 -> 11. **What it cost:**
+`410_form_xobject_reused` 0.00 -> 62.44, `417_rotate180_and_mirrored` 5.50 -> 66.79,
+`script-bengali-02` 2.84 -> 63.71 and four more. The 8-document pixel screen had read 8 of 8 "same".
+The cost is structural - preserving the advance while moving height into the box lifts every baseline
+by `0.2 * delta`, and cancelling the lift grows the advance by the same amount.
+
+**Left standing:** engine reverted to `d68eac4fcd2fedff`, corpus rebuilt on it, all 243 re-scored on
+HEAD, `regress.py --check` **PASS**. Finding:
+`FINDINGS/PITCH-IN-LINE-IS-REFUTED-AT-CORPUS-SCALE-18DEC-fixer.md`.
+
+**New this run, and Stage-A work for the next one:** scoring HEAD's engine for the first time exposed
+`script-mixed-indian-07` at **32.46** against a frozen baseline of **6.39** - a regression hidden for
+weeks because `benchmarks/RANKING.csv` was measured on `7cef7b3b4a2da27c` and never on the engine in
+the tree.
+
+---
+
 # P2W Fixer - Run Report
 
 **18 Dec 2026 · slot 09:13 → 09:44 IST · 30 min**
@@ -23,7 +58,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify engines: 2 engines over the 12 row(s) that are not this tree's document: 19282927258e6ed6=8, 7cef7b3b4a2da27c=4 vs those rows are a sum across builds; 232 row(s) are the tree's document; gverify-lo engines: 2 engines over the 48 row(s) that are not this tree's document: d68eac4fcd2fedff=45, 7cef7b3b4a2da27c=3 vs those rows are a sum across builds; 196 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (60 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -143,3 +178,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

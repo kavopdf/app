@@ -1,6 +1,6 @@
 # 18 DEC FIXER - STAGE A, GOOGLE 4 REFUSED / LO 0, ONE ARM CLEARED A REFUSAL AND WAS REFUTED ON THE PIXEL LEG
 
-**Stage A.** slot 08:54 -> running IST. Google refused **4**, LibreOffice refused **0** - both read live off `gverify.py --report`
+**Stage A.** slot 09:13 -> running IST. Google refused **4**, LibreOffice refused **0** - both read live off `gverify.py --report`
 after the corpus was built and fully scored on this pod. While either is above zero the only legal row
 is `[page-count]`, and that is the only kind touched.
 
