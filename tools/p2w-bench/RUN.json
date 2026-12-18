@@ -1,6 +1,7 @@
 {
  "agents": [
-  "00_pA-05"
+  "00_pA-05",
+  "00_pB-06"
  ],
  "attempts": 2,
  "class": "00_page_count",

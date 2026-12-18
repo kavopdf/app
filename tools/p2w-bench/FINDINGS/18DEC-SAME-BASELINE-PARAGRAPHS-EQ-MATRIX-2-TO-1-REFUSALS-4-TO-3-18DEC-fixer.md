@@ -26,6 +26,41 @@ stated below that the next run must close or revert on.**
 > while the pipeline's own build of it still renders 2 pages. The record was restored from `HEAD`.
 > Until that stamping is fixed, a collect of a post-processed `.docx` is not trustworthy.
 
+
+## CORRECTION, written at 19:52 by this same run — the blast radius in the text above is WRONG
+
+This run reported "20 of 244 documents, 352 merges" and "sixteen of the 20 touched documents are
+1-page sources, so they cannot fall below their count". A second sub-agent measured it independently
+and **both sentences are wrong**. The true figures, from the tool's own dry-run over a tree whose
+every input is byte-identical to the build the store describes:
+
+    the gate fires on   24 documents, 358 merges     (not 20 / 352)
+    1-page sources      17 of the 24                 (not 16 of 20)
+    MULTI-PAGE sources   7 - these CAN fall below their source count and become newly refused
+
+The seven that can newly refuse, each needing a Google page measurement **before** the 42 checks are
+read: `324_loan_amortisation_schedule` (source 7), `412_page_labels_roman` (5), `416_many_tiny_pages`
+(300), `417_rotate180_and_mirrored` (2), `602_bookmarked_annual_report` (3),
+`Prakashan_Print_Fidelity_Handbook` (10), `academic-paper-ieee-2col-abstract` (2).
+
+**`416_many_tiny_pages` takes 299 merges.** It is the one EXEMPT document, it is 300 pages, and it is
+the single largest blast radius in the corpus. A change that rewrites 299 paragraphs of it has not
+been measured at all.
+
+The "20 / 352" this run measured was suppressed by four documents that an earlier, buggy pass of the
+same tool had left half-merged; a clean tree gives 24 / 358. `Prakashan` (11 pages, source 10) and
+`academic-paper-ieee-2col-abstract` (2, source 2) were measured unchanged, and `eq-inline-01` at 1.
+The other five multi-page documents and all of `416` were **not** measured.
+
+**This strengthens, and does not weaken, the next run's obligation:** measure all 24 — page count
+first for the seven, then the 42 checks for every one — and if any loses a check or a page, switch
+`_merge_baselines` off at its three call sites in `corpus-convert.py` and record the refutation.
+
+`gcheck.py` measures from a GitHub release, not a local file, so the sequence is: rebuild the corpus
+(`corpus-convert.py --force -j 4`, ~1.6 min), publish a release from **that same build**, then
+`gcheck.py --tag <new> --suffix <new label> --stems-from <file> --jobs 4`. `--suffix` must be new
+every time; a reused label measures the earlier upload.
+
 ## What was read before anything was changed
 
     python3 tools/p2w-bench/gverify.py --report | head -4
