@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 13:59 → running IST · 1h 08m**
+**18 Dec 2026 · slot 13:59 → 15:08 IST · 1h 09m**
 
 
 ## Clean count
@@ -74,9 +74,9 @@
 > now paid: both halves are measured on `4c4ab5349244b4f2`, 244 of 244 current.
 >
 > **Two defects this run hit, both measured.** (1) The `041122` record written at 08:53 by a concurrent
-> run read 11 pages on this same engine; the same build measured twice in this run reads 12. That is the
-> non-deterministic-build defect recorded on 17 Dec — a verdict keyed on a byte-identical rebuild is not
-> available for these documents — so I re-measured and committed the 12. (2) `runclock.py` printed
+> run read 11 pages on this same engine; the same build measured twice in this run reads 12. The cause is
+> the next paragraph and it is not the 17 Dec non-determinism: the tag that record was measured from held
+> a different build. I re-measured and committed the 12. (2) `runclock.py` printed
 > `claimed 09:12, elapsed 11 min` for a run that claimed at 08:29; the window is still restamped by
 > whoever claims next, which is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
 > still open. This run's true duration is about 58 minutes.
@@ -119,12 +119,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:59 → running · 1h 08m |
+| Slot window | 13:59 → 15:08 · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
+| Tool beats | 50 |
 | Longest silence | **10.1 min** — from 14:43:13, after `heartbeat from a run that does not hold fixer: re-measuring the LibreO` |
 | Silences over 2 min | 11 |
-| Time with no tool call | **65 min of 68 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **65 min of 69 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,7 +138,7 @@
 | record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 15 min, found dead, no beat`
 - `re-measuring the Google leg on the tree engine, chunk 1 of 4`

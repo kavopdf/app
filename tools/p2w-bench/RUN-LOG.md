@@ -198,3 +198,4 @@
 | 18 Dec 13:41 | fixer | attempt 00_page_count -> kept (2/244 moved) |
 | 18 Dec 13:59 | fixer | slot claimed - fixer running |
 | 18 Dec 14:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 18 Dec 15:08 | fixer | slot FORCED released - no reason given |
