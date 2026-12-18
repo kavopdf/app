@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "20:06",
+        "claim": 1797601903.8104458,
+        "result": "p10 = table row 33 (cantSplit, declared 111 pt), p11 = declared page 9, p12 = last carrier; hypothesised atLeast->exact",
+        "role": "Explore",
+        "title": "Account form page count"
+      },
+      {
+        "at": "20:06",
+        "claim": 1797601903.8104458,
+        "result": "measured bytes from release tag; surplus sheet is Google page 9 = source page 8 split; hypothesised Nastaliq line boxes in cantSplit cells",
+        "role": "Explore",
+        "title": "Prakashan page count"
+      }
+    ],
     "agents_for_claim": 1797601903.8104458
   },
   "fixer_doing": "relay: verifying two page-count hypotheses in DocxWriter",
