@@ -119,3 +119,41 @@ and the next run should not re-derive it: it is measured, it is repeatable, and 
 
 Google refused **3**, LibreOffice refused **0** — unchanged. Two attempts recorded (184, 185), both
 `reverted`, both with a measured reason.
+
+---
+
+## 6. Attempt 186 — the hyphenated font family names. REFUTED in one round trip.
+
+Two sub-agents ran on the two open questions (both recorded in `RUN.json`). One of them found the only
+term big enough to hold Prakashan's unexplained excess: **every `w:rFonts` in these documents names a
+HYPHENATED family** — `Noto-Serif` (1 980 occurrences in Prakashan), `Noto-Sans` (714),
+`Noto-Nastaliq-Urdu` (84), `DejaVu-Sans-Mono` (225). A renderer that cannot resolve `Noto-Sans` falls
+back to a substitute, and a wider substitute is exactly the wrap count the writer's model cannot see.
+
+Measured, one Drive round trip per document, de-hyphenating every name (041122: 135 names,
+Prakashan: 3 153):
+
+    document                                  Google HEAD   de-hyphenated
+    Prakashan_Print_Fidelity_Handbook             11             13   <- WORSE
+    041122-Account_Opening_Form                   12             12
+
+So Google **is** resolving the hyphenated names, and the space form is a different, taller face. The
+hypothesis is refuted and the wrap-count term is still unexplained; it is not font naming.
+
+## 7. Two corrections to this report's own reasoning, from the sub-agents
+
+1. **Prakashan cannot be pushed off 10 pages by shrinking.** §3 of the report says every change that
+   shrinks its flow "risks pushing LibreOffice under 10 pages". Measured by the second sub-agent on the
+   file: nine explicit `w:br w:type="page"` breaks lock the count, and a variant that removes 212 pt
+   still renders 10 pages in LibreOffice. The real cost of shrinking this document is **content**, not
+   pagination. The trade I described does not exist.
+2. **The `hRule="exact"` arm on Prakashan's section-06 table does pass the page test and is
+   disqualified for the right reason.** Declaring each row at its content height takes ≥155.8 pt off
+   Google's table (95 needed) and −60.8 pt off LibreOffice, still 10 pages — but on Google it clamps
+   away ~155 pt of the Nastaliq and Arabic cards. That is a hidden overflow, not a fit, and it must not
+   be landed.
+
+Also measured, and it closes the `w:trHeight` bucket for this document: the section-06 table is 6 rows,
+five of them carry 275 twips of declared air, and the bucket is worth **0 pt** on rows that are
+content-bound — which is every row on a page that overflows. LibreOffice lays the table at 392.0 pt
+against a 384.0 pt declaration.

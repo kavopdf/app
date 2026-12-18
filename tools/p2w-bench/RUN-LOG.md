@@ -1,4 +1,3 @@
-| 15 Dec 22:22 | fixer | slot claimed - fixer running |
 | 15 Dec 22:49 | classifier | slot claimed - classifier running |
 | 15 Dec 23:49 | fixer | slot claimed - fixer running |
 | 16 Dec 00:05 | fixer | slot FORCED released - Stage A attempt built, compiled and measured on 50 documents and reverted; attempt.py refused every legal name for a page-count row (00_page_count is SKIPPED, page-count:<doc> is not a class), recorde |
@@ -198,3 +197,4 @@
 | 18 Dec 21:15 | fixer | slot claimed - fixer running |
 | 18 Dec 21:32 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 21:36 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
+| 18 Dec 21:51 | fixer | attempt 00_page_count -> reverted (0/244 moved) |

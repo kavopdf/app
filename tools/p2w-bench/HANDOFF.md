@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-03 | 00_page_count | B | Google-side share5 of the four remaining refused documents, via gpage. | 08:44 | 08:20 | running |  |
-| Spil-01 | Spill discriminator: pageInkBottomPt room (254 vs 2614) separates 330 from 406 |  |  | 17:26 |  | running |  |
 | Prin-01 | Printed-vs-emitted audit: AUTOPAGE auto= is pre-shave; 041122 pages 5-6 emitted 1674/1399 over |  |  | 17:26 |  | running |  |
 | pagegoogle-render-census-01 | page-count | google-render-census | Which documents does Google refuse, and where exactly does the render  | 00:44 | A per-document census with want/got and the extra page's own geometry | running |  |
 | lineindependent-replication-01 | lineRule | independent-replication | Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages  | 00:49 | Four page counts, or a refutation | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | explB-01 | explore | B | synthesise the whole page-count history: 43 distinct approaches, what  | 17:23 | 17:05 | running |  |
 | 00_pA-05 | 00_page_count | A | every page-count arm already tried, per document, with its measured be | 18:23 | 18:33 | running |  |
 | 00_pB-06 | 00_page_count | B | the exact list, class split and gcheck command for the 24 documents th | 18:30 | 19:52 | running |  |
+| 00_pA-06 | 00_page_count | A | the 2 pt on page 9 - a general construct that shaves a page whose laid | 21:52 | 21:45 | running |  |
+| 00_pB-03 | 00_page_count | B | Prakashan's 95 pt - is the multiscript table fittable without shrinkin | 21:52 | 21:49 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:09` agent deployed: 00_page_count / A - what Google pages 10-12 of 041122 hold and the smallest general change that remo
-- `14:09` agent deployed: 00_page_count / B - which construct puts eq-matrix-05 on two Google sheets and whether any general c
-- `14:42` attempt 167 on 00_page_count -> reverted
 - `15:07` agent deployed: 00_page_count / A - where do 041122's three surplus pages come from - per-page flow census from the 
 - `15:07` agent deployed: 00_page_count / B - falsify the revert claim against the measurement store
 - `16:00` attempt 168 on 00_page_count -> reverted
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:46` attempt 183 on 00_page_count -> reverted (0/244 moved)
 - `21:32` attempt 184 on 00_page_count -> reverted (0/244 moved)
 - `21:36` attempt 185 on 00_page_count -> reverted (0/244 moved)
+- `21:51` attempt 186 on 00_page_count -> reverted (0/244 moved)
+- `21:52` agent deployed: 00_page_count / A - the 2 pt on page 9 - a general construct that shaves a page whose laid height mi
+- `21:52` agent deployed: 00_page_count / B - Prakashan's 95 pt - is the multiscript table fittable without shrinking, and doe
 
 ## Where the rest of the state lives
 

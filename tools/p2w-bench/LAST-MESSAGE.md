@@ -1,8 +1,8 @@
-**Stage A. Google refused 3 of 244, LibreOffice refused 0 of 244 — unchanged, so nothing outside `[page-count]` may run. Clean: 13 in Google, 11 on the LibreOffice proxy.** Two attempts, both measured on released bytes against a control rendered in the same Drive pass, both refuted: the page-break run's inherited 11 pt is not what Google bills (12/12/11 unchanged, LibreOffice 9/9/10 unchanged), and the anchor charge that takes both forms 12 → 11 leaves page 9 at 843.9 pt of an 842.0 pt sheet, so the blank sheet is a 1.9 pt overflow rather than a freed page. Neither can land: the first moves nothing, the second buys 11 and never 9 and costs eight documents a check.
+**Stage A. Google refused 3 of 244, LibreOffice refused 0 of 244 — unchanged, so nothing outside `[page-count]` may run. Clean: 13 in Google, 11 on the LibreOffice proxy.** Three attempts, every one measured on released bytes against a control rendered in the same Drive pass, every one refuted: the page-break run's inherited 11 pt is not what Google bills (12/12/11 unchanged, LibreOffice 9/9/10 unchanged); the anchor charge takes both forms 12 → 11 but leaves page 9 at 843.9 pt of an 842.0 pt sheet, so the blank sheet is a 1.9 pt overflow rather than a freed page; and de-hyphenating the font family names makes Prakashan worse, 11 → 13. Nothing landed, because the only construct that moves a refusing document buys 11 and never 9 and costs eight documents a check.
 
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 21:15 → running IST · 23 min**
+**18 Dec 2026 · slot 21:15 → running IST · 36 min**
 
 
 ## Clean count
@@ -24,8 +24,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 6.3 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 27 row(s) that are not this tree's document vs 217 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 6.5 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 27 row(s) that are not this tree's document vs 217 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,7 @@
 |--:|:--|--:|:--|
 | 21:32 | **reverted** | 0/244 | BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives |
 | 21:36 | **reverted** | 0/244 | BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos |
+| 21:51 | **reverted** | 0/244 | FONT FAMILY NAMES ARE NOT THE WRAP-COUNT CAUSE. Every w:rFonts in these documents uses a HYPHENATED family name - Noto-Serif, Noto-Sans, Noto-Nastaliq-Urdu, DejaVu-Sans-Mono - and a sub-agent proposed |
 
 ## Why nothing moved, in this run's own words
 
@@ -89,7 +90,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 6.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 6.5 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,18 +99,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-06` | the 2 pt on page 9 - a general construct that shaves | 21:52 | - | - |
+| `00_pB-03` | Prakashan's 95 pt - is the multiscript table fittabl | 21:52 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:15 → running · 23 min |
+| Slot window | 21:15 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **9.2 min** — from 21:22:54, after `corpus-slice: 80 of 80 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **15 min of 22 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **13.5 min** — from 21:38:02, after `heartbeat from a run that does not hold fixer: relay: writing the repo` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 36 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,9 +121,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **5 min** | `#####` |
-| fix - diagnose and change the engine | **13 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **5 min** | `###` |
+| fix - diagnose and change the engine | **25 min** | `################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 

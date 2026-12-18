@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 184,
+  "attempts": 185,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 13:37",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: a key/value block is one table, not two - Prakashan 12 -> 11 pages in Google"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "FRAGMENT ROW REGROUP, POST-WRITE FORM: clears eq-matrix-05 (2 -> 1 pages, Google refused 4 -> 3 of 244, LibreOffice 0) but regress.py --check REFUSES it - 29 documents fail MORE of Google's 42 checks ",
-    "total": 244
-   },
    {
     "at": "2026-12-18 13:41",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives ",
     "total": 244
+   },
+   {
+    "at": "2026-12-18 21:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -391,12 +391,13 @@
    "reverted",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives that run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide; 8 on 041122, 8 on Fillable, 9 on Prakashan). Measured with gpage-local.py on released bytes, one Drive round trip each, control and arm in the same pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11, last-page ink bottom 11.2 pt both sides on the forms. LibreOffice on the same bytes: 9/9, 9/9, 10/10 - identical. So Google bills a break-only paragraph at its PARAGRAPH MARK, not at its run: the 13.44 pt per carrier measured on eq-matrix-05 does not transfer to a w:br run, and the break paragraph is already free. The 8 breaks on 041122 cost it nothing. Refuted in both renderers; the pass is not wired in.",
+  "reason": "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f).",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -537,7 +538,8 @@
    "ARM A, the BODY-SCOPED line charge (bodycharge.py: w:line := round(1.2207*max(2.25,size)*20), w:before := before - the difference, so the LibreOffice advance before+line is unchanged by construction). Released with its control (bodycharge-18dec-relay, suffix bc1) and measured in one Drive pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11; control reproduces the store 12/12/11; LibreOffice 9/9/10 on both. REFUTED and structurally, not by dose: the paragraphs that cost the page declare w:before=0 (carrier: before=0, line=1, Google lays 2.7466), so there is nothing in w:before to pay with and the guard skips them - only 14/15/30 paragraphs per document were eligible. This closes the 'body-only scoping is the untested remainder' left by attempt 4 (chargeinline) of 18 Dec.",
    "ARM B, ONE BUCKET UNDER EVERY RULED ROW (rowbucket.py: an atLeast w:trHeight is lowered by 15 tw where it still covers the cell's own sum of before+line, so Google's staircase lays the declaration). Released as rowbucket-18dec-relay, suffix rb1, measured in one Drive pass against the same-run control: 041122-Account_Opening_Form 12 -> 11, Account_Opening_Form_Fillable_filled 12 -> 11, Prakashan_Print_Fidelity_Handbook 11 -> 11. 79/77/66 rows lowered of 88/93/79. LibreOffice page counts 9/9/10 unchanged. NOT landed: the two forms are still refused (11 vs 9) - the remaining sheet is the anchored shape layer of declared page 9, which the bucket does not touch - and blanket application moves LibreOffice ink 0.75 pt a row, past the 5 pt tolerance from about row 8, which is what ROW_RUNG_MAX_ROWS=10 exists for (very-long-single-column-table 2.36 -> 38.84). The landing form is the same bucket SCOPED to the page whose Google laid height exceeds the sheet, at ROW_RUNG_UNDER_TW=15, using ctx.googleExtraTw vs pageBudgetTw.",
    "ARM C, the bucket SCOPED BY THE PAGE-OVERFLOW MODEL (rowbucket-page.py: split the body at w:br type=page, compute each declared page's Google laid height with the measured law before+1.2207*max(2.25,size) and max(laid(trHeight), cell content), and lower atLeast rows only on a page whose height exceeds the sheet, only up to the computed excess). Dry run over the 244: 6 documents touched, 53 rows - blast radius small, which is the point. Measured (rowbucketpage-18dec-relay, suffix sp1): 041122 12 -> 12, Fillable 12 -> 12, and the four other touched documents 59_landscape 2, landscape-page 3, newsletter-3col 1, script-tamil-01 1 all unchanged. REFUTED as a scoping criterion: the model's excess on the 041122 page is ~11 pt, so 15 rows were lowered, and the page needs the ~59 pt the blanket arm spends on 79 rows (which does buy 11 pages). The model under-reads the overflow, so the scope must be the engine's own page-fit judgement (ctx.googleExtraTw vs pageBudgetTw), not a re-derivation of it.",
-   "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives that run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide; 8 on 041122, 8 on Fillable, 9 on Prakashan). Measured with gpage-local.py on released bytes, one Drive round trip each, control and arm in the same pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11, last-page ink bottom 11.2 pt both sides on the forms. LibreOffice on the same bytes: 9/9, 9/9, 10/10 - identical. So Google bills a break-only paragraph at its PARAGRAPH MARK, not at its run: the 13.44 pt per carrier measured on eq-matrix-05 does not transfer to a w:br run, and the break paragraph is already free. The 8 breaks on 041122 cost it nothing. Refuted in both renderers; the pass is not wired in."
+   "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives that run the mark's own sz=2 (18 documents, 47 paragraphs corpus-wide; 8 on 041122, 8 on Fillable, 9 on Prakashan). Measured with gpage-local.py on released bytes, one Drive round trip each, control and arm in the same pass: 041122 12 -> 12, Fillable 12 -> 12, Prakashan 11 -> 11, last-page ink bottom 11.2 pt both sides on the forms. LibreOffice on the same bytes: 9/9, 9/9, 10/10 - identical. So Google bills a break-only paragraph at its PARAGRAPH MARK, not at its run: the 13.44 pt per carrier measured on eq-matrix-05 does not transfer to a w:br run, and the break paragraph is already free. The 8 breaks on 041122 cost it nothing. Refuted in both renderers; the pass is not wired in.",
+   "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a post-write pass. Measured on released bytes through gpage-local.py, control 12 pages the same pass: 041122 12 -> 11, Fillable 12 -> 11. Census of the 11-page export (PyMuPDF): p1-p8 identical to control, p9 now holds 579 words ink bottom 843.9 of a 842.0 pt sheet (1.9 pt OVER), p10 is BLANK (0 words, ink 11.2), p11 is the panel with all 680 images at ink 769.7. So the sheet the earlier finding called 'the blank sheet the arm created' is the stranded break paragraph of a page that misses the sheet by 1.9 pt: p9 overflows, the break-only paragraph lands on p10, and the break pushes the panel to p11, leaving p10 with nothing. Recovering it needs ~2 pt off page 9's flow, not another row. NOT LANDED, for two reasons measured here and before: it buys 12 -> 11 and never 9, and the anchor charge costs 8 documents one check each (measured 18 Dec, 7b38fcc0f)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
