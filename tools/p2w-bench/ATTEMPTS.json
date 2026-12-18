@@ -2160,7 +2160,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 19,
+  "attempts": 22,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2286,10 +2286,25 @@
     "at": "2026-12-19 01:37",
     "outcome": "reverted",
     "reason": "arm H: cell before=0 AND 88 trHeight hRule=exact together - Google 12 -> 11, identical to arm G, so exact adds nothing. Cell margins are 0 on all 26 tables, so padding is not the rest"
+   },
+   {
+    "at": "2026-12-19 01:48",
+    "outcome": "reverted",
+    "reason": "arm I: every trHeight v -> 15*floor(v/15)-8 (the Google 0.75pt row staircase, laidTw(d)=(round(d/15)+1)*15) - declared 1961.3 -> 1902.0 pt, Google 12 -> 10. FIRST ARM IN FOUR RUNS TO CLEAR MORE THAN O"
+   },
+   {
+    "at": "2026-12-19 01:48",
+    "outcome": "reverted",
+    "reason": "arm J: one bucket lower, v -> 15*floor(v/15)-15 - Google 12 -> 10, identical to arm I. The row-height gain saturates at 10"
+   },
+   {
+    "at": "2026-12-19 01:48",
+    "outcome": "reverted",
+    "reason": "arm K: arm I + arm G (cell before zeroed) - Google 12 -> 10, identical to arm I alone. The last page is neither the row height nor the cell before"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-18T20:07Z",
+  "last_attempt": "2026-12-18T20:18Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",

@@ -154,3 +154,53 @@ This is why the next fix must **make the content shorter**, not declare the row 
 and H already proved `hRule="exact"` is ignored; arms D and G prove `cantSplit` and cell margins
 are not it. The one lever left with a measured effect is the cell population (arm G, 12 -> 11),
 and the two candidate ways to take the rest are written in "What this does NOT yet do" above.
+
+---
+
+## The staircase, and the first arm that cleared two pages
+
+A second agent answered "why is each row 0.4 pt taller" from the writer's own code. The engine
+already knows the law - `DocxWriter:109`:
+
+    private static int laidTw(int declaredTw) {
+        return (Math.round(declaredTw / 15f) + 1) * 15;
+
+Google lays a declared `w:trHeight` at the next 0.75 pt lattice point **plus one pixel**, so
+`laidTw(d) - d > 0` for every `d` and **Google never lays a row at or below its declaration**.
+On the 24-row Annexure table the rows declare 344-348 tw; every one lays at 360 tw = 18.00 pt,
+which is exactly the 18.0 pt gap measured off the render.
+
+Whole document: declared 1,961.30 pt, laid 2,024.25 pt, **+62.95 pt over 88 rows** - against
+47.2 pt of room on the two segments that are 99.4 % and 95.0 % full.
+
+### Arms measured against that
+
+| arm | change | Google pages |
+|---|---|---|
+| I | every `trHeight` `v` -> `15*floor(v/15) - 8` (declare 8 tw under the lattice point) | **12 -> 10** |
+| J | one bucket lower, `15*floor(v/15) - 15` | **10** (saturated) |
+| K | arm I + arm G (cell `w:before` zeroed) | **10** (arm I alone) |
+
+Arm I is the first change in four runs to clear **more than one** surplus page on this document.
+Declared total 1,961.3 -> 1,902.0 pt, and Google renders 10.
+
+Arm J says the gain saturates: pushing a further bucket buys nothing, which is what the model
+predicts - once the declaration is under the lattice point the row lays there, and going lower
+only risks the row being grown back to its content.
+
+Arm K says the last page is neither the row height nor the cell `before`. With the tables gone
+Google renders 9 (arm F) and with them present but the rows on the lattice it renders 10, so
+**one page is still inside the table and is not either of the two levers measured so far.**
+
+### What the next run should do
+
+1. Land the lattice rule in the writer at `DocxWriter:9560` / `:9643-9646`, where the flat
+   `rowHeightTw = max(...)` and the flat `-= ROW_RUNG_UNDER_TW` (10 tw, and only for tables of
+   `ROW_RUNG_MAX_ROWS = 10` rows or fewer - which is why the 24-row Annexure never got it).
+   Blast radius: 152 of 244 corpus documents carry a top-level table (308 tables, 2,425 rows);
+   the other 92 cannot reach the code. The Google leg must be measured through Drive, because
+   `regress.py --check` gates on a soffice render and this construct has moved the two renderers
+   in opposite directions before.
+2. Find the last page. It is inside the table, it is not `trHeight`, it is not cell `w:before`,
+   it is not `hRule="exact"`, not `cantSplit`, not cell margins, and not the anchored shapes.
+   The one cell holding 17 paragraphs is the first place to look.
