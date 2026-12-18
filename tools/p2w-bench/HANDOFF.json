@@ -381,10 +381,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "00:44",
-   "text": "agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e"
-  },
-  {
    "at": "00:49",
    "text": "agent deployed: lineRule / independent-replication - Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 witho"
   },
@@ -619,6 +615,10 @@
   {
    "at": "21:32",
    "text": "attempt 184 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "21:36",
+   "text": "attempt 185 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

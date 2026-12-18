@@ -1,6 +1,3 @@
-| 15 Dec 21:28 | fixer | attempt 00_page_count -> kept (2/3 moved) |
-| 15 Dec 21:37 | fixer | attempt 00_page_count -> kept (1/3 moved) |
-| 15 Dec 21:37 | fixer | attempt 00_page_count -> kept (2/3 moved) |
 | 15 Dec 22:22 | fixer | slot claimed - fixer running |
 | 15 Dec 22:49 | classifier | slot claimed - classifier running |
 | 15 Dec 23:49 | fixer | slot claimed - fixer running |
@@ -199,3 +196,5 @@
 | 18 Dec 20:40 | fixer | attempt 00_page_count -> lead (2/244 moved) |
 | 18 Dec 20:46 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 21:15 | fixer | slot claimed - fixer running |
+| 18 Dec 21:32 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
+| 18 Dec 21:36 | fixer | attempt 00_page_count -> reverted (0/244 moved) |

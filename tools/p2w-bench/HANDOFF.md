@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:41` attempt 166 on 00_page_count -> kept (2/244 moved)
-- `14:09` agent deployed: eq-matrix-05: anchored-shape carrier paragraph is 440.6 pt of uncharged Google flow; arm removes 455.6 pt and does not clear the sheet /  - 
 - `14:09` agent deployed: 00_page_count / A - what Google pages 10-12 of 041122 hold and the smallest general change that remo
 - `14:09` agent deployed: 00_page_count / B - which construct puts eq-matrix-05 on two Google sheets and whether any general c
 - `14:42` attempt 167 on 00_page_count -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:40` attempt 181 on 00_page_count -> reverted (0/244 moved)
 - `20:40` attempt 182 on 00_page_count -> lead (2/244 moved)
 - `20:46` attempt 183 on 00_page_count -> reverted (0/244 moved)
+- `21:32` attempt 184 on 00_page_count -> reverted (0/244 moved)
+- `21:36` attempt 185 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 

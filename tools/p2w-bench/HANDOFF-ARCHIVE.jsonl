@@ -1600,3 +1600,5 @@
 {"_list": "notes", "_entry": {"at": "17:26", "text": "agent deployed: Printed-vs-emitted audit: AUTOPAGE auto= is pre-shave; 041122 pages 5-6 emitted 1674/1399 over /  - "}}
 {"_list": "notes", "_entry": {"at": "17:26", "text": "attempt 127 on 00_page_count -> reverted (0/7 moved)"}}
 {"_list": "notes", "_entry": {"at": "19:07", "text": "attempt 128 on 00_page_count -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:23", "text": "attempt 133 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "00:44", "text": "agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e"}}
