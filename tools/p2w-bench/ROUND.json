@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "p2w.py: scoring 62_two_col_newsletter_pull_q (2 in this pass)",
-  "fixer_doing_since": 1797565563.660005,
+  "fixer_doing": "p2w.py: scoring price-list-right-aligned-amo (4 in this pass)",
+  "fixer_doing_since": 1797565654.7296941,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797565563.6600056,
+  "fixer_last_beat": 1797565654.7296946,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
