@@ -100,3 +100,42 @@ LibreOffice two page counts (9/9/10/1/1 → 10/10/10/1/1), so it is now refuted 
 3. `eq-matrix-05` and `Prakashan` both end on a **shapes-only carrier paragraph** (0 words, 1 drawing,
    15/22 images) alone on a sheet. That is one mechanism with two documents, and it is the smallest
    of the three to attack.
+
+---
+
+## THE ONE MECHANISM ALL FOUR END ON: A PAGE-RELATIVE ANCHORED BOX BILLED TO ITS HOST
+
+Measured on `041122` with three probes, each a real Drive render of the same bytes with one thing
+changed. Section 7 (source page 7) was taken from **2 Google sheets to 1 sheet's worth of content**
+by removing the duplicate cells, and the last row still spilled:
+
+| probe | what changed | Google page 7 ink bottom | page 8 |
+|:--|:--|--:|--:|
+| HEAD | - | 686.6 | 489.6 pt, 21 blocks |
+| 4 | row heights x 0.95 | 677.5 | 489.6 pt, 21 blocks |
+| 2 | the 7 duplicate cells emptied | **773.9** | 68.4 pt, 4 blocks |
+| 5 | duplicates emptied **and** rows x 0.945 | 755.9 | 68.4 pt, 4 blocks |
+
+Probe 5 leaves **86 pt of room on page 7** and the row that spills needs **41.4 pt**. It spills anyway.
+That row is the table's last row and it holds **one thing: the page number `7`, an anchored box**, and
+it lands at y **1.5-13.1** on page 8 - the top of the sheet, not its foot.
+
+That is the same mechanism a read-only sub-agent measured on `401_trifold_brochure`: **Google bills the
+paragraph a page-relative anchored box is hosted in for the box's whole page offset** rather than
+honouring `relativeFrom="page"`. A box the page drew at y = 830 makes its host row 830 pt tall, so the
+row can never fit after any page that has already used more than 12 pt, and it is pushed whole.
+
+It is also what page 12 of `041122` is (**0 words, 1 drawing, 15 images**) and page 12 of `Prakashan`
+(**0 words, 1 drawing, 22 images**): a carrier paragraph that holds nothing but page-anchored boxes,
+alone on a sheet. Three of the four refusals end this way, and `eq-matrix-05`'s page 2 is the same
+signature (17 images, 53 characters, 0 words).
+
+**The arm this points at, and it is untested:** in `DocxWriter.anchorShape` (`:8414`, the carrier
+paragraph is emitted at `:8462`), emit `wp:positionV relativeFrom="paragraph"` with the offset rebased
+to the carrier's own flow y (`offsetY = boxYpt - carrierFlowYpt`) for a body-level box, keeping
+`relativeFrom="page"` for stamps. LibreOffice cannot tell the difference - the carrier's flow position
+plus the rebased offset is the same paper coordinate - so the LO page count and the ink should not move.
+**Refutes it:** Google still spills the row, or any LO page count or ink moves. The known
+counter-signal is `401_trifold`, where `relativeFrom="paragraph"` was still 2 pages - but for boxes
+hosted **inside table cells**, where the cell is the container Google bills. A body-level box was never
+measured, and the `7` is a body-level box in a table row.
