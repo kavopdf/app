@@ -6657,3 +6657,54 @@ no arm left that is untried rather than refuted.
 **Still open, unchanged: the report checker cannot carry the class count.** `round.py --phase` prints
 only `fix`; rounds done and open classes come from `round.py --status`, which `lastmessage.py`'s `_CMDS`
 does not run. Not edited here - it is not the watchdog's file, and this entry is the request.
+
+**18 Dec 09:07 IST - nothing stopped, and the two flat rows with the attempt count beside them.**
+`health.py --stalled` exits 0: matrix done at 244 of 244, fix moving at 9 attempt(s) in 3 h, txt
+moving at 233 clean and 11 failing, classify waiting on the stage before it. `progress.py` appended
+nothing because today already has a row; it reads against 17 Dec as .docx open 157 -> 157 (flat since
+11 Dec), .txt failing 11 -> 11 (flat since 6 Dec), Google clean 13 -> 13 (flat since 10 Dec), Google
+measured 239 -> 240 (+1). So the two rows the brief names are flat with 9 fixer attempts in the last
+3 h beside them, and that is the fourth consecutive pass to record it. It is not a coordination
+failure and it is not re-opened here: the gate `classpick.py` ranks on moved in the pass that released
+at 05:50, where a page-count refusal cleared and the gate went from 5 to 4 refused, so a document can
+leave the refused set while `google clean` stays 13. The .txt row is queued, not abandoned - the 10 Dec
+order in OWNERSHIP.md section 4 confines the fixer to 00_page_count while any Google refusal stands.
+
+**The fixer slot was watched, not released, for the second pass running.** `status.py` prints verdict
+SILENT with a claim 13 min old and no beacon for 13 min, and `round.py --status` prints phase fix,
+round 1 of 3, 243 of 244 documents scored, 145 open classes. That SILENT is inside the window
+`round.py` reaps by itself at CLAIM_STALE_MIN = 45 minutes without a beat, and the run behind the
+claim is not dead: it reports 3 attempt(s) with 0 kept, and the claim commit landed at 03:24:44Z. So
+`--release-fixer --force` would cut into live work, and the 12-min claim the 00:41 entry watched is
+now a claim that has produced attempts. What would overturn it: the same claim standing with no beat
+and no further attempt at the next pass, which would make it a `round.py` stale-path defect rather
+than a slot to clear by hand.
+
+**measure-google is unreadable on this pod by construction, and that is now measured rather than
+assumed.** `corpus-convert.py --status` prints corpus PDFs 0 (none found), .docx cached 0, state COLD,
+and there is no `java` or `javac` on PATH, so `--ensure` cannot build a corpus here even if the PDFs
+appeared. This row therefore cannot be read on a watchdog pod at all, and the standing instruction to
+build it with `--ensure` is not actionable from here. The substitute instrument is the Google count in
+PROGRESS.md, which moved 239 -> 240 today; what would overturn this is a pod that carries the corpus
+PDFs and a JDK, where the row reads over all 244.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation in its tool
+list, and `tool_search` for cron returns only Netlify, Hugging Face, Drive, Slides and Sheets matches.
+So a paused or zombie cron cannot be moved by automation from this run: no cron state was read,
+nothing was paused, resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is
+untouched, and no cron was left paused. The calls it would have made, in the brief's order:
+cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, ids read from
+HEALTH-BRIEF's table and never from memory; then cron(action="pause", cron_id=<id>) followed by
+cron(action="resume", cron_id=<id>) once per stalled stage for a stale next_fire_at; and
+cron(action="delete", cron_id=<id>) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>) only for a zombie run whose newest run is running with ended_at null and a free slot.
+Consequence: whether the fixer cron and the relay cron are enabled and firing is unverified by this
+pass. The only evidence of a live fixer is the claim and the beacon in the repository, which is
+repository evidence, not platform evidence.
+
+**STEP 5 - the stall older than a day: unchanged, not re-decided.** `classpick.py --exhaust` is still
+not run and 00_page_count is still not parked, on the evidence the 05:50 pass left: a completed pass
+cleared a Google refusal since the last parking test, and the arms refuted on the LibreOffice pixel
+leg were refuted for cost, not reach. What would overturn it: an arm that keeps its LibreOffice pixel
+leg and still cannot move a page count on Google; .docx open moving off 157 with no refusal clearing;
+or the refusal count standing with no untried arm left.

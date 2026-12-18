@@ -1,78 +1,33 @@
 # P2W Watchdog - Run Report
 
-**17 Dec 2026 · 21:08 IST**
+**18 Dec 2026 · 09:07 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+> **Nothing is stopped.** Every stage reads done, moving or waiting, and `health.py --stalled` exits 0. measure-google cannot be read on this pod and cannot be made readable here - the corpus is not built and there is no JVM to build it with.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 1 of 244 | 2.0 h |
-| matrix | done | 244 of 244 (41 on the engine in the tree) | 1.9 h |
-| classify | waiting |  | 1.6 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 1.6 h |
+| measure-google | unreadable | 5 of 244 | 5.4 h |
+| matrix | done | 244 of 244 (45 on the engine in the tree) | 4.6 h |
+| classify | waiting |  | 4.3 h |
+| fix | moving | 9 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 233 clean, 11 failing | 4.6 h |
 
 ## Trend
 
-| | 2026-12-16 | 2026-12-17 | |
+| | 2026-12-17 | 2026-12-18 | |
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
-| Google measured | 237 | **238** | +1 |
+| Google measured | 239 | **240** | +1 |
 | .docx open | 157 | **157** | no change |
 | .txt failing | 11 | **11** | no change |
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
-
-
-## What moved, and what did not
-
-.docx open sits at 157 and .txt failing at 11, both unchanged from the previous row, and the fixer's
-count beside that row is 2 attempt(s) in 3 h. Google measured went 237 to 238; Google clean stayed
-13. So the score row is flat for a week while the pipeline underneath it is running.
-
-## The flat row, decided on the evidence
-
-The 00:02 entry set the parking test: the next completed pass that clears no Google refusal, with its
-arms refuted for reach rather than for tuning, is the proof, and the class is parked then. That test
-was not met in this window. Commit bdb3ed145 at 13:36Z kept the page-ink-room arm, and the Google
-refusal count fell by one. A pass that clears a refusal is the opposite of a class proved unwinnable,
-and the class table still stands open beside 157 open .docx, so nothing was parked and
-classpick.py --exhaust was not run.
-
-What the flat row does show is an instrument gap, recorded and not fixed here. .docx open counts the
-LibreOffice proxy over the corpus, while the movement today was in Google's refusal count, which the
-trend row does not carry. The row can read flat on a day the score moved. progress.py is the tool
-that would have to change, and the watchdog may not edit it, so it is named in BLOCKERS.md for
-whoever owns it.
-
-What would overturn this: a completed pass that clears no Google refusal and whose arms are refuted
-for reach, or .docx open moving off 157 with no refusal clearing.
-
-## Slot
-
-status.py reads WORKING, the beacon and the claim both a few minutes old, one attempt in this run.
-round.py reads phase fix on round 1 of 3. --release-fixer --force was not run: a live beacon is
-evidence of a live process, which is the rule the 18:50 correction in BLOCKERS.md left. --reopen was
-not run either: the phase is fix, not a finished phase with documents still failing.
-
-## No cron tool
-
-This watchdog has no cron operation, so a paused or zombie cron cannot be moved by automation. No
-cron was created, deleted, paused or recreated, no id changed, and the table in HEALTH-BRIEF.md is
-untouched. The calls it would have made, in the brief's order: cron(action="list"); then
-cron(action="runs", cron_id=<id>) for both fixer crons, ids read from HEALTH-BRIEF's table and never
-from memory; then cron(action="pause", cron_id=<id>) followed by cron(action="resume", cron_id=<id>)
-once per stalled stage for a stale next_fire_at; and cron(action="delete", cron_id=<id>) followed by
-cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run. Whether the
-fixer cron and the relay cron are firing is unverified by this pass: the claim and the beacon are
-repository evidence, not platform evidence.
-
-## Committed
-
-The amended 17 Dec trend row, the BLOCKERS.md entry above, and this report.
+* Read health.py, health.py --stalled, progress.py, round.py --phase, round.py --status, status.py and corpus-convert.py --status.
+* Nothing stopped, so nothing was released, reopened or recreated: no `--reopen` and no `--release-fixer --force`.
+* The fixer slot is live, not a dead slot - a claim with a beacon behind it and attempts recorded inside it, so a forced release would only cut into running work.
+* **No cron tool exists in this run.** The calls it would have made, in the brief's order: `cron(action="list")`; then `cron(action="runs", cron_id=<id>)` for both fixer crons, ids read from HEALTH-BRIEF's table and never from memory; then `cron(action="pause", cron_id=<id>)` followed by `cron(action="resume", cron_id=<id>)` once per stalled stage for a stale next_fire_at; and `cron(action="delete", cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only for a zombie run whose newest run is running with ended_at null. No cron state was read and nothing was paused, resumed, deleted or recreated. Whether the fixer cron and the relay cron are enabled and firing is unverified by this pass; the only evidence of a live fixer is the claim and the beacon in the repository.
+* **measure-google is blind from here and stays blind.** `corpus-convert.py --status` reports no corpus PDFs on the pod and there is no JVM, so `--ensure` cannot build one. The substitute instrument is the Google count in the trend, and it moved.
+* Both flat rows - .docx open and .txt failing - are in BLOCKERS.md with the fixer's attempt count beside them, and the STEP 5 decision recorded there is unchanged: not parked, because the Google refusal gate is still moving.
