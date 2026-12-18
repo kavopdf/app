@@ -2,7 +2,7 @@
  "name": "326_itr_computation",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:56",
+ "at": "2026-12-18T08:15:53",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -11,8 +11,8 @@
   "63_table_rows"
  ],
  "displacement": {
-  "med_dy": 29.8,
-  "worst_dy": 87.0,
+  "med_dy": 26.0,
+  "worst_dy": 83.3,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -22,258 +22,258 @@
    {
     "page": 1,
     "runs": 73,
-    "n_out": 68,
+    "n_out": 67,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 87.02,
-    "worst_over_tolerance": 31.08
+    "worst_pt": 83.29,
+    "worst_over_tolerance": 29.75
    }
   ],
-  "n_out": 68,
+  "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 87.02,
-    "dy": 87.02,
+    "abs_pt": 83.29,
+    "dy": 83.29,
     "size": 8.0,
     "text": "3,00,000"
    },
    {
-    "abs_pt": 71.11,
-    "dy": 71.11,
+    "abs_pt": 67.37,
+    "dy": 67.37,
     "size": 8.0,
     "text": "VI-A"
    },
    {
-    "abs_pt": 58.77,
-    "dy": 58.77,
+    "abs_pt": 55.04,
+    "dy": 55.04,
     "size": 8.0,
     "text": "3,00,000"
    },
    {
-    "abs_pt": 43.22,
-    "dy": 43.22,
+    "abs_pt": 39.49,
+    "dy": 39.49,
     "size": 8.5,
     "text": "and complete and that the amount of tota"
    },
    {
-    "abs_pt": 42.74,
-    "dy": 42.74,
+    "abs_pt": 39.01,
+    "dy": 39.01,
     "size": 8.5,
     "text": "I, ANANYA RAO, solemnly declare that to "
    },
    {
-    "abs_pt": 42.65,
-    "dy": 42.65,
+    "abs_pt": 38.92,
+    "dy": 38.92,
     "size": 8.0,
     "text": "Verification"
    },
    {
-    "abs_pt": 41.11,
-    "dy": 41.11,
+    "abs_pt": 37.37,
+    "dy": 37.37,
     "size": 8.0,
     "text": "18,42,000"
    },
    {
-    "abs_pt": 41.11,
-    "dy": 41.11,
-    "size": 8.0,
-    "text": "VI-A"
-   },
-   {
-    "abs_pt": 41.06,
-    "dy": 41.06,
+    "abs_pt": 37.33,
+    "dy": 37.33,
     "size": 8.0,
     "text": "Total tax payable"
    },
    {
-    "abs_pt": 41.06,
-    "dy": 41.06,
+    "abs_pt": 37.33,
+    "dy": 37.33,
     "size": 8.0,
     "text": "1,89,384"
    },
    {
-    "abs_pt": 36.83,
-    "dy": 36.83,
+    "abs_pt": 33.1,
+    "dy": 33.1,
     "size": 8.0,
     "text": "Health and education cess @ 4%"
    },
    {
-    "abs_pt": 36.83,
-    "dy": 36.83,
+    "abs_pt": 33.1,
+    "dy": 33.1,
     "size": 8.0,
     "text": "7,284"
    },
    {
-    "abs_pt": 33.76,
-    "dy": 33.76,
+    "abs_pt": 30.03,
+    "dy": 30.03,
     "size": 8.5,
     "text": "Place: Bengaluru    Date: 18-03-2024"
    },
    {
-    "abs_pt": 33.76,
-    "dy": 33.76,
+    "abs_pt": 30.03,
+    "dy": 30.03,
     "size": 8.5,
     "text": "ANANYA RAO"
    },
    {
-    "abs_pt": 32.61,
-    "dy": 32.61,
+    "abs_pt": 28.87,
+    "dy": 28.87,
     "size": 8.0,
     "text": "Tax before cess"
    },
    {
-    "abs_pt": 32.61,
-    "dy": 32.61,
+    "abs_pt": 28.87,
+    "dy": 28.87,
     "size": 8.0,
     "text": "1,82,100"
    },
    {
-    "abs_pt": 31.27,
-    "dy": 31.27,
+    "abs_pt": 27.54,
+    "dy": 27.54,
     "size": 8.0,
     "text": "Above 15,00,000"
    },
    {
-    "abs_pt": 31.27,
-    "dy": 31.27,
+    "abs_pt": 27.54,
+    "dy": 27.54,
     "size": 8.0,
     "text": "30%"
    },
    {
-    "abs_pt": 31.27,
-    "dy": 31.27,
+    "abs_pt": 27.54,
+    "dy": 27.54,
     "size": 8.0,
     "text": "1,07,000"
    },
    {
-    "abs_pt": 31.27,
-    "dy": 31.27,
+    "abs_pt": 27.54,
+    "dy": 27.54,
     "size": 8.0,
     "text": "32,100"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 27.29,
+    "dy": 27.29,
     "size": 8.0,
     "text": "12,00,001 to 15,00,000"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 27.29,
+    "dy": 27.29,
     "size": 8.0,
     "text": "20%"
    },
    {
-    "abs_pt": 31.02,
-    "dy": 31.02,
+    "abs_pt": 27.29,
+    "dy": 27.29,
     "size": 8.0,
     "text": "60,000"
    },
    {
-    "abs_pt": 30.77,
-    "dy": 30.77,
+    "abs_pt": 27.04,
+    "dy": 27.04,
     "size": 8.0,
     "text": "9,00,001 to 12,00,000"
    },
    {
-    "abs_pt": 30.77,
-    "dy": 30.77,
+    "abs_pt": 27.04,
+    "dy": 27.04,
     "size": 8.0,
     "text": "15%"
    },
    {
-    "abs_pt": 30.77,
-    "dy": 30.77,
+    "abs_pt": 27.04,
+    "dy": 27.04,
     "size": 8.0,
     "text": "45,000"
    },
    {
-    "abs_pt": 30.52,
-    "dy": 30.52,
+    "abs_pt": 26.79,
+    "dy": 26.79,
     "size": 8.0,
     "text": "6,00,001 to 9,00,000"
    },
    {
-    "abs_pt": 30.52,
-    "dy": 30.52,
+    "abs_pt": 26.79,
+    "dy": 26.79,
     "size": 8.0,
     "text": "10%"
    },
    {
-    "abs_pt": 30.52,
-    "dy": 30.52,
+    "abs_pt": 26.79,
+    "dy": 26.79,
     "size": 8.0,
     "text": "30,000"
    },
    {
-    "abs_pt": 30.27,
-    "dy": 30.27,
+    "abs_pt": 26.54,
+    "dy": 26.54,
     "size": 8.0,
     "text": "3,00,001 to 6,00,000"
    },
    {
-    "abs_pt": 30.27,
-    "dy": 30.27,
+    "abs_pt": 26.54,
+    "dy": 26.54,
     "size": 8.0,
     "text": "5%"
    },
    {
-    "abs_pt": 30.27,
-    "dy": 30.27,
+    "abs_pt": 26.54,
+    "dy": 26.54,
     "size": 8.0,
     "text": "15,000"
    },
    {
-    "abs_pt": 30.02,
-    "dy": 30.02,
+    "abs_pt": 26.29,
+    "dy": 26.29,
     "size": 8.0,
     "text": "Up to 3,00,000"
    },
    {
-    "abs_pt": 30.02,
-    "dy": 30.02,
+    "abs_pt": 26.29,
+    "dy": 26.29,
     "size": 8.0,
     "text": "Nil"
    },
    {
-    "abs_pt": 30.02,
-    "dy": 30.02,
+    "abs_pt": 26.29,
+    "dy": 26.29,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 29.77,
-    "dy": 29.77,
+    "abs_pt": 26.04,
+    "dy": 26.04,
     "size": 8.0,
     "text": "Slab"
    },
    {
-    "abs_pt": 29.77,
-    "dy": 29.77,
+    "abs_pt": 26.04,
+    "dy": 26.04,
     "size": 8.0,
     "text": "Rate"
    },
    {
-    "abs_pt": 29.77,
-    "dy": 29.77,
+    "abs_pt": 26.04,
+    "dy": 26.04,
     "size": 8.0,
     "text": "Taxable amount"
    },
    {
-    "abs_pt": 29.77,
-    "dy": 29.77,
+    "abs_pt": 26.04,
+    "dy": 26.04,
     "size": 8.0,
     "text": "Tax"
    },
    {
-    "abs_pt": 26.11,
-    "dy": 26.11,
+    "abs_pt": 22.37,
+    "dy": 22.37,
     "size": 8.0,
     "text": "Income from salary (Form 16)"
+   },
+   {
+    "abs_pt": 22.37,
+    "dy": 22.37,
+    "size": 8.0,
+    "text": "Gross total income"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "5555f8b8f184d96eeb0ad80d707143351586c5a5e28fcf93fee358eab2bf97e9"
+ "docxml": "0259ba34a5bc4b1d7b042677e4a08219df37e9cd241f62777d60210b04fb0a6b",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

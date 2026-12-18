@@ -2,17 +2,18 @@
  "name": "44_coloured_underlined_hyperlinks",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:55",
- "passed": 39,
+ "at": "2026-12-18T08:20:31",
+ "passed": 38,
  "total": 42,
  "failed": [
   "18_displacement",
   "36_underline_rules",
-  "40_link_targets"
+  "40_link_targets",
+  "46_text_crossing_rule"
  ],
  "displacement": {
-  "med_dy": 2.2,
-  "worst_dy": 8.8,
+  "med_dy": 1.3,
+  "worst_dy": 7.9,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -22,84 +23,78 @@
    {
     "page": 1,
     "runs": 25,
-    "n_out": 11,
+    "n_out": 10,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 8.75,
-    "worst_over_tolerance": 3.25
+    "worst_pt": 7.9,
+    "worst_over_tolerance": 2.9
    }
   ],
-  "n_out": 11,
+  "n_out": 10,
   "out_runs": [
    {
-    "abs_pt": 8.75,
-    "dy": 8.75,
+    "abs_pt": 7.9,
+    "dy": 7.9,
     "size": 9.0,
     "text": "Karnataka State Open University, Mysuru"
    },
    {
-    "abs_pt": 8.75,
-    "dy": 8.75,
+    "abs_pt": 7.9,
+    "dy": 7.9,
     "size": 9.0,
     "text": "Circular No. KSOU/EXAM/2025-26/0447  \u2022  "
    },
    {
-    "abs_pt": 8.59,
-    "dy": 8.59,
+    "abs_pt": 7.74,
+    "dy": 7.74,
     "size": 10.0,
     "text": "Registrar (Evaluation)"
    },
    {
-    "abs_pt": 8.47,
-    "dy": 8.47,
+    "abs_pt": 7.62,
+    "dy": 7.62,
     "size": 10.5,
     "text": "enrolment number. Requests received afte"
    },
    {
-    "abs_pt": 8.45,
-    "dy": 8.45,
+    "abs_pt": 7.6,
+    "dy": 7.6,
     "size": 10.5,
     "text": "For any clarification, candidates may wr"
    },
    {
-    "abs_pt": 7.96,
-    "dy": 7.96,
+    "abs_pt": 7.11,
+    "dy": 7.11,
     "size": 10.0,
     "text": "Grievance redressal for examination matt"
    },
    {
-    "abs_pt": 7.96,
-    "dy": 7.96,
+    "abs_pt": 7.11,
+    "dy": 7.11,
     "size": 7.0,
     "text": "ksou.example.ac.in/grievance"
    },
    {
-    "abs_pt": 6.03,
-    "dy": 6.03,
+    "abs_pt": 5.18,
+    "dy": 5.18,
     "size": 10.0,
     "text": "Revaluation and photocopy of answer scri"
    },
    {
-    "abs_pt": 6.03,
-    "dy": 6.03,
+    "abs_pt": 5.18,
+    "dy": 5.18,
     "size": 7.0,
     "text": "ksou.example.ac.in/exam/revaluation"
    },
    {
-    "abs_pt": 4.1,
-    "dy": 4.1,
-    "size": 10.0,
-    "text": "Fee payment through the state payment ga"
-   },
-   {
-    "abs_pt": 4.1,
-    "dy": 4.1,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.0,
     "text": "pay.ksou.example.ac.in/exam-fee"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "97c3870f4de4fe9f7c1a1a1a2363809107e8116bc604070c5fd04e8b55e225b2"
+ "docxml": "1899387a83b77bce7a1d087bb1d6318890aca7d156d3341afaad8d8e58244ef8",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

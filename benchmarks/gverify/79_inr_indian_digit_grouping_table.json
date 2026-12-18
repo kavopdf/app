@@ -2,7 +2,7 @@
  "name": "79_inr_indian_digit_grouping_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:48",
+ "at": "2026-12-18T08:22:39",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,269 +10,269 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 9.5,
-  "worst_dy": 11.8,
-  "med_dx": -0.1,
+  "med_dy": 6.2,
+  "worst_dy": 8.5,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 47,
+  "runs_matched": 48,
   "pages": [
    {
     "page": 1,
-    "runs": 47,
-    "n_out": 41,
+    "runs": 48,
+    "n_out": 42,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 11.79,
-    "worst_over_tolerance": 4.01
+    "worst_pt": 8.5,
+    "worst_over_tolerance": 2.89
    }
   ],
-  "n_out": 41,
+  "n_out": 42,
   "out_runs": [
    {
-    "abs_pt": 11.79,
-    "dy": 11.79,
+    "abs_pt": 8.5,
+    "dy": 8.5,
     "size": 8.4,
     "text": "Month"
    },
    {
-    "abs_pt": 11.79,
-    "dy": 11.79,
+    "abs_pt": 8.5,
+    "dy": 8.5,
     "size": 8.4,
     "text": "Lots"
    },
    {
-    "abs_pt": 11.79,
-    "dy": 11.79,
+    "abs_pt": 8.5,
+    "dy": 8.5,
+    "size": 8.4,
+    "text": "Metres processed"
+   },
+   {
+    "abs_pt": 8.5,
+    "dy": 8.5,
     "size": 8.4,
     "text": "Amount"
    },
    {
-    "abs_pt": 11.79,
-    "dy": 11.79,
+    "abs_pt": 8.5,
+    "dy": 8.5,
     "size": 8.4,
     "text": "GST @ 12%"
    },
    {
-    "abs_pt": 11.79,
-    "dy": 11.79,
+    "abs_pt": 8.5,
+    "dy": 8.5,
     "size": 8.4,
     "text": "Invoice value"
    },
    {
-    "abs_pt": 10.79,
-    "dy": 10.79,
+    "abs_pt": 7.49,
+    "dy": 7.49,
     "size": 9.0,
     "text": "For SRI LAKSHMI FABRICS"
    },
    {
-    "abs_pt": 10.79,
-    "dy": 10.79,
+    "abs_pt": 7.49,
+    "dy": 7.49,
     "size": 9.0,
     "text": "Verified: R. Sundaram"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "Total"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "56"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "5,55,580"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "\u2014"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "\u0000 35,55,712.00"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "\u0000 4,26,685.44"
    },
    {
-    "abs_pt": 10.51,
-    "dy": 10.51,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 8.4,
     "text": "\u0000 39,82,397.44"
    },
    {
-    "abs_pt": 9.6,
-    "dy": 9.6,
+    "abs_pt": 6.31,
+    "dy": 6.31,
     "size": 8.5,
     "text": "Note the Indian digit grouping: 1,23,456"
    },
    {
-    "abs_pt": 9.57,
-    "dy": 9.57,
+    "abs_pt": 6.28,
+    "dy": 6.28,
     "size": 8.5,
     "text": "Amount in words: Rupees Thirty Nine Lakh"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "June 2025"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "16"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "1,62,880"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "\u0000 6.40"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "\u0000 10,42,432.00"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "\u0000 1,25,091.84"
    },
    {
-    "abs_pt": 9.51,
-    "dy": 9.51,
+    "abs_pt": 6.22,
+    "dy": 6.22,
     "size": 8.4,
     "text": "\u0000 11,67,523.84"
    },
    {
-    "abs_pt": 9.49,
-    "dy": 9.49,
+    "abs_pt": 6.2,
+    "dy": 6.2,
     "size": 9.0,
     "text": "Bank details for remittance"
    },
    {
-    "abs_pt": 9.27,
-    "dy": 9.27,
+    "abs_pt": 5.98,
+    "dy": 5.98,
     "size": 8.8,
     "text": "Nagar Urban Co-operative Bank, Basavanag"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "May 2025"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "22"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "2,08,460"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "\u0000 6.40"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "\u0000 13,34,144.00"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "\u0000 1,60,097.28"
    },
    {
-    "abs_pt": 9.26,
-    "dy": 9.26,
+    "abs_pt": 5.97,
+    "dy": 5.97,
     "size": 8.4,
     "text": "\u0000 14,94,241.28"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "April 2025"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "18"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "1,84,240"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "\u0000 6.40"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "\u0000 11,79,136.00"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "\u0000 1,41,496.32"
    },
    {
-    "abs_pt": 9.01,
-    "dy": 9.01,
+    "abs_pt": 5.72,
+    "dy": 5.72,
     "size": 8.4,
     "text": "\u0000 13,20,632.32"
-   },
-   {
-    "abs_pt": 8.94,
-    "dy": 8.94,
-    "size": 8.8,
-    "text": "A/c No. 0189 2210 4471   \u2022   IFSC NUCB00"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "209dc338616d7d00c088727e0e1894ebcb76ad94231e0cc2432572b4d5469b6f"
+ "docxml": "d763f3ea0de245edaaa78bc3bff4ea4d52082cf4ad75d61a58ed98c23d5c45ec",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

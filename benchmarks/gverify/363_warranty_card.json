@@ -2,7 +2,7 @@
  "name": "363_warranty_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:17",
+ "at": "2026-12-18T08:18:06",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -189,7 +189,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "ac98c011528f20f60d757c86d91d602184d76c82f372da23e3844c8090aefea6"
+ "docxml": "ca89ca6dd62242b409f1b24bb9e697e013af2dad4ed854fd6e20935c51d55338",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

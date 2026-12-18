@@ -2,7 +2,7 @@
  "name": "343_air_waybill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:07",
+ "at": "2026-12-18T08:17:28",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -244,7 +244,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "98f095adc1e27197b99840b69c4fc5d50883dcc6b7af0e6dd6a031a261dca4c4"
+ "docxml": "036fc2d3ee877436687aa6a1131ef8365aaeb063a3551dec0e76266cd32238fd",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

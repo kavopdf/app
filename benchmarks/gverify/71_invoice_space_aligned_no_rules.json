@@ -2,15 +2,15 @@
  "name": "71_invoice_space_aligned_no_rules",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:44",
+ "at": "2026-12-18T08:22:13",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 4.2,
-  "worst_dy": 26.9,
+  "med_dy": 0.9,
+  "worst_dy": 11.0,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -20,258 +20,180 @@
    {
     "page": 1,
     "runs": 72,
-    "n_out": 57,
+    "n_out": 27,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 26.86,
-    "worst_over_tolerance": 8.53
+    "worst_pt": 11.02,
+    "worst_over_tolerance": 3.5
    }
   ],
-  "n_out": 57,
+  "n_out": 27,
   "out_runs": [
    {
-    "abs_pt": 26.86,
-    "dy": 26.86,
-    "size": 9.0,
-    "text": "35,831.52"
-   },
-   {
-    "abs_pt": 14.31,
-    "dy": 14.31,
+    "abs_pt": 11.02,
+    "dy": 11.02,
     "size": 9.0,
     "text": "Total"
    },
    {
-    "abs_pt": 14.31,
-    "dy": 14.31,
+    "abs_pt": 11.02,
+    "dy": 11.02,
     "size": 9.0,
     "text": "4,69,791.04"
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 9.0,
     "text": "Taxable value"
    },
    {
-    "abs_pt": 12.46,
-    "dy": 12.46,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 9.0,
     "text": "3,98,128.00"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "Cable Gland 25 mm brass, nickel platedCo"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "60"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "142.00"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 9.02,
+    "dy": 9.02,
     "size": 9.0,
     "text": "8,520.00"
    },
    {
-    "abs_pt": 11.44,
-    "dy": 11.44,
+    "abs_pt": 8.15,
+    "dy": 8.15,
     "size": 8.5,
     "text": "Authorised Signatory"
    },
    {
-    "abs_pt": 11.41,
-    "dy": 11.41,
+    "abs_pt": 8.12,
+    "dy": 8.12,
     "size": 8.5,
     "text": "and a .txt conversion must reproduce the"
    },
    {
-    "abs_pt": 11.39,
-    "dy": 11.39,
+    "abs_pt": 8.1,
+    "dy": 8.1,
     "size": 8.5,
     "text": "Note: this table has no drawn rules. The"
    },
    {
-    "abs_pt": 11.3,
-    "dy": 11.3,
+    "abs_pt": 8.01,
+    "dy": 8.01,
     "size": 9.0,
     "text": "For ANAND TRADERS"
    },
    {
-    "abs_pt": 11.11,
-    "dy": 11.11,
-    "size": 9.0,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 11.11,
-    "dy": 11.11,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "GI Pipe 25 mm, class B, 6 m length"
    },
    {
-    "abs_pt": 11.11,
-    "dy": 11.11,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "Tata"
    },
    {
-    "abs_pt": 11.11,
-    "dy": 11.11,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "24"
    },
    {
-    "abs_pt": 11.11,
-    "dy": 11.11,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "1,186.00"
    },
    {
-    "abs_pt": 11.11,
-    "dy": 11.11,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "28,464.00"
    },
    {
-    "abs_pt": 10.86,
-    "dy": 10.86,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
-    "text": "SGST @ 9%"
+    "text": "CGST @ 9%"
    },
    {
-    "abs_pt": 10.56,
-    "dy": 10.56,
-    "size": 9.0,
-    "text": "Junction Box 4-way, IP65, PVC"
-   },
-   {
-    "abs_pt": 10.56,
-    "dy": 10.56,
-    "size": 9.0,
-    "text": "Legrand"
-   },
-   {
-    "abs_pt": 10.56,
-    "dy": 10.56,
-    "size": 9.0,
-    "text": "36"
-   },
-   {
-    "abs_pt": 10.56,
-    "dy": 10.56,
-    "size": 9.0,
-    "text": "384.00"
-   },
-   {
-    "abs_pt": 10.56,
-    "dy": 10.56,
-    "size": 9.0,
-    "text": "13,824.00"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 8.0,
-    "text": " ---------------------------------------"
-   },
-   {
-    "abs_pt": 4.89,
-    "dy": -4.89,
+    "abs_pt": 7.82,
+    "dy": 7.82,
     "size": 9.0,
     "text": "35,831.52"
    },
    {
-    "abs_pt": 4.67,
-    "dy": 4.67,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
-    "text": "Distribution Board 8-way SPN, IP43"
+    "text": "SGST @ 9%"
    },
    {
-    "abs_pt": 4.67,
-    "dy": 4.67,
+    "abs_pt": 7.57,
+    "dy": 7.57,
+    "size": 9.0,
+    "text": "35,831.52"
+   },
+   {
+    "abs_pt": 7.27,
+    "dy": 7.27,
+    "size": 9.0,
+    "text": "Junction Box 4-way, IP65, PVC"
+   },
+   {
+    "abs_pt": 7.27,
+    "dy": 7.27,
     "size": 9.0,
     "text": "Legrand"
    },
    {
-    "abs_pt": 4.67,
-    "dy": 4.67,
+    "abs_pt": 7.27,
+    "dy": 7.27,
     "size": 9.0,
-    "text": "12"
+    "text": "36"
    },
    {
-    "abs_pt": 4.67,
-    "dy": 4.67,
+    "abs_pt": 7.27,
+    "dy": 7.27,
     "size": 9.0,
-    "text": "3,180.00"
+    "text": "384.00"
    },
    {
-    "abs_pt": 4.67,
-    "dy": 4.67,
+    "abs_pt": 7.27,
+    "dy": 7.27,
     "size": 9.0,
-    "text": "38,160.00"
+    "text": "13,824.00"
    },
    {
-    "abs_pt": 4.22,
-    "dy": 4.22,
-    "size": 9.0,
-    "text": "PVC Conduit 25 mm ISI, 3 m length"
-   },
-   {
-    "abs_pt": 4.22,
-    "dy": 4.22,
-    "size": 9.0,
-    "text": "Precision"
-   },
-   {
-    "abs_pt": 4.22,
-    "dy": 4.22,
-    "size": 9.0,
-    "text": "180"
-   },
-   {
-    "abs_pt": 4.22,
-    "dy": 4.22,
-    "size": 9.0,
-    "text": "96.00"
-   },
-   {
-    "abs_pt": 4.22,
-    "dy": 4.22,
-    "size": 9.0,
-    "text": "17,280.00"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 9.0,
-    "text": "MCB DP 32A, 10 kA, C-curve"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 9.0,
-    "text": "Havells"
-   },
-   {
-    "abs_pt": 4.12,
-    "dy": 4.12,
-    "size": 9.0,
-    "text": "40"
+    "abs_pt": 5.03,
+    "dy": 5.03,
+    "size": 8.0,
+    "text": " ---------------------------------------"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "23b65946a6a92854f2ac4be2805727d35c17878d7a66521c8d64337a4d1ea95e"
+ "docxml": "13aa60df99310c0bbbae0a1c14d084683dea3a89ab7af333442728737338ae53",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

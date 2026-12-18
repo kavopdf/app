@@ -2,7 +2,7 @@
  "name": "400_comic_page_speech_bubbles",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:33",
+ "at": "2026-12-18T08:19:22",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -15,8 +15,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 10.2,
-  "worst_dy": 10.2,
+  "med_dy": 6.6,
+  "worst_dy": 6.6,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -29,21 +29,21 @@
     "n_out": 1,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 10.22,
-    "worst_over_tolerance": 4.17
+    "worst_pt": 6.58,
+    "worst_over_tolerance": 2.69
    }
   ],
   "n_out": 1,
   "out_runs": [
    {
-    "abs_pt": 10.22,
-    "dy": 10.22,
+    "abs_pt": 6.58,
+    "dy": 6.58,
     "size": 7.0,
     "text": "THE WAREHOUSE CHRONICLES - page 4"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "0962e8921fe88959aa1fa0b6de46a8b156ecc062fa9485aaee62dfee56b803fb"
+ "docxml": "e143ff7f90a774a684d9a04aa9f92f5900ebd3200d0de623d10cb467ce8cbb4e",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

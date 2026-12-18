@@ -2,7 +2,7 @@
  "name": "29_dot_leaders_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:35",
+ "at": "2026-12-18T08:14:31",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "23_line_pitch"
  ],
  "displacement": {
-  "med_dy": 10.7,
-  "worst_dy": 43.9,
+  "med_dy": 9.9,
+  "worst_dy": 43.0,
   "med_dx": -0.3,
   "bad_pages": [
    0
@@ -21,252 +21,234 @@
    {
     "page": 1,
     "runs": 52,
-    "n_out": 39,
+    "n_out": 36,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 43.88,
-    "worst_over_tolerance": 13.2
+    "worst_pt": 43.03,
+    "worst_over_tolerance": 12.94
    }
   ],
-  "n_out": 39,
+  "n_out": 36,
   "out_runs": [
    {
-    "abs_pt": 43.88,
-    "dy": 43.88,
+    "abs_pt": 43.03,
+    "dy": 43.03,
     "size": 9.5,
     "text": "24.94"
    },
    {
-    "abs_pt": 30.48,
-    "dy": 30.48,
+    "abs_pt": 29.63,
+    "dy": 29.63,
     "size": 11.0,
     "text": "Total"
    },
    {
-    "abs_pt": 30.48,
-    "dy": 30.48,
+    "abs_pt": 29.63,
+    "dy": 29.63,
     "size": 11.0,
     "text": "1,047.38"
    },
    {
-    "abs_pt": 27.22,
-    "dy": 27.22,
+    "abs_pt": 26.37,
+    "dy": 26.37,
     "size": 8.5,
     "text": "Payment by UPI, card and cash accepted. "
    },
    {
-    "abs_pt": 27.2,
-    "dy": 27.2,
+    "abs_pt": 26.35,
+    "dy": 26.35,
     "size": 8.5,
     "text": "Thank you for dining with us.  GSTIN 29A"
    },
    {
-    "abs_pt": 26.53,
-    "dy": 26.53,
+    "abs_pt": 25.68,
+    "dy": 25.68,
     "size": 9.5,
     "text": "Sub total"
    },
    {
-    "abs_pt": 26.53,
-    "dy": 26.53,
+    "abs_pt": 25.68,
+    "dy": 25.68,
     "size": 9.5,
     "text": "950.00"
-   },
-   {
-    "abs_pt": 25.88,
-    "dy": 25.88,
-    "size": 9.5,
-    "text": "SGST @ 2.5%"
-   },
-   {
-    "abs_pt": 25.78,
-    "dy": 25.78,
-    "size": 9.5,
-    "text": "Service charge @ 5%"
-   },
-   {
-    "abs_pt": 25.78,
-    "dy": 25.78,
-    "size": 9.5,
-    "text": "47.50"
    },
    {
     "abs_pt": 25.03,
     "dy": 25.03,
     "size": 9.5,
+    "text": "SGST @ 2.5%"
+   },
+   {
+    "abs_pt": 24.93,
+    "dy": 24.93,
+    "size": 9.5,
+    "text": "Service charge @ 5%"
+   },
+   {
+    "abs_pt": 24.93,
+    "dy": 24.93,
+    "size": 9.5,
+    "text": "47.50"
+   },
+   {
+    "abs_pt": 24.18,
+    "dy": 24.18,
+    "size": 9.5,
     "text": "CGST @ 2.5%"
    },
    {
-    "abs_pt": 19.42,
-    "dy": 19.42,
+    "abs_pt": 18.58,
+    "dy": 18.58,
     "size": 10.0,
     "text": "Mysore pak, 250 g"
    },
    {
-    "abs_pt": 19.42,
-    "dy": 19.42,
+    "abs_pt": 18.58,
+    "dy": 18.58,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 19.42,
-    "dy": 19.42,
+    "abs_pt": 18.58,
+    "dy": 18.58,
     "size": 10.0,
     "text": "180.00"
    },
    {
-    "abs_pt": 17.5,
-    "dy": 17.5,
+    "abs_pt": 16.65,
+    "dy": 16.65,
     "size": 10.0,
     "text": "Curd rice"
    },
    {
-    "abs_pt": 17.5,
-    "dy": 17.5,
+    "abs_pt": 16.65,
+    "dy": 16.65,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 17.5,
-    "dy": 17.5,
+    "abs_pt": 16.65,
+    "dy": 16.65,
     "size": 10.0,
     "text": "90.00"
    },
    {
-    "abs_pt": 15.57,
-    "dy": 15.57,
+    "abs_pt": 14.72,
+    "dy": 14.72,
     "size": 10.0,
     "text": "Kesari bath"
    },
    {
-    "abs_pt": 15.57,
-    "dy": 15.57,
+    "abs_pt": 14.72,
+    "dy": 14.72,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 15.57,
-    "dy": 15.57,
+    "abs_pt": 14.72,
+    "dy": 14.72,
     "size": 10.0,
     "text": "70.00"
    },
    {
-    "abs_pt": 13.64,
-    "dy": 13.64,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 10.0,
     "text": "Badam milk"
    },
    {
-    "abs_pt": 13.64,
-    "dy": 13.64,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 13.64,
-    "dy": 13.64,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 10.0,
     "text": "75.00"
    },
    {
-    "abs_pt": 11.71,
-    "dy": 11.71,
+    "abs_pt": 10.86,
+    "dy": 10.86,
     "size": 10.0,
     "text": "Filter coffee, extra"
    },
    {
-    "abs_pt": 11.71,
-    "dy": 11.71,
+    "abs_pt": 10.86,
+    "dy": 10.86,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 11.71,
-    "dy": 11.71,
+    "abs_pt": 10.86,
+    "dy": 10.86,
     "size": 10.0,
     "text": "45.00"
    },
    {
-    "abs_pt": 9.79,
-    "dy": 9.79,
+    "abs_pt": 8.94,
+    "dy": 8.94,
     "size": 10.0,
     "text": "Filter coffee"
    },
    {
-    "abs_pt": 9.79,
-    "dy": 9.79,
+    "abs_pt": 8.94,
+    "dy": 8.94,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 9.79,
-    "dy": 9.79,
+    "abs_pt": 8.94,
+    "dy": 8.94,
     "size": 10.0,
     "text": "45.00"
    },
    {
-    "abs_pt": 7.86,
-    "dy": 7.86,
+    "abs_pt": 7.01,
+    "dy": 7.01,
     "size": 10.0,
     "text": "Poori saagu"
    },
    {
-    "abs_pt": 7.86,
-    "dy": 7.86,
+    "abs_pt": 7.01,
+    "dy": 7.01,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 7.86,
-    "dy": 7.86,
+    "abs_pt": 7.01,
+    "dy": 7.01,
     "size": 10.0,
     "text": "95.00"
    },
    {
-    "abs_pt": 7.03,
-    "dy": 7.03,
+    "abs_pt": 6.18,
+    "dy": 6.18,
     "size": 9.5,
     "text": "24.94"
    },
    {
-    "abs_pt": 5.93,
-    "dy": 5.93,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 10.0,
     "text": "Set dosa, three pieces"
    },
    {
-    "abs_pt": 5.93,
-    "dy": 5.93,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 10.0,
     "text": "........................................"
    },
    {
-    "abs_pt": 5.93,
-    "dy": 5.93,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 10.0,
     "text": "110.00"
-   },
-   {
-    "abs_pt": 4.0,
-    "dy": 4.0,
-    "size": 10.0,
-    "text": "Rava idli"
-   },
-   {
-    "abs_pt": 4.0,
-    "dy": 4.0,
-    "size": 10.0,
-    "text": "........................................"
-   },
-   {
-    "abs_pt": 4.0,
-    "dy": 4.0,
-    "size": 10.0,
-    "text": "85.00"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "d9724c6e540f799b11263776bd8edf695d797891cb9303c628a11e6664ba7431"
+ "docxml": "daeb574640b94180474f07c9c31739f0cfa04a3e0530fd9ee7af7713024bf5cb",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

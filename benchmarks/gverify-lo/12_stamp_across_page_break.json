@@ -1,408 +1,407 @@
 {
- "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
- "render": "/scratch/tmp/lo-one-ihkjvmep/12_stamp_across_page_break.pdf",
- "passed": 39,
- "total": 42,
- "failed": [
-  "05_chars_extra",
-  "18_displacement",
-  "27_text_off_page"
- ],
- "engine": "7cef7b3b4a2da27c",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 2,
-   "render": 2,
-   "ok": true
+  "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
+  "render": "/scratch/tmp/lo-one-9o0cod2_/12_stamp_across_page_break.pdf",
+  "passed": 39,
+  "total": 42,
+  "failed": [
+    "05_chars_extra",
+    "18_displacement",
+    "27_text_off_page"
+  ],
+  "engine": "1961659919132442",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 27,
+      "ok": false
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 6,
+      "render": 6,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 4,
+      "render": 4,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 0,
+      "render": 1183,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 48,
+      "render": 48,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": -1.4,
+        "worst_dy": 16.5,
+        "med_dx": 0.1,
+        "bad_pages": [
+          1
+        ],
+        "runs_matched": 48,
+        "pages": [
+          {
+            "page": 2,
+            "runs": 23,
+            "n_out": 22,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 16.52,
+            "worst_over_tolerance": 3.67
+          }
+        ],
+        "n_out": 22,
+        "out_runs": [
+          {
+            "abs_pt": 16.52,
+            "dy": -16.52,
+            "size": 16.0,
+            "text": "U"
+          },
+          {
+            "abs_pt": 16.52,
+            "dy": -16.52,
+            "size": 16.0,
+            "text": "G"
+          },
+          {
+            "abs_pt": 8.91,
+            "dy": 8.91,
+            "size": 8.0,
+            "text": "AGREEMENT OF SALE \u2014 SY. NO. 44/2, HALAGE"
+          },
+          {
+            "abs_pt": 8.91,
+            "dy": 8.91,
+            "size": 8.0,
+            "text": "Draft No. KAV/AGR/2025/0091"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.0,
+            "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.0,
+            "text": "Page 2"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Witness 1: Muniyappa K., Halagere Villag"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Witness 2: Chikkanna D., Halagere Villag"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "RTC No. 4417/2024-25  \u2022  Mutation No. M/"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "SELLER"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Rangappa Shivanna"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "PURCHASER"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Ananya Rangappa"
+          },
+          {
+            "abs_pt": 7.49,
+            "dy": 7.49,
+            "size": 10.0,
+            "text": "by the Tahsildar, Kunigal."
+          },
+          {
+            "abs_pt": 7.46,
+            "dy": 7.46,
+            "size": 10.0,
+            "text": "land revenue of Rs. 74.50 per annum, sta"
+          },
+          {
+            "abs_pt": 7.43,
+            "dy": 7.43,
+            "size": 10.0,
+            "text": "Village, Kunigal Taluk, Tumakuru Distric"
+          },
+          {
+            "abs_pt": 7.39,
+            "dy": 7.39,
+            "size": 10.0,
+            "text": "All that piece and parcel of agricultura"
+          },
+          {
+            "abs_pt": 7.31,
+            "dy": 7.31,
+            "size": 10.5,
+            "text": "SCHEDULE OF PROPERTY"
+          },
+          {
+            "abs_pt": 7.29,
+            "dy": 7.29,
+            "size": 10.0,
+            "text": "1957."
+          },
+          {
+            "abs_pt": 7.26,
+            "dy": 7.26,
+            "size": 10.0,
+            "text": "number KA-4471-2025 has been affixed to "
+          },
+          {
+            "abs_pt": 7.23,
+            "dy": 7.23,
+            "size": 10.0,
+            "text": "of the witnesses. The agreement is execu"
+          },
+          {
+            "abs_pt": 7.19,
+            "dy": 7.19,
+            "size": 10.0,
+            "text": "IN WITNESS WHEREOF the parties have set "
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 16.0,
+      "render": 16.0,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 1,
+      "ok": false
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 6,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 4,
+      "render": 4,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 98,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 8,
+      "render": 8,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 99,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.1,
+      "render": 2,
+      "ok": true
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 8,
+      "ok": true,
+      "detail": "source has no outline; render adds 8 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        2
+      ],
+      "render": [
+        0,
+        2
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 5,
+      "render": 2,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    }
   },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 2,
+      "margin_bad": [],
+      "indent_bad": []
+    }
   },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 27,
-   "ok": false
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 1183,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 48,
-   "render": 48,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -1.4,
-    "worst_dy": 16.5,
-    "med_dx": 0.1,
-    "bad_pages": [
-     1
-    ],
-    "runs_matched": 48,
-    "pages": [
-     {
-      "page": 2,
-      "runs": 23,
-      "n_out": 22,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 16.52,
-      "worst_over_tolerance": 3.67
-     }
-    ],
-    "n_out": 22,
-    "out_runs": [
-     {
-      "abs_pt": 16.52,
-      "dy": -16.52,
-      "size": 16.0,
-      "text": "U"
-     },
-     {
-      "abs_pt": 16.52,
-      "dy": -16.52,
-      "size": 16.0,
-      "text": "G"
-     },
-     {
-      "abs_pt": 8.91,
-      "dy": 8.91,
-      "size": 8.0,
-      "text": "AGREEMENT OF SALE \u2014 SY. NO. 44/2, HALAGE"
-     },
-     {
-      "abs_pt": 8.91,
-      "dy": 8.91,
-      "size": 8.0,
-      "text": "Draft No. KAV/AGR/2025/0091"
-     },
-     {
-      "abs_pt": 7.91,
-      "dy": 7.91,
-      "size": 8.0,
-      "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
-     },
-     {
-      "abs_pt": 7.91,
-      "dy": 7.91,
-      "size": 8.0,
-      "text": "Page 2"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "Witness 1: Muniyappa K., Halagere Villag"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "Witness 2: Chikkanna D., Halagere Villag"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "RTC No. 4417/2024-25  \u2022  Mutation No. M/"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "SELLER"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "Rangappa Shivanna"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "PURCHASER"
-     },
-     {
-      "abs_pt": 7.71,
-      "dy": 7.71,
-      "size": 9.0,
-      "text": "Ananya Rangappa"
-     },
-     {
-      "abs_pt": 7.49,
-      "dy": 7.49,
-      "size": 10.0,
-      "text": "by the Tahsildar, Kunigal."
-     },
-     {
-      "abs_pt": 7.46,
-      "dy": 7.46,
-      "size": 10.0,
-      "text": "land revenue of Rs. 74.50 per annum, sta"
-     },
-     {
-      "abs_pt": 7.43,
-      "dy": 7.43,
-      "size": 10.0,
-      "text": "Village, Kunigal Taluk, Tumakuru Distric"
-     },
-     {
-      "abs_pt": 7.39,
-      "dy": 7.39,
-      "size": 10.0,
-      "text": "All that piece and parcel of agricultura"
-     },
-     {
-      "abs_pt": 7.31,
-      "dy": 7.31,
-      "size": 10.5,
-      "text": "SCHEDULE OF PROPERTY"
-     },
-     {
-      "abs_pt": 7.29,
-      "dy": 7.29,
-      "size": 10.0,
-      "text": "1957."
-     },
-     {
-      "abs_pt": 7.26,
-      "dy": 7.26,
-      "size": 10.0,
-      "text": "number KA-4471-2025 has been affixed to "
-     },
-     {
-      "abs_pt": 7.23,
-      "dy": 7.23,
-      "size": 10.0,
-      "text": "of the witnesses. The agreement is execu"
-     },
-     {
-      "abs_pt": 7.19,
-      "dy": 7.19,
-      "size": 10.0,
-      "text": "IN WITNESS WHEREOF the parties have set "
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 16.0,
-   "render": 16.0,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 6,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 98,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.1,
-   "render": 2,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 8,
-   "ok": true,
-   "detail": "source has no outline; render adds 8 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    2
-   ],
-   "render": [
-    0,
-    2
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 5,
-   "render": 2,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 2,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "12_stamp_across_page_break",
- "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
- "render_file": "/scratch/tmp/lo-one-ihkjvmep/12_stamp_across_page_break.pdf",
- "docxml": "923122b77a79f1f2f3d1e43104d77d586454401bfcd29e9e0f328044d4eac578"
+  "document": "12_stamp_across_page_break",
+  "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
+  "render_file": "/scratch/tmp/lo-one-9o0cod2_/12_stamp_across_page_break.pdf"
 }

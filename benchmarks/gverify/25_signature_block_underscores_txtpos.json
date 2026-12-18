@@ -2,15 +2,15 @@
  "name": "25_signature_block_underscores_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:33",
+ "at": "2026-12-18T08:14:18",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 9.8,
-  "worst_dy": 43.3,
+  "med_dy": 9.0,
+  "worst_dy": 42.5,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,171 +23,171 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 43.33,
-    "worst_over_tolerance": 14.56
+    "worst_pt": 42.49,
+    "worst_over_tolerance": 14.28
    }
   ],
   "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 43.33,
-    "dy": 43.33,
+    "abs_pt": 42.49,
+    "dy": 42.49,
     "size": 8.5,
     "text": "Authorised Signatory"
    },
    {
-    "abs_pt": 43.33,
-    "dy": 43.33,
+    "abs_pt": 42.49,
+    "dy": 42.49,
     "size": 8.5,
     "text": "Authorised Signatory"
    },
    {
-    "abs_pt": 40.63,
-    "dy": 40.63,
+    "abs_pt": 39.79,
+    "dy": 39.79,
     "size": 8.5,
     "text": "Place: Erode"
    },
    {
-    "abs_pt": 40.63,
-    "dy": 40.63,
+    "abs_pt": 39.79,
+    "dy": 39.79,
     "size": 8.5,
     "text": "Place: Coimbatore"
    },
    {
-    "abs_pt": 40.38,
-    "dy": 40.38,
+    "abs_pt": 39.54,
+    "dy": 39.54,
     "size": 8.5,
     "text": "Date: 28-08-2025"
    },
    {
-    "abs_pt": 40.38,
-    "dy": 40.38,
+    "abs_pt": 39.54,
+    "dy": 39.54,
     "size": 8.5,
     "text": "Date: 28-08-2025"
    },
    {
-    "abs_pt": 40.13,
-    "dy": 40.13,
+    "abs_pt": 39.29,
+    "dy": 39.29,
     "size": 8.5,
     "text": "Name: R. Sundaram"
    },
    {
-    "abs_pt": 40.13,
-    "dy": 40.13,
+    "abs_pt": 39.29,
+    "dy": 39.29,
     "size": 8.5,
     "text": "Name: S. Prakash"
    },
    {
-    "abs_pt": 39.94,
-    "dy": 39.94,
+    "abs_pt": 39.09,
+    "dy": 39.09,
     "size": 10.0,
     "text": "________________________________________"
    },
    {
-    "abs_pt": 39.94,
-    "dy": 39.94,
+    "abs_pt": 39.09,
+    "dy": 39.09,
     "size": 10.0,
     "text": "________________________________________"
    },
    {
-    "abs_pt": 39.33,
-    "dy": 39.33,
+    "abs_pt": 38.49,
+    "dy": 38.49,
     "size": 8.5,
     "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
    },
    {
-    "abs_pt": 39.23,
-    "dy": 39.23,
+    "abs_pt": 38.38,
+    "dy": 38.38,
     "size": 9.0,
     "text": "______________________________"
    },
    {
-    "abs_pt": 20.05,
-    "dy": -20.05,
+    "abs_pt": 20.9,
+    "dy": -20.9,
     "size": 8.0,
     "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
    },
    {
-    "abs_pt": 20.05,
-    "dy": -20.05,
+    "abs_pt": 20.9,
+    "dy": -20.9,
     "size": 8.0,
     "text": "Page 1"
    },
    {
-    "abs_pt": 13.67,
-    "dy": 13.67,
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 9.5,
     "text": "Calendering and rolling"
    },
    {
-    "abs_pt": 13.67,
-    "dy": 13.67,
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 9.5,
     "text": "0.95"
    },
    {
-    "abs_pt": 13.11,
-    "dy": 13.11,
+    "abs_pt": 12.26,
+    "dy": 12.26,
     "size": 9.5,
     "text": "For SRI LAKSHMI FABRICS"
    },
    {
-    "abs_pt": 13.11,
-    "dy": 13.11,
+    "abs_pt": 12.26,
+    "dy": 12.26,
     "size": 9.5,
     "text": "For KAVERI TEXTILES"
    },
    {
-    "abs_pt": 11.75,
-    "dy": 11.75,
+    "abs_pt": 10.9,
+    "dy": 10.9,
     "size": 9.5,
     "text": "Stentering and finishing"
    },
    {
-    "abs_pt": 11.75,
-    "dy": 11.75,
+    "abs_pt": 10.9,
+    "dy": 10.9,
     "size": 9.5,
     "text": "1.85"
    },
    {
-    "abs_pt": 9.82,
-    "dy": 9.82,
+    "abs_pt": 8.97,
+    "dy": 8.97,
     "size": 9.5,
     "text": "Reactive dyeing, dark shade"
    },
    {
-    "abs_pt": 9.82,
-    "dy": 9.82,
+    "abs_pt": 8.97,
+    "dy": 8.97,
     "size": 9.5,
     "text": "9.85"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 7.05,
+    "dy": 7.05,
     "size": 9.5,
     "text": "Reactive dyeing, medium shade"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 7.05,
+    "dy": 7.05,
     "size": 9.5,
     "text": "8.60"
    },
    {
-    "abs_pt": 5.98,
-    "dy": 5.98,
+    "abs_pt": 5.13,
+    "dy": 5.13,
     "size": 9.5,
     "text": "Desizing and scouring"
    },
    {
-    "abs_pt": 5.98,
-    "dy": 5.98,
+    "abs_pt": 5.13,
+    "dy": 5.13,
     "size": 9.5,
     "text": "2.40"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "8151ae96aa2b5b31fefc57133aaf8c0bf6b2ed10e649d5c3c6797b35d54f494e"
+ "docxml": "b95be52e9c436c549e4341aaed0216a8183dcf613074bb30b89e48a3d038c114",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

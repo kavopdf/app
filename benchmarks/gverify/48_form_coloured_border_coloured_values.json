@@ -2,7 +2,7 @@
  "name": "48_form_coloured_border_coloured_values",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:29",
+ "at": "2026-12-18T08:20:51",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 15.5,
-  "worst_dy": 34.8,
+  "med_dy": 12.2,
+  "worst_dy": 31.5,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -22,174 +22,162 @@
    {
     "page": 1,
     "runs": 33,
-    "n_out": 26,
+    "n_out": 24,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 34.8,
-    "worst_over_tolerance": 11.43
+    "worst_pt": 31.51,
+    "worst_over_tolerance": 10.32
    }
   ],
-  "n_out": 26,
+  "n_out": 24,
   "out_runs": [
    {
-    "abs_pt": 34.8,
-    "dy": 34.8,
+    "abs_pt": 31.51,
+    "dy": 31.51,
     "size": 9.0,
     "text": "K. Ramesh, Clerk, Kunigal branch"
    },
    {
-    "abs_pt": 34.0,
-    "dy": 34.0,
+    "abs_pt": 30.71,
+    "dy": 30.71,
     "size": 8.5,
     "text": "Signature of applicant"
    },
    {
-    "abs_pt": 34.0,
-    "dy": 34.0,
+    "abs_pt": 30.71,
+    "dy": 30.71,
     "size": 8.5,
     "text": "Verified by the branch"
    },
    {
-    "abs_pt": 31.12,
-    "dy": 31.12,
+    "abs_pt": 27.83,
+    "dy": 27.83,
     "size": 9.0,
     "text": "I declare that the particulars furnished"
    },
    {
-    "abs_pt": 30.37,
-    "dy": 30.37,
+    "abs_pt": 27.08,
+    "dy": 27.08,
     "size": 9.0,
     "text": "Nominee relationship"
    },
    {
-    "abs_pt": 30.37,
-    "dy": 30.37,
+    "abs_pt": 27.08,
+    "dy": 27.08,
     "size": 9.5,
     "text": "Daughter"
    },
    {
-    "abs_pt": 27.89,
-    "dy": 27.89,
+    "abs_pt": 24.6,
+    "dy": 24.6,
     "size": 9.0,
     "text": "Nominee name"
    },
    {
-    "abs_pt": 27.89,
-    "dy": 27.89,
+    "abs_pt": 24.6,
+    "dy": 24.6,
     "size": 9.5,
     "text": "Ananya Rangappa"
    },
    {
-    "abs_pt": 25.42,
-    "dy": 25.42,
+    "abs_pt": 22.12,
+    "dy": 22.12,
     "size": 9.0,
     "text": "Residential address"
    },
    {
-    "abs_pt": 25.42,
-    "dy": 25.42,
+    "abs_pt": 22.12,
+    "dy": 22.12,
     "size": 9.5,
     "text": "House No. 44, 2nd Cross, Vinayaka Nagar,"
    },
    {
-    "abs_pt": 22.94,
-    "dy": 22.94,
+    "abs_pt": 19.65,
+    "dy": 19.65,
     "size": 9.0,
     "text": "Mobile number"
    },
    {
-    "abs_pt": 22.94,
-    "dy": 22.94,
+    "abs_pt": 19.65,
+    "dy": 19.65,
     "size": 9.5,
     "text": "98450 22188"
    },
    {
-    "abs_pt": 20.46,
-    "dy": 20.46,
+    "abs_pt": 17.17,
+    "dy": 17.17,
     "size": 9.0,
     "text": "PAN"
    },
    {
-    "abs_pt": 20.46,
-    "dy": 20.46,
+    "abs_pt": 17.17,
+    "dy": 17.17,
     "size": 9.5,
     "text": "ABCPR4471K"
    },
    {
-    "abs_pt": 17.98,
-    "dy": 17.98,
+    "abs_pt": 14.69,
+    "dy": 14.69,
     "size": 9.0,
     "text": "Aadhaar number"
    },
    {
-    "abs_pt": 17.98,
-    "dy": 17.98,
+    "abs_pt": 14.69,
+    "dy": 14.69,
     "size": 9.5,
     "text": "XXXX XXXX 4471"
    },
    {
-    "abs_pt": 15.5,
-    "dy": 15.5,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.0,
     "text": "Annual income (Rs.)"
    },
    {
-    "abs_pt": 15.5,
-    "dy": 15.5,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.5,
     "text": "2,84,500.00"
    },
    {
-    "abs_pt": 13.03,
-    "dy": 13.03,
+    "abs_pt": 9.74,
+    "dy": 9.74,
     "size": 9.0,
     "text": "Occupation"
    },
    {
-    "abs_pt": 13.03,
-    "dy": 13.03,
+    "abs_pt": 9.74,
+    "dy": 9.74,
     "size": 9.5,
     "text": "Agriculture and dairy"
    },
    {
-    "abs_pt": 10.55,
-    "dy": 10.55,
+    "abs_pt": 7.26,
+    "dy": 7.26,
     "size": 9.0,
     "text": "Gender"
    },
    {
-    "abs_pt": 10.55,
-    "dy": 10.55,
+    "abs_pt": 7.26,
+    "dy": 7.26,
     "size": 9.5,
     "text": "Female"
    },
    {
-    "abs_pt": 8.07,
-    "dy": 8.07,
+    "abs_pt": 4.78,
+    "dy": 4.78,
     "size": 9.0,
     "text": "Date of birth"
    },
    {
-    "abs_pt": 8.07,
-    "dy": 8.07,
+    "abs_pt": 4.78,
+    "dy": 4.78,
     "size": 9.5,
     "text": "14-03-1968"
-   },
-   {
-    "abs_pt": 5.59,
-    "dy": 5.59,
-    "size": 9.0,
-    "text": "Father's / husband's name"
-   },
-   {
-    "abs_pt": 5.59,
-    "dy": 5.59,
-    "size": 9.5,
-    "text": "Rangappa Shivanna"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "5174eb401d5e662bb3f716ae40155ab2f3ae088e2005e643256d20406ca5f0d7"
+ "docxml": "8536bcfc14bc0d6df2e54785883c46d1d34ae72a295805270c5f651f67b34a61",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

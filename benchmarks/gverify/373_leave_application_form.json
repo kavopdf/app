@@ -2,16 +2,17 @@
  "name": "373_leave_application_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:21",
- "passed": 45,
+ "at": "2026-12-18T08:18:31",
+ "passed": 44,
  "total": 47,
  "failed": [
   "18_displacement",
+  "59_shape_anchor",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 22.2,
-  "worst_dy": 33.2,
+  "med_dy": 18.5,
+  "worst_dy": 29.5,
   "med_dx": 0.4,
   "bad_pages": [
    0
@@ -24,189 +25,189 @@
     "n_out": 29,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 33.24,
-    "worst_over_tolerance": 15.83
+    "worst_pt": 29.52,
+    "worst_over_tolerance": 14.06
    }
   ],
   "n_out": 29,
   "out_runs": [
    {
-    "abs_pt": 33.24,
-    "dy": 33.24,
+    "abs_pt": 29.52,
+    "dy": 29.52,
     "size": 6.0,
     "text": "Employee signature"
    },
    {
-    "abs_pt": 33.24,
-    "dy": 33.24,
+    "abs_pt": 29.52,
+    "dy": 29.52,
     "size": 6.0,
     "text": "Manager signature"
    },
    {
-    "abs_pt": 33.24,
-    "dy": 33.24,
+    "abs_pt": 29.52,
+    "dy": 29.52,
     "size": 6.0,
     "text": "HR use"
    },
    {
-    "abs_pt": 27.69,
-    "dy": 27.69,
+    "abs_pt": 23.97,
+    "dy": 23.97,
     "size": 8.0,
     "text": "Family function at native place; travel "
    },
    {
-    "abs_pt": 27.69,
-    "dy": 27.69,
+    "abs_pt": 23.97,
+    "dy": 23.97,
     "size": 7.5,
     "text": "applied for."
    },
    {
-    "abs_pt": 27.54,
-    "dy": 27.54,
+    "abs_pt": 23.81,
+    "dy": 23.81,
     "size": 6.0,
     "text": "Reason"
    },
    {
-    "abs_pt": 27.36,
-    "dy": 27.36,
+    "abs_pt": 23.64,
+    "dy": 23.64,
     "size": 7.5,
     "text": "I declare that the particulars furnished"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
+    "abs_pt": 23.62,
+    "dy": 23.62,
     "size": 7.0,
     "text": "DECLARATION"
    },
    {
-    "abs_pt": 27.29,
-    "dy": 27.29,
+    "abs_pt": 23.56,
+    "dy": 23.56,
     "size": 6.0,
     "text": "Type of leave"
    },
    {
-    "abs_pt": 27.29,
-    "dy": 27.29,
+    "abs_pt": 23.56,
+    "dy": 23.56,
     "size": 6.0,
     "text": "From"
    },
    {
-    "abs_pt": 27.29,
-    "dy": 27.29,
+    "abs_pt": 23.56,
+    "dy": 23.56,
     "size": 6.0,
     "text": "To"
    },
    {
-    "abs_pt": 27.29,
-    "dy": 27.29,
+    "abs_pt": 23.56,
+    "dy": 23.56,
     "size": 6.0,
     "text": "Days"
    },
    {
-    "abs_pt": 25.59,
-    "dy": 25.59,
+    "abs_pt": 21.87,
+    "dy": 21.87,
     "size": 8.0,
     "text": "Earned"
    },
    {
-    "abs_pt": 25.59,
-    "dy": 25.59,
+    "abs_pt": 21.87,
+    "dy": 21.87,
     "size": 8.0,
     "text": "22-04-2024"
    },
    {
-    "abs_pt": 25.59,
-    "dy": 25.59,
+    "abs_pt": 21.87,
+    "dy": 21.87,
     "size": 8.0,
     "text": "26-04-2024"
    },
    {
-    "abs_pt": 25.59,
-    "dy": 25.59,
+    "abs_pt": 21.87,
+    "dy": 21.87,
     "size": 8.0,
     "text": "5"
    },
    {
-    "abs_pt": 18.89,
-    "dy": 18.89,
+    "abs_pt": 15.17,
+    "dy": 15.17,
     "size": 6.0,
     "text": "Date of joining"
    },
    {
-    "abs_pt": 18.89,
-    "dy": 18.89,
+    "abs_pt": 15.17,
+    "dy": 15.17,
     "size": 6.0,
     "text": "Reporting manager"
    },
    {
-    "abs_pt": 18.7,
-    "dy": 18.7,
+    "abs_pt": 14.98,
+    "dy": 14.98,
     "size": 7.0,
     "text": "LEAVE DETAILS"
    },
    {
-    "abs_pt": 17.89,
-    "dy": 17.89,
+    "abs_pt": 14.17,
+    "dy": 14.17,
     "size": 6.0,
     "text": "Department"
    },
    {
-    "abs_pt": 17.89,
-    "dy": 17.89,
+    "abs_pt": 14.17,
+    "dy": 14.17,
     "size": 6.0,
     "text": "Designation"
    },
    {
-    "abs_pt": 17.19,
-    "dy": 17.19,
+    "abs_pt": 13.47,
+    "dy": 13.47,
     "size": 8.0,
     "text": "12-04-2021"
    },
    {
-    "abs_pt": 17.19,
-    "dy": 17.19,
+    "abs_pt": 13.47,
+    "dy": 13.47,
     "size": 8.0,
     "text": "R. Iyer"
    },
    {
-    "abs_pt": 16.89,
-    "dy": 16.89,
+    "abs_pt": 13.17,
+    "dy": 13.17,
     "size": 6.0,
     "text": "Employee name"
    },
    {
-    "abs_pt": 16.89,
-    "dy": 16.89,
+    "abs_pt": 13.17,
+    "dy": 13.17,
     "size": 6.0,
     "text": "Employee code"
    },
    {
-    "abs_pt": 16.19,
-    "dy": 16.19,
+    "abs_pt": 12.47,
+    "dy": 12.47,
     "size": 8.0,
     "text": "Operations Analytics"
    },
    {
-    "abs_pt": 16.19,
-    "dy": 16.19,
+    "abs_pt": 12.47,
+    "dy": 12.47,
     "size": 8.0,
     "text": "Senior Data Engineer"
    },
    {
-    "abs_pt": 15.19,
-    "dy": 15.19,
+    "abs_pt": 11.47,
+    "dy": 11.47,
     "size": 8.0,
     "text": "ANANYA RAO"
    },
    {
-    "abs_pt": 15.19,
-    "dy": 15.19,
+    "abs_pt": 11.47,
+    "dy": 11.47,
     "size": 8.0,
     "text": "EMP-2291"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "de457be6c0948d9c0b445cf2622da10de1e3e8d95ab06ca3fb356eb58e73b660"
+ "docxml": "8c0956927a44ea38055fb9951374fd97d00a83289142bec32cdf06685a67180a",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

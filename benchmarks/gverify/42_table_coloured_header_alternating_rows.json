@@ -2,7 +2,7 @@
  "name": "42_table_coloured_header_alternating_rows",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:54",
+ "at": "2026-12-18T08:20:25",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 8.6,
-  "worst_dy": 10.8,
+  "med_dy": 5.3,
+  "worst_dy": 7.5,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,255 +24,255 @@
     "n_out": 55,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 10.77,
-    "worst_over_tolerance": 3.42
+    "worst_pt": 7.48,
+    "worst_over_tolerance": 2.37
    }
   ],
   "n_out": 55,
   "out_runs": [
    {
-    "abs_pt": 10.77,
-    "dy": 10.77,
+    "abs_pt": 7.48,
+    "dy": 7.48,
     "size": 9.0,
     "text": "For BESCOM"
    },
    {
-    "abs_pt": 10.77,
-    "dy": 10.77,
+    "abs_pt": 7.48,
+    "dy": 7.48,
     "size": 9.0,
     "text": "Assistant Executive Engineer, Jayanagar "
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "Oct 2025"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "388"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "2,677.20"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "139.90"
    },
    {
-    "abs_pt": 10.12,
-    "dy": 10.12,
+    "abs_pt": 6.83,
+    "dy": 6.83,
     "size": 9.0,
     "text": "2,947.10"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Month"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Units (kWh)"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Fixed charge"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Energy charge"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Tax"
    },
    {
-    "abs_pt": 10.06,
-    "dy": 10.06,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 9.0,
     "text": "Total (Rs.)"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "Sep 2025"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "402"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "2,773.80"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "145.04"
    },
    {
-    "abs_pt": 9.12,
-    "dy": 9.12,
+    "abs_pt": 5.83,
+    "dy": 5.83,
     "size": 9.0,
     "text": "3,048.84"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "Aug 2025"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "438"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "3,022.20"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "158.16"
    },
    {
-    "abs_pt": 8.87,
-    "dy": 8.87,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.0,
     "text": "3,310.36"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "Jul 2025"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "471"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "130.00"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "3,249.90"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "169.79"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "3,549.69"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "Average monthly consumption for the peri"
    },
    {
-    "abs_pt": 8.62,
-    "dy": 8.62,
+    "abs_pt": 5.33,
+    "dy": 5.33,
     "size": 9.0,
     "text": "Average monthly bill for the period: Rs."
    },
    {
-    "abs_pt": 8.47,
-    "dy": 8.47,
+    "abs_pt": 5.17,
+    "dy": 5.17,
     "size": 9.5,
     "text": "Consumers are advised to pay the bill on"
    },
    {
-    "abs_pt": 8.44,
-    "dy": 8.44,
+    "abs_pt": 5.15,
+    "dy": 5.15,
     "size": 9.5,
     "text": "per cent per month. Payments may be made"
    },
    {
-    "abs_pt": 8.41,
-    "dy": 8.41,
+    "abs_pt": 5.12,
+    "dy": 5.12,
     "size": 9.5,
     "text": "UPI."
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 9.0,
     "text": "Jun 2025"
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 9.0,
     "text": "508"
    },
    {
-    "abs_pt": 8.37,
-    "dy": 8.37,
+    "abs_pt": 5.08,
+    "dy": 5.08,
     "size": 9.0,
     "text": "130.00"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "db01bf88ea238e94c614b3b00a7fc40f14660cd493188f720d4df2a7fd47e6e5"
+ "docxml": "168a725bb117609dfc9cea5bae1f1ef87d184cf46e6ec224e56afcd171c1bf19",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

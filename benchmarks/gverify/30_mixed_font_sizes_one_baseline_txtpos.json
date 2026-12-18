@@ -2,7 +2,7 @@
  "name": "30_mixed_font_sizes_one_baseline_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:40",
+ "at": "2026-12-18T08:15:00",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 5.8,
-  "worst_dy": 13.5,
+  "med_dy": 2.7,
+  "worst_dy": 10.4,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -21,156 +21,114 @@
    {
     "page": 1,
     "runs": 38,
-    "n_out": 23,
+    "n_out": 16,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 13.49,
-    "worst_over_tolerance": 4.28
+    "worst_pt": 10.41,
+    "worst_over_tolerance": 3.3
    }
   ],
-  "n_out": 23,
+  "n_out": 16,
   "out_runs": [
    {
-    "abs_pt": 13.49,
-    "dy": 13.49,
+    "abs_pt": 10.41,
+    "dy": 10.41,
     "size": 9.0,
     "text": "Particulars"
    },
    {
-    "abs_pt": 13.49,
-    "dy": 13.49,
+    "abs_pt": 10.41,
+    "dy": 10.41,
     "size": 9.0,
     "text": "Amount (Rs.)"
    },
    {
-    "abs_pt": 11.74,
-    "dy": 11.74,
+    "abs_pt": 8.66,
+    "dy": 8.66,
     "size": 9.0,
     "text": "Tuition fee \u2014 first year"
    },
    {
-    "abs_pt": 11.74,
-    "dy": 11.74,
+    "abs_pt": 8.66,
+    "dy": 8.66,
     "size": 9.0,
     "text": "58,750.00"
    },
    {
-    "abs_pt": 10.99,
-    "dy": 10.99,
+    "abs_pt": 7.91,
+    "dy": 7.91,
     "size": 9.0,
     "text": "University fee (VTU)"
    },
    {
-    "abs_pt": 10.99,
-    "dy": 10.99,
+    "abs_pt": 7.91,
+    "dy": 7.91,
     "size": 9.0,
     "text": "6,120.00"
    },
    {
-    "abs_pt": 10.24,
-    "dy": 10.24,
+    "abs_pt": 7.16,
+    "dy": 7.16,
     "size": 9.0,
     "text": "Laboratory and library fee"
    },
    {
-    "abs_pt": 10.24,
-    "dy": 10.24,
+    "abs_pt": 7.16,
+    "dy": 7.16,
     "size": 9.0,
     "text": "8,400.00"
    },
    {
-    "abs_pt": 9.49,
-    "dy": 9.49,
-    "size": 9.0,
-    "text": "Refundable caution deposit"
-   },
-   {
-    "abs_pt": 9.49,
-    "dy": 9.49,
-    "size": 9.0,
-    "text": "5,000.00"
-   },
-   {
-    "abs_pt": 9.49,
-    "dy": 9.49,
+    "abs_pt": 6.41,
+    "dy": 6.41,
     "size": 9.0,
     "text": "Sports and cultural fee"
    },
    {
-    "abs_pt": 9.49,
-    "dy": 9.49,
+    "abs_pt": 6.41,
+    "dy": 6.41,
     "size": 9.0,
     "text": "1,500.00"
    },
    {
-    "abs_pt": 7.62,
-    "dy": 7.62,
+    "abs_pt": 6.41,
+    "dy": 6.41,
+    "size": 9.0,
+    "text": "Refundable caution deposit"
+   },
+   {
+    "abs_pt": 6.41,
+    "dy": 6.41,
+    "size": 9.0,
+    "text": "5,000.00"
+   },
+   {
+    "abs_pt": 4.54,
+    "dy": 4.54,
     "size": 8.5,
     "text": "Sri Vinayaka Institute of Technology, Ke"
    },
    {
-    "abs_pt": 7.41,
-    "dy": 7.41,
+    "abs_pt": 4.33,
+    "dy": 4.33,
     "size": 9.5,
     "text": "Total payable at the time of admission: "
    },
    {
-    "abs_pt": 7.38,
-    "dy": 7.38,
+    "abs_pt": 4.3,
+    "dy": 4.3,
     "size": 9.5,
     "text": "Last date for payment of fee: 18 Septemb"
    },
    {
-    "abs_pt": 7.27,
-    "dy": 7.27,
+    "abs_pt": 4.19,
+    "dy": 4.19,
     "size": 10.0,
     "text": "Registrar"
-   },
-   {
-    "abs_pt": 5.84,
-    "dy": 5.84,
-    "size": 9.5,
-    "text": "Allotment through CET and COMEDK ranks o"
-   },
-   {
-    "abs_pt": 5.81,
-    "dy": 5.81,
-    "size": 9.5,
-    "text": "SSLC and PUC marks cards, CET or COMEDK "
-   },
-   {
-    "abs_pt": 5.79,
-    "dy": 5.79,
-    "size": 9.5,
-    "text": "migration certificate (for non-Karnataka"
-   },
-   {
-    "abs_pt": 5.76,
-    "dy": 5.76,
-    "size": 9.5,
-    "text": "Aadhaar card, four passport size photogr"
-   },
-   {
-    "abs_pt": 5.12,
-    "dy": 5.12,
-    "size": 7.5,
-    "text": "Kengeri Campus, Bengaluru 560 060"
-   },
-   {
-    "abs_pt": 5.12,
-    "dy": 5.12,
-    "size": 7.5,
-    "text": "Application No. SVIT/ADM/2025/"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": 3.63,
-    "size": 9.0,
-    "text": "B.E. / B.Tech. \u2014 First Year"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "73cd45e5789839aa21000ebabcc6ea8eca3098a64e039aedf35640163c4d0408"
+ "docxml": "49ac8f0a881862aff2a0a7629bd575ed88e7a8ea8d27f103b33ef7eed3cdb6e6",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

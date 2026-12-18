@@ -2,16 +2,17 @@
  "name": "59_landscape_mixed_portrait",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:35",
- "passed": 40,
+ "at": "2026-12-18T08:21:24",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
+  "44_header_footer",
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 6.1,
-  "worst_dy": 10.0,
+  "med_dy": 4.1,
+  "worst_dy": 24.8,
   "med_dx": -0.1,
   "bad_pages": [
    1
@@ -21,246 +22,222 @@
    {
     "page": 2,
     "runs": 39,
-    "n_out": 38,
+    "n_out": 34,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 10.01,
-    "worst_over_tolerance": 3.57
+    "worst_pt": 24.79,
+    "worst_over_tolerance": 8.85
    }
   ],
-  "n_out": 38,
+  "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 10.01,
-    "dy": 10.01,
+    "abs_pt": 24.79,
+    "dy": -24.79,
     "size": 8.0,
     "text": "SVIT Civil Engineering  \u2022  Site visit re"
    },
    {
-    "abs_pt": 10.01,
-    "dy": 10.01,
+    "abs_pt": 24.79,
+    "dy": -24.79,
     "size": 8.0,
     "text": "Page 2"
    },
    {
-    "abs_pt": 9.98,
-    "dy": 9.98,
+    "abs_pt": 7.98,
+    "dy": 7.98,
     "size": 8.5,
     "text": "Unit"
    },
    {
-    "abs_pt": 9.98,
-    "dy": 9.98,
+    "abs_pt": 7.98,
+    "dy": 7.98,
     "size": 8.5,
     "text": "Dimensions"
    },
    {
-    "abs_pt": 9.98,
-    "dy": 9.98,
+    "abs_pt": 7.98,
+    "dy": 7.98,
     "size": 8.5,
     "text": "Detention time"
    },
    {
-    "abs_pt": 9.98,
-    "dy": 9.98,
+    "abs_pt": 7.98,
+    "dy": 7.98,
     "size": 8.5,
     "text": "Design value"
    },
    {
-    "abs_pt": 9.98,
-    "dy": 9.98,
+    "abs_pt": 7.98,
+    "dy": 7.98,
     "size": 8.5,
     "text": "Observed"
    },
    {
-    "abs_pt": 8.38,
-    "dy": 8.38,
+    "abs_pt": 6.38,
+    "dy": 6.38,
     "size": 8.5,
     "text": "Inlet chamber"
    },
    {
-    "abs_pt": 8.38,
-    "dy": 8.38,
+    "abs_pt": 6.38,
+    "dy": 6.38,
     "size": 8.5,
     "text": "2.4 m x 1.8 m x 2.1 m"
    },
    {
-    "abs_pt": 8.38,
-    "dy": 8.38,
+    "abs_pt": 6.38,
+    "dy": 6.38,
     "size": 8.5,
     "text": "18 min"
    },
    {
-    "abs_pt": 8.38,
-    "dy": 8.38,
+    "abs_pt": 6.38,
+    "dy": 6.38,
     "size": 8.5,
     "text": "15 min"
    },
    {
-    "abs_pt": 8.38,
-    "dy": 8.38,
+    "abs_pt": 6.38,
+    "dy": 6.38,
     "size": 8.5,
     "text": "17 min"
    },
    {
-    "abs_pt": 7.63,
-    "dy": 7.63,
+    "abs_pt": 5.63,
+    "dy": 5.63,
     "size": 8.5,
     "text": "Equalisation tank"
    },
    {
-    "abs_pt": 7.63,
-    "dy": 7.63,
+    "abs_pt": 5.63,
+    "dy": 5.63,
     "size": 8.5,
     "text": "9.0 m x 6.0 m x 3.5 m"
    },
    {
-    "abs_pt": 7.63,
-    "dy": 7.63,
+    "abs_pt": 5.63,
+    "dy": 5.63,
     "size": 8.5,
     "text": "7.6 h"
    },
    {
-    "abs_pt": 7.63,
-    "dy": 7.63,
+    "abs_pt": 5.63,
+    "dy": 5.63,
     "size": 8.5,
     "text": "8 h"
    },
    {
-    "abs_pt": 7.63,
-    "dy": 7.63,
+    "abs_pt": 5.63,
+    "dy": 5.63,
     "size": 8.5,
     "text": "7.4 h"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 4.88,
+    "dy": 4.88,
     "size": 8.5,
     "text": "SBR basin 1"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 4.88,
+    "dy": 4.88,
     "size": 8.5,
     "text": "12.0 m x 8.0 m x 4.5 m"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 4.88,
+    "dy": 4.88,
     "size": 8.5,
     "text": "11.2 h"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 4.88,
+    "dy": 4.88,
     "size": 8.5,
     "text": "10 h"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 4.88,
+    "dy": 4.88,
     "size": 8.5,
     "text": "11.0 h"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "Sludge drying bed"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "6.0 m x 4.0 m (4 beds)"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "SBR basin 2"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "12.0 m x 8.0 m x 4.5 m"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "11.2 h"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "10 h"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 8.5,
     "text": "11.4 h"
    },
    {
-    "abs_pt": 5.82,
-    "dy": 5.82,
+    "abs_pt": 3.82,
+    "dy": 3.82,
     "size": 9.5,
     "text": "Dr. S. Vedavathi"
    },
    {
-    "abs_pt": 5.82,
-    "dy": 5.82,
+    "abs_pt": 3.82,
+    "dy": 3.82,
     "size": 9.5,
     "text": "Head of Department, Civil"
-   },
-   {
-    "abs_pt": 4.14,
-    "dy": 4.14,
-    "size": 9.0,
-    "text": "with a single section orientation cannot"
-   },
-   {
-    "abs_pt": 4.14,
-    "dy": 4.14,
-    "size": 9.0,
-    "text": "This page is landscape\u037e the page before "
-   },
-   {
-    "abs_pt": 4.05,
-    "dy": 4.05,
-    "size": 9.5,
-    "text": "cent of its design capacity on the day o"
-   },
-   {
-    "abs_pt": 4.04,
-    "dy": 4.04,
-    "size": 9.5,
-    "text": "The measured detention times are within "
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "65354eb88c16f28be63a39a9ccbc543474de9b7346058e021a4b5478eb366baa"
+ "docxml": "817108f99a8770d3c3dba67c5a497771aae7e104698a68ca4dca7c605a6de6ed",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

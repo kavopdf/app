@@ -2,7 +2,7 @@
  "name": "02_stamp_rotated_15deg_upleft",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:01:45",
+ "at": "2026-12-18T08:12:44",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -275,7 +275,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "00a63d8eb1c872804460b633f40980bae22200da7487192687c6eb14c3b710fb"
+ "docxml": "20b3556bf54010444e29e42ff71c494ff15598705e26cec49be2ae9e9cf66268",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

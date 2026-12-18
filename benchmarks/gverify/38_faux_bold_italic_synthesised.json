@@ -2,7 +2,7 @@
  "name": "38_faux_bold_italic_synthesised",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:27",
+ "at": "2026-12-18T08:19:03",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -12,8 +12,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 19.8,
-  "worst_dy": 73.8,
+  "med_dy": 19.0,
+  "worst_dy": 73.0,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -23,222 +23,210 @@
    {
     "page": 1,
     "runs": 44,
-    "n_out": 34,
+    "n_out": 32,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 73.81,
-    "worst_over_tolerance": 23.43
+    "worst_pt": 72.96,
+    "worst_over_tolerance": 23.16
    }
   ],
-  "n_out": 34,
+  "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 73.81,
-    "dy": 73.81,
+    "abs_pt": 72.96,
+    "dy": 72.96,
     "size": 9.0,
     "text": "420"
    },
    {
-    "abs_pt": 73.81,
-    "dy": 73.81,
+    "abs_pt": 72.96,
+    "dy": 72.96,
     "size": 9.0,
     "text": "186"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Mix"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Cement"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Quarry dust"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Fine aggregate"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Water"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.21,
+    "dy": 22.21,
     "size": 9.0,
     "text": "Strength (MPa)"
    },
    {
-    "abs_pt": 21.31,
-    "dy": 21.31,
+    "abs_pt": 20.46,
+    "dy": 20.46,
     "size": 9.0,
     "text": "M1"
    },
    {
-    "abs_pt": 21.31,
-    "dy": 21.31,
+    "abs_pt": 20.46,
+    "dy": 20.46,
     "size": 9.0,
     "text": "0"
    },
    {
-    "abs_pt": 21.31,
-    "dy": 21.31,
+    "abs_pt": 20.46,
+    "dy": 20.46,
     "size": 9.0,
     "text": "760"
    },
    {
-    "abs_pt": 21.31,
-    "dy": 21.31,
+    "abs_pt": 20.46,
+    "dy": 20.46,
     "size": 9.0,
     "text": "38.4"
    },
    {
-    "abs_pt": 20.56,
-    "dy": 20.56,
+    "abs_pt": 19.71,
+    "dy": 19.71,
     "size": 9.0,
     "text": "M2"
    },
    {
-    "abs_pt": 20.56,
-    "dy": 20.56,
+    "abs_pt": 19.71,
+    "dy": 19.71,
     "size": 9.0,
     "text": "190"
    },
    {
-    "abs_pt": 20.56,
-    "dy": 20.56,
+    "abs_pt": 19.71,
+    "dy": 19.71,
     "size": 9.0,
     "text": "570"
    },
    {
-    "abs_pt": 20.56,
-    "dy": 20.56,
+    "abs_pt": 19.71,
+    "dy": 19.71,
     "size": 9.0,
     "text": "41.2"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "M3"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "380"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "380"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "43.8"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "M4"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "570"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "190"
    },
    {
-    "abs_pt": 19.81,
-    "dy": 19.81,
+    "abs_pt": 18.96,
+    "dy": 18.96,
     "size": 9.0,
     "text": "40.1"
    },
    {
-    "abs_pt": 19.48,
-    "dy": 19.48,
+    "abs_pt": 18.63,
+    "dy": 18.63,
     "size": 9.5,
     "text": "Guide: Dr. H. S. Prakash"
    },
    {
-    "abs_pt": 19.48,
-    "dy": 19.48,
+    "abs_pt": 18.63,
+    "dy": 18.63,
     "size": 9.5,
     "text": "Head of Department: Dr. S. Vedavathi"
    },
    {
-    "abs_pt": 17.81,
-    "dy": 17.81,
-    "size": 9.0,
-    "text": "Note on this file: bold and italic on th"
-   },
-   {
-    "abs_pt": 17.81,
-    "dy": 17.81,
+    "abs_pt": 16.96,
+    "dy": 16.96,
     "size": 9.0,
     "text": "The bold is a stroke drawn over the fill"
    },
    {
-    "abs_pt": 17.81,
-    "dy": 17.81,
+    "abs_pt": 16.96,
+    "dy": 16.96,
+    "size": 9.0,
+    "text": "Note on this file: bold and italic on th"
+   },
+   {
+    "abs_pt": 16.96,
+    "dy": 16.96,
     "size": 9.0,
     "text": "text matrix. A Word file that names a re"
    },
    {
-    "abs_pt": 17.63,
-    "dy": 17.63,
+    "abs_pt": 16.78,
+    "dy": 16.78,
     "size": 10.0,
     "text": "The mixes were prepared with a water to "
    },
    {
-    "abs_pt": 17.61,
-    "dy": 17.61,
+    "abs_pt": 16.76,
+    "dy": 16.76,
     "size": 10.0,
     "text": "measured by the slump flow test, and all"
    },
    {
-    "abs_pt": 11.51,
-    "dy": 11.51,
+    "abs_pt": 10.66,
+    "dy": 10.66,
     "size": 9.5,
     "text": "Submitted in partial fulfilment of the r"
-   },
-   {
-    "abs_pt": 3.31,
-    "dy": 3.31,
-    "size": 9.0,
-    "text": "420"
-   },
-   {
-    "abs_pt": 3.31,
-    "dy": 3.31,
-    "size": 9.0,
-    "text": "186"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "eedeb2d5fb2f8142d3735bffab524ed47057c85ad21300185f640ef3675f3012"
+ "docxml": "3b2971a370ca747c3f0aa1d89685a53c82884e20eb8deaa78de1377170514dd7",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

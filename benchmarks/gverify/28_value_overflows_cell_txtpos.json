@@ -2,7 +2,7 @@
  "name": "28_value_overflows_cell_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:35",
+ "at": "2026-12-18T08:14:20",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 8.3,
-  "worst_dy": 19.3,
+  "med_dy": 5.0,
+  "worst_dy": 16.0,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -22,228 +22,192 @@
    {
     "page": 1,
     "runs": 42,
-    "n_out": 35,
+    "n_out": 29,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 19.32,
-    "worst_over_tolerance": 6.49
+    "worst_pt": 16.03,
+    "worst_over_tolerance": 5.39
    }
   ],
-  "n_out": 35,
+  "n_out": 29,
   "out_runs": [
    {
-    "abs_pt": 19.32,
-    "dy": 19.32,
+    "abs_pt": 16.03,
+    "dy": 16.03,
     "size": 8.5,
     "text": "9,600.00"
    },
    {
-    "abs_pt": 17.14,
-    "dy": 17.14,
+    "abs_pt": 13.85,
+    "dy": 13.85,
     "size": 8.5,
     "text": "Authorised Signatory"
    },
    {
-    "abs_pt": 17.12,
-    "dy": 17.12,
+    "abs_pt": 13.83,
+    "dy": 13.83,
     "size": 8.5,
     "text": "begins before the previous cell has ende"
    },
    {
-    "abs_pt": 17.1,
-    "dy": 17.1,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 8.5,
     "text": "The description in column 2 is longer th"
    },
    {
-    "abs_pt": 17.01,
-    "dy": 17.01,
+    "abs_pt": 13.72,
+    "dy": 13.72,
     "size": 9.0,
     "text": "For BHARAT AGENCIES"
    },
    {
-    "abs_pt": 17.01,
-    "dy": 17.01,
-    "size": 9.0,
-    "text": "Warranty: 24 months from the date of com"
-   },
-   {
-    "abs_pt": 17.01,
-    "dy": 17.01,
+    "abs_pt": 13.72,
+    "dy": 13.72,
     "size": 9.0,
     "text": "Terms: 40% advance with order, 50% again"
    },
    {
-    "abs_pt": 17.01,
-    "dy": 17.01,
+    "abs_pt": 13.72,
+    "dy": 13.72,
     "size": 9.0,
     "text": "Delivery: 21 days from receipt of advanc"
    },
    {
-    "abs_pt": 16.86,
-    "dy": 16.86,
+    "abs_pt": 13.72,
+    "dy": 13.72,
+    "size": 9.0,
+    "text": "Warranty: 24 months from the date of com"
+   },
+   {
+    "abs_pt": 13.57,
+    "dy": 13.57,
     "size": 9.5,
     "text": "Total: Rs. 4,23,400.00   |   GST @ 18%: "
    },
    {
-    "abs_pt": 16.84,
-    "dy": 16.84,
+    "abs_pt": 13.55,
+    "dy": 13.55,
     "size": 8.5,
     "text": "5"
    },
    {
-    "abs_pt": 15.91,
-    "dy": 15.91,
+    "abs_pt": 12.62,
+    "dy": 12.62,
     "size": 8.5,
     "text": "4"
    },
    {
-    "abs_pt": 15.91,
-    "dy": 15.91,
+    "abs_pt": 12.62,
+    "dy": 12.62,
     "size": 8.5,
     "text": "Installation, testing and commissioning "
    },
    {
-    "abs_pt": 15.91,
-    "dy": 15.91,
+    "abs_pt": 12.62,
+    "dy": 12.62,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 12.62,
+    "dy": 12.62,
     "size": 8.5,
     "text": "Job"
    },
    {
-    "abs_pt": 15.91,
-    "dy": 15.91,
+    "abs_pt": 12.62,
+    "dy": 12.62,
     "size": 8.5,
     "text": "12,000.00"
    },
    {
-    "abs_pt": 15.36,
-    "dy": 15.36,
+    "abs_pt": 12.07,
+    "dy": 12.07,
     "size": 8.5,
     "text": "4"
    },
    {
-    "abs_pt": 15.36,
-    "dy": 15.36,
+    "abs_pt": 12.07,
+    "dy": 12.07,
     "size": 8.5,
     "text": "Set"
    },
    {
-    "abs_pt": 15.36,
-    "dy": 15.36,
+    "abs_pt": 12.07,
+    "dy": 12.07,
     "size": 8.5,
     "text": "17,000.00"
    },
    {
-    "abs_pt": 14.09,
-    "dy": -14.09,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 11.97,
-    "dy": 11.97,
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 8.5,
     "text": "3"
    },
    {
-    "abs_pt": 11.97,
-    "dy": 11.97,
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 8.5,
     "text": "Chemical earthing electrode with backfil"
    },
    {
-    "abs_pt": 8.3,
-    "dy": 8.3,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 8.3,
-    "dy": 8.3,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "Change-over switch 63A, 4-pole, manual w"
    },
    {
-    "abs_pt": 8.3,
-    "dy": 8.3,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 8.3,
-    "dy": 8.3,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "Nos"
    },
    {
-    "abs_pt": 8.3,
-    "dy": 8.3,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "16,800.00"
    },
    {
-    "abs_pt": 7.75,
-    "dy": 7.75,
+    "abs_pt": 4.46,
+    "dy": 4.46,
     "size": 8.5,
     "text": "Diesel Generator 15 kVA, single phase, s"
    },
    {
-    "abs_pt": 7.75,
-    "dy": 7.75,
+    "abs_pt": 4.46,
+    "dy": 4.46,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 7.75,
-    "dy": 7.75,
+    "abs_pt": 4.46,
+    "dy": 4.46,
     "size": 8.5,
     "text": "Nos"
    },
    {
-    "abs_pt": 7.75,
-    "dy": 7.75,
+    "abs_pt": 4.46,
+    "dy": 4.46,
     "size": 8.5,
     "text": "3,68,000.00"
-   },
-   {
-    "abs_pt": 5.27,
-    "dy": 5.27,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 8.5,
-    "text": "Sl"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 8.5,
-    "text": "Description"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 8.5,
-    "text": "Qty"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 8.5,
-    "text": "Unit"
-   },
-   {
-    "abs_pt": 4.34,
-    "dy": 4.34,
-    "size": 8.5,
-    "text": "Amount"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "204833316dba95257238736ccc2ae9509081abe9324ec4b1bb1f36560853ec19"
+ "docxml": "f0ed2fc0ea9758dfe0e38b15fede4d8a24f2b341874f920cf07bef5e9a8b70d2",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

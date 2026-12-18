@@ -2,7 +2,7 @@
  "name": "301_lab_report_panel",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:36",
+ "at": "2026-12-18T08:14:38",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,8 +10,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 31.9,
-  "worst_dy": 92.7,
+  "med_dy": 28.2,
+  "worst_dy": 89.0,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -21,258 +21,258 @@
    {
     "page": 1,
     "runs": 88,
-    "n_out": 85,
+    "n_out": 83,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 92.7,
-    "worst_over_tolerance": 33.11
+    "worst_pt": 88.97,
+    "worst_over_tolerance": 31.78
    }
   ],
-  "n_out": 85,
+  "n_out": 83,
   "out_runs": [
    {
-    "abs_pt": 92.7,
-    "dy": 92.7,
+    "abs_pt": 88.97,
+    "dy": 88.97,
     "size": 8.0,
     "text": "L"
    },
    {
-    "abs_pt": 82.2,
-    "dy": 82.2,
+    "abs_pt": 78.47,
+    "dy": 78.47,
     "size": 8.0,
     "text": "%"
    },
    {
-    "abs_pt": 51.45,
-    "dy": 51.45,
+    "abs_pt": 47.72,
+    "dy": 47.72,
     "size": 8.0,
     "text": "%"
    },
    {
-    "abs_pt": 39.53,
-    "dy": 39.53,
+    "abs_pt": 35.8,
+    "dy": 35.8,
     "size": 7.0,
     "text": "Remarks: Results relate only to the samp"
    },
    {
-    "abs_pt": 38.7,
-    "dy": 38.7,
+    "abs_pt": 34.97,
+    "dy": 34.97,
     "size": 8.0,
     "text": "ESR"
    },
    {
-    "abs_pt": 38.7,
-    "dy": 38.7,
+    "abs_pt": 34.97,
+    "dy": 34.97,
     "size": 8.0,
     "text": "28"
    },
    {
-    "abs_pt": 38.7,
-    "dy": 38.7,
+    "abs_pt": 34.97,
+    "dy": 34.97,
     "size": 8.0,
     "text": "mm/hr"
    },
    {
-    "abs_pt": 38.7,
-    "dy": 38.7,
+    "abs_pt": 34.97,
+    "dy": 34.97,
     "size": 8.0,
     "text": "0 - 20"
    },
    {
-    "abs_pt": 38.7,
-    "dy": 38.7,
+    "abs_pt": 34.97,
+    "dy": 34.97,
     "size": 8.0,
     "text": "H"
    },
    {
-    "abs_pt": 38.53,
-    "dy": 38.53,
+    "abs_pt": 34.8,
+    "dy": 34.8,
     "size": 8.5,
     "text": "correlate clinically. Peripheral smear a"
    },
    {
-    "abs_pt": 38.05,
-    "dy": 38.05,
+    "abs_pt": 34.32,
+    "dy": 34.32,
     "size": 8.5,
     "text": "Microcytic hypochromic anaemia with a mi"
    },
    {
-    "abs_pt": 37.95,
-    "dy": 37.95,
+    "abs_pt": 34.22,
+    "dy": 34.22,
     "size": 8.0,
     "text": "Platelet count"
    },
    {
-    "abs_pt": 37.95,
-    "dy": 37.95,
+    "abs_pt": 34.22,
+    "dy": 34.22,
     "size": 8.0,
     "text": "2.4"
    },
    {
-    "abs_pt": 37.95,
-    "dy": 37.95,
+    "abs_pt": 34.22,
+    "dy": 34.22,
     "size": 8.0,
     "text": "lakh/cu.mm"
    },
    {
-    "abs_pt": 37.95,
-    "dy": 37.95,
+    "abs_pt": 34.22,
+    "dy": 34.22,
     "size": 8.0,
     "text": "1.5 - 4.1"
    },
    {
-    "abs_pt": 37.76,
-    "dy": 37.76,
+    "abs_pt": 34.02,
+    "dy": 34.02,
     "size": 9.0,
     "text": "Interpretation"
    },
    {
-    "abs_pt": 37.2,
-    "dy": 37.2,
+    "abs_pt": 33.47,
+    "dy": 33.47,
     "size": 8.0,
     "text": "Monocytes"
    },
    {
-    "abs_pt": 37.2,
-    "dy": 37.2,
+    "abs_pt": 33.47,
+    "dy": 33.47,
     "size": 8.0,
     "text": "02"
    },
    {
-    "abs_pt": 37.2,
-    "dy": 37.2,
+    "abs_pt": 33.47,
+    "dy": 33.47,
     "size": 8.0,
     "text": "02 - 10"
    },
    {
-    "abs_pt": 36.45,
-    "dy": 36.45,
+    "abs_pt": 32.72,
+    "dy": 32.72,
     "size": 8.0,
     "text": "Eosinophils"
    },
    {
-    "abs_pt": 36.45,
-    "dy": 36.45,
+    "abs_pt": 32.72,
+    "dy": 32.72,
     "size": 8.0,
     "text": "06"
    },
    {
-    "abs_pt": 36.45,
-    "dy": 36.45,
+    "abs_pt": 32.72,
+    "dy": 32.72,
     "size": 8.0,
     "text": "01 - 06"
    },
    {
-    "abs_pt": 35.7,
-    "dy": 35.7,
+    "abs_pt": 31.97,
+    "dy": 31.97,
     "size": 8.0,
     "text": "Lymphocytes"
    },
    {
-    "abs_pt": 35.7,
-    "dy": 35.7,
+    "abs_pt": 31.97,
+    "dy": 31.97,
     "size": 8.0,
     "text": "24"
    },
    {
-    "abs_pt": 35.7,
-    "dy": 35.7,
+    "abs_pt": 31.97,
+    "dy": 31.97,
     "size": 8.0,
     "text": "20 - 40"
    },
    {
-    "abs_pt": 34.95,
-    "dy": 34.95,
+    "abs_pt": 31.22,
+    "dy": 31.22,
     "size": 8.0,
     "text": "Neutrophils"
    },
    {
-    "abs_pt": 34.95,
-    "dy": 34.95,
+    "abs_pt": 31.22,
+    "dy": 31.22,
     "size": 8.0,
     "text": "68"
    },
    {
-    "abs_pt": 34.95,
-    "dy": 34.95,
+    "abs_pt": 31.22,
+    "dy": 31.22,
     "size": 8.0,
     "text": "40 - 80"
    },
    {
-    "abs_pt": 34.2,
-    "dy": 34.2,
+    "abs_pt": 30.47,
+    "dy": 30.47,
     "size": 8.0,
     "text": "Total leucocyte count"
    },
    {
-    "abs_pt": 34.2,
-    "dy": 34.2,
+    "abs_pt": 30.47,
+    "dy": 30.47,
     "size": 8.0,
     "text": "9,800"
    },
    {
-    "abs_pt": 34.2,
-    "dy": 34.2,
+    "abs_pt": 30.47,
+    "dy": 30.47,
     "size": 8.0,
     "text": "cells/cu.mm"
    },
    {
-    "abs_pt": 34.2,
-    "dy": 34.2,
+    "abs_pt": 30.47,
+    "dy": 30.47,
     "size": 8.0,
     "text": "4,000 - 10,000"
    },
    {
-    "abs_pt": 33.45,
-    "dy": 33.45,
+    "abs_pt": 29.72,
+    "dy": 29.72,
     "size": 8.0,
     "text": "MCHC"
    },
    {
-    "abs_pt": 33.45,
-    "dy": 33.45,
+    "abs_pt": 29.72,
+    "dy": 29.72,
     "size": 8.0,
     "text": "32.3"
    },
    {
-    "abs_pt": 33.45,
-    "dy": 33.45,
+    "abs_pt": 29.72,
+    "dy": 29.72,
     "size": 8.0,
     "text": "g/dL"
    },
    {
-    "abs_pt": 33.45,
-    "dy": 33.45,
+    "abs_pt": 29.72,
+    "dy": 29.72,
     "size": 8.0,
     "text": "31.5 - 34.5"
    },
    {
-    "abs_pt": 32.7,
-    "dy": 32.7,
+    "abs_pt": 28.97,
+    "dy": 28.97,
     "size": 8.0,
     "text": "MCH"
    },
    {
-    "abs_pt": 32.7,
-    "dy": 32.7,
+    "abs_pt": 28.97,
+    "dy": 28.97,
     "size": 8.0,
     "text": "26.2"
    },
    {
-    "abs_pt": 32.7,
-    "dy": 32.7,
+    "abs_pt": 28.97,
+    "dy": 28.97,
     "size": 8.0,
     "text": "pg"
    },
    {
-    "abs_pt": 32.7,
-    "dy": 32.7,
+    "abs_pt": 28.97,
+    "dy": 28.97,
     "size": 8.0,
     "text": "27.0 - 32.0"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "faab4072a08a23d03f00f56e8f54040a9c719631bd0bcbb9de46d5fd0db1fbd7"
+ "docxml": "b662ee903beb7a1bf25ce3c2c62875ecb731624084d1efdf308d2d44bbe82506",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

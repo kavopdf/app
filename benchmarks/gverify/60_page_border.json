@@ -2,58 +2,32 @@
  "name": "60_page_border",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:37",
- "passed": 37,
+ "at": "2026-12-18T08:21:41",
+ "passed": 39,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
-  "18_displacement",
-  "45_char_accuracy",
-  "59_shape_anchor"
+  "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": -1.2,
-  "worst_dy": 4.7,
+  "med_dy": -2.0,
+  "worst_dy": 4.3,
   "med_dx": -0.3,
-  "bad_pages": [
-   0
-  ],
+  "bad_pages": [],
   "runs_matched": 17,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 17,
-    "n_out": 3,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 4.71,
-    "worst_over_tolerance": 1.5
-   }
-  ],
-  "n_out": 3,
+  "pages": [],
+  "n_out": 0,
   "out_runs": [
    {
-    "abs_pt": 4.71,
-    "dy": 4.71,
+    "abs_pt": 3.72,
+    "dy": 3.72,
     "size": 9.0,
     "text": "Bengaluru, 22 August 2025"
-   },
-   {
-    "abs_pt": 3.91,
-    "dy": 3.91,
-    "size": 8.5,
-    "text": "Head, Department of CSE"
-   },
-   {
-    "abs_pt": 3.91,
-    "dy": 3.91,
-    "size": 8.5,
-    "text": "Principal"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "7e7980896cbe496bc2a36fe2fadb58b9fb942491b4c789abb960f0c69ea3b766"
+ "docxml": "67a3dfafa470d6af009c697bf711335f30261366fe3605ab521fa6b7fac5c9a9",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

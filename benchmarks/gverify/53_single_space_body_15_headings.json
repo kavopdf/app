@@ -2,15 +2,15 @@
  "name": "53_single_space_body_15_headings",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:32",
+ "at": "2026-12-18T08:21:06",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": -2.3,
-  "worst_dy": 4.8,
+  "med_dy": -3.0,
+  "worst_dy": 5.7,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -20,60 +20,72 @@
    {
     "page": 1,
     "runs": 23,
-    "n_out": 7,
+    "n_out": 9,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 4.83,
-    "worst_over_tolerance": 1.51
+    "worst_pt": 5.68,
+    "worst_over_tolerance": 1.79
    }
   ],
-  "n_out": 7,
+  "n_out": 9,
   "out_runs": [
    {
-    "abs_pt": 4.83,
-    "dy": -4.83,
+    "abs_pt": 5.68,
+    "dy": -5.68,
     "size": 10.0,
     "text": "The meeting concluded at 1:00 p.m. with "
    },
    {
-    "abs_pt": 4.72,
-    "dy": -4.72,
+    "abs_pt": 5.57,
+    "dy": -5.57,
     "size": 9.5,
     "text": "Principal"
    },
    {
-    "abs_pt": 4.5,
-    "dy": -4.5,
+    "abs_pt": 5.35,
+    "dy": -5.35,
     "size": 10.0,
     "text": "inspect the kitchen and to record their "
    },
    {
-    "abs_pt": 4.48,
-    "dy": -4.48,
+    "abs_pt": 5.33,
+    "dy": -5.33,
     "size": 8.5,
     "text": "Note: headings above are set with 1.5 li"
    },
    {
-    "abs_pt": 4.1,
-    "dy": -4.1,
+    "abs_pt": 4.95,
+    "dy": -4.95,
     "size": 10.0,
     "text": "of thirty five registrations. On the mid"
    },
    {
-    "abs_pt": 4.06,
-    "dy": -4.06,
+    "abs_pt": 4.91,
+    "dy": -4.91,
     "size": 10.0,
     "text": "On transport, it was decided to add one "
    },
    {
-    "abs_pt": 3.72,
-    "dy": -3.72,
+    "abs_pt": 4.57,
+    "dy": -4.57,
     "size": 10.0,
     "text": "teachers to review the assignments given"
+   },
+   {
+    "abs_pt": 4.18,
+    "dy": -4.18,
+    "size": 10.0,
+    "text": "school follows the CBSE circular limitin"
+   },
+   {
+    "abs_pt": 3.78,
+    "dy": -3.78,
+    "size": 10.0,
+    "text": "Hebbal and Sahakarnagar routes, and the "
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "dad7be4b16a4b4b65e9c5fcee96a91207f484a071cf76a17e3bbdcb023c80fef"
+ "docxml": "9170f2c8b776168da973285bb7257cc94e8400d6ba33add8606e16f8a3388777",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

@@ -2,7 +2,7 @@
  "name": "391_survey_questionnaire_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:29",
+ "at": "2026-12-18T08:19:04",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 9.0,
-  "worst_dy": 15.4,
+  "med_dy": 5.3,
+  "worst_dy": 11.7,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -22,120 +22,114 @@
    {
     "page": 1,
     "runs": 18,
-    "n_out": 17,
+    "n_out": 16,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 15.42,
-    "worst_over_tolerance": 6.78
+    "worst_pt": 11.7,
+    "worst_over_tolerance": 5.14
    }
   ],
-  "n_out": 17,
+  "n_out": 16,
   "out_runs": [
    {
-    "abs_pt": 15.42,
-    "dy": 15.42,
+    "abs_pt": 11.7,
+    "dy": 11.7,
     "size": 6.5,
     "text": "Thank you for your feedback. Responses a"
    },
    {
-    "abs_pt": 14.69,
-    "dy": 14.69,
+    "abs_pt": 10.97,
+    "dy": 10.97,
     "size": 8.0,
     "text": "Any other comments:"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 10.25,
+    "dy": 10.25,
     "size": 7.5,
     "text": "Overall, we would recommend this facilit"
    },
    {
-    "abs_pt": 13.2,
-    "dy": 13.2,
+    "abs_pt": 9.48,
+    "dy": 9.48,
     "size": 7.5,
     "text": "Escalations are resolved within 48 hours"
    },
    {
-    "abs_pt": 12.44,
-    "dy": 12.44,
+    "abs_pt": 8.72,
+    "dy": 8.72,
     "size": 7.5,
     "text": "Billing matches the agreed tariff"
    },
    {
-    "abs_pt": 11.67,
-    "dy": 11.67,
+    "abs_pt": 7.95,
+    "dy": 7.95,
     "size": 7.5,
     "text": "Staff respond promptly to queries"
    },
    {
-    "abs_pt": 10.91,
-    "dy": 10.91,
+    "abs_pt": 7.19,
+    "dy": 7.19,
     "size": 7.5,
     "text": "Dispatch documents are accurate"
    },
    {
-    "abs_pt": 10.14,
-    "dy": 10.14,
+    "abs_pt": 6.42,
+    "dy": 6.42,
     "size": 7.5,
     "text": "Inventory accuracy meets our SLA"
    },
    {
-    "abs_pt": 9.38,
-    "dy": 9.38,
+    "abs_pt": 5.66,
+    "dy": 5.66,
     "size": 7.5,
     "text": "Damage rate is acceptable"
    },
    {
-    "abs_pt": 8.61,
-    "dy": 8.61,
+    "abs_pt": 4.89,
+    "dy": 4.89,
     "size": 7.5,
     "text": "Goods are received within the agreed win"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "Statement"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "Strongly"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "\u0000agree"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "Neutral"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "DisagreeStrongly"
    },
    {
-    "abs_pt": 6.97,
-    "dy": 6.97,
+    "abs_pt": 3.25,
+    "dy": 3.25,
     "size": 7.5,
     "text": "\u0000disagree"
-   },
-   {
-    "abs_pt": 3.37,
-    "dy": 3.37,
-    "size": 7.5,
-    "text": "Section 3 - Service quality (please tick"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "23612e7cf7bc1344a2367a81f3300fabf73a0d1e0bccf5a4dbc9cdc33c66146a"
+ "docxml": "01aca6ed7592551ac4ac6a5d7a6fa2f645048f6d436046a860173367ff463a27",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

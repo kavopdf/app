@@ -2,7 +2,7 @@
  "name": "newsletter-3col-header-footer",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:22:07",
+ "at": "2026-12-18T08:27:02",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "bad5ff4b44c22e95b01db135a99a824b921b336f267fdcd69084c772da566588"
+ "docxml": "3d3b9a3715e87cec13dec0b613d7883e6701d5faf22bcb4488808b041f978cda",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

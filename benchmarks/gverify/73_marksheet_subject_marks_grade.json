@@ -2,15 +2,15 @@
  "name": "73_marksheet_subject_marks_grade",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:45",
+ "at": "2026-12-18T08:22:22",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 7.9,
-  "worst_dy": 11.8,
+  "med_dy": 5.8,
+  "worst_dy": 9.7,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -20,258 +20,258 @@
    {
     "page": 1,
     "runs": 64,
-    "n_out": 58,
+    "n_out": 57,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 11.85,
-    "worst_over_tolerance": 3.76
+    "worst_pt": 9.71,
+    "worst_over_tolerance": 3.08
    }
   ],
-  "n_out": 58,
+  "n_out": 57,
   "out_runs": [
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Code"
    },
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Subject"
    },
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Max"
    },
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Secured"
    },
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Grade"
    },
    {
-    "abs_pt": 11.85,
-    "dy": 11.85,
+    "abs_pt": 9.71,
+    "dy": 9.71,
     "size": 9.0,
     "text": "Result"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "BCO-401"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "Corporate Accounting"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "100"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "72"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "B+"
    },
    {
-    "abs_pt": 8.9,
-    "dy": 8.9,
+    "abs_pt": 6.76,
+    "dy": 6.76,
     "size": 9.0,
     "text": "PASS"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "BCO-402"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "Business Statistics"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "100"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "64"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "B"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.0,
     "text": "PASS"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "BCO-403"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "Income Tax Law and Practice"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "100"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "58"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "C"
    },
    {
-    "abs_pt": 8.4,
-    "dy": 8.4,
+    "abs_pt": 6.26,
+    "dy": 6.26,
     "size": 9.0,
     "text": "PASS"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "BCO-404"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "Cost and Management Accounting"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "100"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "81"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "A"
    },
    {
-    "abs_pt": 8.15,
-    "dy": 8.15,
+    "abs_pt": 6.01,
+    "dy": 6.01,
     "size": 9.0,
     "text": "PASS"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "BCO-405"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "Business Law"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "100"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "47"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "D"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 5.76,
+    "dy": 5.76,
     "size": 9.0,
     "text": "PASS"
    },
    {
-    "abs_pt": 7.65,
-    "dy": 7.65,
+    "abs_pt": 5.51,
+    "dy": 5.51,
     "size": 9.0,
     "text": "BCO-406"
    },
    {
-    "abs_pt": 7.65,
-    "dy": 7.65,
+    "abs_pt": 5.51,
+    "dy": 5.51,
     "size": 9.0,
     "text": "Computer Applications in Business"
    },
    {
-    "abs_pt": 7.65,
-    "dy": 7.65,
+    "abs_pt": 5.51,
+    "dy": 5.51,
     "size": 9.0,
     "text": "50"
    },
    {
-    "abs_pt": 7.65,
-    "dy": 7.65,
+    "abs_pt": 5.51,
+    "dy": 5.51,
     "size": 9.0,
     "text": "39"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "83c7fd2f3c5f4c498bd93247e9cfa4591c6bcb77c8ba6f7539763b13ce5a5687"
+ "docxml": "6868711d53ff521edde4eb0d47b03eef0290a1ca1cb3cbe7fef6c9ecf68048f3",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

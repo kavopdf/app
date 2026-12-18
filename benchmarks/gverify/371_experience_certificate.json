@@ -2,7 +2,7 @@
  "name": "371_experience_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:20",
+ "at": "2026-12-18T08:18:22",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 2.9,
-  "worst_dy": 7.7,
+  "med_dy": 2.4,
+  "worst_dy": 7.2,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -25,60 +25,54 @@
    {
     "page": 1,
     "runs": 16,
-    "n_out": 7,
+    "n_out": 6,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 7.7,
-    "worst_over_tolerance": 3.38
+    "worst_pt": 7.22,
+    "worst_over_tolerance": 3.17
    }
   ],
-  "n_out": 7,
+  "n_out": 6,
   "out_runs": [
    {
-    "abs_pt": 7.7,
-    "dy": 7.7,
+    "abs_pt": 7.22,
+    "dy": 7.22,
     "size": 6.5,
     "text": "This certificate is issued on request fo"
    },
    {
-    "abs_pt": 6.88,
-    "dy": 6.88,
+    "abs_pt": 6.4,
+    "dy": 6.4,
     "size": 8.5,
     "text": "Date: 18 March 2024"
    },
    {
-    "abs_pt": 6.3,
-    "dy": 6.3,
+    "abs_pt": 5.82,
+    "dy": 5.82,
     "size": 8.5,
     "text": "Place: Pune"
    },
    {
-    "abs_pt": 5.82,
-    "dy": 5.82,
+    "abs_pt": 5.34,
+    "dy": 5.34,
     "size": 8.0,
     "text": "S. Mehta, Director - Human Resources"
    },
    {
-    "abs_pt": 4.61,
-    "dy": 4.61,
+    "abs_pt": 4.13,
+    "dy": 4.13,
     "size": 10.0,
     "text": "We wish her success in her future endeav"
    },
    {
-    "abs_pt": 4.11,
-    "dy": 4.11,
+    "abs_pt": 3.63,
+    "dy": 3.63,
     "size": 10.0,
     "text": "during the period of employment was sati"
-   },
-   {
-    "abs_pt": 3.61,
-    "dy": 3.61,
-    "size": 10.0,
-    "text": "She was found to be sincere, diligent an"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade"
+ "docxml": "d5262ecfa2c07d3b73700ec90bb7eff1fa1c4dba6b4bda1ff177ff786a9cf123",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

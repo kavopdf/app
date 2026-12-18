@@ -2,7 +2,7 @@
  "name": "legal-pleading-us-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:22:00",
+ "at": "2026-12-18T08:26:38",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,7 +11,7 @@
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": -0.3,
+  "med_dy": -2.7,
   "worst_dy": 65.7,
   "med_dx": 0.2,
   "bad_pages": [
@@ -228,16 +228,10 @@
     "dy": -61.05,
     "size": 12.0,
     "text": "alleged on information and belief, and a"
-   },
-   {
-    "abs_pt": 4.61,
-    "dy": 4.61,
-    "size": 12.0,
-    "text": "Point Logistics, Inc. from 4 April 2019 "
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "b8d5af856f53743797eb6bd5ef1b6ab71fce275c69cc49c3e1d524da9dfde800"
+ "docxml": "6c555ee495d1a73de161c0ec72c2ce3f2f4689db065673bed9731ab29968d294",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

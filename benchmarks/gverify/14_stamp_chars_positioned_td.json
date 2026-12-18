@@ -2,7 +2,7 @@
  "name": "14_stamp_chars_positioned_td",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:01:53",
+ "at": "2026-12-18T08:13:29",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -14,8 +14,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 6.4,
-  "worst_dy": 26.7,
+  "med_dy": 6.0,
+  "worst_dy": 9.9,
   "med_dx": -0.9,
   "bad_pages": [
    0
@@ -28,255 +28,255 @@
     "n_out": 40,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 26.65,
-    "worst_over_tolerance": 8.96
+    "worst_pt": 9.87,
+    "worst_over_tolerance": 3.32
    }
   ],
   "n_out": 40,
   "out_runs": [
    {
-    "abs_pt": 26.65,
-    "dy": 26.65,
-    "size": 8.5,
-    "text": "Pass"
-   },
-   {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.87,
+    "dy": 9.87,
     "size": 8.5,
     "text": "Sl"
    },
    {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.87,
+    "dy": 9.87,
     "size": 8.5,
     "text": "Test parameter"
    },
    {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.87,
+    "dy": 9.87,
     "size": 8.5,
     "text": "Specification"
    },
    {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.87,
+    "dy": 9.87,
     "size": 8.5,
     "text": "Observed"
    },
    {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.87,
+    "dy": 9.87,
     "size": 8.5,
     "text": "Result"
    },
    {
-    "abs_pt": 9.4,
-    "dy": 9.4,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 9.4,
-    "dy": 9.4,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 8.5,
     "text": "Chemical composition (C, Mn, Si)"
    },
    {
-    "abs_pt": 9.4,
-    "dy": 9.4,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 8.5,
     "text": "IS 1367 Part 3"
    },
    {
-    "abs_pt": 9.4,
-    "dy": 9.4,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 8.5,
     "text": "Within limits"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 7.52,
+    "dy": 7.52,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 7.52,
+    "dy": 7.52,
     "size": 8.5,
     "text": "Proof load test"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 7.52,
+    "dy": 7.52,
     "size": 8.5,
     "text": "8,300 N minimum"
    },
    {
-    "abs_pt": 8.65,
-    "dy": 8.65,
+    "abs_pt": 7.52,
+    "dy": 7.52,
     "size": 8.5,
     "text": "8,640 N"
    },
    {
-    "abs_pt": 8.6,
-    "dy": -8.6,
+    "abs_pt": 7.52,
+    "dy": 7.52,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 8.5,
     "text": "3"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 8.5,
     "text": "Hardness (HRB)"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 8.5,
     "text": "70 to 100"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 8.5,
     "text": "84"
    },
    {
-    "abs_pt": 7.9,
-    "dy": 7.9,
+    "abs_pt": 6.77,
+    "dy": 6.77,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 7.15,
-    "dy": 7.15,
+    "abs_pt": 6.02,
+    "dy": 6.02,
     "size": 8.5,
     "text": "4"
    },
    {
-    "abs_pt": 7.15,
-    "dy": 7.15,
+    "abs_pt": 6.02,
+    "dy": 6.02,
     "size": 8.5,
     "text": "Zinc coating thickness"
    },
    {
-    "abs_pt": 7.15,
-    "dy": 7.15,
+    "abs_pt": 6.02,
+    "dy": 6.02,
     "size": 8.5,
     "text": "45 microns minimum"
    },
    {
-    "abs_pt": 7.15,
-    "dy": 7.15,
+    "abs_pt": 6.02,
+    "dy": 6.02,
     "size": 8.5,
     "text": "52 microns"
    },
    {
-    "abs_pt": 7.15,
-    "dy": 7.15,
+    "abs_pt": 6.02,
+    "dy": 6.02,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "5"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "Thread gauge \u2014 GO / NO-GO"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "IS 4218"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "Accepted"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "6"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "Salt spray corrosion"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "96 hours, no red rust"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "No red rust"
    },
    {
-    "abs_pt": 6.4,
-    "dy": 6.4,
+    "abs_pt": 5.27,
+    "dy": 5.27,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 4.71,
-    "dy": 4.71,
+    "abs_pt": 3.58,
+    "dy": 3.58,
     "size": 8.0,
     "text": "Quality Head"
    },
    {
-    "abs_pt": 4.61,
-    "dy": 4.61,
+    "abs_pt": 3.48,
+    "dy": 3.48,
     "size": 8.5,
     "text": "For SUNRISE FASTENERS PVT LTD"
    },
    {
-    "abs_pt": 4.58,
-    "dy": 4.58,
+    "abs_pt": 3.45,
+    "dy": 3.45,
     "size": 8.5,
     "text": "Inspector: K. Suresh Babu, QA Engineer"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
+    "abs_pt": 3.32,
+    "dy": 3.32,
     "size": 9.0,
     "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
    },
    {
-    "abs_pt": 4.45,
-    "dy": 4.45,
+    "abs_pt": 3.32,
+    "dy": 3.32,
     "size": 9.0,
     "text": "The above lot is certified as conforming"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "48d6243c524fe5807fe97425a81ddfd2e9139e2f69efcb4f4ae705ac8bca8333"
+ "docxml": "5e0f4114c50e6e609ccfc11a71c6a6508a25180cefcd2821ee3c0685ef9c6e81",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

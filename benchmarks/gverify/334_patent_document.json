@@ -2,16 +2,15 @@
  "name": "334_patent_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:03",
- "passed": 40,
+ "at": "2026-12-18T08:17:09",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 4.3,
-  "worst_dy": 13.6,
+  "med_dy": 0.6,
+  "worst_dy": 17.4,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -24,123 +23,123 @@
     "n_out": 18,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 13.65,
-    "worst_over_tolerance": 5.57
+    "worst_pt": 17.36,
+    "worst_over_tolerance": 7.09
    }
   ],
   "n_out": 18,
   "out_runs": [
    {
-    "abs_pt": 13.65,
-    "dy": -13.65,
+    "abs_pt": 17.36,
+    "dy": -17.36,
     "size": 7.0,
     "text": "Dated this 18th day of March 2024.  Appl"
    },
    {
-    "abs_pt": 13.1,
-    "dy": 13.1,
+    "abs_pt": 9.39,
+    "dy": 9.39,
     "size": 8.5,
     "text": "twenty-four hours."
    },
    {
-    "abs_pt": 13.08,
-    "dy": 13.08,
+    "abs_pt": 9.37,
+    "dy": 9.37,
     "size": 8.5,
     "text": "5. A system comprising a memory and a pr"
    },
    {
-    "abs_pt": 12.98,
-    "dy": 12.98,
+    "abs_pt": 9.27,
+    "dy": 9.27,
     "size": 8.5,
     "text": "occupancy."
    },
    {
-    "abs_pt": 12.95,
-    "dy": 12.95,
+    "abs_pt": 9.24,
+    "dy": 9.24,
     "size": 8.5,
     "text": "3. The method of claim 1, wherein the al"
    },
    {
-    "abs_pt": 12.93,
-    "dy": 12.93,
+    "abs_pt": 9.22,
+    "dy": 9.22,
     "size": 8.5,
     "text": "4. The method of claim 2, wherein the we"
    },
    {
-    "abs_pt": 12.83,
-    "dy": 12.83,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 8.5,
     "text": "positions; and allocating the consignmen"
    },
    {
-    "abs_pt": 12.8,
-    "dy": 12.8,
+    "abs_pt": 9.09,
+    "dy": 9.09,
     "size": 8.5,
     "text": "2. The method of claim 1, wherein the sc"
    },
    {
-    "abs_pt": 12.79,
-    "dy": 12.79,
+    "abs_pt": 9.08,
+    "dy": 9.08,
     "size": 8.0,
     "text": "CLAIMS"
    },
    {
-    "abs_pt": 12.65,
-    "dy": 12.65,
+    "abs_pt": 8.94,
+    "dy": 8.94,
     "size": 8.5,
     "text": "comprising a temperature class and a dwe"
    },
    {
-    "abs_pt": 12.48,
-    "dy": 12.48,
+    "abs_pt": 8.77,
+    "dy": 8.77,
     "size": 8.5,
     "text": "1. A method for allocating pallet positi"
    },
    {
-    "abs_pt": 11.55,
-    "dy": 11.55,
+    "abs_pt": 7.84,
+    "dy": 7.84,
     "size": 6.0,
     "text": "10"
    },
    {
-    "abs_pt": 11.55,
-    "dy": 11.55,
+    "abs_pt": 7.84,
+    "dy": 7.84,
     "size": 6.0,
     "text": "12"
    },
    {
-    "abs_pt": 11.55,
-    "dy": 11.55,
+    "abs_pt": 7.84,
+    "dy": 7.84,
     "size": 6.0,
     "text": "14"
    },
    {
-    "abs_pt": 5.92,
-    "dy": 5.92,
+    "abs_pt": 2.47,
+    "dy": -2.47,
+    "size": 6.0,
+    "text": "16"
+   },
+   {
+    "abs_pt": 2.21,
+    "dy": 2.21,
     "size": 6.0,
     "text": "PROFILE"
    },
    {
-    "abs_pt": 5.92,
-    "dy": 5.92,
+    "abs_pt": 2.21,
+    "dy": 2.21,
     "size": 6.0,
     "text": "SCORING"
    },
    {
-    "abs_pt": 5.92,
-    "dy": 5.92,
+    "abs_pt": 2.21,
+    "dy": 2.21,
     "size": 6.0,
     "text": "ALLOCATION"
-   },
-   {
-    "abs_pt": 2.63,
-    "dy": 2.63,
-    "size": 7.0,
-    "text": "FIG. 1"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "76b5a5ae152746a97867371a15eed9270452febe17e7858ed373faa1743d1c20"
+ "docxml": "126a0aafbec0ce87f01b00e7f65d333c7cad4fba9949412368321e30a2c74bf3",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

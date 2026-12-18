@@ -2,18 +2,17 @@
  "name": "405_sheet_music_lyrics",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:37",
- "passed": 38,
+ "at": "2026-12-18T08:19:42",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
   "45_char_accuracy",
-  "46_text_crossing_rule",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 17.8,
-  "worst_dy": 37.5,
+  "med_dy": 15.1,
+  "worst_dy": 34.8,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -23,228 +22,222 @@
    {
     "page": 1,
     "runs": 37,
-    "n_out": 35,
+    "n_out": 34,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 37.5,
-    "worst_over_tolerance": 16.48
+    "worst_pt": 34.77,
+    "worst_over_tolerance": 15.28
    }
   ],
-  "n_out": 35,
+  "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 37.5,
-    "dy": 37.5,
+    "abs_pt": 34.77,
+    "dy": 34.77,
     "size": 6.5,
     "text": "(c) 2024 Meridian Music Publishing. All "
    },
    {
-    "abs_pt": 36.95,
-    "dy": 36.95,
+    "abs_pt": 34.21,
+    "dy": 34.21,
     "size": 7.0,
     "text": "Tempo: 84 bpm, 4/4 | Key: C major | Dura"
    },
    {
-    "abs_pt": 35.19,
-    "dy": 35.19,
+    "abs_pt": 32.46,
+    "dy": 32.46,
     "size": 7.5,
     "text": "Ev-ery pal-let"
    },
    {
-    "abs_pt": 35.19,
-    "dy": 35.19,
+    "abs_pt": 32.46,
+    "dy": 32.46,
     "size": 7.5,
     "text": "count-ed, ev-"
    },
    {
-    "abs_pt": 35.19,
-    "dy": 35.19,
+    "abs_pt": 32.46,
+    "dy": 32.46,
     "size": 7.5,
     "text": "ery cart-on"
    },
    {
-    "abs_pt": 35.19,
-    "dy": 35.19,
+    "abs_pt": 32.46,
+    "dy": 32.46,
     "size": 7.5,
     "text": "sealed."
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "Am"
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "F"
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 29.21,
-    "dy": 29.21,
+    "abs_pt": 26.48,
+    "dy": 26.48,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 27.45,
-    "dy": 27.45,
+    "abs_pt": 24.72,
+    "dy": 24.72,
     "size": 24.0,
     "text": "G"
    },
    {
-    "abs_pt": 23.83,
-    "dy": 23.83,
+    "abs_pt": 21.1,
+    "dy": 21.1,
     "size": 7.5,
     "text": "and the lights a-"
    },
    {
-    "abs_pt": 23.83,
-    "dy": 23.83,
+    "abs_pt": 21.1,
+    "dy": 21.1,
     "size": 7.5,
     "text": "long the high-"
    },
    {
-    "abs_pt": 23.83,
-    "dy": 23.83,
+    "abs_pt": 21.1,
+    "dy": 21.1,
     "size": 7.5,
     "text": "way know my"
    },
    {
-    "abs_pt": 23.83,
-    "dy": 23.83,
+    "abs_pt": 21.1,
+    "dy": 21.1,
     "size": 7.5,
     "text": "name."
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "Am"
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "F"
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 17.85,
-    "dy": 17.85,
+    "abs_pt": 15.12,
+    "dy": 15.12,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 16.09,
-    "dy": 16.09,
+    "abs_pt": 13.36,
+    "dy": 13.36,
     "size": 24.0,
     "text": "G"
    },
    {
-    "abs_pt": 12.48,
-    "dy": 12.48,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 7.5,
     "text": "The long road home is call-"
    },
    {
-    "abs_pt": 12.48,
-    "dy": 12.48,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 7.5,
     "text": "ing me back,"
    },
    {
-    "abs_pt": 12.48,
-    "dy": 12.48,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 7.5,
     "text": "past the ware-"
    },
    {
-    "abs_pt": 12.48,
-    "dy": 12.48,
+    "abs_pt": 9.75,
+    "dy": 9.75,
     "size": 7.5,
     "text": "house gate"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
     "text": "G"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
     "text": "Am"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
     "text": "F"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
     "text": "C"
    },
    {
-    "abs_pt": 6.5,
-    "dy": 6.5,
+    "abs_pt": 3.77,
+    "dy": 3.77,
     "size": 7.0,
-    "text": "G"
-   },
-   {
-    "abs_pt": 4.74,
-    "dy": 4.74,
-    "size": 24.0,
     "text": "G"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "cc6917d900a5fcbd174dd165ad82e6a515153846a8be88382394fa71c0b72cf5"
+ "docxml": "841b204a0a5dacaf0cacc151ad0d6ed0e73502944cad629c712544e09314e144",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

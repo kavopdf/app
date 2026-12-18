@@ -2,7 +2,7 @@
  "name": "question-paper-marks-right-margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:22:18",
+ "at": "2026-12-18T08:27:35",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 23.1,
-  "worst_dy": 107.6,
+  "med_dy": 21.0,
+  "worst_dy": 105.4,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -22,258 +22,258 @@
    {
     "page": 1,
     "runs": 61,
-    "n_out": 54,
+    "n_out": 52,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 107.56,
-    "worst_over_tolerance": 34.15
+    "worst_pt": 105.42,
+    "worst_over_tolerance": 33.47
    }
   ],
-  "n_out": 54,
+  "n_out": 52,
   "out_runs": [
    {
-    "abs_pt": 107.56,
-    "dy": 107.56,
+    "abs_pt": 105.42,
+    "dy": 105.42,
     "size": 9.0,
     "text": "(3)"
    },
    {
-    "abs_pt": 71.86,
-    "dy": 71.86,
+    "abs_pt": 69.72,
+    "dy": 69.72,
     "size": 9.0,
     "text": "(3)"
    },
    {
-    "abs_pt": 67.79,
-    "dy": 67.79,
+    "abs_pt": 65.65,
+    "dy": 65.65,
     "size": 9.0,
     "text": "(10)"
    },
    {
-    "abs_pt": 66.14,
-    "dy": 66.14,
+    "abs_pt": 63.99,
+    "dy": 63.99,
     "size": 9.0,
     "text": "(6)"
    },
    {
-    "abs_pt": 58.76,
-    "dy": 58.76,
+    "abs_pt": 56.62,
+    "dy": 56.62,
     "size": 9.0,
     "text": "(8)"
    },
    {
-    "abs_pt": 57.29,
-    "dy": 57.29,
+    "abs_pt": 55.14,
+    "dy": 55.14,
     "size": 9.0,
     "text": "Calculate the total time and the time pe"
    },
    {
-    "abs_pt": 56.86,
-    "dy": 56.86,
+    "abs_pt": 54.72,
+    "dy": 54.72,
     "size": 9.0,
     "text": "(d) Six sigma in a machine shop"
    },
    {
-    "abs_pt": 56.48,
-    "dy": 56.48,
+    "abs_pt": 54.34,
+    "dy": 54.34,
     "size": 9.0,
     "text": "10."
    },
    {
-    "abs_pt": 56.48,
-    "dy": 56.48,
+    "abs_pt": 54.34,
+    "dy": 54.34,
     "size": 9.0,
     "text": "A batch of 500 components is to be produ"
    },
    {
-    "abs_pt": 56.48,
-    "dy": 56.48,
+    "abs_pt": 54.34,
+    "dy": 54.34,
     "size": 9.0,
     "text": "(7)"
    },
    {
-    "abs_pt": 54.96,
-    "dy": 54.96,
+    "abs_pt": 52.82,
+    "dy": 52.82,
     "size": 9.0,
     "text": "(c) Tool signature and its significance"
    },
    {
-    "abs_pt": 54.68,
-    "dy": 54.68,
+    "abs_pt": 52.54,
+    "dy": 52.54,
     "size": 9.0,
     "text": "consequences for work-in-progress invent"
    },
    {
-    "abs_pt": 53.06,
-    "dy": 53.06,
+    "abs_pt": 50.92,
+    "dy": 50.92,
     "size": 9.0,
     "text": "(b) Electro-chemical honing"
    },
    {
-    "abs_pt": 51.16,
-    "dy": 51.16,
+    "abs_pt": 49.02,
+    "dy": 49.02,
     "size": 9.0,
     "text": "(a) Abrasive jet machining"
    },
    {
-    "abs_pt": 49.27,
-    "dy": 49.27,
+    "abs_pt": 47.12,
+    "dy": 47.12,
     "size": 9.0,
     "text": "(9)"
    },
    {
-    "abs_pt": 42.37,
-    "dy": 42.37,
+    "abs_pt": 40.23,
+    "dy": 40.23,
     "size": 9.0,
     "text": "thick aluminium sheet. State the number "
    },
    {
-    "abs_pt": 41.57,
-    "dy": 41.57,
+    "abs_pt": 39.43,
+    "dy": 39.43,
     "size": 9.0,
     "text": "7."
    },
    {
-    "abs_pt": 41.57,
-    "dy": 41.57,
+    "abs_pt": 39.43,
+    "dy": 39.43,
     "size": 9.0,
     "text": "Calculate the blank size required for dr"
    },
    {
-    "abs_pt": 41.57,
-    "dy": 41.57,
+    "abs_pt": 39.43,
+    "dy": 39.43,
     "size": 9.0,
     "text": "(12)"
    },
    {
-    "abs_pt": 39.29,
-    "dy": 39.29,
+    "abs_pt": 37.15,
+    "dy": 37.15,
     "size": 9.0,
     "text": "control with examples."
    },
    {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 36.35,
+    "dy": 36.35,
     "size": 9.0,
     "text": "6."
    },
    {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 36.35,
+    "dy": 36.35,
     "size": 9.0,
     "text": "With a neat sketch, explain the working "
    },
    {
-    "abs_pt": 36.22,
-    "dy": 36.22,
+    "abs_pt": 34.07,
+    "dy": 34.07,
     "size": 9.0,
     "text": "measured on a turning tool as per ISO 36"
    },
    {
-    "abs_pt": 36.16,
-    "dy": 36.16,
+    "abs_pt": 34.02,
+    "dy": 34.02,
     "size": 9.0,
     "text": "(3)"
    },
    {
-    "abs_pt": 35.41,
-    "dy": 35.41,
+    "abs_pt": 33.27,
+    "dy": 33.27,
     "size": 9.0,
     "text": "5."
    },
    {
-    "abs_pt": 35.41,
-    "dy": 35.41,
+    "abs_pt": 33.27,
+    "dy": 33.27,
     "size": 9.0,
     "text": "Discuss the effect of rake angle and rel"
    },
    {
-    "abs_pt": 32.34,
-    "dy": 32.34,
+    "abs_pt": 30.19,
+    "dy": 30.19,
     "size": 9.0,
     "text": "(c) Describe the principle of resistance"
    },
    {
-    "abs_pt": 29.26,
-    "dy": 29.26,
+    "abs_pt": 27.12,
+    "dy": 27.12,
     "size": 9.0,
     "text": "(b) Explain the causes of porosity in a "
    },
    {
-    "abs_pt": 26.18,
-    "dy": 26.18,
+    "abs_pt": 24.04,
+    "dy": 24.04,
     "size": 9.0,
     "text": "(a) Compare TIG and MIG welding with res"
    },
    {
-    "abs_pt": 23.1,
-    "dy": 23.1,
+    "abs_pt": 20.96,
+    "dy": 20.96,
     "size": 9.0,
     "text": "4."
    },
    {
-    "abs_pt": 23.1,
-    "dy": 23.1,
+    "abs_pt": 20.96,
+    "dy": 20.96,
     "size": 9.0,
     "text": "Answer any two of the following:"
    },
    {
-    "abs_pt": 23.1,
-    "dy": 23.1,
+    "abs_pt": 20.96,
+    "dy": 20.96,
     "size": 9.0,
     "text": "(12)"
    },
    {
-    "abs_pt": 20.83,
-    "dy": 20.83,
+    "abs_pt": 18.69,
+    "dy": 18.69,
     "size": 9.0,
     "text": "and state how the jig ensures positional"
    },
    {
-    "abs_pt": 20.03,
-    "dy": 20.03,
+    "abs_pt": 17.88,
+    "dy": 17.88,
     "size": 9.0,
     "text": "3."
    },
    {
-    "abs_pt": 20.03,
-    "dy": 20.03,
+    "abs_pt": 17.88,
+    "dy": 17.88,
     "size": 9.0,
     "text": "Explain the principle of a jig and a fix"
    },
    {
-    "abs_pt": 20.03,
-    "dy": 20.03,
+    "abs_pt": 17.88,
+    "dy": 17.88,
     "size": 9.0,
     "text": "(10)"
    },
    {
-    "abs_pt": 17.75,
-    "dy": 17.75,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "mm per revolution and a depth of cut of "
    },
    {
-    "abs_pt": 17.75,
-    "dy": 17.75,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "length."
    },
    {
-    "abs_pt": 16.95,
-    "dy": 16.95,
+    "abs_pt": 14.81,
+    "dy": 14.81,
     "size": 9.0,
     "text": "2."
    },
    {
-    "abs_pt": 16.95,
-    "dy": 16.95,
+    "abs_pt": 14.81,
+    "dy": 14.81,
     "size": 9.0,
     "text": "A cylindrical mild steel bar of 60 mm di"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "1b926bbd54c86cd75ed001f31658b5fda6446cd1eacc6b3191eee81ca0c5d034"
+ "docxml": "918f1f0217a132e01694ff3aca5fc6e0766ce400a00632f86422231b1b35e71f",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

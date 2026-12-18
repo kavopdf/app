@@ -2,7 +2,7 @@
  "name": "374_org_chart",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:21",
+ "at": "2026-12-18T08:18:30",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 12.3,
-  "worst_dy": 72.1,
+  "med_dy": 8.6,
+  "worst_dy": 68.3,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -21,138 +21,114 @@
    {
     "page": 1,
     "runs": 21,
-    "n_out": 20,
+    "n_out": 16,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 72.07,
-    "worst_over_tolerance": 37.15
+    "worst_pt": 68.34,
+    "worst_over_tolerance": 35.22
    }
   ],
-  "n_out": 20,
+  "n_out": 16,
   "out_runs": [
    {
-    "abs_pt": 72.07,
-    "dy": 72.07,
+    "abs_pt": 68.34,
+    "dy": 68.34,
     "size": 7.5,
     "text": "Vacancies: 2 (Inbound supervisor, Transp"
    },
    {
-    "abs_pt": 71.6,
-    "dy": 71.6,
+    "abs_pt": 67.88,
+    "dy": 67.88,
     "size": 7.5,
     "text": "Total headcount: 68 permanent, 112 contr"
    },
    {
-    "abs_pt": 71.51,
-    "dy": 71.51,
+    "abs_pt": 67.79,
+    "dy": 67.79,
     "size": 5.5,
     "text": "24 staff"
    },
    {
-    "abs_pt": 71.51,
-    "dy": 71.51,
+    "abs_pt": 67.79,
+    "dy": 67.79,
     "size": 5.5,
     "text": "31 staff"
    },
    {
-    "abs_pt": 71.51,
-    "dy": 71.51,
+    "abs_pt": 67.79,
+    "dy": 67.79,
     "size": 5.5,
     "text": "8 staff"
    },
    {
-    "abs_pt": 65.02,
-    "dy": 65.02,
+    "abs_pt": 61.3,
+    "dy": 61.3,
     "size": 6.5,
     "text": "P. NAIR"
    },
    {
-    "abs_pt": 65.02,
-    "dy": 65.02,
+    "abs_pt": 61.3,
+    "dy": 61.3,
     "size": 6.5,
     "text": "S. BOSE"
    },
    {
-    "abs_pt": 65.02,
-    "dy": 65.02,
+    "abs_pt": 61.3,
+    "dy": 61.3,
     "size": 6.5,
     "text": "T. RAO"
    },
    {
-    "abs_pt": 54.21,
-    "dy": 54.21,
+    "abs_pt": 50.49,
+    "dy": 50.49,
     "size": 7.0,
     "text": "INBOUND"
    },
    {
-    "abs_pt": 54.21,
-    "dy": 54.21,
+    "abs_pt": 50.49,
+    "dy": 50.49,
     "size": 7.0,
     "text": "OUTBOUND"
    },
    {
-    "abs_pt": 12.33,
-    "dy": 12.33,
+    "abs_pt": 8.61,
+    "dy": 8.61,
     "size": 6.5,
     "text": "A. BOSE"
    },
    {
-    "abs_pt": 12.33,
-    "dy": 12.33,
+    "abs_pt": 8.61,
+    "dy": 8.61,
     "size": 6.5,
     "text": "R. IYER"
    },
    {
-    "abs_pt": 12.33,
-    "dy": 12.33,
+    "abs_pt": 8.61,
+    "dy": 8.61,
     "size": 6.5,
     "text": "K. MENON"
    },
    {
-    "abs_pt": 6.36,
-    "dy": 6.36,
+    "abs_pt": 2.64,
+    "dy": 2.64,
     "size": 7.0,
     "text": "NETWORK PLANNING"
    },
    {
-    "abs_pt": 6.36,
-    "dy": 6.36,
+    "abs_pt": 2.64,
+    "dy": 2.64,
     "size": 7.0,
     "text": "WAREHOUSE OPS"
    },
    {
-    "abs_pt": 6.36,
-    "dy": 6.36,
+    "abs_pt": 2.64,
+    "dy": 2.64,
     "size": 7.0,
     "text": "TRANSPORT"
-   },
-   {
-    "abs_pt": 4.53,
-    "dy": 4.53,
-    "size": 6.5,
-    "text": "S. MEHTA"
-   },
-   {
-    "abs_pt": 3.97,
-    "dy": 3.97,
-    "size": 7.0,
-    "text": "HEAD OF OPERATIONS"
-   },
-   {
-    "abs_pt": 3.52,
-    "dy": 3.52,
-    "size": 7.0,
-    "text": "As on 01 April 2024"
-   },
-   {
-    "abs_pt": 3.2,
-    "dy": 3.2,
-    "size": 5.5,
-    "text": "Reports to MD"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a6fa64e1d7818cf062d3b2a8c00848edd32f52c85445107f6bb7a111deba1cd7"
+ "docxml": "034928989b1f39739948a4aca4850b721e4ce38043b26f4088e62c81e8bb78d9",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

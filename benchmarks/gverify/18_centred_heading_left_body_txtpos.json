@@ -2,13 +2,13 @@
  "name": "18_centred_heading_left_body_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-15T16:01:59",
+ "at": "2026-12-18T08:13:48",
  "passed": 42,
  "total": 42,
  "failed": [],
  "displacement": {
-  "med_dy": 0.0,
-  "worst_dy": 2.3,
+  "med_dy": -2.1,
+  "worst_dy": 2.7,
   "med_dx": -0.1,
   "bad_pages": [],
   "runs_matched": 23,
@@ -16,7 +16,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "5d236e3c8ba5af5730a1ddeb1997330e654cf02ca5dceb8c255c29d2d704f4c7"
+ "docxml": "b32a0e73082e0113c5db2e9274b392c205419f463dabde97ec6a2d23824035fc",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

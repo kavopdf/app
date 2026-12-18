@@ -2,7 +2,7 @@
  "name": "61_two_col_abstract_spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:38",
+ "at": "2026-12-18T08:21:41",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -187,7 +187,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "96d0d862f568561c1ad6a541b5601f749af5e1018a69d15249cc737b9d990b3f"
+ "docxml": "335ea90da0685764f530f2201b7ee25efaa5a090b3244d252e134047465006c8",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

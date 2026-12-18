@@ -2,7 +2,7 @@
  "name": "10_stamp_as_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:01:51",
+ "at": "2026-12-18T08:13:14",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 7.9,
-  "worst_dy": 28.2,
+  "med_dy": 6.8,
+  "worst_dy": 27.1,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -24,255 +24,255 @@
     "n_out": 43,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 28.18,
-    "worst_over_tolerance": 9.47
+    "worst_pt": 27.05,
+    "worst_over_tolerance": 9.09
    }
   ],
   "n_out": 43,
   "out_runs": [
    {
-    "abs_pt": 28.18,
-    "dy": 28.18,
+    "abs_pt": 27.05,
+    "dy": 27.05,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 11.78,
-    "dy": 11.78,
+    "abs_pt": 10.65,
+    "dy": 10.65,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 11.78,
-    "dy": 11.78,
+    "abs_pt": 10.65,
+    "dy": 10.65,
     "size": 8.5,
     "text": "Diesel Generator 15 kVA, single phase, s"
    },
    {
-    "abs_pt": 11.78,
-    "dy": 11.78,
+    "abs_pt": 10.65,
+    "dy": 10.65,
     "size": 8.5,
     "text": "1,84,000.00"
    },
    {
-    "abs_pt": 11.78,
-    "dy": 11.78,
+    "abs_pt": 10.65,
+    "dy": 10.65,
     "size": 8.5,
     "text": "3,68,000.00"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 10.55,
+    "dy": 10.55,
     "size": 8.5,
     "text": "Sl"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 10.55,
+    "dy": 10.55,
     "size": 8.5,
     "text": "Item description"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 10.55,
+    "dy": 10.55,
     "size": 8.5,
     "text": "Qty"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 10.55,
+    "dy": 10.55,
     "size": 8.5,
     "text": "Rate"
    },
    {
-    "abs_pt": 11.68,
-    "dy": 11.68,
+    "abs_pt": 10.55,
+    "dy": 10.55,
     "size": 8.5,
     "text": "Amount"
    },
    {
-    "abs_pt": 10.18,
-    "dy": 10.18,
+    "abs_pt": 9.05,
+    "dy": 9.05,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 10.18,
-    "dy": 10.18,
+    "abs_pt": 9.05,
+    "dy": 9.05,
     "size": 8.5,
     "text": "Change-over switch 63A, 4-pole, manual"
    },
    {
-    "abs_pt": 10.18,
-    "dy": 10.18,
+    "abs_pt": 9.05,
+    "dy": 9.05,
     "size": 8.5,
     "text": "8,400.00"
    },
    {
-    "abs_pt": 10.18,
-    "dy": 10.18,
+    "abs_pt": 9.05,
+    "dy": 9.05,
     "size": 8.5,
     "text": "16,800.00"
    },
    {
-    "abs_pt": 9.43,
-    "dy": 9.43,
+    "abs_pt": 8.3,
+    "dy": 8.3,
     "size": 8.5,
     "text": "3"
    },
    {
-    "abs_pt": 9.43,
-    "dy": 9.43,
+    "abs_pt": 8.3,
+    "dy": 8.3,
     "size": 8.5,
     "text": "Earthing kit with chemical earthing elec"
    },
    {
-    "abs_pt": 9.43,
-    "dy": 9.43,
+    "abs_pt": 8.3,
+    "dy": 8.3,
     "size": 8.5,
     "text": "4"
    },
    {
-    "abs_pt": 9.43,
-    "dy": 9.43,
+    "abs_pt": 8.3,
+    "dy": 8.3,
     "size": 8.5,
     "text": "4,250.00"
    },
    {
-    "abs_pt": 9.43,
-    "dy": 9.43,
+    "abs_pt": 8.3,
+    "dy": 8.3,
     "size": 8.5,
     "text": "17,000.00"
    },
    {
-    "abs_pt": 8.68,
-    "dy": 8.68,
+    "abs_pt": 7.55,
+    "dy": 7.55,
     "size": 8.5,
     "text": "4"
    },
    {
-    "abs_pt": 8.68,
-    "dy": 8.68,
+    "abs_pt": 7.55,
+    "dy": 7.55,
     "size": 8.5,
     "text": "Installation and commissioning charges"
    },
    {
-    "abs_pt": 8.68,
-    "dy": 8.68,
+    "abs_pt": 7.55,
+    "dy": 7.55,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 8.68,
-    "dy": 8.68,
+    "abs_pt": 7.55,
+    "dy": 7.55,
     "size": 8.5,
     "text": "12,000.00"
    },
    {
-    "abs_pt": 8.68,
-    "dy": 8.68,
+    "abs_pt": 7.55,
+    "dy": 7.55,
     "size": 8.5,
     "text": "12,000.00"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 7.35,
+    "dy": -7.35,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "5"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "Annual maintenance contract, first year"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "9,600.00"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "9,600.00"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "6"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "Diesel storage tank 200 litres with stan"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "6,750.00"
    },
    {
-    "abs_pt": 7.93,
-    "dy": 7.93,
+    "abs_pt": 6.8,
+    "dy": 6.8,
     "size": 8.5,
     "text": "13,500.00"
    },
    {
-    "abs_pt": 6.29,
-    "dy": 6.29,
+    "abs_pt": 5.16,
+    "dy": 5.16,
     "size": 8.0,
     "text": "Sales Manager"
    },
    {
-    "abs_pt": 6.22,
-    "dy": -6.22,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 6.19,
-    "dy": 6.19,
+    "abs_pt": 5.06,
+    "dy": 5.06,
     "size": 8.5,
     "text": "For BHARAT AGENCIES"
    },
    {
-    "abs_pt": 6.16,
-    "dy": 6.16,
+    "abs_pt": 5.03,
+    "dy": 5.03,
     "size": 8.5,
     "text": "Liquidated damages: 0.5% of order value "
    },
    {
-    "abs_pt": 6.14,
-    "dy": 6.14,
+    "abs_pt": 5.01,
+    "dy": 5.01,
     "size": 8.5,
     "text": "Payment: 40% advance, 50% against profor"
    },
    {
-    "abs_pt": 6.12,
-    "dy": 6.12,
+    "abs_pt": 4.98,
+    "dy": 4.98,
     "size": 8.5,
     "text": "Delivery: 21 days from the date of this "
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a6a41642d7251151511b83c45f208f595178bfe81d11188b1aa50ab1230dca89"
+ "docxml": "e3fb8a5a25a178f66583fcbaa5b7fd7a5d317b549eae0c36c1e7e41bb9d34703",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

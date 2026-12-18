@@ -2,17 +2,18 @@
  "name": "390_wide_data_appendix",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:29",
- "passed": 44,
+ "at": "2026-12-18T08:19:17",
+ "passed": 43,
  "total": 47,
  "failed": [
   "18_displacement",
   "47_margins",
+  "59_shape_anchor",
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": 11.1,
-  "worst_dy": 106.1,
+  "med_dy": 7.4,
+  "worst_dy": 109.9,
   "med_dx": -2.1,
   "bad_pages": [
    0
@@ -22,258 +23,258 @@
    {
     "page": 1,
     "runs": 403,
-    "n_out": 402,
+    "n_out": 401,
     "budget": 21,
     "every_run_out": false,
-    "worst_pt": 106.08,
-    "worst_over_tolerance": 50.51
+    "worst_pt": 109.86,
+    "worst_over_tolerance": 52.31
    }
   ],
-  "n_out": 402,
+  "n_out": 401,
   "out_runs": [
    {
-    "abs_pt": 106.08,
-    "dy": -106.08,
+    "abs_pt": 109.86,
+    "dy": -109.86,
     "size": 6.0,
     "text": "Units: Temp C, Cond uS/cm, TDS mg/L, Tur"
    },
    {
-    "abs_pt": 105.69,
-    "dy": -105.69,
+    "abs_pt": 109.47,
+    "dy": -109.47,
     "size": 6.0,
     "text": "Below detection limit reported as < 0.01"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Sample"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Batch"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Temp"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "pH"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Cond"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "TDS"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Turb"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "DO"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "BOD"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "COD"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "NO3"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "PO4"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Cl"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Na"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "K"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Ca"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Mg"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Fe"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Zn"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Cu"
    },
    {
-    "abs_pt": 13.39,
-    "dy": 13.39,
+    "abs_pt": 9.61,
+    "dy": 9.61,
     "size": 5.4,
     "text": "Mn"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "S01"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "B-201"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "23.30"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "33.80"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "32.70"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "29.58"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "24.32"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "35.85"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "36.16"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "30.25"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "30.10"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "24.72"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "20.06"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "27.42"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "31.71"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "21.39"
    },
    {
-    "abs_pt": 13.14,
-    "dy": 13.14,
+    "abs_pt": 9.36,
+    "dy": 9.36,
     "size": 5.4,
     "text": "35.88"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "6ddd961c25e5c60d5c60ddbba8c1a2287a377222211ee5586980121ee7f146ad"
+ "docxml": "edce1c0dd7f5e182ee079dcac9b0395acac06ed2f039c8a2e1ff81638b88d83d",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

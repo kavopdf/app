@@ -2,7 +2,7 @@
  "name": "legal-indian-court-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:21:58",
+ "at": "2026-12-18T08:26:24",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "44_header_footer"
  ],
  "displacement": {
-  "med_dy": -51.8,
-  "worst_dy": 118.6,
+  "med_dy": -50.9,
+  "worst_dy": 120.6,
   "med_dx": -0.4,
   "bad_pages": [
    0,
@@ -25,8 +25,8 @@
     "n_out": 63,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 118.6,
-    "worst_over_tolerance": 39.87
+    "worst_pt": 120.59,
+    "worst_over_tolerance": 40.53
    },
    {
     "page": 2,
@@ -34,255 +34,255 @@
     "n_out": 47,
     "budget": 3,
     "every_run_out": true,
-    "worst_pt": 55.83,
-    "worst_over_tolerance": 18.77
+    "worst_pt": 57.98,
+    "worst_over_tolerance": 19.49
    }
   ],
   "n_out": 110,
   "out_runs": [
    {
-    "abs_pt": 118.6,
-    "dy": -118.6,
+    "abs_pt": 120.59,
+    "dy": -120.59,
     "size": 8.5,
     "text": "24"
    },
    {
-    "abs_pt": 118.6,
-    "dy": -118.6,
+    "abs_pt": 120.59,
+    "dy": -120.59,
     "size": 11.5,
     "text": "4. The Defendants accepted the said good"
    },
    {
-    "abs_pt": 118.42,
-    "dy": -118.42,
+    "abs_pt": 120.56,
+    "dy": -120.56,
     "size": 8.5,
     "text": "21"
    },
    {
-    "abs_pt": 118.42,
-    "dy": -118.42,
+    "abs_pt": 120.56,
+    "dy": -120.56,
     "size": 11.5,
     "text": "3. The Plaintiff supplied goods to the D"
    },
    {
-    "abs_pt": 118.25,
-    "dy": -118.25,
+    "abs_pt": 120.24,
+    "dy": -120.24,
     "size": 8.5,
     "text": "22"
    },
    {
-    "abs_pt": 118.08,
-    "dy": -118.08,
+    "abs_pt": 120.07,
+    "dy": -120.07,
     "size": 8.5,
     "text": "23"
    },
    {
-    "abs_pt": 117.98,
-    "dy": -117.98,
-    "size": 8.5,
-    "text": "27"
-   },
-   {
-    "abs_pt": 117.98,
-    "dy": -117.98,
-    "size": 11.5,
-    "text": "5. A sum of Rs. 18,64,500 (Rupees eighte"
-   },
-   {
-    "abs_pt": 117.9,
-    "dy": -117.9,
+    "abs_pt": 120.04,
+    "dy": -120.04,
     "size": 8.5,
     "text": "20"
    },
    {
-    "abs_pt": 117.62,
-    "dy": -117.62,
+    "abs_pt": 119.97,
+    "dy": -119.97,
+    "size": 8.5,
+    "text": "27"
+   },
+   {
+    "abs_pt": 119.97,
+    "dy": -119.97,
+    "size": 11.5,
+    "text": "5. A sum of Rs. 18,64,500 (Rupees eighte"
+   },
+   {
+    "abs_pt": 119.62,
+    "dy": -119.62,
     "size": 8.5,
     "text": "25"
    },
    {
-    "abs_pt": 117.52,
-    "dy": -117.52,
+    "abs_pt": 119.51,
+    "dy": -119.51,
     "size": 8.5,
     "text": "29"
    },
    {
-    "abs_pt": 117.52,
-    "dy": -117.52,
+    "abs_pt": 119.51,
+    "dy": -119.51,
     "size": 11.5,
     "text": "6. The cause of action arose at Delhi, w"
    },
    {
-    "abs_pt": 117.46,
-    "dy": -117.46,
+    "abs_pt": 119.45,
+    "dy": -119.45,
     "size": 8.5,
     "text": "26"
    },
    {
-    "abs_pt": 117.0,
-    "dy": -117.0,
+    "abs_pt": 118.99,
+    "dy": -118.99,
     "size": 8.5,
     "text": "28"
    },
    {
-    "abs_pt": 116.9,
-    "dy": -116.9,
+    "abs_pt": 118.89,
+    "dy": -118.89,
     "size": 8.5,
     "text": "32"
    },
    {
-    "abs_pt": 116.9,
-    "dy": -116.9,
+    "abs_pt": 118.89,
+    "dy": -118.89,
     "size": 11.5,
     "text": "7. The suit is within the period of limi"
    },
    {
-    "abs_pt": 116.61,
-    "dy": -116.61,
+    "abs_pt": 118.75,
+    "dy": -118.75,
     "size": 8.5,
     "text": "33"
    },
    {
-    "abs_pt": 116.61,
-    "dy": -116.61,
+    "abs_pt": 118.75,
+    "dy": -118.75,
     "size": 11.5,
     "text": "8. No part of the claim has been satisfi"
    },
    {
-    "abs_pt": 116.55,
-    "dy": -116.55,
+    "abs_pt": 118.54,
+    "dy": -118.54,
     "size": 8.5,
     "text": "30"
    },
    {
-    "abs_pt": 116.38,
-    "dy": -116.38,
+    "abs_pt": 118.37,
+    "dy": -118.37,
     "size": 8.5,
     "text": "31"
    },
    {
-    "abs_pt": 115.8,
-    "dy": -115.8,
+    "abs_pt": 117.79,
+    "dy": -117.79,
     "size": 11.5,
     "text": "2023 and 9 May 2023, particulars whereof"
    },
    {
-    "abs_pt": 115.63,
-    "dy": -115.63,
+    "abs_pt": 117.62,
+    "dy": -117.62,
     "size": 11.5,
     "text": "Annexure P-4."
    },
    {
-    "abs_pt": 115.45,
-    "dy": -115.45,
+    "abs_pt": 117.6,
+    "dy": -117.6,
     "size": 11.5,
     "text": "110006, and are jointly and severally li"
    },
    {
-    "abs_pt": 115.18,
-    "dy": -115.18,
+    "abs_pt": 117.17,
+    "dy": -117.17,
     "size": 11.5,
     "text": "invoice value, or any part thereof, desp"
    },
    {
-    "abs_pt": 115.01,
-    "dy": -115.01,
+    "abs_pt": 117.0,
+    "dy": -117.0,
     "size": 11.5,
     "text": "dated 18 January 2024."
    },
    {
-    "abs_pt": 114.56,
-    "dy": -114.56,
+    "abs_pt": 116.55,
+    "dy": -116.55,
     "size": 11.5,
     "text": "with interest at 12 per cent per annum f"
    },
    {
-    "abs_pt": 114.1,
-    "dy": -114.1,
+    "abs_pt": 116.09,
+    "dy": -116.09,
     "size": 11.5,
     "text": "carry on business, and this Hon'ble Cour"
    },
    {
-    "abs_pt": 113.94,
-    "dy": -113.94,
+    "abs_pt": 115.93,
+    "dy": -115.93,
     "size": 11.5,
     "text": "present suit."
    },
    {
-    "abs_pt": 107.12,
-    "dy": -107.12,
+    "abs_pt": 109.26,
+    "dy": -109.26,
     "size": 8.5,
     "text": "19"
    },
    {
-    "abs_pt": 107.12,
-    "dy": -107.12,
+    "abs_pt": 109.26,
+    "dy": -109.26,
     "size": 11.5,
     "text": "2. The Defendants are carrying on busine"
    },
    {
-    "abs_pt": 106.77,
-    "dy": -106.77,
+    "abs_pt": 108.91,
+    "dy": -108.91,
     "size": 8.5,
     "text": "17"
    },
    {
-    "abs_pt": 106.6,
-    "dy": -106.6,
+    "abs_pt": 108.74,
+    "dy": -108.74,
     "size": 8.5,
     "text": "18"
    },
    {
-    "abs_pt": 104.33,
-    "dy": -104.33,
+    "abs_pt": 106.47,
+    "dy": -106.47,
     "size": 11.5,
     "text": "its registered office at 42 Nehru Place,"
    },
    {
-    "abs_pt": 104.16,
-    "dy": -104.16,
+    "abs_pt": 106.3,
+    "dy": -106.3,
     "size": 11.5,
     "text": "manufacture and export of cotton fabrics"
    },
    {
-    "abs_pt": 95.99,
-    "dy": -95.99,
+    "abs_pt": 98.14,
+    "dy": -98.14,
     "size": 8.5,
     "text": "16"
    },
    {
-    "abs_pt": 95.99,
-    "dy": -95.99,
+    "abs_pt": 98.14,
+    "dy": -98.14,
     "size": 11.5,
     "text": "1. The Plaintiff is a private limited co"
    },
    {
-    "abs_pt": 95.47,
-    "dy": -95.47,
+    "abs_pt": 97.62,
+    "dy": -97.62,
     "size": 8.5,
     "text": "15"
    },
    {
-    "abs_pt": 93.03,
-    "dy": -93.03,
+    "abs_pt": 95.17,
+    "dy": -95.17,
     "size": 11.5,
     "text": "MOST RESPECTFULLY SHOWETH:"
    },
    {
-    "abs_pt": 83.75,
-    "dy": -83.75,
+    "abs_pt": 85.89,
+    "dy": -85.89,
     "size": 8.5,
     "text": "14"
    },
    {
-    "abs_pt": 72.97,
-    "dy": -72.97,
+    "abs_pt": 75.11,
+    "dy": -75.11,
     "size": 8.5,
     "text": "13"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "97cda7f68995ffd73da4c27d8a177bc579815c12ff218ce4cd0a6cd49a1ecf4b"
+ "docxml": "80ce07e72707ee8cd86f99a925a5e321c9b06c703b9ddf172859fddd1cf93b99",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

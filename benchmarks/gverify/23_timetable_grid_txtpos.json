@@ -2,7 +2,7 @@
  "name": "23_timetable_grid_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:32",
+ "at": "2026-12-18T08:14:03",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 21.7,
-  "worst_dy": 61.7,
+  "med_dy": 18.4,
+  "worst_dy": 20.4,
   "med_dx": 0.5,
   "bad_pages": [
    0
@@ -24,255 +24,255 @@
     "n_out": 60,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 61.66,
-    "worst_over_tolerance": 19.57
+    "worst_pt": 20.37,
+    "worst_over_tolerance": 6.97
    }
   ],
   "n_out": 60,
   "out_runs": [
    {
-    "abs_pt": 61.66,
-    "dy": 61.66,
-    "size": 9.0,
-    "text": "DS"
-   },
-   {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 23.66,
-    "dy": 23.66,
+    "abs_pt": 20.37,
+    "dy": 20.37,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 23.16,
-    "dy": 23.16,
+    "abs_pt": 19.87,
+    "dy": 19.87,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 22.81,
-    "dy": 22.81,
+    "abs_pt": 19.52,
+    "dy": 19.52,
     "size": 8.0,
     "text": "SAT"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "LAB-C"
    },
    {
-    "abs_pt": 22.66,
-    "dy": 22.66,
+    "abs_pt": 19.37,
+    "dy": 19.37,
     "size": 9.0,
     "text": "LAB-C"
    },
    {
-    "abs_pt": 22.31,
-    "dy": 22.31,
+    "abs_pt": 19.02,
+    "dy": 19.02,
     "size": 8.0,
     "text": "FRI"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 22.16,
-    "dy": 22.16,
+    "abs_pt": 18.87,
+    "dy": 18.87,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 21.81,
-    "dy": 21.81,
+    "abs_pt": 18.52,
+    "dy": 18.52,
     "size": 8.0,
     "text": "THU"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
+    "size": 9.0,
+    "text": "DS"
+   },
+   {
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "LAB-B"
    },
    {
-    "abs_pt": 21.66,
-    "dy": 21.66,
+    "abs_pt": 18.37,
+    "dy": 18.37,
     "size": 9.0,
     "text": "LAB-B"
    },
    {
-    "abs_pt": 21.31,
-    "dy": 21.31,
+    "abs_pt": 18.02,
+    "dy": 18.02,
     "size": 8.0,
     "text": "WED"
    },
    {
-    "abs_pt": 21.16,
-    "dy": 21.16,
+    "abs_pt": 17.87,
+    "dy": 17.87,
     "size": 9.0,
     "text": "DS"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "9ec0536eda794b4634136e69b1401e30f4c58159011ef0e923f3445606bcec69"
+ "docxml": "b1084c60ae909f57d6071fdb8d31115d57c6e20689dfd9b8e7549b92d82893b0",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

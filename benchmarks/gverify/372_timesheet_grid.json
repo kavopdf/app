@@ -2,7 +2,7 @@
  "name": "372_timesheet_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:04:11",
+ "at": "2026-12-18T08:18:30",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -11,8 +11,8 @@
   "25_invisible_text"
  ],
  "displacement": {
-  "med_dy": 47.4,
-  "worst_dy": 141.0,
+  "med_dy": 43.6,
+  "worst_dy": 137.2,
   "med_dx": 0.9,
   "bad_pages": [
    0
@@ -22,258 +22,258 @@
    {
     "page": 1,
     "runs": 68,
-    "n_out": 68,
+    "n_out": 67,
     "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 140.96,
-    "worst_over_tolerance": 50.34
+    "every_run_out": false,
+    "worst_pt": 137.23,
+    "worst_over_tolerance": 49.01
    }
   ],
-  "n_out": 68,
+  "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 140.96,
-    "dy": 140.96,
+    "abs_pt": 137.23,
+    "dy": 137.23,
     "size": 8.0,
     "text": "4"
    },
    {
-    "abs_pt": 137.94,
-    "dy": 137.94,
+    "abs_pt": 134.21,
+    "dy": 134.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 137.94,
-    "dy": 137.94,
+    "abs_pt": 134.21,
+    "dy": 134.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 120.96,
-    "dy": 120.96,
+    "abs_pt": 117.23,
+    "dy": 117.23,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 117.94,
-    "dy": 117.94,
+    "abs_pt": 114.21,
+    "dy": 114.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 117.94,
-    "dy": 117.94,
+    "abs_pt": 114.21,
+    "dy": 114.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 117.94,
-    "dy": 117.94,
+    "abs_pt": 114.21,
+    "dy": 114.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 97.94,
-    "dy": 97.94,
+    "abs_pt": 94.21,
+    "dy": 94.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 97.94,
-    "dy": 97.94,
+    "abs_pt": 94.21,
+    "dy": 94.21,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 81.37,
-    "dy": 81.37,
+    "abs_pt": 77.64,
+    "dy": 77.64,
     "size": 7.0,
     "text": "Note: hours are to be entered in increme"
    },
    {
-    "abs_pt": 77.94,
-    "dy": 77.94,
+    "abs_pt": 74.21,
+    "dy": 74.21,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 74.92,
-    "dy": 74.92,
+    "abs_pt": 71.18,
+    "dy": 71.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 74.92,
-    "dy": 74.92,
+    "abs_pt": 71.18,
+    "dy": 71.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 74.92,
-    "dy": 74.92,
+    "abs_pt": 71.18,
+    "dy": 71.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 73.16,
-    "dy": 73.16,
+    "abs_pt": 69.42,
+    "dy": 69.42,
     "size": 8.0,
     "text": "Employee signature: ____________________"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 60.25,
+    "dy": 60.25,
     "size": 8.0,
     "text": "Overtime claimed: 3.5 hrs (Sat) | Comp-o"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "Total hours"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 60.96,
-    "dy": 60.96,
+    "abs_pt": 57.23,
+    "dy": 57.23,
     "size": 8.0,
     "text": "47"
    },
    {
-    "abs_pt": 57.94,
-    "dy": 57.94,
+    "abs_pt": 54.21,
+    "dy": 54.21,
     "size": 8.0,
     "text": "Leave"
    },
    {
-    "abs_pt": 54.92,
-    "dy": 54.92,
+    "abs_pt": 51.18,
+    "dy": 51.18,
     "size": 8.0,
     "text": "Internal / training"
    },
    {
-    "abs_pt": 54.92,
-    "dy": 54.92,
+    "abs_pt": 51.18,
+    "dy": 51.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 54.92,
-    "dy": 54.92,
+    "abs_pt": 51.18,
+    "dy": 51.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 54.92,
-    "dy": 54.92,
+    "abs_pt": 51.18,
+    "dy": 51.18,
     "size": 8.0,
     "text": "-"
    },
    {
-    "abs_pt": 51.89,
-    "dy": 51.89,
+    "abs_pt": 48.16,
+    "dy": 48.16,
     "size": 8.0,
     "text": "PRJ-131 Network consolidation"
    },
    {
-    "abs_pt": 51.89,
-    "dy": 51.89,
+    "abs_pt": 48.16,
+    "dy": 48.16,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 48.87,
-    "dy": 48.87,
+    "abs_pt": 45.14,
+    "dy": 45.14,
     "size": 8.0,
     "text": "PRJ-124 GL reconciliation"
    },
    {
-    "abs_pt": 48.87,
-    "dy": 48.87,
+    "abs_pt": 45.14,
+    "dy": 45.14,
     "size": 8.0,
     "text": "0.5"
    },
    {
-    "abs_pt": 48.87,
-    "dy": 48.87,
+    "abs_pt": 45.14,
+    "dy": 45.14,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 48.87,
-    "dy": 48.87,
+    "abs_pt": 45.14,
+    "dy": 45.14,
     "size": 8.0,
     "text": "6.5"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "PRJ-118 Warehouse data platform"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "7.5"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "8"
    },
    {
-    "abs_pt": 45.85,
-    "dy": 45.85,
+    "abs_pt": 42.12,
+    "dy": 42.12,
     "size": 8.0,
     "text": "6"
    }
   ]
  },
- "docxml": "d8dd5522266e3f44bd99ace5fa19a5c2039b408e9637aa3f52c8ca0da5497f16",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797578522"
+ "docxml": "1e620ec87ab0bcf7570e2a9fc8c3344cad1460424a797a1a12e8ca935a252abf",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

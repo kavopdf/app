@@ -2,7 +2,7 @@
  "name": "eq-display-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:15:02",
+ "at": "2026-12-18T08:24:07",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -15,8 +15,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 4.3,
-  "worst_dy": 125.7,
+  "med_dy": 4.0,
+  "worst_dy": 125.4,
   "med_dx": -0.8,
   "bad_pages": [
    0
@@ -29,255 +29,255 @@
     "n_out": 81,
     "budget": 8,
     "every_run_out": false,
-    "worst_pt": 125.68,
-    "worst_over_tolerance": 44.89
+    "worst_pt": 125.39,
+    "worst_over_tolerance": 44.78
    }
   ],
   "n_out": 81,
   "out_runs": [
    {
-    "abs_pt": 125.68,
-    "dy": 125.68,
+    "abs_pt": 125.39,
+    "dy": 125.39,
     "size": 8.0,
     "text": "n"
    },
    {
-    "abs_pt": 72.29,
-    "dy": -72.29,
+    "abs_pt": 72.58,
+    "dy": -72.58,
     "size": 10.9,
     "text": "\u03b5"
    },
    {
-    "abs_pt": 71.86,
-    "dy": 71.86,
+    "abs_pt": 71.57,
+    "dy": 71.57,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 69.74,
-    "dy": 69.74,
+    "abs_pt": 69.45,
+    "dy": 69.45,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 67.36,
-    "dy": 67.36,
+    "abs_pt": 67.07,
+    "dy": 67.07,
     "size": 10.9,
     "text": "="
    },
    {
-    "abs_pt": 67.36,
-    "dy": 67.36,
+    "abs_pt": 67.07,
+    "dy": 67.07,
     "size": 10.9,
     "text": "n"
    },
    {
-    "abs_pt": 67.36,
-    "dy": 67.36,
+    "abs_pt": 67.07,
+    "dy": 67.07,
     "size": 10.9,
     "text": "."
    },
    {
-    "abs_pt": 67.36,
-    "dy": 67.36,
+    "abs_pt": 67.07,
+    "dy": 67.07,
     "size": 10.9,
     "text": "(5)"
    },
    {
-    "abs_pt": 66.59,
-    "dy": 66.59,
+    "abs_pt": 66.3,
+    "dy": 66.3,
     "size": 10.9,
     "text": "e"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 63.69,
+    "dy": 63.69,
     "size": 10.9,
     "text": "r"
    },
    {
-    "abs_pt": 62.4,
-    "dy": 62.4,
+    "abs_pt": 62.11,
+    "dy": 62.11,
     "size": 10.9,
     "text": "h"
    },
    {
-    "abs_pt": 62.37,
-    "dy": 62.37,
+    "abs_pt": 62.08,
+    "dy": 62.08,
     "size": 10.9,
     "text": "8"
    },
    {
-    "abs_pt": 36.86,
-    "dy": 36.86,
+    "abs_pt": 36.57,
+    "dy": 36.57,
     "size": 10.9,
     "text": "\u00b7"
    },
    {
-    "abs_pt": 36.86,
-    "dy": 36.86,
+    "abs_pt": 36.57,
+    "dy": 36.57,
     "size": 10.9,
     "text": "(4)"
    },
    {
-    "abs_pt": 35.97,
-    "dy": -35.97,
+    "abs_pt": 36.26,
+    "dy": -36.26,
     "size": 8.0,
     "text": "e"
    },
    {
-    "abs_pt": 27.91,
-    "dy": 27.91,
+    "abs_pt": 27.62,
+    "dy": 27.62,
     "size": 10.9,
     "text": "1"
    },
    {
-    "abs_pt": 18.69,
-    "dy": 18.69,
+    "abs_pt": 18.4,
+    "dy": 18.4,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 16.61,
-    "dy": 16.61,
+    "abs_pt": 16.32,
+    "dy": 16.32,
     "size": 10.9,
     "text": "\u03b5"
    },
    {
-    "abs_pt": 14.76,
-    "dy": 14.76,
+    "abs_pt": 14.47,
+    "dy": 14.47,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 12.23,
-    "dy": -12.23,
+    "abs_pt": 12.52,
+    "dy": -12.52,
     "size": 8.0,
     "text": "n"
    },
    {
-    "abs_pt": 11.61,
-    "dy": 11.61,
+    "abs_pt": 11.32,
+    "dy": 11.32,
     "size": 10.9,
     "text": "r"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "The"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "energy"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "n"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "-th"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "level"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "of"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "the"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "hydrogen"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "atom"
    },
    {
-    "abs_pt": 10.68,
-    "dy": 10.68,
+    "abs_pt": 10.39,
+    "dy": 10.39,
     "size": 10.9,
     "text": "follows"
    },
    {
-    "abs_pt": 10.15,
-    "dy": 10.15,
+    "abs_pt": 9.86,
+    "dy": 9.86,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 9.97,
-    "dy": 9.97,
+    "abs_pt": 9.68,
+    "dy": 9.68,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 8.9,
-    "dy": -8.9,
+    "abs_pt": 9.19,
+    "dy": -9.19,
     "size": 10.9,
     "text": "of"
    },
    {
-    "abs_pt": 8.9,
-    "dy": -8.9,
+    "abs_pt": 9.19,
+    "dy": -9.19,
     "size": 10.9,
     "text": "the"
    },
    {
-    "abs_pt": 8.58,
-    "dy": 8.58,
+    "abs_pt": 8.29,
+    "dy": 8.29,
     "size": 10.9,
     "text": "4"
    },
    {
-    "abs_pt": 8.42,
-    "dy": 8.42,
+    "abs_pt": 8.13,
+    "dy": 8.13,
     "size": 8.0,
     "text": "\u2212"
    },
    {
-    "abs_pt": 8.42,
-    "dy": 8.42,
+    "abs_pt": 8.13,
+    "dy": 8.13,
     "size": 8.0,
     "text": "11"
    },
    {
-    "abs_pt": 8.42,
-    "dy": 8.42,
+    "abs_pt": 8.13,
+    "dy": 8.13,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 8.42,
-    "dy": 8.42,
+    "abs_pt": 8.13,
+    "dy": 8.13,
     "size": 8.0,
     "text": "\u2212"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a482bd0bcda3c50aee47d3cb2eb3f6beb406e6e4cdcf2517fbcafb06b55b6f9a"
+ "docxml": "3783397008f8b8186f4adc03c738e5c38d7464d7cf948ab0b797e19c78ec7dc6",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

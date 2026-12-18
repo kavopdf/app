@@ -2,7 +2,7 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:19",
+ "at": "2026-12-18T08:18:13",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 11.2,
-  "worst_dy": 13.5,
+  "med_dy": 9.7,
+  "worst_dy": 12.0,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,147 +24,147 @@
     "n_out": 22,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 13.53,
-    "worst_over_tolerance": 4.07
+    "worst_pt": 12.04,
+    "worst_over_tolerance": 3.62
    }
   ],
   "n_out": 22,
   "out_runs": [
    {
-    "abs_pt": 13.53,
-    "dy": 13.53,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 9.5,
     "text": "Estate of origin"
    },
    {
-    "abs_pt": 13.53,
-    "dy": 13.53,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 9.5,
     "text": "Mallali and Kadamane estates, Sakleshpur"
    },
    {
-    "abs_pt": 12.75,
-    "dy": 12.75,
+    "abs_pt": 11.26,
+    "dy": 11.26,
     "size": 9.5,
     "text": "Invoice"
    },
    {
-    "abs_pt": 12.75,
-    "dy": 12.75,
+    "abs_pt": 11.26,
+    "dy": 11.26,
     "size": 9.5,
     "text": "ME/INV/2025/0884 dated 05-09-2025"
    },
    {
-    "abs_pt": 12.1,
-    "dy": 12.1,
+    "abs_pt": 10.61,
+    "dy": 10.61,
     "size": 9.5,
     "text": "Description"
    },
    {
-    "abs_pt": 12.1,
-    "dy": 12.1,
+    "abs_pt": 10.61,
+    "dy": 10.61,
     "size": 9.5,
     "text": "Arabica plantation coffee, washed, scree"
    },
    {
-    "abs_pt": 11.75,
-    "dy": 11.75,
+    "abs_pt": 10.26,
+    "dy": 10.26,
     "size": 9.5,
     "text": "Registration"
    },
    {
-    "abs_pt": 11.75,
-    "dy": 11.75,
+    "abs_pt": 10.26,
+    "dy": 10.26,
     "size": 9.5,
     "text": "Coffee Board Reg. No. CB/KA/4471/2019"
    },
    {
-    "abs_pt": 11.5,
-    "dy": 11.5,
+    "abs_pt": 10.01,
+    "dy": 10.01,
     "size": 9.5,
     "text": "Grower"
    },
    {
-    "abs_pt": 11.5,
-    "dy": 11.5,
+    "abs_pt": 10.01,
+    "dy": 10.01,
     "size": 9.5,
     "text": "Malnad Estates Private Limited"
    },
    {
-    "abs_pt": 11.28,
-    "dy": 11.28,
-    "size": 9.0,
-    "text": "used on this page. A character outside t"
-   },
-   {
-    "abs_pt": 11.28,
-    "dy": 11.28,
+    "abs_pt": 9.79,
+    "dy": 9.79,
     "size": 9.0,
     "text": "This document is set in DejaVu Serif, em"
    },
    {
-    "abs_pt": 11.28,
-    "dy": 11.28,
+    "abs_pt": 9.79,
+    "dy": 9.79,
+    "size": 9.0,
+    "text": "used on this page. A character outside t"
+   },
+   {
+    "abs_pt": 9.79,
+    "dy": 9.79,
     "size": 9.0,
     "text": "which is the substitution case the tool "
    },
    {
-    "abs_pt": 11.18,
-    "dy": 11.18,
+    "abs_pt": 9.69,
+    "dy": 9.69,
     "size": 9.0,
     "text": "Sakleshpur, 08 September 2025"
    },
    {
-    "abs_pt": 11.15,
-    "dy": 11.15,
+    "abs_pt": 9.66,
+    "dy": 9.66,
     "size": 9.5,
     "text": "For MALNAD ESTATES PRIVATE LIMITED"
    },
    {
-    "abs_pt": 11.12,
-    "dy": 11.12,
+    "abs_pt": 9.63,
+    "dy": 9.63,
     "size": 9.5,
     "text": "K. R. Gowda, Managing Partner"
    },
    {
-    "abs_pt": 11.0,
-    "dy": 11.0,
+    "abs_pt": 9.51,
+    "dy": 9.51,
     "size": 10.5,
     "text": "and that it has not been blended with co"
    },
    {
-    "abs_pt": 10.98,
-    "dy": 10.98,
+    "abs_pt": 9.49,
+    "dy": 9.49,
     "size": 10.5,
     "text": "We hereby certify that the coffee descri"
    },
    {
-    "abs_pt": 10.33,
-    "dy": 10.33,
+    "abs_pt": 8.84,
+    "dy": 8.84,
     "size": 9.5,
     "text": "Quantity"
    },
    {
-    "abs_pt": 10.33,
-    "dy": 10.33,
+    "abs_pt": 8.84,
+    "dy": 8.84,
     "size": 9.5,
     "text": "1,240 bags of 60 kg each"
    },
    {
-    "abs_pt": 10.08,
-    "dy": 10.08,
+    "abs_pt": 8.59,
+    "dy": 8.59,
     "size": 9.5,
     "text": "Crop year"
    },
    {
-    "abs_pt": 10.08,
-    "dy": 10.08,
+    "abs_pt": 8.59,
+    "dy": 8.59,
     "size": 9.5,
     "text": "2024-25"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "9ed4b72c0ece8a955ed93e85ff555b10cbaeac7b14caf298e99051b5d18a631e"
+ "docxml": "959c959f26fe75d3210603e03bcc6235b5d1d08ba1a9ab519e69ed1fdbe37883",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

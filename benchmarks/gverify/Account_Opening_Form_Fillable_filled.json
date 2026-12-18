@@ -1,15 +1,15 @@
 {
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "page_count_refused",
- "pages": 12,
+ "pages": 11,
  "want": 9,
- "at": "2026-12-18T08:07:35",
+ "at": "2026-12-18T08:24:34",
  "extra_pages": [
   {
    "page": 10,
-   "words": 143,
-   "chars": 624,
-   "drawings": 5,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
    "images": 0
   },
   {
@@ -17,18 +17,11 @@
    "words": 125,
    "chars": 259,
    "drawings": 142,
-   "images": 665
-  },
-  {
-   "page": 12,
-   "words": 0,
-   "chars": 0,
-   "drawings": 1,
-   "images": 15
+   "images": 680
   }
  ],
  "export": "Account_Opening_Form_Fillable_filled.refused.pdf",
- "docxml": "69cbd546c14aa0947bbc1c4460317885bf23143a4d33aa3b98539b5e5ca86131",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797578522"
+ "docxml": "8c128dad118163726d69948ca57f6f936faf67d9b5f1ab2c03b745c667bd1ab6",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

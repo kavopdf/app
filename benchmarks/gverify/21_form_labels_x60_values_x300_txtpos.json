@@ -2,7 +2,7 @@
  "name": "21_form_labels_x60_values_x300_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:02:01",
+ "at": "2026-12-18T08:14:04",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -13,221 +13,227 @@
   "47_margins"
  ],
  "displacement": {
-  "med_dy": 8.1,
-  "worst_dy": 43.8,
+  "med_dy": 7.3,
+  "worst_dy": 42.9,
   "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 46,
+  "runs_matched": 48,
   "pages": [
    {
     "page": 1,
-    "runs": 46,
-    "n_out": 32,
+    "runs": 48,
+    "n_out": 33,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 43.79,
-    "worst_over_tolerance": 15.64
+    "worst_pt": 42.94,
+    "worst_over_tolerance": 15.34
    }
   ],
-  "n_out": 32,
+  "n_out": 33,
   "out_runs": [
    {
-    "abs_pt": 43.79,
-    "dy": 43.79,
+    "abs_pt": 42.94,
+    "dy": 42.94,
     "size": 8.0,
     "text": "Signature / Thumb impression of member"
    },
    {
-    "abs_pt": 43.57,
-    "dy": 43.57,
+    "abs_pt": 42.72,
+    "dy": 42.72,
     "size": 9.0,
     "text": "I declare that the particulars given abo"
    },
    {
-    "abs_pt": 43.57,
-    "dy": 43.57,
+    "abs_pt": 42.72,
+    "dy": 42.72,
     "size": 9.0,
     "text": "Place: Bengaluru"
    },
    {
-    "abs_pt": 43.57,
-    "dy": 43.57,
+    "abs_pt": 42.72,
+    "dy": 42.72,
     "size": 9.0,
     "text": "Date: 12-08-2025"
    },
    {
-    "abs_pt": 43.43,
-    "dy": 43.43,
+    "abs_pt": 42.58,
+    "dy": 42.58,
     "size": 9.5,
     "text": "Certificate of employer"
    },
    {
-    "abs_pt": 42.82,
-    "dy": 42.82,
+    "abs_pt": 41.97,
+    "dy": 41.97,
     "size": 9.5,
     "text": "48,620.00"
    },
    {
-    "abs_pt": 42.8,
-    "dy": 42.8,
+    "abs_pt": 41.95,
+    "dy": 41.95,
     "size": 9.0,
     "text": "Certified that the member has ceased to "
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 39.49,
+    "dy": 39.49,
     "size": 9.5,
     "text": "1 year, 0 months, 29 days"
    },
    {
-    "abs_pt": 37.86,
-    "dy": 37.86,
+    "abs_pt": 37.01,
+    "dy": 37.01,
     "size": 9.5,
     "text": "No"
    },
    {
-    "abs_pt": 35.39,
-    "dy": 35.39,
+    "abs_pt": 34.54,
+    "dy": 34.54,
     "size": 9.5,
     "text": "Resignation \u2014 Form 19 and Form 10C"
    },
    {
-    "abs_pt": 32.91,
-    "dy": 32.91,
+    "abs_pt": 32.06,
+    "dy": 32.06,
     "size": 9.5,
     "text": "31-07-2025"
    },
    {
-    "abs_pt": 30.43,
-    "dy": 30.43,
+    "abs_pt": 29.58,
+    "dy": 29.58,
     "size": 9.5,
     "text": "02-07-2024"
    },
    {
-    "abs_pt": 27.95,
-    "dy": 27.95,
+    "abs_pt": 27.1,
+    "dy": 27.1,
     "size": 9.5,
     "text": "Nagar Urban Co-operative Bank, Basavanag"
    },
    {
-    "abs_pt": 25.48,
-    "dy": 25.48,
+    "abs_pt": 24.63,
+    "dy": 24.63,
     "size": 9.5,
     "text": "NUCB0000189"
    },
    {
-    "abs_pt": 23.0,
-    "dy": 23.0,
+    "abs_pt": 22.15,
+    "dy": 22.15,
     "size": 9.5,
     "text": "018922104471"
    },
    {
-    "abs_pt": 20.52,
-    "dy": 20.52,
+    "abs_pt": 19.67,
+    "dy": 19.67,
     "size": 9.5,
     "text": "ABCPR4471K"
    },
    {
-    "abs_pt": 18.04,
-    "dy": 18.04,
+    "abs_pt": 17.19,
+    "dy": 17.19,
     "size": 9.5,
     "text": "XXXX XXXX 4471"
    },
    {
-    "abs_pt": 15.56,
-    "dy": 15.56,
+    "abs_pt": 14.72,
+    "dy": 14.72,
     "size": 9.5,
     "text": "KNBNG00447120000999"
    },
    {
-    "abs_pt": 13.09,
-    "dy": 13.09,
+    "abs_pt": 12.24,
+    "dy": 12.24,
     "size": 9.5,
     "text": "101247884471"
    },
    {
-    "abs_pt": 10.61,
-    "dy": 10.61,
+    "abs_pt": 9.76,
+    "dy": 9.76,
+    "size": 9.5,
+    "text": "Marital Status"
+   },
+   {
+    "abs_pt": 9.76,
+    "dy": 9.76,
+    "size": 9.5,
+    "text": ":"
+   },
+   {
+    "abs_pt": 9.76,
+    "dy": 9.76,
     "size": 9.5,
     "text": "Unmarried"
    },
    {
-    "abs_pt": 8.91,
-    "dy": 8.91,
+    "abs_pt": 9.28,
+    "dy": -9.28,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 8.44,
-    "dy": -8.44,
+    "abs_pt": 8.06,
+    "dy": 8.06,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 8.13,
-    "dy": 8.13,
+    "abs_pt": 7.28,
+    "dy": 7.28,
     "size": 9.5,
     "text": "Gender"
    },
    {
-    "abs_pt": 8.13,
-    "dy": 8.13,
+    "abs_pt": 7.28,
+    "dy": 7.28,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 8.13,
-    "dy": 8.13,
+    "abs_pt": 7.28,
+    "dy": 7.28,
     "size": 9.5,
     "text": "Female"
    },
    {
-    "abs_pt": 6.43,
-    "dy": 6.43,
+    "abs_pt": 6.81,
+    "dy": -6.81,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 5.96,
-    "dy": -5.96,
+    "abs_pt": 5.58,
+    "dy": 5.58,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 5.65,
-    "dy": 5.65,
+    "abs_pt": 4.8,
+    "dy": 4.8,
     "size": 9.5,
     "text": "Date of Birth"
    },
    {
-    "abs_pt": 5.65,
-    "dy": 5.65,
+    "abs_pt": 4.8,
+    "dy": 4.8,
     "size": 9.5,
     "text": ":"
    },
    {
-    "abs_pt": 5.65,
-    "dy": 5.65,
+    "abs_pt": 4.8,
+    "dy": 4.8,
     "size": 9.5,
     "text": "14-03-2004"
    },
    {
-    "abs_pt": 3.95,
-    "dy": 3.95,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 3.48,
-    "dy": -3.48,
+    "abs_pt": 4.33,
+    "dy": -4.33,
     "size": 9.5,
     "text": ":"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "40b52f0e8d0658bbde3f670e59a7191367e47606ae7aaa51a828c5da4a3f17cf"
+ "docxml": "0743b5caebf15dd93c1f18e7f47933424d711134580e695b2ba3abb93e3c5dd7",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

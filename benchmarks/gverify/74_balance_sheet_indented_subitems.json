@@ -2,16 +2,15 @@
  "name": "74_balance_sheet_indented_subitems",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:14:45",
- "passed": 40,
+ "at": "2026-12-18T08:22:21",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 18.0,
-  "worst_dy": 29.4,
+  "med_dy": 14.7,
+  "worst_dy": 26.1,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -21,258 +20,258 @@
    {
     "page": 1,
     "runs": 54,
-    "n_out": 49,
+    "n_out": 45,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 29.35,
-    "worst_over_tolerance": 9.87
+    "worst_pt": 26.06,
+    "worst_over_tolerance": 8.76
    }
   ],
-  "n_out": 49,
+  "n_out": 45,
   "out_runs": [
    {
-    "abs_pt": 29.35,
-    "dy": 29.35,
+    "abs_pt": 26.06,
+    "dy": 26.06,
     "size": 8.5,
     "text": "Chartered Accountants"
    },
    {
-    "abs_pt": 28.41,
-    "dy": 28.41,
+    "abs_pt": 25.12,
+    "dy": 25.12,
     "size": 9.0,
     "text": "S. Prakash, Partner"
    },
    {
-    "abs_pt": 28.41,
-    "dy": 28.41,
+    "abs_pt": 25.12,
+    "dy": 25.12,
     "size": 9.0,
     "text": "Vijaya Prakash and Associates"
    },
    {
-    "abs_pt": 26.47,
-    "dy": 26.47,
+    "abs_pt": 23.18,
+    "dy": 23.18,
     "size": 8.7,
     "text": "                 TOTAL"
    },
    {
-    "abs_pt": 26.47,
-    "dy": 26.47,
+    "abs_pt": 23.18,
+    "dy": 23.18,
     "size": 8.7,
     "text": "1,09,65,610.00"
    },
    {
-    "abs_pt": 26.47,
-    "dy": 26.47,
+    "abs_pt": 23.18,
+    "dy": 23.18,
     "size": 8.7,
     "text": "1,04,83,180.00"
    },
    {
-    "abs_pt": 25.33,
-    "dy": 25.33,
+    "abs_pt": 22.04,
+    "dy": 22.04,
     "size": 9.0,
     "text": "For KAVERI TEXTILES"
    },
    {
-    "abs_pt": 25.33,
-    "dy": 25.33,
+    "abs_pt": 22.04,
+    "dy": 22.04,
     "size": 9.0,
     "text": "As per our report of even date"
    },
    {
-    "abs_pt": 23.28,
-    "dy": 23.28,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Sub-items are indented by fixed amounts,"
    },
    {
-    "abs_pt": 23.27,
-    "dy": 23.27,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "that has no rule beside it. Indentation "
    },
    {
-    "abs_pt": 23.12,
-    "dy": 23.12,
+    "abs_pt": 19.83,
+    "dy": 19.83,
     "size": 8.7,
     "text": "                 Provision for gratuity"
    },
    {
-    "abs_pt": 23.12,
-    "dy": 23.12,
+    "abs_pt": 19.83,
+    "dy": 19.83,
     "size": 8.7,
     "text": "74,000.00"
    },
    {
-    "abs_pt": 23.12,
-    "dy": 23.12,
+    "abs_pt": 19.83,
+    "dy": 19.83,
     "size": 8.7,
     "text": "57,600.00"
    },
    {
-    "abs_pt": 22.87,
-    "dy": 22.87,
+    "abs_pt": 19.58,
+    "dy": 19.58,
     "size": 8.7,
     "text": "                 Provision for taxation"
    },
    {
-    "abs_pt": 22.87,
-    "dy": 22.87,
+    "abs_pt": 19.58,
+    "dy": 19.58,
     "size": 8.7,
     "text": "2,10,000.00"
    },
    {
-    "abs_pt": 22.87,
-    "dy": 22.87,
+    "abs_pt": 19.58,
+    "dy": 19.58,
     "size": 8.7,
     "text": "1,84,000.00"
    },
    {
-    "abs_pt": 22.62,
-    "dy": 22.62,
+    "abs_pt": 19.33,
+    "dy": 19.33,
     "size": 8.7,
     "text": "        (c)  Short term provisions"
    },
    {
-    "abs_pt": 22.62,
-    "dy": 22.62,
+    "abs_pt": 19.33,
+    "dy": 19.33,
     "size": 8.7,
     "text": "2,84,000.00"
    },
    {
-    "abs_pt": 22.62,
-    "dy": 22.62,
+    "abs_pt": 19.33,
+    "dy": 19.33,
     "size": 8.7,
     "text": "2,41,600.00"
    },
    {
-    "abs_pt": 22.37,
-    "dy": 22.37,
+    "abs_pt": 19.08,
+    "dy": 19.08,
     "size": 8.7,
     "text": "        (b)  Other current liabilities"
    },
    {
-    "abs_pt": 22.37,
-    "dy": 22.37,
+    "abs_pt": 19.08,
+    "dy": 19.08,
     "size": 8.7,
     "text": "4,18,400.00"
    },
    {
-    "abs_pt": 22.37,
-    "dy": 22.37,
+    "abs_pt": 19.08,
+    "dy": 19.08,
     "size": 8.7,
     "text": "3,92,100.00"
    },
    {
-    "abs_pt": 22.12,
-    "dy": 22.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 8.7,
     "text": "        (a)  Trade payables"
    },
    {
-    "abs_pt": 22.12,
-    "dy": 22.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 8.7,
     "text": "18,42,600.00"
    },
    {
-    "abs_pt": 22.12,
-    "dy": 22.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 8.7,
     "text": "16,84,200.00"
    },
    {
-    "abs_pt": 18.79,
-    "dy": 18.79,
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 9.0,
     "text": "3.  Current liabilities"
    },
    {
-    "abs_pt": 17.99,
-    "dy": 17.99,
+    "abs_pt": 14.7,
+    "dy": 14.7,
     "size": 8.7,
     "text": "        (b)  Deferred tax liability"
    },
    {
-    "abs_pt": 17.99,
-    "dy": 17.99,
+    "abs_pt": 14.7,
+    "dy": 14.7,
     "size": 8.7,
     "text": "1,84,200.00"
    },
    {
-    "abs_pt": 17.99,
-    "dy": 17.99,
+    "abs_pt": 14.7,
+    "dy": 14.7,
     "size": 8.7,
     "text": "1,62,400.00"
    },
    {
-    "abs_pt": 15.34,
-    "dy": 15.34,
+    "abs_pt": 12.05,
+    "dy": 12.05,
     "size": 8.7,
     "text": "                 Surplus in statement of"
    },
    {
-    "abs_pt": 15.34,
-    "dy": 15.34,
+    "abs_pt": 12.05,
+    "dy": 12.05,
     "size": 8.7,
     "text": "34,86,410.00"
    },
    {
-    "abs_pt": 15.34,
-    "dy": 15.34,
+    "abs_pt": 12.05,
+    "dy": 12.05,
     "size": 8.7,
     "text": "28,12,880.00"
    },
    {
-    "abs_pt": 14.56,
-    "dy": 14.56,
+    "abs_pt": 11.27,
+    "dy": 11.27,
     "size": 8.7,
     "text": "        (a)  Long term borrowings"
    },
    {
-    "abs_pt": 14.56,
-    "dy": 14.56,
+    "abs_pt": 11.27,
+    "dy": 11.27,
     "size": 8.7,
     "text": "24,50,000.00"
    },
    {
-    "abs_pt": 14.56,
-    "dy": 14.56,
+    "abs_pt": 11.27,
+    "dy": 11.27,
     "size": 8.7,
     "text": "28,90,000.00"
    },
    {
-    "abs_pt": 14.07,
-    "dy": 14.07,
+    "abs_pt": 10.78,
+    "dy": 10.78,
     "size": 8.7,
     "text": "                 General reserve"
    },
    {
-    "abs_pt": 14.07,
-    "dy": 14.07,
+    "abs_pt": 10.78,
+    "dy": 10.78,
     "size": 8.7,
     "text": "8,00,000.00"
    },
    {
-    "abs_pt": 14.07,
-    "dy": 14.07,
+    "abs_pt": 10.78,
+    "dy": 10.78,
     "size": 8.7,
     "text": "8,00,000.00"
    },
    {
-    "abs_pt": 12.8,
-    "dy": 12.8,
+    "abs_pt": 9.5,
+    "dy": 9.5,
     "size": 8.7,
     "text": "        (b)  Reserves and surplus"
    },
    {
-    "abs_pt": 12.8,
-    "dy": 12.8,
+    "abs_pt": 9.5,
+    "dy": 9.5,
     "size": 8.7,
     "text": "42,86,410.00"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "5828656f2c621afdd8e63123f4524b87a7ad7f46483cbf9118ec25d71572aa65"
+ "docxml": "771475478c5a1bbde8d7af23abfb572c45dd9b67909b9418f5f92e127c44e593",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

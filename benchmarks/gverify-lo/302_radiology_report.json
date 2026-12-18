@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render": "/scratch/tmp/lo-one-aycoqq06/302_radiology_report.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-wv7tqt9y/302_radiology_report.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "4c4ab5349244b4f2",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "1961659919132442",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,36 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.8,
-        "worst_dy": 2.5,
+        "med_dy": 0.5,
+        "worst_dy": 25.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 33,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 33,
+            "n_out": 1,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 25.28,
+            "worst_over_tolerance": 11.11
+          }
+        ],
+        "n_out": 1,
+        "out_runs": [
+          {
+            "abs_pt": 25.28,
+            "dy": -25.28,
+            "size": 6.5,
+            "text": "This report is based on the images provi"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +275,5 @@
   },
   "document": "302_radiology_report",
   "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-aycoqq06/302_radiology_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-wv7tqt9y/302_radiology_report.pdf"
 }

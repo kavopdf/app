@@ -2,13 +2,13 @@
  "name": "51_two_cm_margins",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-15T16:14:30",
+ "at": "2026-12-18T08:21:05",
  "passed": 42,
  "total": 42,
  "failed": [],
  "displacement": {
-  "med_dy": 0.0,
-  "worst_dy": 1.2,
+  "med_dy": -2.0,
+  "worst_dy": 2.4,
   "med_dx": -0.1,
   "bad_pages": [],
   "runs_matched": 19,
@@ -16,7 +16,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "354c46bbfc1003e42a848fb955d2755a4a896029f82cf6da82f0177ceb7b6ac1"
+ "docxml": "e9c746dfea58919c709a45d1e321584d3db47334ea752639602eed2a924cb3ef",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

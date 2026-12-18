@@ -2,7 +2,7 @@
  "name": "351_omr_answer_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:11",
+ "at": "2026-12-18T08:17:58",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 7.6,
-  "worst_dy": 85.4,
+  "med_dy": 2.6,
+  "worst_dy": 90.3,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -21,258 +21,258 @@
    {
     "page": 1,
     "runs": 66,
-    "n_out": 65,
+    "n_out": 47,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 85.37,
-    "worst_over_tolerance": 40.65
+    "worst_pt": 90.31,
+    "worst_over_tolerance": 43.0
    }
   ],
-  "n_out": 65,
+  "n_out": 47,
   "out_runs": [
    {
-    "abs_pt": 85.37,
-    "dy": -85.37,
+    "abs_pt": 90.31,
+    "dy": -90.31,
     "size": 6.0,
     "text": "Signature of candidate"
    },
    {
-    "abs_pt": 85.37,
-    "dy": -85.37,
+    "abs_pt": 90.31,
+    "dy": -90.31,
     "size": 6.0,
     "text": "Signature of invigilator"
    },
    {
-    "abs_pt": 83.59,
-    "dy": -83.59,
+    "abs_pt": 88.52,
+    "dy": -88.52,
     "size": 7.0,
     "text": "OMR/2024/CS401/4471"
    },
    {
-    "abs_pt": 9.56,
-    "dy": 9.56,
+    "abs_pt": 4.62,
+    "dy": 4.62,
     "size": 5.5,
     "text": "15"
    },
    {
-    "abs_pt": 9.56,
-    "dy": 9.56,
+    "abs_pt": 4.62,
+    "dy": 4.62,
     "size": 5.5,
     "text": "30"
    },
    {
-    "abs_pt": 9.56,
-    "dy": 9.56,
+    "abs_pt": 4.62,
+    "dy": 4.62,
     "size": 5.5,
     "text": "45"
    },
    {
-    "abs_pt": 9.56,
-    "dy": 9.56,
+    "abs_pt": 4.62,
+    "dy": 4.62,
     "size": 5.5,
     "text": "60"
    },
    {
-    "abs_pt": 9.31,
-    "dy": 9.31,
+    "abs_pt": 4.37,
+    "dy": 4.37,
     "size": 5.5,
     "text": "14"
    },
    {
-    "abs_pt": 9.31,
-    "dy": 9.31,
+    "abs_pt": 4.37,
+    "dy": 4.37,
     "size": 5.5,
     "text": "29"
    },
    {
-    "abs_pt": 9.31,
-    "dy": 9.31,
+    "abs_pt": 4.37,
+    "dy": 4.37,
     "size": 5.5,
     "text": "44"
    },
    {
-    "abs_pt": 9.31,
-    "dy": 9.31,
+    "abs_pt": 4.37,
+    "dy": 4.37,
     "size": 5.5,
     "text": "59"
    },
    {
-    "abs_pt": 9.06,
-    "dy": 9.06,
+    "abs_pt": 4.12,
+    "dy": 4.12,
     "size": 5.5,
     "text": "13"
    },
    {
-    "abs_pt": 9.06,
-    "dy": 9.06,
+    "abs_pt": 4.12,
+    "dy": 4.12,
     "size": 5.5,
     "text": "28"
    },
    {
-    "abs_pt": 9.06,
-    "dy": 9.06,
+    "abs_pt": 4.12,
+    "dy": 4.12,
     "size": 5.5,
     "text": "43"
    },
    {
-    "abs_pt": 9.06,
-    "dy": 9.06,
+    "abs_pt": 4.12,
+    "dy": 4.12,
     "size": 5.5,
     "text": "58"
    },
    {
-    "abs_pt": 8.81,
-    "dy": 8.81,
+    "abs_pt": 3.87,
+    "dy": 3.87,
     "size": 5.5,
     "text": "12"
    },
    {
-    "abs_pt": 8.81,
-    "dy": 8.81,
+    "abs_pt": 3.87,
+    "dy": 3.87,
     "size": 5.5,
     "text": "27"
    },
    {
-    "abs_pt": 8.81,
-    "dy": 8.81,
+    "abs_pt": 3.87,
+    "dy": 3.87,
     "size": 5.5,
     "text": "42"
    },
    {
-    "abs_pt": 8.81,
-    "dy": 8.81,
+    "abs_pt": 3.87,
+    "dy": 3.87,
     "size": 5.5,
     "text": "57"
    },
    {
-    "abs_pt": 8.56,
-    "dy": 8.56,
+    "abs_pt": 3.62,
+    "dy": 3.62,
     "size": 5.5,
     "text": "11"
    },
    {
-    "abs_pt": 8.56,
-    "dy": 8.56,
+    "abs_pt": 3.62,
+    "dy": 3.62,
     "size": 5.5,
     "text": "26"
    },
    {
-    "abs_pt": 8.56,
-    "dy": 8.56,
+    "abs_pt": 3.62,
+    "dy": 3.62,
     "size": 5.5,
     "text": "41"
    },
    {
-    "abs_pt": 8.56,
-    "dy": 8.56,
+    "abs_pt": 3.62,
+    "dy": 3.62,
     "size": 5.5,
     "text": "56"
    },
    {
-    "abs_pt": 8.31,
-    "dy": 8.31,
+    "abs_pt": 3.37,
+    "dy": 3.37,
     "size": 5.5,
     "text": "10"
    },
    {
-    "abs_pt": 8.31,
-    "dy": 8.31,
+    "abs_pt": 3.37,
+    "dy": 3.37,
     "size": 5.5,
     "text": "25"
    },
    {
-    "abs_pt": 8.31,
-    "dy": 8.31,
+    "abs_pt": 3.37,
+    "dy": 3.37,
     "size": 5.5,
     "text": "40"
    },
    {
-    "abs_pt": 8.31,
-    "dy": 8.31,
+    "abs_pt": 3.37,
+    "dy": 3.37,
     "size": 5.5,
     "text": "55"
    },
    {
-    "abs_pt": 8.06,
-    "dy": 8.06,
+    "abs_pt": 3.12,
+    "dy": 3.12,
     "size": 5.5,
     "text": "9"
    },
    {
-    "abs_pt": 8.06,
-    "dy": 8.06,
+    "abs_pt": 3.12,
+    "dy": 3.12,
     "size": 5.5,
     "text": "24"
    },
    {
-    "abs_pt": 8.06,
-    "dy": 8.06,
+    "abs_pt": 3.12,
+    "dy": 3.12,
     "size": 5.5,
     "text": "39"
    },
    {
-    "abs_pt": 8.06,
-    "dy": 8.06,
+    "abs_pt": 3.12,
+    "dy": 3.12,
     "size": 5.5,
     "text": "54"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 2.87,
+    "dy": 2.87,
     "size": 5.5,
     "text": "8"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 2.87,
+    "dy": 2.87,
     "size": 5.5,
     "text": "23"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 2.87,
+    "dy": 2.87,
     "size": 5.5,
     "text": "38"
    },
    {
-    "abs_pt": 7.81,
-    "dy": 7.81,
+    "abs_pt": 2.87,
+    "dy": 2.87,
     "size": 5.5,
     "text": "53"
    },
    {
-    "abs_pt": 7.56,
-    "dy": 7.56,
+    "abs_pt": 2.62,
+    "dy": 2.62,
     "size": 5.5,
     "text": "7"
    },
    {
-    "abs_pt": 7.56,
-    "dy": 7.56,
+    "abs_pt": 2.62,
+    "dy": 2.62,
     "size": 5.5,
     "text": "22"
    },
    {
-    "abs_pt": 7.56,
-    "dy": 7.56,
+    "abs_pt": 2.62,
+    "dy": 2.62,
     "size": 5.5,
     "text": "37"
    },
    {
-    "abs_pt": 7.56,
-    "dy": 7.56,
+    "abs_pt": 2.62,
+    "dy": 2.62,
     "size": 5.5,
     "text": "52"
    },
    {
-    "abs_pt": 7.31,
-    "dy": 7.31,
+    "abs_pt": 2.37,
+    "dy": 2.37,
     "size": 5.5,
     "text": "6"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a980d61a2c27a5c2d1e0ba7b6e74fcf33a47142d68165b9d8f3fd3031568a91a"
+ "docxml": "5ba8e212316d12ea9cceaebba48f808f2b60832d45274eb25301a2bf8263534c",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

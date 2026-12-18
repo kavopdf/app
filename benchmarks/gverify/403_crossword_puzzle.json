@@ -2,16 +2,15 @@
  "name": "403_crossword_puzzle",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:35",
- "passed": 40,
+ "at": "2026-12-18T08:19:38",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 6.1,
-  "worst_dy": 52.4,
+  "med_dy": -0.0,
+  "worst_dy": 46.2,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,141 +23,141 @@
     "n_out": 21,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 52.39,
-    "worst_over_tolerance": 21.38
+    "worst_pt": 46.24,
+    "worst_over_tolerance": 18.87
    }
   ],
   "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 52.39,
-    "dy": 52.39,
+    "abs_pt": 46.24,
+    "dy": 46.24,
     "size": 7.0,
     "text": "11. Loading bay (4)"
    },
    {
-    "abs_pt": 52.39,
-    "dy": 52.39,
+    "abs_pt": 46.24,
+    "dy": 46.24,
     "size": 7.0,
     "text": "10. Vehicle (3)"
    },
    {
-    "abs_pt": 52.14,
-    "dy": 52.14,
+    "abs_pt": 45.99,
+    "dy": 45.99,
     "size": 7.0,
     "text": "9. Not in stock (3,2,5)"
    },
    {
-    "abs_pt": 52.14,
-    "dy": 52.14,
+    "abs_pt": 45.99,
+    "dy": 45.99,
     "size": 7.0,
     "text": "7. Shelf (4)"
    },
    {
-    "abs_pt": 51.88,
-    "dy": 51.88,
+    "abs_pt": 45.73,
+    "dy": 45.73,
     "size": 7.0,
     "text": "8. Storage charge (4)"
    },
    {
-    "abs_pt": 51.88,
-    "dy": 51.88,
+    "abs_pt": 45.73,
+    "dy": 45.73,
     "size": 7.0,
     "text": "5. Consignment (8)"
    },
    {
-    "abs_pt": 51.62,
-    "dy": 51.62,
+    "abs_pt": 45.47,
+    "dy": 45.47,
     "size": 7.0,
     "text": "6. Despatch document (7)"
    },
    {
-    "abs_pt": 51.62,
-    "dy": 51.62,
+    "abs_pt": 45.47,
+    "dy": 45.47,
     "size": 7.0,
     "text": "3. Stock count (9)"
    },
    {
-    "abs_pt": 51.36,
-    "dy": 51.36,
+    "abs_pt": 45.21,
+    "dy": 45.21,
     "size": 7.0,
     "text": "4. Pallet measure, briefly (4)"
    },
    {
-    "abs_pt": 51.36,
-    "dy": 51.36,
+    "abs_pt": 45.21,
+    "dy": 45.21,
     "size": 7.0,
     "text": "2. Freight charge (6)"
    },
    {
-    "abs_pt": 44.2,
-    "dy": 44.2,
+    "abs_pt": 38.05,
+    "dy": 38.05,
     "size": 7.5,
     "text": "ACROSS"
    },
    {
-    "abs_pt": 44.2,
-    "dy": 44.2,
+    "abs_pt": 38.05,
+    "dy": 38.05,
     "size": 7.5,
     "text": "DOWN"
    },
    {
-    "abs_pt": 42.6,
-    "dy": 42.6,
+    "abs_pt": 36.45,
+    "dy": 36.45,
     "size": 7.0,
     "text": "1. Warehouse worker's complaint (8)"
    },
    {
-    "abs_pt": 6.13,
-    "dy": 6.13,
+    "abs_pt": 7.43,
+    "dy": -7.43,
     "size": 5.0,
-    "text": "3"
+    "text": "12"
    },
    {
-    "abs_pt": 5.31,
-    "dy": 5.31,
+    "abs_pt": 6.6,
+    "dy": -6.6,
     "size": 5.0,
-    "text": "4"
+    "text": "11"
    },
    {
-    "abs_pt": 5.26,
-    "dy": 5.26,
+    "abs_pt": 5.78,
+    "dy": -5.78,
     "size": 5.0,
-    "text": "1"
+    "text": "10"
    },
    {
-    "abs_pt": 5.26,
-    "dy": 5.26,
+    "abs_pt": 4.96,
+    "dy": -4.96,
     "size": 5.0,
-    "text": "2"
+    "text": "9"
    },
    {
-    "abs_pt": 4.49,
-    "dy": 4.49,
+    "abs_pt": 4.13,
+    "dy": -4.13,
     "size": 5.0,
-    "text": "5"
+    "text": "8"
    },
    {
     "abs_pt": 3.66,
-    "dy": 3.66,
-    "size": 5.0,
-    "text": "6"
+    "dy": -3.66,
+    "size": 9.0,
+    "text": "THE DAILY LEDGER - CRYPTIC CROSSWORD No."
    },
    {
-    "abs_pt": 2.84,
-    "dy": 2.84,
+    "abs_pt": 3.31,
+    "dy": -3.31,
     "size": 5.0,
     "text": "7"
    },
    {
-    "abs_pt": 2.02,
-    "dy": 2.02,
+    "abs_pt": 2.49,
+    "dy": -2.49,
     "size": 5.0,
-    "text": "8"
+    "text": "6"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "d0a5d5f2e3375ef03ca616bce3b5d1ca5078963226a0a15d6354d6be0a3c62c9"
+ "docxml": "626176f3d4c386e3c64118aea49393fb0030ae3cf7c93ce3ceffea2f240f2417",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

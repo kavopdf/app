@@ -2,7 +2,7 @@
  "name": "checkbox-ticked-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:15:00",
+ "at": "2026-12-18T08:23:54",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 3.4,
-  "worst_dy": 19.3,
+  "med_dy": 3.1,
+  "worst_dy": 19.0,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -24,141 +24,141 @@
     "n_out": 21,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 19.3,
-    "worst_over_tolerance": 7.35
+    "worst_pt": 18.98,
+    "worst_over_tolerance": 7.23
    }
   ],
   "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 19.3,
-    "dy": 19.3,
+    "abs_pt": 18.98,
+    "dy": 18.98,
     "size": 7.5,
     "text": "Verified by"
    },
    {
-    "abs_pt": 19.3,
-    "dy": 19.3,
+    "abs_pt": 18.98,
+    "dy": 18.98,
     "size": 7.5,
     "text": "Remarks"
    },
    {
-    "abs_pt": 14.52,
-    "dy": 14.52,
+    "abs_pt": 14.2,
+    "dy": 14.2,
     "size": 7.5,
     "text": "Received by"
    },
    {
-    "abs_pt": 14.52,
-    "dy": 14.52,
+    "abs_pt": 14.2,
+    "dy": 14.2,
     "size": 7.5,
     "text": "Date of receipt"
    },
    {
-    "abs_pt": 13.04,
-    "dy": 13.04,
+    "abs_pt": 12.71,
+    "dy": 12.71,
     "size": 10.5,
     "text": "Date: 09 May 2024"
    },
    {
-    "abs_pt": 12.28,
-    "dy": 12.28,
+    "abs_pt": 11.96,
+    "dy": 11.96,
     "size": 10.5,
     "text": "Yes"
    },
    {
-    "abs_pt": 12.28,
-    "dy": 12.28,
+    "abs_pt": 11.96,
+    "dy": 11.96,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 10.74,
-    "dy": 10.74,
+    "abs_pt": 10.42,
+    "dy": 10.42,
     "size": 8.5,
     "text": "For office use only"
    },
    {
-    "abs_pt": 10.41,
-    "dy": 10.41,
+    "abs_pt": 10.09,
+    "dy": 10.09,
     "size": 9.5,
     "text": "I declare that the information furnished"
    },
    {
-    "abs_pt": 10.22,
-    "dy": 10.22,
+    "abs_pt": 9.9,
+    "dy": 9.9,
     "size": 10.5,
     "text": "Signature of applicant: ________________"
    },
    {
-    "abs_pt": 9.5,
-    "dy": 9.5,
+    "abs_pt": 9.18,
+    "dy": 9.18,
     "size": 10.5,
     "text": "Demand Draft"
    },
    {
-    "abs_pt": 9.5,
-    "dy": 9.5,
+    "abs_pt": 9.18,
+    "dy": 9.18,
     "size": 10.5,
     "text": "UPI"
    },
    {
-    "abs_pt": 9.29,
-    "dy": 9.29,
+    "abs_pt": 8.97,
+    "dy": 8.97,
     "size": 13.8,
     "text": "\u2713"
    },
    {
-    "abs_pt": 6.82,
-    "dy": 6.82,
+    "abs_pt": 6.5,
+    "dy": 6.5,
     "size": 10.5,
     "text": "Consent to verification:"
    },
    {
-    "abs_pt": 6.11,
-    "dy": 6.11,
+    "abs_pt": 5.79,
+    "dy": 5.79,
     "size": 10.5,
     "text": "Payment mode:"
    },
    {
-    "abs_pt": 6.11,
-    "dy": 6.11,
+    "abs_pt": 5.79,
+    "dy": 5.79,
     "size": 10.5,
     "text": "Cash"
    },
    {
-    "abs_pt": 6.11,
-    "dy": 6.11,
+    "abs_pt": 5.79,
+    "dy": 5.79,
     "size": 10.5,
     "text": "Cheque"
    },
    {
-    "abs_pt": 4.65,
-    "dy": 4.65,
+    "abs_pt": 4.33,
+    "dy": 4.33,
     "size": 10.5,
     "text": "Applied previously:"
    },
    {
-    "abs_pt": 4.65,
-    "dy": 4.65,
+    "abs_pt": 4.33,
+    "dy": 4.33,
     "size": 10.5,
     "text": "Yes"
    },
    {
-    "abs_pt": 4.65,
-    "dy": 4.65,
+    "abs_pt": 4.33,
+    "dy": 4.33,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 4.17,
-    "dy": 4.17,
+    "abs_pt": 3.85,
+    "dy": 3.85,
     "size": 10.5,
     "text": "Divorced"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "a74e68aa42ac1641177cee0a2738e21081d0128f1fa030ffee88b09a1577b383"
+ "docxml": "59f3612315f24f00f62c01c2130be809752506497f52e4a4516345b4666a35af",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

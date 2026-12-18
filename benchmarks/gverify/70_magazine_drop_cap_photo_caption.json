@@ -2,7 +2,7 @@
  "name": "70_magazine_drop_cap_photo_caption",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-15T16:14:43",
+ "at": "2026-12-18T08:22:12",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -23,7 +23,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "ad8e8eeab4b527f70001617fa9a1d500c9490056f12817d73245f2f84d61eb11"
+ "docxml": "dd582b87417130ebc12feefd60f84954737777966300ea2df584dbac239729e9",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

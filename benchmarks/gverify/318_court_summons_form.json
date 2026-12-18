@@ -2,7 +2,7 @@
  "name": "318_court_summons_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:04:45",
+ "at": "2026-12-18T08:15:31",
  "passed": 40,
  "total": 47,
  "failed": [
@@ -15,8 +15,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 13.0,
-  "worst_dy": 16.0,
+  "med_dy": 9.2,
+  "worst_dy": 12.1,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -26,150 +26,144 @@
    {
     "page": 1,
     "runs": 26,
-    "n_out": 22,
+    "n_out": 21,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 15.99,
-    "worst_over_tolerance": 6.09
+    "worst_pt": 12.14,
+    "worst_over_tolerance": 4.62
    }
   ],
-  "n_out": 22,
+  "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 15.99,
-    "dy": 15.99,
+    "abs_pt": 12.14,
+    "dy": 12.14,
     "size": 7.5,
     "text": "Refused / absent - affixation"
    },
    {
-    "abs_pt": 15.22,
-    "dy": 15.22,
+    "abs_pt": 11.37,
+    "dy": 11.37,
     "size": 7.5,
     "text": "Served in person"
    },
    {
-    "abs_pt": 14.86,
-    "dy": 14.86,
+    "abs_pt": 11.01,
+    "dy": 11.01,
     "size": 7.0,
     "text": "SERVICE"
    },
    {
-    "abs_pt": 14.07,
-    "dy": 14.07,
+    "abs_pt": 10.23,
+    "dy": 10.23,
     "size": 7.5,
     "text": "Given under my hand and the seal of this"
    },
    {
-    "abs_pt": 13.53,
-    "dy": 13.53,
+    "abs_pt": 9.69,
+    "dy": 9.69,
     "size": 8.5,
     "text": "TAKE NOTICE that in default of your appe"
    },
    {
-    "abs_pt": 13.06,
-    "dy": 13.06,
+    "abs_pt": 9.22,
+    "dy": 9.22,
     "size": 8.5,
     "text": "service."
    },
    {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Plaintiff"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Shreeji Logistics Pvt Ltd"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Defendant"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Meridian Consulting Pvt Ltd"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Claim amount"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "INR 42,18,400"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "Next hearing"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 7.5,
-    "text": "18-04-2024 at 11:00 hrs"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 7.5,
     "text": "O.S. No."
    },
    {
-    "abs_pt": 13.02,
-    "dy": 13.02,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 7.5,
     "text": "4471/2024"
    },
    {
-    "abs_pt": 13.02,
-    "dy": 13.02,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 7.5,
     "text": "Date of institution"
    },
    {
-    "abs_pt": 13.02,
-    "dy": 13.02,
+    "abs_pt": 9.17,
+    "dy": 9.17,
     "size": 7.5,
     "text": "12-01-2024"
    },
    {
-    "abs_pt": 12.58,
-    "dy": 12.58,
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Plaintiff"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Defendant"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Meridian Consulting Pvt Ltd"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Claim amount"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "INR 42,18,400"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "Next hearing"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": 9.17,
+    "size": 7.5,
+    "text": "18-04-2024 at 11:00 hrs"
+   },
+   {
+    "abs_pt": 8.74,
+    "dy": 8.74,
     "size": 8.5,
     "text": "through a pleader duly instructed on the"
    },
    {
-    "abs_pt": 12.11,
-    "dy": 12.11,
+    "abs_pt": 8.27,
+    "dy": 8.27,
     "size": 8.5,
     "text": "warehousing services agreement dated 1 A"
    },
    {
-    "abs_pt": 11.63,
-    "dy": 11.63,
+    "abs_pt": 7.79,
+    "dy": 7.79,
     "size": 8.5,
     "text": "WHEREAS the above named plaintiff has in"
-   },
-   {
-    "abs_pt": 4.06,
-    "dy": 4.06,
-    "size": 7.0,
-    "text": "(Order V Rule 1 and 5 of the Code of Civ"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "19a36bc7dcf7b58a1003118960f26f898c4f566fde6eb69fe9b2aa8ae2d57c0a"
+ "docxml": "27603981b910d8c705863a44afd5337cfb3905861e0c26d5bfe56fdfca6eafed",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

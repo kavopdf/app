@@ -2,7 +2,7 @@
  "name": "311_fir_police_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-18T08:03:44",
+ "at": "2026-12-18T08:15:12",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -13,8 +13,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 76.6,
-  "worst_dy": 164.4,
+  "med_dy": 74.1,
+  "worst_dy": 161.9,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -27,255 +27,255 @@
     "n_out": 67,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 164.41,
-    "worst_over_tolerance": 72.27
+    "worst_pt": 161.9,
+    "worst_over_tolerance": 71.16
    }
   ],
   "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 164.41,
-    "dy": 164.41,
+    "abs_pt": 161.9,
+    "dy": 161.9,
     "size": 6.5,
     "text": "Signature / thumb impression of informan"
    },
    {
-    "abs_pt": 156.4,
-    "dy": 156.4,
+    "abs_pt": 153.9,
+    "dy": 153.9,
     "size": 8.0,
     "text": "available for the period."
    },
    {
-    "abs_pt": 147.35,
-    "dy": 147.35,
+    "abs_pt": 144.85,
+    "dy": 144.85,
     "size": 8.0,
     "text": "morning he found the shutter lock broken"
    },
    {
-    "abs_pt": 138.3,
-    "dy": 138.3,
+    "abs_pt": 135.8,
+    "dy": 135.8,
     "size": 8.0,
     "text": "The complainant states that on 17/03/202"
    },
    {
-    "abs_pt": 129.49,
-    "dy": 129.49,
+    "abs_pt": 126.99,
+    "dy": 126.99,
     "size": 8.0,
     "text": "7. Brief facts of the case"
    },
    {
-    "abs_pt": 124.83,
-    "dy": 124.83,
+    "abs_pt": 122.32,
+    "dy": 122.32,
     "size": 7.5,
     "text": "3"
    },
    {
-    "abs_pt": 124.83,
-    "dy": 124.83,
+    "abs_pt": 122.32,
+    "dy": 122.32,
     "size": 7.5,
     "text": "Cash"
    },
    {
-    "abs_pt": 124.83,
-    "dy": 124.83,
+    "abs_pt": 122.32,
+    "dy": 122.32,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 124.83,
-    "dy": 124.83,
+    "abs_pt": 122.32,
+    "dy": 122.32,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 124.83,
-    "dy": 124.83,
+    "abs_pt": 122.32,
+    "dy": 122.32,
     "size": 7.5,
     "text": "12,500"
    },
    {
-    "abs_pt": 120.61,
-    "dy": 120.61,
+    "abs_pt": 118.11,
+    "dy": 118.11,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 120.61,
-    "dy": 120.61,
+    "abs_pt": 118.11,
+    "dy": 118.11,
     "size": 7.5,
     "text": "Mobile phone"
    },
    {
-    "abs_pt": 120.61,
-    "dy": 120.61,
+    "abs_pt": 118.11,
+    "dy": 118.11,
     "size": 7.5,
     "text": "Samsung S23"
    },
    {
-    "abs_pt": 120.61,
-    "dy": 120.61,
+    "abs_pt": 118.11,
+    "dy": 118.11,
     "size": 7.5,
     "text": "IMEI 351234567890123"
    },
    {
-    "abs_pt": 120.61,
-    "dy": 120.61,
+    "abs_pt": 118.11,
+    "dy": 118.11,
     "size": 7.5,
     "text": "62,000"
    },
    {
-    "abs_pt": 116.4,
-    "dy": 116.4,
+    "abs_pt": 113.89,
+    "dy": 113.89,
     "size": 7.5,
     "text": "1"
    },
    {
-    "abs_pt": 116.4,
-    "dy": 116.4,
+    "abs_pt": 113.89,
+    "dy": 113.89,
     "size": 7.5,
     "text": "Laptop"
    },
    {
-    "abs_pt": 116.4,
-    "dy": 116.4,
+    "abs_pt": 113.89,
+    "dy": 113.89,
     "size": 7.5,
     "text": "Dell Latitude 5440"
    },
    {
-    "abs_pt": 116.4,
-    "dy": 116.4,
+    "abs_pt": 113.89,
+    "dy": 113.89,
     "size": 7.5,
     "text": "SN-4471A91B"
    },
    {
-    "abs_pt": 116.4,
-    "dy": 116.4,
+    "abs_pt": 113.89,
+    "dy": 113.89,
     "size": 7.5,
     "text": "78,000"
    },
    {
-    "abs_pt": 112.18,
-    "dy": 112.18,
+    "abs_pt": 109.68,
+    "dy": 109.68,
     "size": 7.5,
     "text": "Sr."
    },
    {
-    "abs_pt": 112.18,
-    "dy": 112.18,
+    "abs_pt": 109.68,
+    "dy": 109.68,
     "size": 7.5,
     "text": "Description"
    },
    {
-    "abs_pt": 112.18,
-    "dy": 112.18,
+    "abs_pt": 109.68,
+    "dy": 109.68,
     "size": 7.5,
     "text": "Make / Model"
    },
    {
-    "abs_pt": 112.18,
-    "dy": 112.18,
+    "abs_pt": 109.68,
+    "dy": 109.68,
     "size": 7.5,
     "text": "Serial / IMEI"
    },
    {
-    "abs_pt": 112.18,
-    "dy": 112.18,
+    "abs_pt": 109.68,
+    "dy": 109.68,
     "size": 7.5,
     "text": "Value (INR)"
    },
    {
-    "abs_pt": 98.84,
-    "dy": 98.84,
+    "abs_pt": 96.34,
+    "dy": 96.34,
     "size": 8.0,
     "text": "6. Details of property stolen"
    },
    {
-    "abs_pt": 94.18,
-    "dy": 94.18,
+    "abs_pt": 91.67,
+    "dy": 91.67,
     "size": 7.5,
     "text": "ID document"
    },
    {
-    "abs_pt": 94.18,
-    "dy": 94.18,
+    "abs_pt": 91.67,
+    "dy": 91.67,
     "size": 7.5,
     "text": "Aadhaar ending 4471"
    },
    {
-    "abs_pt": 94.18,
-    "dy": 94.18,
+    "abs_pt": 91.67,
+    "dy": 91.67,
     "size": 7.5,
     "text": "Passport No."
    },
    {
-    "abs_pt": 94.18,
-    "dy": 94.18,
+    "abs_pt": 91.67,
+    "dy": 91.67,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 80.85,
-    "dy": 80.85,
+    "abs_pt": 78.34,
+    "dy": 78.34,
     "size": 7.5,
     "text": "Address"
    },
    {
-    "abs_pt": 80.85,
-    "dy": 80.85,
+    "abs_pt": 78.34,
+    "dy": 78.34,
     "size": 7.5,
     "text": "+91 98450 11223"
    },
    {
-    "abs_pt": 76.63,
-    "dy": 76.63,
+    "abs_pt": 74.13,
+    "dy": 74.13,
     "size": 7.5,
     "text": "Occupation"
    },
    {
-    "abs_pt": 76.63,
-    "dy": 76.63,
+    "abs_pt": 74.13,
+    "dy": 74.13,
     "size": 7.5,
     "text": "Godown supervisor"
    },
    {
-    "abs_pt": 76.63,
-    "dy": 76.63,
+    "abs_pt": 74.13,
+    "dy": 74.13,
     "size": 7.5,
     "text": "Caste / Religion"
    },
    {
-    "abs_pt": 76.63,
-    "dy": 76.63,
+    "abs_pt": 74.13,
+    "dy": 74.13,
     "size": 7.5,
     "text": "General / Hindu"
    },
    {
-    "abs_pt": 72.42,
-    "dy": 72.42,
+    "abs_pt": 69.91,
+    "dy": 69.91,
     "size": 7.5,
     "text": "Date / Year of birth"
    },
    {
-    "abs_pt": 72.42,
-    "dy": 72.42,
+    "abs_pt": 69.91,
+    "dy": 69.91,
     "size": 7.5,
     "text": "14-08-1982"
    },
    {
-    "abs_pt": 72.42,
-    "dy": 72.42,
+    "abs_pt": 69.91,
+    "dy": 69.91,
     "size": 7.5,
     "text": "Nationality"
    },
    {
-    "abs_pt": 72.42,
-    "dy": 72.42,
+    "abs_pt": 69.91,
+    "dy": 69.91,
     "size": 7.5,
     "text": "Indian"
    }
   ]
  },
- "docxml": "7c47a1eb8ac419c2acf3119ebcd7690993eb2fe6622dbb5490e9370e01374c86",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797578522"
+ "docxml": "2a041e3bf562568fca5d5d833cf2ffa16992ff2ce76219bfbfccc8f305a85291",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

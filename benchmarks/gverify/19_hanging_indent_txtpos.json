@@ -2,13 +2,13 @@
  "name": "19_hanging_indent_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-15T16:02:00",
+ "at": "2026-12-18T08:13:48",
  "passed": 42,
  "total": 42,
  "failed": [],
  "displacement": {
-  "med_dy": -1.3,
-  "worst_dy": 2.3,
+  "med_dy": -2.1,
+  "worst_dy": 2.4,
   "med_dx": -0.1,
   "bad_pages": [],
   "runs_matched": 24,
@@ -16,7 +16,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "805bd583654ae65ff2dcd388be7c9d490b4fa4d3b1fc5563596c059f6cd52007"
+ "docxml": "da9465714216fab32f29d80f2dd9fa38f3f8584388a840615f6516465c424cba",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

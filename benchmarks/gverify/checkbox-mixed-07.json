@@ -2,15 +2,15 @@
  "name": "checkbox-mixed-07",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:15:00",
+ "at": "2026-12-18T08:23:53",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 2.8,
-  "worst_dy": 6.8,
+  "med_dy": 2.5,
+  "worst_dy": 6.5,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -20,120 +20,102 @@
    {
     "page": 1,
     "runs": 37,
-    "n_out": 17,
+    "n_out": 14,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 6.83,
-    "worst_over_tolerance": 2.05
+    "worst_pt": 6.51,
+    "worst_over_tolerance": 1.96
    }
   ],
-  "n_out": 17,
+  "n_out": 14,
   "out_runs": [
    {
-    "abs_pt": 6.83,
-    "dy": 6.83,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.5,
     "text": "Date: 27/09/2024"
    },
    {
-    "abs_pt": 6.83,
-    "dy": 6.83,
+    "abs_pt": 6.51,
+    "dy": 6.51,
     "size": 9.5,
     "text": "Place: Pune"
    },
    {
-    "abs_pt": 5.71,
-    "dy": 5.71,
+    "abs_pt": 5.39,
+    "dy": 5.39,
     "size": 10.5,
     "text": "Yes"
-   },
-   {
-    "abs_pt": 5.71,
-    "dy": 5.71,
-    "size": 10.5,
-    "text": "No"
    },
    {
     "abs_pt": 5.39,
     "dy": 5.39,
-    "size": 13.8,
-    "text": "\u2713"
-   },
-   {
-    "abs_pt": 5.09,
-    "dy": 5.09,
-    "size": 9.5,
-    "text": "Vikram Nair, Head - Human Resources"
-   },
-   {
-    "abs_pt": 4.96,
-    "dy": 4.96,
-    "size": 10.0,
-    "text": "Employee served the full notice period. "
-   },
-   {
-    "abs_pt": 4.96,
-    "dy": 4.96,
-    "size": 10.0,
-    "text": "All company property has been returned a"
-   },
-   {
-    "abs_pt": 4.9,
-    "dy": 4.9,
-    "size": 10.5,
-    "text": "Signature of authorised signatory:"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 10.5,
-    "text": "PART 4 - AUTHORISATION"
-   },
-   {
-    "abs_pt": 4.86,
-    "dy": 4.86,
-    "size": 10.5,
-    "text": "PART 3 - REMARKS"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.5,
-    "text": "Exit interview conducted:"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
-    "size": 10.5,
-    "text": "Yes"
-   },
-   {
-    "abs_pt": 4.31,
-    "dy": 4.31,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 3.69,
-    "dy": 3.69,
-    "size": 10.5,
-    "text": "Permanent"
+    "abs_pt": 5.06,
+    "dy": 5.06,
+    "size": 13.8,
+    "text": "\u2713"
    },
    {
-    "abs_pt": 3.69,
-    "dy": 3.69,
-    "size": 10.5,
-    "text": "Contract"
+    "abs_pt": 4.77,
+    "dy": 4.77,
+    "size": 9.5,
+    "text": "Vikram Nair, Head - Human Resources"
    },
    {
-    "abs_pt": 3.69,
-    "dy": 3.69,
+    "abs_pt": 4.64,
+    "dy": 4.64,
+    "size": 10.0,
+    "text": "Employee served the full notice period. "
+   },
+   {
+    "abs_pt": 4.64,
+    "dy": 4.64,
+    "size": 10.0,
+    "text": "All company property has been returned a"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
     "size": 10.5,
-    "text": "Probation"
+    "text": "Signature of authorised signatory:"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 10.5,
+    "text": "PART 4 - AUTHORISATION"
+   },
+   {
+    "abs_pt": 4.54,
+    "dy": 4.54,
+    "size": 10.5,
+    "text": "PART 3 - REMARKS"
+   },
+   {
+    "abs_pt": 3.99,
+    "dy": 3.99,
+    "size": 10.5,
+    "text": "Exit interview conducted:"
+   },
+   {
+    "abs_pt": 3.99,
+    "dy": 3.99,
+    "size": 10.5,
+    "text": "Yes"
+   },
+   {
+    "abs_pt": 3.99,
+    "dy": 3.99,
+    "size": 10.5,
+    "text": "No"
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "d4aaad5e0d2f64c95aa1d4f712a66c75b9e49fc360bae692d52d503a4169a6aa"
+ "docxml": "841e05369cf63b0dfe915720604b3e5a39445fe5fbdc7c35f1f7496b63e5e658",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }

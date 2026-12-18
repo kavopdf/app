@@ -2,7 +2,7 @@
  "name": "price-list-2col-dense-right-aligned",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:22:16",
+ "at": "2026-12-18T08:27:21",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,7 +272,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "9c1151345322c5571c91ce1f48fb3af91ea6810d73cb169d1995fcf2fef2ed88"
+ "docxml": "9140e9b07b1fd8964a80c8a7f7de625f88929cbb4e6288c0ced2aef8f1f506ca",
+ "engine": "1961659919132442",
+ "checks": "410325-1797576497"
 }
