@@ -1,22 +1,13 @@
 {
- "agents": [
-  "Prior art on extra pages",
-  "Box isolation probe"
- ],
- "attempts": 1,
- "class": "00_page_count",
- "counted": [
-  [
-   "00_page_count",
-   1
-  ]
- ],
- "docs_improved": 1,
- "ended": "03:51",
- "ended_ts": 1797546104.4066014,
- "kept": 1,
+ "agents": [],
+ "attempts": 2,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "02:53",
- "started_ts": 1797542591.4538953
+ "started": "05:19",
+ "started_ts": 1797551395.1543038
 }
