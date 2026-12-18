@@ -6590,3 +6590,70 @@ beacon in the repository, which is repository evidence, not platform evidence.
 the beacon ref ageing past the claim with no beat and no attempt committed, which would make it a dead
 run holding the slot and would justify `--release-fixer --force`; or a trend row that needs `--amend`
 again after the last Google result is in.
+
+## 2026-12-18 06:08 IST (00:38Z) - watchdog: nothing stopped, a fixer claim 12 min old with no beat, and no cron tool
+
+**Stages, from `health.py` and `health.py --stalled` (exit 0, "nothing is stopped").** measure-google
+`unreadable` 5 of 244 at 2.4 h, matrix `done` 244 of 244 at 1.6 h, classify `waiting` at 1.3 h, fix
+`moving` 2 attempt(s) in 3 h at 0.4 h, txt `moving` 233 clean, 11 failing at 1.6 h. Nothing is stopped,
+so there is nothing to unpause and nothing to release on that evidence.
+
+**The trend row, appended by `progress.py` and committed with this entry.** Google measured 239 -> 240,
+Google clean 13 -> 13, .docx open 157 -> 157, .txt failing 11 -> 11. Both rows the brief names are flat:
+.docx open has read 157 since 11 Dec and .txt failing has read 11 since 6 Dec. The fixer's attempt count
+beside them is 2 attempt(s) in 3 h from `health.py`, and the last completed fixer run (RUN.json, started
+02:53, ended 03:51) recorded 1 attempt, 1 kept. The flat .docx row is not the whole story - it counts the
+LibreOffice proxy and carries no Google refusal count, as the 21:06 entry said and `progress.py` still
+does not print. The gate that does move is the one `classpick.py` ranks on, and it reads "google 4
+refused": a page-count refusal cleared in the pass that released at 05:50, so a document can leave the
+refused set while `google clean` stays 13.
+
+**A fixer claim 12 min old with no beat after it - watched, not released.** `round.py` claim commit
+0488e3450 at 00:26:43Z took the slot; the newest beat on `refs/heads/beacon-fixer` is ff2aab491 at
+00:12:33Z ("corpus-slice: 88 of 88 converted"), which is *before* the claim, so the claiming run has
+produced no beat and no attempt. `status.py` prints `verdict SILENT`, `claim 12 min old`. That is the
+shape the 03:05 entry named as a release condition, and this pass still did not release, for a reason
+that entry did not have: `round.py` reaps a fixer claim itself after CLAIM_STALE_MIN = 45 minutes
+without a beat, read from `<slot>_last_beat` on origin, and ROUND.json on origin still carries
+fixer_last_beat at 03:41, older than the claim. So the next fixer run takes the slot on its own, and
+`--release-fixer --force` would add nothing except the 18:50-19:10 failure mode - a forced release over
+live work. What would overturn it: the claim still standing with no beat and no attempt at the next
+pass, which would mean the stale path in `round.py` is not firing either, and that is a `round.py`
+defect, not a slot to clear by hand.
+
+**measure-google is `unreadable` on this pod, for the fourth pass in a row.** There is no `corpus/`
+directory in this clone, so 5 of 244 verdicts are current on the engine in the tree and the rest carry a
+word/document.xml hash whose .docx is not here. It is a pod property, not a stopped stage, and it is not
+built by this pass: `corpus-convert.py --ensure` is a measurement step and this cron does not measure.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation; it is absent
+from the tool list, and `tool_search` for cron returns only Netlify, Hugging Face, Drive, Slides and
+Sheets matches. So a paused or zombie cron cannot be moved by automation from this run: no cron state
+was read, nothing was paused, resumed, deleted or recreated, no cron id changed, the table in
+HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls it would have made, in the brief's
+order: cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, ids read from
+HEALTH-BRIEF's table and never from memory, because the id changed twice; then
+cron(action="pause", cron_id=<id>) followed by cron(action="resume", cron_id=<id>) once per stalled
+stage for a stale next_fire_at; and cron(action="delete", cron_id=<id>) then cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>) only for a zombie run whose newest run is `running` with
+ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay are enabled and
+firing is unverified by this pass. The only evidence of a live fixer is the claim and the beacon in the
+repository, which is repository evidence, not platform evidence.
+
+**STEP 5 - the stall older than a day: decided, not parked.** The rows are flat for a week and longer,
+so this is not left as a coordination question. Decision: `classpick.py --exhaust` is NOT run, and
+00_page_count is not parked. Evidence: the parking test set on 00:02 is "park when a completed pass
+clears no Google refusal and its arms are refuted for reach rather than for tuning", and a completed pass
+since then did clear a page-count refusal (kept, the gate now reads 4 refused); arms 98 and 99 cleared a
+Google refusal and were refuted on the LibreOffice pixel leg, which is a cost, not a reach failure, so
+the page count CAN be moved by what the engine emits. The .txt row is flat for a different and settled
+reason: the 10 Dec order recorded in OWNERSHIP.md section 4 confines the fixer to 00_page_count while any
+Google refusal stands, so the 11 .txt failures are queued behind the refusals, not abandoned - and the
+.txt instrument is current, re-scored across all 244 rows this morning with 0 changed. What would
+overturn it: an arm that keeps its LibreOffice pixel leg intact and still cannot move a page count on
+Google; or .docx open moving off 157 with no refusal clearing; or the refusal count standing at 4 with
+no arm left that is untried rather than refuted.
+
+**Still open, unchanged: the report checker cannot carry the class count.** `round.py --phase` prints
+only `fix`; rounds done and open classes come from `round.py --status`, which `lastmessage.py`'s `_CMDS`
+does not run. Not edited here - it is not the watchdog's file, and this entry is the request.
