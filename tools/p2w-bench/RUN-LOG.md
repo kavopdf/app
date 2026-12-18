@@ -1,4 +1,3 @@
-| 15 Dec 20:52 | classifier | slot claimed - classifier running |
 | 15 Dec 20:20 | fixer | slot claimed - fixer running |
 | 15 Dec 20:21 | fixer | slot claimed - fixer running |
 | 15 Dec 20:02 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 18 Dec 18:32 | fixer | attempt 00_page_count -> lead (0/4 moved) |
 | 18 Dec 19:21 | fixer | slot FORCED released - no reason given |
 | 18 Dec 19:21 | fixer | slot claimed - fixer running |
+| 18 Dec 20:15 | fixer | slot claimed - fixer running |
