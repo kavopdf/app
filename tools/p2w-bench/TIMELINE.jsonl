@@ -28076,3 +28076,4 @@
 {"t": 1797566345.950173, "ist": "09:29:05", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (2 in this pass)"}
 {"t": 1797566349.7224026, "ist": "09:29:09", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (4 in this pass)"}
 {"t": 1797566353.4131346, "ist": "09:29:13", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (6 in this pass)"}
+{"t": 1797566359.1830537, "ist": "09:29:19", "ev": "beat", "d": "p2w.py: scoring electricity-bill (8 in this pass)"}
