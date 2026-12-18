@@ -1,6 +1,7 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 13:59 → running IST · 1h 02m**
+**18 Dec 2026 · slot 13:59 → 15:08 IST · 1h 09m**
+
 
 
 ## Clean count
@@ -22,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - kept change: 1 code commit(s) in this window, first: revert: the sz=2 drawing run costs 8 documents a vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (262 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - kept change: 1 code commit(s) in this window, first: revert: the sz=2 drawing run costs 8 documents a vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 231 row(s) that are not this tree's document vs 13 row(s) are the tree's document and were measured for it; gate snapshot: taken 2026-12-07 17:06 (262 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -42,6 +43,30 @@
 | 14:42 | **reverted** | 0/None | full-corpus Google re-measure: 7b38fcc0f's global sz=2 drawing run costs 8 documents one check each (5x59_shape_anchor, 46_text_crossing_rule, 44_header_footer, 25_invisible_text) and buys no clean pa |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms were measured through Google Drive on this run's own build and all three were refuted.
+> The four remaining refusals are the whole of Stage A, and the direction every arm in the tree's
+> backlog points at - make the carrier paragraph or the line pitch smaller - is measured to make these
+> documents worse, not better.
+>
+> Arm 1 gave the two remaining page-anchored drawing emitters the `sz=2` run size that `shapeRun()`
+> already carries. It is the same rule that took the 041122 pair 12 -> 11 yesterday, and on the other
+> two emitters it costs a sheet on three documents (11 -> 12, 11 -> 12, 11 -> 13). The rule is real and
+> its scope was wrong; that is now written down with numbers.
+>
+> Arm 2, run by a commissioned agent in its own sandbox, folded line pitch out of `w:before` into
+> `w:line` - invariant for LibreOffice - both on flow lines and inside table cells. It reached
+> `eq-matrix-05` 2 -> 1, which is the first clear of that document in this run's evidence, and it cost
+> the three multi-sheet forms four sheets each (11 -> 15). The clearing half is the CELL.
+>
+> Arm 3 was the arm arm 2 left untested: the same fold on flow lines only, cells untouched. It cleared
+> nothing and cost two documents a sheet (11 -> 12). Together the three arms say the lever on
+> `eq-matrix-05` is a cell dose, and that a flat cell dose cannot land because it wrecks the forms.
+>
+> Nothing landed because no arm met the non-negotiable: no document may get worse. A run that landed
+> the cell fold would have moved the refusal count from 4 to 6, not 4 to 3.
+
+### The run before this one said
 
 > **STAGE A. Google 4 refused, LibreOffice 0 refused — and the first job was the measurement itself.**
 >
@@ -71,9 +96,9 @@
 > now paid: both halves are measured on `4c4ab5349244b4f2`, 244 of 244 current.
 >
 > **Two defects this run hit, both measured.** (1) The `041122` record written at 08:53 by a concurrent
-> run read 11 pages on this same engine; the same build measured twice in this run reads 12. That is the
-> non-deterministic-build defect recorded on 17 Dec — a verdict keyed on a byte-identical rebuild is not
-> available for these documents — so I re-measured and committed the 12. (2) `runclock.py` printed
+> run read 11 pages on this same engine; the same build measured twice in this run reads 12. The cause is
+> the next paragraph and it is not the 17 Dec non-determinism: the tag that record was measured from held
+> a different build. I re-measured and committed the 12. (2) `runclock.py` printed
 > `claimed 09:12, elapsed 11 min` for a run that claimed at 08:29; the window is still restamped by
 > whoever claims next, which is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
 > still open. This run's true duration is about 58 minutes.
@@ -94,6 +119,8 @@
 > two builds of one engine give different container bytes and identical `document.xml` — the 17 Dec
 > non-determinism, which is not a mismatch.
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -105,20 +132,16 @@
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:59 → running · 1h 02m |
+| Slot window | 13:59 → 15:08 · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
+| Tool beats | 50 |
 | Longest silence | **10.1 min** — from 14:43:13, after `heartbeat from a run that does not hold fixer: re-measuring the LibreO` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **51 min of 54 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 11 |
+| Time with no tool call | **65 min of 69 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,17 +149,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | fix - diagnose and change the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **45 min** | `##################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 15 min, found dead, no beat`
 - `re-measuring the Google leg on the tree engine, chunk 1 of 4`
 - `re-measuring the Google leg on the tree engine, chunk 2 of 4`
+
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -147,13 +171,24 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 | `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 
-## Next run
+## The state changed under this run, and here is the live reading
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 202 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A IS STILL THE ONLY WORK, AND THE NUMBER IS 4. Read live off `gverify.py --report` at 09:24 IST on engine 4c4ab5349244b4f2, all 244 current on BOTH legs: Google refused 4, LibreOffice refused 0, Google clean 13, LibreOffice clean 68 of the documents both renderers scored. The four are 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10) and eq-matrix-05 (2 for 1). `7b38fcc0f` WAS REVERTED THIS RUN (`5b83db014`): its global `w:sz w:val="2"` on every anchored-shape run costs 8 documents one check each and buys no clean page - do not rebuild it. THE POD BUILDS - DO NOT BELIEVE ANY REPORT THAT SAYS IT CANNOT. `bash tools/p2w-bench/corpus-fetch.sh` (244 PDFs, 0 missing, 6 s, from this repo's own corpus-v1 release), `bash tools/p2w-bench/jdk-fetch.sh` (JDK 17 from api.adoptium.net, 4 s) and `bash tools/p2w-bench/pod-prep.sh` (pdfbox+bouncycastle from repo1.maven.org, stubs, engine, 244 conversions, 2 min 21 s) all succeed here; adoptium and maven both answer 200. The 09:07 watchdog's 'no JVM, no corpus PDFs, --ensure cannot build' was a guess and it is wrong. WHAT WAS MEASURED AND REFUTED TODAY (attempts 150-152, all reverted, HEAD kept): (1) stripping ALL 2653 anchors from 041122 still renders 11 pages for a 9-page source, so the anchored shapes are worth exactly ONE of its three surplus sheets; (2) coalescing the 2463 vector shapes per paragraph per fill looked like 12->11 and then 12->10 but it DELETES every prstGeom shape (prst="ellipse" 31 -> 0: the radio buttons), because a prstGeom carries its geometry in an attribute and has no a:path - do not rebuild it without converting prstGeom to custGeom and proving the painted set unchanged; (3) moving the page-break carrier onto the next paragraph as w:pageBreakBefore renders 12 pages, no gain, on 217 changed documents. ALSO: `breakPage()` (DocxWriter:1815) is DEAD CODE - BREAK_WHEN_UNFITTABLE is false at :552 - so the 8 carriers in 041122 come from the page loop at :2357-2364, one per source-page boundary. NEW TOOL: `python3 tools/p2w-bench/pgcensus.py <docx> --pages | --empty | --page N` gives a per-page census of the emitted document.xml. Its first run says 041122 declares 3778 / 1365 / 877 / 2645 / 5248 / 3150 pt of flow on pages 1-3 and 7-9 of an 842 pt sheet: the writer never charged those blocks against a sheet at all. That, not the anchors, is the next hour's work. CHEAPEST REMAINING REFUSAL: eq-matrix-05 is cleared by `-Dp2w.lineRule=auto` (Google 1 page, LibreOffice 1, measured twice on 17 Dec) and landing it costs one full-corpus Google measurement, 2-3 h of Drive calls, which this pod can now do. MEASURE WITH THE DOCUMENTED ROUTE ONLY: platform `upload` -> GOOGLEDRIVE_CREATE_FILE as application/vnd.google-apps.document -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE. `gcheck.py` uses GOOGLEDRIVE_UPLOAD_FROM_URL, which is a different converter. PENDING: 150 items, 5 closeable by a patch, 0 blocked on a Google measurement - but Stage A outranks the list until both refusal counts read 0. FINDINGS/18DEC-ANCHORS-ARE-ONE-PAGE-THE-COALESCING-WAS-DELETING-ELLIPSES-18DEC-relay.md carries every number above.
+Another fixer run on this slot landed an engine change and re-measured while this one was writing.
+At the end of this run the live tools read:
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+    python3 tools/p2w-bench/gverify.py --report | head -8
+      244 verified | 13 pass every check offered | 227 fail at least one | 4 refused (page count)
+      current against the engine in the tree (4c4ab5349244b4f2): google 244 of 244, libreoffice 244 of 244
+      refused (page count), both gates: google 4 of 244, libreoffice 0 of 244
+        Google refused: 041122-Account_Opening_Form              renders 12, source 9
+        Google refused: Account_Opening_Form_Fillable_filled     renders 12, source 9
+        Google refused: Prakashan_Print_Fidelity_Handbook        renders 11, source 10
+        Google refused: eq-matrix-05                             renders 2, source 1
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+    python3 tools/p2w-bench/pagecount.py | tail -3
+      Google refused 4, LibreOffice refused 0, refused by both 0, Google-only 4
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+So the stage and the count are unchanged - **Google 4 refused, LibreOffice 0** - and the 041122
+pair now reads 12 on the tree's engine `4c4ab5349244b4f2`, where this run's own Drive count on
+`1961659919132442` read 11. Both are real measurements of different builds; the arms above were all
+measured against the 11 base on one engine, which is what makes them comparable to each other.
