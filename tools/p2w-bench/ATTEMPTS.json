@@ -2170,20 +2170,8 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 24,
+  "attempts": 25,
   "history": [
-   {
-    "at": "2026-12-13 12:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->",
-    "total": 30
-   },
    {
     "at": "2026-12-16 14:26",
     "changed": {
@@ -2320,6 +2308,18 @@
     "outcome": "reverted",
     "reason": "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page",
     "total": 244
+   },
+   {
+    "at": "2026-12-19 04:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (14",
+    "total": 1
    }
   ],
   "last": null,
@@ -2327,8 +2327,9 @@
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 244,
+  "last_total": 1,
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
@@ -2336,14 +2337,15 @@
    "reverted",
    "reverted"
   ],
-  "reason": "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed.",
+  "reason": "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size.",
   "reasons": [
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
    "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
    "ARM 2 (armC): the same 173 empty in-cell filler paragraphs, but each given a real run <w:r><w:rPr><w:sz w:val=2/><w:szCs w:val=2/></w:rPr><w:t xml:space=preserve> </w:t></w:r> instead of only a paragraph-mark rPr - the hypothesis being that Google ignores the paragraph mark and takes the smallest RUN on the line. Byte probe on the HEAD build, Drive -> Google Doc -> PDF export -> PyMuPDF count. GOOGLE 12 -> 12. INERT, and WORSE inside the last page: its content bottom moved 791.6 -> 822.4 pt (the run ADDED a line box, it did not shrink one). 173 tokens added. Proved wrong: a 1 pt run does not lower Google's minimum line box for an empty paragraph; the charge is a fixed floor that neither w:sz nor a run can move.",
    "ARM 3 (armD): the last page's declared pitch. 62 paragraphs on declared page 9 carry w:line=80 tw (4.0 pt) w:lineRule=exact - the form's tail labels and the footer digit - and the prior run measured that page as 2.0 pt over the sheet, so 5.6 pt of declared height (80 -> 72 tw on all 62) should have collapsed the empty 12th sheet. Byte probe on the HEAD build, Drive -> Google Doc -> PDF -> PyMuPDF. GOOGLE 12 -> 12 AND THE RENDER DID NOT MOVE AT ALL: g11's content bottom is 791.6 pt before and 791.6 pt after, all twelve sheet bottoms identical to the HEAD leg. Tokens unchanged 4476. Declared pages 9 -> 9, so LibreOffice cannot move either. Proved wrong: w:line in this range does not reach Google's page at all - Google lays 1.18 em regardless of the declared value, so no dose of the declared pitch on these paragraphs can move a Google page. That closes the shave-the-pitch family for this document with a measurement rather than an inference.",
    "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD.",
-   "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed."
+   "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed.",
+   "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size."
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",
