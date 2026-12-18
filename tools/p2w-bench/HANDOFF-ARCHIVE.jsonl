@@ -1626,3 +1626,9 @@
 {"_list": "notes", "_entry": {"at": "08:19", "text": "agent deployed: 00_page_count / A - ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 D"}}
 {"_list": "notes", "_entry": {"at": "09:43", "text": "attempt 152 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "09:54", "text": "attempt 153 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "11:54", "text": "attempt 8 on page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "googB-01", "class": "google-excess", "angle": "B", "question": "why the engine's predicted Google excess is 190 pt short: the uncharged anchorShape carrier", "expected": "08:22", "deployed": "07:29", "status": "running", "finding": "", "deployed_at": "2026-12-18T07:29"}}
+{"_list": "notes", "_entry": {"at": "11:55", "text": "agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / general-purpose - found the stacked-table writer defect in PdfToWord.rowTables and built the sameB"}}
+{"_list": "agents", "_entry": {"id": "00_pA-02", "class": "00_page_count", "angle": "A", "question": "ledger of every page-count arm tried and refuted, from ATTEMPTS.json and 17-18 Dec findings; returned 199 rows and 8 named untried arms", "expected": "08:04", "deployed": "08:19", "status": "running", "finding": "", "deployed_at": "2026-12-18T08:19"}}
+{"_list": "notes", "_entry": {"at": "12:05", "text": "attempt 10 on page-count:eq-matrix-05 -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "12:18", "text": "agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in"}}
