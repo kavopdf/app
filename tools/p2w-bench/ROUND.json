@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)",
-  "fixer_doing_since": 1797567049.94643,
+  "fixer_doing": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)",
+  "fixer_doing_since": 1797567053.8123672,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797567049.9464304,
+  "fixer_last_beat": 1797567053.8123677,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
