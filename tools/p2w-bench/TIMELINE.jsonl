@@ -28182,3 +28182,4 @@
 {"t": 1797567341.4483645, "ist": "09:45:41", "ev": "beat", "d": "p2w.py: scoring gst-invoice-3line-items (6 in this pass)"}
 {"t": 1797567345.2377996, "ist": "09:45:45", "ev": "beat", "d": "p2w.py: scoring gst-invoice-with-qr-code (8 in this pass)"}
 {"t": 1797567349.1351485, "ist": "09:45:49", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (10 in this pass)"}
+{"t": 1797567352.8088808, "ist": "09:45:52", "ev": "beat", "d": "p2w.py: scoring legal-lineno-table-04 (12 in this pass)"}
