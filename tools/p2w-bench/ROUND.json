@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797564284.2588413
   },
-  "fixer_doing": "corpus re-measure 84/243 on the landed pitch-in-line engine; regress gate refuses until all 243",
-  "fixer_doing_since": 1797566151.6952016,
+  "fixer_doing": "score-slice: slice 1 starting, 159 to go",
+  "fixer_doing_since": 1797566155.0443318,
   "fixer_engine_at_claim": "edb810976",
-  "fixer_last_beat": 1797566151.695202,
+  "fixer_last_beat": 1797566155.0443323,
   "fixer_started": 1797564284.2588413,
   "history": [
     {
