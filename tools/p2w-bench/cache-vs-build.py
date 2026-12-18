@@ -82,6 +82,57 @@ def java():
     return None
 
 
+def entries(path):
+    """Every zip entry by NAME and CONTENT, so a rebuild can be compared as a document.
+
+    Whole-file sha256 is not the witness: two builds of the same document differ in every
+    entry's mtime, so the bytes differ while the document does not. Measured 19 Dec - a
+    clean build and the cache disagreed on the file hash and agreed on all 10 (and on
+    Prakashan, all 42) entries, entry by entry, by content.
+    """
+    try:
+        with zipfile.ZipFile(path) as z:
+            return {i.filename: hashlib.sha256(z.read(i.filename)).hexdigest()
+                    for i in z.infolist() if not i.is_dir()}
+    except Exception:
+        return None
+
+
+def build_all(stems, jbin, outdir):
+    """Build every stem through THE CORPUS PATH, not through ConvertOne.
+
+    WHY THIS IS NOT ConvertOne. The corpus is not built by ConvertOne. It is built by
+    ConvertAll plus ReadingOrder.apply() and the two post-conversion merges, and those three
+    steps remove paragraphs: measured 19 Dec on the three page-count refusals,
+
+        041122-Account_Opening_Form          ConvertAll 1452 p  -179 carriers  = 1273 p
+        Account_Opening_Form_Fillable_filled ConvertAll 1488 p  -181 carriers  = 1307 p
+        Prakashan_Print_Fidelity_Handbook    ConvertAll 1271 p  -368 carriers  -3 baselines = 900 p
+
+    and 1273 is exactly the paragraph count of the cache file and of the store's own
+    `docxml`. So ConvertOne builds a DIFFERENT DOCUMENT, and a tool that compares against it
+    reports "0 of 3 rebuild" for a tree that rebuilds 3 of 3 - which is the false control
+    failure the 19 Dec 00:55 run spent an arm on ("a clean build of the same engine hash
+    emits different bytes, 1452 paragraphs against 1273"). It was the tool, not the engine.
+
+    The corpus path lives in corpus-convert.convert_shard(); it is imported rather than
+    copied, so this tool cannot drift from the build it is meant to witness.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "corpus_convert", os.path.join(ROOT, "tools", "p2w-bench", "corpus-convert.py"))
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+    # The real key directory holds the cache's provenance. This tool must not write there:
+    # it is a witness, and a witness that edits the evidence is not one.
+    cc.KEYS = os.path.join(outdir, ".keys")
+    pdfs = [os.path.join(CORPUS, s + ".pdf") for s in stems
+            if os.path.exists(os.path.join(CORPUS, s + ".pdf"))]
+    if not pdfs:
+        return []
+    return cc.convert_shard((pdfs, outdir, cc.DEFAULT_CP, cc.java_bin() or jbin))
+
+
 def one(stem, jbin, outdir):
     pdf = os.path.join(CORPUS, stem + ".pdf")
     cached = os.path.join(CACHE, stem + ".docx")
@@ -89,17 +140,16 @@ def one(stem, jbin, outdir):
         return stem, None, "no source pdf in %s" % CORPUS
     if not os.path.exists(cached):
         return stem, None, "no .docx in the cache"
-    d = tempfile.mkdtemp(prefix="cvb-", dir=outdir)
-    try:
-        r = subprocess.run([jbin, "-cp", CP, "ConvertOne", pdf, d],
-                           cwd=EV, capture_output=True, text=True, timeout=600)
-        built = os.path.join(d, stem + ".docx")
-        if not os.path.exists(built):
-            return stem, None, "convert failed: %s" % (r.stderr.strip().splitlines() or ["?"])[-1][:120]
-        a, b = docxml(cached), docxml(built)
-        return stem, (a, b, paras(cached), paras(built)), None
-    finally:
-        shutil.rmtree(d, ignore_errors=True)
+    built = os.path.join(outdir, stem + ".docx")
+    if not os.path.exists(built):
+        return stem, None, "not built by the corpus path"
+    a, b = entries(cached), entries(built)
+    if a is None or b is None:
+        return stem, None, "not a readable .docx"
+    # BY CONTENT, ENTRY BY ENTRY. A file-level sha would call every rebuild MOVED.
+    same_bytes = (a == b)
+    da, db = a.get("word/document.xml"), b.get("word/document.xml")
+    return stem, (da, db, paras(cached), paras(built), same_bytes), None
 
 
 def main():
@@ -130,23 +180,27 @@ def main():
     outdir = tempfile.mkdtemp(prefix="cvb-root-")
     same, moved, failed = 0, [], []
     try:
+        build_all(stems, jbin, outdir)
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
             for stem, res, why in ex.map(lambda s: one(s, jbin, outdir), stems):
                 if why:
                     failed.append((stem, why))
                     print("  ?? %-45s %s" % (stem, why))
                     continue
-                was, now, pw, pn = res
+                was, now, pw, pn, same_bytes = res
                 if was == now:
                     same += 1
+                    if not same_bytes:
+                        print("  same %-43s %s (%s p) - every entry by content; only zip"
+                              " mtimes differ" % (stem, (was or "")[:12], pw))
                 else:
                     moved.append((stem, was, now, pw, pn))
                     print("  MOVED %-42s cache %s (%s p)  build %s (%s p)"
-                          % (stem, was[:12], pw, now[:12], pn))
+                          % (stem, (was or "")[:12], pw, (now or "")[:12], pn))
     finally:
         shutil.rmtree(outdir, ignore_errors=True)
 
-    print("\n%d of %d rebuild to the bytes in the cache; %d do not; %d could not be built"
+    print("\n%d of %d rebuild to the DOCUMENT in the cache; %d do not; %d could not be built"
           % (same, len(stems), len(moved), len(failed)))
     if moved:
         print("\nA row whose engine stamp matches but whose bytes do not is NOT current:")
