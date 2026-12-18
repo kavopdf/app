@@ -30125,3 +30125,7 @@
 {"t": 1797630727.6052513, "ist": "03:22:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797630727.6333964, "ist": "03:22:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797630731.2149086, "ist": "03:22:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797633805.3835588, "ist": "04:13:25", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797633805.4233336, "ist": "04:13:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797633805.4438279, "ist": "04:13:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797633810.4951203, "ist": "04:13:30", "ev": "beat", "d": "relay 04:13: claimed, reading live numbers"}

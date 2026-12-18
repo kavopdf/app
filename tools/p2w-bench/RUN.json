@@ -1,16 +1,13 @@
 {
- "agents": [
-  "text-matrix size fix",
-  "row-inflation arm"
- ],
- "attempts": 6,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "03:22",
- "ended_ts": 1797630769.0526142,
+ "started_ts": 1797633803.4814093,
+ "started": "04:13",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "02:00",
- "started_ts": 1797625809.7313836
+ "needs_human": 0
 }
