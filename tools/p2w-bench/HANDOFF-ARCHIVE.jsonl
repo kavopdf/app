@@ -1590,3 +1590,4 @@
 {"_list": "agents", "_entry": {"id": "00_pexplore-02", "class": "00_page_count", "angle": "explore", "question": "which code path appends a shape-carrier paragraph after a page's last block, and what each proposed rule would touch", "expected": "08:10", "deployed": "08:25", "status": "landed", "finding": "FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md", "deployed_at": "2026-12-17T08:25", "landed_at": "2026-12-17T08:25"}}
 {"_list": "notes", "_entry": {"at": "14:27", "text": "attempt 121 on 00_page_count -> lead"}}
 {"_list": "notes", "_entry": {"at": "14:33", "text": "attempt 122 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "14:33", "text": "attempt 123 on 00_page_count -> reverted"}}

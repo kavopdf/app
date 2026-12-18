@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:55` agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / general-purpose - found the stacked-table writer defect in PdfToWord.rowTables and built the sameB
 - `12:05` attempt 10 on page-count:eq-matrix-05 -> reverted (0/244 moved)
 - `12:18` agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in
 - `12:18` attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:23` agent deployed: explore / B - synthesise the whole page-count history: 43 distinct approaches, what is proven 
 - `17:25` attempt 172 on 00_page_count -> reverted (0/4 moved)
 - `17:25` attempt 173 on 00_page_count -> reverted (0/4 moved)
+- `18:15` attempt 174 on 00_page_count -> kept (1/3 moved)
 
 ## Where the rest of the state lives
 

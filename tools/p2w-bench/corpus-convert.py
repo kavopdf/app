@@ -469,6 +469,7 @@ def convert_one(args):
         # was actually produced. Running it after the key would cache an unmerged .docx and the next
         # slice would skip a document that still has the defect.
         _merge_carriers(_docx)
+        _merge_baselines(_docx)
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
@@ -476,6 +477,42 @@ def convert_one(args):
         return (name, False, time.time() - t0, "timed out after 300 s")
     except Exception as e:
         return (name, False, time.time() - t0, "%s: %s" % (type(e).__name__, e))
+
+
+def _merge_baselines(docx):
+    """Fold same-baseline paragraph fragments. Returns the merges taken.
+
+    THE CONSTRUCT. The writer reconstructs a page as one paragraph per fragment and gives each
+    a COLLAPSED line box - `w:spacing w:line="13" w:lineRule="exact"`, 0.65 pt - because the
+    vertical geometry is carried by `w:before`. LibreOffice and Word honour `exact`. Google Docs
+    does not: it lays every paragraph at its own box, ~1.28 x the run size, 13.44 pt on a 10.5 pt
+    run. A page the PDF drew as four baselines and the writer emitted as 22 fragments therefore
+    costs Google 22 line boxes.
+
+    MEASURED 18 DEC 2026 on `eq-matrix-05`, one Drive round trip per variant, documented route:
+    HEAD 2 pages -> merged 1 page, identical 560 characters and 36 `wp:anchor` drawings either
+    side. That is one of the four Stage A Google refusals, cleared.
+
+    CALLED FROM EVERY CONVERSION PATH, for the reason `_merge_carriers` gives above: a post-pass
+    wired into one path and not the others runs zero times on the corpus.
+    """
+    try:
+        _mbp = globals().get("_MBP")
+        if _mbp is None:
+            import importlib.util as _ilu
+            _sp = _ilu.spec_from_file_location(
+                "merge_baseline_paragraphs", os.path.join(HERE, "merge-baseline-paragraphs.py"))
+            _mbp = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_mbp)
+            globals()["_MBP"] = _mbp
+        return _mbp.merge_docx(docx)
+    except Exception as _e:
+        # A document that cannot be merged is still a document - and the exception reaches stderr,
+        # because a silent catch hides a merge that never ran (see _merge_carriers).
+        import sys as _sys
+        _sys.stderr.write("baseline merge failed on %s: %s: %s\n"
+                          % (os.path.basename(docx), type(_e).__name__, _e))
+        return 0
 
 
 def _merge_carriers(docx):
@@ -773,6 +810,7 @@ def convert_shard(args):
             # skips a document that still has the defect.
             if os.path.exists(docx):
                 _merge_carriers(docx)
+                _merge_baselines(docx)
             good = _docx_ok(docx)
             if good:
                 write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
@@ -963,6 +1001,7 @@ def verify_sample(n=3, quiet=False):
         # the pipeline - it is checking the compiler.
         if os.path.exists(fresh):
             _merge_carriers(fresh)
+            _merge_baselines(fresh)
         cached = os.path.join(CACHE, pdf[:-4] + ".docx")
         if not os.path.exists(fresh):
             return None
