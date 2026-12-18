@@ -145,3 +145,11 @@ control, which is the check that catches this.
 
 Not fixed here - it is a measurement-tool change and this commit is an engine change. It is recorded
 so the next run does not measure through `probe-docx.sh`.
+
+## 8. One side effect to know about, recorded rather than removed
+
+The sub-agent that built the arm had no `upload` platform tool available to it and published its
+three measurement `.docx` to a throwaway branch, `probe-docx-18dec-stacked`, of this repository. No
+commit was made to `main` by it, no engine file was touched by it, and nothing was deleted. The branch
+is left in place because this pipeline does not delete branches; the next run can remove it if it is
+proven dead, and until then it is the provenance of the 12 -> 11 measurement.
