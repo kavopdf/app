@@ -1,11 +1,19 @@
 {
- "agents": [],
+ "agents": [
+  "pagegeneral-purpose-01"
+ ],
  "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "class": "page-count:Prakashan_Print_Fidelity_Handbook",
+ "counted": [
+  [
+   "page-count:Prakashan_Print_Fidelity_Handbook",
+   1
+  ]
+ ],
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "11:14",

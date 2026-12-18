@@ -1,5 +1,3 @@
-| 15 Dec 04:20 | fixer | slot FORCED released - no reason given |
-| 15 Dec 04:20 | fixer | slot claimed - fixer running |
 | 15 Dec 04:46 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
 | 15 Dec 04:47 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
 | 15 Dec 03:54 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 18 Dec 09:54 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 10:01 | fixer | slot claimed - fixer running |
 | 18 Dec 11:44 | fixer | slot claimed - fixer running |
+| 18 Dec 11:54 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> kept (1/244 moved) |

@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 152,
+  "attempts": 162,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 23:23",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "measured dose for itr-computation-with-slab-table: emitted bytes shaved from the largest top-level w:before first, published as a release asset and rendered through Drive - 200 tw 2 pages, 400 tw 2 pa",
-    "total": null
-   },
    {
     "at": "2026-12-17 23:33",
     "changed": {
@@ -243,10 +231,67 @@
     "outcome": "reverted",
     "reason": "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill a",
     "total": null
+   },
+   {
+    "at": "2026-12-18 09:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the hairline reserve tier - Google refusals 5 -> 4, itr 2 pages -> 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 4",
+    "total": null
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:17",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:23",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-18 10:23",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "2026-12-17 20:50",
-  "last_attempt": "2026-12-18T00:17Z",
+  "last_attempt": "2026-12-18T04:53Z",
   "last_engine": "edb810976",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -373,12 +418,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill and outline, page-space subpaths) plus the pageBreakBefore pass, engine rebuilt and corpus rebuilt: 041122 renders 12 pages, source 9. The same two transforms applied to the same bytes by hand, but with prstGeom shapes DROPPED instead of carried, render 10 pages - and that 10 is not a fix: prstGeom shapes carry geometry in an attribute and have no a:path, so the merge deleted all 31 ellipses on the form (HEAD prst=ellipse 31 -> coalesced 0), which are its radio buttons and round bullets. Two pages came back because painted content went away. The engine implementation had the same defect (ellipse=0 in the emitted docx) and gained nothing, so it was reverted, not repaired. What would overturn this: a merge that converts prstGeom (rect = four points, ellipse = four bezier segments) into custGeom paths and proves the painted set unchanged before any page count is read.",
+  "reason": "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -500,7 +546,8 @@
    "ATTEMPT 149 (18DEC fixer): THE AUTO REWRITE SWITCHED OFF, to test whether the construct itself costs the sheets. Change: the single assignment ctx.autoPage = true at DocxWriter.java:2607 is gated behind -Dp2w.noauto, so the build writes HEAD's exact layout everywhere and never enters the auto construct. MEASURED: all four convert at their SOURCE page count in LibreOffice (9/9/10/1), so the LO leg is untouched and this is a Google-only question. GOOGLE, four Drive round trips on the built docx: 041122 12 -> 19, Fillable 12 -> 19, Prakashan 12 -> 19, eq-matrix-05 2 -> 2. EVERY MULTI-SHEET FORM LOST SEVEN SHEETS. WHAT THIS PROVES, with 147 and 148 beside it: the auto rewrite is LOAD-BEARING - HEAD 12, rewrite off 19 - and the charge is not a lever in either direction (147 up 14, 148 down 14). The four configurations measured today on the same four documents are HEAD 12/12/12/2, charge raised 14/14/19/2, charge lowered 14/14/19/2, rewrite off 19/19/19/2. HEAD IS THE BEST OF THE FOUR, so the next run must not tune the charge and must not remove the rewrite; the remaining gain can only come from laying FEWER or SHORTER line boxes on the page (eq-matrix-05 page 1 carries 78 line bottoms where the 841.89 pt sheet holds 62 at its own 13.4 pt median gap). REVERTED, engine restored to HEAD.",
    "THREE ARMS MEASURED ON THE RENDERER THAT DECIDES, ALL REFUTED; HEAD kept. (1) VECTOR-SHAPE COALESCING: 041122-Account_Opening_Form carries 2463 anchored vector shapes (2463 wp:anchor, 31 of them prstGeom ellipses). Grouping them per paragraph per fill colour into one page-sized shape looked like a 12->11 page win, and it is not one: the prototype that produced 11 had DELETED all 31 ellipses (prstGeom shapes have no a:path, so their geometry was not carried into the merged shape) - the gain was 31 painted shapes removed, not flow recovered. The engine implementation as built did the same thing (ellipse=0 in the emitted docx) and still rendered 12 pages, so it was reverted rather than repaired. (2) PAGE-BREAK CARRIER -> w:pageBreakBefore ON THE NEXT PARAGRAPH: the writer's break carrier (a 1-twip paragraph holding w:br w:type=page, DocxWriter:1819 and :2433) rewritten to pageBreakBefore, all 8 breaks preserved, 041122 renders 12 pages - the same as HEAD. No gain on this document. (3) BOTH TOGETHER: 10 pages with the ellipse-deleting prototype (content loss, not a fix); 12 pages with the corrected one. HEAD is the best of the four configurations measured. Also measured and recorded: stripping ALL 2653 anchors from 041122 still renders 11 pages, so at most one of its three surplus pages is anchored-shape flow - the other two are text layout (an empty page 10 and pages 3/5/6 ending at 396/266/216 of 842 pt).",
    "PAGE-BREAK CARRIER -> w:pageBreakBefore ON THE NEXT PARAGRAPH, BUILT IN THE WRITER AND MEASURED: no gain. The page loop's carrier (:2357-2364, the live one; breakPage :1815 is dead code under BREAK_WHEN_UNFITTABLE=false at :552) was rewritten by pageBreakBeforePass() into w:pageBreakBefore on the first paragraph of the page it starts, all 8 breaks preserved, the last carrier kept because its next sibling is a table. Engine rebuilt, corpus rebuilt (244/244), 041122-Account_Opening_Form rendered through the documented Drive route: 12 pages, source 9 - identical to HEAD. Fillable and Prakashan also unchanged at 12. The pass is correct and every renderer honours the construct, but it buys nothing on the documents that are refused and it changes 217 documents' bytes, so it was reverted rather than landed on an unmeasured corpus. Same treatment measured directly on the .docx (no engine change): 12 pages. What would overturn this: a document where a carrier paragraph is the surplus sheet itself (a carrier followed by a carrier), which the pass deliberately keeps.",
-   "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill and outline, page-space subpaths) plus the pageBreakBefore pass, engine rebuilt and corpus rebuilt: 041122 renders 12 pages, source 9. The same two transforms applied to the same bytes by hand, but with prstGeom shapes DROPPED instead of carried, render 10 pages - and that 10 is not a fix: prstGeom shapes carry geometry in an attribute and have no a:path, so the merge deleted all 31 ellipses on the form (HEAD prst=ellipse 31 -> coalesced 0), which are its radio buttons and round bullets. Two pages came back because painted content went away. The engine implementation had the same defect (ellipse=0 in the emitted docx) and gained nothing, so it was reverted, not repaired. What would overturn this: a merge that converts prstGeom (rect = four points, ellipse = four bezier segments) into custGeom paths and proves the painted set unchanged before any page count is read."
+   "BOTH ARMS TOGETHER, BUILT AND MEASURED: 12 pages. Vector-shape coalescing as implemented in merge-anchor-carriers.coalesce_shapes() (2463 -> 60 anchored vector shapes, grouped per paragraph per fill and outline, page-space subpaths) plus the pageBreakBefore pass, engine rebuilt and corpus rebuilt: 041122 renders 12 pages, source 9. The same two transforms applied to the same bytes by hand, but with prstGeom shapes DROPPED instead of carried, render 10 pages - and that 10 is not a fix: prstGeom shapes carry geometry in an attribute and have no a:path, so the merge deleted all 31 ellipses on the form (HEAD prst=ellipse 31 -> coalesced 0), which are its radio buttons and round bullets. Two pages came back because painted content went away. The engine implementation had the same defect (ellipse=0 in the emitted docx) and gained nothing, so it was reverted, not repaired. What would overturn this: a merge that converts prstGeom (rect = four points, ellipse = four bezier segments) into custGeom paths and proves the painted set unchanged before any page count is read.",
+   "pitch-in-line landed as default: Google eq-matrix-05 2->1 CLEARED, Prakashan 12->11, refusals 4->3 - refuted on the full-corpus pixel leg, 7 documents displaced (410_form_xobject_reused 0.00->62.44, 417_rotate180_and_mirrored 5.50->66.79, script-bengali-02 2.84->63.71, script-malayalam-06 5.29->57.95, checkbox-blank-05 0.00->54.07, 20_numbered_list 0.02->52.88, 412_page_labels_roman 0.00->52.76). 0.2*before baseline lift is structural. Reverted."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -3362,6 +3409,14 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "18 Dec 11:53",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": null,
@@ -3371,6 +3426,7 @@
    "lead",
    "reverted"
   ],
+  "pending_moved": 1,
   "reason": "PINFITS stale read: pageFits(:5641) skips a pinned paragraph but p.pinned is set by pinShortParas, whose only call site (:3056) is inside pageBody, AFTER pageFits(:2059) - so the skip never skipped and ctx.spendGaps was decided on the unpinned page. Arm: call pinShortParas(page) before pageFits. Measured against a clean --force HEAD build: 2 of 244 bodies change (Prakashan +5670, table-inside-two-column-page +4569). Google: Prakashan 13 -> 13 (source 10), table-inside 1 -> 1, with a HEAD control rendered in the same batch. LibreOffice: 10 -> 10 and 1 -> 1. INERT on page count, not landed. PATCHES/14DEC-PINFITS-READS-THE-PIN-BEFORE-IT-IS-SET-MEASURED-INERT.patch",
   "reasons": [
    "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47.",
