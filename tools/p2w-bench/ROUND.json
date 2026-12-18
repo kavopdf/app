@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797615698.8649228
   },
-  "fixer_doing": "Google measurement of the same-baseline grouping arm on the three refusals",
-  "fixer_doing_since": 1797616232.9921932,
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797616232.9921937,
-  "fixer_started": 1797616809.659015,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
