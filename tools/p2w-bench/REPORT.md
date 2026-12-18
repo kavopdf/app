@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-18 06:55
+# Fixer report - 2026-12-18 07:58
 
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 06:55 → 07:33 IST · 37 min**
+**18 Dec 2026 · slot 07:58 → running IST · 21 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (58 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (254 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 45 row(s) that are not this tree's document vs 199 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (255 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,13 +42,28 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:17 | **reverted** | 0/4 | ATTEMPT 144 (18DEC fixer): THE HAIRLINE UNDER lineRule=auto - change ONLY the rule, keep w:line the hairline and w:before where it was, so Google (floor 0.069 em) charges a hairline instead of the ful |
-| 07:19 | **reverted** | 0/4 | ATTEMPT 145 (18DEC fixer): THE AUTO BOX GATED ON ITS OWN REMAINDER - write w:line=240 lineRule=auto ONLY where before+line >= 1.15 em, so the remainder never floors and the advance is before+natural i |
-| 07:31 | **reverted** | 0/4 | ATTEMPT 146 (18DEC fixer): THE UNCHARGED ANCHOR CARRIER - anchorShape (DocxWriter.java:8486) emits one one-twip carrier paragraph per anchored shape (35 on eq-matrix-05 page 1) and adds nothing to ctx |
+| 08:17 | **reverted** | 0/244 | ATTEMPT 147 (18DEC fixer): THE ANCHORED TEXT-BOX WRAPPER IS CHARGED A LINE BOX AT THE SIZE OF THE TEXT IT CARRIES. anchorShape (DocxWriter.java:8486) emits one wrapper paragraph per anchored box with |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The four Google page-count refusals were not cleared because the only construct the engine has
+> for a page it believes is over budget makes the page TALLER, not shorter.
+>
+> Attempt 147 charged the 35 anchored text-box wrapper paragraphs of eq-matrix-05 at the size of the
+> text they carry (243 tw each at 10.5 pt) instead of charging them nothing, which is what the engine
+> did. The charge is correct: Google's own export of the same bytes lays 1063 pt of text where the
+> model billed 650 pt. But raising the charge pushes the page into the auto construct, and the engine
+> prints its own verdict on that construct: AUTOPAGE exact=16778 google=20649 auto=26760. Auto is
+> 6,000-9,000 twips ABOVE what Google lays, not below it. So the rewrite inflates the sheet it was
+> meant to compress: 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2.
+>
+> That is the mechanism behind the 182-document cost of the autoBox arm, and it is why the
+> 17DEC-THE-UNCHARGED-TAIL three-change plan cannot work as written: change 1 raises the charge and
+> changes 2 and 3 make more pages take the construct that raises them.
+>
+> The class needs a construct that lays FEWER or SHORTER line boxes in Google, not a different charge.
+> eq-matrix-05 page 1 draws 40 line bottoms at a 13.4 pt median gap on an 841.89 pt sheet and Google
+> lays each as its own box, so the page carries 78 lines where the sheet holds 62.
 
 ## The txt
 
@@ -63,21 +78,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `eq-mA-01` | which element adds the second Google sheet: the hair | 07:29 | 07:30 | 1 min |
-| `googB-01` | why the engine's predicted Google excess is 190 pt s | 07:29 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:55 → 07:33 · 37 min |
+| Slot window | 07:58 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
-| Longest silence | **10.5 min** — from 06:56:29, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 37 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **10.9 min** — from 07:58:41, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **18 min of 19 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,11 +97,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| build - compiling the engine | **3 min** | `##` |
-| fix - diagnose and change the engine | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **7 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

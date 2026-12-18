@@ -1,29 +1,18 @@
-Both arms were built, converted over all 244 documents, measured against a HEAD control built by the
-same harness, and reverted. Neither changed a single page count.
+The four Google page-count refusals were not cleared because the only construct the engine has
+for a page it believes is over budget makes the page TALLER, not shorter.
 
-**Arm 1, the crossing-gap clamp, is refuted by the page's own structure.** The idea was that the block
-which crosses a flow page's sheet is its last one and it crosses by the page's own Google debt, so
-clamping that one `w:before` pays the page back. The engine's own debug lines say otherwise. On
-`300_prescription_rx` the page's debt is 1917 tw and its last top-level `w:before` is 168 tw - the
-clamp can pay 8.8 % of it. On `itr-computation-with-slab-table` it is 165 against 803; on
-`330_cad_drawing_sheet`, 0 against 201. The claim the arm rests on is false on every one-page refusal
-in the corpus, and a clamp that pays only part of a debt changes bytes on a page that still has to be
-rewritten anyway. Priced before it is taken, it changes 17 of 244 documents, moves 0 LibreOffice page
-counts, and clears 0 of 9 Google refusals.
+Attempt 147 charged the 35 anchored text-box wrapper paragraphs of eq-matrix-05 at the size of the
+text they carry (243 tw each at 10.5 pt) instead of charging them nothing, which is what the engine
+did. The charge is correct: Google's own export of the same bytes lays 1063 pt of text where the
+model billed 650 pt. But raising the charge pushes the page into the auto construct, and the engine
+prints its own verdict on that construct: AUTOPAGE exact=16778 google=20649 auto=26760. Auto is
+6,000-9,000 twips ABOVE what Google lays, not below it. So the rewrite inflates the sheet it was
+meant to compress: 041122 12 -> 14, Fillable 12 -> 14, Prakashan 12 -> 19, eq-matrix-05 2 -> 2.
 
-**Arm 2 is refuted by the engine's own arithmetic, in one line.** `300_prescription_rx` prints
-`AUTOPAGE auto=16664` with the one-line reserve subtracted from the rewrite's budget and `auto=16664`
-without it - identical to the twip. `pageBody()` in the auto construct does not shorten its lines
-against `ctx.budgetTw`; the rewritten page's height is its own geometry. No target handed to that call
-can move it, so the arm cannot exist in the form the earlier finding suggested.
+That is the mechanism behind the 182-document cost of the autoBox arm, and it is why the
+17DEC-THE-UNCHARGED-TAIL three-change plan cannot work as written: change 1 raises the charge and
+changes 2 and 3 make more pages take the construct that raises them.
 
-**What the two refutations leave is a number, and it is the next arm.** Google's own export of the
-tree's `300_prescription_rx` renders 2 pages with page 1's text ending at 801.43 pt of 842.00 and a
-two-line footer on page 2, while the model calls the finished page 16400 tw = 820.00 pt against an
-841.80 pt budget. The auto construct runs `ctx.googleExtraTw = 0` before `AUTOPAGE-FINAL` is printed,
-so the rewritten page is judged by a model that has stopped counting the very excess it was rewritten
-for. That is why a page can read 436 tw of slack and still spill: the payer must be re-charged from
-the string that is actually written, not from the model that wrote it.
-
-That is consistent with what the run before this one concluded from the other side - that the surplus
-is a reader term the writer does not declare. This run adds where the writer stops counting it.
+The class needs a construct that lays FEWER or SHORTER line boxes in Google, not a different charge.
+eq-matrix-05 page 1 draws 40 line bottoms at a 13.4 pt median gap on an 841.89 pt sheet and Google
+lays each as its own box, so the page carries 78 lines where the sheet holds 62.
