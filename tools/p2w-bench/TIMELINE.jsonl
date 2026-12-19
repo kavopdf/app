@@ -30551,3 +30551,4 @@
 {"t": 1797646979.0874693, "ist": "07:52:59", "ev": "beat", "d": "score-slice: slice 1 starting, 64 to go"}
 {"t": 1797646990.222356, "ist": "07:53:10", "ev": "beat", "d": "p2w.py: scoring itr-computation-with-slab-ta (2 in this pass)"}
 {"t": 1797646999.7817318, "ist": "07:53:19", "ev": "beat", "d": "p2w.py: scoring legal-lineno-table-04 (4 in this pass)"}
+{"t": 1797647009.3424988, "ist": "07:53:29", "ev": "beat", "d": "p2w.py: scoring marksheet-subject-left-marks (6 in this pass)"}
