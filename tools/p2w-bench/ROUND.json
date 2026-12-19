@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797644842.1633375
   },
-  "fixer_doing": "score-slice: slice 1 starting, 28 to go",
-  "fixer_doing_since": 1797647264.867783,
+  "fixer_doing": "p2w.py: scoring table-with-rotated-header (2 in this pass)",
+  "fixer_doing_since": 1797647275.750536,
   "fixer_engine_at_claim": "5b83db014",
-  "fixer_last_beat": 1797647264.8677838,
+  "fixer_last_beat": 1797647275.7505364,
   "fixer_started": 1797644842.1633375,
   "history": [
     {

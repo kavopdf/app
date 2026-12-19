@@ -30568,3 +30568,4 @@
 {"t": 1797647149.43301, "ist": "07:55:49", "ev": "beat", "d": "p2w.py: scoring table-inside-two-column-page (10 in this pass)"}
 {"t": 1797647158.9810047, "ist": "07:55:58", "ev": "beat", "d": "p2w.py: scoring table-with-merged-cells (12 in this pass)"}
 {"t": 1797647264.8675337, "ist": "07:57:44", "ev": "beat", "d": "score-slice: slice 1 starting, 28 to go"}
+{"t": 1797647275.7504768, "ist": "07:57:55", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (2 in this pass)"}
