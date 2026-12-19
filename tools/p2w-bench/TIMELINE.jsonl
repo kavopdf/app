@@ -32023,3 +32023,5 @@
 {"t": 1797701323.8197727, "ist": "22:58:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797701327.7665515, "ist": "22:58:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797701342.0401096, "ist": "22:59:02", "ev": "beat", "d": "refusals 0/0 confirmed, Stage B pending list"}
+{"t": 1797701345.1121497, "ist": "22:59:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701415.2303054, "ist": "23:00:15", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
