@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 03:02 → running IST · 11 min**
+**20 Dec 2026 · slot 03:02 → running IST · 12 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,6 +39,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 03:11 | **reverted** | None/None | eight arms on live Google Docs renders of table-with-no-header-row (control reproduced the store exactly: 46/47, 18_displacement, med_dy 11.1, worst 371.7, n_out 196). Row pitch measured from the expo |
+| 03:14 | **reverted** | None/None | ninth arm: w:pBdr bottom on all 208 cell paragraphs with tblBorders nil reaches the source's 18.40 pt row pitch in Google (med_dy 11.1->3.9) and proves the 0.75 pt charge is specifically w:tblBorders |
 
 ## Why nothing moved, in this run's own words
 
@@ -81,51 +82,14 @@
 > next arm is named and cheap: the charge is for `w:tblBorders` membership, so the rule has to move
 > somewhere Google does not charge for - a paragraph bottom border (`w:pBdr`) or an anchored line - or
 > the row height has to be carried by `w:after` instead of `w:trHeight`. Each is one render to refute.
-
-### The run before this one said
-
 >
->
-> Row 1 was worked with five arms, each measured on both renderers, and nothing was landed. What this
-> run established is the exact size of one number the pipeline has been asserting.
->
-> The defect is in the emitted bytes and it is arithmetic. The footer paragraph of
-> `mutual-fund-statement` is written `w:before="2452" w:line="240" w:lineRule="auto"`; the engine at
-> `e46dc8b21^` drew the same footer at `w:before="5677" w:line="9" w:lineRule="exact"`. The 3225-twip
-> difference (161.25 pt) is the `cellGrowTw` the page is charged for the height Google adds inside table
-> cells, and the footer's gap pays all of it. Google's own export of that page grows the body about
-> **26 pt** - the first table line moves 492.4 -> 518.6 pt - so the footer lands at **678.3 pt** where
-> the source drew it at **811.4 pt**: 133 pt high, in Google and in LibreOffice both. That is the whole
-> of `18_displacement` on this document.
->
-> Four arms were refuted on the first leg they could be measured on. `-Dp2w.keepauto=0` produces a
-> `.docx` byte-identical to HEAD's, every zip entry - it is not this document's lever.
-> `-Dp2w.autoEm=1.05` reads 1.26 against 1.10's 0.31. Restoring the footer's gap to 5677 tw is
-> **3 Google pages** for a 2-page source: the page genuinely needs a shave, because Google's body is
-> 26 pt taller and the footer's own two lines then cross the sheet - so the shave is right and only its
-> size is wrong. Narrowing it to `min(cellGrowTw, cellGrowPinnedTw)` makes the LibreOffice leg worse
-> (19.50 -> 24.23), so the pinned share is not the smaller number on this page.
->
-> One arm is a real candidate and is not landed: `-Dp2w.autoEm=1.10` takes this document's LibreOffice
-> share5 **19.50 -> 0.31** with the signature `clean/none` and holds Google at 2 pages of 2. It changes
-> the emitted box on every rewritten page, and this run could not re-measure Google's page count across
-> the corpus to prove that no document becomes refused. Landing it on that gap is exactly the trade
-> Stage A exists to forbid, so it waits for a run that can afford the page-count pass.
->
-> A second agent fitted the same charge against `displacement.med_dy` for all 244 records:
-> `k = 0.0180 em/line` (CI 0.0100-0.0220), MAE **28.63 pt**, against **578.60 pt** at the 1.18 em the
-> engine asserts - 20x. This document's own out-runs read 0.0189 em/line against the 0.1906 em/line the
-> charge implies. And `med_dy` does not grow with page depth (r = -0.123), which is the opposite sign
-> to what any per-line charge predicts: a per-line constant is a scale estimate, not a predictor, and
-> the next run should not land one as if it were.
->
-> A correction this run had to make to itself: the first three Google arms all read 4 pages, and the
-> reason was not the arms. `git checkout HEAD -- DocxWriter.java` restores the source and does **not**
-> rebuild, so they measured the previous engine. Every number above was re-taken after
-> `build-engine.sh`, and the arms whose measurement was made on a stale binary were discarded rather
-> than reported.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+> A ninth arm, run after the finding was first written, moved the rule off the table: `tblBorders`
+> `nil` plus a `w:pBdr` bottom border on all 208 cell paragraphs reaches the source's 18.40 pt pitch
+> and takes `med_dy` to 3.9. That proves the charge is specifically `w:tblBorders` membership - and
+> refutes the arm on geometry, not on the check: 148 segments totalling 7 598 pt against the source's
+> 29 full-width strokes totalling 14 797 pt, a median segment of 59 pt against 510. The rule stops
+> being a rule. So the row-height half of the defect now has a measured lever, and the rule half does
+> not, which is a better place for the next run than where this one started.
 
 ## The txt
 
@@ -146,12 +110,12 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:02 → running · 11 min |
+| Slot window | 03:02 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 14 |
+| Tool beats | 15 |
 | Longest silence | **6.8 min** — from 03:03:48, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **6 min of 10 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **6 min of 12 = 56%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,7 +123,7 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
