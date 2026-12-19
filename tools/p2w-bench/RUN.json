@@ -3,8 +3,8 @@
   "Bisect eq-fraction-03",
   "Cluster the regression rows"
  ],
- "attempts": 2,
- "class": "",
+ "attempts": 3,
+ "class": "regression:eq-fraction-03",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

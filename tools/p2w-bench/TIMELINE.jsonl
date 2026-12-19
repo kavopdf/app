@@ -31514,3 +31514,9 @@
 {"t": 1797681236.6015515, "ist": "17:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797681240.6842356, "ist": "17:24:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797681244.9217393, "ist": "17:24:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797681257.1291523, "ist": "17:24:17", "ev": "attempt", "d": "regression:eq-fraction-03 -> reverted"}
+{"t": 1797681257.1550577, "ist": "17:24:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797681257.1761427, "ist": "17:24:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797681261.3378668, "ist": "17:24:21", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797681262.82209, "ist": "17:24:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797681294.993059, "ist": "17:24:54", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
