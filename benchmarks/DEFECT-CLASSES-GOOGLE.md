@@ -15,7 +15,7 @@ Every other class table comes from `RANKING.csv`, a soffice render — a rendere
 
 `round.py --close-round` reads this file. A round cannot close while a row here says OPEN.
 
-Last regenerated: 2026-12-19 09:44 IST
+Last regenerated: 2026-12-19 11:51 IST
 
 ## Classes, ranked by gap (Google fails − LibreOffice fails)
 
@@ -23,21 +23,21 @@ Last regenerated: 2026-12-19 09:44 IST
 |---|---|---:|---|---:|---:|---:|
 | `18_displacement` | 18_displacement | 214 | OPEN | 70 | 144 | 214 |
 | `04_chars_missing` | 04_chars_missing | 58 | OPEN | 52 | 6 | 58 |
-| `23_line_pitch` | 23_line_pitch | 61 | OPEN | 46 | 15 | 61 |
+| `23_line_pitch` | 23_line_pitch | 59 | OPEN | 44 | 15 | 59 |
 | `45_char_accuracy` | 45_char_accuracy | 42 | OPEN | 40 | 2 | 42 |
-| `17_matched_runs` | 17_matched_runs | 49 | OPEN | 34 | 15 | 49 |
+| `17_matched_runs` | 17_matched_runs | 50 | OPEN | 35 | 15 | 50 |
 | `13_text_colours` | 13_text_colours | 41 | OPEN | 32 | 9 | 41 |
 | `59_shape_anchor` | 59_shape_anchor | 76 | OPEN | 29 | 47 | 76 |
+| `60_text_column_right_edge` | 60_text_column_right_edge | 54 | OPEN | 21 | 33 | 54 |
 | `44_header_footer` | 44_header_footer | 28 | OPEN | 19 | 9 | 28 |
-| `60_text_column_right_edge` | 60_text_column_right_edge | 51 | OPEN | 18 | 33 | 51 |
-| `25_invisible_text` | 25_invisible_text | 14 | OPEN | 10 | 4 | 14 |
+| `25_invisible_text` | 25_invisible_text | 15 | OPEN | 11 | 4 | 15 |
+| `43_within_10pt_x` | 43_within_10pt_x | 29 | OPEN | 7 | 22 | 29 |
+| `47_margins` | 47_margins | 43 | OPEN | 6 | 37 | 43 |
 | `10_font_sizes` | 10_font_sizes | 8 | OPEN | 6 | 2 | 8 |
 | `00_page_count` | 00_page_count | 3 | OPEN | 3 | 0 | 3 |
-| `47_margins` | 47_margins | 39 | OPEN | 2 | 37 | 39 |
 | `05_chars_extra` | 05_chars_extra | 17 | OPEN | 2 | 15 | 17 |
 | `38_list_markers` | 38_list_markers | 4 | OPEN | 2 | 2 | 4 |
 | `51_field_values` | 51_field_values | 2 | OPEN | 2 | 0 | 2 |
-| `43_within_10pt_x` | 43_within_10pt_x | 23 | OPEN | 1 | 22 | 23 |
 | `34c_span_weight_match` | 34c_span_weight_match | 7 | OPEN | 1 | 6 | 7 |
 | `46_text_crossing_rule` | 46_text_crossing_rule | 2 | OPEN | 1 | 1 | 2 |
 | `31_pages_lost_their_text` | 31_pages_lost_their_text | 1 | OPEN | 1 | 0 | 1 |

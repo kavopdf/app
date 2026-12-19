@@ -198,3 +198,4 @@
 | 19 Dec 11:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:32 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:32 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 19 Dec 11:51 | classifier | slot claimed - classifier running |
