@@ -5191,15 +5191,39 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:mutual-fund-statement": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-19 20:25",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-20 02:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only",
+    "total": 42
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-19T14:55Z",
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only shave LO 24.23; autoEm=1.10 LO 19.50->0.31 with Google 2 pages held but not corpus-verified. See FINDINGS/ROW1-MUTUAL-FUND-THE-FOOTER-PAYS-161-PT-OF-GROWTH-GOOGLE-DOES-NOT-CHARGE-20DEC-agent.md",
+  "reasons": [
+   "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only shave LO 24.23; autoEm=1.10 LO 19.50->0.31 with Google 2 pages held but not corpus-verified. See FINDINGS/ROW1-MUTUAL-FUND-THE-FOOTER-PAYS-161-PT-OF-GROWTH-GOOGLE-DOES-NOT-CHARGE-20DEC-agent.md"
+  ],
   "state": "open"
  },
  "regression:newspaper-2col-fullwidth-headline": {

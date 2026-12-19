@@ -1,18 +1,13 @@
 {
- "agents": [
-  "Row-1 compounding-rung census",
-  "Pipeline state reconciliation"
- ],
- "attempts": 0,
- "class": "regression:59_landscape_mixed_portrait",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "03:00",
- "ended_ts": 1797711287.653566,
- "kept": 1,
- "minutes": 106,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
- "note": "relay run 01:14-03:00 IST: stage.py fix landed (c17af03a0); row 1 attempt 7 measured, not landed, reverted",
  "obstacles_cleared": 0,
- "started": "01:14",
- "started_ts": 1797709476.0
+ "started": "02:18",
+ "started_ts": 1797713326.2636485
 }

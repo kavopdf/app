@@ -32147,3 +32147,15 @@
 {"t": 1797713224.817243, "ist": "02:17:04", "ev": "release", "d": "fixer released"}
 {"t": 1797713224.8376245, "ist": "02:17:04", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797713224.8585808, "ist": "02:17:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713386.955993, "ist": "02:19:46", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797713387.0036423, "ist": "02:19:47", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797713387.030096, "ist": "02:19:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713395.881433, "ist": "02:19:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713400.0594885, "ist": "02:20:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713404.1489077, "ist": "02:20:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713408.582095, "ist": "02:20:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713412.6551259, "ist": "02:20:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797714090.943077, "ist": "02:31:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797714091.004806, "ist": "02:31:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797714095.1022773, "ist": "02:31:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797714099.195011, "ist": "02:31:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
