@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 19 Dec 14:26 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 14:27 | fixer | build-engine | started |
-| 19 Dec 14:27 | fixer | build-engine | engine built in 8s |
-| 19 Dec 14:29 | fixer | attempt | regression:350_question_paper -> reverted (0/? moved) |
-| 19 Dec 14:33 | fixer | attempt | regression:350_question_paper -> reverted (0/42 moved) |
-| 19 Dec 14:33 | fixer | build-engine | started |
 | 19 Dec 14:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 14:34 | fixer | build-engine | started |
 | 19 Dec 14:34 | fixer | build-engine | engine unchanged, compile skipped |
@@ -400,6 +394,12 @@
 | 19 Dec 17:45 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:46 | fixer | build-engine | started |
 | 19 Dec 17:46 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 17:47 | fixer | build-engine | started |
+| 19 Dec 17:47 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 17:47 | fixer | build-engine | started |
+| 19 Dec 17:47 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 17:47 | fixer | build-engine | started |
+| 19 Dec 17:47 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:47 | fixer | build-engine | started |
 | 19 Dec 17:47 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:47 | fixer | build-engine | started |
