@@ -192,3 +192,33 @@ count of every vertical edge inside that table's x-band reads **15**, and inside
 band reads **170**. Any rule of the form "the page draws N vertical edges, so the table has N
 columns" is wrong on this document by an order of magnitude. The columns have to be attributed to
 the table by the row rules that cross them, not by their x alone.
+
+---
+
+## 8. The landed fix, and the proof that it is the right one
+
+`tools/p2w-bench/round.py:892` already says, in its own words, what `attempt.py` was supposed to do:
+
+> attempt.py's heartbeat already wrote `<slot>_last_beat` for exactly this reason, and its own
+> docstring says the stamp makes the age mean "how long since this run last did anything" - but
+> nothing ever read it. **The fix was written and the reader was not updated.**
+
+The reader *was* updated - `claim()` takes `newest = max(started, last_beat, doing_since)` at
+`round.py:906` - and the **writer** was not: `attempt.py`'s `heartbeat()` wrote
+`s["fixer_started"] = time.time()`. So the one line `round.py` documents as forbidden survived in the
+tool that runs on every attempt, and it did both of the things the document says it does:
+
+* **the window moved forward.** RUN.json read `started_ts` 05:43:01 for a claim at 05:30:15, so a run
+  that worked 30 minutes reports 17 - the 98-minute understatement in
+  `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, by the other road;
+* **the beacon went silent.** `owned_slot()` compares the sandbox-local marker `claim()` wrote
+  (stamp 1797658215.5) with `<slot>_started` in ROUND.json (1797658981.5). After the first attempt
+  they no longer match, so `round.py --heartbeat` answered *"no fixer claim held by this sandbox -
+  beacon written, slot untouched"* and returned before writing the beat. **Every fixer run this
+  pipeline has had stops beaconing after its first attempt**, and a run whose beacon is silent is a
+  run the next cron reads as dead.
+
+It now writes `fixer_last_beat`. Verified in the same run: `attempt.heartbeat()` leaves
+`fixer_started` identical before and after and moves `fixer_last_beat`, and `round.py --heartbeat`
+then answers *"fixer claim refreshed - doing: ..."* and pushes `refs/heads/beacon-fixer` where it had
+previously stood down. Commit `1d0d4eae4`.
