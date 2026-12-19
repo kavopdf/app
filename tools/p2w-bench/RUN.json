@@ -1,6 +1,8 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "regrgeneral-purpose-01"
+ ],
+ "attempts": 1,
  "class": "regression:mutual-fund-statement",
  "docs_improved": 0,
  "ended": null,

@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-01 | page-count:041122-Account_Opening_Form | A | which code path emits the in-cell empty filler and where the 3 extra s | 00:17 | 00:30 | landed | FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md |
 | pageB-01 | page-count:Prakashan_Print_Fidelity_Handbook | B | which declared page of Prakashan Google splits, and what sameBlockAcro | 00:17 | 00:35 | landed | FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md |
 | pagestructure-census-01 | page-count | structure-census | What in the 041122 docx produces the 3 surplus Google pages: paragraph | 01:49 | A structural census with the paragraph/anchor/table counts, and a general engine change | landed | FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md |
 | pagerow-height-code-01 | page-count | row-height-code | Why does Google lay each table row 0.4pt taller than LibreOffice, and  | 01:49 | Quoted writer code, ranked candidate causes, one proposed change with blast radius | landed | FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | explGATE-01 | explore | GATE | what do pending.py 196 and classpick.py 48 each count, and does regres | 20:24 | 14:40 | running |  |
 | regrA-01 | regression:gst-invoice-multipage-item-table | A | the rewrite trigger's googleExtraTw charge on a table page - measured  | 21:38 | 21:40 | running |  |
 | pipeB-01 | pipeline | B | sweep tools/p2w-bench for numbers printed against the wrong population | 21:38 | 21:41 | running |  |
+| regrgeneral-purpose-01 | regression:mutual-fund-statement | general-purpose | fit the per-line Google charge against displacement.med_dy for all 244 | 02:36 | 02:29 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:32` attempt 210 on 00_page_count -> reverted
 - `11:32` attempt 211 on 00_page_count -> reverted
 - `11:32` agent deployed: explore / Explore - decompose page 7 of the HEAD Google export against word/document.xml - per-parag
 - `12:52` agent deployed: page-count / Explore - why three documents render one extra page in Google - the per-page declared vs G
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `22:42` attempt 2 on regression:59_landscape_mixed_portrait -> lead
 - `02:14` attempt 5 on regression:59_landscape_mixed_portrait -> reverted
 - `02:31` attempt 2 on regression:mutual-fund-statement -> reverted (0/42 moved)
+- `02:36` agent deployed: regression:mutual-fund-statement / general-purpose - fit the per-line Google charge against displacement.med_dy for all 244
 
 ## Where the rest of the state lives
 

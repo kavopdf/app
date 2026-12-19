@@ -1695,3 +1695,5 @@
 {"_list": "notes", "_entry": {"at": "01:49", "text": "agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md"}}
 {"_list": "notes", "_entry": {"at": "02:11", "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"}}
 {"_list": "notes", "_entry": {"at": "03:19", "text": "agent deployed: text-matrix-size / pagerow-size-01 - which expression produces Glyph.size, and what a getYScale patch does to the cor"}}
+{"_list": "notes", "_entry": {"at": "03:19", "text": "agent deployed: column-geometry / pagestructure-census-02 - where the surplus sheets of 041122 go, and an arm that removes the row staircase"}}
+{"_list": "agents", "_entry": {"id": "pageA-01", "class": "page-count:041122-Account_Opening_Form", "angle": "A", "question": "which code path emits the in-cell empty filler and where the 3 extra sheets come from", "expected": "00:30", "deployed": "00:17", "status": "landed", "finding": "FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md", "deployed_at": "2026-12-19T00:17", "landed_at": "2026-12-19T00:17"}}
