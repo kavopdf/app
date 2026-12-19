@@ -7068,3 +7068,44 @@ No past row was edited.
 **Also ageing, not blocking:** `health.py` prints the documents table as STALE and asks for
 `docs-rank.py`. That is a ranking table, not a stage, and rebuilding it is measurement, which is not
 this cron's work - recorded here so the next baseline pass picks it up.
+
+## 2026-12-19 12:10 IST — nothing stopped, the slot is live, and the open count went the wrong way
+
+**No stage is stopped.** `health.py --stalled` printed "nothing is stopped": measure-google moving,
+matrix done, classify waiting, fix moving, txt moving. Nothing was paused, released, reopened or
+recreated by this run.
+
+**No cron tool here, so cron state is unread again.** This watchdog's tool list has no `cron`
+operation; `tool_search` returns no cron tool either. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation - and equally,
+it cannot be *seen* by automation. The 09:04 entry above suspected a zombie from a stale `status.py`
+run record. The evidence has since moved the other way: the newest commit in the tree is
+`44222b459 claim: fixer takes the slot` at 06:28 UTC, eleven minutes before this run started, and the
+fix stage's own age reads 0.6 h. A fixer is working now. Whether the pair is both alive is still
+unverified - a clone cannot tell a live cron from a dead one whose last run left a claim behind - and
+neither cron id was touched, so the table in HEALTH-BRIEF.md is still correct.
+
+**The open count rose, and that is the thing to watch, not a stop.** `progress.py` moved `.docx open`
+from 157 to 161 while `.txt failing` held at 11 and Google held at 241 measured / 13 clean. Beside it,
+`round.py --phase` reports fix with 11 attempt(s) in 3 h and 145 open classes. So the fixer is running
+attempts and the number of open documents is going up, not down. Two readings, and the evidence does
+not yet separate them:
+
+* the landed changes are net-negative for the count, and the next attempt should be measured against
+  the same row before more of them land; or
+* the count is catching documents the engine has always failed and only now scored, in which case the
+  row is an artefact of measurement, not of the engine.
+
+**What would overturn this reading:** a row where attempts keep landing and `.docx open` falls. **What
+this run did not do:** park any class with `classpick.py --exhaust`. The fixer is moving and no class
+has been shown unwinnable on this tree; declaring 145 classes unwinnable off a clone would be a
+decision with no measurement behind it, which is worse than the stall it pretends to fix.
+
+**The .txt row now reads moving.** The 09:04 entry left a condition: if `txt` still read stopped after
+24 h with the fingerprint equal, change `_txt_stamp()`. It reads moving at 2.9 h, so that condition did
+not trigger and no instrument was touched.
