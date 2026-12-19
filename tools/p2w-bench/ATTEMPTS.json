@@ -4596,7 +4596,7 @@
   "state": "closed"
  },
  "regression:350_question_paper": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-15 00:21",
@@ -4628,17 +4628,34 @@
     "outcome": "reverted",
     "reason": "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the",
     "total": null
+   },
+   {
+    "at": "2026-12-19 14:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM: the ablation the lead asked for, measured on BOTH gates. -Dp2w.keepauto=0 (no per-page auto construct) on this document, shipped bytes via postpass, LibreOffice and a real Drive render: LibreOffi",
+    "total": 42
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T18:51Z",
   "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 42,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the source's 26.6, page last y 756.6 -> 840.0 on a 841.9 sheet; and the engine's own flow model then merged the label fragment into the question paragraph (1a. [08]schemas. as one <w:p>, w:line=177 exact). Worse on every count on the secondary gate before any Google render, so reverted the same run; the tree is back to 76ea28c21e01ef34 and all 244 rows current.",
+  "reason": "ARM: the ablation the lead asked for, measured on BOTH gates. -Dp2w.keepauto=0 (no per-page auto construct) on this document, shipped bytes via postpass, LibreOffice and a real Drive render: LibreOffice pitch 26.6 pt against the source's 26.6 and last y 830.3 against 837.3 (HEAD 24.7 and 756.6) - the page is restored. Google: 34/42 and page count 1 -> 2, i.e. a page-count refusal, where HEAD is 39/42 at 1 page. So the fractional auto line is LOAD-BEARING for Google's page count here and is not a defect to be fixed by emission: removing it is strictly worse on the primary gate. Nothing landed.",
   "reasons": [
-   "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the source's 26.6, page last y 756.6 -> 840.0 on a 841.9 sheet; and the engine's own flow model then merged the label fragment into the question paragraph (1a. [08]schemas. as one <w:p>, w:line=177 exact). Worse on every count on the secondary gate before any Google render, so reverted the same run; the tree is back to 76ea28c21e01ef34 and all 244 rows current."
+   "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the source's 26.6, page last y 756.6 -> 840.0 on a 841.9 sheet; and the engine's own flow model then merged the label fragment into the question paragraph (1a. [08]schemas. as one <w:p>, w:line=177 exact). Worse on every count on the secondary gate before any Google render, so reverted the same run; the tree is back to 76ea28c21e01ef34 and all 244 rows current.",
+   "ARM: the ablation the lead asked for, measured on BOTH gates. -Dp2w.keepauto=0 (no per-page auto construct) on this document, shipped bytes via postpass, LibreOffice and a real Drive render: LibreOffice pitch 26.6 pt against the source's 26.6 and last y 830.3 against 837.3 (HEAD 24.7 and 756.6) - the page is restored. Google: 34/42 and page count 1 -> 2, i.e. a page-count refusal, where HEAD is 39/42 at 1 page. So the fractional auto line is LOAD-BEARING for Google's page count here and is not a defect to be fixed by emission: removing it is strictly worse on the primary gate. Nothing landed."
   ],
   "state": "open"
  },
