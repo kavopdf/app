@@ -7109,3 +7109,39 @@ decision with no measurement behind it, which is worse than the stall it pretend
 **The .txt row now reads moving.** The 09:04 entry left a condition: if `txt` still read stopped after
 24 h with the fingerprint equal, change `_txt_stamp()`. It reads moving at 2.9 h, so that condition did
 not trigger and no instrument was touched.
+
+## 2026-12-19 15:02 IST — nothing stopped, the fixer is live, and the trend row was stale
+
+**No stage is stopped.** `health.py --stalled` printed "nothing is stopped" and exited 0: measure-google
+done at 244 of 244, matrix done at 244 of 244 with 233 of those on the engine in the tree, classify
+superseded, fix moving with 9 attempt(s) in 3 h at an age of 0.2 h, txt moving at 233 clean and 11
+failing, age 5.8 h. Nothing was paused, released, reopened or recreated by this run, and no class was
+parked.
+
+**No cron tool here, so cron state is unread again.** This watchdog's tool list has no `cron` operation,
+and `tool_search` for cron list/pause/resume returns no cron tool. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. Neither fixer
+cron id was touched, so the table in HEALTH-BRIEF.md is still correct. The fix stage's own age reads
+0.2 h, which is a claim left inside the slot window rather than a live process - a clone cannot tell a
+live cron from a dead one whose last run left a claim behind, and that limit is unchanged from the 12:10
+entry above.
+
+**The trend row was stale and was amended, not edited by hand.** `progress.py` found today's row already
+written but disagreeing with the live tables - it stored Google 241 against a live 244 - and printed the
+warning itself. `progress.py --amend` rewrote today's row only, naming what it used to say; no past row
+was touched. The row now reads Google 244 measured and 13 clean, .docx open 161, .txt failing 11.
+
+**What moved and what did not.** Against yesterday: .docx open 157 -> 161, Google measured 241 -> 244,
+Google clean 13 -> 13, .txt failing 11 -> 11. The fixer is landing changes and the open count is still
+rising with them, which is the same reading the 12:10 entry left open: either the landed changes are
+net-negative, or the count is catching documents that always failed and are only now scored. A row where
+attempts keep landing and .docx open falls would separate them; nothing in this run's evidence does.
+
+**What this run decided, on the evidence it has.** No stage is stopped, so STEP 4 C and D had nothing to
+act on and STEP 5 has no stall older than a day to decide. The .txt fingerprint question from the 09:04
+entry stays closed: txt reads moving, not stopped, so `_txt_stamp()` was not touched.
