@@ -31768,3 +31768,10 @@
 {"t": 1797690979.4683821, "ist": "20:06:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797690983.5022738, "ist": "20:06:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797691735.3479428, "ist": "20:18:55", "ev": "beat", "d": "stage A closed on evidence: 244/244 google page-counted, 0 refused both renderers; committing"}
+{"t": 1797691791.4821906, "ist": "20:19:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691878.5819943, "ist": "20:21:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691883.1207135, "ist": "20:21:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691887.2842476, "ist": "20:21:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691891.7921941, "ist": "20:21:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691895.819289, "ist": "20:21:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797691911.3194985, "ist": "20:21:51", "ev": "beat", "d": "row 1 diagnosed and written up; writing the report"}
