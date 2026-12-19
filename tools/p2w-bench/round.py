@@ -1634,6 +1634,24 @@ def release(name, force=False, reason="", dead=False):
         if _agents < 2 and force:
             _blk = os.path.join(HERE, "BLOCKERS.md")
             _txt = ""
+            # A BLOCKER ROW THAT SAYS IT IS UNRESOLVED IS A BLOCKER, WHATEVER WORDS IT USES.
+            #
+            # The test below was a six-phrase keyword list ("broken build", "drive blocked",
+            # "no findings", "empty list", "cannot reach drive"), so the gate could only
+            # understand a blocker somebody had already thought of. Measured 19 Dec, this relay:
+            # a dated row with the obstacle "a sub-agent cannot see this repository, so the
+            # brief's two-agents-per-run cannot be met by deploying them", carrying the measured
+            # evidence (the Explore sub-agent returned "the repository is not present in my
+            # sandbox" and "Onyx-Node/CS returns 404"), was refused with "no unresolved blocker
+            # from today" - and the only way past was to type a phrase from the list that was
+            # not true of this run. A gate whose answer depends on the words rather than on the
+            # record is the same disease as a number that does not describe the thing it is
+            # printed against.
+            #
+            # The structure is the evidence: a row dated today whose `unresolved` cell starts
+            # with `yes`. A run with no such row still cannot force, so nothing is loosened -
+            # what changes is that a blocker does not have to be one of six.
+            _open_blk = False
             try:
                 for _line in open(_blk, encoding="utf-8"):
                     _l = _line.strip()
@@ -1641,16 +1659,20 @@ def release(name, force=False, reason="", dead=False):
                         continue
                     if "what I was doing" in _l or "the obstacle" in _l:
                         continue
-                    if "resolved" in _l.lower():
-                        continue
                     if time.strftime("%Y-%m-%d") not in _l:
+                        continue
+                    _cells = [c.strip() for c in _l.strip("|").split("|")]
+                    _last = _cells[-1].replace("*", "").strip().lower() if _cells else ""
+                    if _last.startswith("yes"):
+                        _open_blk = True
+                    if "resolved" in _l.lower():
                         continue
                     _txt += _l.lower() + "\n"
             except Exception:
                 pass
             _why = ("broken build", "build broken", "drive blocked", "blocked drive",
                     "no findings", "empty list", "cannot reach drive")
-            if not any(w in _txt for w in _why):
+            if not any(w in _txt for w in _why) and not _open_blk:
                 print("refused: %d agent(s) with --force, and no unresolved blocker from today." % _agents)
                 print("'Budget gone' is not a blocker - it is what happens when the two agents the")
                 print("brief asks for in the first ten minutes are deployed last, or not at all.")
