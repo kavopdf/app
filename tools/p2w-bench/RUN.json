@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "geneA-01",
+  "geneB-01"
+ ],
  "attempts": 4,
  "class": "00_page_count",
  "docs_improved": 0,

@@ -145,3 +145,44 @@ The order, with the numbers already measured:
     # copy the arm to /scratch/output, upload it, write {tag: s3key}, then
     python3 tools/p2w-bench/gpage-local.py --keys /scratch/work/keys.json
     soffice --headless --convert-to pdf --outdir /tmp <arm>.docx   # the LibreOffice leg
+
+## 7. ADDENDUM — the blank sheet is a DISPLACED ANCHOR CARRIER, and moving it is not the fix
+
+Two sub-agents were deployed on this run's own measurements, one given only the Google export PDF and
+one given only the corpus `.docx`, and they agree on the mechanism:
+
+* Google's page 7 carries the Annexure table's 20 row rules, re-laid 8–12 pt higher than the source's.
+* Google's page 8 carries **no text and no page number at all** — my own "blank page carrying only the
+  page number" reading in §2 was wrong, and the 11.2 pt of "ink" it reported is a 2.25 pt space span,
+  not a numeral. What page 8 carries is **26 rasterised images at their original page-7
+  coordinates**: the table's frame rectangles, the 14 one-pixel column verticals and the 9 header
+  marks.
+* All 26 anchors live in **one** body-level paragraph, `seg7[2]` — the second paragraph *after* the
+  Annexure table. Segment 7 is `tbl(24 rows) + p[1](spacer, line=80 exact) + p[2](the 26 anchors) +
+  p[3](the page break)`, and its flow is 17010 + 80 + 1 = **17091 tw against an A4 box of 16838 tw**,
+  so the carrier's line box starts 252 tw (12.6 pt) below the foot of the sheet. A 1-twip exact box
+  with no text cannot be compressed, so Google starts a new sheet for it, and because the anchors are
+  `positionV relativeFrom="page"` they are drawn on that new sheet.
+* Segment 7 is the **only** segment in the document where the page-relative carrier is not first. Segs
+  5 and 6 are also overfull (18511 and 18241 tw) and do not displace, because a carrier at flow offset
+  0 is on the sheet before the overflow.
+
+**The obvious repair was measured and is refuted.** `19DEC-carrierfront.py` moves every body-level
+page-relative carrier to the front of its own segment — no coordinate, no z-order and no text changes,
+only which paragraph's line box can spill. Measured in Google:
+
+| arm | 041122 | Fillable twin | Prakashan | LibreOffice |
+|:--|--:|--:|--:|--:|
+| HEAD (control) | 12 | 12 | 11 | 9 / 9 / 10 |
+| carrier to the front of its page | 12 | 12 | **12** | 9 / 9 / 10 |
+
+It buys nothing on the two forms and **costs Prakashan a page**. So the displaced carrier is the thing
+that *shows* the overflow, not the thing that causes it: the table in front of it is 17010 tw (850.5 pt)
+against an 841.9 pt box, i.e. 8.6 pt too tall on its own, and Google absorbs that by compressing the
+row rules upward. Move the carrier and the table's last rows take the new sheet instead.
+
+That is the same 8.6 pt §3(2) says the declaration shave cannot reach, for the same reason: the rows
+are laid at `max(declaration, content)` and the content is what holds them. **The remaining work on
+this row is 8.6 pt of cell-side height on a 24-row table, and it has to come out of the cell's
+`w:before`+`w:line`, not out of `w:trHeight`, not out of the carrier, and not out of the break
+paragraph.**

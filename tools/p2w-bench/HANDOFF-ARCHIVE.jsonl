@@ -1652,3 +1652,8 @@
 {"_list": "notes", "_entry": {"at": "16:00", "text": "attempt 169 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "16:02", "text": "agent deployed: 00_page_count / cell dose scoped to row pitch - does a cell fold that is a fraction of the row's own pitch clear eq-matrix 05 wi"}}
 {"_list": "notes", "_entry": {"at": "16:09", "text": "agent deployed: 00_page_count / prior-arm audit - has the same-baseline merge ever been tried, what is the smallest measured count"}}
+{"_list": "notes", "_entry": {"at": "16:13", "text": "attempt 170 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "17:16", "text": "attempt 171 on 00_page_count -> reverted (0/4 moved)"}}
+{"_list": "agents", "_entry": {"id": "00_pA-03", "class": "00_page_count", "angle": "A", "question": "what Google pages 10-12 of 041122 hold and the smallest general change that removes a sheet", "expected": "12:52", "deployed": "14:09", "status": "landed", "finding": "FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md", "deployed_at": "2026-12-18T14:09", "landed_at": "2026-12-19T05:45"}}
+{"_list": "notes", "_entry": {"at": "17:23", "text": "agent deployed: explore / A - diagnose why Google paginates the four refused documents - found the 768pt-vs-42"}}
+{"_list": "agents", "_entry": {"id": "00_pB-04", "class": "00_page_count", "angle": "B", "question": "which construct puts eq-matrix-05 on two Google sheets and whether any general change clears it", "expected": "12:50", "deployed": "14:09", "status": "running", "finding": "", "deployed_at": "2026-12-18T14:09"}}
