@@ -30549,3 +30549,4 @@
 {"t": 1797646885.1150897, "ist": "07:51:25", "ev": "beat", "d": "p2w.py: scoring hand-note-ruled-01 (12 in this pass)"}
 {"t": 1797646906.7525456, "ist": "07:51:46", "ev": "beat", "d": "p2w.py: scoring insurance-policy-schedule (2 in this pass)"}
 {"t": 1797646979.0874693, "ist": "07:52:59", "ev": "beat", "d": "score-slice: slice 1 starting, 64 to go"}
+{"t": 1797646990.222356, "ist": "07:53:10", "ev": "beat", "d": "p2w.py: scoring itr-computation-with-slab-ta (2 in this pass)"}
