@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 07:17 → running IST · 57 min**
+**19 Dec 2026 · slot 07:17 → 08:21 IST · 1h 04m**
 
 > **legal-indian-court-03** improved — 71.38 → 71.50. Corpus ratchet clean across 244 documents.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 16.9 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 17.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
 | Document-moves this run | **2** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -58,12 +58,14 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 16.9 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 17.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -75,17 +77,18 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `pagesite-map-01` | map the writer's page/segment layout model for a gat | 08:14 | - | - |
+| `pagecarrier-01` | locate the blank sheet in the .docx bytes and name t | 08:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:17 → running · 57 min |
+| Slot window | 07:17 → 08:21 · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 164 |
-| Longest silence | **4.8 min** — from 07:17:53, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **28 min of 56 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 169 |
+| Longest silence | **7.1 min** — from 08:14:10, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 9 |
+| Time with no tool call | **35 min of 64 = 56%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,13 +97,13 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **16 min** | `#######` |
-| fix - diagnose and change the engine | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `######` |
+| build - compiling the engine | **16 min** | `######` |
+| fix - diagnose and change the engine | **9 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `########` |
 | record - attempt, handoff, class rows | **7 min** | `###` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
 - `00_page_count -> reverted`
 - `fixer released`
