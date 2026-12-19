@@ -1752,7 +1752,16 @@ def main(argv):
         _tree_engine = None
     _stale_refusals = 0
     _closeable = _blocked = _noverdict = 0
+    # THE THREE COUNTS ARE OVER THE SAME LIST THE HEADER COUNTS.
+    #
+    # They were taken over `items`, which still holds the `regression-proxy` rows the header
+    # subtracts, so the line under a header of 196 read "227 closeable by a patch" - a number
+    # larger than the list it was describing, and 227 was the count WITH the 31 proxy rows in it.
+    # Measured 19 Dec on the tree: PENDING (196), of these 227 + 0 + 25 = 252 = 196 + 31 proxy + 25.
+    # A count that cannot be true of its own list is the defect this file exists to avoid.
     for _it in items:
+        if _it.get("kind") == "regression-proxy":
+            continue
         _v = _gv_status.get(_it.get("who") or "")
         if not _v:
             _it["closeable"] = None
@@ -1822,7 +1831,10 @@ def main(argv):
     # person, not a patch, so it is counted but does not hold the gate.
     _dec = [i for i in items
             if i.get("kind") == "blocker" and not fixer_can(i)]
-    print("%d a fixer can close; %d need a decision (pending.py --decisions); %d closed by a "
+    # "CAN TAKE", NOT "CAN CLOSE": the total includes the rows with no verdict yet, which need a
+    # measurement before any patch can be attributed. The split two lines above says how many of
+    # each; this line is the size of the queue, and it is the same list the header counts.
+    print("%d a fixer can take; %d need a decision (pending.py --decisions); %d closed by a "
           "measurement (regression-proxy, listed below, not work)."
           % (len(items) - len(_dec) - len(_proxy), len(_dec), len(_proxy)))
     print("")
