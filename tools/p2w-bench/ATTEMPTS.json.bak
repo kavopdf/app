@@ -1,44 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 194,
+  "attempts": 197,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 19:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "HEAD"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM 1 REVERTED - the paragraph mark's own size. 172 empty hairline paragraphs on 041122 carry no w:rPr in pPr, so the mark inherits TableText 10 pt while the paragraph declares 0.05 pt. Writing sz=2 into all 172 (172/194/9 on the three): 041122 12 -> 12, its twin 12 -> 12, Prakashan 11 -> 11 (tag armB-18dec-relay, suffix relayB1), and Google's laid height did not move at all - 9262.0 pt both sides. Refuted by the probe written the same run: Google bills the PARAGRAPH 2.7466 pt, not the mark.",
-    "total": 4
-   },
-   {
-    "at": "2026-12-18 19:50",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "HEAD"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM 2 REVERTED - -Dp2w.lineRule=auto, documented 08 Dec as clearing 8 of 10 refused documents. On 041122 12 -> 12 (tag armE-18dec-relay, suffix relayE1) against a no-flag control converted from the same tree at 12 (tag armD-18dec-relay, suffix relayD1). The 08 Dec set is not this set.",
-    "total": 4
-   },
-   {
-    "at": "2026-12-18 20:00",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "HEAD"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM 3 REVERTED - fold-zeroparas.py deletes the paragraphs that declare 0.05 pt and draw nothing. 173/195/10 paragraphs on the three, 475 pt of measured pure charge on 041122: 12 -> 12, 12 -> 12, and Prakashan 11 -> 12 (WORSE - its last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above moved a cantSplit row across a boundary and bought a sheet). Tag armF-18dec-relay.",
-    "total": 4
-   },
    {
     "at": "2026-12-18 20:10",
     "changed": {
@@ -214,14 +178,50 @@
     "outcome": "reverted",
     "reason": "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google cl",
     "total": 3
+   },
+   {
+    "at": "2026-12-19 05:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM: cantSplit removed from all 88 table rows of the shipped 041122 docx (pure XML strip, no engine build). Built: the 244-doc corpus build already on this engine 4c4ab5349244b4f2 (gverify 244/244 cur",
+    "total": 4
+   },
+   {
+    "at": "2026-12-19 05:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Go",
+    "total": 4
+   },
+   {
+    "at": "2026-12-19 05:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 i",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T17:11Z",
   "last_engine": "5b83db014",
-  "last_moved": 0,
-  "last_moved_from": "google",
-  "last_total": 3,
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 4,
   "outcomes": [
    "kept",
    "error",
@@ -371,12 +371,15 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "reverted",
+   "lead",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed.",
+  "reason": "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -525,7 +528,10 @@
    "arm: every w:sz 2 -> 12 (emit 6pt on 041122). Built and measured: Google 12 -> 15 pages. REFUTED - enlarging the size makes the refusal worse, so no arm that doses the declared size can clear it. The 1pt is already the engine's own fit.",
    "arm: TableText style w:sz 20 -> 2 (1pt). Built and measured: Google 12 -> 12. REFUTED - Google does not lay one box per paragraph at the paragraph style's size, so the style is inert and the surplus is not a style-size artefact.",
    "arm: row staircase declared 8 twips under Google's lattice point, bucket from the cumulative height, every row keeping its source height. Built and measured: Google 11/11/11, LibreOffice 9/9/10, 041122 scores 24/47 = HEAD's 24/47. REFUTED as a fix - removes the whole 63.0pt staircase and the refusal stands, because the deficit is 2525.7pt.",
-   "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed."
+   "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed.",
+   "ARM: cantSplit removed from all 88 table rows of the shipped 041122 docx (pure XML strip, no engine build). Built: the 244-doc corpus build already on this engine 4c4ab5349244b4f2 (gverify 244/244 current). Measured: LibreOffice 9 pages (unchanged, and this REFUTES the recorded arm reason 171 which had LO 8), Google 12 pages (unchanged). The Google export's per-page TEXT IS IDENTICAL to the HEAD control on all 12 pages (pymupdf get_text, page by page), so cantSplit is inert in Google on these two rows - refuting the structural reading that row 44 (231.5 pt) and row 78 (111 pt) invent the p7->p8 and p9->p10 breaks by refusing to split.",
+   "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Google's p11 ends with 11.00 pt of page left and still breaks, so p12 is emitted blank. Lowering that spacer's w:before 1819 -> 1699 (6 pt, a docx-level probe, no engine build): GOOGLE 12 -> 11 pages, p12 gone, p11 ink 789.6 -> 783.6 (exactly the 6 pt), LibreOffice 9 -> 9. This is the first arm on this row that moves the Google page count without a second page appearing anywhere. It does not clear the refusal (11 != 9): segments 7 and 8 still overflow by 334 pt and 7 pt. NOT LANDED - a writer change that shaves every document's trailing spacer changes the bytes of most of the 244 and would make the whole Google store stale (OWNERSHIP 4b), and the full-corpus regression was not run.",
+   "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -2170,13 +2176,8 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 26,
+  "attempts": 27,
   "history": [
-   {
-    "at": "2026-12-17 15:24",
-    "outcome": "reverted",
-    "reason": ""
-   },
    {
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
@@ -2320,6 +2321,18 @@
     "outcome": "reverted",
     "reason": "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google ",
     "total": 1
+   },
+   {
+    "at": "2026-12-19 05:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse",
+    "total": null
    }
   ],
   "last": null,
@@ -2336,9 +2349,10 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it.",
+  "reason": "untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse",
   "reasons": [
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
    "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
@@ -2347,7 +2361,8 @@
    "w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, laid 52/73/58/57 pt, +88 pt pushes Verification to sheet 8) but the construct moves no page: measured 14/14/19 before and after, gpage.py suffix anw1. Engine reverted to HEAD.",
    "row lattice arm (trHeight -> 15*round(v/15)-8): full corpus Google leg 244/244, 041122 12->11 and Fillable 12->11, but 76_devanagari_table 1->2, itr-computation-with-slab-table 1->2, table-across-page-break-repeated-header 3->4 - Google refusals 3->6. Gated to rowHeightTw==rowTwHere: two of the three close, table-across-page-break still 4. No refusal cleared. Not landed.",
    "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size.",
-   "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it."
+   "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it.",
+   "untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse"
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",

@@ -36,11 +36,9 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-02 | 00_page_count | B | independent verification that the four source page counts are 9/9/10/1 | 08:19 | 08:04 | running |  |
-| pagegeneral-purpose-01 | page-count:Prakashan_Print_Fidelity_Handbook | general-purpose | found the stacked-table writer defect in PdfToWord.rowTables and built | 11:55 | 11:15 | running |  |
 | pagegeneral-purpose-02 | page-count:eq-matrix-05 | general-purpose | measured five scope tests over all 244 docx: the spacer/emptiness prop | 12:18 | 13:35 | running |  |
 | eq-m-01 | eq-matrix-05: anchored-shape carrier paragraph is 440.6 pt of uncharged Google flow; arm removes 455.6 pt and does not clear the sheet |  |  | 14:09 |  | running |  |
-| 00_pA-03 | 00_page_count | A | what Google pages 10-12 of 041122 hold and the smallest general change | 14:09 | 12:52 | running |  |
+| 00_pA-03 | 00_page_count | A | what Google pages 10-12 of 041122 hold and the smallest general change | 14:09 | 12:52 | landed | FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md |
 | 00_pB-04 | 00_page_count | B | which construct puts eq-matrix-05 on two Google sheets and whether any | 14:09 | 12:50 | running |  |
 | 00_pA-04 | 00_page_count | A | where do 041122's three surplus pages come from - per-page flow census | 15:07 | 041122-census.md: 9 pages declared, every page has slack, flow 4.27 pages, 2653 anchors = 57.5 page-heights, page-7 table has 5.35 pt headroom | running |  |
 | 00_pB-05 | 00_page_count | B | falsify the revert claim against the measurement store | 15:07 | store-audit.md: 15 of 244 google records have len(failed) != total-passed, 0 in LO, 49 docs fail exactly one check (all 18_displacement) | running |  |
@@ -60,19 +58,14 @@ unfinished work, not as a result.
 | colupagestructure-census-02-01 | column-geometry | pagestructure-census-02 | where the surplus sheets of 041122 go, and an arm that removes the row | 03:19 | 03:20 | running |  |
 | pageA-02 | page-count:041122-Account_Opening_Form | A | are the table columns wide enough to hold the source text at the true  | 04:51 | 04:55 | landed | FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md |
 | pageB-02 | page-count:041122-Account_Opening_Form | B | what construct emits the duplicated right-margin text column and how m | 04:51 | 04:58 | landed | FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md |
+| 00_pA-01 | 00_page_count | A | what page-count arms have NOT been tried, with the repo evidence for e | 05:45 | 05:41 | running |  |
+| 00_pB-01 | 00_page_count | B | per-page-break geometry of Google's 12 pages against the docx rows and | 05:45 | 05:52 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:14` attempt 10 on page-count:041122-Account_Opening_Form -> reverted
-- `00:17` agent deployed: page-count:041122-Account_Opening_Form / A - which code path emits the in-cell empty filler and where the 3 extra sheets come
-- `00:17` agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / B - which declared page of Prakashan Google splits, and what sameBlockAcrossGap did
-- `00:17` agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md
-- `00:18` agent landed: page-count:Prakashan_Print_Fidelity_Handbook / B -> FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md
-- `00:20` attempt 11 on page-count:041122-Account_Opening_Form -> reverted
-- `01:49` agent deployed: page-count / structure-census - What in the 041122 docx produces the 3 surplus Google pages: paragraphs, line bo
 - `01:49` agent deployed: page-count / row-height-code - Why does Google lay each table row 0.4pt taller than LibreOffice, and what is th
 - `01:49` agent landed: pagestructure-census-01 /  -> FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md
 - `01:49` agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md
@@ -91,6 +84,13 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:51` agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md
 - `04:52` attempt 26 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
 - `05:07` attempt 27 on page-count:041122-Account_Opening_Form -> reverted
+- `05:37` attempt 195 on 00_page_count -> reverted (0/4 moved)
+- `05:39` attempt 196 on 00_page_count -> lead (1/4 moved)
+- `05:41` attempt 197 on 00_page_count -> lead (1/4 moved)
+- `05:44` attempt 198 on 00_page_count -> lead (1/4 moved)
+- `05:45` agent deployed: 00_page_count / A - what page-count arms have NOT been tried, with the repo evidence for each
+- `05:45` agent deployed: 00_page_count / B - per-page-break geometry of Google's 12 pages against the docx rows and the sourc
+- `05:45` agent landed: 00_page_count / A -> FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
 
 ## Where the rest of the state lives
 

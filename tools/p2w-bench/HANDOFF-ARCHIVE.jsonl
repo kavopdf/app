@@ -1634,3 +1634,12 @@
 {"_list": "notes", "_entry": {"at": "12:18", "text": "agent deployed: page-count:eq-matrix-05 / general-purpose - measured five scope tests over all 244 docx: the spacer/emptiness property is in"}}
 {"_list": "notes", "_entry": {"at": "12:18", "text": "attempt 11 on page-count:eq-matrix-05 -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "12:35", "text": "attempt 9 on page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:13", "text": "attempt 163 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:31", "text": "attempt 164 on 00_page_count -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:37", "text": "attempt 165 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:41", "text": "attempt 166 on 00_page_count -> kept (2/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "14:09", "text": "agent deployed: eq-matrix-05: anchored-shape carrier paragraph is 440.6 pt of uncharged Google flow; arm removes 455.6 pt and does not clear the sheet /  - "}}
+{"_list": "agents", "_entry": {"id": "00_pB-02", "class": "00_page_count", "angle": "B", "question": "independent verification that the four source page counts are 9/9/10/1 and that the Google page measurement reproduces 12/12/12/2 on the release assets", "expected": "08:04", "deployed": "08:19", "status": "running", "finding": "", "deployed_at": "2026-12-18T08:19"}}
+{"_list": "notes", "_entry": {"at": "14:09", "text": "agent deployed: 00_page_count / A - what Google pages 10-12 of 041122 hold and the smallest general change that remo"}}
+{"_list": "agents", "_entry": {"id": "pagegeneral-purpose-01", "class": "page-count:Prakashan_Print_Fidelity_Handbook", "angle": "general-purpose", "question": "found the stacked-table writer defect in PdfToWord.rowTables and built the sameBlockAcrossGap arm; 12->11 in Google measured through Drive", "expected": "11:15", "deployed": "11:55", "status": "running", "finding": "", "deployed_at": "2026-12-18T11:55"}}
+{"_list": "notes", "_entry": {"at": "14:09", "text": "agent deployed: 00_page_count / B - which construct puts eq-matrix-05 on two Google sheets and whether any general c"}}

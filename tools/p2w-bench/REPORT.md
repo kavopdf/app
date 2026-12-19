@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 05:04
+# Fixer report - 2026-12-19 05:19
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 05:04 → 05:08 IST · 3 min**
+**19 Dec 2026 · slot 05:19 → running IST · 26 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 13.8 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 14.4 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,15 +36,22 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:07 | **reverted** | 0/None | untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse |
+| 05:37 | **reverted** | 0/4 | ARM: cantSplit removed from all 88 table rows of the shipped 041122 docx (pure XML strip, no engine build). Built: the 244-doc corpus build already on this engine 4c4ab5349244b4f2 (gverify 244/244 cur |
+| 05:39 | **lead** | 1/4 | ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Go |
+| 05:41 | **lead** | 1/4 | ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 i |
+| 05:44 | **lead** | 1/4 | DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. Th |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > STAGE A. Google refuses 3, LibreOffice refuses 0. The only legal row is [page-count].
 >
@@ -103,7 +110,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 13.8 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 14.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -114,19 +121,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `refusal evidence digest` | Explore | 05:06 | - | not recorded |
-| `table column width probe` | general-purpose | 05:06 | - | not recorded |
+| `00_pA-01` | what page-count arms have NOT been tried, with the r | 05:45 | - | - |
+| `00_pB-01` | per-page-break geometry of Google's 12 pages against | 05:45 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:04 → 05:08 · 3 min |
+| Slot window | 05:19 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **2.5 min** — from 05:04:38, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 3 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **16.9 min** — from 05:19:53, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **21 min of 26 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -134,7 +141,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| fix - diagnose and change the engine | **4 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `##############` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
