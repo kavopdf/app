@@ -31236,3 +31236,4 @@
 {"t": 1797677821.3219244, "ist": "16:27:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797678500.6480427, "ist": "16:38:20", "ev": "beat", "d": "attempt 4 row 1: GOOGLE_CHARGE_CAP arm built"}
 {"t": 1797678517.144557, "ist": "16:38:37", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797678537.7040522, "ist": "16:38:57", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
