@@ -2,7 +2,7 @@
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-19T08:11:27",
+ "at": "2026-12-19T13:14:25",
  "passed": 24,
  "total": 47,
  "failed": [
@@ -31,7 +31,7 @@
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": -19.2,
+  "med_dy": -19.9,
   "worst_dy": 621.1,
   "med_dx": -0.4,
   "bad_pages": [
@@ -71,8 +71,8 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 69.26,
-    "worst_over_tolerance": 32.98
+    "worst_pt": 69.12,
+    "worst_over_tolerance": 32.91
    },
    {
     "page": 4,
@@ -116,8 +116,8 @@
     "n_out": 103,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 78.2,
-    "worst_over_tolerance": 22.34
+    "worst_pt": 78.95,
+    "worst_over_tolerance": 22.56
    },
    {
     "page": 9,
@@ -373,7 +373,7 @@
    }
   ]
  },
- "docxml": "b6848c4a66b7d3c32c7b9a0e23659a3f68affa01ee0b49e2d16db0ae54a55367",
+ "docxml": "0175f5273b62b7332376629d6f82bbfdc0368f5e9887b21de0bb2a5bea8fd75a",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797666213"
+ "checks": "410325-1797684323"
 }

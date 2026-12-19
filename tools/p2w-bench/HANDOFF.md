@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 18:00 |
+| started | 18:18 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:24` attempt 199 on 00_page_count -> reverted (0/244 moved)
-- `06:29` agent deployed: 00_page_count / A - why Google keeps 47% of Prakashan's characters and which construct to change
-- `06:29` agent deployed: 00_page_count / B - the exact page-by-page decomposition of 041122's 12 Google pages and the smalles
 - `06:30` attempt 200 on 00_page_count -> reverted (0/244 moved)
 - `06:30` attempt 201 on 00_page_count -> reverted (0/244 moved)
 - `07:00` attempt 28 on page-count:041122-Account_Opening_Form -> lead
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` attempt 5 on regression:33_sans_nondefault_body -> lead (0/42 moved)
 - `15:37` 19dec fixer: Google page count measured live for the three documents the 15:13 relay called refused - 9/9, 9/9, 10/10, so Stage A is genuinely empty. Store page counts are still absent for 244 of 244; gpage.py can fill them.
 - `17:24` attempt 5 on regression:eq-fraction-03 -> reverted (0/4 moved)
+- `18:45` attempt 1 on open:very-long-single-column-table -> kept
+- `18:46` attempt 1 on open:table-across-page-break-repeated-header -> kept
+- `18:46` attempt 1 on open:one-page-rotated-180-degrees -> kept
 
 ## Where the rest of the state lives
 

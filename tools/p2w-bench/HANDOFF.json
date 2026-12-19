@@ -386,18 +386,6 @@
  "next_class": "eq-fraction-03",
  "notes": [
   {
-   "at": "23:30",
-   "text": "attempt 189 on 00_page_count -> reverted"
-  },
-  {
-   "at": "00:14",
-   "text": "attempt 9 on page-count:041122-Account_Opening_Form -> reverted"
-  },
-  {
-   "at": "00:14",
-   "text": "attempt 10 on page-count:041122-Account_Opening_Form -> reverted"
-  },
-  {
    "at": "00:17",
    "text": "agent deployed: page-count:041122-Account_Opening_Form / A - which code path emits the in-cell empty filler and where the 3 extra sheets come"
   },
@@ -624,11 +612,23 @@
   {
    "at": "17:24",
    "text": "attempt 5 on regression:eq-fraction-03 -> reverted (0/4 moved)"
+  },
+  {
+   "at": "18:45",
+   "text": "attempt 1 on open:very-long-single-column-table -> kept"
+  },
+  {
+   "at": "18:46",
+   "text": "attempt 1 on open:table-across-page-break-repeated-header -> kept"
+  },
+  {
+   "at": "18:46",
+   "text": "attempt 1 on open:one-page-rotated-180-degrees -> kept"
   }
  ],
  "plan": "",
  "run": {
-  "started": "18:00",
+  "started": "18:18",
   "ended": null,
   "ended_how": null
  }

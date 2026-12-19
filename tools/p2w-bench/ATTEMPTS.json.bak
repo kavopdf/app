@@ -2173,6 +2173,64 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "open:table-across-page-break-repeated-header": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-19 18:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count",
+  "reasons": [
+   "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "open:very-long-single-column-table": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-19 18:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documen",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused",
+  "reasons": [
+   "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count-lo:78_mixed_english_devanagari_line": {
   "attempts": 3,
   "history": [
@@ -4576,7 +4634,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:33_sans_nondefault_body": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-08 18:49",
@@ -4590,10 +4648,36 @@
     "moved": 46,
     "outcome": "kept",
     "reason": "LANDED cc0e28669. New approach: neither fill-on (43 better / 9 worse, refused twice today) nor fill-off, but a BOUND on the fill: MAX_FILL_TW = 48 tw (2.4 pt). Cell by cell the six documents that carry the raise split at the ABSOLUTE shortfall - fill at 32 tw (362_price_list_dense) and 38 tw (16_right_aligned_amounts_txtpos), leave at 54 tw (marksheet-subject-left-marks-right, 326_itr_computation), 74 tw (35_four_typefaces_one_page) and 83 tw (370_offer_letter). Whole corpus, 244 converted / 243 scored, engine 2603b0b2b3f1faaa: 41 documents better, 5 worse, none worse than the frozen debt, regress.py --check PASS. 35_four_typefaces_one_page 9.10 -> 2.19 and 33_sans_nondefault_body 10.73 -> 4.49, both the 15 Nov baseline row exactly. A FOURTH BOUND WAS MEASURED AND REFUSED: MAX_FILL_TW=64 (inside the 54->74 gap) keeps marksheet-subject-left (10.71) and 326_itr_computation (2.38) at their HEAD values but loses the whole price-list family - price-list-2col-dense 6.67 -> 27.89, bus-timetable 0.27 -> 11.40, price-list-right-aligned-amounts 2.72 -> 12.37 - for 24 better / 3 worse against 48's 41 better / 5 worse. 64 is the cleaner-looking bound and the worse table; 48 is what landed."
+   },
+   {
+    "at": "2026-12-19 14:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "MEASURED, both gates, on the shipped bytes. LibreOffice matches the source almost exactly (35 lines both, first baseline 49.9 against 50.9, last 797.3 against 798.5, 1 sheet) - so the LibreOffice leg ",
+    "total": 42
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-08T13:19Z",
-  "state": "closed"
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 42,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "MEASURED, both gates, on the shipped bytes. LibreOffice matches the source almost exactly (35 lines both, first baseline 49.9 against 50.9, last 797.3 against 798.5, 1 sheet) - so the LibreOffice leg of this row is not the gap. Google 40/42: 18_displacement (source 0, render 1) and 59_shape_anchor (source 19 judged, render 1). 59_shape_anchor's own arithmetic says what that means: of 19 anchored runs this check could decide, 18 no longer sit in the same place inside the SAME box - it is not missing shapes (the .docx carries 11 wp:anchor) but anchoring that does not survive Google's layout. That is the same family as 18_displacement and it is one cause, not two. NOT LANDED: a general anchoring repair needs its own arm and a Google render per document that carries anchors, and this run had spent its measurement budget on row 1 of the queue. Next run: take the anchored-run placement, not the text flow - the text is already right in both renderers.",
+  "reasons": [
+   "MEASURED, both gates, on the shipped bytes. LibreOffice matches the source almost exactly (35 lines both, first baseline 49.9 against 50.9, last 797.3 against 798.5, 1 sheet) - so the LibreOffice leg of this row is not the gap. Google 40/42: 18_displacement (source 0, render 1) and 59_shape_anchor (source 19 judged, render 1). 59_shape_anchor's own arithmetic says what that means: of 19 anchored runs this check could decide, 18 no longer sit in the same place inside the SAME box - it is not missing shapes (the .docx carries 11 wp:anchor) but anchoring that does not survive Google's layout. That is the same family as 18_displacement and it is one cause, not two. NOT LANDED: a general anchoring repair needs its own arm and a Google render per document that carries anchors, and this run had spent its measurement budget on row 1 of the queue. Next run: take the anchored-run placement, not the text flow - the text is already right in both renderers."
+  ],
+  "skipped_at": "19 Dec 14:50",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:350_question_paper": {
   "attempts": 5,
@@ -4832,6 +4916,64 @@
   ],
   "last_attempt": "2026-12-08T14:40Z",
   "state": "open"
+ },
+ "regression:eq-fraction-03": {
+  "attempts": 5,
+  "history": [
+   {
+    "at": "2026-12-19 17:50",
+    "outcome": "reverted",
+    "reason": "attempt 6 (mode 3 of the charge cap): drop the charge when it exceeds the page's written height AND the page carries no table rows (ctx.pageRowCount==0). Whole corpus converted, bodies diffed against the same tree with the arm off: exactly 2 of 244 change (eq-mixed-06, product-catalogue-code-left-price-right). Scored on one pod, one engine: eq-mixed-06 70.67 -> 66.01 (-4.66), product-catalogue 70.44 -> 70.44 (bytes moved, score identical), newsletter-3col-header-footer 6.31 -> 6.31, eq-fraction-03 57.10 -> 57.10. NO DOCUMENT WORSE - the first arm on this class with no regression. The scope is refuted in the same measurement: eq-fraction-03 and product-catalogue did not move, so the display-equation pages ARE table pages and pageRowCount==0 excludes exactly the pages the arm was written for. NOT LANDED because rank.py refused the table: 'REGRESSION: 3 document(s) worse than baseline' - very-long-single-column-table 2.36 -> 41.32, table-across-page-break-repeated-header 2.01 -> 32.40, one-page-rotated-180-degrees 43.32 -> 67.85 - three documents untouched by the arm whose word/document.xml is byte-identical to the bytes the store's verdicts were measured on (244 compared, 244 same). Engine reverted, corpus rebuilt on 76ea28c21e01ef34, benchmarks/ restored to the committed tables, regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-19 16:55",
+    "outcome": "reverted",
+    "reason": "attempt 4: CAP ON THE CHARGE (p2w.gxcap). googleLineExcessTw charges one 1.18em box per mixed-size auto line, and on a display-equation sheet that is a full box per line: probed 606 pages of 244, exactly 4 pages carry a charge larger than their own written content, eq-fraction-03 worst at extra=13277 vs written=12551. Mode 1 clamp to written: GXCAP fires (13277->12551) and the .docx is BYTE-IDENTICAL (zero zip entries differ) and share5 57.10 -> 57.10 - the page-end arms read the charge as a threshold, not a dose, which closes every dose/scope/clamp arm on this class. Mode 2 drop the charge when it exceeds written: whole corpus converted, exactly 4 of 244 bodies change; scored both ways on one pod, one engine, property on/off only: newsletter-3col-header-footer 6.31 -> 89.67 (+83.36), eq-fraction-03 57.10 -> 49.42, eq-mixed-06 70.67 -> 66.01, product-catalogue-code-left-price-right 70.44 -> 0.47. Three better, one destroyed by 83 points: REFUSED under OWNERSHIP 4d. Engine reverted, corpus rebuilt on 76ea28c21e01ef34 (244/244), regress.py --check PASS. ALSO MEASURED: measure1.py (raw ConvertAll) reads 2.75 on this arm where the corpus path (which applies the merge) reads 49.42 - a 46-point gap, so measure1.py is not an instrument for this document."
+   },
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A1 floor-trigger: rewrite decision on 0.069em floor, table shave keeps 1.18em; built+converted, 132 of 244 docx changed; scored 30 of them both legs: 13 better 6 worse (302_radiology 0.00->2.89, 303 0"
+   },
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A2 gate-on-rewrite: ask floor only on pages whose 1.18em charge exceeds the page's own written height (probed all 244 with -Dp2w.debugBudget=1, 606 pages: exactly 4 pages, eq-fraction-03 12551/13277, "
+   },
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A3 clamp-at-page-end: the gated floor value replaces googleExtraTwSeen for EVERY page-end arm. 4 docx changed. FAILED: newsletter-3col-header-footer 6.31->90.37 (median 2.88->33.60, max 75.4->160.3) -"
+   },
+   {
+    "at": "2026-12-19 17:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 ",
+    "total": 4
+   }
+  ],
+  "last": null,
+  "last_attempt": "2026-12-19T11:25Z",
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 4,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 with written=12551 flow=12551 budget=16836. The .docx is BYTE-IDENTICAL to HEAD - every zip entry compared by content, zero entries differ - and share5 is 57.10 before and 57.10 after. WHY THIS MATTERS MORE THAN A NULL: it proves the page-end arms read the charge as a THRESHOLD, not a dose - written+extra=25102 still crosses the 16836 budget however the charge is scaled above written - which is the mechanical reason every dose, scope and clamp arm on this class (gxfloor, floored-exact, floored line box, A1, A3) returned the same trade. The dose axis is closed by measurement, not by argument. Row 1 closes at 5 of 5: the direction left is COUNT LINES, NOT BOXES (-Dp2w.debugFlow's fitted line count against the Google render's line count), which is a new class, not a sixth dose.",
+  "reasons": [
+   "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 with written=12551 flow=12551 budget=16836. The .docx is BYTE-IDENTICAL to HEAD - every zip entry compared by content, zero entries differ - and share5 is 57.10 before and 57.10 after. WHY THIS MATTERS MORE THAN A NULL: it proves the page-end arms read the charge as a THRESHOLD, not a dose - written+extra=25102 still crosses the 16836 budget however the charge is scaled above written - which is the mechanical reason every dose, scope and clamp arm on this class (gxfloor, floored-exact, floored line box, A1, A3) returned the same trade. The dose axis is closed by measurement, not by argument. Row 1 closes at 5 of 5: the direction left is COUNT LINES, NOT BOXES (-Dp2w.debugFlow's fitted line count against the Google render's line count), which is a new class, not a sixth dose."
+  ],
+  "skipped_at": "19 Dec 17:24",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:eq-inline-01": {
   "attempts": 5,

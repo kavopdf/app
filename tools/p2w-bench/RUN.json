@@ -1,13 +1,27 @@
 {
- "started_ts": 1797683408.6883974,
- "started": "18:00",
- "ended_ts": null,
- "ended": null,
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [],
+ "attempts": 4,
+ "class": "open:one-page-rotated-180-degrees",
+ "counted": [
+  [
+   "open:very-long-single-column-table",
+   3
+  ],
+  [
+   "open:table-across-page-break-repeated-header",
+   1
+  ],
+  [
+   "open:one-page-rotated-180-degrees",
+   1
+  ]
+ ],
+ "docs_improved": 5,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 3,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "18:18",
+ "started_ts": 1797684485.238722
 }

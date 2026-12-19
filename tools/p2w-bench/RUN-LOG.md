@@ -198,3 +198,7 @@
 | 19 Dec 16:20 | fixer | slot claimed - fixer running |
 | 19 Dec 17:24 | fixer | attempt regression:eq-fraction-03 -> reverted (0/4 moved) |
 | 19 Dec 18:00 | fixer | slot claimed - fixer running |
+| 19 Dec 18:18 | fixer | slot claimed - fixer running |
+| 19 Dec 18:45 | fixer | attempt open:very-long-single-column-table -> kept (3/? moved) |
+| 19 Dec 18:46 | fixer | attempt open:table-across-page-break-repeated-header -> kept (1/? moved) |
+| 19 Dec 18:46 | fixer | attempt open:one-page-rotated-180-degrees -> kept (1/? moved) |

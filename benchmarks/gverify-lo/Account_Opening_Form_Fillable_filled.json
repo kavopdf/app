@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-xrlp1by0/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/tmp/lo-one-i04j64y3/Account_Opening_Form_Fillable_filled.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -110,7 +110,7 @@
           {
             "page": 3,
             "runs": 149,
-            "n_out": 123,
+            "n_out": 121,
             "budget": 8,
             "every_run_out": false,
             "worst_pt": 19.33,
@@ -158,8 +158,8 @@
             "n_out": 126,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 359.22,
-            "worst_over_tolerance": 102.63
+            "worst_pt": 359.72,
+            "worst_over_tolerance": 102.78
           },
           {
             "page": 9,
@@ -171,7 +171,7 @@
             "worst_over_tolerance": 10.69
           }
         ],
-        "n_out": 988,
+        "n_out": 986,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -584,7 +584,7 @@
     },
     "59_shape_anchor": {
       "source": 1358,
-      "render": 104,
+      "render": 106,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -664,5 +664,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-xrlp1by0/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-i04j64y3/Account_Opening_Form_Fillable_filled.pdf"
 }

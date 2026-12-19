@@ -5,13 +5,11 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797683408.6883974
+    "agents_for_claim": 1797684485.238722
   },
-  "fixer_doing": "proved f8e22bf28 is the 3-document regression: parent engine reads 2.36/2.01/43.32, tree reads 41.32/32.40/67.85, same pod/renderer; testing a revert",
-  "fixer_doing_since": 1797685041.6899552,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797685041.6899564,
-  "fixer_started": 1797683408.6883974,
+  "fixer_last_beat": 1797686198.2770488,
+  "fixer_started": 1797684485.238722,
   "history": [
     {
       "at": "2026-12-04 22:08",

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-7whzgc3v/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-_dixswse/table-across-page-break-repeated-header.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -89,8 +89,8 @@
             "n_out": 32,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 31.57,
-            "worst_over_tolerance": 14.09
+            "worst_pt": 31.17,
+            "worst_over_tolerance": 13.92
           }
         ],
         "n_out": 316,
@@ -120,134 +120,134 @@
             "text": "Page 1 of 3"
           },
           {
-            "abs_pt": 31.57,
-            "dy": -31.57,
+            "abs_pt": 31.17,
+            "dy": -31.17,
             "size": 6.4,
             "text": "Nirvaan Packaging Industries  \u00b7  stock r"
           },
           {
-            "abs_pt": 31.57,
-            "dy": -31.57,
+            "abs_pt": 31.17,
+            "dy": -31.17,
             "size": 6.4,
             "text": "Page 3 of 3"
           },
           {
-            "abs_pt": 28.98,
-            "dy": -28.98,
+            "abs_pt": 29.08,
+            "dy": -29.08,
             "size": 6.8,
             "text": "Nos"
           },
           {
-            "abs_pt": 20.48,
-            "dy": -20.48,
+            "abs_pt": 19.08,
+            "dy": -19.08,
             "size": 7.4,
             "text": "Closing stock value as on 30 September 2"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "42"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "NPI-1041"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "Poly bag 12x16"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "3,040"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "2,437"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "1,042"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "4,435"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "276.05"
           },
           {
-            "abs_pt": 18.68,
-            "dy": -18.68,
+            "abs_pt": 17.28,
+            "dy": -17.28,
             "size": 6.8,
             "text": "12,24,281.75"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "41"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "NPI-1040"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "Carton 5 ply 18x12x10"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "446"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "1,282"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "1,036"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "692"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "270.29"
           },
           {
-            "abs_pt": 10.58,
-            "dy": -10.58,
+            "abs_pt": 10.68,
+            "dy": -10.68,
             "size": 6.8,
             "text": "1,87,040.68"
           },
@@ -506,7 +506,7 @@
     },
     "59_shape_anchor": {
       "source": 450,
-      "render": 440,
+      "render": 450,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -555,5 +555,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-7whzgc3v/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-_dixswse/table-across-page-break-repeated-header.pdf"
 }

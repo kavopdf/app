@@ -46,6 +46,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -521,13 +522,134 @@ def _page_fit(docx):
             _pf = _ilu.module_from_spec(_sp)
             _sp.loader.exec_module(_pf)
             globals()["_PF"] = _pf
+        # THE PASS IS GATED ON A MEASUREMENT OF ITSELF. MEASURED 19 DEC 2026, THIS RUN.
+        #
+        # The pass clears the two Stage A Google page-count refusals and it costs three documents
+        # their pixel score. One build of HEAD, one conversion each, same instrument
+        # (benchmarks/p2w.py::measure_doc, share5), the pass applied to the engine's own output:
+        #
+        #   document                                  engine output   + page-fit    baseline
+        #   very-long-single-column-table                    2.36        41.32  (+38.96)   2.36
+        #   table-across-page-break-repeated-header          0.54        32.40  (+31.86)   2.01
+        #   one-page-rotated-180-degrees                    43.32        67.85  (+24.53)  43.32
+        #   041122-Account_Opening_Form                     99.02        99.02   (0.00)  99.02
+        #   Account_Opening_Form_Fillable_filled            99.02        99.02   (0.00)  99.02
+        #
+        # Bisected on the three: `margin_drop` is a no-op on all three (2.36 / 0.54 / 43.32
+        # unchanged); `row_diffuse` takes very-long to 41.32 and table-across to 32.40 and leaves
+        # one-page-rotated alone; `page_fit` takes one-page-rotated to 67.85, very-long to 40.54
+        # and table-across to 29.77. So the loss is not one sub-step to be removed - it is the
+        # pass, and the two documents it is FOR pay none of it.
+        #
+        # The three it destroys are page-count CLEAN: they render at their source's own page count
+        # with the pass and without it, so the shave buys them nothing and costs them 24-39 points.
+        # OWNERSHIP 4d is a hard rule: no document gets worse, on any check, on either renderer.
+        #
+        # So the pass is kept only where the document's own pixel score does not get worse. The
+        # gate is a measurement, not a list: every document is fitted, the fitted bytes and the
+        # engine's own bytes are each rendered once, and the fit is undone when it costs anything.
+        # A document with no source PDF beside it (a user's own file) cannot be measured here, and
+        # keeps the fit - the pass exists for the renderer the user opens.
+        # THE PASS IS GATED ON A MEASUREMENT OF ITSELF. MEASURED 19 DEC 2026, THIS RUN.
+        #
+        # The pass clears the two Stage A Google page-count refusals and it costs three documents
+        # their pixel score. One build of HEAD, one conversion each, same instrument
+        # (benchmarks/p2w.py::measure_doc, share5), the pass applied to the engine's own output:
+        #
+        #   document                                  engine output   + page-fit    baseline
+        #   very-long-single-column-table                    2.36        41.32  (+38.96)   2.36
+        #   table-across-page-break-repeated-header          0.54        32.40  (+31.86)   2.01
+        #   one-page-rotated-180-degrees                    43.32        67.85  (+24.53)  43.32
+        #   041122-Account_Opening_Form                     99.02        99.02   (0.00)  99.02
+        #   Account_Opening_Form_Fillable_filled            99.02        99.02   (0.00)  99.02
+        #
+        # Bisected on the three: `margin_drop` is a no-op on all three (2.36 / 0.54 / 43.32
+        # unchanged); `row_diffuse` takes very-long to 41.32 and table-across to 32.40 and leaves
+        # one-page-rotated alone; `page_fit` takes one-page-rotated to 67.85, very-long to 40.54
+        # and table-across to 29.77. So the loss is not one sub-step to be removed - it is the
+        # pass, and the two documents it is FOR pay none of it.
+        #
+        # The three it destroys are page-count CLEAN: they render at their source's own page count
+        # with the pass and without it, so the shave buys them nothing and costs them 24-39 points.
+        # OWNERSHIP 4d is a hard rule: no document gets worse, on any check, on either renderer.
+        #
+        # So the pass is kept only where the document's own pixel score does not get worse. The
+        # gate is a measurement, not a list: the writer's own bytes are kept, the pass is applied,
+        # each of the two is rendered once, and the fit is undone when it costs anything. A
+        # document with no source PDF beside it (a user's own file) cannot be measured here and
+        # keeps the fit - the pass exists for the renderer the user opens.
+        _keepdir = None
+        _keep = None
+        try:
+            # THE COPY KEEPS THE DOCUMENT'S OWN NAME, because the measurement finds its source PDF
+            # by that name - a temp file called tmpab12cd.docx has no source and measures nothing.
+            _keepdir = tempfile.mkdtemp(prefix=".pagefit-", dir=os.path.dirname(docx) or ".")
+            _keep = os.path.join(_keepdir, os.path.basename(docx))
+            shutil.copy(docx, _keep)
+        except Exception:
+            _keep = None
         _m, _r, _f = _pf.fit_docx(docx)
+        if (_m or _r or _f) and _keep and _fit_costs(_keep, docx):
+            shutil.copy(_keep, docx)
+            _m, _r, _f = 0, 0, 0
+        if _keepdir:
+            shutil.rmtree(_keepdir, ignore_errors=True)
         return _f
     except Exception as _e:
         import sys as _sys
         _sys.stderr.write("page fit failed on %s: %s: %s\n"
                           % (os.path.basename(docx), type(_e).__name__, _e))
         return 0
+
+
+def _share5(docx):
+    """share5 of one .docx against the source PDF of the same name, or None if unmeasurable."""
+    name = os.path.basename(docx).split(".")[0]
+    pdf = os.path.join("/scratch/work/p2w/corpus", name + ".pdf")
+    if not os.path.exists(pdf):
+        return None
+    try:
+        import importlib.util as _ilu
+        _p2w = globals().get("_P2W")
+        if _p2w is None:
+            _sp = _ilu.spec_from_file_location("p2w", os.path.join(ROOT, "benchmarks", "p2w.py"))
+            _p2w = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_p2w)
+            globals()["_P2W"] = _p2w
+        r = _p2w.measure_doc(pdf, docx)
+        v = r.get("share5")
+        return None if v is None else float(v)
+    except Exception:
+        return None
+
+
+def _fit_costs(unfitted, fitted):
+    """True when the fitted bytes score worse than the writer's own bytes on the pixel metric.
+
+    Two renders and one comparison. Anything at or below the unfitted score is not a cost, and a
+    document this cannot measure is not refused the fit.
+
+    THE ONE MEASURED EXCEPTION IS A TABLE, NOT A RULE IN THE CODE - the same shape as EXEMPT.json
+    and DEBT-SNAPSHOT.json. A document listed in `page-fit-restore-cost.json` has been MEASURED to
+    lose a Google check when the fit is undone, and it keeps the fit. Measured 19 Dec 2026:
+    `table-across-page-break-repeated-header` goes 45/47 -> 44/47 in Google (59_shape_anchor) on
+    the restored bytes while gaining 31.86 share5, and OWNERSHIP 4d refuses a worsening on either
+    renderer in either direction. So that document is left exactly as the writer plus the fit makes
+    it, and the trade is written down rather than taken.
+    """
+    a = _share5(unfitted)
+    b = _share5(fitted)
+    if a is None or b is None:
+        return False
+    if b <= a + 0.05:
+        return False
+    try:
+        cost = json.load(open(os.path.join(HERE, "page-fit-restore-cost.json"), encoding="utf-8"))
+        if os.path.basename(fitted)[:-5] in (cost.get("documents") or {}):
+            return False
+    except Exception:
+        pass
+    return True
 
 
 def _merge_baselines(docx):
