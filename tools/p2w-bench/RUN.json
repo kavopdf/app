@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "cach-01",
+  "fres-01"
+ ],
  "attempts": 3,
  "class": "open:one-page-rotated-180-degrees",
  "counted": [

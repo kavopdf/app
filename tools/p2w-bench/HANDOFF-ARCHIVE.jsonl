@@ -1678,3 +1678,7 @@
 {"_list": "notes", "_entry": {"at": "23:30", "text": "attempt 189 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "00:14", "text": "attempt 9 on page-count:041122-Account_Opening_Form -> reverted"}}
 {"_list": "notes", "_entry": {"at": "00:14", "text": "attempt 10 on page-count:041122-Account_Opening_Form -> reverted"}}
+{"_list": "notes", "_entry": {"at": "00:17", "text": "agent deployed: page-count:041122-Account_Opening_Form / A - which code path emits the in-cell empty filler and where the 3 extra sheets come"}}
+{"_list": "agents", "_entry": {"id": "explA-01", "class": "explore", "angle": "A", "question": "diagnose why Google paginates the four refused documents - found the 768pt-vs-428pt flow and that all 36 anchors are wrapNone", "expected": "17:05", "deployed": "17:23", "status": "running", "finding": "", "deployed_at": "2026-12-18T17:23"}}
+{"_list": "notes", "_entry": {"at": "00:17", "text": "agent deployed: page-count:Prakashan_Print_Fidelity_Handbook / B - which declared page of Prakashan Google splits, and what sameBlockAcrossGap did"}}
+{"_list": "agents", "_entry": {"id": "explB-01", "class": "explore", "angle": "B", "question": "synthesise the whole page-count history: 43 distinct approaches, what is proven dead, what is still open", "expected": "17:05", "deployed": "17:23", "status": "running", "finding": "", "deployed_at": "2026-12-18T17:23"}}
