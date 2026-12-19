@@ -32440,3 +32440,8 @@
 {"t": 1797724429.958931, "ist": "05:23:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797724499.682222, "ist": "05:24:59", "ev": "beat", "d": "row 1: preparing the autoEm arm, backing up the HEAD cache"}
 {"t": 1797724582.9256475, "ist": "05:26:22", "ev": "beat", "d": "row 1 attempt 2: gating the pinned-only auto rewrite behind a property to test it"}
+{"t": 1797724711.6888297, "ist": "05:28:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797724714.1193888, "ist": "05:28:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797724714.1578434, "ist": "05:28:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797724717.73988, "ist": "05:28:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797724721.272024, "ist": "05:28:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
