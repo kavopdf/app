@@ -15,7 +15,7 @@ Every other class table comes from `RANKING.csv`, a soffice render — a rendere
 
 `round.py --close-round` reads this file. A round cannot close while a row here says OPEN.
 
-Last regenerated: 2026-12-19 13:50 IST
+Last regenerated: 2026-12-19 19:26 IST
 
 ## Classes, ranked by gap (Google fails − LibreOffice fails)
 
@@ -42,6 +42,7 @@ Last regenerated: 2026-12-19 13:50 IST
 | `46_text_crossing_rule` | 46_text_crossing_rule | 2 | OPEN | 1 | 1 | 2 |
 | `31_pages_lost_their_text` | 31_pages_lost_their_text | 1 | OPEN | 1 | 0 | 1 |
 | `34b_span_colour_match` | 34b_span_colour_match | 1 | OPEN | 1 | 0 | 1 |
+| `26_text_overlap` | 26_text_overlap | 13 | OPEN | 0 | 13 | 13 |
 | `35_rotation` | 35_rotation | 12 | OPEN | 0 | 12 | 12 |
 | `37_super_subscript` | 37_super_subscript | 9 | OPEN | 0 | 9 | 9 |
 | `66_table_cell_width` | 66_table_cell_width | 8 | OPEN | 0 | 8 | 8 |
@@ -54,7 +55,6 @@ Last regenerated: 2026-12-19 13:50 IST
 | `40_link_targets` | 40_link_targets | 1 | OPEN | 0 | 1 | 1 |
 | `50_annotation_text` | 50_annotation_text | 1 | OPEN | 0 | 1 | 1 |
 | `64_table_span_across` | 64_table_span_across | 1 | OPEN | 0 | 1 | 1 |
-| `26_text_overlap` | 26_text_overlap | 13 | OPEN | 0 | 14 | 13 |
 | `36_underline_rules` | 36_underline_rules | 3 | OPEN | 0 | 4 | 3 |
 | `27_text_off_page` | 27_text_off_page | 1 | OPEN | 0 | 2 | 1 |
 | `34a_span_size_match` | 34a_span_size_match | 2 | OPEN | 0 | 4 | 2 |
