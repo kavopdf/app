@@ -30738,3 +30738,4 @@
 {"t": 1797656194.6710339, "ist": "10:26:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797656194.6914113, "ist": "10:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797656198.4378307, "ist": "10:26:38", "ev": "beat", "d": "relay: slot claimed, implementing the shape merge on the anchor emitter"}
+{"t": 1797656406.3830798, "ist": "10:30:06", "ev": "beat", "d": "relay: anchor-merge attempt measured (11 pages, unchanged) and reverted; recording it"}
