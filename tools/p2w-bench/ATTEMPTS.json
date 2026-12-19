@@ -5357,7 +5357,7 @@
   "status": "OPEN"
  },
  "regression:payslip-label-left-amount-right": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -5383,6 +5383,18 @@
     "outcome": "reverted",
     "reason": "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unc",
     "total": 38
+   },
+   {
+    "at": "2026-12-20 05:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "claim: fixer takes the slot"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Pr",
+    "total": 38
    }
   ],
   "last": null,
@@ -5392,12 +5404,14 @@
   "last_total": 38,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unchanged, same four failures (17_matched_runs, 18_displacement, 47_margins, 53_embedded_faces), page count 1/1, 18_displacement med_dy 6.5 -> 7.1 and n_out 82 -> 82. LibreOffice share5 9.27 -> 5.52 reproduced. So the arm is a LibreOffice-proxy win and a GOOGLE-side no-op, and Google is primary: not landed. Blast radius is 185 of 244 documents (FINDINGS 20DEC), so the page-count pass it would need buys nothing on the renderer that counts.",
+  "reason": "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Property added to DocxWriter.java, engine rebuilt, default proven byte-identical (payslip content sha 5c44b3d2b240e143 both builds). Result: LibreOffice share5 9.27 -> 4.44 (better than autoEm's 5.52 and below the 5.59 baseline) but GOOGLE 38/42 -> 33/42 with 01_page_count source=1 render=2 - it RE-OPENS A STAGE A REFUSAL, which is the one thing Stage A forbids. Refuted on Google, patch reverted, tree rebuilt from HEAD.",
   "reasons": [
    "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
-   "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unchanged, same four failures (17_matched_runs, 18_displacement, 47_margins, 53_embedded_faces), page count 1/1, 18_displacement med_dy 6.5 -> 7.1 and n_out 82 -> 82. LibreOffice share5 9.27 -> 5.52 reproduced. So the arm is a LibreOffice-proxy win and a GOOGLE-side no-op, and Google is primary: not landed. Blast radius is 185 of 244 documents (FINDINGS 20DEC), so the page-count pass it would need buys nothing on the renderer that counts."
+   "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unchanged, same four failures (17_matched_runs, 18_displacement, 47_margins, 53_embedded_faces), page count 1/1, 18_displacement med_dy 6.5 -> 7.1 and n_out 82 -> 82. LibreOffice share5 9.27 -> 5.52 reproduced. So the arm is a LibreOffice-proxy win and a GOOGLE-side no-op, and Google is primary: not landed. Blast radius is 185 of 244 documents (FINDINGS 20DEC), so the page-count pass it would need buys nothing on the renderer that counts.",
+   "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Property added to DocxWriter.java, engine rebuilt, default proven byte-identical (payslip content sha 5c44b3d2b240e143 both builds). Result: LibreOffice share5 9.27 -> 4.44 (better than autoEm's 5.52 and below the 5.59 baseline) but GOOGLE 38/42 -> 33/42 with 01_page_count source=1 render=2 - it RE-OPENS A STAGE A REFUSAL, which is the one thing Stage A forbids. Refuted on Google, patch reverted, tree rebuilt from HEAD."
   ],
   "requeues": 0,
   "status": "OPEN"
