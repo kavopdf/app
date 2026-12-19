@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 20:05 → running IST · 17 min**
+**19 Dec 2026 · slot 20:05 → running IST · 21 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 11.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 11.2 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -37,38 +37,23 @@
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 20:24 | **reverted** | None/None |  |
+| 20:25 | **reverted** | None/None |  |
+| 20:25 | **reverted** | None/None |  |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> Nothing "failed" this run and one patch landed, so this section answers the question the pipeline
-> actually asked: why three documents sat 24-39 points worse than baseline through four runs without
-> anyone landing a fix.
->
-> The 16:19 run found the three, found their `word/document.xml` byte-identical to what the store had
-> measured, could not name a cause, and concluded that no commit could be made from a fresh pod. That
-> reading cost the pipeline its ability to land anything, and it was wrong in one specific way: it
-> compared the fresh bytes against the STORE, which is the same engine, instead of against the
-> BASELINE, which is 15 Nov and a different byte string. pending.py says so in its own words on every
-> one of those rows - "this document was better on 15 Nov - a commit since then made it worse".
->
-> So the number was not a pod artifact, not a font, not a renderer build. One build of HEAD, one
-> conversion each, scored twice with the same instrument, and the three come back to 2.36 / 0.54 /
-> 43.32 the moment the page-fit post-pass is removed - two of them to their baseline exactly, to the
-> hundredth. Sub-step bisect: margin_drop is a no-op on all three; row_diffuse and page_fit both move
-> ink, on different documents, so there is no step to delete.
->
-> What blocked the last four runs was not the engine and not the pod. It was a post-pass added earlier
-> today that fixes two Google page-count refusals and costs three other documents their pixel score,
-> and a run that read its own byte comparison as evidence about the pod rather than about the pass.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 11.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 11.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -77,18 +62,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `explAUDIT-01` | is a byte-proof carry of the 17dec Google page count | 20:24 | - | - |
+| `explGATE-01` | what do pending.py 196 and classpick.py 48 each coun | 20:24 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:05 → running · 17 min |
+| Slot window | 20:05 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 28 |
 | Longest silence | **12.5 min** — from 20:06:23, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **12 min of 15 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **15 min of 20 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,8 +84,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `################` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:

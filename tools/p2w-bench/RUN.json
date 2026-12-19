@@ -1,13 +1,16 @@
 {
- "started_ts": 1797690950.0858996,
- "started": "20:05",
- "ended_ts": null,
- "ended": null,
+ "agents": [
+  "explAUDIT-01",
+  "explGATE-01"
+ ],
+ "attempts": 3,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "20:05",
+ "started_ts": 1797690950.0858996
 }

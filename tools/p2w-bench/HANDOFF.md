@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pA-05 | 00_page_count | A | every page-count arm already tried, per document, with its measured be | 18:23 | 18:33 | running |  |
-| 00_pB-06 | 00_page_count | B | the exact list, class split and gcheck command for the 24 documents th | 18:30 | 19:52 | running |  |
 | 00_pA-06 | 00_page_count | A | the 2 pt on page 9 - a general construct that shaves a page whose laid | 21:52 | 21:45 | running |  |
 | 00_pB-03 | 00_page_count | B | Prakashan's 95 pt - is the multiscript table fittable without shrinkin | 21:52 | 21:49 | running |  |
 | pageA-01 | page-count:041122-Account_Opening_Form | A | which code path emits the in-cell empty filler and where the 3 extra s | 00:17 | 00:30 | landed | FINDINGS/18DEC-THE-THREE-REFUSALS-ARE-THE-CELL-CHARGE-THE-BREAK-TEST-IS-FORBIDDEN-TO-SEE-18DEC-fixer.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pageExplore-02 | page-count | Explore | a cell-wrap charge for page-fit.py - the per-face line box, the exact  | 12:58 | 13:36 | running |  |
 | cach-01 | cache-key blast radius: a full 244 conversion through the real path moves exactly 2 documents (the two the gate restores); convert_one's _side NameError; _page_fit not idempotent; 246 s per full conversion at -j2 |  |  | 19:22 |  | running |  |
 | fres-01 | fresh-pod table mismatch: not a pod artifact - the three documents are the page-fit post-pass, and the committed table's numbers for them are 15 Nov bytes |  |  | 19:22 |  | running |  |
+| explAUDIT-01 | explore | AUDIT | is a byte-proof carry of the 17dec Google page count onto this engine  | 20:24 | 14:32 | running |  |
+| explGATE-01 | explore | GATE | what do pending.py 196 and classpick.py 48 each count, and does regres | 20:24 | 14:40 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:08` attempt 202 on 00_page_count -> kept (2/244 moved)
-- `08:14` agent deployed: page-count / site-map - map the writer's page/segment layout model for a gated page-fit pass - returned 
 - `08:22` agent deployed: page-count / carrier - locate the blank sheet in the .docx bytes and name the arm - found body[402], th
 - `10:30` attempt 206 on 00_page_count -> reverted (0/3 moved)
 - `11:12` attempt 207 on 00_page_count -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:22` agent deployed: cache-key blast radius: a full 244 conversion through the real path moves exactly 2 documents (the two the gate restores); convert_one's _side NameError; _page_fit not idempotent; 246 s per full conversion at -j2 /  - 
 - `19:22` agent deployed: fresh-pod table mismatch: not a pod artifact - the three documents are the page-fit post-pass, and the committed table's numbers for them are 15 Nov bytes /  - 
 - `19:25` attempt 1 on regression:gst-invoice-multipage-item-table -> reverted
+- `20:24` agent deployed: explore / AUDIT - is a byte-proof carry of the 17dec Google page count onto this engine sound? - v
+- `20:24` agent deployed: explore / GATE - what do pending.py 196 and classpick.py 48 each count, and does regress.py --che
 
 ## Where the rest of the state lives
 

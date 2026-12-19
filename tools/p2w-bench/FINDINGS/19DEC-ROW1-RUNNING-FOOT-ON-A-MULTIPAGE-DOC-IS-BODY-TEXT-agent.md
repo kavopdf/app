@@ -109,3 +109,65 @@ patch I can land safely in one slot:
 
 Attempt recorded in `ATTEMPTS.json` under `00_page_count` (the page-count row this run closed) and
 in this file for the regression row. This row stays OPEN and at row 1.
+
+---
+
+# Also attempted: pending row 2, 59_landscape_mixed_portrait — measured, near-miss, not landed
+
+Row 2 said `share5 0.00 -> 14.67 (+14.67)`, Google 40/42, failing 18_displacement and
+59_shape_anchor. Probed in Google against a real render:
+
+    pages source=2 google=2        GOOGLE 40/42 FAIL
+      18_displacement  source=0  render=1      59_shape_anchor  source=30  render=0
+    share@5px 31.21% (page 2), median 3.36 pt, max 8.64 pt, recall 100.00%
+        page 1  0.07%  median 0.96 pt  max 3.36 pt  clean
+        page 2  31.21% median 3.36 pt  max 8.64 pt  displacement
+
+Page 1 is clean. Page 2 is not shifted as a block — it is STRETCHED: the page-2 running head
+(`SVIT Civil Engineering • Site visit re` and `Page 2`) sits 24.79 pt HIGH, while the table's own
+header row (`Unit`, `Dimensions`, `Detention time`, `Design value`, `Observed`) sits 7.98 pt LOW.
+A uniform page offset moves every run the same way; this moves the top up and the body down, so the
+page's content occupies a taller span than the source's.
+
+Why this is close to landable and was still not landed: the failure is a 3.36 pt median against a
+`clamp(0.35*size, 1.5, 4.5)` pt tolerance — roughly 3.0 pt for 8.5 pt text — so it is a near miss on
+one page, not a structural break. But the two ends move in opposite directions, which means two
+separate spacings are wrong (the head's top offset and the table's before-gap), and a fix for one
+without the other would move the number without closing the row. On a 2-page landscape document with
+`59_shape_anchor` also at 0 of 30, there are three defects on this row, not one.
+
+Next run: take the page-2 head offset and the table's `w:before` together, and measure all 244 — this
+row is one of the 49 that are one check from clean only after all three are addressed.
+
+---
+
+# Also attempted: pending row 3, mutual-fund-statement — five checks, not one
+
+Row 3 said `share5 12.05 -> 19.50 (+7.45)`, Google 42/47. Probed in Google:
+
+    pages source=2 google=2        GOOGLE 42/47 FAIL
+      18_displacement  source=0  render=2      25_invisible_text source=0  render=4
+      44_header_footer source=14 render=10     59_shape_anchor   source=234 render=37
+      66_table_cell_width source=4 render=1
+    share@5px 47.49% (page 1) median 4.32 pt max 21.60 pt
+        page 1 47.49% median 4.32 pt max 21.60 pt
+        page 2 21.58% median 5.76 pt max 28.32 pt
+
+This row is not a displacement row that happens to fail five checks. It is five independent defects:
+two pages of displacement, four pages of invisible text, four header/footer items missing
+(14 -> 10), 197 of 234 shape anchors absent (234 -> 37), and three table cells whose width is wrong
+(4 -> 1). `25_invisible_text` on FOUR pages is the one to take first — it is a visible defect on the
+page the user opens, and its own detector carries the measured constants (BG_RING_PT 0.5,
+BG_PURITY 0.90, BG_TOL 0.08) that decide it.
+
+Not landed: with five checks open there is no single change whose effect could be attributed, and
+attribution is what makes an attempt evidence rather than a guess. Recorded with its before numbers
+so the next run starts from a measurement instead of re-deriving one.
+
+Reading for the next run: `59_shape_anchor` at 234 -> 37 on this document and 318 -> 17 on row 1 and
+30 -> 0 on row 2 is the same pattern three times — the source draws its rules as line shapes and the
+render draws them as table borders. That is now three measured instances. Before any more rows are
+worked, it is worth proving on one document whether those anchors are PAINTED in the render (a pixel
+comparison of the rule's own row) or genuinely lost. If painted, the check is measuring the engine's
+mechanism rather than the page, and that is a finding about the detector, not about the document —
+and it would need its proof recorded before the check is touched, not after.

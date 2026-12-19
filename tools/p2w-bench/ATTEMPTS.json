@@ -4885,6 +4885,18 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
+ "regression:59_landscape_mixed_portrait": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 20:25",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T14:55Z",
+  "state": "open"
+ },
  "regression:79_inr_indian_digit_grouping_table": {
   "attempts": 5,
   "history": [
@@ -5029,7 +5041,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:gst-invoice-multipage-item-table": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -5055,9 +5067,15 @@
     "outcome": "finding",
     "reason": "Measured the row in Google with probe.py (43/47, share@5px 56.80%, pages 4->4). The displacement is page furniture: letterhead ~40pt high on every page and the running foot 64.4/110.4/110.4/91.0pt high on pages 1/2/3/4 - a DIFFERENT offset per page, which is a line placed by flow. Cause quoted from DocxWriter.footPart: 'Single-page documents only ... on a multi-page document the foot repeats and the body copy of it is the only record of where the writer put it on each page; that is not measured here, so this returns the document unchanged', enforced by 'if (xml.contains(\"<w:br w:type=\\\"page\\\"/>\")).' This document is 4 pages, so the foot hoist is skipped. Not landed: widening footPart to multi-page needs a per-page foot band and a re-derivation of the four regression guards, and a one-document measurement cannot regression-check it across 244 - OWNERSHIP 4d. Written up in FINDINGS/19DEC-ROW1-RUNNING-FOOT-ON-A-MULTIPAGE-DOC-IS-BODY-TEXT-agent.md. Row stays OPEN.",
     "total": 4
+   },
+   {
+    "at": "2026-12-19 20:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-19T14:54Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "reverted"
@@ -5067,7 +5085,20 @@
    "the three post-passes are innocent on this document: real-path conversion with them disabled and with them applied both read share5 28.55, identical, against a 10.44 baseline. The deficit is in the writer and needs an engine-commit bisect. Also measured: Google records carry no 18_displacement.med_dy at all (0 of 244) because 'checks' is a fingerprint string in the Google store and a check dict in the LO store, so the fit-the-charge-to-med_dy instruction has no Google data to fit; and 29 of the 78 measured regression rows are displaced UP, so no single downward charge can be the payer. See FINDINGS/19DEC-ROW-1-IS-THE-WRITER-AND-GOOGLE-HAS-NO-DISPLACEMENT-DATA-19DEC-relay.md"
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
+ },
+ "regression:mutual-fund-statement": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 20:25",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T14:55Z",
+  "state": "open"
  },
  "regression:newspaper-2col-fullwidth-headline": {
   "attempts": 1,
