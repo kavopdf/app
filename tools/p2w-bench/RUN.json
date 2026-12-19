@@ -1,16 +1,13 @@
 {
- "agents": [
-  "explExplore-01",
-  "explExplore-02"
- ],
- "attempts": 5,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "11:33",
- "ended_ts": 1797660190.911354,
+ "started_ts": 1797661696.8224277,
+ "started": "11:58",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "11:00",
- "started_ts": 1797658215.5176094
+ "needs_human": 0
 }
