@@ -4596,7 +4596,7 @@
   "state": "closed"
  },
  "regression:350_question_paper": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-15 00:21",
@@ -4616,9 +4616,30 @@
     "outcome": "lead",
     "reason": "ARM: measure where the 93 pt goes. Google 39/42, page 1 spans 31.1-742.7 against the source's 36.0-835.4; the [08] row marks are 21.6 pt apart in the render and 26.6 pt in the source. 35 of the document's 70 paragraphs declare w:line below 200 with lineRule=auto (w:line=17 is 7 percent of a line) and Google clamps each to the glyph box. Ruled out: the post-passes (raw ConvertOne and the shipped build carry identical w:spacing) and page-fit (no tables, no explicit page break). NOT LANDED: 67 of 244 documents carry such a paragraph and this run had no budget for 67 Google renders, so the fix is named and not attempted.",
     "total": 5
+   },
+   {
+    "at": "2026-12-19 14:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the",
+    "total": null
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-14T18:51Z",
+  "last_engine": "f8e22bf28",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the source's 26.6, page last y 756.6 -> 840.0 on a 841.9 sheet; and the engine's own flow model then merged the label fragment into the question paragraph (1a. [08]schemas. as one <w:p>, w:line=177 exact). Worse on every count on the secondary gate before any Google render, so reverted the same run; the tree is back to 76ea28c21e01ef34 and all 244 rows current.",
+  "reasons": [
+   "ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the source's 26.6, page last y 756.6 -> 840.0 on a 841.9 sheet; and the engine's own flow model then merged the label fragment into the question paragraph (1a. [08]schemas. as one <w:p>, w:line=177 exact). Worse on every count on the secondary gate before any Google render, so reverted the same run; the tree is back to 76ea28c21e01ef34 and all 244 rows current."
+  ],
   "state": "open"
  },
  "regression:35_four_typefaces_one_page": {
