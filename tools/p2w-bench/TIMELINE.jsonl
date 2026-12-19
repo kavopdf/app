@@ -30739,3 +30739,7 @@
 {"t": 1797656194.6914113, "ist": "10:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797656198.4378307, "ist": "10:26:38", "ev": "beat", "d": "relay: slot claimed, implementing the shape merge on the anchor emitter"}
 {"t": 1797656406.3830798, "ist": "10:30:06", "ev": "beat", "d": "relay: anchor-merge attempt measured (11 pages, unchanged) and reverted; recording it"}
+{"t": 1797656431.3518965, "ist": "10:30:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797656432.972264, "ist": "10:30:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797656433.0104911, "ist": "10:30:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797656436.7320123, "ist": "10:30:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
