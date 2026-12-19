@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797708830.3890736
   },
-  "fixer_doing": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)",
-  "fixer_doing_since": 1797710318.2566805,
+  "fixer_doing": "p2w.py: scoring 10_stamp_as_image (10 in this pass)",
+  "fixer_doing_since": 1797710327.845638,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797710318.2566807,
+  "fixer_last_beat": 1797710327.8456388,
   "fixer_started": 1797708830.3890736,
   "history": [
     {
