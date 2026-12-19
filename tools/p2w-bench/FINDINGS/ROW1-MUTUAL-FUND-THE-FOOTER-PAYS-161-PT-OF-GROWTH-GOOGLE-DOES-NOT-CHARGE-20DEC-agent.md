@@ -102,3 +102,24 @@ Two findings from that fit that bound what may be built next:
 
 Full tables and the script's own output: `/scratch/input/CHARGE-FIT-20DEC.md` from this run's agent
 (returned as `CHARGE-FIT-20DEC.md`; a later run should commit it into FINDINGS/).
+
+## 7. The blast radius of the candidate, measured
+
+`-Dp2w.autoEm=1.10` is not a narrow arm. Counted on the converted corpus in `/scratch/work/p2w/out`:
+
+    documents converted          244
+    using lineRule="auto"        185
+
+so the arm changes the emitted box on up to **185 of 244 documents**, not on the 40 the page-count
+lever touched. That is why it is not landable inside a slot that cannot also re-measure Google page
+counts: the proof it needs is a `gpage.py` page-count pass over ~185 documents (about 740 Drive
+calls), and without it a page count could move on any of them and re-open Stage A.
+
+It moves the top three pending rows on the LibreOffice leg, measured this run:
+
+    mutual-fund-statement                 19.50 -> 0.31   (baseline 12.05)  Google 2 of 2 pages, rendered
+    payslip-label-left-amount-right        9.27 -> 5.52   (baseline  5.59)  not rendered
+    06_rect_paid_stamp_red_transparent     3.66 -> 1.90   (baseline  0.00)  not rendered
+
+That is a real signal on the queue's head, and the next run's first job is the page-count pass that
+turns it into a decision.
