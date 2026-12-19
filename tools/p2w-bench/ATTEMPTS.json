@@ -4860,7 +4860,7 @@
   "state": "open"
  },
  "regression:eq-fraction-03": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-19 16:55",
@@ -4881,10 +4881,36 @@
     "at": "2026-12-19 15:28",
     "outcome": "reverted",
     "reason": "A3 clamp-at-page-end: the gated floor value replaces googleExtraTwSeen for EVERY page-end arm. 4 docx changed. FAILED: newsletter-3col-header-footer 6.31->90.37 (median 2.88->33.60, max 75.4->160.3) -"
+   },
+   {
+    "at": "2026-12-19 17:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 ",
+    "total": 4
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-19T11:25Z",
-  "state": "open"
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 4,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 with written=12551 flow=12551 budget=16836. The .docx is BYTE-IDENTICAL to HEAD - every zip entry compared by content, zero entries differ - and share5 is 57.10 before and 57.10 after. WHY THIS MATTERS MORE THAN A NULL: it proves the page-end arms read the charge as a THRESHOLD, not a dose - written+extra=25102 still crosses the 16836 budget however the charge is scaled above written - which is the mechanical reason every dose, scope and clamp arm on this class (gxfloor, floored-exact, floored line box, A1, A3) returned the same trade. The dose axis is closed by measurement, not by argument. Row 1 closes at 5 of 5: the direction left is COUNT LINES, NOT BOXES (-Dp2w.debugFlow's fitted line count against the Google render's line count), which is a new class, not a sixth dose.",
+  "reasons": [
+   "attempt 5 (mode 1 of the charge cap, -Dp2w.gxcap=1): clamp googleExtraTwSeen to the page's own written height. Built, corpus converted, and the clamp MEASURED firing on the page: GXCAP 13277 -> 12551 with written=12551 flow=12551 budget=16836. The .docx is BYTE-IDENTICAL to HEAD - every zip entry compared by content, zero entries differ - and share5 is 57.10 before and 57.10 after. WHY THIS MATTERS MORE THAN A NULL: it proves the page-end arms read the charge as a THRESHOLD, not a dose - written+extra=25102 still crosses the 16836 budget however the charge is scaled above written - which is the mechanical reason every dose, scope and clamp arm on this class (gxfloor, floored-exact, floored line box, A1, A3) returned the same trade. The dose axis is closed by measurement, not by argument. Row 1 closes at 5 of 5: the direction left is COUNT LINES, NOT BOXES (-Dp2w.debugFlow's fitted line count against the Google render's line count), which is a new class, not a sixth dose."
+  ],
+  "skipped_at": "19 Dec 17:24",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:eq-inline-01": {
   "attempts": 5,

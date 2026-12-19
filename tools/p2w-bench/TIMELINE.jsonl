@@ -31509,3 +31509,8 @@
 {"t": 1797680823.399306, "ist": "17:17:03", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (2 in this pass)"}
 {"t": 1797680830.485784, "ist": "17:17:10", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (4 in this pass)"}
 {"t": 1797680936.0693321, "ist": "17:18:56", "ev": "beat", "d": "score-slice: scoring, 120 s in"}
+{"t": 1797681233.3715463, "ist": "17:23:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797681236.5392451, "ist": "17:23:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797681236.6015515, "ist": "17:23:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797681240.6842356, "ist": "17:24:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797681244.9217393, "ist": "17:24:04", "ev": "beat", "d": "pending.py: reading the pending gate"}

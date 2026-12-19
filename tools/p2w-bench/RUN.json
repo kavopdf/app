@@ -1,13 +1,16 @@
 {
- "started_ts": 1797677394.1450448,
- "started": "16:19",
- "ended_ts": null,
- "ended": null,
+ "agents": [
+  "Bisect eq-fraction-03",
+  "Cluster the regression rows"
+ ],
+ "attempts": 2,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "16:19",
+ "started_ts": 1797677394.1450448
 }
