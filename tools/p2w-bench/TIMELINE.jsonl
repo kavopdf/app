@@ -31026,3 +31026,8 @@
 {"t": 1797668411.421108, "ist": "13:50:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797668412.034837, "ist": "13:50:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1797668444.2704535, "ist": "13:50:44", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1797668480.412644, "ist": "13:51:20", "ev": "release", "d": "classifier released"}
+{"t": 1797668487.657628, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797668487.827075, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797668487.8600202, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797668487.976869, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
