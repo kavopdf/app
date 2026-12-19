@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797658215.5176094
   },
-  "fixer_doing": "attempt.py no longer rewrites the claim; two arms measured, committing",
-  "fixer_doing_since": 1797659033.3789485,
+  "fixer_doing": "final: releasing the slot and writing the report",
+  "fixer_doing_since": 1797659408.6964252,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797659208.2715333,
+  "fixer_last_beat": 1797659408.6964257,
   "fixer_started": 1797658215.5176094,
   "history": [
     {
