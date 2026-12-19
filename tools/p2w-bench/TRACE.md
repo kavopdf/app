@@ -8,10 +8,6 @@
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
 | 19 Dec 10:37 | ? | build-engine | started |
 | 19 Dec 10:37 | ? | build-engine | engine unchanged, compile skipped |
-| 19 Dec 10:37 | ? | build-engine | started |
-| 19 Dec 10:37 | ? | build-engine | engine unchanged, compile skipped |
-| 19 Dec 10:37 | ? | build-engine | started |
-| 19 Dec 10:37 | ? | build-engine | engine unchanged, compile skipped |
 | 19 Dec 10:38 | ? | build-engine | started |
 | 19 Dec 10:38 | ? | build-engine | engine unchanged, compile skipped |
 | 19 Dec 10:38 | ? | build-engine | started |
@@ -398,6 +394,10 @@
 | 19 Dec 17:08 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:09 | fixer | build-engine | started |
 | 19 Dec 17:09 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 17:10 | fixer | build-engine | started |
+| 19 Dec 17:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 17:10 | fixer | build-engine | started |
+| 19 Dec 17:10 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:10 | fixer | build-engine | started |
 | 19 Dec 17:10 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:10 | fixer | build-engine | started |
