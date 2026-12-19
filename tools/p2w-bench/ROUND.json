@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "00:20",
-        "claim": 1797701301.4721842,
-        "result": "LO clean 62->67, 6 better 0 worse; refused by google-safe ratchet: 5 documents gain one w:before-any (314,325,326,333,381)",
-        "role": "general-purpose",
-        "title": "Scoped foot-band arm"
-      },
-      {
-        "at": "00:20",
-        "claim": 1797701301.4721842,
-        "result": "71 documents fail 18_displacement in Google and pass in LO; 32 whole-page, 21 drift, 3 foot-band tail, 15 not separable; 1 reverse (70_magazine_drop_cap)",
-        "role": "Explore",
-        "title": "Google-only displacement census"
-      }
-    ],
-    "agents_for_claim": 1797701301.4721842
+    "agents": [],
+    "agents_for_claim": 1797708830.3890736
   },
   "fixer_engine_at_claim": "f8e22bf28",
   "fixer_last_beat": 1797703921.2254708,
-  "fixer_started": 0,
+  "fixer_started": 1797708830.3890736,
   "history": [
     {
       "at": "2026-12-04 22:08",
