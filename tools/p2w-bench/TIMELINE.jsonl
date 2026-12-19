@@ -30570,3 +30570,4 @@
 {"t": 1797647264.8675337, "ist": "07:57:44", "ev": "beat", "d": "score-slice: slice 1 starting, 28 to go"}
 {"t": 1797647275.7504768, "ist": "07:57:55", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (2 in this pass)"}
 {"t": 1797647285.18392, "ist": "07:58:05", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (4 in this pass)"}
+{"t": 1797647295.4774535, "ist": "07:58:15", "ev": "beat", "d": "p2w.py: scoring 417_rotate180_and_mirrored (6 in this pass)"}
