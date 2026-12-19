@@ -3,7 +3,7 @@
 "01_stamp_rotated_15deg_upright": "5a28541670aef6d242c4e2c529646a05a87466655551143d29e6fb866ba06ecd",
 "02_stamp_rotated_15deg_upleft": "00a63d8eb1c872804460b633f40980bae22200da7487192687c6eb14c3b710fb",
 "03_stamp_vertical_90deg": "1dbf9c4ee2e3578f7d186ce65889e56b91e96c73785810f9dda3ce767cbcb24b",
-"041122-Account_Opening_Form": "f861950c5fef4b140b2fc85f09fe72992195dedd81b9fa2064d86a7bc2362b77",
+"041122-Account_Opening_Form": "1639bfff7b5adc44309c37e07d54d39b5174805d20ab4f9ca6927a744b4583b8",
 "04_stamp_180deg_upside_down": "0041d5f70f22aec0c621eebfc47af226da8e9315c9f896e847f304d9ce9c28f0",
 "05_round_company_seal_curved_text": "ece5b4a850d7048aa56ff202c93cbe0984c80091880bf52a6e08d05c52aedcf3",
 "06_rect_paid_stamp_red_transparent": "10600f9752cb1fe4df11d8ac88ee00ddb788e0c4c5a63b78eceb30d3c920d9d2",
@@ -159,8 +159,8 @@
 "78_mixed_english_devanagari_line": "1286f08768a46f220a7b59a33ec9e30b068a2564ff5c47c6bbb63b41e7903370",
 "79_inr_indian_digit_grouping_table": "209dc338616d7d00c088727e0e1894ebcb76ad94231e0cc2432572b4d5469b6f",
 "80_gstin_pan_cin_ifsc_table": "14f2a3b99c28c8cbd017819e4c90195647bbbcfd88c10fff9f05d253752d8c2d",
-"Account_Opening_Form_Fillable_filled": "4d1dcdc493253eca0a7907697ac584eb3ee1674c5dcbe91e31b1ed4f0d8db71c",
-"Prakashan_Print_Fidelity_Handbook": "447288bd42770edf3a91550c9881ec385606742516cc610ef81fc16d4bd6abc3",
+"Account_Opening_Form_Fillable_filled": "b6848c4a66b7d3c32c7b9a0e23659a3f68affa01ee0b49e2d16db0ae54a55367",
+"Prakashan_Print_Fidelity_Handbook": "9e1f975c6d9fc4b782e8f8f7599c7d759404f9c19fef7171ca6a511634129d15",
 "academic-paper-ieee-2col-abstract": "d080d170804971e7e534ecba6ddc42a8475081007a76b677bc60ae1e45538a44",
 "admission-form-labels-left-boxes-right": "ff7c4eb30a01744221236961f39024ce8244ae605bddb89f0c73da92b3131cf5",
 "admit-card": "ec21c6436c2a860624f01320f580cfd8123282a7548ab0fcead50976093c9015",
@@ -211,7 +211,7 @@
 "mutual-fund-statement": "499adf896e1630fba1ed829f945bbc813bbb161f363f1bbe5680971a3a9f186d",
 "newsletter-3col-header-footer": "bad5ff4b44c22e95b01db135a99a824b921b336f267fdcd69084c772da566588",
 "newspaper-2col-fullwidth-headline": "f061c90323efbcf2f71302ea49556d7e2afd9c8b580170eedc5702e1e02aebe5",
-"one-page-rotated-180-degrees": "07e585c34f3fd1a2bd0663671b9ef5ba90cbc843596daab217c800f26e1372d4",
+"one-page-rotated-180-degrees": "0373b365a3ffcd3c6074b20648c32765904f2e1f0bdcf6e3aacfc6d3ffc720c7",
 "payslip-label-left-amount-right": "a136ce339e914240102fbc23b5dfe8bb0a251283a37359b5bfd995c6ca5936ef",
 "policy-2col-spanning-section-heading": "c695bd0c5d792f82722d5be7f07e883988c2a0e3d117f4768e61ba8a325be144",
 "price-list-2col-dense-right-aligned": "9c1151345322c5571c91ce1f48fb3af91ea6810d73cb169d1995fcf2fef2ed88",
@@ -235,7 +235,7 @@
 "script-mixed-indian-07": "c46c049fd73858a162c2546681c993b13edc49cc83197240037ea88a6fdea9b7",
 "script-tamil-01": "59523a2d7b92666d199a3cfd6abdb38c6f9efafb9f8432a606f351d3ff19ba3c",
 "script-telugu-03": "a67e92bfb767e7e158895abc4403496a4268ba921f2202d99c7c558190ab0454",
-"table-across-page-break-repeated-header": "47326371c0620a0128a51e1eddca76e4b50efff44fa100e5018c4f1c5dc301da",
+"table-across-page-break-repeated-header": "20c504340336277b7ffa262cea9a2a7a0d6a3bd79890e5e139499275c87fe27c",
 "table-inside-two-column-page": "2ca9353fea0e8dfd6786d9e214808c3b1f056025010c7577b007680f3f18e267",
 "table-of-contents-dot-leaders": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
 "table-with-merged-cells": "16da66ff253d4227e86369fa1cee4fa500e7b431c9926840fbc73eb4add97470",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "d2cbde82f8cbf208bcfcaee20c5f5d63ba49b73b78ccf7f5e4d12aa4a674c21f",
 "very-long-single-column-table": "1ac641e811d361b068c07b7b47dbf868d13fe8a3e19fb375cae186f70161833e"
 },
-"at": "2026-12-19T07:09:56"
+"at": "2026-12-19T08:00:01"
 }

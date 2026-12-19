@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 214,
+  "attempts": 215,
   "first_seen": null,
   "history": [
    {
@@ -257,6 +257,20 @@
     "at": "2026-12-19 12:58",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 13:12",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/page-fit.py"
+     ],
+     "last_engine_commit": "page-fit: an exact line below the face's own box is not laid - Prakashan 11 -> 10 in Google"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "ARM: charge a row as max(laid(w:trHeight), tallest cell content) AND clamp an exact/atLeast line up to the face's natural box (Nastaliq 2.500 em, Naskh 1.703 em, both measured in Google 19 Dec by probe-face-em's method through Drive). Built: 244 converted in 1.7 min. Measured before: Prakashan Google 11 pages (refused, 27/47). After: Google 10 = source, 28/47, 01_page_count ok; LibreOffice 10 both. regress.py --check PASS on the full corpus; 5 documents changed bytes, all 5 the pass's own radius. This clears the last Google page-count refusal: Google refused 1 of 244 -> 0.",
+    "total": 5
    }
   ],
   "last": "2026-12-17 20:50",

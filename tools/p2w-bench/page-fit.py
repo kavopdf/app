@@ -81,14 +81,117 @@ def laid(d):
     return (int(round(d / 15.0)) + 1) * BUCKET
 
 
-def para_tw(p):
+# GOOGLE'S LINE BOX PER FACE, in em of the run's own size.
+#
+# MEASURED, not guessed. `para_tw` used a flat 1.2 em for every face, and the engine's own
+# `DocxWriter.GOOGLE_LINE_EM` is 1.18 for Latin - but a complex-script face lays its OWN box and
+# Google honours it. Measured 19 Dec 2026 by `probe-face-em.py`'s method through the documented
+# Drive route (publish -> GOOGLEDRIVE_UPLOAD_FROM_URL -> export PDF -> PyMuPDF baseline pitch),
+# two paragraphs per face at `w:sz` 40 with `w:before=0`, `w:line=240 auto`:
+#
+#     Noto Nastaliq Urdu     pitch 50.00 pt at 20 pt  ->  2.500 em   (font hhea 1904/-596/1000)
+#     Noto Naskh Arabic      pitch 34.06 pt at 20 pt  ->  1.703 em   (font hhea 1069/-634/1000)
+#
+# Both numbers are the font's own hhea box with no extra leading, so they hold at any size. The
+# Nastaliq reading is what `19DEC-CELL-WRAP-CHARGE-SPEC` could not establish and named as its
+# falsifier F1: at 1.18 em the spec predicted section 06 of Prakashan at -129 tw (no fire); the
+# measured 2.500 em is ABOVE the 2.10 the spec assumed, so the charge fires with margin.
+#
+# Devanagari and Tamil are the repo's existing measurements (`DocxWriter.java:981-992` for the
+# LibreOffice side, 1.555 em measured in Google on 17 Dec). Latin stays at the engine's own
+# `GOOGLE_LINE_EM` 1.18: it is the one constant the writer already charges, and moving it would
+# re-charge every table in the corpus on a number measured on one document at 13 pt.
+FACE_EM = {
+    # keyed on the name the WRITER emits, normalised (lower case, no spaces, no hyphens)
+    "notonastaliqurdu": 2.500,
+    "notonaskharabic": 1.703,
+    "notoserifdevanagari": 1.555,
+    "notosansdevanagari": 1.555,
+    "notoseriftamil": 1.5586,
+    "notosanstamil": 1.5586,
+}
+DEFAULT_EM = 1.18
+
+
+def _norm_face(name):
+    return (name or "").strip().lower().replace(" ", "").replace("-", "")
+
+
+def face_em(p):
+    """The em of the face the paragraph's first recognised run names, else Latin's 1.18.
+
+    THE NAME THE WRITER EMITS IS HYPHENATED - `Noto-Nastaliq-Urdu`, `Noto-Serif-Devanagari` - so
+    the lookup normalises. Measured 19 Dec: without this the Urdu cell of Prakashan's section 06
+    matched nothing and was charged at Latin's 1.18 em, which is 1.3 em short of what Google lays.
+    """
+    for r in p.iter(W + "r"):
+        f = r.find(W + "rPr/" + W + "rFonts")
+        if f is None:
+            continue
+        for a in ("cs", "ascii", "hAnsi", "eastAsia"):
+            v = _norm_face(f.get(W + a))
+            if v in FACE_EM:
+                return FACE_EM[v]
+    return DEFAULT_EM
+
+
+def _pts(p):
+    sz = 0
+    for r in p.iter(W + "r"):
+        sz = max(sz, tw(r.find(W + "rPr/" + W + "sz"), "val"))
+    # Google clamps a declared size below 2.25 pt up to 2.25 pt.
+    return max(sz / 2.0, 2.25)
+
+
+def natural_tw(p):
+    """The smallest line box the face will lay at its own size, in twips."""
+    pts = _pts(p)
+    return max(int(round(pts * face_em(p) * 20)), int(round(0.069 * pts * 20)))
+
+
+def para_tw(p, avail_tw=None):
     """A flowing paragraph's height, in twips, as Google lays it.
 
     `w:line` IS NOT TWIPS WHEN `w:lineRule` IS `auto`. It is 240ths of a line. Reading it as twips
     charges a 12 pt line for every `w:line="240"` paragraph - measured 19 Dec on Prakashan's
     section 05, whose 38 paragraphs summed to 15857 tw (793 pt) by that reading and are 759.7 pt by
-    this one. The over-count is what made the previous run's fit ask for 2392 tw that did not exist
-    and give up on the two segments that did.
+    this one.
+
+    AN `exact` LINE SHORTER THAN THE FACE'S OWN BOX IS NOT HONOURED. This is the defect that made
+    Prakashan's section 06 a page-count refusal: the source drew its Urdu and Arabic fragments at a
+    pitch of 2.75 pt, the writer emitted `w:line="55" w:lineRule="exact"` to match, and the model
+    charged 55 tw per line - but Google lays the face's own box and nothing smaller. Measured on
+    the Drive render of 19 Dec: the Urdu cell's nine paragraphs are charged 495 tw by the
+    declaration and laid 126 pt (2520 tw) by Google, at a 16.25 pt pitch = 2.5 em of 6.5 pt. The
+    deficit is the whole of the document's surplus sheet.
+    """
+    sp = p.find(W + "pPr/" + W + "spacing")
+    before = tw(sp, "before")
+    line = tw(sp, "line")
+    rule = sp.get(W + "lineRule") if sp is not None else "auto"
+    if rule in ("exact", "atLeast") and line:
+        return before + max(line, natural_tw(p))
+    pts = _pts(p)
+    box = max(int(round(pts * face_em(p) * ((line or 240) / 240.0) * 20)),
+              int(round(0.069 * pts * 20)))
+    if avail_tw is None:
+        return before + box
+    # A WRAPPED LINE IS A LINE THE RENDERER LAID AND THE MODEL NEVER DECLARED. `wrapsAt` is the
+    # engine's own proxy: advance 0.5 em per character, lines = ceil(advance / usable width).
+    n = 1
+    txt = "".join(t.text or "" for t in p.iter(W + "t"))
+    if txt and avail_tw > 0:
+        adv = len(txt) * 0.5 * pts * 20
+        n = max(1, int(-(-adv // avail_tw)))
+    return before + n * box
+
+
+def legacy_para_tw(p):
+    """The paragraph reading `shave_table` has always used for SLACK: one line per paragraph, a flat
+    1.2 em, and the declared line trusted.
+
+    Kept separate on purpose. Slack is `declaration - content` and it is what bounds a shave; moving
+    it to the new charge would re-cut every document the pass already fits, and those are measured.
     """
     sp = p.find(W + "pPr/" + W + "spacing")
     before = tw(sp, "before")
@@ -96,16 +199,41 @@ def para_tw(p):
     rule = sp.get(W + "lineRule") if sp is not None else "auto"
     if rule in ("exact", "atLeast") and line:
         return before + line
-    sz = 0
-    for r in p.iter(W + "r"):
-        sz = max(sz, tw(r.find(W + "rPr/" + W + "sz"), "val"))
-    # Google clamps a declared size below 2.25 pt up to 2.25 pt; 1.2 x the size is its line box.
-    pts = max(sz / 2.0, 2.25)
+    pts = _pts(p)
     return before + int(round(pts * 1.2 * ((line or 240) / 240.0) * 20))
 
 
-def cell_content(tc):
-    return max([sum(para_tw(p) for p in tc.findall(W + "p"))] or [0])
+def cell_content(tc, avail_tw=None):
+    """A cell's laid content height: one box per wrapped line of each of its paragraphs.
+
+    `avail_tw` is the cell's own text width (tcW minus the paragraph's left indent). Without it the
+    charge falls back to one line per paragraph.
+    """
+    return max([sum(para_tw(p, (avail_tw - tw(p.find(W + "pPr/" + W + "ind"), "left"))
+                             if avail_tw else None)
+                    for p in tc.findall(W + "p"))] or [0])
+
+
+def slack_content(tc):
+    """The cell height `shave_table` measures slack against - the declaration-based reading."""
+    return max([sum(legacy_para_tw(p) for p in tc.findall(W + "p"))] or [0])
+
+
+def row_tw(tr):
+    """A table row as the renderer lays it: `max(w:trHeight laid, the tallest cell's content)`.
+
+    `DocxWriter.java:9361` is the row law - `row border-box = max(w:trHeight, cell content + rule)`
+    - and a row is charged once, by its tallest cell (`:9537`). The model charged the declaration
+    alone, so a row whose cell content was TALLER than its `w:trHeight hRule="atLeast"` was never
+    seen to overflow.
+    """
+    d = tw(tr.find(W + "trPr/" + W + "trHeight"), "val")
+    laid_tw = laid(d) if d > 0 else 0
+    cells = []
+    for tc in tr.findall(W + "tc"):
+        w = tw(tc.find(W + "tcPr/" + W + "tcW"), "w")
+        cells.append(cell_content(tc, w if w > 0 else None))
+    return max(laid_tw, max(cells or [0]))
 
 
 def is_page_break(el):
@@ -148,7 +276,14 @@ def shrink_cell(tc, delta):
                 used += take
         if used < delta:
             ln = tw(sp, "line")
-            take = min(max(0, ln - FLOOR_LINE), delta - used)
+            # A LINE BELOW THE FACE'S OWN BOX IS ALREADY AT ITS FLOOR. Shaving it further buys no
+            # height (Google lays the natural box regardless) and would clip the run in a renderer
+            # that does honour it. Measured 19 Dec on Prakashan's Urdu cell: `w:line="55"` against
+            # a 325 tw natural box.
+            floor = FLOOR_LINE
+            if (sp.get(W + "lineRule") or "") in ("exact", "atLeast") and ln and ln < natural_tw(p):
+                floor = ln
+            take = min(max(0, ln - floor), delta - used)
             if take:
                 sp.set(W + "line", str(ln - take))
                 used += take
@@ -193,7 +328,7 @@ def segments(body):
 def elem_tw(el):
     name = etree.QName(el).localname
     if name == "tbl":
-        return sum(laid(tw(t, "val")) for t in el.findall(W + "tr/" + W + "trPr/" + W + "trHeight"))
+        return sum(row_tw(tr) for tr in el.findall(W + "tr"))
     if is_page_break(el):
         return BREAK_BOX_TW
     return para_tw(el)
@@ -209,7 +344,7 @@ def shave_table(tbl, need):
         if d <= 0:
             slack.append(0)
             continue
-        slack.append(max(0, d - max([cell_content(tc) for tc in tr.findall(W + "tc")] or [0])))
+        slack.append(max(0, d - max([slack_content(tc) for tc in tr.findall(W + "tc")] or [0])))
     total = sum(slack)
     if total <= 0:
         return 0
