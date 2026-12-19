@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/hand-note-stamp-04.pdf",
-  "render": "/scratch/tmp/lo-one-qzj6linq/hand-note-stamp-04.pdf",
+  "render": "/scratch/tmp/lo-one-f8fcy9sx/hand-note-stamp-04.pdf",
   "passed": 38,
   "total": 41,
   "failed": [
@@ -253,5 +253,5 @@
   },
   "document": "hand-note-stamp-04",
   "source_file": "/scratch/work/p2w/corpus/hand-note-stamp-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-qzj6linq/hand-note-stamp-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-f8fcy9sx/hand-note-stamp-04.pdf"
 }

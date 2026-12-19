@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render": "/scratch/tmp/lo-one-rrpmf1mb/table-inside-two-column-page.pdf",
+  "render": "/scratch/tmp/lo-one-1gb_3swo/table-inside-two-column-page.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -535,5 +535,5 @@
   },
   "document": "table-inside-two-column-page",
   "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render_file": "/scratch/tmp/lo-one-rrpmf1mb/table-inside-two-column-page.pdf"
+  "render_file": "/scratch/tmp/lo-one-1gb_3swo/table-inside-two-column-page.pdf"
 }

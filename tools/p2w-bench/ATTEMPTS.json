@@ -2190,6 +2190,18 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "open:Prakashan_Print_Fidelity_Handbook": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 23:51",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T18:21Z",
+  "state": "open"
+ },
  "open:one-page-rotated-180-degrees": {
   "attempts": 1,
   "first_seen": null,
@@ -4805,6 +4817,18 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
+ "regression:351_omr_answer_sheet": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 23:50",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T18:20Z",
+  "state": "open"
+ },
  "regression:35_four_typefaces_one_page": {
   "attempts": 5,
   "history": [
@@ -4886,7 +4910,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:59_landscape_mixed_portrait": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-19 20:25",
@@ -4909,10 +4933,15 @@
     "at": "2026-12-19 22:50",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 23:51",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-19T17:20Z",
+  "last_attempt": "2026-12-19T18:21Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "lead",

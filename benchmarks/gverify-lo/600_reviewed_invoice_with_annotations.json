@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-9c5sjysm/600_reviewed_invoice_with_annotations.pdf",
+  "render": "/scratch/tmp/lo-one-em51tffi/600_reviewed_invoice_with_annotations.pdf",
   "passed": 38,
   "total": 44,
   "failed": [
@@ -530,5 +530,5 @@
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-9c5sjysm/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-em51tffi/600_reviewed_invoice_with_annotations.pdf"
 }

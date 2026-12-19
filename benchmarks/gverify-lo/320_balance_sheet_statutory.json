@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render": "/scratch/tmp/lo-one-ib_fs73e/320_balance_sheet_statutory.pdf",
+  "render": "/scratch/tmp/lo-one-j_f67n51/320_balance_sheet_statutory.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -324,5 +324,5 @@
   },
   "document": "320_balance_sheet_statutory",
   "source_file": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render_file": "/scratch/tmp/lo-one-ib_fs73e/320_balance_sheet_statutory.pdf"
+  "render_file": "/scratch/tmp/lo-one-j_f67n51/320_balance_sheet_statutory.pdf"
 }

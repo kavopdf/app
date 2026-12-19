@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render": "/scratch/tmp/lo-one-x612yosd/text-held-twice-shadow-text.pdf",
+  "render": "/scratch/tmp/lo-one-befprwnb/text-held-twice-shadow-text.pdf",
   "passed": 42,
   "total": 47,
   "failed": [
@@ -545,5 +545,5 @@
   },
   "document": "text-held-twice-shadow-text",
   "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render_file": "/scratch/tmp/lo-one-x612yosd/text-held-twice-shadow-text.pdf"
+  "render_file": "/scratch/tmp/lo-one-befprwnb/text-held-twice-shadow-text.pdf"
 }

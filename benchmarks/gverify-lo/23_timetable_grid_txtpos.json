@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-2zpftb0b/23_timetable_grid_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-9hc8im1e/23_timetable_grid_txtpos.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
@@ -304,5 +304,5 @@
   },
   "document": "23_timetable_grid_txtpos",
   "source_file": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-2zpftb0b/23_timetable_grid_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-9hc8im1e/23_timetable_grid_txtpos.pdf"
 }

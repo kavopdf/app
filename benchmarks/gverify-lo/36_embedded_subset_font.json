@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render": "/scratch/tmp/lo-one-1xott6j8/36_embedded_subset_font.pdf",
+  "render": "/scratch/tmp/lo-one-ndpk6tav/36_embedded_subset_font.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "36_embedded_subset_font",
   "source_file": "/scratch/work/p2w/corpus/36_embedded_subset_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-1xott6j8/36_embedded_subset_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-ndpk6tav/36_embedded_subset_font.pdf"
 }

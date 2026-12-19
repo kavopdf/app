@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render": "/scratch/tmp/lo-one-ctv7iwrc/60_page_border.pdf",
+  "render": "/scratch/tmp/lo-one-mkf_brxg/60_page_border.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -256,5 +256,5 @@
   },
   "document": "60_page_border",
   "source_file": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-ctv7iwrc/60_page_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-mkf_brxg/60_page_border.pdf"
 }

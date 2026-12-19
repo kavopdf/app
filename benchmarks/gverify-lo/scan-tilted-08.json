@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-tilted-08.pdf",
-  "render": "/scratch/tmp/lo-one-a3ehszcv/scan-tilted-08.pdf",
+  "render": "/scratch/tmp/lo-one-3zn0rdhc/scan-tilted-08.pdf",
   "passed": 38,
   "total": 41,
   "failed": [
@@ -253,5 +253,5 @@
   },
   "document": "scan-tilted-08",
   "source_file": "/scratch/work/p2w/corpus/scan-tilted-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-a3ehszcv/scan-tilted-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-3zn0rdhc/scan-tilted-08.pdf"
 }

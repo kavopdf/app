@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render": "/scratch/tmp/lo-one-ycpoccsy/374_org_chart.pdf",
+  "render": "/scratch/tmp/lo-one-b86nr4_d/374_org_chart.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -324,5 +324,5 @@
   },
   "document": "374_org_chart",
   "source_file": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render_file": "/scratch/tmp/lo-one-ycpoccsy/374_org_chart.pdf"
+  "render_file": "/scratch/tmp/lo-one-b86nr4_d/374_org_chart.pdf"
 }

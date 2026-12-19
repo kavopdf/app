@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render": "/scratch/tmp/lo-one-y21hyx8c/12_stamp_across_page_break.pdf",
+  "render": "/scratch/tmp/lo-one-10egcvqm/12_stamp_across_page_break.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -403,5 +403,5 @@
   },
   "document": "12_stamp_across_page_break",
   "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render_file": "/scratch/tmp/lo-one-y21hyx8c/12_stamp_across_page_break.pdf"
+  "render_file": "/scratch/tmp/lo-one-10egcvqm/12_stamp_across_page_break.pdf"
 }

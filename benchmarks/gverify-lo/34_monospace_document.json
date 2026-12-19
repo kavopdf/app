@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
-  "render": "/scratch/tmp/lo-one-rq8_0_w4/34_monospace_document.pdf",
+  "render": "/scratch/tmp/lo-one-ycat07ze/34_monospace_document.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -509,5 +509,5 @@
   },
   "document": "34_monospace_document",
   "source_file": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
-  "render_file": "/scratch/tmp/lo-one-rq8_0_w4/34_monospace_document.pdf"
+  "render_file": "/scratch/tmp/lo-one-ycat07ze/34_monospace_document.pdf"
 }

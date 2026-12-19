@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render": "/scratch/tmp/lo-one-80n5uwg6/invoice-line-items-qty-rate-amount.pdf",
+  "render": "/scratch/tmp/lo-one-fiqfxxsh/invoice-line-items-qty-rate-amount.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -426,5 +426,5 @@
   },
   "document": "invoice-line-items-qty-rate-amount",
   "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render_file": "/scratch/tmp/lo-one-80n5uwg6/invoice-line-items-qty-rate-amount.pdf"
+  "render_file": "/scratch/tmp/lo-one-fiqfxxsh/invoice-line-items-qty-rate-amount.pdf"
 }

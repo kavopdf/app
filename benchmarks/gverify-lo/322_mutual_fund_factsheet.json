@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render": "/scratch/tmp/lo-one-phwgswq8/322_mutual_fund_factsheet.pdf",
+  "render": "/scratch/tmp/lo-one-drd6qpu3/322_mutual_fund_factsheet.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -542,5 +542,5 @@
   },
   "document": "322_mutual_fund_factsheet",
   "source_file": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-phwgswq8/322_mutual_fund_factsheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-drd6qpu3/322_mutual_fund_factsheet.pdf"
 }

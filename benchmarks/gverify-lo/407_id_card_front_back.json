@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/407_id_card_front_back.pdf",
-  "render": "/scratch/tmp/lo-one-d7p3ns3b/407_id_card_front_back.pdf",
+  "render": "/scratch/tmp/lo-one-6k8m39bc/407_id_card_front_back.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -256,5 +256,5 @@
   },
   "document": "407_id_card_front_back",
   "source_file": "/scratch/work/p2w/corpus/407_id_card_front_back.pdf",
-  "render_file": "/scratch/tmp/lo-one-d7p3ns3b/407_id_card_front_back.pdf"
+  "render_file": "/scratch/tmp/lo-one-6k8m39bc/407_id_card_front_back.pdf"
 }

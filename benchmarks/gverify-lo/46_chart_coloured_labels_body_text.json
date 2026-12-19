@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
-  "render": "/scratch/tmp/lo-one-sirwnquh/46_chart_coloured_labels_body_text.pdf",
+  "render": "/scratch/tmp/lo-one-t0qi6ydr/46_chart_coloured_labels_body_text.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -341,5 +341,5 @@
   },
   "document": "46_chart_coloured_labels_body_text",
   "source_file": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-sirwnquh/46_chart_coloured_labels_body_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-t0qi6ydr/46_chart_coloured_labels_body_text.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-i71cwgx2/gst-invoice-with-qr-code.pdf",
+  "render": "/scratch/tmp/lo-one-x33rf_s4/gst-invoice-with-qr-code.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -537,5 +537,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-i71cwgx2/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-x33rf_s4/gst-invoice-with-qr-code.pdf"
 }

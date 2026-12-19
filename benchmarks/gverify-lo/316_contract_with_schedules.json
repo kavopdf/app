@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render": "/scratch/tmp/lo-one-f7tmgfpl/316_contract_with_schedules.pdf",
+  "render": "/scratch/tmp/lo-one-thjd4k0z/316_contract_with_schedules.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -384,5 +384,5 @@
   },
   "document": "316_contract_with_schedules",
   "source_file": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render_file": "/scratch/tmp/lo-one-f7tmgfpl/316_contract_with_schedules.pdf"
+  "render_file": "/scratch/tmp/lo-one-thjd4k0z/316_contract_with_schedules.pdf"
 }

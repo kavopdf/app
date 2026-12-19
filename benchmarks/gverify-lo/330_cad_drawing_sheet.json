@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-jfok6dgb/330_cad_drawing_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-eubibwhg/330_cad_drawing_sheet.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -492,5 +492,5 @@
   },
   "document": "330_cad_drawing_sheet",
   "source_file": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-jfok6dgb/330_cad_drawing_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-eubibwhg/330_cad_drawing_sheet.pdf"
 }

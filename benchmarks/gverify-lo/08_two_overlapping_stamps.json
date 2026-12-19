@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render": "/scratch/tmp/lo-one-qxp5zi_r/08_two_overlapping_stamps.pdf",
+  "render": "/scratch/tmp/lo-one-rceldz7v/08_two_overlapping_stamps.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -294,5 +294,5 @@
   },
   "document": "08_two_overlapping_stamps",
   "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render_file": "/scratch/tmp/lo-one-qxp5zi_r/08_two_overlapping_stamps.pdf"
+  "render_file": "/scratch/tmp/lo-one-rceldz7v/08_two_overlapping_stamps.pdf"
 }

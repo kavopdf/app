@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render": "/scratch/tmp/lo-one-o5q6_dp1/65_two_col_full_width_figure_caption.pdf",
+  "render": "/scratch/tmp/lo-one-dpi205r6/65_two_col_full_width_figure_caption.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -257,5 +257,5 @@
   },
   "document": "65_two_col_full_width_figure_caption",
   "source_file": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-o5q6_dp1/65_two_col_full_width_figure_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-dpi205r6/65_two_col_full_width_figure_caption.pdf"
 }

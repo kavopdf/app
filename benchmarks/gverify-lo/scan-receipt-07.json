@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-receipt-07.pdf",
-  "render": "/scratch/tmp/lo-one-3nc5m047/scan-receipt-07.pdf",
+  "render": "/scratch/tmp/lo-one-4_4oh23p/scan-receipt-07.pdf",
   "passed": 38,
   "total": 41,
   "failed": [
@@ -253,5 +253,5 @@
   },
   "document": "scan-receipt-07",
   "source_file": "/scratch/work/p2w/corpus/scan-receipt-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-3nc5m047/scan-receipt-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-4_4oh23p/scan-receipt-07.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render": "/scratch/tmp/lo-one-crx0ntdb/table-with-no-header-row.pdf",
+  "render": "/scratch/tmp/lo-one-ri8pd1in/table-with-no-header-row.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -306,5 +306,5 @@
   },
   "document": "table-with-no-header-row",
   "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render_file": "/scratch/tmp/lo-one-crx0ntdb/table-with-no-header-row.pdf"
+  "render_file": "/scratch/tmp/lo-one-ri8pd1in/table-with-no-header-row.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-97kmja8_/29_dot_leaders_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-f7u3rcde/29_dot_leaders_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "29_dot_leaders_txtpos",
   "source_file": "/scratch/work/p2w/corpus/29_dot_leaders_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-97kmja8_/29_dot_leaders_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-f7u3rcde/29_dot_leaders_txtpos.pdf"
 }

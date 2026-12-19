@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render": "/scratch/tmp/lo-one-gqqcaopb/42_table_coloured_header_alternating_rows.pdf",
+  "render": "/scratch/tmp/lo-one-li7w_heq/42_table_coloured_header_alternating_rows.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "42_table_coloured_header_alternating_rows",
   "source_file": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render_file": "/scratch/tmp/lo-one-gqqcaopb/42_table_coloured_header_alternating_rows.pdf"
+  "render_file": "/scratch/tmp/lo-one-li7w_heq/42_table_coloured_header_alternating_rows.pdf"
 }

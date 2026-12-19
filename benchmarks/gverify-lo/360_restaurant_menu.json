@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render": "/scratch/tmp/lo-one-4ns5st82/360_restaurant_menu.pdf",
+  "render": "/scratch/tmp/lo-one-e5a3ha7t/360_restaurant_menu.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -529,5 +529,5 @@
   },
   "document": "360_restaurant_menu",
   "source_file": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render_file": "/scratch/tmp/lo-one-4ns5st82/360_restaurant_menu.pdf"
+  "render_file": "/scratch/tmp/lo-one-e5a3ha7t/360_restaurant_menu.pdf"
 }

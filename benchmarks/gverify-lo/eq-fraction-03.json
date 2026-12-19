@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-wcdp5t4f/eq-fraction-03.pdf",
+  "render": "/scratch/tmp/lo-one-hudjbjwt/eq-fraction-03.pdf",
   "passed": 32,
   "total": 42,
   "failed": [
@@ -524,5 +524,5 @@
   },
   "document": "eq-fraction-03",
   "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-wcdp5t4f/eq-fraction-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-hudjbjwt/eq-fraction-03.pdf"
 }

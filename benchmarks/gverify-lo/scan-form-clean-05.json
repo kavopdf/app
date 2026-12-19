@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-form-clean-05.pdf",
-  "render": "/scratch/tmp/lo-one-ajquyf65/scan-form-clean-05.pdf",
+  "render": "/scratch/tmp/lo-one-ts0ngkr3/scan-form-clean-05.pdf",
   "passed": 38,
   "total": 41,
   "failed": [
@@ -253,5 +253,5 @@
   },
   "document": "scan-form-clean-05",
   "source_file": "/scratch/work/p2w/corpus/scan-form-clean-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-ajquyf65/scan-form-clean-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-ts0ngkr3/scan-form-clean-05.pdf"
 }

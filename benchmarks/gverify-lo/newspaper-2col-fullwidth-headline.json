@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render": "/scratch/tmp/lo-one-w3yakw6g/newspaper-2col-fullwidth-headline.pdf",
+  "render": "/scratch/tmp/lo-one-ntlalmgq/newspaper-2col-fullwidth-headline.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -515,5 +515,5 @@
   },
   "document": "newspaper-2col-fullwidth-headline",
   "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render_file": "/scratch/tmp/lo-one-w3yakw6g/newspaper-2col-fullwidth-headline.pdf"
+  "render_file": "/scratch/tmp/lo-one-ntlalmgq/newspaper-2col-fullwidth-headline.pdf"
 }

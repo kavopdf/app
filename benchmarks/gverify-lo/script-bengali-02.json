@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render": "/scratch/tmp/lo-one-kqtl51yg/script-bengali-02.pdf",
+  "render": "/scratch/tmp/lo-one-7psptgyg/script-bengali-02.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -263,5 +263,5 @@
   },
   "document": "script-bengali-02",
   "source_file": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-kqtl51yg/script-bengali-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-7psptgyg/script-bengali-02.pdf"
 }

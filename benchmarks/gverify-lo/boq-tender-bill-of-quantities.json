@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render": "/scratch/tmp/lo-one-4estyowe/boq-tender-bill-of-quantities.pdf",
+  "render": "/scratch/tmp/lo-one-y66v2bf8/boq-tender-bill-of-quantities.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -337,5 +337,5 @@
   },
   "document": "boq-tender-bill-of-quantities",
   "source_file": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
-  "render_file": "/scratch/tmp/lo-one-4estyowe/boq-tender-bill-of-quantities.pdf"
+  "render_file": "/scratch/tmp/lo-one-y66v2bf8/boq-tender-bill-of-quantities.pdf"
 }

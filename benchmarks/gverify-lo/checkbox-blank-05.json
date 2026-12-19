@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
-  "render": "/scratch/tmp/lo-one-0hje7m8g/checkbox-blank-05.pdf",
+  "render": "/scratch/tmp/lo-one-znq9spgg/checkbox-blank-05.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "checkbox-blank-05",
   "source_file": "/scratch/work/p2w/corpus/checkbox-blank-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-0hje7m8g/checkbox-blank-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-znq9spgg/checkbox-blank-05.pdf"
 }

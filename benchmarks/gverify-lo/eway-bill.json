@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-yrsx4p6k/eway-bill.pdf",
+  "render": "/scratch/tmp/lo-one-j5f3_s4s/eway-bill.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -372,5 +372,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-yrsx4p6k/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-j5f3_s4s/eway-bill.pdf"
 }

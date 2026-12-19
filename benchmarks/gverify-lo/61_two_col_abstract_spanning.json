@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-dljfy7xo/61_two_col_abstract_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-1r6mazur/61_two_col_abstract_spanning.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -425,5 +425,5 @@
   },
   "document": "61_two_col_abstract_spanning",
   "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-dljfy7xo/61_two_col_abstract_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-1r6mazur/61_two_col_abstract_spanning.pdf"
 }

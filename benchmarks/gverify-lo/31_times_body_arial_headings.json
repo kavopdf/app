@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/31_times_body_arial_headings.pdf",
-  "render": "/scratch/tmp/lo-one-ffctk8mm/31_times_body_arial_headings.pdf",
+  "render": "/scratch/tmp/lo-one-bs6jm9ow/31_times_body_arial_headings.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "31_times_body_arial_headings",
   "source_file": "/scratch/work/p2w/corpus/31_times_body_arial_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-ffctk8mm/31_times_body_arial_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-bs6jm9ow/31_times_body_arial_headings.pdf"
 }

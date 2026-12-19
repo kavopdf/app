@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/383_api_docs_page.pdf",
-  "render": "/scratch/tmp/lo-one-kw7rmnyg/383_api_docs_page.pdf",
+  "render": "/scratch/tmp/lo-one-62vyg1ol/383_api_docs_page.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -281,5 +281,5 @@
   },
   "document": "383_api_docs_page",
   "source_file": "/scratch/work/p2w/corpus/383_api_docs_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-kw7rmnyg/383_api_docs_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-62vyg1ol/383_api_docs_page.pdf"
 }

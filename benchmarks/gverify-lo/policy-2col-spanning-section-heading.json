@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render": "/scratch/tmp/lo-one-yabgwtip/policy-2col-spanning-section-heading.pdf",
+  "render": "/scratch/tmp/lo-one-b24x9vdk/policy-2col-spanning-section-heading.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -275,5 +275,5 @@
   },
   "document": "policy-2col-spanning-section-heading",
   "source_file": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render_file": "/scratch/tmp/lo-one-yabgwtip/policy-2col-spanning-section-heading.pdf"
+  "render_file": "/scratch/tmp/lo-one-b24x9vdk/policy-2col-spanning-section-heading.pdf"
 }

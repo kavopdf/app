@@ -1,0 +1,60 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c8a6ed9c8..9f9eb1077 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -6605,6 +6605,37 @@ public final class DocxWriter {
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
++    /**
++     * The line growth Google will actually lay on a cell paragraph: its own box less the box the
++     * cell already declares. THE EXCESS IS OVER THE DECLARATION, NOT OVER A HAIRLINE.
++     *
++     * Measured 19 Dec 2026 on table-with-no-header-row: 26 rows, every cell paragraph
++     * {@code w:line="175" w:lineRule="exact"} (8.75 pt) inside {@code w:trHeight 360 atLeast}
++     * (18 pt). googleLineExcessTw() charges every one of those lines (1.18 * 7.4 - 0.65) = 8.08 pt
++     * of growth - 161 twips a row, 4264 twips (213 pt) for the table - on the assumption that the
++     * cell declares a hairline. It declares a full line box, 175 twips, which is 0.2 twips BELOW
++     * Google's own 1.18 em box: the true growth on this table is zero. The charge then inflated the
++     * page's flow by 213 pt, and the footer arm below paid that invented 213 pt back out of the
++     * foot band's gap. The foot band renders 215.67 pt above the y the page drew it at, and the
++     * body around it is placed to a median 0.5 pt: 18_displacement, on the band alone.
++     *
++     * The same 213 pt is visible in the Google store on the same document (-186.89 pt on the band
++     * with the body 11 pt low), so the charge is wrong for both renderers, not a Google-only
++     * construct question.
++     */
++    private static int googleLineGrowthTw(float size, int declaredTw) {
++        float real = Math.max(4f, size * GOOGLE_LINE_EM);
++        float declared = declaredTw / (float) TWIPS_PER_PT;
++        // SCOPED TO THE CASE THE OLD MODEL CANNOT DESCRIBE. googleLineExcessTw() is the arm that has
++        // been calibrated since 08 Dec on cells that declare a HAIRLINE, and it stays exactly as it
++        // is wherever the cell declares less than Google's own box: that is a real projection and
++        // narrowing it here would be a second, unmeasured change. What it cannot describe is a cell
++        // that already declares a full line box - there the growth it charges is not a projection
++        // at all, it is the whole box, and the renderer has nothing to grow.
++        if (declared < real) return googleLineExcessTw(size);
++        return 0;
++    }
++
+     private static float hairlinePt(float size) {
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+@@ -10450,7 +10481,7 @@ public final class DocxWriter {
+                     for (int q = 0; q < nq; q++) {
+                         PdfToWord.Table.CellPara cp = cps.get(q);
+                         cellParaXml(inner, cp, beforeTwA[q], boxTwA[q], pInsetA[q], cellSz);
+-                        cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
++                        cellGrowTw += googleLineGrowthTw(cp.size > 0f ? cp.size : cellSz, boxTwA[q]);
+                     }
+                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
+                     rowContentTw = Math.max(rowContentTw, stackTw);
+@@ -10561,7 +10592,7 @@ public final class DocxWriter {
+                             cellBeforeTw + lines * cellBoxTw);
+                 }
+                 int cellLines = Math.max(1, cell.split("\n", -1).length);
+-                int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
++                int cellExcessTw = cellLines * googleLineGrowthTw(cellSz, cellBoxTw);
+                 rowGrowTw = Math.max(rowGrowTw, cellExcessTw);
+                 rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellBoxTw);
+                 rowPinnedExcessTw = Math.max(rowPinnedExcessTw, cellExcessTw);

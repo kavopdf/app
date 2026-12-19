@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-lx2w4vr9/32_serif_nondefault_body.pdf",
+  "render": "/scratch/tmp/lo-one-vqo5j7r4/32_serif_nondefault_body.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -254,5 +254,5 @@
   },
   "document": "32_serif_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-lx2w4vr9/32_serif_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-vqo5j7r4/32_serif_nondefault_body.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render": "/scratch/tmp/lo-one-o4ctw6ps/76_devanagari_table.pdf",
+  "render": "/scratch/tmp/lo-one-_0bwyjvu/76_devanagari_table.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -314,5 +314,5 @@
   },
   "document": "76_devanagari_table",
   "source_file": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-o4ctw6ps/76_devanagari_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-_0bwyjvu/76_devanagari_table.pdf"
 }

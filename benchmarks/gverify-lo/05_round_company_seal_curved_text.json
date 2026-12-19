@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render": "/scratch/tmp/lo-one-fhlcrnsr/05_round_company_seal_curved_text.pdf",
+  "render": "/scratch/tmp/lo-one-26pflpcy/05_round_company_seal_curved_text.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -256,5 +256,5 @@
   },
   "document": "05_round_company_seal_curved_text",
   "source_file": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-fhlcrnsr/05_round_company_seal_curved_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-26pflpcy/05_round_company_seal_curved_text.pdf"
 }

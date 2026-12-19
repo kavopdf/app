@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render": "/scratch/tmp/lo-one-p5s1qa_4/67_two_col_with_sidebar.pdf",
+  "render": "/scratch/tmp/lo-one-4ytacz5v/67_two_col_with_sidebar.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -450,5 +450,5 @@
   },
   "document": "67_two_col_with_sidebar",
   "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render_file": "/scratch/tmp/lo-one-p5s1qa_4/67_two_col_with_sidebar.pdf"
+  "render_file": "/scratch/tmp/lo-one-4ytacz5v/67_two_col_with_sidebar.pdf"
 }

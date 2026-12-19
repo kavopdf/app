@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render": "/scratch/tmp/lo-one-flq3_s4o/404_sudoku_grid.pdf",
+  "render": "/scratch/tmp/lo-one-rwpankcp/404_sudoku_grid.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -287,5 +287,5 @@
   },
   "document": "404_sudoku_grid",
   "source_file": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-flq3_s4o/404_sudoku_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-rwpankcp/404_sudoku_grid.pdf"
 }

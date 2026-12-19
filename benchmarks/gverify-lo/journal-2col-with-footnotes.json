@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render": "/scratch/tmp/lo-one-6e6a1bp2/journal-2col-with-footnotes.pdf",
+  "render": "/scratch/tmp/lo-one-sarr4_dw/journal-2col-with-footnotes.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -511,5 +511,5 @@
   },
   "document": "journal-2col-with-footnotes",
   "source_file": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render_file": "/scratch/tmp/lo-one-6e6a1bp2/journal-2col-with-footnotes.pdf"
+  "render_file": "/scratch/tmp/lo-one-sarr4_dw/journal-2col-with-footnotes.pdf"
 }

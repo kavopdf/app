@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render": "/scratch/tmp/lo-one-fluqheys/02_stamp_rotated_15deg_upleft.pdf",
+  "render": "/scratch/tmp/lo-one-jopiwpws/02_stamp_rotated_15deg_upleft.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -282,5 +282,5 @@
   },
   "document": "02_stamp_rotated_15deg_upleft",
   "source_file": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render_file": "/scratch/tmp/lo-one-fluqheys/02_stamp_rotated_15deg_upleft.pdf"
+  "render_file": "/scratch/tmp/lo-one-jopiwpws/02_stamp_rotated_15deg_upleft.pdf"
 }
