@@ -45,7 +45,6 @@ The third refusal is not a page-count defect at all: **Google's import of `Praka
 Its page count is downstream of a content loss that no earlier arm on this class had measured.
 
 
-
 ## Clean count
 
 | | |
@@ -119,62 +118,6 @@ So: Google refused is still 3, LibreOffice still 0, and STAGE A is not cleared. 
 one of the three refusals is now understood to the character, one has a measured one-page lever with a
 dose curve, and one has had its diagnosis replaced with the truth.
 
-### The run before this one said
-
->
->
-> STAGE A. Google refuses 3, LibreOffice refuses 0. The only legal row is [page-count].
->
-> I took page-count:041122-Account_Opening_Form, attempt 24. The work was not a new idea on top of
-> the four runs before it - it was finding out whether the thing those runs kept treating as
-> legitimate content was content at all.
->
-> IT WAS NOT. Seven rows of the FORM NO.60 table carry the same words twice: once as one welded run
-> in the 10636-twip column, once as 2, 3, 6 and 17 separate 1 pt paragraphs in the 456-twip (22.8 pt)
-> trailing sliver. The source page draws "Annexure-1" once, at x0=513.6. The sliver's copy is not in
-> the document.
->
-> The cause is mechanical and it is in the reader, not the writer: PdfToWord's ruled pass drops the
-> page's all-empty leading column and trims five arrays by the keep list - cells, faces, firstX,
-> firstY, colours - but not the sixth, `pieces`, which holds each cell's own lines. So every
-> multi-line cell's paragraph list is written one column to the right of its own text. The trace that
-> proves it is one line: xsOrig 4 columns, keep=[1,2,3], piecesCols=4, and then RULEDPARA r=22 c=2
-> n=17 with cellText=<null> - seventeen paragraphs written into a cell that holds no text.
->
-> I fixed it by trimming `pieces` with `keep` like the other five, rebuilt, and measured both
-> renderers. Duplicates 7 -> 0 in both forms. LibreOffice 9 -> 9. GOOGLE 12 -> 12.
->
-> That is the result of the run, and it is a refutation rather than a fix: the 17 paragraphs in the
-> sliver are NOT what grows the row. DocxWriter:10278-10300 records the opposite as measured fact -
-> "the renderer lays those paragraphs on 2.5 lines each and the row comes out 251.5 pt. The 20 pt is
-> what put the page-number row ... onto a tenth sheet." I removed them from the bytes and Google did
-> not move. So the comment is not a description of the engine; it is a description of a defect the
-> engine was producing, read back as intent. The wrapDeficitTw shaving built on that premise is
-> shaving a cell that does not exist in the form it describes.
->
-> And the fix itself was refused by the corpus. Trimming the model gives EVERY affected cell its own
-> line structure, so 24 documents change shape and 15 of them get worse: 66_two_col_footnotes_bottom
-> 2.92 -> 78.06, gst-invoice-horizontal-rules-only 0.38 -> 46.21, eq-inline-01 6.16 -> 38.86,
-> 600_reviewed_invoice_with_annotations 8.22 -> 38.53, eq-matrix-05 23.67 -> 32.78, and ten more.
-> Zero better. Reverted. regress.py --check PASS on the reverted tree.
->
-> The narrowing that follows from it is written down for the next run: refuse to write a paragraph
-> list into a cell whose own text is EMPTY - the sliver case - and leave every populated cell on its
-> welded string. That is the part of this that cannot make anything worse, and it was not measured.
->
-> Two things cost this run real time and both are now in the record. score-slice.py reported
-> "DONE - 243/243 scored" after an engine round-trip without re-measuring, and rank.py published a
-> table carrying the other engine's scores - 66_two_col_footnotes_bottom read 78.06 against a direct
-> measure1.py of 2.92. regress.py --check compares a table to a table; it is not a measurement, and
-> a published RANKING.csv after an engine round-trip has to be spot-checked by hand. Second, the
-> commit gate did exactly its job twice: it refused to push an unmeasured engine, and it refused the
-> worse table. That is why this run ends with a measured finding and a reverted tree rather than a
-> landed regression.
->
-> Nothing became clean in Google. Google is still 13 of 244, LibreOffice 68 of 241, and the three
-> page-count refusals stand at 12/9, 12/9 and 11/10. What changed is that one of those three is now
-> understood down to a line of code, and the explanation four runs were working from has been
-> measured and found false.
 
 ## The txt
 

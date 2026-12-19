@@ -53,6 +53,37 @@
 
 ### The run before this one said
 
+> STAGE A allows one row and this run took it: page-count, on all three refused documents at once. Three
+> things came out of it and none of them is a landed fix.
+>
+> The first is a refutation with a control. The previous runs' structural story - rows 44 and 78 refuse to
+> split, so they invent the two overflow breaks - is false: stripping `w:cantSplit` from all 88 rows
+> changes nothing in Google, page for page, and nothing in LibreOffice. That is the second time a recorded
+> arm on this row has failed to reproduce on today's bytes, and it is the reason the next run should
+> measure a "known" result again before building on it.
+>
+> The second is a real lever that stops one page short of a fix. The blank last page is not a rendering
+> whim: it is a spacer paragraph that pushes the final paragraph past the page edge by more than the 11 pt
+> that was left. Giving up 6 pt of that spacer removes the blank page on both forms, reproducibly, with
+> LibreOffice unmoved. It buys 11 pages and never 9, so it clears no refusal - and it moves the last
+> page's content by 6 pt, which is above the displacement tolerance, so it has to be measured against the
+> other 41 checks and on the full corpus before it can land. That work is a writer change that rewrites
+> the bytes of most of the 244 and would leave the whole Google store stale in a run that cannot
+> re-measure 244 documents through Drive (`OWNERSHIP.md` §4b). Landing it half-measured is worse than
+> leaving it measured and recorded, so it is recorded: attempts 196-198 carry the construct, the dose
+> curve and the two documents it moves.
+>
+> The third is the largest thing found here and it was hiding behind a page count. `Prakashan` is refused
+> for 11 pages against 10, and every arm ever aimed at it has been aimed at a height. Its Google export
+> carries 11,693 of the 29,331 characters in our .docx. That document is not one page too long in Google;
+> it is 60 % missing, and the page count is a symptom. Until that is explained, any arm on its page count
+> is aimed at the wrong number.
+>
+> So: Google refused is still 3, LibreOffice still 0, and STAGE A is not cleared. What changed is that
+> one of the three refusals is now understood to the character, one has a measured one-page lever with a
+> dose curve, and one has had its diagnosis replaced with the truth.
+>
+>
 >
 >
 > STAGE A. Google refuses 3, LibreOffice refuses 0. The only legal row is [page-count].

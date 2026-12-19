@@ -26,7 +26,7 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> Engine 4c4ab5349244b4f2; tree and store agree; 244 of 244 measured on it. Google 13 of 244 clean, LibreOffice 68 of 241 clean. Three page-count refusals. Two new tools carry the arms and their measurements: rowbucket.py (blanket, best measured: 12->11 on both forms) and rowbucket-page.py (scoped, refuted as a scope). A bare ConvertAll does NOT reproduce the store's artifact - the corpus path runs _merge_carriers and _merge_baselines post-write; build arms from corpus-slice.py --only, never from ConvertAll.
+> 19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 4c4ab5349244b4f2. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.
 
 ## What the next run should do first
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:49` agent deployed: page-count / row-height-code - Why does Google lay each table row 0.4pt taller than LibreOffice, and what is th
 - `01:49` agent landed: pagestructure-census-01 /  -> FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md
 - `01:49` agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md
 - `02:11` attempt 23 on page-count:041122-Account_Opening_Form -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:45` agent deployed: 00_page_count / A - what page-count arms have NOT been tried, with the repo evidence for each
 - `05:45` agent deployed: 00_page_count / B - per-page-break geometry of Google's 12 pages against the docx rows and the sourc
 - `05:45` agent landed: 00_page_count / A -> FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
+- `05:47` MEASURED 19 Dec (relay 05:19): the ~2 pt claim for the blank last page is WRONG. The trailing spacer at -40 twips (2 pt) leaves Google at 12 pages with p12 still empty; at -120 twips (6 pt) it is 11 on BOTH Account Opening Forms, LibreOffice 9 -> 9 on both. The shortfall is between 2 and 6 pt, above 18_displacement's tolerance, so the rule must be measured on the other 41 checks. Also measured: stripping w:cantSplit from all 88 rows is INERT in Google (identical text per page, 12 pages) and LO stays 9 - the recorded '11/12/11, LO 8/8/10' does not reproduce. Prakashan's Google export carries 11,693 of the .docx's 29,331 chars (60% text loss) - its page count is a symptom, do not arm on it until that is explained. See FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
 
 ## Where the rest of the state lives
 
