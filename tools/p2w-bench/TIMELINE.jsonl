@@ -31504,3 +31504,4 @@
 {"t": 1797680759.1289802, "ist": "17:15:59", "ev": "beat", "d": "corpus-slice: 30 of 45 converted"}
 {"t": 1797680764.262799, "ist": "17:16:04", "ev": "beat", "d": "corpus-slice: 40 of 45 converted"}
 {"t": 1797680769.490399, "ist": "17:16:09", "ev": "beat", "d": "corpus-slice: 45 of 45 converted"}
+{"t": 1797680804.3988461, "ist": "17:16:44", "ev": "beat", "d": "arm refuted (newsletter +83); measuring how stale RANKING.csv is"}
