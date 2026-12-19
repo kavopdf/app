@@ -32014,3 +32014,12 @@
 {"t": 1797700796.0305457, "ist": "22:49:56", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797700809.303764, "ist": "22:50:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797700915.7688062, "ist": "22:51:55", "ev": "release", "d": "classifier released"}
+{"t": 1797701303.2169454, "ist": "22:58:23", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797701303.264818, "ist": "22:58:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797701303.2854354, "ist": "22:58:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701311.4258592, "ist": "22:58:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701315.4522188, "ist": "22:58:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701319.3425214, "ist": "22:58:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701323.8197727, "ist": "22:58:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701327.7665515, "ist": "22:58:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797701342.0401096, "ist": "22:59:02", "ev": "beat", "d": "refusals 0/0 confirmed, Stage B pending list"}

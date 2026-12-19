@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797701301.4721842
   },
+  "fixer_doing": "refusals 0/0 confirmed, Stage B pending list",
+  "fixer_doing_since": 1797701342.0402088,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797700368.0086014,
+  "fixer_last_beat": 1797701342.0402093,
   "fixer_started": 1797701301.4721842,
   "history": [
     {
