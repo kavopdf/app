@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-19 07:17
+# Fixer report - 2026-12-19 09:14
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 07:17 → 08:21 IST · 1h 04m**
+**19 Dec 2026 · slot 09:14 → running IST · 41 min**
 
-> **legal-indian-court-03** improved — 71.38 → 71.50. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -26,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 17.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **2** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 9 row(s) that are not this tree's document vs 235 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 227 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,9 +42,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
-| 07:35 | **reverted** | 0/244 | DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number |
-| 08:08 | **kept** | 2/244 | the last-sheet spacer floor: a page whose own ink leaves less than one line box (240 tw) gives up the shortfall from its LAST table spacer's w:before. Google 12 -> 11 on both Account Opening Forms, Li |
+| 09:40 | **reverted** | 0/244 | pinned growth opens the page rewrite (-Dp2w.pinnedcharge=1 -Dp2w.pinnedmin=400): 041122 page 7 rewritten in the auto construct, Google 11 -> 11 (no change), because the auto construct re-lays flow lin |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,12 +57,16 @@
 >
 >
 >
+>
+>
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 17.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -74,40 +75,19 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pagesite-map-01` | map the writer's page/segment layout model for a gat | 08:14 | - | - |
-| `pagecarrier-01` | locate the blank sheet in the .docx bytes and name t | 08:22 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:17 → 08:21 · 1h 04m |
+| Slot window | 09:14 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 169 |
-| Longest silence | **7.1 min** — from 08:14:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **35 min of 64 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 0 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **16 min** | `######` |
-| fix - diagnose and change the engine | **9 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `########` |
-| record - attempt, handoff, class rows | **7 min** | `###` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
-
-- `00_page_count -> reverted`
-- `fixer released`
-- `score-slice: slice 1 starting, 102 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

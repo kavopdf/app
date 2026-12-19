@@ -1,184 +1,85 @@
 {
- "at": "2026-12-18T09:03:07",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 114.0,
-  "n_out": 23,
-  "out_runs": [
-   {
-    "abs_pt": 209.29,
-    "dy": 209.29,
-    "size": 8.8,
-    "text": "per cent of the samples below the minimu"
-   },
-   {
-    "abs_pt": 200.12,
-    "dy": 200.12,
-    "size": 8.8,
-    "text": "dispersion across societies. Ten societi"
-   },
-   {
-    "abs_pt": 191.57,
-    "dy": 191.57,
-    "size": 8.8,
-    "text": "outcome."
-   },
-   {
-    "abs_pt": 181.79,
-    "dy": 181.79,
-    "size": 8.8,
-    "text": "standard deviation of 0.61 percentage po"
-   },
-   {
-    "abs_pt": 173.23,
-    "dy": 173.23,
-    "size": 8.8,
-    "text": "has suspended procurement from one of th"
-   },
-   {
-    "abs_pt": 163.46,
-    "dy": 163.46,
-    "size": 8.8,
-    "text": "minimum of 4.0 per cent prescribed for c"
-   },
-   {
-    "abs_pt": 153.39,
-    "dy": 153.39,
-    "size": 8.8,
-    "text": "Fat content averaged 4.12 per cent, marg"
-   },
-   {
-    "abs_pt": 153.39,
-    "dy": 153.39,
-    "size": 8.8,
-    "text": "societies concerned have been asked to i"
-   },
-   {
-    "abs_pt": 141.48,
-    "dy": 141.48,
-    "size": 8.8,
-    "text": "Two samples tested positive for starch a"
-   },
-   {
-    "abs_pt": 132.33,
-    "dy": 132.33,
-    "size": 8.8,
-    "text": "procurement price mechanism."
-   },
-   {
-    "abs_pt": 123.77,
-    "dy": 123.77,
-    "size": 8.8,
-    "text": "against two hours and twenty minutes for"
-   },
-   {
-    "abs_pt": 113.99,
-    "dy": 113.99,
-    "size": 8.8,
-    "text": "results are summarised below and are dis"
-   },
-   {
-    "abs_pt": 105.44,
-    "dy": 105.44,
-    "size": 8.8,
-    "text": "interval for the affected samples was fo"
-   },
-   {
-    "abs_pt": 95.66,
-    "dy": 95.66,
-    "size": 8.8,
-    "text": "adulterants, following the methods presc"
-   },
-   {
-    "abs_pt": 87.1,
-    "dy": 87.1,
-    "size": 8.8,
-    "text": "time elapsed between milking and receipt"
-   },
-   {
-    "abs_pt": 77.32,
-    "dy": 77.32,
-    "size": 8.8,
-    "text": "June 2025. Samples were tested for fat, "
-   },
-   {
-    "abs_pt": 68.77,
-    "dy": 68.77,
-    "size": 8.8,
-    "text": "afternoon collection. The association be"
-   },
-   {
-    "abs_pt": 59.0,
-    "dy": 59.0,
-    "size": 8.8,
-    "text": "fourteen chilling centres of the distric"
-   },
-   {
-    "abs_pt": 50.43,
-    "dy": 50.43,
-    "size": 8.8,
-    "text": "Acidity exceeded the limit in nineteen s"
-   },
-   {
-    "abs_pt": 40.66,
-    "dy": 40.66,
-    "size": 8.8,
-    "text": "The audit covered four hundred and twelv"
-   },
-   {
-    "abs_pt": 30.83,
-    "dy": 30.83,
-    "size": 11.5,
-    "text": "Quality of milk received at the chilling"
-   },
-   {
-    "abs_pt": 19.05,
-    "dy": 19.05,
-    "size": 8.0,
-    "text": "Technical report  \u2022  Procurement quality"
-   },
-   {
-    "abs_pt": 9.77,
-    "dy": 9.77,
-    "size": 11.0,
-    "text": "KARNATAKA CO-OPERATIVE MILK PRODUCERS' F"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 23,
-    "page": 1,
-    "runs": 23,
-    "worst_over_tolerance": 67.95,
-    "worst_pt": 209.29
-   }
-  ],
-  "runs_matched": 23,
-  "worst_dy": 209.3
- },
- "docxml": "98c0ff68bb3f3dbf46abaeefaffd1d709f9cb334d96ef8918c5acab2de84b568",
- "engine": "76ea28c21e01ef34",
+ "name": "66_two_col_footnotes_bottom",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:12:25",
+ "passed": 35,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "23_line_pitch",
   "44_header_footer",
-  "45_char_accuracy"
+  "45_char_accuracy",
+  "60_text_column_right_edge"
  ],
- "name": "66_two_col_footnotes_bottom",
- "passed": 35,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "displacement": {
+  "med_dy": 258.0,
+  "worst_dy": 301.8,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 7,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 7,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 301.8,
+    "worst_over_tolerance": 97.99
+   }
+  ],
+  "n_out": 7,
+  "out_runs": [
+   {
+    "abs_pt": 301.8,
+    "dy": 301.8,
+    "size": 8.8,
+    "text": "per cent of the samples below the minimu"
+   },
+   {
+    "abs_pt": 269.87,
+    "dy": 269.87,
+    "size": 8.8,
+    "text": "Fat content averaged 4.12 per cent, marg"
+   },
+   {
+    "abs_pt": 269.87,
+    "dy": 269.87,
+    "size": 8.8,
+    "text": "societies concerned have been asked to i"
+   },
+   {
+    "abs_pt": 257.97,
+    "dy": 257.97,
+    "size": 8.8,
+    "text": "Two samples tested positive for starch a"
+   },
+   {
+    "abs_pt": 32.83,
+    "dy": 32.83,
+    "size": 11.5,
+    "text": "Quality of milk received at the chilling"
+   },
+   {
+    "abs_pt": 21.05,
+    "dy": 21.05,
+    "size": 8.0,
+    "text": "Technical report  \u2022  Procurement quality"
+   },
+   {
+    "abs_pt": 11.1,
+    "dy": 11.1,
+    "size": 11.0,
+    "text": "KARNATAKA CO-OPERATIVE MILK PRODUCERS' F"
+   }
+  ]
+ },
+ "docxml": "6d3b909679d9c370a93aa62e331c8ff9e8574e853b108242a510539c28172b8a",
+ "engine": "76ea28c21e01ef34",
+ "checks": "410325-1797651695"
 }

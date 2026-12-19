@@ -1,271 +1,10 @@
 {
- "at": "2026-12-18T09:04:52",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.4,
-  "med_dy": 93.9,
-  "n_out": 52,
-  "out_runs": [
-   {
-    "abs_pt": 365.86,
-    "dy": 365.86,
-    "size": 8.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 285.4,
-    "dy": 285.4,
-    "size": 10.9,
-    "text": "is"
-   },
-   {
-    "abs_pt": 262.34,
-    "dy": 262.34,
-    "size": 10.9,
-    "text": "="
-   },
-   {
-    "abs_pt": 249.34,
-    "dy": 249.34,
-    "size": 10.9,
-    "text": " U"
-   },
-   {
-    "abs_pt": 236.99,
-    "dy": 236.99,
-    "size": 10.9,
-    "text": "k"
-   },
-   {
-    "abs_pt": 236.99,
-    "dy": 236.99,
-    "size": 10.9,
-    "text": "x"
-   },
-   {
-    "abs_pt": 236.99,
-    "dy": 236.99,
-    "size": 10.9,
-    "text": " \u2212"
-   },
-   {
-    "abs_pt": 236.99,
-    "dy": 236.99,
-    "size": 10.9,
-    "text": "kx"
-   },
-   {
-    "abs_pt": 219.97,
-    "dy": 219.97,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 204.31,
-    "dy": 204.31,
-    "size": 8.0,
-    "text": "\u2212"
-   },
-   {
-    "abs_pt": 204.31,
-    "dy": 204.31,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 200.35,
-    "dy": 200.35,
-    "size": 10.9,
-    "text": "h"
-   },
-   {
-    "abs_pt": 200.35,
-    "dy": 200.35,
-    "size": 10.9,
-    "text": "is"
-   },
-   {
-    "abs_pt": 200.35,
-    "dy": 200.35,
-    "size": 10.9,
-    "text": "with"
-   },
-   {
-    "abs_pt": 188.73,
-    "dy": 188.73,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 179.94,
-    "dy": 179.94,
-    "size": 10.9,
-    "text": "mv"
-   },
-   {
-    "abs_pt": 179.94,
-    "dy": 179.94,
-    "size": 10.9,
-    "text": ", while the gravitational potential"
-   },
-   {
-    "abs_pt": 171.24,
-    "dy": 171.24,
-    "size": 8.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 166.94,
-    "dy": 166.94,
-    "size": 10.9,
-    "text": "The kinetic energy of a mass"
-   },
-   {
-    "abs_pt": 166.94,
-    "dy": 166.94,
-    "size": 10.9,
-    "text": " m"
-   },
-   {
-    "abs_pt": 166.94,
-    "dy": 166.94,
-    "size": 10.9,
-    "text": " moving at speed"
-   },
-   {
-    "abs_pt": 166.94,
-    "dy": 166.94,
-    "size": 10.9,
-    "text": " v"
-   },
-   {
-    "abs_pt": 166.94,
-    "dy": 166.94,
-    "size": 10.9,
-    "text": " is"
-   },
-   {
-    "abs_pt": 148.14,
-    "dy": 148.14,
-    "size": 10.9,
-    "text": "v"
-   },
-   {
-    "abs_pt": 134.59,
-    "dy": 134.59,
-    "size": 10.9,
-    "text": "at"
-   },
-   {
-    "abs_pt": 134.59,
-    "dy": 134.59,
-    "size": 10.9,
-    "text": "t"
-   },
-   {
-    "abs_pt": 121.59,
-    "dy": 121.59,
-    "size": 10.9,
-    "text": "time"
-   },
-   {
-    "abs_pt": 121.59,
-    "dy": 121.59,
-    "size": 10.9,
-    "text": "t"
-   },
-   {
-    "abs_pt": 109.24,
-    "dy": 109.24,
-    "size": 10.9,
-    "text": "satis\u001ces"
-   },
-   {
-    "abs_pt": 102.48,
-    "dy": 102.48,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 85.28,
-    "dy": 85.28,
-    "size": 8.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 81.11,
-    "dy": 81.11,
-    "size": 8.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 77.15,
-    "dy": 77.15,
-    "size": 10.9,
-    "text": "\u03c0r"
-   },
-   {
-    "abs_pt": 68.47,
-    "dy": 68.47,
-    "size": 8.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 64.8,
-    "dy": 64.8,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 60.84,
-    "dy": 60.84,
-    "size": 10.9,
-    "text": "."
-   },
-   {
-    "abs_pt": 51.87,
-    "dy": 51.87,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 39.65,
-    "dy": 39.65,
-    "size": 8.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 31.6,
-    "dy": 31.6,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 22.36,
-    "dy": 22.36,
-    "size": 10.9,
-    "text": "is"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 52,
-    "page": 1,
-    "runs": 60,
-    "worst_over_tolerance": 130.66,
-    "worst_pt": 365.86
-   }
-  ],
-  "runs_matched": 60,
-  "worst_dy": 365.9
- },
- "docxml": "24e06b66aea888bf6d29f08fbf1f4de3e11e27dd35a17cec9bf6d9bb62db6419",
- "engine": "76ea28c21e01ef34",
+ "name": "eq-inline-01",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:14:17",
+ "passed": 32,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
@@ -278,12 +17,270 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
- "name": "eq-inline-01",
- "passed": 32,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "displacement": {
+  "med_dy": 34.8,
+  "worst_dy": 222.8,
+  "med_dx": -2.0,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 56,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 56,
+    "n_out": 44,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 222.83,
+    "worst_over_tolerance": 79.58
+   }
+  ],
+  "n_out": 44,
+  "out_runs": [
+   {
+    "abs_pt": 222.83,
+    "dy": 222.83,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 218.54,
+    "dy": 218.54,
+    "size": 10.9,
+    "text": "is"
+   },
+   {
+    "abs_pt": 178.47,
+    "dy": 178.47,
+    "size": 10.9,
+    "text": "2"
+   },
+   {
+    "abs_pt": 144.18,
+    "dy": 144.18,
+    "size": 10.9,
+    "text": "with"
+   },
+   {
+    "abs_pt": 106.97,
+    "dy": 106.97,
+    "size": 10.9,
+    "text": "k"
+   },
+   {
+    "abs_pt": 106.97,
+    "dy": 106.97,
+    "size": 10.9,
+    "text": "x"
+   },
+   {
+    "abs_pt": 106.97,
+    "dy": 106.97,
+    "size": 10.9,
+    "text": " \u2212"
+   },
+   {
+    "abs_pt": 106.97,
+    "dy": 106.97,
+    "size": 10.9,
+    "text": "kx"
+   },
+   {
+    "abs_pt": 84.97,
+    "dy": 84.97,
+    "size": 8.0,
+    "text": "\u2212"
+   },
+   {
+    "abs_pt": 83.54,
+    "dy": 83.54,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 83.2,
+    "dy": 83.2,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 81.01,
+    "dy": 81.01,
+    "size": 10.9,
+    "text": "h"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": "The kinetic energy of a mass"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": " m"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": " moving at speed"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": " v"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": " is"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": "mv"
+   },
+   {
+    "abs_pt": 79.24,
+    "dy": 79.24,
+    "size": 10.9,
+    "text": ", while the gravitational potential"
+   },
+   {
+    "abs_pt": 78.16,
+    "dy": 78.16,
+    "size": 10.9,
+    "text": "v"
+   },
+   {
+    "abs_pt": 64.61,
+    "dy": 64.61,
+    "size": 10.9,
+    "text": "time"
+   },
+   {
+    "abs_pt": 64.61,
+    "dy": 64.61,
+    "size": 10.9,
+    "text": "t"
+   },
+   {
+    "abs_pt": 64.61,
+    "dy": 64.61,
+    "size": 10.9,
+    "text": "t"
+   },
+   {
+    "abs_pt": 52.26,
+    "dy": 52.26,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 52.26,
+    "dy": 52.26,
+    "size": 10.9,
+    "text": "satis\u001ces"
+   },
+   {
+    "abs_pt": 51.79,
+    "dy": 51.79,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 42.54,
+    "dy": 42.54,
+    "size": 8.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 38.24,
+    "dy": 38.24,
+    "size": 10.9,
+    "text": "\u03c0r"
+   },
+   {
+    "abs_pt": 31.4,
+    "dy": 31.4,
+    "size": 10.9,
+    "text": "is"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": -30.66,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 30.33,
+    "dy": -30.33,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 27.64,
+    "dy": 27.64,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 24.69,
+    "dy": 24.69,
+    "size": 10.9,
+    "text": "surface"
+   },
+   {
+    "abs_pt": 14.99,
+    "dy": 14.99,
+    "size": 10.9,
+    "text": "at"
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 14.3,
+    "text": "Geometric"
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 14.3,
+    "text": "and"
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 14.3,
+    "text": "Kinematic"
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 14.3,
+    "text": "Relations"
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 14.3,
+    "text": "Elementary"
+   },
+   {
+    "abs_pt": 11.37,
+    "dy": -11.37,
+    "size": 10.9,
+    "text": "v"
+   }
+  ]
+ },
+ "docxml": "a47827873763e05d6ed5c6c2df886226077ac219e685f00e71a620c070d3fa0c",
+ "engine": "76ea28c21e01ef34",
+ "checks": "410325-1797651695"
 }

@@ -122,6 +122,37 @@ else
 fi
 [ -s "$PDF" ] || die args "no source PDF at $PDF - the score needs the original to compare against" 2
 
+# ---------------------------------------------------------------- 1b. the corpus post-passes
+# THE .DOCX THE PIPELINE SHIPS IS NOT THE .DOCX THE ENGINE WRITES.
+#
+# corpus-convert.py runs two post-passes on every document it converts - _merge_carriers() and
+# _merge_baselines() - and only then writes the cache key. This script built with ConvertOne (or
+# took a --docx) and uploaded the bytes as they were, so every arm scored here was scored on a
+# document the pipeline does not ship.
+#
+# MEASURED 19 DEC 2026, engine in the tree 76ea28c21e01ef34, 041122-Account_Opening_Form, two
+# renders through Drive by the documented route:
+#     raw ConvertOne build (ef99f4326e41, 1452 <w:p>)   Google 14 pages
+#     corpus-convert build (cd4a72cb5d56, 1273 <w:p>)   Google 11 pages     source 9
+# and the raw build plus this post-pass IS the corpus build, byte-identical on word/document.xml
+# (179 carriers folded, 0 baselines). Three sheets of a page-count refusal that belonged to the
+# measurement path and were charged to the document.
+#
+# Nothing else changes: the same bytes the corpus ships are the bytes Drive is asked to render, and
+# a document with nothing to fold is rewritten identically (both merges are idempotent).
+# -q does not silence this line: a measurement path that hides its own transform is the defect.
+if [ "${P2W_SKIP_POSTPASS:-0}" != "1" ]; then
+  case "$DOCX" in
+    "$WORK"/*) : ;;
+    *) cp "$DOCX" "$WORK/$(basename "$DOCX")" && DOCX="$WORK/$(basename "$DOCX")" ;;
+  esac
+  POST="$(python3 "$HERE/postpass.py" "$DOCX" 2>&1 | tail -1)"
+  case "$POST" in
+    postpass:*) say postpass "${POST#postpass: }" ;;
+    *) die postpass "postpass.py failed: $POST" 1 ;;
+  esac
+fi
+
 # CONTENT hash, not file hash. Measured 29 Nov: two builds of one document from one engine are
 # content-identical and byte-DIFFERENT, because the .docx is a zip and its entry mtimes move
 # (sha256 50386284... then a691610e..., `diff -rq` on the unpacked trees: no difference). A Doc name

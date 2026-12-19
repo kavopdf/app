@@ -1,163 +1,10 @@
 {
- "at": "2026-12-18T09:02:59",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 112.0,
-  "n_out": 22,
-  "out_runs": [
-   {
-    "abs_pt": 202.28,
-    "dy": 202.28,
-    "size": 8.8,
-    "text": "forty trees. Yield was recorded for five"
-   },
-   {
-    "abs_pt": 193.14,
-    "dy": 193.14,
-    "size": 8.8,
-    "text": "replicated four times in a randomised bl"
-   },
-   {
-    "abs_pt": 183.98,
-    "dy": 183.98,
-    "size": 8.8,
-    "text": "cent, and removal of seventy five per ce"
-   },
-   {
-    "abs_pt": 174.83,
-    "dy": 174.83,
-    "size": 8.8,
-    "text": "twenty five per cent of the shade canopy"
-   },
-   {
-    "abs_pt": 165.68,
-    "dy": 165.68,
-    "size": 8.8,
-    "text": "Four treatments were compared: no shade "
-   },
-   {
-    "abs_pt": 156.52,
-    "dy": 156.52,
-    "size": 8.8,
-    "text": "plots from the third year onwards."
-   },
-   {
-    "abs_pt": 146.46,
-    "dy": 146.46,
-    "size": 8.8,
-    "text": "uniform age and planting material."
-   },
-   {
-    "abs_pt": 146.46,
-    "dy": 146.46,
-    "size": 8.8,
-    "text": "which rose sharply in the fifty and seve"
-   },
-   {
-    "abs_pt": 135.17,
-    "dy": 135.17,
-    "size": 8.8,
-    "text": "response appears to be mediated by the i"
-   },
-   {
-    "abs_pt": 125.39,
-    "dy": 125.39,
-    "size": 8.8,
-    "text": "Baba Budan hills, at an elevation of 1,1"
-   },
-   {
-    "abs_pt": 116.84,
-    "dy": 116.84,
-    "size": 8.8,
-    "text": "heavier removal depressed yield after th"
-   },
-   {
-    "abs_pt": 107.07,
-    "dy": 107.07,
-    "size": 8.8,
-    "text": "reported here was established in 2019 on"
-   },
-   {
-    "abs_pt": 98.51,
-    "dy": 98.51,
-    "size": 8.8,
-    "text": "mean of eleven per cent over the unthinn"
-   },
-   {
-    "abs_pt": 88.74,
-    "dy": 88.74,
-    "size": 8.8,
-    "text": "yet the quantitative evidence on its eff"
-   },
-   {
-    "abs_pt": 80.18,
-    "dy": 80.18,
-    "size": 8.8,
-    "text": "twenty five per cent of the shade canopy"
-   },
-   {
-    "abs_pt": 70.41,
-    "dy": 70.41,
-    "size": 8.8,
-    "text": "available to the coffee planter in the t"
-   },
-   {
-    "abs_pt": 61.86,
-    "dy": 61.86,
-    "size": 8.8,
-    "text": "The results, presented in Figure 1, show"
-   },
-   {
-    "abs_pt": 52.08,
-    "dy": 52.08,
-    "size": 8.8,
-    "text": "Shade regulation is the oldest instrumen"
-   },
-   {
-    "abs_pt": 42.69,
-    "dy": 42.69,
-    "size": 9.5,
-    "text": "H. S. Prakash, K. R. Gowda and Ananya Ra"
-   },
-   {
-    "abs_pt": 31.77,
-    "dy": 31.77,
-    "size": 12.5,
-    "text": "Canopy management and yield in shaded ar"
-   },
-   {
-    "abs_pt": 19.02,
-    "dy": 19.02,
-    "size": 8.0,
-    "text": "Volume 41  \u2022  Number 2  \u2022  April to June"
-   },
-   {
-    "abs_pt": 9.72,
-    "dy": 9.72,
-    "size": 11.0,
-    "text": "JOURNAL OF PLANTATION SCIENCE"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 22,
-    "page": 1,
-    "runs": 22,
-    "worst_over_tolerance": 65.68,
-    "worst_pt": 202.28
-   }
-  ],
-  "runs_matched": 22,
-  "worst_dy": 202.3
- },
- "docxml": "4289c7b3b4ef9a65ce0c70bbb6aebe2a07ae99bb0c943ef8e38212b8ad9b63cc",
- "engine": "76ea28c21e01ef34",
+ "name": "65_two_col_full_width_figure_caption",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:20:31",
+ "passed": 33,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
@@ -169,12 +16,102 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "name": "65_two_col_full_width_figure_caption",
- "passed": 33,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "displacement": {
+  "med_dy": 104.6,
+  "worst_dy": 155.4,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 12,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 12,
+    "n_out": 12,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 155.41,
+    "worst_over_tolerance": 50.46
+   }
+  ],
+  "n_out": 12,
+  "out_runs": [
+   {
+    "abs_pt": 155.41,
+    "dy": 155.41,
+    "size": 8.8,
+    "text": "forty trees. Yield was recorded for five"
+   },
+   {
+    "abs_pt": 146.27,
+    "dy": 146.27,
+    "size": 8.8,
+    "text": "replicated four times in a randomised bl"
+   },
+   {
+    "abs_pt": 137.11,
+    "dy": 137.11,
+    "size": 8.8,
+    "text": "cent, and removal of seventy five per ce"
+   },
+   {
+    "abs_pt": 127.96,
+    "dy": 127.96,
+    "size": 8.8,
+    "text": "twenty five per cent of the shade canopy"
+   },
+   {
+    "abs_pt": 118.8,
+    "dy": 118.8,
+    "size": 8.8,
+    "text": "Four treatments were compared: no shade "
+   },
+   {
+    "abs_pt": 109.65,
+    "dy": 109.65,
+    "size": 8.8,
+    "text": "plots from the third year onwards."
+   },
+   {
+    "abs_pt": 99.58,
+    "dy": 99.58,
+    "size": 8.8,
+    "text": "uniform age and planting material."
+   },
+   {
+    "abs_pt": 99.58,
+    "dy": 99.58,
+    "size": 8.8,
+    "text": "which rose sharply in the fifty and seve"
+   },
+   {
+    "abs_pt": 44.69,
+    "dy": 44.69,
+    "size": 9.5,
+    "text": "H. S. Prakash, K. R. Gowda and Ananya Ra"
+   },
+   {
+    "abs_pt": 33.77,
+    "dy": 33.77,
+    "size": 12.5,
+    "text": "Canopy management and yield in shaded ar"
+   },
+   {
+    "abs_pt": 21.02,
+    "dy": 21.02,
+    "size": 8.0,
+    "text": "Volume 41  \u2022  Number 2  \u2022  April to June"
+   },
+   {
+    "abs_pt": 11.1,
+    "dy": 11.1,
+    "size": 11.0,
+    "text": "JOURNAL OF PLANTATION SCIENCE"
+   }
+  ]
+ },
+ "docxml": "bf7af182cec0abf97b6750464a2de612a3cb2aaea433bc39ea3bddc5bfcd91d8",
+ "engine": "76ea28c21e01ef34",
+ "checks": "410325-1797651695"
 }

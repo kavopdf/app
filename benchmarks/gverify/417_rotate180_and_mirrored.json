@@ -1,13 +1,42 @@
 {
- "at": "2026-12-18T09:01:33",
- "checks": "410325-1797582387",
+ "name": "417_rotate180_and_mirrored",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:15:47",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
  "displacement": {
+  "med_dy": 2.3,
+  "worst_dy": 51.5,
+  "med_dx": 1.2,
   "bad_pages": [
    0,
    1
   ],
-  "med_dx": 1.2,
-  "med_dy": 2.3,
+  "runs_matched": 8,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 4,
+    "n_out": 4,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 51.47,
+    "worst_over_tolerance": 13.37
+   },
+   {
+    "page": 2,
+    "runs": 4,
+    "n_out": 4,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 46.93,
+    "worst_over_tolerance": 10.43
+   }
+  ],
   "n_out": 8,
   "out_runs": [
    {
@@ -58,41 +87,9 @@
     "size": 11.0,
     "text": "The characters are stored in normal orde"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 4,
-    "page": 1,
-    "runs": 4,
-    "worst_over_tolerance": 13.37,
-    "worst_pt": 51.47
-   },
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 4,
-    "page": 2,
-    "runs": 4,
-    "worst_over_tolerance": 10.43,
-    "worst_pt": 46.93
-   }
-  ],
-  "runs_matched": 8,
-  "worst_dy": 51.5
+  ]
  },
- "docxml": "df0a40d03762f0a34dafd7fdac5f46aa6f74cb154c5eca2a3fd1556cafb9fa86",
+ "docxml": "7e38dd93fc07d5c83d3c52f4982d0f9496aa88f891bb83cbea0ff1126e9123fe",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement"
- ],
- "name": "417_rotate180_and_mirrored",
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "checks": "410325-1797651695"
 }

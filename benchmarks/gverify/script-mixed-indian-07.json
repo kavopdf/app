@@ -1,157 +1,10 @@
 {
- "at": "2026-12-18T09:09:08",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.6,
-  "med_dy": 177.3,
-  "n_out": 21,
-  "out_runs": [
-   {
-    "abs_pt": 297.54,
-    "dy": 297.54,
-    "size": 9.0,
-    "text": "All four sections are set from one font "
-   },
-   {
-    "abs_pt": 284.08,
-    "dy": 284.08,
-    "size": 11.0,
-    "text": "\u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09b2\u09af\u09bc, \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0 \u098f\u09ac\u0982 \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8\u09a4\u09be\u0964"
-   },
-   {
-    "abs_pt": 271.68,
-    "dy": 271.68,
-    "size": 11.0,
-    "text": "\u09ac\u09be\u0982\u09b2\u09be"
-   },
-   {
-    "abs_pt": 258.17,
-    "dy": 258.17,
-    "size": 11.0,
-    "text": "\u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9."
-   },
-   {
-    "abs_pt": 245.18,
-    "dy": 245.18,
-    "size": 11.0,
-    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd\u0baa\u0bcd"
-   },
-   {
-    "abs_pt": 245.18,
-    "dy": 245.18,
-    "size": 11.0,
-    "text": "\u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bbf\u0bb2\u0bcd"
-   },
-   {
-    "abs_pt": 245.18,
-    "dy": 245.18,
-    "size": 11.0,
-    "text": "\u0b8e\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
-   },
-   {
-    "abs_pt": 245.18,
-    "dy": 245.18,
-    "size": 11.0,
-    "text": "\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bc6\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
-   },
-   {
-    "abs_pt": 231.08,
-    "dy": 231.08,
-    "size": 11.0,
-    "text": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0ba8\u0bbe\u0ba9\u0bcd\u0b95\u0bc1 \u0bae"
-   },
-   {
-    "abs_pt": 218.09,
-    "dy": 218.09,
-    "size": 11.0,
-    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"
-   },
-   {
-    "abs_pt": 177.3,
-    "dy": 177.3,
-    "size": 11.0,
-    "text": "\u0939\u093f\u0902\u0926\u0940"
-   },
-   {
-    "abs_pt": 164.87,
-    "dy": 164.87,
-    "size": 11.0,
-    "text": "back from one font family to the next."
-   },
-   {
-    "abs_pt": 150.54,
-    "dy": 150.54,
-    "size": 11.0,
-    "text": "or column. The English passage checks La"
-   },
-   {
-    "abs_pt": 136.2,
-    "dy": 136.2,
-    "size": 11.0,
-    "text": "This single page carries four writing sy"
-   },
-   {
-    "abs_pt": 122.6,
-    "dy": 122.6,
-    "size": 8.5,
-    "text": "ENGLISH"
-   },
-   {
-    "abs_pt": 111.33,
-    "dy": 111.33,
-    "size": 9.5,
-    "text": "One sheet, four languages \u00b7 font fallbac"
-   },
-   {
-    "abs_pt": 99.94,
-    "dy": 99.94,
-    "size": 11.0,
-    "text": "\u092c\u0939\u0941\u092d\u093e\u0937\u0940 \u092a\u0943\u0937\u094d\u0920"
-   },
-   {
-    "abs_pt": 83.15,
-    "dy": 83.15,
-    "size": 17.0,
-    "text": " / "
-   },
-   {
-    "abs_pt": 62.94,
-    "dy": 62.94,
-    "size": 17.0,
-    "text": "script page"
-   },
-   {
-    "abs_pt": 37.83,
-    "dy": 37.83,
-    "size": 17.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 17.61,
-    "dy": 17.61,
-    "size": 17.0,
-    "text": "Multi"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 21,
-    "page": 1,
-    "runs": 21,
-    "worst_over_tolerance": 94.46,
-    "worst_pt": 297.54
-   }
-  ],
-  "runs_matched": 21,
-  "worst_dy": 297.5
- },
- "docxml": "cfe3e6e2b43e903da4433998ac916c930ec00697941df97951424ecf2e836989",
- "engine": "76ea28c21e01ef34",
+ "name": "script-mixed-indian-07",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:17:04",
+ "passed": 37,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "05_chars_extra",
@@ -159,12 +12,150 @@
   "18_displacement",
   "23_line_pitch"
  ],
- "name": "script-mixed-indian-07",
- "passed": 37,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "displacement": {
+  "med_dy": 114.4,
+  "worst_dy": 232.1,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 20,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 20,
+    "n_out": 20,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 232.11,
+    "worst_over_tolerance": 73.69
+   }
+  ],
+  "n_out": 20,
+  "out_runs": [
+   {
+    "abs_pt": 232.11,
+    "dy": 232.11,
+    "size": 9.0,
+    "text": "All four sections are set from one font "
+   },
+   {
+    "abs_pt": 214.95,
+    "dy": 214.95,
+    "size": 11.0,
+    "text": "\u09ac\u09be\u0982\u09b2\u09be"
+   },
+   {
+    "abs_pt": 201.44,
+    "dy": 201.44,
+    "size": 11.0,
+    "text": "\u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9."
+   },
+   {
+    "abs_pt": 188.45,
+    "dy": 188.45,
+    "size": 11.0,
+    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd\u0baa\u0bcd"
+   },
+   {
+    "abs_pt": 188.45,
+    "dy": 188.45,
+    "size": 11.0,
+    "text": "\u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bbf\u0bb2\u0bcd"
+   },
+   {
+    "abs_pt": 188.45,
+    "dy": 188.45,
+    "size": 11.0,
+    "text": "\u0b8e\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 188.45,
+    "dy": 188.45,
+    "size": 11.0,
+    "text": "\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bc6\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 174.36,
+    "dy": 174.36,
+    "size": 11.0,
+    "text": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0ba8\u0bbe\u0ba9\u0bcd\u0b95\u0bc1 \u0bae"
+   },
+   {
+    "abs_pt": 161.37,
+    "dy": 161.37,
+    "size": 11.0,
+    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"
+   },
+   {
+    "abs_pt": 120.57,
+    "dy": 120.57,
+    "size": 11.0,
+    "text": "\u0939\u093f\u0902\u0926\u0940"
+   },
+   {
+    "abs_pt": 108.14,
+    "dy": 108.14,
+    "size": 11.0,
+    "text": "back from one font family to the next."
+   },
+   {
+    "abs_pt": 93.81,
+    "dy": 93.81,
+    "size": 11.0,
+    "text": "or column. The English passage checks La"
+   },
+   {
+    "abs_pt": 79.48,
+    "dy": 79.48,
+    "size": 11.0,
+    "text": "This single page carries four writing sy"
+   },
+   {
+    "abs_pt": 65.88,
+    "dy": 65.88,
+    "size": 8.5,
+    "text": "ENGLISH"
+   },
+   {
+    "abs_pt": 54.61,
+    "dy": 54.61,
+    "size": 9.5,
+    "text": "One sheet, four languages \u00b7 font fallbac"
+   },
+   {
+    "abs_pt": 40.77,
+    "dy": 40.77,
+    "size": 17.0,
+    "text": "-"
+   },
+   {
+    "abs_pt": 40.77,
+    "dy": 40.77,
+    "size": 17.0,
+    "text": " / "
+   },
+   {
+    "abs_pt": 40.77,
+    "dy": 40.77,
+    "size": 17.0,
+    "text": "script page"
+   },
+   {
+    "abs_pt": 40.77,
+    "dy": 40.77,
+    "size": 11.0,
+    "text": "\u092c\u0939\u0941\u092d\u093e\u0937\u0940 \u092a\u0943\u0937\u094d\u0920"
+   },
+   {
+    "abs_pt": 17.61,
+    "dy": 17.61,
+    "size": 17.0,
+    "text": "Multi"
+   }
+  ]
+ },
+ "docxml": "c46c049fd73858a162c2546681c993b13edc49cc83197240037ea88a6fdea9b7",
+ "engine": "76ea28c21e01ef34",
+ "checks": "410325-1797651695"
 }

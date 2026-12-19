@@ -1,24 +1,13 @@
 {
- "agents": [
-  "pagesite-map-01",
-  "blank-sheet carrier on the fitted build",
-  "engine page-fit site map",
-  "pagecarrier-01"
- ],
- "attempts": 3,
+ "agents": [],
+ "attempts": 1,
  "class": "00_page_count",
- "counted": [
-  [
-   "00_page_count",
-   2
-  ]
- ],
- "docs_improved": 2,
- "ended": "08:21",
- "ended_ts": 1797648700.589964,
- "kept": 1,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "07:17",
- "started_ts": 1797644842.1633375
+ "started": "09:14",
+ "started_ts": 1797651859.3373342
 }

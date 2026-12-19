@@ -1360,3 +1360,26 @@ re-measured on the tree's own build and written into the store, Stage A cannot b
 WHAT WOULD CLEAR IT: run `cache-vs-build.py --all`, re-measure Google pages for every MOVED document
 on the tree's build, and make the currency rule refuse a row whose bytes a fresh build does not
 reproduce.
+
+## 2026-12-19 09:45 IST - the 18 Dec "the store's control does not rebuild" blocker: NARROWED, and the currency rule is fixed
+What this run measured, on the engine in the tree (`76ea28c21e01ef34`), with `corpus-convert.py --force`:
+- the corpus REPRODUCES on **236 of 244** documents (full-zip content hash, old cache vs a fresh build).
+  The 8 that moved: 311_fir_police_form, 322_mutual_fund_factsheet, 371_experience_certificate,
+  412_page_labels_roman, 416_many_tiny_pages, 600_reviewed_invoice_with_annotations, 60_page_border,
+  Prakashan_Print_Fidelity_Handbook. So "about one document in seven" was an artefact of the sample.
+- **the largest cause of a "non-reproducing" build was the measurement path, not the engine.**
+  `probe-docx.sh` builds with `ConvertOne` and uploads the bytes as they are; the pipeline ships
+  `ConvertAll` + the two post-conversion merges. Measured: raw 041122 = Google **14** pages,
+  shipped build = **11**, source 9. Raw + `tools/p2w-bench/postpass.py` (new) = the shipped build,
+  byte-identical on `word/document.xml`. `probe-docx.sh` now runs the post-pass, verified end to end.
+- `gverify._record_current()` no longer calls a row current on the engine hash alone: when the row
+  carries `docxml`, the bytes decide. The claim "244 of 244 current" was hiding 24 rows.
+- 15 of those 24 rows were re-measured on the tree's bytes and landed (none was a refusal).
+- **9 rows are left stale on purpose**: on those, the tree's bytes fail MORE of Google's 47 checks
+  than the bytes their row was measured on (322 +2, 600 +2, 69_two_col_legal +1, academic-paper-ieee
+  +1, gst-invoice-horizontal-rules-only +3, legal-lineno-table-04 +1, magazine-2col-pullquote +1,
+  policy-2col-spanning +1, script-gujarati-04 +1; both rows carry total 47, so it is not a check-set
+  artefact). `regress.py --check` refused to publish them, correctly.
+WHAT WOULD CLEAR THE REMAINDER: bisect which engine commit between `48c802cb` (322's stored bytes)
+and HEAD costs those nine documents their checks, fix it, then re-measure the nine. That is an engine
+regression that the old currency rule made invisible for as long as it stood.

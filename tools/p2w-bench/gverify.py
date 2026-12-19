@@ -285,13 +285,30 @@ def _record_current(name, d):
     """
     if not isinstance(d, dict):
         return False
-    if _same_engine(d.get("engine"), _engine_now()):
-        return True
+    # THE BYTES DECIDE WHEN THE RECORD NAMES THEM.
+    #
+    # This returned True the moment the record's engine hash matched the tree's, and only fell back
+    # to `docxml` when it did not - so a verdict measured on a .docx this build does NOT emit read
+    # as current for as long as the engine hash matched. Measured 19 Dec 2026: five records carry
+    # `engine 76ea28c21e01ef34` (the tree's) and a `docxml` the tree does not emit -
+    # Prakashan_Print_Fidelity_Handbook e26d74a2 vs 447288bd, 322_mutual_fund_factsheet,
+    # 412_page_labels_roman, 416_many_tiny_pages, 600_reviewed_invoice_with_annotations - and
+    # `--report` printed "244 of 244 current". The page-count refusal for Prakashan was one of them:
+    # a number quoted as true of the tree and measured on bytes it no longer builds.
+    #
+    # An engine hash says which CODE was compiled. It cannot say which .docx was rendered, because
+    # the shipped .docx is not only the engine's output: corpus-convert.py folds anchor carriers and
+    # same-baseline fragments after the conversion, so two builds of one engine differ by three
+    # Google pages on 041122-Account_Opening_Form (14 raw, 11 post-passed).
+    #
+    # So: a record that carries the document's own hash is current only if that hash is the one this
+    # build emits. A record from before `docxml` existed still falls back to the engine rule, which
+    # is the only evidence it has.
     was = d.get("docxml")
-    if not was:
-        return False
-    now = _docxml_sha(name)
-    return bool(now) and now == was
+    if was:
+        now = _docxml_sha(name)
+        return bool(now) and now == was
+    return _same_engine(d.get("engine"), _engine_now())
 
 
 def _done():

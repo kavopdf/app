@@ -1,71 +1,79 @@
-# Fixer run - 19 Dec, 08:00 IST
-
-## The stage, and the two numbers that decide it
-
-**STAGE A.** slot 07:17 -> 08:21 IST. `gverify.py --report`, read at the start and again at the end: **Google refused 3 of
-244, LibreOffice refused 0 of 244.** While Google is above zero the only legal row is `[page-count]`,
-and `classpick.py` printed the same in one line. The three rows: `041122-Account_Opening_Form` (11 for
-9), `Account_Opening_Form_Fillable_filled` (11 for 9), `Prakashan_Print_Fidelity_Handbook` (11 for 10).
-
-Clean count, Google first: **13 documents clean in Google** out of a corpus of 244 (243 scored, 1
-exempt), on the engine in the tree. The LibreOffice half, read from `gverify.py --matrix`, is **62 pairs of the 244-corpus passing every check offered**. Both halves are on the engine in the tree.
-
-## Patches in hand, and which one landed
-
-| patch | measured | landed |
-|:--|:--|:--|
-| `PATCHES/spacer-last-sheet-floor-19DEC.patch` | Google **12 -> 11** on both Account Opening Forms, LibreOffice 9 -> 9, radius **2 of 244** | **yes** - `f8e22bf28`, by the sibling fixer run that held the slot after this one measured it |
-| `corpus-slice.py` - `heal_carriers()` | 5 documents healed, 79 carriers folded, text unchanged, `regress.py --check` **PASS** | **yes** - `7d3df575d`, this run |
-
-This run measured the spacer arm on the bytes the corpus actually ships, before the sibling landed it:
-`041122-Account_Opening_Form` 12 -> **11** Google pages, `Account_Opening_Form_Fillable_filled`
-12 -> **11**, LibreOffice 9 -> 9 on both. Those are Google's own exports of those bytes, exported today
-and counted from the PDF. The radius is proved, not estimated: the 25 candidate documents were rebuilt
-twice (engine at HEAD, engine with the arm) and compared entry by entry, and `grestamp.py --prove`
-says the same over the whole corpus - **unchanged 242, changed 2, missing 0.**
-
-## Rows, and the attempts on them
-
-| row | attempts before | this run | outcome |
-|:--|--:|--:|:--|
-| `page-count:041122-Account_Opening_Form` | 28 | 1 (attempt 29) | held open - 12 -> 11 Google pages, source is 9 |
-| `page-count:Account_Opening_Form_Fillable_filled` | 8 | 1 (attempt 9) | held open - 12 -> 11 Google pages, source is 9 |
-
-Both attempts are real by the definition: a change in the tree that differs from HEAD, built, measured
-before and after in Google **and** LibreOffice, compared against HEAD. Neither row closes, because 11
-is not 9. No row was skipped and no new class was taken.
-
-## What this run found
-
-**The shipped corpus was whatever a killed slice left behind.** `convert_shard()` converts in a child
-JVM and merges the anchorShape carriers in the parent afterwards; a slice killed between the two
-leaves a `.docx` with its carriers unfolded, its `.txt` already newer than the engine source and its
-key already written, so every later `--force` treats it as done. Same engine, same PDF, two routes:
-bare `ConvertAll` gives 200 carriers, `docxml 15b405aa` and **14 Google pages**; `corpus-slice --only`
-gives 21 carriers, `docxml eb49bacc` and **12 Google pages** - and `eb49bacc` is the hash the store's
-12-page verdict carries. The pipeline's own build was two pages worse than the number it reported.
-`heal_carriers()` now folds them at the start of every slice and caught
-`65_two_col_full_width_figure_caption` on the next rebuild.
-
-**`Prakashan_Print_Fidelity_Handbook` is not a page-count defect.** 349 page-anchored, behind-text
-floating text boxes carry 12,023 of its 22,495 characters - 53 % - and Google's import keeps 11,693,
-which is essentially what survives when those boxes are deleted. A construct Google does not honour.
-
-**A table/store disagreement now blocks the ratchet.** Re-deriving `RANKING.csv` on this engine moves
-9 documents over the frozen debt level on bytes the engine change does not touch. The committed row
-and the store's row describe the same bytes and disagree. That is the next thing to answer.
-
-What remains: Google refusals 3 (unchanged; two are now 2 pages over instead of 3), pending 201 rows
-untouched because STAGE A forbids them, and Prakashan needs its text loss fixed rather than its page
-count.
-
----
-
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 07:17 → 08:21 IST · 1h 04m**
+**19 Dec 2026 · slot 09:14 → running IST · 41 min**
 
-> **legal-indian-court-03** improved — 71.38 → 71.50. Corpus ratchet clean across 244 documents.
+> **Two measurement-path defects found and fixed; the pipeline's "244 of 244 current" was not reading the bytes. Google refused 3 (among the 235 rows current on the tree's bytes), LibreOffice 0 of 244. No engine arm landed - one measured in Google and refuted.**
+
+## The run in one block - STAGE A, and the stage's own number was not true of the tree
+
+**Stage A**, decided by the two counts read from the tool that owns them:
+
+    gverify.py --report   Google refused 3   (235 of the 244 rows are current on the tree's bytes)
+                          LibreOffice refused 0 of 244
+    Clean                 Google 13 pass every check offered | LibreOffice 62 (gverify.py --matrix, 241 pairs)
+
+Both above zero, so no pending row and no new class was taken, and none was.
+
+## 1. LANDED - the measurement path was scoring a document the pipeline does not ship
+
+`corpus-convert.py` folds anchor carriers and same-baseline fragments **after** the conversion, so the
+shipped `.docx` is not the engine's raw output. `probe-docx.sh` - the route every arm in this class has
+been measured through - uploaded the raw build.
+
+    041122-Account_Opening_Form, same engine, same PDF, both renders through Drive:
+        raw ConvertOne build   1452 <w:p>   Google 14 pages
+        corpus-convert build   1273 <w:p>   Google 11 pages     source 9
+        raw + postpass.py      1273 <w:p>   Google 11 pages     byte-identical on word/document.xml
+
+`tools/p2w-bench/postpass.py` (new) runs those two post-passes on one file; `probe-docx.sh` now calls
+it before uploading. Verified end to end: the same raw build that rendered 14 through the old script
+rendered **11** through the patched one.
+
+## 2. LANDED - "244 of 244 current" was an engine-hash claim, not a measurement
+
+`gverify._record_current()` returned True on a matching engine hash and never consulted the row's own
+`docxml`. Five rows carried the tree's engine hash and a `docxml` the tree does not emit - including
+`Prakashan_Print_Fidelity_Handbook`, one of the three page-count refusals. The rule now: a row that
+names its bytes is current only if those are the bytes this build emits.
+
+    before: 244 verified | 3 refused of 244 | "google 244 of 244 current"
+    after : 235 verified | 3 refused | 9 rows named as not about this build
+
+## 3. Re-measurement - 24 stale rows rendered through Drive, 15 landed, 9 held back by the gate
+
+None of the 24 was a refusal, so the refusal count did not move. Fifteen landed. Nine were reverted
+because the tree's bytes fail **more** of Google's 47 checks than the bytes their row was measured on
+(322 +2, 600 +2, gst-invoice-horizontal-rules-only +3, six more at +1; both rows carry total 47, so it
+is not a check-set artefact). `regress.py --check` refused them, correctly. They are named in
+`BLOCKERS.md` with the bisect that would clear them.
+
+## 4. REFUTED - pinned table growth may open the page rewrite: Google 11 -> 11
+
+The engine keeps a table's Google growth outside the page test, so a page whose whole overflow is cell
+content reads `extra=0` and no rewrite arm fires. Property-gated arm (`-Dp2w.pinnedcharge=1
+-Dp2w.pinnedmin=400`, default off, tree byte-identical):
+
+    page 7  written=16922 extra=0 pinned=1335 budget=16841
+            HEAD: nothing fires   ARM: AUTOPAGE exact=16922 auto=16922
+    Google: HEAD 11 pages, ARM 11 pages, source 9
+
+The rewrite re-lays *flow* lines; the overflow is *cell* content the row's `atLeast` height already
+floors - `auto` is `exact` to the twip. Attempt **205** recorded, `reverted`, engine reverted to HEAD.
+
+## What remains, in order
+
+1. Bisect which engine commit between `48c802cb` and HEAD costs the nine held-back documents their
+   Google checks, then re-measure the nine - an engine regression that was invisible while the
+   currency test refused to read the bytes.
+2. Stage A's row: `041122` and its twin at Google 11 against a source of 9 (the surplus sheets are the
+   Annexure table's last row and the Instruction table's last row), `Prakashan` at 11 against 10.
+   Every row of both tables is `hRule="atLeast"`, so declarations are content-floored and lowering
+   them changes nothing. The construct left is the one the findings name: cell text declared at 1 pt,
+   clamped to 2.25 pt by Google, wrapping into line boxes the page never declared. Measure any arm
+   through `probe-docx.sh`, which now measures what the pipeline ships.
+
+
+
 
 ## Clean count
 
@@ -86,8 +94,8 @@ count.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 242 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **2** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 9 row(s) that are not this tree's document vs 235 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 227 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -103,9 +111,7 @@ count.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
-| 07:35 | **reverted** | 0/244 | DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number |
-| 08:08 | **kept** | 2/244 | the last-sheet spacer floor: a page whose own ink leaves less than one line box (240 tw) gives up the shortfall from its LAST table spacer's w:before. Google 12 -> 11 on both Account Opening Forms, Li |
+| 09:40 | **reverted** | 0/244 | pinned growth opens the page rewrite (-Dp2w.pinnedcharge=1 -Dp2w.pinnedmin=400): 041122 page 7 rewritten in the auto construct, Google 11 -> 11 (no change), because the auto construct re-lays flow lin |
 
 ## Why nothing moved, in this run's own words
 
@@ -113,6 +119,8 @@ count.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -136,40 +144,19 @@ count.
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pagesite-map-01` | map the writer's page/segment layout model for a gat | 08:14 | - | - |
-| `pagecarrier-01` | locate the blank sheet in the .docx bytes and name t | 08:22 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:17 → 08:21 · 1h 04m |
+| Slot window | 09:14 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 169 |
-| Longest silence | **7.1 min** — from 08:14:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **35 min of 64 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 0 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **16 min** | `######` |
-| fix - diagnose and change the engine | **9 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `########` |
-| record - attempt, handoff, class rows | **7 min** | `###` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
-
-- `00_page_count -> reverted`
-- `fixer released`
-- `score-slice: slice 1 starting, 102 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -188,5 +175,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
