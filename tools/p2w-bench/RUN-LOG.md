@@ -1,4 +1,3 @@
-| 16 Dec 23:19 | fixer | slot claimed - fixer running |
 | 16 Dec 23:37 | fixer | attempt 00_page_count -> reverted (0/9 moved) |
 | 16 Dec 23:50 | fixer | attempt 00_page_count -> reverted (0/1 moved) |
 | 16 Dec 23:50 | fixer | attempt 00_page_count -> reverted (0/1 moved) |
@@ -198,3 +197,4 @@
 | 19 Dec 21:39 | fixer | slot FORCED released - no reason given |
 | 19 Dec 22:20 | fixer | slot claimed - fixer running |
 | 19 Dec 22:39 | fixer | attempt regression:59_landscape_mixed_portrait -> lead (0/? moved) |
+| 19 Dec 22:42 | fixer | attempt regression:59_landscape_mixed_portrait -> lead (0/? moved) |

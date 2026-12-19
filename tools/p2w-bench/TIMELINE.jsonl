@@ -31968,3 +31968,7 @@
 {"t": 1797700347.4243293, "ist": "22:42:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797700351.503484, "ist": "22:42:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797700355.6182942, "ist": "22:42:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700368.0084815, "ist": "22:42:48", "ev": "attempt", "d": "regression:59_landscape_mixed_portrait -> lead"}
+{"t": 1797700368.03185, "ist": "22:42:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797700368.0523155, "ist": "22:42:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700372.2407227, "ist": "22:42:52", "ev": "beat", "d": "classrow.py: refreshing the class file"}

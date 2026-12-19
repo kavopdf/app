@@ -386,10 +386,6 @@
  "next_class": "eq-fraction-03",
  "notes": [
   {
-   "at": "01:49",
-   "text": "agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md"
-  },
-  {
    "at": "02:11",
    "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"
   },
@@ -623,6 +619,10 @@
   },
   {
    "at": "22:39",
+   "text": "attempt 2 on regression:59_landscape_mixed_portrait -> lead"
+  },
+  {
+   "at": "22:42",
    "text": "attempt 2 on regression:59_landscape_mixed_portrait -> lead"
   }
  ],

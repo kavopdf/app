@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:13` attempt 208 on 00_page_count -> reverted
 - `11:16` attempt 209 on 00_page_count -> reverted
 - `11:18` agent deployed: explore / Explore - sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 0
 - `11:32` attempt 210 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:38` agent deployed: regression:gst-invoice-multipage-item-table / A - the rewrite trigger's googleExtraTw charge on a table page - measured arm clears
 - `21:38` agent deployed: pipeline / B - sweep tools/p2w-bench for numbers printed against the wrong population - no repo
 - `22:39` attempt 2 on regression:59_landscape_mixed_portrait -> lead
+- `22:42` attempt 2 on regression:59_landscape_mixed_portrait -> lead
 
 ## Where the rest of the state lives
 

@@ -85,6 +85,14 @@ correctly retires its verdict — which silently takes the Google denominator fr
 third document known to do this (the brief already names `330` and `itr`), and it means the
 engine fingerprint does not cover everything the output depends on.
 
+**RESOLVED, AND THE RESOLUTION IS THE POINT.** The row was re-measured on the same engine by the
+run that owned the 22:04 claim (`aeed6be86`, 16:59Z, "244 of 244 measured through Google"), and
+`--report` now reads **244 verified / 244 of 244 current** again. So the 243 was not a lost
+verdict — it was a build whose `word/document.xml` differed from the store's for a document whose
+output is not reproducible across pods. The number to watch is not 243 vs 244: it is that the same
+engine produced two different documents for the same source, and nothing in the store says which
+build a verdict came from beyond the engine hash.
+
 ## 5. A store verdict that a fresh render of identical bytes contradicts
 
 `59_landscape_mixed_portrait`, engine `76ea28c21e01ef34`, `word/document.xml` `65354eb88c16f28b`
@@ -123,3 +131,27 @@ reconciled before a run re-measures a batch.
    twice in a row.
 3. Make the engine fingerprint cover whatever makes `very-long-single-column-table` (and `330`,
    `itr`) non-reproducible across builds, or the denominator will keep sliding one row at a time.
+
+## 6. The slot this run took had a live holder, and the holder was silent because it was measuring
+
+Recorded because it is the same defect the ledger calls "43 % of claims die without releasing",
+seen from the other side.
+
+    origin  f59145be1  16:34:49Z  claim: fixer takes the slot     (fixer_started 16:34:49)
+    origin  ROUND.json fixer_last_beat 15:50:56Z                  (44 min BEFORE its own claim)
+    origin  TIMELINE   last event     16:10:03Z                  (the previous run's last line)
+    origin  beacon-fixer ref          15:50:56Z
+
+At 16:49 this read as a claim with **no beat at all for 15 minutes**, so `round.py --claim-fixer`
+reaped it at the no-beat grace and this relay took the slot at 16:50:07Z (`252b5feec`). The holder
+was **alive**: at 16:59:13Z and 16:59:47Z it committed `aeed6be86` and `1dce4e922` — a full
+244-document Google measurement. That is a ~25-minute silent step, and `gverify.py` writes no beat
+and no beacon (already recorded in
+`tools/p2w-bench/FINDINGS/GVERIFY-WRITES-NO-BEACON-SO-A-LIVE-RUN-READS-DEAD-15DEC-agent.md`, which
+nothing has fixed).
+
+Nothing was lost: the two runs touched disjoint files, this relay's work was rebased onto the
+holder's two commits rather than over them, and the holder's measurement is what the report quotes.
+But the ordering is worth naming: **a claim that beats nothing for 15 minutes is not evidence of a
+dead run while `gverify.py` can hold the pod for 25 minutes without a beat.** Either `gverify.py`
+beats, or the no-beat grace must be longer than the longest silent step in the toolchain.

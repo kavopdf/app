@@ -801,3 +801,4 @@
 {"at": "2026-12-19 18:46", "attempt": 1, "class": "open:one-page-rotated-180-degrees", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-19 19:25", "attempt": 1, "class": "regression:gst-invoice-multipage-item-table", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-19 22:38", "attempt": 2, "class": "regression:59_landscape_mixed_portrait", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-19 22:42", "attempt": 2, "class": "regression:59_landscape_mixed_portrait", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
