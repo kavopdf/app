@@ -1422,3 +1422,29 @@ What this run measured, on the engine in the tree (`76ea28c21e01ef34`), with `co
 WHAT WOULD CLEAR THE REMAINDER: bisect which engine commit between `48c802cb` (322's stored bytes)
 and HEAD costs those nine documents their checks, fix it, then re-measure the nine. That is an engine
 regression that the old currency rule made invisible for as long as it stood.
+
+## 2026-12-19 14:20 IST - the "0 of 244 measured on the engine in the tree" line was a pod fact, not a corpus fact - FIXED
+`gverify._record_current()` returned False for every record carrying a `docxml` whenever
+`_docxml_sha()` was None, and `_docxml_sha()` is None on any pod whose `/scratch/work/p2w/out` does
+not hold the document - which is every fresh sandbox. So two different facts printed as one:
+"the bytes moved" and "this pod has no build to hash".
+Measured this run, tree engine `76ea28c21e01ef34`, before any build: 244 of 244 Google records carry
+that engine AND a `docxml`; `_done()` returned 0; `--report` printed "244 record(s) in the store, 0 of
+them measured on the engine in the tree" and `--matrix` printed "Google on the tree engine 0 of 244
+pairs" - while `pending.py` read the same store as "Google on this engine 39/42" for row 1. Two tools,
+one store, opposite answers, and the one a run plans from was the wrong one. That sentence is what
+sends a run to re-render 244 documents through Google (about a thousand Drive calls) to re-learn what
+the engine stamp already records - the waste OWNERSHIP.md 4b names.
+FIX: with no bytes to compare, fall back to the engine rule - the only evidence the pod has, exactly
+as a record from before `docxml` existed already does - and print how many rows rest on that weaker
+evidence, so nobody reads it as a byte proof. The report header now counts the stamp instead of
+assuming zero. When the document IS built nothing changes: the bytes still decide.
+VERIFIED, all four branches, on a synthetic build of `350_question_paper`: built + identical bytes ->
+current; built + bytes moved -> not current; unbuilt + tree engine -> current on the stamp; unbuilt +
+another engine -> not current. Then on the real corpus: before the build 244 rows and a report that
+said 0 current; after `corpus-convert.py --ensure` (244 converted, 1.7 min) the same store reads
+**236 verified | 13 pass every check offered | 0 refused**, google 236 of 236 and libreoffice 244 of
+244 current, the 8 remaining rows being the ones the 09:45 entry left stale on purpose. So the fix
+changes nothing on a built pod and stops an unbuilt one lying.
+GATES: `regress.py --check` PASS (docx no document worse, txt no document worse, debt 169 unchanged,
+google-leg all 244 carry the tree engine); `txt-gate/regress-txt-gate.sh` PASS (244 vs 244).

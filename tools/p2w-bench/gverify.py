@@ -307,7 +307,30 @@ def _record_current(name, d):
     was = d.get("docxml")
     if was:
         now = _docxml_sha(name)
-        return bool(now) and now == was
+        if now:
+            return now == was
+        # THE DOCUMENT IS NOT BUILT ON THIS POD, SO THE BYTE CHECK CANNOT RUN - AND "CANNOT RUN"
+        # IS NOT "THE BYTES MOVED".
+        #
+        # This returned False whenever `_docxml_sha` was None, which conflates two different facts:
+        # the bytes moved (a real staleness) and this pod has no .docx to hash (a fact about the
+        # pod). `_docxml_sha` answers None when /scratch/work/p2w/out does not hold the document,
+        # and a fresh sandbox never holds it. Measured 19 Dec 2026, this relay run, on the tree
+        # engine 76ea28c21e01ef34: all 244 Google records carry that engine AND a `docxml`, the
+        # pod had no build, `_done()` returned 0, and `--report` printed "244 record(s) in the
+        # store, 0 of them measured on the engine in the tree" - a sentence that is false about
+        # the engine and only true about the bytes. `pending.py` read the same store as "Google on
+        # this engine 39/42" for row 1, so two tools gave opposite answers about one store.
+        #
+        # The cost of that sentence is the waste OWNERSHIP.md §4b names: a run that believes the
+        # whole store is stale re-renders 244 documents through Google - about a thousand Drive
+        # calls - to re-learn what the engine stamp already records.
+        #
+        # So: with no bytes to compare, fall back to the engine rule, which is the only evidence
+        # this pod has, exactly as a record from before `docxml` existed already does. The report
+        # prints how many rows are current on that weaker evidence, so nobody reads it as a byte
+        # proof. When the document IS built nothing changes: the bytes still decide.
+        return _same_engine(d.get("engine"), _engine_now())
     return _same_engine(d.get("engine"), _engine_now())
 
 
@@ -1132,8 +1155,22 @@ def report():
         print("no results yet")
         return 0
     if not done and _store:
-        print("  %d record(s) in the store, 0 of them measured on the engine in the tree (%s)"
-              % (len(_store), _engine_now()[:16]))
+        # "0 of them measured on the engine in the tree" WAS PRINTED OVER A STORE FULL OF ROWS THAT
+        # CARRY THAT ENGINE. Measured 19 Dec 2026: 244 of 244 rows carried 76ea28c21e01ef34 and
+        # this line said zero, because the pod had no build and the byte check could not run. Count
+        # the stamp instead of assuming it, and say what is missing - the bytes, not the engine.
+        _stamped = 0
+        for _n in _store:
+            try:
+                if _same_engine(json.load(open(os.path.join(RES, _n + ".json"),
+                                               encoding="utf-8")).get("engine"), _engine_now()):
+                    _stamped += 1
+            except Exception:
+                pass
+        print("  %d record(s) in the store, %d of them carry the engine in the tree (%s)"
+              % (len(_store), _stamped, _engine_now()[:16]))
+        print("  none could be compared to the bytes this build emits - the corpus is not built on"
+              " this pod, which is not the same as the bytes having moved")
         print("  they are listed below; every count that follows is over the rows that are current")
         done = set(_store)
     from collections import Counter
@@ -1252,8 +1289,14 @@ def report():
             _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
         except Exception:
             continue
-        if not isinstance(_d, dict) or _same_engine(_d.get("engine"), _fp):
+        if not isinstance(_d, dict):
             continue
+        # A ROW ON ANOTHER ENGINE WAS SKIPPED HERE, AND THAT IS THE CASE THE LINE BELOW EXISTS FOR.
+        # `_same_engine(...)` used to `continue` before the docxml test, so the rows most in need of
+        # the sentence - verdicts from code the tree no longer contains, with no build to compare
+        # them against - were the ones it never printed for. Measured 19 Dec 2026: 244 of 244 rows
+        # carried the tree engine and were therefore skipped, while the header called all of them
+        # unmeasured. Both cases are a corpus that is not built; count both.
         if _d.get("docxml") and _docxml_sha(_n) is None:
             _unbuilt.append(_n)
     if _unbuilt:
@@ -1261,6 +1304,8 @@ def report():
               " not on this pod," % (len(_unbuilt), len(_store)))
         print("    so they cannot be compared to the engine in the tree. That is a corpus that is"
               " not built - NOT 'the bytes moved' and NOT 'nothing was measured'.")
+        print("    A row that carries the tree's own engine is counted current on the stamp alone"
+              " until the build exists; a row on any other engine is not counted at all.")
         print("    Build it and this report answers over all %d:"
               "  python3 tools/p2w-bench/corpus-convert.py --ensure" % len(_store))
 
