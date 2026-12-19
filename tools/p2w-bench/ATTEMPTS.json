@@ -1,13 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 206,
+  "attempts": 207,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 22:40",
-    "outcome": "reverted",
-    "reason": ""
-   },
    {
     "at": "2026-12-18 22:41",
     "outcome": "reverted",
@@ -228,6 +223,18 @@
     "outcome": "reverted",
     "reason": "mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source",
     "total": 3
+   },
+   {
+    "at": "2026-12-19 11:12",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM: every text-bearing run with no w:sz given sz=2 (23 runs incl. the 3,159-char Verification run in row 22), built on the postpass build, measured in Google: 11 pages before and after; page 7 ink 68",
+    "total": null
    }
   ],
   "last": "2026-12-17 20:50",
@@ -396,12 +403,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source=9 render=11, 24/47 FAIL - the refusal did not move, and the export shows Google placed only 15 shape anchors out of 1344, so anchored-drawing COUNT is not the mechanism. Reverted.",
+  "reason": "ARM: every text-bearing run with no w:sz given sz=2 (23 runs incl. the 3,159-char Verification run in row 22), built on the postpass build, measured in Google: 11 pages before and after; page 7 ink 684.6 -> 836.4, page 8 ink 433.9 -> 482.3. REFUTES the 19 Dec hypothesis that the unsized run's 12.2pt box is the 155.75pt growth. Content hash 220d91a5.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -561,7 +569,8 @@
    "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136.",
    "DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number but 26 rasterised images at their original page-7 coordinates, and all 26 anchors sit in ONE body-level paragraph, seg7[2], the second paragraph AFTER the Annexure table. Segment 7 is tbl(24 rows)+spacer(80)+carrier(1) = 17091 tw against an 841.9 pt (16838 tw) box, so the carrier's 1-twip exact line box starts 252 tw (12.6 pt) below the foot of the sheet; Google starts a new sheet for it and its page-relative anchors draw there. Segment 7 is the only segment whose page-relative carrier is not first. ARM MEASURED: 19DEC-carrierfront.py moves every body-level page-relative carrier to the front of its segment - Google 041122 12 (was 12), Fillable_filled 12 (was 12), Prakashan 12 (was 11, COSTS A PAGE), LibreOffice 9/9/10 unchanged. So the carrier shows the overflow, it does not cause it: the table in front of it is 17010 tw (850.5 pt) against an 841.9 pt box, 8.6 pt too tall by itself. The remaining work on this row is 8.6 pt of CELL-side height (w:before + w:line) on a 24-row table, because hRule=atLeast lays max(declaration, content).",
    "pinned growth opens the page rewrite (-Dp2w.pinnedcharge=1 -Dp2w.pinnedmin=400): 041122 page 7 rewritten in the auto construct, Google 11 -> 11 (no change), because the auto construct re-lays flow lines and the page's whole overflow is cell content the row's atLeast height already floors",
-   "mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source=9 render=11, 24/47 FAIL - the refusal did not move, and the export shows Google placed only 15 shape anchors out of 1344, so anchored-drawing COUNT is not the mechanism. Reverted."
+   "mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source=9 render=11, 24/47 FAIL - the refusal did not move, and the export shows Google placed only 15 shape anchors out of 1344, so anchored-drawing COUNT is not the mechanism. Reverted.",
+   "ARM: every text-bearing run with no w:sz given sz=2 (23 runs incl. the 3,159-char Verification run in row 22), built on the postpass build, measured in Google: 11 pages before and after; page 7 ink 684.6 -> 836.4, page 8 ink 433.9 -> 482.3. REFUTES the 19 Dec hypothesis that the unsized run's 12.2pt box is the 155.75pt growth. Content hash 220d91a5."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

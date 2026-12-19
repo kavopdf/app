@@ -30842,3 +30842,5 @@
 {"t": 1797658238.4561553, "ist": "11:00:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797658246.4960923, "ist": "11:00:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797658452.4546947, "ist": "11:04:12", "ev": "beat", "d": "read OWNERSHIP + the newest page-fit finding; pod-prep to build engine and corpus"}
+{"t": 1797658746.5888414, "ist": "11:09:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797658961.1627686, "ist": "11:12:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
