@@ -17,8 +17,8 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 49 |
-| 2 | 45 |
-| 3 | 52 |
+| 2 | 46 |
+| 3 | 51 |
 | 4 | 20 |
 | 5 | 19 |
 | 6 | 9 |
@@ -113,6 +113,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `56_table_indented_from_margin` | **2** | `18_displacement`, `59_shape_anchor` |
 | `57_centred_title_page_left_body_pages` | **2** | `18_displacement`, `44_header_footer` |
 | `58_header_rule_footer_rule` | **2** | `18_displacement`, `44_header_footer` |
+| `59_landscape_mixed_portrait` | **2** | `18_displacement`, `59_shape_anchor` |
 | `64_newspaper_uneven_columns_ad_boxes` | **2** | `18_displacement`, `59_shape_anchor` |
 | `68_journal_wide_table_spanning` | **2** | `18_displacement`, `59_shape_anchor` |
 | `72_bank_statement_no_rules_right_amounts` | **2** | `18_displacement`, `23_line_pitch` |
@@ -153,7 +154,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `412_page_labels_roman` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
 | `416_many_tiny_pages` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
 | `48_form_coloured_border_coloured_values` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
-| `59_landscape_mixed_portrait` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `601_fillable_admission_form` | **3** | `18_displacement`, `23_line_pitch`, `51_field_values` |
 | `602_bookmarked_annual_report` | **3** | `18_displacement`, `23_line_pitch`, `52_outline` |
 | `60_page_border` | **3** | `04_chars_missing`, `17_matched_runs`, `45_char_accuracy` |
