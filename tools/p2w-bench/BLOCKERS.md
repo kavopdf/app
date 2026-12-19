@@ -7243,3 +7243,76 @@ Google measured, .docx open and the refusal count were all unchanged with the fi
 attempts, and today Google measured moved +3 and .docx open moved +4. `classpick.py --exhaust` was not
 run. What would overturn this: the same reading on a day when Google measured is flat and .docx open is
 flat while the fixer still lands attempts.
+
+## 2026-12-20 00:10 IST watchdog — nothing wedged, .txt reads stopped for the first time, and the 11 have no attempts behind them
+
+**No stage is stopped by a wedge.** health.py: measure-google done 244 of 244 (1.4 h); matrix done 244 of
+244, 233 of those carrying the engine in the tree (0.2 h); classify superseded (1.2 h); fix moving with 7
+attempt(s) in 3 h (0.2 h); txt stopped at 233 clean and 11 failing (14.8 h). Nothing was paused, released,
+reopened, recreated or parked by this run.
+
+**The .txt row reads stopped for the first time, and that is a threshold, not a new failure.** Its age is
+14.8 h against a 12 h threshold. The age is the newest input that can change a .txt score, and the table
+itself is current on this engine: `tools/p2w-bench/txt/STATE-TXT.json` records engine `cf89e0acf4626bcc`,
+which this run checked against `regress.engine_fingerprint("txt")` on the tree and found equal. So the .txt
+numbers are not stale - `restamp_txt.py --apply` re-scored all 244 rows on this engine without the CSV bytes
+moving, which is exactly why the CSV's commit age and its validity disagree. `pending.py` still offers
+"measure: the .txt table - RANKING-TXT.csv is 36.2 h old - the .txt numbers are not today's" as work. That
+item is false on the stamp, and it competes for the fixer's slot with real work.
+
+**Trend.** progress.py: today's row was already present, so nothing was appended and no past row was edited.
+2026-12-18 -> 2026-12-19: .docx open 157 -> 161 (+4), .txt failing 11 -> 11 no change, Google measured
+241 -> 244 (+3), Google clean 13 -> 13 no change.
+
+**No slot was held by a dead run.** ROUND.json's `fixer_last_beat` was under an hour before this pass and
+`fixer_doing` read "corpus-slice: 59 of 59 converted", so the slot is held by a live run.
+`round.py --release-fixer --force` would have cut a live claim and was not run. `--reopen` was not run: it
+only applies when the phase is `done`, and `round.py` prints phase `fix`.
+
+**No cron tool - a missing tool, not a decision.** `cron` is not in this run's tool list. This watchdog has
+no cron tool, so a paused or zombie cron cannot be moved by automation. The calls it would have made:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at only
+
+No cron was touched, so HEALTH-BRIEF.md's id table is still correct and nothing was left paused.
+
+**STEP 5, invoked: the .txt stall is older than 24 hours and the evidence says ordering, not a wall.**
+.txt failing has read 11 on every committed row since 2026-12-06. This run read the rows instead of the
+count:
+
+* All 11 failing documents are in the pending list, but each row is described only by its Google checks.
+  `script-tamil-01` reads "Google on this engine 40/47, failing 04_chars_missing, 17_matched_runs,
+  18_displacement, 23_line_pitch" - not one row names the .txt check the document fails.
+* Most of the 11 carry no record in ATTEMPTS.json at all: both Account Opening Forms, `eq-matrix-05`,
+  `legal-pleading-us-02`, `script-bengali-02`, `script-kannada-05`, `script-malayalam-06`,
+  `script-tamil-01`, `script-telugu-03`. `eq-inline-01` has spent its budget of 5 and
+  `Prakashan_Print_Fidelity_Handbook` 1.
+* Four documents - bengali, kannada, malayalam, tamil - fail the same pair, `t01_word_accuracy` and
+  `t07_symbol_counts`.
+
+**Decision: do not park.** `classpick.py --exhaust` refuses here anyway ("PENDING FIRST"), and it would be
+wrong even if it did not: parking asserts a class is not winnable with what the engine can emit, and nothing
+has been tried, so there is no such proof - and parking a class to move a figure is forbidden. The
+instrument is not lying (checked above). What is wrong is the ordering: a document's pending row names only
+the Google checks it fails, so the fixer works that document for a Google construct and its .txt failure is
+never the thing in hand. That is why 11 has not moved while 7 attempts landed in the last 3 hours - the
+attempts land on other rows.
+
+**What replaces it (for the fixer, not for this run).** A pending row must name the failing .txt checks
+beside the Google checks, so `script-tamil-01` arrives as `t01_word_accuracy` + `t07_symbol_counts` and one
+construct - Indic script text emission in the .txt writer - is aimed at the pair that four documents share,
+instead of four separate Google rows taken one at a time.
+
+**What would overturn this.** A fixer run that picks one of these documents up by name, lands an attempt on
+its .txt check, and the check does not move - then the class is a wall and `--exhaust` becomes right. Or the
+.txt count moving off 11 with no .txt-specific attempt, which would mean a docx construct was the real cause
+all along.
+
+**Instrument disagreement, recorded not fixed.** `classpick.py` refuses with "PENDING FIRST: 48 item(s) you
+can close" while `pending.py` prints 194 a fixer can take. classpick is what decides the class, so the two
+disagreeing about how much pending work exists is a defect in whichever one reads a stale list. Not changed
+this run: pending.py's order is the fixer's work list and re-ordering it needs its own measurement. The next
+fixer should read this before trusting classpick's refusal.
