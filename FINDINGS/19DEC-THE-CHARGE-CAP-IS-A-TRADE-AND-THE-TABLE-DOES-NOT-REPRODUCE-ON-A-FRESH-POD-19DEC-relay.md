@@ -163,3 +163,54 @@ difference in the NUMBER of lines it lays, not in the height of each. `-Dp2w.deb
 prints the fitted line count per page; the Google render's line count is readable from the exported
 PDF the store already keeps. That comparison is the measurement, and it is the only one that has not
 been tried.
+
+---
+
+## 3. Mode 3 - the first arm on this class with no regression - and the gate refused it for a different reason
+
+After mode 2 was refused, one more arm was built in this run, because mode 2 had shown the four
+pages are not one population: **drop the charge when it exceeds the page's written height AND the
+page carries no table rows** (`ctx.pageRowCount == 0`). The guess was that a table page's growth is
+real and a display-equation page's is not.
+
+Whole corpus converted with the arm, bodies diffed against the same tree with it off:
+**exactly 2 of 244 change** - `eq-mixed-06` and `product-catalogue-code-left-price-right`. Scored on
+one pod, one engine:
+
+| document | HEAD | mode 3 | delta |
+|:--|--:|--:|--:|
+| `eq-mixed-06` | 70.67 | **66.01** | **-4.66** |
+| `product-catalogue-code-left-price-right` | 70.44 | 70.44 | 0.00 (bytes moved, score identical) |
+| `newsletter-3col-header-footer` | 6.31 | 6.31 | 0.00 |
+| `eq-fraction-03` | 57.10 | 57.10 | 0.00 |
+
+**No document worse, one document better.** The guess was also refuted in the useful direction:
+`eq-fraction-03` and `product-catalogue` did not move, so **the display-equation pages ARE table
+pages** - a sheet of equations is a table of equation rows, and `pageRowCount == 0` excludes exactly
+the pages the arm was written for. There is no "not a table" scope on this class either.
+
+### And then the commit could not be made, for a reason that has nothing to do with the arm
+
+The arm was made the default, the corpus rebuilt on it and scored **243 of 243**, and `rank.py` run
+to publish. It refused:
+
+```
+rank.py: STATE.json engine f8e22bf28+cc81539f65, verdict 'REGRESSION: 3 document(s) worse than baseline'
+         very-long-single-column-table 2.36 -> 41.32
+         table-across-page-break-repeated-header 2.01 -> 32.40
+         one-page-rotated-180-degrees 43.32 -> 67.85
+rank.py: do not commit - the table got worse and the gate will refuse it.
+```
+
+Those are **the three documents of §2**, whose `word/document.xml` is byte-identical to the bytes the
+store's verdicts were measured on, and which were not touched by this arm or any other. The gate then
+refuses **every** commit from this pod - including the reverted tree, which is the state this run
+left it in - until `benchmarks/` is restored to the committed tables.
+
+**This is the most consequential number in this report.** A run on a fresh pod cannot land an engine
+change at all while three untouched documents read 24 to 39 points worse here than the table says.
+Every "nothing landed this run" in the recent history has a candidate explanation that is not the
+engine. The next run's first job is not a document and not a class: it is to explain this - start
+with `soffice --version` and a per-document page-geometry diff between the source PDF and this pod's
+render of the same `.docx`, because a uniform `median_pt` of 3.36 on both documents is a page origin,
+not a reflow.
