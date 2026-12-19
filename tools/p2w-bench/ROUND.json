@@ -5,13 +5,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797672655.9171982
+    "agents_for_claim": 1797677394.1450448
   },
   "fixer_doing": "row 1: 3 measured attempts, all trades, engine reverted, writing the finding",
   "fixer_doing_since": 1797674311.0190845,
   "fixer_engine_at_claim": "f8e22bf28",
   "fixer_last_beat": 1797674311.0190847,
-  "fixer_started": 1797672655.9171982,
+  "fixer_started": 1797677394.1450448,
   "history": [
     {
       "at": "2026-12-04 22:08",
