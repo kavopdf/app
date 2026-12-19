@@ -1672,3 +1672,4 @@
 {"_list": "agents", "_entry": {"id": "00_pB-05", "class": "00_page_count", "angle": "B", "question": "falsify the revert claim against the measurement store", "expected": "store-audit.md: 15 of 244 google records have len(failed) != total-passed, 0 in LO, 49 docs fail exactly one check (all 18_displacement)", "deployed": "15:07", "status": "running", "finding": "", "deployed_at": "2026-12-18T15:07"}}
 {"_list": "notes", "_entry": {"at": "20:46", "text": "attempt 183 on 00_page_count -> reverted (0/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "21:32", "text": "attempt 184 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "21:36", "text": "attempt 185 on 00_page_count -> reverted (0/244 moved)"}}
