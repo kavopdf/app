@@ -31956,3 +31956,4 @@
 {"t": 1797700142.5533195, "ist": "22:39:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797700142.574883, "ist": "22:39:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797700146.6338143, "ist": "22:39:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797700298.8134835, "ist": "22:41:38", "ev": "beat", "d": "relay: writing the report"}
