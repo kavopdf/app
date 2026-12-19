@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797656187.3502796
   },
-  "fixer_engine_at_claim": "5b83db014",
-  "fixer_last_beat": 1797647611.9634566,
+  "fixer_doing": "relay: slot claimed, implementing the shape merge on the anchor emitter",
+  "fixer_doing_since": 1797656198.4378765,
+  "fixer_engine_at_claim": "f8e22bf28",
+  "fixer_last_beat": 1797656198.4378767,
   "fixer_started": 1797656187.3502796,
   "history": [
     {
