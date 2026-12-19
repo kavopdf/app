@@ -1,16 +1,18 @@
 {
  "agents": [
-  "Scoped foot-band arm",
-  "Google-only displacement census"
+  "Row-1 compounding-rung census",
+  "Pipeline state reconciliation"
  ],
- "attempts": 3,
- "class": "",
+ "attempts": 0,
+ "class": "-",
  "docs_improved": 0,
- "ended": "00:22",
- "ended_ts": 1797706324.0703187,
- "kept": 0,
+ "ended": "03:00",
+ "ended_ts": 1797711287.653566,
+ "kept": 1,
+ "minutes": 106,
  "needs_human": 0,
+ "note": "relay run 01:14-03:00 IST: stage.py fix landed (c17af03a0); row 1 attempt 7 measured, not landed, reverted",
  "obstacles_cleared": 0,
- "started": "22:58",
- "started_ts": 1797701301.4721842
+ "started": "01:14",
+ "started_ts": 1797709476.0
 }

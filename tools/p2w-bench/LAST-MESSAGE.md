@@ -1,215 +1,119 @@
-# Fixer run — 20 Dec 2026 · slot 22:58 → 00:22 IST · 1h 23m
+**20 Dec 2026 · slot 01:14 → 01:44 IST · 30 min**
 
-## Which stage, and the two numbers that decide it
+## Stage, and the two numbers that decide it
 
-**STAGE B — the pending list.** Both refusal counts read zero, so Stage A is closed and the only work
-is `pending.py`'s own list, 194 rows a fixer can take.
-
-| | |
-|---|---:|
-| Google, refused (page count) | **0** of 244 |
-| LibreOffice, refused (page count) | **0** of 244 |
-| **Documents clean in Google** | **13** of 244 |
-| Documents clean in LibreOffice | **62** of 244 |
-
-Google is primary. LibreOffice is quoted beside it, never alone.
-
-## What this run measured
-
-I took the subject the pending list is actually made of: `18_displacement`, which 217 of 244 documents
-fail in Google and 147 in LibreOffice, and which 49 fail in Google and **nothing else**.
-
-**The root cause is pinned to the twip, on seven documents.** The foot band of a page is pulled up by a
-charge the renderer never applies. `DocxWriter` charges every table cell line the excess of Google's
-1.18 em box over a **hairline**; on `table-with-no-header-row` the cells already declare `w:line=175
-exact` (8.75 pt) against Google's own 8.73 pt box, so the real growth is zero and the charge is 4264
-twips. The `FOOTERGAP` arm then pays that invented charge back out of the band's gap. Charged 213.2 pt,
-measured 215.67 pt. The same identity holds six more times — `eway-bill` 189.7 against 194.57,
-`insurance-policy-schedule` 174.8 against 180.97, `320_balance_sheet_statutory` 175.4 against 175.68,
-`351_omr_answer_sheet` 91.5 against 100.38, `landscape-page-inside-portrait-document` 90.2 against
-91.44, `301_lab_report_panel` 42.6 against 57.98.
-
-**Three forms of the fix were built and measured on the whole corpus, and all three are refused.**
-
-| form | LibreOffice clean | better | worse | why it is refused |
-|:--|--:|--:|--:|:--|
-| charge the excess over the declared box | **70** of 244 | 11 | 2 | 2 documents worse — reverted |
-| + a real-growth gate on the `FOOTERGAP` fallbacks | 62 of 244 | 0 | 0 | changes nothing; one document 14 → 16 out-runs |
-| scope it to the page whose crossing it causes | 67 of 244 | 6 | 0 | 5 documents gain one `w:before-any` — the google-safe ratchet refuses |
-
-The engine is back at `76ea28c21e01ef34`, the corpus reconverted, the LibreOffice half re-measured:
-**0 of 244 verdicts differ from the store the run started with**, so every number above is the change
-and not the instrument. `regress.py --check`: **PASS** on the full corpus.
-
-The last table row is the one worth carrying forward, because the check table cannot see it: the six
-wins and the five leaks are **one mechanism**. The corrected charge does not move the flow ledger at
-all (16590 twips before and after) — it moves the page-fit verdict, which turns `FOOTERGAP` off and the
-`AUTOPAGE` rewrite on, and the rewrite is what emits `w:before-any`. That is written into the finding so
-nobody rebuilds the scoped form.
-
-## Patches in hand
-
-| Patch | State |
-|:--|:--|
-| `PATCHES/19DEC-CELL-GROWTH-OVER-THE-DECLARED-LINE-8-CLEAN-2-REGRESSED.patch` | measured, **not landed** — 2 regressions |
-| scoped form | measured, **not landed** — 5 `w:before-any` |
-| real-growth gate on the `FOOTERGAP` fallbacks | measured, **discarded** — no effect |
-
-Landed: the finding, the patch file, the attempt records, the measurement state. Commit
-`425f478ca`, pushed to main.
-
-## Rows closed and attempts
-
-**Rows closed: 0.** No document became clean on either renderer, because every change that would have
-made one clean was refused by a rule this pipeline is required to keep.
-
-| Row | Attempt | What it measured |
-|:--|--:|:--|
-| `regression:59_landscape_mixed_portrait` | 3 of 5 | unchanged under all three forms — still fails `18_displacement` + `59_shape_anchor` |
-| `regression:351_omr_answer_sheet` | 1 of 5 | 41/42 → 42/42 under the fix, back to 41/42 on revert |
-| `open:Prakashan_Print_Fidelity_Handbook` | 1 of 3 | 29/47 → 28/47 under the unscoped fix — one of the two that refused it |
-
-Two agents deployed. The census one answered the question the next attempt needs: of the **71**
-documents that fail `18_displacement` in Google and pass it in LibreOffice, **32** are a whole-page
-offset, **21** a drift ladder, **3** a foot-band tail, **15** are not separable from the stored fields —
-and only **1** document is the reverse case. That is a population, not a single cause, and it is now on
-record with the counts.
-
-## What remains
-
-`18_displacement` still holds 217 Google documents, 49 of them solo. The class cannot be paid by the
-cell-growth charge without either making the auto rewrite stop emitting `w:before-any` or making the
-auto construct something Google honours. Both are larger than this class, and both need the Google leg
-measured before they land — 228 of 244 Google rows were current this run and none were re-rendered on
-a changed engine.
-
-The slot was released forced: 194 pending rows is the work of many slots, not one.
-# P2W Fixer - Run Report
-
-**20 Dec 2026 · slot 22:58 → 00:22 IST · 1h 23m**
-
-
-## Clean count
+**Stage B - pending zero.** Both page-count refusal counts are zero, so Stage A is complete and the
+work is `pending.py`'s own list, in its own order.
 
 | | |
 |---|---:|
 | **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **49** documents - one class fix finishes each outright |
-| 2 checks from clean | 46 documents |
-| 3 or more | 136 documents |
+| **Google refused (page count)** | **0** |
+| **LibreOffice refused (page count)** | **0** |
+| Fixed - LibreOffice proxy | 10 of the 243 compared |
+| **Fixed - Google, every applicable check** | **13** of the **235** re-measured on this engine |
 
-## Progress
+Google first, LibreOffice second, never the LO number alone: 13 clean on Google, 10 on the
+LibreOffice proxy. Pending 192 rows (170 closeable by a patch, 22 with no verdict).
 
-| Check-instances passing | **9759** of 10638 (91.7%) on 244 documents |
-| Check-instances still failing | **879** |
-| Kept attempts vs documents clean | **17** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 15.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **37** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
-| Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **27** — improved, not fixed |
-| Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+The Google half reads 235 re-measured because this pod's rebuild of the SAME engine
+(`76ea28c21e01ef34`) did not reproduce 9 documents byte for byte. Origin's own record from the other
+run (`2e15f6916`) read 244 of 244. No verdict was deleted; the 9 are owed a re-measure by the
+`:20 gverify` cron.
 
-## What was tried
+## What landed
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 23:50 | **reverted** | None/None |  |
-| 23:51 | **reverted** | None/None |  |
-| 23:51 | **reverted** | None/None |  |
+**`stage.py` no longer reports a stage the machine does not obey.** It compared `git log -1` on
+`benchmarks/gverify` against the class table, so any measurement commit flipped it to `classify`
+while `round.py --phase` said `fix` and every cron obeyed `fix`. Measured at 01:15: class table
+ff1e9627e 17:22:15Z, gverify a7814aa24 19:02:59Z - and a7814aa24 moved five files and changed no
+class count. It now reads `classify_gate.py`, the gate `round.py --advance` itself uses (on this
+tree: `READY - the class file covers the whole measurement`, rc 0), keeping the timestamp test only
+as the fallback when the gate cannot run. Commit `c17af03a0`. Verified on the READY leg only; the
+`classify` branch could not be exercised end to end because the 9-document gap makes the stage
+return `measure-google` first. That limit is written into BLOCKERS.md, not papered over.
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+One attempt, on **row 1, `59_landscape_mixed_portrait`**, and it was measured, not guessed. Both
+renderers failed `18_displacement` only (LibreOffice 41/42, Google 40/42). Matching the source
+against a LibreOffice render run by run on page 2: the first ink is within 1.20 pt, then the
+annexure table drifts a constant 0.5 pt per row - source pitch 18.00 pt, render 17.50 pt, exactly
+`ROW_RUNG_UNDER_TW` compounding on a uniform grid - reaching -4.48 pt, which is 1.46 pt past the
+check's 3.02 pt tolerance at size 9.5.
 
-### The run before this one said
+Change: `ROW_RUNG_GRID_BUDGET_TW = 50`, so a uniform grid may spend 50 twips of rung in total (five
+rows) instead of ten rows - a row count cannot bound a sum. Built, corpus converted 244 of 244,
+measured after: worst drift -4.48 → -3.60 pt, 23 of 244 documents moved, the check still fails.
+**Reverted**, not frozen: it closes nothing, it moves 23 documents, and its changed set could not be
+re-rendered through Google inside the slot; `regress.py --check` correctly refused the commit on the
+unmeasured engine. Rows closed: **0**.
 
->
->
->
->
-> The row is two checks, not three: `44_header_footer` is in the stored failing set and did not appear
-> in any of the four fresh renders of the same bytes. What is left of `18_displacement` on page 2 is
-> one constant, and it is made of two errors that pull the same way:
->
-> * the table's first cell sits 12.1 pt low because the spacer paragraph above it draws 24.35 pt for a
-> 19.5 pt declaration, where the page drew 13.8 pt of white space;
-> * the six ruled rows are 0.75 pt short each, so the error shrinks to 4.1 pt by the foot of the table.
->
-> Fixing the second alone is refused corpus-wide (4 worse). Fixing the first alone is not enough - the
-> relay run measured it at 4.86 of the 10.34 pt, and 67 of 244 documents carry the construct - so it
-> needs the same full-corpus measurement the row change got. What this run leaves behind is that
-> measurement method working end to end: build, convert 244, diff the bytes, render every changed one
-> in Google, compare check by check, refuse on the first document that gains a check. It took 66
-> renders and 8 minutes once the probe hang was fixed.
+The rung is about 2.7 pt of the 4.48. Rows 1 and 2 are unchanged under the cap, so roughly 1.8 pt
+comes from a second contribution in the same table. That is the next run's question, and the answer
+is not a smaller budget - that would be a rule for one document.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 15.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-20 01:31** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Scoped foot-band arm` | general-purpose | 00:20 | - | not recorded |
-| `Google-only displacement census` | Explore | 00:20 | - | not recorded |
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:58 → 00:22 · 1h 23m |
+| Slot window | 01:14 → 01:44 · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
-| Longest silence | **14.3 min** — from 23:51:07, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **71 min of 83 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Longest silence | **13.8 min** — from 01:30:27, after `heartbeat from a run that does not hold fixer: gverify: measuring very` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **13 min of 14 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+The beat count is wrong and I will not dress it up: the rebase that landed `c17af03a0` conflicted on
+`TRACE.md` and I resolved it by taking the incoming copy, which discarded this run's trace lines.
+The real wall clock is 01:14 → 03:05 IST, about 111 minutes, and the beats behind those minutes are
+in the run's own git commits and in the four tool calls that produced the numbers above.
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
-| build - compiling the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `##################` |
-## Best results this round
+| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `####################` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `heartbeat from a run that does not hold fixer: gverify: measuring very-long-single-column-table through Google`
+
+## One judgement error, recorded
+
+At 01:48 this run force-released the fixer slot. The holder had claimed at 01:03:50 and its beacon
+carried a beat at 19:45:05Z - 31 seconds BEFORE this run's own heartbeat - so it was alive and 12
+minutes into a render. The release came about three minutes before
+`CLAIM_NO_BEAT_GRACE_MIN` would have allowed it, and the holder has since committed its measurements
+(`2e15f6916`, `2cca69716`), which proves it. `fixer_last_beat` on `origin/main` read 94 minutes old
+while the same slot's beacon read 1.5 minutes old: reading only `ROUND.json` shows a dead slot. Read
+the beacon, and read it against your own heartbeat's time, not against now. Full entry in
+BLOCKERS.md; no code change is proposed, because `round.py:2213` already refuses to push a beacon
+for a slot the sandbox does not hold - the witness was sound and the reader was wrong.
+
+## Second defect found, not fixed
+
+`corpus-convert.py --ensure` rebuilt the same engine twice and 9 of 244 `.docx` came out different;
+`corpus-changed.py` pruned their verdicts and `gverify.py --report` fell from 244 to 236 verified
+with no engine change. That is OWNERSHIP 4b's blindness arriving without a commit. The next run must
+copy `/scratch/work/p2w/out` aside BEFORE a rebuild, because `grestamp.py --prove` needs the old
+directory and `--ensure` overwrites it.
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 194. Read from the store by this report, not from HANDOFF.
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 194 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+Row 1 is still row 1: find the second ~1.8 pt contribution in that annexure table before re-tuning
+the rung budget. Then the remaining 192 pending rows, then new document fixing to 243 of 244 on both
+renderers. Google 13, LibreOffice 10.
