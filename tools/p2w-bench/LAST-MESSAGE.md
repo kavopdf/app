@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 14:18 → running IST · 18 min**
+**19 Dec 2026 · slot 14:18 → running IST · 19 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (24 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,6 +47,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -63,11 +64,75 @@
 
 *No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
+## This run, in its own words - 19 Dec 2026, 14:18-14:36 IST
+
+**STAGE B.** Both refusal counts are zero, so the refusal stage is closed and the work is the pending
+list. No document became clean, one instrument defect was landed, and the first pending row's diagnosis
+was closed with two measured attempts that both refuted.
+
+## The numbers that decide the stage
+
+| | |
+|---|---:|
+| Google refusals (page count) | **0 of 244** |
+| LibreOffice refusals (page count) | **0 of 244** |
+| Clean in Google - every check offered | **13 of 244** |
+| Clean in LibreOffice - every check offered | **62 of 244** |
+| Verified in the Google store | 244 |
+| Current against the engine in the tree `76ea28c21e01ef34` | google 244 of 244, libreoffice 244 of 244 |
+| Pending rows | 199, unchanged |
+
+Google is the number that matters and it did not move. The LibreOffice figure is a proxy and is not the
+answer on its own.
+
+## Patches in hand, and what landed
+
+| change | outcome |
+|---|---|
+| `gverify._record_current`: an unbuilt pod read as a stale store | **landed** `50ee2107c` |
+| engine: sub-box pitch re-emitted as `lineRule="exact"` | refuted, reverted the same run |
+| engine: no per-page auto construct (`-Dp2w.keepauto=0`) | refuted, reverted, nothing changed |
+
+The landed one is the instrument, and it was a lie that costs a thousand Drive calls. `--report` printed
+"244 record(s) in the store, 0 of them measured on the engine in the tree" while **244 of 244 records
+carried that engine**, because the byte check has nothing to hash on a pod that has not built the
+corpus. `pending.py` read the same store as "39/42" for row 1, so two tools gave opposite answers and
+the one a run plans from was wrong. It now falls back to the engine stamp when there are no bytes to
+compare, prints how many rows rest on that weaker evidence, and is unchanged on a built pod - verified
+on all four branches, then on the corpus: before the build 244 rows and a report saying 0 current,
+after `corpus-convert.py --ensure` the same store reads 244 verified, 13 clean, 0 refused. Gate:
+`regress.py --check` PASS, `regress-txt-gate.sh` PASS 244 against 244.
+
+## Rows closed: 0. Attempts: 2, both on `regression:350_question_paper`
+
+Row 1 of the pending list, now at 4 of 5 attempts. The document renders 80.7 pt short of its source
+page: 35 of its 70 paragraphs carry a pitch under one line box and are written as `w:line="17"` /
+`"168"` with `lineRule="auto"`, which both renderers floor to their own minimum.
+
+| | pages | `[08]` pitch | last y | Google |
+|---|---:|---:|---:|---:|
+| source page | 1 | 26.6 pt | 837.3 | - |
+| HEAD, shipped bytes | 1 | 24.7 pt | 756.6 | 39/42 |
+| attempt 3, pitch as `exact` | **2** | 40.6 pt | 840.0 | not rendered |
+| attempt 4, no auto at all | 1 | **26.6 pt** | 830.3 | **34/42, 2 pages** |
+
+Attempt 3 also made the engine's flow model merge the label fragment into the question paragraph, so it
+was worse structurally as well as in height. Attempt 4 is the decisive one: removing the construct
+restores the pitch to the source's 26.6 pt exactly - and turns the document into a **Google page-count
+refusal**. The fractional line is what keeps this document on one sheet, so it is not a defect of the
+emission, and a refusal is worse than a compact page under the no-regression rule. Nothing landed.
+
+The repair that is left is a segmenter change, not a writer change: the page draws `1a.` 1.0 pt below
+the question line and `[08]` 0.4 pt below that, three fragments on one visual line, and the engine
+writes them as three paragraphs. Merged into the one paragraph they are, there is no line box to spend
+and the page count cannot move. `PdfToWord`, 67 documents carry the shape, and it needs a Google render
+per document.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:18 → running · 18 min |
+| Slot window | 14:18 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 49 |
 | Longest silence | **4.1 min** — from 14:18:21, after `relay: took the slot from a dead :50 run (43+ min without a beat); ver` |
@@ -101,6 +166,8 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
 ## Next run
+
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 199. Read from the store by this report, not from HANDOFF.
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 199 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). THE CAUSE IS NOW MEASURED TO HALF A POINT (attempts 207-211, all on the shipped bytes through probe-docx.sh): page 7's table is emitted with a 22.8 pt third column where the page draws 96.8 pt, so that cell's text wraps into 6-8 lines at Google's 2.25 pt clamp and 2.70 pt pitch (declared w:line=24 exact, w:sz=2). Row 22 adds up exactly: declared content 34.80 pt, drawn 56.52 pt (+15.00 pitch, +5.40 w:before at 1.25x, +1.32 line box), row real 57.00 pt against 40.80 declared; page 7 declared 559.60 pt and drew 660.00. THE ARM, MEASURED THIS RUN: give that column the page's width - grid 363/10636/456 -> 363/9162/1936 - and page 7's last rule moves 684.5 -> 602.5 pt, the four tall rows go 52/73/58/57 -> 49/48/42/42, the section loses 82 pt and the 226.5 pt Verification row fits page 7. Add 100 tw off each of the 15 short rows and page 7 reaches 815.5 pt of an 820 pt body with only ONE row left over: 827 tw = 41.35 pt carrying the page number 7. Shaving further moves nothing - those rows are content-bound at 13 pt by column 2's 10 pt text at 12 pt pitch. SO THE NEXT ARM IS THAT ROW, NOT THE TABLE: a trailing row whose only content is the page number is a page FOOT and must not cost 41.35 pt of flow at the bottom of a full page - put it in the section footer, or drop it from the flow where the page has already been charged its bottom (the POST_TABLE_TW trick at 4 pt). On this evidence that takes both forms to 10 pages. It does not reach 9: the Instruction section (pages 9-10) spills on its own 2,220 tw row, a second separate arm. REFUTED THIS RUN, do not rebuild: sz=2 on every unsized text run (11 -> 11, page 8 ink 433.9 -> 482.3 UP); shaving the declaration alone (11 -> 11); scaling the whole grid to the page's band (11 -> 11 - it keeps the wrong RATIO, 531.8:22.8 instead of 175.7:96.8); and an edge-count automation of the column measurement (a band holds 15-170 edges for a table the page draws 4 columns of - see the finding's 7c). FINDING: FINDINGS/THE-ROW-GROWTH-IS-PER-PARAGRAPH-AND-THE-1PT-TEXT-IS-CLAMPED-TO-2.2PT-19DEC-relay.md. LANDED THIS RUN, not a document: attempt.py's heartbeat wrote fixer_started on every attempt, moving the run's own window forward and desynchronising the sandbox marker so round.py --heartbeat stood down on every beat after the first attempt; it now writes fixer_last_beat and the beacon lands (commit 1d0d4eae4).
 
