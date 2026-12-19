@@ -1,26 +1,29 @@
 {
- "name": "scan-tilted-08",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:08:57",
- "passed": 38,
- "total": 41,
+ "checks": "410325-1797582387",
+ "displacement": {
+  "bad_pages": [],
+  "med_dx": 0.0,
+  "med_dy": 0.0,
+  "n_out": 0,
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 0,
+  "worst_dy": 0
+ },
+ "docxml": "c8c8c667df602eab0180325315f17523b8e674738ce88d8264000e4158c3aa9e",
+ "engine": "76ea28c21e01ef34",
  "failed": [
   "05_chars_extra",
   "13_text_colours",
   "28_clipped_at_edge"
  ],
- "displacement": {
-  "med_dy": 0.0,
-  "worst_dy": 0,
-  "med_dx": 0.0,
-  "bad_pages": [],
-  "runs_matched": 0,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "docxml": "c8c8c667df602eab0180325315f17523b8e674738ce88d8264000e4158c3aa9e",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "name": "scan-tilted-08",
+ "passed": 38,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 41
 }

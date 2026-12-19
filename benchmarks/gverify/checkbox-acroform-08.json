@@ -1,33 +1,12 @@
 {
- "name": "checkbox-acroform-08",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:04:33",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "51_field_values"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 98.7,
-  "worst_dy": 193.7,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 32,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 32,
-    "n_out": 32,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 193.73,
-    "worst_over_tolerance": 73.8
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 98.7,
   "n_out": 32,
   "out_runs": [
    {
@@ -222,9 +201,33 @@
     "size": 15.0,
     "text": "MEMBERSHIP RENEWAL FORM"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 32,
+    "page": 1,
+    "runs": 32,
+    "worst_over_tolerance": 73.8,
+    "worst_pt": 193.73
+   }
+  ],
+  "runs_matched": 32,
+  "worst_dy": 193.7
  },
  "docxml": "fbf3f887410c4e7cc61e89c9488085a1c110c14991dd97d4ce885c6e1c05c2c1",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "51_field_values"
+ ],
+ "name": "checkbox-acroform-08",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

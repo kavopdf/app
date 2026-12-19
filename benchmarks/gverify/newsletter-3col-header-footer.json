@@ -1,33 +1,12 @@
 {
- "name": "newsletter-3col-header-footer",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:07:35",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "26_text_overlap"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -70.1,
-  "worst_dy": 75.9,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 125,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 125,
-    "n_out": 119,
-    "budget": 7,
-    "every_run_out": false,
-    "worst_pt": 75.86,
-    "worst_over_tolerance": 31.22
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": -70.1,
   "n_out": 119,
   "out_runs": [
    {
@@ -270,9 +249,33 @@
     "size": 8.6,
     "text": "dependent on the Chennai hub, where the"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 7,
+    "every_run_out": false,
+    "n_out": 119,
+    "page": 1,
+    "runs": 125,
+    "worst_over_tolerance": 31.22,
+    "worst_pt": 75.86
+   }
+  ],
+  "runs_matched": 125,
+  "worst_dy": 75.9
  },
  "docxml": "bad5ff4b44c22e95b01db135a99a824b921b336f267fdcd69084c772da566588",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "26_text_overlap"
+ ],
+ "name": "newsletter-3col-header-footer",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

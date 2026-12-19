@@ -1,32 +1,12 @@
 {
- "name": "402_calendar_month_grid",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:00:35",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 14.0,
-  "worst_dy": 23.6,
-  "med_dx": 0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 46,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 46,
-    "n_out": 43,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 23.55,
-    "worst_over_tolerance": 7.27
-   }
-  ],
+  "med_dx": 0.4,
+  "med_dy": 14.0,
   "n_out": 43,
   "out_runs": [
    {
@@ -269,9 +249,32 @@
     "size": 7.0,
     "text": "THU"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 43,
+    "page": 1,
+    "runs": 46,
+    "worst_over_tolerance": 7.27,
+    "worst_pt": 23.55
+   }
+  ],
+  "runs_matched": 46,
+  "worst_dy": 23.6
  },
  "docxml": "8b6726f788e94b0ec2d24b57e2781e0e41b0d201c919f10d345bdd9d16c8e9df",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "402_calendar_month_grid",
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

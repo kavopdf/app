@@ -1,32 +1,12 @@
 {
- "name": "63_three_column_brochure",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:02:54",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 1.4,
-  "worst_dy": 4.9,
-  "med_dx": -0.0,
   "bad_pages": [
    0
   ],
-  "runs_matched": 45,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 45,
-    "n_out": 4,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 4.89,
-    "worst_over_tolerance": 1.75
-   }
-  ],
+  "med_dx": -0.0,
+  "med_dy": 1.4,
   "n_out": 4,
   "out_runs": [
    {
@@ -53,9 +33,32 @@
     "size": 10.0,
     "text": "CROP 2024-25"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 4,
+    "page": 1,
+    "runs": 45,
+    "worst_over_tolerance": 1.75,
+    "worst_pt": 4.89
+   }
+  ],
+  "runs_matched": 45,
+  "worst_dy": 4.9
  },
  "docxml": "8b4ffcda3eba80655c0bebd5326f5046341cd75887bab8ca7abd42fd96d02552",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "63_three_column_brochure",
+ "passed": 41,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

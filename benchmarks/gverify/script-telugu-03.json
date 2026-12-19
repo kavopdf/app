@@ -1,37 +1,12 @@
 {
- "name": "script-telugu-03",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:09:13",
- "passed": 36,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "43_within_10pt_x",
-  "47_margins"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 39.3,
-  "worst_dy": 215.8,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 215.77,
-    "worst_over_tolerance": 56.04
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": 39.3,
   "n_out": 19,
   "out_runs": [
    {
@@ -148,9 +123,37 @@
     "size": 12.5,
     "text": ". "
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 19,
+    "page": 1,
+    "runs": 20,
+    "worst_over_tolerance": 56.04,
+    "worst_pt": 215.77
+   }
+  ],
+  "runs_matched": 20,
+  "worst_dy": 215.8
  },
  "docxml": "a639f51dc258fd45ccc735358b987b06c368f493fb9caa26059e7015c4da8d09",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "script-telugu-03",
+ "passed": 36,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

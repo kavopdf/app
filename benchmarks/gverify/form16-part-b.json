@@ -1,43 +1,13 @@
 {
- "name": "form16-part-b",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:05:57",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -6.8,
-  "worst_dy": 139.9,
-  "med_dx": 0.3,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 114,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 54,
-    "n_out": 50,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 104.87,
-    "worst_over_tolerance": 46.82
-   },
-   {
-    "page": 2,
-    "runs": 60,
-    "n_out": 56,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 139.89,
-    "worst_over_tolerance": 62.45
-   }
-  ],
+  "med_dx": 0.3,
+  "med_dy": -6.8,
   "n_out": 106,
   "out_runs": [
    {
@@ -280,9 +250,42 @@
     "size": 7.0,
     "text": "Date: 31 May 2026"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 50,
+    "page": 1,
+    "runs": 54,
+    "worst_over_tolerance": 46.82,
+    "worst_pt": 104.87
+   },
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 56,
+    "page": 2,
+    "runs": 60,
+    "worst_over_tolerance": 62.45,
+    "worst_pt": 139.89
+   }
+  ],
+  "runs_matched": 114,
+  "worst_dy": 139.9
  },
  "docxml": "05f88b0b9601de09c83808f56b19972ca454ffbf7479b384ebbab919e6e397f2",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "form16-part-b",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

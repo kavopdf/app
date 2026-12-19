@@ -1,22 +1,25 @@
 {
- "name": "45_coloured_callout_box",
- "status": "ok",
- "rc": 0,
  "at": "2026-12-18T09:01:44",
- "passed": 42,
- "total": 42,
- "failed": [],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -2.1,
-  "worst_dy": 2.4,
-  "med_dx": -0.1,
   "bad_pages": [],
-  "runs_matched": 19,
-  "pages": [],
+  "med_dx": -0.1,
+  "med_dy": -2.1,
   "n_out": 0,
-  "out_runs": []
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 19,
+  "worst_dy": 2.4
  },
  "docxml": "e88306ed6a875447d65afcfa32d1000682fbbd68573719af6f783781bfee0521",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [],
+ "name": "45_coloured_callout_box",
+ "passed": 42,
+ "rc": 0,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

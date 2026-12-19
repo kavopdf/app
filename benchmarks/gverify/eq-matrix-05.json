@@ -1,42 +1,12 @@
 {
- "name": "eq-matrix-05",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T12:45:36",
- "passed": 31,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "34c_span_weight_match",
-  "38_list_markers",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797597034",
  "displacement": {
-  "med_dy": 53.3,
-  "worst_dy": 399.7,
-  "med_dx": 4.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 57,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 57,
-    "n_out": 56,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 399.68,
-    "worst_over_tolerance": 104.77
-   }
-  ],
+  "med_dx": 4.1,
+  "med_dy": 53.3,
   "n_out": 56,
   "out_runs": [
    {
@@ -279,9 +249,42 @@
     "size": 10.9,
     "text": "2"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 56,
+    "page": 1,
+    "runs": 57,
+    "worst_over_tolerance": 104.77,
+    "worst_pt": 399.68
+   }
+  ],
+  "runs_matched": 57,
+  "worst_dy": 399.7
  },
  "docxml": "a8490b6be4af908c7c50842c5ae151f5ef6cb6eee1a176a259a0d41d53b193a5",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797597034"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "34c_span_weight_match",
+  "38_list_markers",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "eq-matrix-05",
+ "passed": 31,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

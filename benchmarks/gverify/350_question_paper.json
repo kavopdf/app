@@ -1,34 +1,12 @@
 {
- "name": "350_question_paper",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:58:51",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -14.8,
-  "worst_dy": 708.1,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 103,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 103,
-    "n_out": 100,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 708.14,
-    "worst_over_tolerance": 269.77
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": -14.8,
   "n_out": 100,
   "out_runs": [
    {
@@ -271,9 +249,34 @@
     "size": 8.0,
     "text": "Explain the concept of normalisation wit"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 100,
+    "page": 1,
+    "runs": 103,
+    "worst_over_tolerance": 269.77,
+    "worst_pt": 708.14
+   }
+  ],
+  "runs_matched": 103,
+  "worst_dy": 708.1
  },
  "docxml": "b834491ad5260965867995d0f44e7f927a55ad7731db8b40af9517bbae8f69fa",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "60_text_column_right_edge"
+ ],
+ "name": "350_question_paper",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

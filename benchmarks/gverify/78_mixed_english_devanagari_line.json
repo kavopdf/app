@@ -1,39 +1,12 @@
 {
- "name": "78_mixed_english_devanagari_line",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:03:35",
- "passed": 34,
- "total": 42,
- "failed": [
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "26_text_overlap",
-  "43_within_10pt_x",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 11.6,
-  "worst_dy": 35.9,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 35,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 35,
-    "n_out": 31,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 35.86,
-    "worst_over_tolerance": 9.31
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 11.6,
   "n_out": 31,
   "out_runs": [
    {
@@ -222,9 +195,39 @@
     "size": 11.0,
     "text": "Invoice No"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 31,
+    "page": 1,
+    "runs": 35,
+    "worst_over_tolerance": 9.31,
+    "worst_pt": 35.86
+   }
+  ],
+  "runs_matched": 35,
+  "worst_dy": 35.9
  },
  "docxml": "1286f08768a46f220a7b59a33ec9e30b068a2564ff5c47c6bbb63b41e7903370",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "26_text_overlap",
+  "43_within_10pt_x",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "78_mixed_english_devanagari_line",
+ "passed": 34,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

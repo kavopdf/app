@@ -1,34 +1,12 @@
 {
- "name": "brochure-3col-with-sidebar-box",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:04:23",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "26_text_overlap",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -7.6,
-  "worst_dy": 47.5,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 87,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 87,
-    "n_out": 82,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 47.46,
-    "worst_over_tolerance": 21.19
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": -7.6,
   "n_out": 82,
   "out_runs": [
    {
@@ -271,9 +249,34 @@
     "size": 8.8,
     "text": "food-grade stainless steel sourced from "
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 5,
+    "every_run_out": false,
+    "n_out": 82,
+    "page": 1,
+    "runs": 87,
+    "worst_over_tolerance": 21.19,
+    "worst_pt": 47.46
+   }
+  ],
+  "runs_matched": 87,
+  "worst_dy": 47.5
  },
  "docxml": "0ba753cc6c4b40714b8a37811793e2c8fa87829bda0038276405b5b34b74d9e3",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor"
+ ],
+ "name": "brochure-3col-with-sidebar-box",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

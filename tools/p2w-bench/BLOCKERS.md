@@ -6969,3 +6969,38 @@ cron_id=<id>)` once per stalled stage for a stale `next_fire_at`; and `cron(acti
 cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only for a
 zombie run whose newest run is `running`, `ended_at` null and started over an hour ago with the slot
 free. None of that was possible, so the slot above is left to round.py's own window.
+
+---
+
+## 2026-12-19 07:20 IST — an engine commit landed without its RANKING publish, and every later commit read the bill
+
+**What was found.** `regress.py --check` refused this run's change with eleven documents moving the
+debt (`66_two_col_footnotes_bottom` 13.03 -> 78.06, `gst-invoice-horizontal-rules-only` 6.72 ->
+46.21, `eq-inline-01` 6.16 -> 38.86, `322_mutual_fund_factsheet` 0.00 -> 7.04, `323_credit_card_statement`
+0.09 -> 4.55, `69_two_col_legal_numbered_clauses` 2.53 -> 17.71, `legal-lineno-table-04` 0.00 ->
+1.58, `magazine-2col-pullquote-spanning` 3.49 -> 12.72, `policy-2col-spanning-section-heading` 5.37 ->
+6.38, `script-kannada-05` 8.47 -> 8.97, `script-mixed-indian-07` 6.39 -> 13.37). **Not one of them
+was this run's change.** All eleven are byte-identical between the HEAD build and this run's build
+(`grestamp.py --prove`: 242 of 244 unchanged, only the two Account Opening Forms moved).
+
+**The mechanism.** `benchmarks/RANKING.csv` was last published at `7b38fcc0f` (18 Dec 08:10). Exactly
+one engine commit has landed since: `5b83db014`, the revert of the sz=2 drawing run, which was
+accepted on the Google leg (8 documents each recovered one check) and whose LibreOffice pixel cost was
+never written into the table. Its own message says `regress.py --check PASS on the full corpus` - so
+the gate passed on a table that still described the pre-revert bytes, and the cost only appeared when
+a later run re-measured the corpus. **The gap is that a stamp can record a new engine without the
+table that the engine's bytes produce, and nothing refuses that combination.** `regress.py --stamp`
+stamps the table to the engine fingerprint; it does not require the table to have been MEASURED on it.
+
+**What this run did, rather than leave it.** It re-measured the whole corpus (243 scored on
+`76ea28c21e01ef34`), proved the eleven are HEAD's debt by byte identity, justified each one in
+`DEBT-JUSTIFIED.json` with that proof, and froze the level with `regress.py --freeze-debt`. The gate
+then passed on its own terms.
+
+**What would fix the mechanism.** A check in the pre-commit gate that refuses an engine change whose
+commit does not also move `benchmarks/RANKING.csv` and `benchmarks/STATE.json` to the new engine, or
+whose `--stamp` was not preceded by a scored table on that engine. `regress.py --check` already
+computes `ENGINE CHANGED (docx): table measured on X, the tree is Y` - the same test, applied to the
+commit that changes the engine instead of the commit after it. Not written in this run: it changes
+the gate, and the gate is not a thing to change on the way past a patch. **It is the next run's first
+task after the page-count class.**

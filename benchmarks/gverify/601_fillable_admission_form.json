@@ -1,34 +1,12 @@
 {
- "name": "601_fillable_admission_form",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:02:39",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "51_field_values"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 105.3,
-  "worst_dy": 193.5,
-  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "runs_matched": 23,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 23,
-    "n_out": 23,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 193.52,
-    "worst_over_tolerance": 69.11
-   }
-  ],
+  "med_dx": -0.5,
+  "med_dy": 105.3,
   "n_out": 23,
   "out_runs": [
    {
@@ -169,9 +147,34 @@
     "size": 15.0,
     "text": "ADMISSION FORM"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 23,
+    "page": 1,
+    "runs": 23,
+    "worst_over_tolerance": 69.11,
+    "worst_pt": 193.52
+   }
+  ],
+  "runs_matched": 23,
+  "worst_dy": 193.5
  },
  "docxml": "de9dfcb3734619c6d086926d1c6bb16a1987a2ad1936932d899c181f663b14a8",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "51_field_values"
+ ],
+ "name": "601_fillable_admission_form",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

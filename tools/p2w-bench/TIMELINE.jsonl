@@ -30585,3 +30585,6 @@
 {"t": 1797647537.1086028, "ist": "08:02:17", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (2 in this pass)"}
 {"t": 1797647561.35381, "ist": "08:02:41", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (4 in this pass)"}
 {"t": 1797647611.9631743, "ist": "08:03:31", "ev": "beat", "d": "score-slice: scoring, 83 s in"}
+{"t": 1797647868.5877888, "ist": "08:07:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797647871.6978831, "ist": "08:07:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797647874.255017, "ist": "08:07:54", "ev": "beat", "d": "attempt.py: recording an attempt"}

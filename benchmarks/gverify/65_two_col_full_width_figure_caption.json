@@ -1,40 +1,12 @@
 {
- "name": "65_two_col_full_width_figure_caption",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:02:59",
- "passed": 33,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "44_header_footer",
-  "45_char_accuracy",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 112.0,
-  "worst_dy": 202.3,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 22,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 22,
-    "n_out": 22,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 202.28,
-    "worst_over_tolerance": 65.68
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": 112.0,
   "n_out": 22,
   "out_runs": [
    {
@@ -169,9 +141,40 @@
     "size": 11.0,
     "text": "JOURNAL OF PLANTATION SCIENCE"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 22,
+    "page": 1,
+    "runs": 22,
+    "worst_over_tolerance": 65.68,
+    "worst_pt": 202.28
+   }
+  ],
+  "runs_matched": 22,
+  "worst_dy": 202.3
  },
  "docxml": "4289c7b3b4ef9a65ce0c70bbb6aebe2a07ae99bb0c943ef8e38212b8ad9b63cc",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "44_header_footer",
+  "45_char_accuracy",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "name": "65_two_col_full_width_figure_caption",
+ "passed": 33,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

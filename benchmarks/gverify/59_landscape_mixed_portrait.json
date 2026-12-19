@@ -1,34 +1,12 @@
 {
- "name": "59_landscape_mixed_portrait",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:02:39",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "44_header_footer",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 4.1,
-  "worst_dy": 24.8,
-  "med_dx": -0.1,
   "bad_pages": [
    1
   ],
-  "runs_matched": 55,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 39,
-    "n_out": 34,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 24.79,
-    "worst_over_tolerance": 8.85
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 4.1,
   "n_out": 34,
   "out_runs": [
    {
@@ -235,9 +213,34 @@
     "size": 9.5,
     "text": "Head of Department, Civil"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 34,
+    "page": 2,
+    "runs": 39,
+    "worst_over_tolerance": 8.85,
+    "worst_pt": 24.79
+   }
+  ],
+  "runs_matched": 55,
+  "worst_dy": 24.8
  },
  "docxml": "65354eb88c16f28be63a39a9ccbc543474de9b7346058e021a4b5478eb366baa",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "44_header_footer",
+  "59_shape_anchor"
+ ],
+ "name": "59_landscape_mixed_portrait",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

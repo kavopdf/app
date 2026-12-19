@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-18T08:09:38",
- "engine": "25fe506b0+b03b4eb0c2",
+ "ran_at": "2026-12-19T02:34:03",
+ "engine": "5b83db014+b1bd24aac4",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,17 +22,97 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
+  "regressions": [
+   {
+    "document": "66_two_col_footnotes_bottom",
+    "was": 2.92,
+    "now": 78.06,
+    "delta": 75.14
+   },
+   {
+    "document": "gst-invoice-horizontal-rules-only",
+    "was": 0.38,
+    "now": 46.21,
+    "delta": 45.83
+   },
+   {
+    "document": "eq-inline-01",
+    "was": 6.16,
+    "now": 38.86,
+    "delta": 32.7
+   },
+   {
+    "document": "600_reviewed_invoice_with_annotations",
+    "was": 8.22,
+    "now": 38.53,
+    "delta": 30.31
+   },
+   {
+    "document": "69_two_col_legal_numbered_clauses",
+    "was": 2.53,
+    "now": 17.71,
+    "delta": 15.18
+   },
+   {
+    "document": "magazine-2col-pullquote-spanning",
+    "was": 2.58,
+    "now": 12.72,
+    "delta": 10.14
+   },
+   {
+    "document": "eq-matrix-05",
+    "was": 23.67,
+    "now": 32.78,
+    "delta": 9.11
+   },
+   {
+    "document": "322_mutual_fund_factsheet",
+    "was": 0.0,
+    "now": 7.04,
+    "delta": 7.04
+   },
+   {
+    "document": "script-mixed-indian-07",
+    "was": 6.39,
+    "now": 13.37,
+    "delta": 6.98
+   }
+  ],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "323_credit_card_statement",
+    "was": 0.0,
+    "now": 4.55,
+    "delta": 4.55
+   },
+   {
+    "document": "policy-2col-spanning-section-heading",
+    "was": 2.36,
+    "now": 6.38,
+    "delta": 4.02
+   },
+   {
+    "document": "65_two_col_full_width_figure_caption",
+    "was": 1.75,
+    "now": 3.44,
+    "delta": 1.69
+   },
+   {
+    "document": "legal-lineno-table-04",
+    "was": 0.0,
+    "now": 1.58,
+    "delta": 1.58
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
+ "verdict": "REGRESSION: 9 document(s) worse than baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 1961659919132442 == tree 1961659919132442"
+  "corpus stamp engine 76ea28c21e01ef34 == tree 76ea28c21e01ef34"
  ]
 }

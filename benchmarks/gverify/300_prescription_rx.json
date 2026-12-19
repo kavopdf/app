@@ -1,33 +1,12 @@
 {
- "name": "300_prescription_rx",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:56:13",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 72.6,
-  "worst_dy": 109.6,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 49,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 49,
-    "n_out": 45,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 109.57,
-    "worst_over_tolerance": 39.13
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 72.6,
   "n_out": 45,
   "out_runs": [
    {
@@ -270,9 +249,33 @@
     "size": 6.5,
     "text": "MBBS, MD - Reg. KMC/44821/2009"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 45,
+    "page": 1,
+    "runs": 49,
+    "worst_over_tolerance": 39.13,
+    "worst_pt": 109.57
+   }
+  ],
+  "runs_matched": 49,
+  "worst_dy": 109.6
  },
  "docxml": "261823fb6024de424bc5c1bc4fec07fad4da1ddad133335d63394aaf88b3e48a",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "name": "300_prescription_rx",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

@@ -1,32 +1,12 @@
 {
- "name": "marksheet-university-consolidated",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:07:30",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 11.0,
-  "worst_dy": 158.7,
-  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 164,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 164,
-    "n_out": 156,
-    "budget": 9,
-    "every_run_out": false,
-    "worst_pt": 158.68,
-    "worst_over_tolerance": 62.97
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 11.0,
   "n_out": 156,
   "out_runs": [
    {
@@ -269,9 +249,32 @@
     "size": 7.2,
     "text": "ME405"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 9,
+    "every_run_out": false,
+    "n_out": 156,
+    "page": 1,
+    "runs": 164,
+    "worst_over_tolerance": 62.97,
+    "worst_pt": 158.68
+   }
+  ],
+  "runs_matched": 164,
+  "worst_dy": 158.7
  },
  "docxml": "7f4b88556d3f1e54a1dfe3a46921055c973dea8fec909775100321d05f8a4457",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "marksheet-university-consolidated",
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

@@ -1,22 +1,25 @@
 {
- "name": "26_footnote_marker_bottom_note_txtpos",
- "status": "ok",
- "rc": 0,
  "at": "2026-12-18T08:56:09",
- "passed": 42,
- "total": 42,
- "failed": [],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -1.9,
-  "worst_dy": 2.5,
-  "med_dx": -0.1,
   "bad_pages": [],
-  "runs_matched": 23,
-  "pages": [],
+  "med_dx": -0.1,
+  "med_dy": -1.9,
   "n_out": 0,
-  "out_runs": []
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 23,
+  "worst_dy": 2.5
  },
  "docxml": "3ed666da9475a2718901baf6c3fdf63f1d590c29e4cfd8e901552789ba7c216f",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [],
+ "name": "26_footnote_marker_bottom_note_txtpos",
+ "passed": 42,
+ "rc": 0,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

@@ -1,53 +1,14 @@
 {
- "name": "very-long-single-column-table",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:09:37",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -11.7,
-  "worst_dy": 630.4,
-  "med_dx": 0.3,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "runs_matched": 513,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 181,
-    "n_out": 177,
-    "budget": 10,
-    "every_run_out": false,
-    "worst_pt": 505.55,
-    "worst_over_tolerance": 195.19
-   },
-   {
-    "page": 2,
-    "runs": 181,
-    "n_out": 177,
-    "budget": 10,
-    "every_run_out": false,
-    "worst_pt": 630.4,
-    "worst_over_tolerance": 243.4
-   },
-   {
-    "page": 3,
-    "runs": 151,
-    "n_out": 146,
-    "budget": 8,
-    "every_run_out": false,
-    "worst_pt": 538.9,
-    "worst_over_tolerance": 208.07
-   }
-  ],
+  "med_dx": 0.3,
+  "med_dy": -11.7,
   "n_out": 500,
   "out_runs": [
    {
@@ -290,9 +251,51 @@
     "size": 6.8,
     "text": "Page 2 of 3  \u00b7  96 records  \u00b7  single co"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 10,
+    "every_run_out": false,
+    "n_out": 177,
+    "page": 1,
+    "runs": 181,
+    "worst_over_tolerance": 195.19,
+    "worst_pt": 505.55
+   },
+   {
+    "budget": 10,
+    "every_run_out": false,
+    "n_out": 177,
+    "page": 2,
+    "runs": 181,
+    "worst_over_tolerance": 243.4,
+    "worst_pt": 630.4
+   },
+   {
+    "budget": 8,
+    "every_run_out": false,
+    "n_out": 146,
+    "page": 3,
+    "runs": 151,
+    "worst_over_tolerance": 208.07,
+    "worst_pt": 538.9
+   }
+  ],
+  "runs_matched": 513,
+  "worst_dy": 630.4
  },
  "docxml": "2dde22b39418259718202c7bc8f78f12ac49a0dda9625d0afe453a1deed9a73c",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "very-long-single-column-table",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

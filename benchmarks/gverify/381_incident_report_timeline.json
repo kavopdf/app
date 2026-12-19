@@ -1,33 +1,12 @@
 {
- "name": "381_incident_report_timeline",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:59:49",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 20.0,
-  "worst_dy": 95.0,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 65,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 65,
-    "n_out": 63,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 95.04,
-    "worst_over_tolerance": 36.21
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 20.0,
   "n_out": 63,
   "out_runs": [
    {
@@ -270,9 +249,33 @@
     "size": 7.5,
     "text": "Backlog dispatched"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 63,
+    "page": 1,
+    "runs": 65,
+    "worst_over_tolerance": 36.21,
+    "worst_pt": 95.04
+   }
+  ],
+  "runs_matched": 65,
+  "worst_dy": 95.0
  },
  "docxml": "c904e10b19a582ea949dd82c5cb0fee757bd6ce5b57c76286fc20ae871e72d58",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "60_text_column_right_edge"
+ ],
+ "name": "381_incident_report_timeline",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

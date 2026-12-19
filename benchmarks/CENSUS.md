@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 19 | 174.8% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 126 | 2902.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 126 | 2902.7% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -29,7 +29,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 041122-Account_Opening_Form | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
 | itr-computation-with-slab-table | 77.77 | 0.0 | -43.2 | 7.0 | 13.0% |
 | 77_arabic_rtl_document | 73.12 | 0.5 | 32.2 | 20.0 | 1.0% |
-| legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 14.0 | 3.0% |
+| legal-indian-court-03 | 71.38 | 0.0 | -29.8 | 13.0 | 3.0% |
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
@@ -51,7 +51,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
-| academic-paper-ieee-2col-abstract | 47.63 | 0.0 | -3.0 | 2.0 | 4.0% |
+| academic-paper-ieee-2col-abstract | 47.63 | 0.0 | 6.2 | 4.0 | 4.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
 | legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 | delivery-challan | 43.86 | 0.0 | -3.8 | 0.0 | 0.0% |
@@ -116,7 +116,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 48573 | 2534 | 659 |
 | itr-computation-with-slab-table | 77.77 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 77_arabic_rtl_document | 73.12 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
-| legal-indian-court-03 | 71.5 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |
+| legal-indian-court-03 | 71.38 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |
 | script-tamil-01 | 71.03 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |
 | eq-mixed-06 | 70.67 | 1 | 0 | 0 | 826 | 829 | 12 | 0 |
 | product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |

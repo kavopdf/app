@@ -1,34 +1,12 @@
 {
- "name": "newspaper-2col-fullwidth-headline",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:07:39",
- "passed": 39,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "18_displacement",
-  "45_char_accuracy"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -44.6,
-  "worst_dy": 106.8,
-  "med_dx": -0.3,
   "bad_pages": [
    0
   ],
-  "runs_matched": 61,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 61,
-    "n_out": 57,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 106.85,
-    "worst_over_tolerance": 41.25
-   }
-  ],
+  "med_dx": -0.3,
+  "med_dy": -44.6,
   "n_out": 57,
   "out_runs": [
    {
@@ -271,9 +249,34 @@
     "size": 9.0,
     "text": "cannot begin until the plan is notified."
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 57,
+    "page": 1,
+    "runs": 61,
+    "worst_over_tolerance": 41.25,
+    "worst_pt": 106.85
+   }
+  ],
+  "runs_matched": 61,
+  "worst_dy": 106.8
  },
  "docxml": "f061c90323efbcf2f71302ea49556d7e2afd9c8b580170eedc5702e1e02aebe5",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "45_char_accuracy"
+ ],
+ "name": "newspaper-2col-fullwidth-headline",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

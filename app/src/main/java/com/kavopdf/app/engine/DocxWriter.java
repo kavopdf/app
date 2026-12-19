@@ -158,6 +158,26 @@ public final class DocxWriter {
     private static final int ROW_EXCESS_MAX_OVER_TW = 60;
     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
     private static final float SPACER_SPEND_FRAC = 0.70f;
+    /**
+     * The paper a page must leave below its own last ink for a table spacer to be honest, in twips.
+     *
+     * <p>240 tw is 12 pt: one line box at the 10 pt body size most of this corpus is set in, at the
+     * 1.18 em {@link #GOOGLE_LINE_EM} Google actually lays. It is a FLOOR on the room, not a dose:
+     * the arm pays exactly {@code 240 - room}, so a page with 8 pt left pays 4 pt and a page with
+     * 12 pt left is not touched at all.
+     *
+     * <p>Measured 19 Dec on the bytes this tree ships, through Drive, one render per dose, on
+     * {@code 041122-Account_Opening_Form} and {@code Account_Opening_Form_Fillable_filled}: both end
+     * their last page on a table spacer, both render 12 Google pages for a 9-page source with the
+     * 12th carrying no ink at all. 40 tw (2 pt) off that spacer leaves Google at 12; 120 tw (6 pt)
+     * returns both to 11 with LibreOffice unchanged at 9. The engine's own ink model reads 4.45 pt
+     * of room on that page, so this floor pays 7.55 pt - between the dose that was refuted and the
+     * one that was proven.
+     *
+     * <p>{@code -Dp2w.spacerbox=0} turns the arm off; any other value replaces the floor, so the
+     * dose can be measured without a rebuild.
+     */
+    private static final int SPACER_LINE_BOX_TW = 240;
 
     /**
      * Distance from the top of a text box to the baseline of its first line, as a fraction of
@@ -1442,6 +1462,49 @@ public final class DocxWriter {
         if (wantTw <= 0) return 0;
         java.util.regex.Matcher m = java.util.regex.Pattern
                 .compile("w:before=\"(\\d+)\"").matcher(pg);
+        int at = -1, val = 0;
+        while (m.find()) { at = m.start(1); val = Integer.parseInt(m.group(1)); }
+        if (at < 0 || val < wantTw) return 0;
+        if (tableDepthAt(pg, at) > 0) return 0;
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+        return wantTw;
+    }
+
+    /**
+     * Give up the shortfall a page's LAST table spacer is costing it, or nothing.
+     *
+     * <p>A spacer holds a table at the y the page drew it, and it spends
+     * {@link #SPACER_SPEND_FRAC} of the gap in {@code w:before}, which Google honours 1:1 (see the
+     * spacer guard at the table emitter). On a page whose own lowest ink leaves less paper than one
+     * line box, that spend is space the page does not have: the block under the spacer needs a box
+     * the paper no longer holds, it carries no ink of its own, and Google answers with a sheet that
+     * is blank.
+     *
+     * <p>Measured 19 Dec on {@code 041122-Account_Opening_Form} and its fillable twin, on the bytes
+     * this tree ships: page 9 ends {@code p(drawings) / p(spacer, w:before=1819 w:line=781) / tbl /
+     * p(drawings)}, Google renders that page with 11.00 pt of paper left and emits a 12th with no
+     * ink at all, and 120 twips (6 pt) off the spacer's {@code w:before} returns both documents to
+     * 11 pages with LibreOffice unchanged at 9. 40 twips (2 pt) is not enough.
+     *
+     * <p>The subject is the spacer CONSTRUCT, not a w:before anywhere on the page: the emitter
+     * writes it as an empty paragraph whose only mark is {@code <w:rPr><w:sz w:val="2"/>}, which is
+     * what separates it from the three other paragraphs that carry the same spacing prefix (the
+     * section-break carrier, the empty-page carrier and {@code breakPage}'s carrier each carry a
+     * run). In {@code 041122} it matches 26 paragraphs, one per table, and the last one is the
+     * spacer the page ends on.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, like every other arm in this family: a spacer that cannot hold
+     * the whole of {@code wantTw} returns 0 and the page is left exactly as it was written.
+     *
+     * @return the twips actually given up, or 0 if the page carries no spacer or it cannot pay.
+     */
+    private static int shaveSpacerShortfall(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"(\\d+)\""
+                        + " w:after=\"0\" w:line=\"\\d+\" w:lineRule=\"exact\"/><w:rPr><w:sz w:val=\"2\"/>"
+                        + "</w:rPr></w:pPr></w:p>")
+                .matcher(pg);
         int at = -1, val = 0;
         while (m.find()) { at = m.start(1); val = Integer.parseInt(m.group(1)); }
         if (at < 0 || val < wantTw) return 0;
@@ -3024,6 +3087,60 @@ public final class DocxWriter {
                         if (System.getProperty("p2w.debugFlow") != null) {
                             System.err.println("EVENSHAVE over=" + googleOverTw + " paid=" + paidTw
                                     + " written=" + writtenTw);
+                        }
+                    }
+                }
+            }
+            // A SPACER MAY NOT EAT THE PAGE'S LAST LINE BOX.
+            //
+            // EVERY ARM ABOVE ADDRESSES A PAGE THE WRITER'S OWN SUM SAYS OVERRUNS. This one
+            // addresses the opposite page: its sum CLEARS the paper, so no arm above runs on it at
+            // all - and the renderer overruns it anyway, because the sum charges a table by its
+            // w:trHeight and the renderer lays the row at its content. On such a page the one
+            // quantity still honest about the room is the page's own ink, which is what the spacer
+            // guard at the table emitter already reads (pageInkBottomPt) and then discards in
+            // favour of the measured 70 % fraction.
+            //
+            // So: when the paper below the page's own lowest ink is less than one line box, the
+            // page's LAST table spacer gives up exactly the difference and nothing else. A page
+            // that already leaves a line box is written to the byte it had before - the payment is
+            // 0, pg is not touched, writtenTw is not re-read and ctx.flowTw does not move.
+            //
+            // THE SCOPE IS THE LAST SHEET, and it is the defect's own shape rather than a
+            // convenience. A spacer on an INTERIOR page that pushes its block over costs nothing
+            // the reader sees: the next page absorbs the block and the sheet count is unchanged.
+            // On the document's last sheet there is no next page to absorb it, so the push invents
+            // one, and because the block under the spacer is a table followed by an inkless
+            // carrier the invented sheet carries no ink at all - the blank page. Measured on the
+            // same document: page 3 of 9 has 84 tw of room by the same ink test and its spacer is
+            // NOT touched by this arm, which is why the scope is not simply "a tight page".
+            //
+            // Measured 19 Dec through Drive on the shipped bytes: 041122-Account_Opening_Form and
+            // Account_Opening_Form_Fillable_filled each end page 9 with
+            // p(drawings) / p(spacer w:before=1819 w:line=781) / tbl / p(drawings); Google renders
+            // that page with 11.00 pt of paper left and emits a 12th sheet carrying no ink at all.
+            // 120 twips (6 pt) off that spacer returns both to 11 Google pages with LibreOffice
+            // unchanged at 9; 40 twips (2 pt) is not enough.
+            int spacerBoxTw = SPACER_LINE_BOX_TW;
+            if (System.getProperty("p2w.spacerbox") != null) {
+                spacerBoxTw = Integer.parseInt(System.getProperty("p2w.spacerbox"));
+            }
+            boolean lastSheet = model == result.pages.get(result.pages.size() - 1);
+            if (spacerBoxTw > 0 && lastSheet && !autoRewrote && writtenTw <= pageBudgetTw) {
+                int inkRoomTw = pageBudgetTw - Math.round(ctx.pageInkBottomPt * (float) TWIPS_PER_PT);
+                int shortTw = spacerBoxTw - Math.max(0, inkRoomTw);
+                if (System.getProperty("p2w.debugFlow") != null) {
+                    System.err.println("SPACERROOM ink=" + ctx.pageInkBottomPt + " room=" + inkRoomTw
+                            + " box=" + spacerBoxTw + " want=" + shortTw);
+                }
+                if (shortTw > 0) {
+                    int paidTw = shaveSpacerShortfall(pg, shortTw);
+                    if (paidTw > 0) {
+                        writtenTw = spacingTw(pg);
+                        ctx.flowTw -= paidTw;
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("SPACERSHORT room=" + inkRoomTw + " box=" + spacerBoxTw
+                                    + " want=" + shortTw + " gave=" + paidTw);
                         }
                     }
                 }

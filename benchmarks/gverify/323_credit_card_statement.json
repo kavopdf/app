@@ -1,42 +1,12 @@
 {
- "name": "323_credit_card_statement",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:57:17",
- "passed": 36,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge",
-  "66_table_cell_width"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 98.2,
-  "worst_dy": 274.8,
-  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 71,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 71,
-    "n_out": 71,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 274.76,
-    "worst_over_tolerance": 104.67
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": 98.2,
   "n_out": 71,
   "out_runs": [
    {
@@ -279,9 +249,42 @@
     "size": 7.5,
     "text": "25-02"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 71,
+    "page": 1,
+    "runs": 71,
+    "worst_over_tolerance": 104.67,
+    "worst_pt": 274.76
+   }
+  ],
+  "runs_matched": 71,
+  "worst_dy": 274.8
  },
  "docxml": "d057d7a0455939cfe1f3ad7f684c37453293746989fb81361c32e938d5eb04de",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge",
+  "66_table_cell_width"
+ ],
+ "name": "323_credit_card_statement",
+ "passed": 36,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

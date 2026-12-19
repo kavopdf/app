@@ -1,37 +1,12 @@
 {
- "name": "04_stamp_180deg_upside_down",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:10:03",
- "passed": 36,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "35_rotation",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 22.2,
-  "worst_dy": 27.0,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 48,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 48,
-    "n_out": 44,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 26.98,
-    "worst_over_tolerance": 8.57
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 22.2,
   "n_out": 44,
   "out_runs": [
    {
@@ -274,9 +249,37 @@
     "size": 8.5,
     "text": "Receipt No."
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 44,
+    "page": 1,
+    "runs": 48,
+    "worst_over_tolerance": 8.57,
+    "worst_pt": 26.98
+   }
+  ],
+  "runs_matched": 48,
+  "worst_dy": 27.0
  },
  "docxml": "0041d5f70f22aec0c621eebfc47af226da8e9315c9f896e847f304d9ce9c28f0",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "35_rotation",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "name": "04_stamp_180deg_upside_down",
+ "passed": 36,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

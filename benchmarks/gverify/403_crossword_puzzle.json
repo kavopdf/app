@@ -1,32 +1,12 @@
 {
- "name": "403_crossword_puzzle",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:00:52",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -0.0,
-  "worst_dy": 46.2,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 27,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 27,
-    "n_out": 21,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 46.24,
-    "worst_over_tolerance": 18.87
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": -0.0,
   "n_out": 21,
   "out_runs": [
    {
@@ -155,9 +135,32 @@
     "size": 5.0,
     "text": "6"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 21,
+    "page": 1,
+    "runs": 27,
+    "worst_over_tolerance": 18.87,
+    "worst_pt": 46.24
+   }
+  ],
+  "runs_matched": 27,
+  "worst_dy": 46.2
  },
  "docxml": "d0a5d5f2e3375ef03ca616bce3b5d1ca5078963226a0a15d6354d6be0a3c62c9",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "403_crossword_puzzle",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

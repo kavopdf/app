@@ -1,32 +1,12 @@
 {
- "name": "annual-review-2col-uneven-columns",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:03:57",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -6.6,
-  "worst_dy": 13.1,
-  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "runs_matched": 44,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 44,
-    "n_out": 41,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 13.14,
-    "worst_over_tolerance": 4.04
-   }
-  ],
+  "med_dx": -0.7,
+  "med_dy": -6.6,
   "n_out": 41,
   "out_runs": [
    {
@@ -269,9 +249,32 @@
     "size": 7.0,
     "text": "Chairman, Kaveri Mills Limited"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 41,
+    "page": 1,
+    "runs": 44,
+    "worst_over_tolerance": 4.04,
+    "worst_pt": 13.14
+   }
+  ],
+  "runs_matched": 44,
+  "worst_dy": 13.1
  },
  "docxml": "8996dea5f8d83d4b0991e6ed8ee4d0662ff812aa36b98f652c4c100d5cf831a4",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "annual-review-2col-uneven-columns",
+ "passed": 41,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

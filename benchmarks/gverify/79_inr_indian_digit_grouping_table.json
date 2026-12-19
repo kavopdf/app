@@ -1,33 +1,12 @@
 {
- "name": "79_inr_indian_digit_grouping_table",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:03:41",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 6.2,
-  "worst_dy": 8.5,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 48,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 48,
-    "n_out": 42,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 8.5,
-    "worst_over_tolerance": 2.89
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": 6.2,
   "n_out": 42,
   "out_runs": [
    {
@@ -270,9 +249,33 @@
     "size": 8.4,
     "text": "\u0000 13,20,632.32"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 42,
+    "page": 1,
+    "runs": 48,
+    "worst_over_tolerance": 2.89,
+    "worst_pt": 8.5
+   }
+  ],
+  "runs_matched": 48,
+  "worst_dy": 8.5
  },
  "docxml": "209dc338616d7d00c088727e0e1894ebcb76ad94231e0cc2432572b4d5469b6f",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "name": "79_inr_indian_digit_grouping_table",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

@@ -1,18 +1,10 @@
 {
- "name": "62_two_col_newsletter_pull_quote",
- "status": "ok",
- "rc": 0,
  "at": "2026-12-18T09:02:53",
- "passed": 42,
- "total": 42,
- "failed": [],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 1.6,
-  "worst_dy": 4.2,
-  "med_dx": -0.1,
   "bad_pages": [],
-  "runs_matched": 36,
-  "pages": [],
+  "med_dx": -0.1,
+  "med_dy": 1.6,
   "n_out": 0,
   "out_runs": [
    {
@@ -27,9 +19,20 @@
     "size": 8.0,
     "text": "Issue 47  \u2022  Free copy"
    }
-  ]
+  ],
+  "pages": [],
+  "runs_matched": 36,
+  "worst_dy": 4.2
  },
  "docxml": "286cc8fd3a6058cf6b0b69c01b4324bf8d1631b292354dd143ba37350e93b4fb",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [],
+ "name": "62_two_col_newsletter_pull_quote",
+ "passed": 42,
+ "rc": 0,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

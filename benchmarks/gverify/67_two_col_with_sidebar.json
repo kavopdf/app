@@ -1,34 +1,12 @@
 {
- "name": "67_two_col_with_sidebar",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:03:09",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "26_text_overlap",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": -4.7,
-  "worst_dy": 24.7,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 47,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 47,
-    "n_out": 30,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 24.71,
-    "worst_over_tolerance": 9.06
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": -4.7,
   "n_out": 30,
   "out_runs": [
    {
@@ -211,9 +189,34 @@
     "size": 8.5,
     "text": "Module 3"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 30,
+    "page": 1,
+    "runs": 47,
+    "worst_over_tolerance": 9.06,
+    "worst_pt": 24.71
+   }
+  ],
+  "runs_matched": 47,
+  "worst_dy": 24.7
  },
  "docxml": "d20c0bfd70e0ebbb61a07b05fd3e9ed241aa8b1559c242793d0ff11c08ea870b",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor"
+ ],
+ "name": "67_two_col_with_sidebar",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

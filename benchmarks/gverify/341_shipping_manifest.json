@@ -1,32 +1,12 @@
 {
- "name": "341_shipping_manifest",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:58:07",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 16.4,
-  "worst_dy": 323.9,
-  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 304,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 304,
-    "n_out": 287,
-    "budget": 16,
-    "every_run_out": false,
-    "worst_pt": 323.86,
-    "worst_over_tolerance": 149.24
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 16.4,
   "n_out": 287,
   "out_runs": [
    {
@@ -269,9 +249,32 @@
     "size": 6.2,
     "text": "9.73"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 16,
+    "every_run_out": false,
+    "n_out": 287,
+    "page": 1,
+    "runs": 304,
+    "worst_over_tolerance": 149.24,
+    "worst_pt": 323.86
+   }
+  ],
+  "runs_matched": 304,
+  "worst_dy": 323.9
  },
  "docxml": "54de640c805482cebac5f90586c6ea6bb0b00d30349ea1dfcbf3ffd5e8951041",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "341_shipping_manifest",
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

@@ -1,20 +1,7 @@
 {
- "name": "324_loan_amortisation_schedule",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:58:24",
- "passed": 43,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
-  "44_header_footer"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 103.6,
-  "worst_dy": 717.6,
-  "med_dx": 0.2,
   "bad_pages": [
    0,
    1,
@@ -24,72 +11,8 @@
    5,
    6
   ],
-  "runs_matched": 1496,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 717.61,
-    "worst_over_tolerance": 301.52
-   },
-   {
-    "page": 2,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 703.02,
-    "worst_over_tolerance": 295.39
-   },
-   {
-    "page": 3,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 703.02,
-    "worst_over_tolerance": 295.39
-   },
-   {
-    "page": 4,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 703.02,
-    "worst_over_tolerance": 295.39
-   },
-   {
-    "page": 5,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 703.02,
-    "worst_over_tolerance": 295.39
-   },
-   {
-    "page": 6,
-    "runs": 249,
-    "n_out": 239,
-    "budget": 13,
-    "every_run_out": false,
-    "worst_pt": 703.02,
-    "worst_over_tolerance": 295.39
-   },
-   {
-    "page": 7,
-    "runs": 2,
-    "n_out": 1,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 10.73,
-    "worst_over_tolerance": 4.09
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 103.6,
   "n_out": 1435,
   "out_runs": [
    {
@@ -332,9 +255,89 @@
     "size": 6.8,
     "text": "38,620.00"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 1,
+    "runs": 249,
+    "worst_over_tolerance": 301.52,
+    "worst_pt": 717.61
+   },
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 2,
+    "runs": 249,
+    "worst_over_tolerance": 295.39,
+    "worst_pt": 703.02
+   },
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 3,
+    "runs": 249,
+    "worst_over_tolerance": 295.39,
+    "worst_pt": 703.02
+   },
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 4,
+    "runs": 249,
+    "worst_over_tolerance": 295.39,
+    "worst_pt": 703.02
+   },
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 5,
+    "runs": 249,
+    "worst_over_tolerance": 295.39,
+    "worst_pt": 703.02
+   },
+   {
+    "budget": 13,
+    "every_run_out": false,
+    "n_out": 239,
+    "page": 6,
+    "runs": 249,
+    "worst_over_tolerance": 295.39,
+    "worst_pt": 703.02
+   },
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 1,
+    "page": 7,
+    "runs": 2,
+    "worst_over_tolerance": 4.09,
+    "worst_pt": 10.73
+   }
+  ],
+  "runs_matched": 1496,
+  "worst_dy": 717.6
  },
  "docxml": "c062fc1190cf5e36b85008f1c9a3fea24c528a5a2cfd24a41ca82e55ff0b3ac2",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "44_header_footer"
+ ],
+ "name": "324_loan_amortisation_schedule",
+ "passed": 43,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 47
 }

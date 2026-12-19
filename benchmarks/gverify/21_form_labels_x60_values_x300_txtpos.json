@@ -1,36 +1,12 @@
 {
- "name": "21_form_labels_x60_values_x300_txtpos",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T08:55:53",
- "passed": 37,
- "total": 42,
- "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 7.3,
-  "worst_dy": 42.9,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 48,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 48,
-    "n_out": 33,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 42.94,
-    "worst_over_tolerance": 15.34
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 7.3,
   "n_out": 33,
   "out_runs": [
    {
@@ -231,9 +207,36 @@
     "size": 9.5,
     "text": ":"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 33,
+    "page": 1,
+    "runs": 48,
+    "worst_over_tolerance": 15.34,
+    "worst_pt": 42.94
+   }
+  ],
+  "runs_matched": 48,
+  "worst_dy": 42.9
  },
  "docxml": "40b52f0e8d0658bbde3f670e59a7191367e47606ae7aaa51a828c5da4a3f17cf",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "21_form_labels_x60_values_x300_txtpos",
+ "passed": 37,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }

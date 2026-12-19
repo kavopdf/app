@@ -1,34 +1,12 @@
 {
- "name": "checkbox-blank-05",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-18T09:04:32",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "47_margins"
- ],
+ "checks": "410325-1797582387",
  "displacement": {
-  "med_dy": 115.0,
-  "worst_dy": 204.9,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 34,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 34,
-    "n_out": 34,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 204.95,
-    "worst_over_tolerance": 78.08
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 115.0,
   "n_out": 34,
   "out_runs": [
    {
@@ -235,9 +213,34 @@
     "size": 15.0,
     "text": "APPLICATION FOR ADMISSION - PART A"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 34,
+    "page": 1,
+    "runs": 34,
+    "worst_over_tolerance": 78.08,
+    "worst_pt": 204.95
+   }
+  ],
+  "runs_matched": 34,
+  "worst_dy": 204.9
  },
  "docxml": "317b73716aacf80f8e044a8660e520f87bbb813e22a6b3466399f0941527d551",
- "engine": "4c4ab5349244b4f2",
- "checks": "410325-1797582387"
+ "engine": "76ea28c21e01ef34",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "47_margins"
+ ],
+ "name": "checkbox-blank-05",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-19T02:17Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "4c4ab5349244b4f2",
+ "status": "ok",
+ "total": 42
 }
