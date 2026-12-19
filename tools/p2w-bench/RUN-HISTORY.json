@@ -1,19 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 3,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "17:59",
-  "started_ts": 1796992180.8044996,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "19:14",
   "started_ts": 1796996640.2595363,
   "ended": "(never)",
@@ -1030,5 +1016,36 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 18.8
+ },
+ {
+  "agents": [
+   {
+    "findings": "FINDINGS/350-question-paper-auto-construct-provenance.md",
+    "id": "7E57YY1MBK8ZESBAWDVYQD87C4",
+    "outcome": "named e46dc8b21 (10 Dec) as the commit that first let the per-page auto construct reach the page; matched the repo's own 14 Dec bisect",
+    "role": "Explore",
+    "task": "bisect the auto-line commit for 350_question_paper"
+   },
+   {
+    "findings": "FINDINGS/350-question-paper-segmentation-map-19DEC-relay.md",
+    "id": "2SGYRX3E2J8MQAYTXNA16FMAC7",
+    "outcome": "the 2.0 pt same-baseline tolerance already passes; the split comes from the 0.62 spanning-slice ordering rule, sameRow's left-hand rejection and prev.hardEnd - and a fold REMOVES line boxes, so it cannot restore the 80.7 pt",
+    "role": "Explore",
+    "task": "where the segmenter decides a same-baseline fragment is a new paragraph"
+   }
+  ],
+  "attempts": 4,
+  "class": "regression:33_sans_nondefault_body",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797672049.5577242,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "14:18",
+  "started_ts": 1797670090.8522434,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 32.6
  }
 ]

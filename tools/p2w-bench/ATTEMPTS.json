@@ -4859,6 +4859,28 @@
   "last_attempt": "2026-12-08T14:40Z",
   "state": "open"
  },
+ "regression:eq-fraction-03": {
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A1 floor-trigger: rewrite decision on 0.069em floor, table shave keeps 1.18em; built+converted, 132 of 244 docx changed; scored 30 of them both legs: 13 better 6 worse (302_radiology 0.00->2.89, 303 0"
+   },
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A2 gate-on-rewrite: ask floor only on pages whose 1.18em charge exceeds the page's own written height (probed all 244 with -Dp2w.debugBudget=1, 606 pages: exactly 4 pages, eq-fraction-03 12551/13277, "
+   },
+   {
+    "at": "2026-12-19 15:28",
+    "outcome": "reverted",
+    "reason": "A3 clamp-at-page-end: the gated floor value replaces googleExtraTwSeen for EVERY page-end arm. 4 docx changed. FAILED: newsletter-3col-header-footer 6.31->90.37 (median 2.88->33.60, max 75.4->160.3) -"
+   }
+  ],
+  "last_attempt": "2026-12-19T09:58Z",
+  "state": "open"
+ },
  "regression:eq-inline-01": {
   "attempts": 5,
   "history": [],
