@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 18:18 → running IST · 32 min**
+**19 Dec 2026 · slot 18:18 → running IST · 1h 04m**
 
 > **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
 | Document-moves this run | **5** — 3 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -69,16 +69,11 @@
 > today that fixes two Google page-count refusals and costs three other documents their pixel score,
 > and a run that read its own byte comparison as evidence about the pod rather than about the pass.
 
-### The run before this one said
-
-
-Accounts share 1% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 9.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 10.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -93,7 +88,7 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 32 min |
+| Slot window | 18:18 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 40 |
 | Longest silence | **17.8 min** — from 18:27:21, after `proved f8e22bf28 is the 3-document regression: parent engine reads 2.3` |

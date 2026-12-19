@@ -1,21 +1,19 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 18:18 → running IST · 32 min**
+**19 Dec 2026 · slot 18:18 → running IST · 1h 04m**
 
 ## Which stage, and the two numbers that decide it
 
-**STAGE B.** Read from the tools at claim time: `gverify.py --report` printed `0 refused (page
-count)` for Google and for LibreOffice, so the order moves to the pending list. `pending.py`
-printed **194** when the run began and prints **194** now - the two rows this run closed are still
-OPEN on their own checks, and what changed is their kind, from `[regression]` to `[open]`.
+**STAGE B.** `gverify.py --report` printed `0 refused (page count)` for Google and for LibreOffice,
+so the order moves to the pending list. `pending.py` printed **194** when the run began and prints
+**194** now - the two rows this run closed are still OPEN on their own checks, and what changed is
+their kind, from `[regression]` to `[open]`.
 
-The Stage A number has a caveat and it is not this run's to hide: the same report prints `page
-count: 0 of 244 record(s) carry both numbers`. The Google store carries no page-count pair on any
-row, so "0 refused" is the status field speaking, not two numbers being compared. The five
-documents whose bytes this run moved were re-measured through Drive and are now the only Google
-rows with a measured page count behind them. `041122` and `Account_Opening_Form_Fillable_filled`
-read **9 for 9** on sha256-verified release assets - the same reading the 17:50 run reached through
-release `p2w-19dec-fixer-3pg`, so Stage A stays cleared on two independent measurements.
+The Stage A number has a caveat that is not this run's to hide, and the report says it itself:
+`google: 0 of 244 row(s) carry a page number at all - the other 244 are NOT page-count clean, they
+are page-count UNMEASURED`. The five documents this run moved were measured through Drive on
+sha256-verified release assets; `041122` and `Account_Opening_Form_Fillable_filled` read **9 for 9**,
+the same reading the 17:50 run reached independently. Stage A stays cleared on two measurements.
 
 ## What was found, and what landed
 
@@ -40,18 +38,42 @@ Google check (45/47 -> 44/47, `59_shape_anchor`) while buying 31.86 `share5`. OW
 a worsening in neither direction, so the trade is **recorded, not taken** -
 `tools/p2w-bench/page-fit-restore-cost.json`, with both numbers and the measurement behind them.
 
-Google, on the gated bytes, published as release `pagefit-gate-19dec` with the asset sha256 equal
-to the local file: 3 / 3 / 2 / 9 / 9 pages against a source of 3 / 3 / 2 / 9 / 9. `gcheck.py` then
-measured 5 of 5 with 0 refused, so the five records are current rather than queued.
-`regress.py --check` **PASS**, `DEBT-SNAPSHOT.json` unmoved at 169.
+**A full rebuild of all 244 through `corpus-convert.py --force` moves exactly 2 documents' bytes**
+against the committed `benchmarks/DOCX-HASHES.json`, and they are the two this change restores.
+Every other document, including the two forms and the recorded trade, rebuilds to its committed
+hash. Google page counts on those two: 3 for 3 and 2 for 2. `gcheck.py` re-measured all five touched
+documents on the final bytes, 0 refused. `regress.py --check` **PASS**, `DEBT-SNAPSHOT.json` unmoved
+at 169.
 
 ## What this run found and did not fix
 
-**The corpus cache key does not cover the post-pass code.** It is `engine + pdf hash + docx size`,
-so a fresh conversion of `041122-Account_Opening_Form` today emits `452aae839a0b...` where the
-committed cache holds `1639bfff7b5a...`, deterministically, twice. The cache carries bytes from an
-older `corpus-convert.py`, and a verdict on them is a verdict on a document the tree no longer
-produces - the same class commit `d25b0dd18` fixed for the engine binary, one level out.
+1. **`corpus-convert.py::convert_one` could not convert anything.** It read `_side`, which is
+   defined only in the corpus path: `NameError: name '_side' is not defined` on every document. Fixed
+   here.
+2. **`_page_fit` is not idempotent.** A second application moves `041122` `1639bfff` -> `657b4879`
+   and the Fillable form `b6848c4a` -> `f1a82acb`; a third is a fixed point. The gate written here
+   copies the file first, so it is safe against it; a caller that applies the pass twice is not.
+3. **No Google record carries a page number**, so the refusal count rests on the status field alone.
+   This run added five measured page counts through `gcheck.py` but they are not written into the
+   records - the store still says 0 of 244.
+
+An earlier draft of this run's finding claimed the corpus cache key was the defect, on a probe
+harness that skipped `ReadingOrder.apply()`. It is corrected in the finding and the correction is
+kept there, because the wrong number was plausible enough to be believed twice.
+
+
+> **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+
+## Clean count
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **49** documents - one class fix finishes each outright |
+| 2 checks from clean | 45 documents |
+| 3 or more | 137 documents |
+
 
 
 > **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
@@ -75,7 +97,7 @@ produces - the same class commit `d25b0dd18` fixed for the engine binary, one le
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 9.6 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
 | Document-moves this run | **5** — 3 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -118,16 +140,11 @@ produces - the same class commit `d25b0dd18` fixed for the engine binary, one le
 > today that fixes two Google page-count refusals and costs three other documents their pixel score,
 > and a run that read its own byte comparison as evidence about the pod rather than about the pass.
 
-### The run before this one said
-
-
-Accounts share 1% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 9.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 10.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -142,7 +159,7 @@ Accounts share 1% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 32 min |
+| Slot window | 18:18 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 40 |
 | Longest silence | **17.8 min** — from 18:27:21, after `proved f8e22bf28 is the 3-document regression: parent engine reads 2.3` |
