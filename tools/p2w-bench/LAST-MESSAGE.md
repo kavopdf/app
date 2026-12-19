@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 14:18 → running IST · 32 min**
+**19 Dec 2026 · slot 14:18 → 14:51 IST · 33 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (24 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -45,7 +45,28 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because every repair this run could measure was refuted by measurement, and the two
+> documents it measured are already at their last attempt.
+>
+> `350_question_paper` renders 80.7 pt short of its source. Three arms were measured on it. Re-emitting
+> the sub-box pitch as `lineRule="exact"` took LibreOffice from 1 sheet to 2 and made the engine merge the
+> label into the question paragraph. Removing the per-page auto construct restored the source pitch to
+> 26.6 pt exactly - and turned the document into a Google page-count refusal at 34/42, against HEAD's
+> 39/42 at one page. Folding the same-baseline fragments into their row was right structurally (70
+> paragraphs to 53, only 6 of 244 documents move) and made the page shorter again, 756.6 to 692.2,
+> because a fold removes line boxes and every renderer bills what remains. So the fractional line is what
+> keeps this document on one Google sheet: the compaction is its price, not its bug, and no arm found so
+> far buys the height back without buying a refusal. The height arm is not found; that is the state.
+>
+> `33_sans_nondefault_body` was measured rather than changed, because it had one attempt left and a
+> change guessed at would have spent it. LibreOffice already matches its source to a point (35 lines
+> both, last baseline 797.3 against 798.5); Google is 40/42 with `59_shape_anchor` reading 19 judged and
+> 1 still in place. The gap is anchoring, not flow, and an anchoring arm needs its own renders.
+>
+> What did move was the instrument, which is where the run's value went: three defects landed, each of
+> which had been telling a run something untrue about its own store - an unbuilt pod reading as a stale
+> corpus, a queue handing out rows whose attempts were spent, and a second copy of the currency rule
+> that was still byte-blind after the first copy was fixed.
 
 ### The run before this one said
 
@@ -54,6 +75,10 @@
 >
 >
 >
+>
+>
+
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -168,12 +193,12 @@ This run took **66 minutes**: clone at 14:14, slot claimed 14:18, report written
 
 | | |
 |:--|:--|
-| Slot window | 14:18 → running · 32 min |
+| Slot window | 14:18 → 14:51 · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 97 |
+| Tool beats | 104 |
 | Longest silence | **4.9 min** — from 14:38:12, after `fixer claimed the slot` |
 | Silences over 2 min | 7 |
-| Time with no tool call | **24 min of 32 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **24 min of 33 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -181,13 +206,13 @@ This run took **66 minutes**: clone at 14:14, slot claimed 14:18, report written
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#######` |
 | build - compiling the engine | **4 min** | `###` |
 | fix - diagnose and change the engine | **8 min** | `######` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **6 min** | `#####` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 19 min, last heartbeat`
 - `relay: took the slot from a dead :50 run (43+ min without a beat); verifying the instrument before taking pend`
