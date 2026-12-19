@@ -182,14 +182,33 @@ construct, and the auto construct carries `w:before-any`. `regress.py --check` p
 five rises are the change and not a stale mark. A construct Google does not honour spreading to five
 pages outranks six documents gaining a check — non-negotiable 4 — and the arm comes out.
 
-### The narrowing this leaves
+### The narrowing that does NOT exist, measured — this corrects the paragraph below it
+
+The obvious next narrowing — "let the corrected charge un-clamp the gap but not decide whether the
+page is rewritten" — **cannot work, and the trace says why.** On `table-with-no-header-row` the flow
+ledger is **16590 twips before the change and 16590 after it**: the correction does not move `flowTw`
+at all, so it never touches `fitPage()`'s gap clamp. What it moves is the **page-fit verdict**:
+
+    before:  FOOTERGAP grow=4264 gave=4264   -> no rewrite; the band's gap is shaved 213 pt
+    after:   FOOTERGAP does not fire         -> AUTOPAGE rewrite; spacing 16310 -> 11078
+
+Every one of the six wins comes through the **auto rewrite**, and the auto rewrite is the thing that
+emits `w:before-any`. The wins and the leak are one mechanism, not two decisions sharing a charge. So
+this family cannot be paid without either (a) making the rewrite stop emitting `w:before-any`, or
+(b) making the auto construct something Google honours — both larger changes than this class, and both
+of which must be measured on the Google leg before they land.
+
+The honest state of this arm: **a proven root cause, a fix that pays 6-8 documents, and a construct
+leak the hard rule refuses.** Do not rebuild the scoped form; it has been measured.
+
+### The narrowing I first wrote down, and why it is wrong
 
 The scope must be tightened one level further: a page may keep the corrected charge only where the
 rewrite it admits **does not** emit `w:before-any` — i.e. the corrected charge may un-clamp the foot
 band's gap (which is what the six wins need) but must not be what decides *whether the page is
 rewritten at all*. The six wins all come from the gap no longer being clamped; the five leaks all come
 from a page being rewritten that was not. Those are two different decisions sharing one charge, and
-separating them is the arm to build.
+separating them is the arm to build. **Measured false — see the section above.**
 
 Also still unmeasured, and it must be measured before anything lands: the Google leg on the new
 engine. 228 of 244 Google rows were current this run and none were re-rendered on it.
