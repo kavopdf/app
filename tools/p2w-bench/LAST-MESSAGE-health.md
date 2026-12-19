@@ -1,45 +1,58 @@
-## Watchdog, 20 Dec — the fixer is moving, the .txt half is not, and it has never been tried
+## Pipeline is moving. No stage stopped, no cron touched.
 
-**Is the pipeline moving?** On the .docx and Google side, yes. On .txt, no. Five rows from health.py:
+## The five stages (health.py)
 
-- measure-google: done, 244 of 244, 1.4 h
-- matrix: done, 244 of 244, 0.2 h, with 233 of those carrying the engine in the tree
-- classify: superseded, 1.2 h
-- fix: moving, 7 attempts in 3 h, 0.2 h
-- txt: stopped, 233 clean and 11 failing, 14.8 h
+| stage | state | progress | age |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 0.6 h |
+| matrix | done | 244 of 244 | 0.6 h |
+| classify | moving | | 4.3 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 233 clean, 11 failing | 0.6 h |
 
-**The trend, 2026-12-19 against 2026-12-18.** .docx open 157 to 161, up 4. .txt failing 11 to 11, no
-change. Google measured 241 to 244, up 3. Google clean 13 to 13, no change. progress.py found today's row
-already present, so it appended nothing, and no past row was edited.
+Matrix carries a caveat from the tool: 233 of 244 LibreOffice results have the engine in the tree; the
+Google store is counted separately and the rest are re-measured by gverify.py --lo-stale. Corpus is 244
+documents. health.py reports no blockers.
 
-**Round.** Round 1 of 3, phase fix, and the open-class count is unchanged from the last pass.
+## The trend (progress.py)
 
-**What changed this run, and what did not.** .txt crossed its 12 h threshold and now reads stopped at 14.8 h,
-the first time it has. That is a threshold and not a new failure: the table is current on the engine in the
-tree — STATE-TXT.json records an engine fingerprint this run checked against regress.engine_fingerprint on
-the tree and found equal — so the .txt numbers are today's, and the age is only the last time anything able
-to move a .txt score was touched.
+Today's row against the previous row:
 
-**The stall decision: .txt has not moved since the first week of December, and the cause is the queue, not a wall.** All 11
-failing documents are in the pending list, but every row describes them by their Google checks; not one row
-names the .txt check that fails. Most of the 11 carry no attempt record at all; eq-inline-01 has spent its
-budget and Prakashan one. The bengali, kannada, malayalam and tamil documents fail the same pair,
-t01\_word\_accuracy and t07\_symbol\_counts. So the class was not parked: parking asserts it is not winnable
-with what the engine can emit, and nothing has been tried, so there is no such proof. What is wrong is the
-ordering — a pending row names only the Google checks, so the fixer works each document for a Google
-construct and its .txt failure is never the thing in hand. The replacement, for the fixer: pending rows must
-name the failing .txt checks beside the Google checks, so the tamil document arrives as that pair and one
-construct in the .txt writer is aimed at all four scripts at once. It is in BLOCKERS.md with what would
-overturn it.
+| measure | then | now |
+|---|---|---|
+| docx open | 157 | 161 |
+| google | 241 | 244 |
+| google clean | 13 | 13 |
+| txt failing | 11 | 11 |
 
-**Nothing was moved on the platform.** I have no cron tool in this run, so a paused or zombie cron cannot be
-moved by automation. That is a missing tool, not a decision. The calls it would have made: cron action list;
-cron action runs for the fixer and for its relay; and pause then resume only if a next_fire_at were
-stale. No cron was touched, so the id table in HEALTH-BRIEF is still correct and nothing was left paused. No
-slot needed releasing — the fixer beat within the last hour and is mid-work, so --release-fixer --force would
-have cut a live claim. --reopen does not apply, because the phase is fix and not done.
+Today's row already existed, so nothing was appended and there was no new row to commit; the tree was
+clean after the run. docx open moved by 4, so this is not the flat-row signal. txt failing has read 11 on
+every committed row since 2026-12-06, and google clean has read 13 on every row since the count first
+reached 13, while the Google store grew by 3 from the previous row: the newly measured documents are all
+failing. Recorded in BLOCKERS.md with the fixer's attempt count beside it.
 
-**One instrument disagreement, recorded not fixed.** classpick.py refuses to open a class because of the
-pending list, and pending.py prints a larger pending count than classpick does. classpick is what decides the
-class, so the two disagreeing is a defect in one of them. I did not re-order pending.py blind, and it is
-written up for the next fixer.
+## The round (round.py --phase)
+
+round.py --phase prints fix. The phase is fix and documents are still failing, so the phase is not done
+and --reopen does not apply.
+
+## Cron
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and
+STEP 4 A/B could not run and did not run: no cron was listed, recreated or resumed, and no id changed.
+The exact calls I would have made are written into BLOCKERS.md. This is a missing tool, not a decision
+waiting on a person.
+
+## The slot (round.py state, no cron needed)
+
+The fixer slot was claimed at 03:02 and the last fixer beat was at 02:45, with no agent listed against
+it - a live run is inside it now. The 02:18 relay run released with --force at 02:19 and the slot was
+re-taken at 03:02, so no dead run is holding it and --release-fixer --force was not run this time.
+
+## What I decided
+
+Nothing was parked and no stage was advanced. The one open question is the ordering defect already in
+BLOCKERS.md: a pending row names only the Google checks a document fails, never the .txt check it fails,
+so .txt work is never the thing in hand. It stays open because no attempt has yet landed on a named .txt
+check. What would overturn it is unchanged: a fixer run that picks one of those documents by name, lands
+an attempt on its .txt check, and the count does not move - then the class is a wall.
