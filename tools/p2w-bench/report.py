@@ -2738,6 +2738,45 @@ def main(argv):
     if nxt:
         L.append("## Next run")
         L.append("")
+        # THE STAGE SENTENCE IN THIS BLOCK IS THE LAST RUN'S, AND IT WAS A STAGE OUT OF DATE.
+        #
+        # Measured 19 Dec 2026, this relay run: HANDOFF.json's block still began "STAGE A. Google
+        # refused 3 of 244, LibreOffice 0 of 244 ... [page-count] is the only legal row. THE THREE:
+        # 041122 ... Fillable ... Prakashan" while `gverify.py --report` read **0 refused on both
+        # gates** and those three records carried `status: ok` with no page numbers at all. A run
+        # reading this block would have spent its slot on page-count rows that no longer exist and
+        # never reached the pending list, which is STAGE B and the actual work. The block is
+        # HANDOFF's prose and is not re-derived here - so print the live stage ABOVE it and say
+        # plainly that what follows is what the last run wrote.
+        try:
+            _now_fp = engine_now()
+            _g_ref = _lo_ref = 0
+            for _dir, _is_g in ((os.path.join(HERE, "..", "..", "benchmarks", "gverify"), True),
+                                (os.path.join(HERE, "..", "..", "benchmarks", "gverify-lo"), False)):
+                if not os.path.isdir(_dir):
+                    continue
+                for _f in os.listdir(_dir):
+                    if not _f.endswith(".json"):
+                        continue
+                    _d = json.load(open(os.path.join(_dir, _f), encoding="utf-8"))
+                    if _d.get("status") != "page_count_refused":
+                        continue
+                    if not _same_engine(_d.get("engine"), _now_fp):
+                        continue
+                    if _is_g:
+                        _g_ref += 1
+                    else:
+                        _lo_ref += 1
+            _stage = "A - refusals first" if (_g_ref or _lo_ref) else (
+                "B - the pending list" if (_pend or 0) else "C - new document fixing")
+            L.append("**Live stage now: %s.** Google refused %d, LibreOffice refused %d of 244,"
+                     " pending %s. Read from the store by this report, not from HANDOFF."
+                     % (_stage, _g_ref, _lo_ref, _pend if _pend else "unread"))
+            L.append("")
+        except Exception:
+            L.append("> The live stage could not be read from the store; the block below is"
+                     " HANDOFF's text, written by the run before this one.")
+            L.append("")
         # THE NEXT-RUN BLOCK PRINTED HANDOFF'S COUNT VERBATIM, SO THE REPORT CARRIED TWO NUMBERS.
         #
         # Measured 07 Dec (report 7): the "Working on" row said "63 still open" - read live from pending.py -
