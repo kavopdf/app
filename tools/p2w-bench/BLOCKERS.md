@@ -7145,3 +7145,44 @@ attempts keep landing and .docx open falls would separate them; nothing in this 
 **What this run decided, on the evidence it has.** No stage is stopped, so STEP 4 C and D had nothing to
 act on and STEP 5 has no stall older than a day to decide. The .txt fingerprint question from the 09:04
 entry stays closed: txt reads moving, not stopped, so `_txt_stamp()` was not touched.
+
+## 2026-12-19 18:05 IST watchdog — nothing stopped, refusals at zero, no cron tool
+
+**No stage is stopped.** `health.py --stalled` printed "nothing is stopped" and exited 0: measure-google
+done at 244 of 244 (4.3 h), matrix done at 244 of 244 with 233 of those on the engine in the tree (4.3 h),
+classify superseded (4.2 h), fix moving with 6 attempt(s) in 3 h at 0.2 h, txt moving at 233 clean and 11
+failing at 8.8 h. Nothing was paused, released, reopened, recreated or parked by this run.
+
+**The trend row already existed for today, so nothing was appended.** `progress.py` printed its own
+warning that today's row is present, and reported 2026-12-18 -> 2026-12-19: .docx open 157 -> 161 (+4),
+.txt failing 11 -> 11 no change, Google measured 241 -> 244 (+3), Google clean 13 -> 13 no change. No past
+row was edited. The fixer's attempt count for the same window is **6 attempt(s) in 3 h**; .txt failing has
+now read 11 on every committed row since 2026-12-08.
+
+**One fact that changed since the 00:02 entry, and it re-opens a row.** That entry said .txt failing
+cannot move "while refusals are above zero, because the ordering rule in OWNERSHIP.md permits no row but
+page-count until then". `stage.py` this run prints 244 measured, 244 scored, **0 refused**, 231 documents
+still failing a check, phase `fix`. The page-count barrier that justified holding every other row is
+gone. The condition named there as the thing that would overturn it has been met, so the next fixer run
+is not confined to page-count and the flat .txt row is no longer explained by the ordering rule.
+
+**No cron tool — a missing tool, not a decision.** `cron` is not in this run's tool list and `tool_search`
+for cron list/pause/resume returns no cron operation. This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at only
+
+No cron was touched, so the id table in HEALTH-BRIEF.md is still correct and nothing was left paused.
+
+**The reopen and release rules did not fire.** `round.py --phase` prints `fix`, so `--reopen` refused in
+its own words ("the phase is fix, not done - there is nothing to reopen"). `ROUND.json` shows the slot
+claimed at 12:30 UTC by commit `44157de91` ("claim: fixer takes the slot"), minutes before this pass read
+it, with `agents` empty — a fresh claim, not a dead run's leftover — so `--release-fixer --force` would
+have cut a live claim and was not run.
+
+**What would overturn this entry.** A full day in which Google measured, .docx open and the refusal count
+are all unchanged with the fixer still landing attempts; then the class in hand is not winnable with what
+the engine can emit and `classpick.py --exhaust` becomes the right call.
