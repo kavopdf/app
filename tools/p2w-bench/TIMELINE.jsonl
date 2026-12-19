@@ -30849,3 +30849,9 @@
 {"t": 1797658969.4669452, "ist": "11:12:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797658973.2960591, "ist": "11:12:53", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797658973.3377674, "ist": "11:12:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797658981.5463963, "ist": "11:13:01", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797658981.5724547, "ist": "11:13:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797658981.5937676, "ist": "11:13:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797658985.3916607, "ist": "11:13:05", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797658998.544222, "ist": "11:13:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: two arms measured in Google (11->11 each), finding written, committing"}
+{"t": 1797659033.3789005, "ist": "11:13:53", "ev": "beat", "d": "attempt.py no longer rewrites the claim; two arms measured, committing"}

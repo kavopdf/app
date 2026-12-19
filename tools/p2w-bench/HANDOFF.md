@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:33` attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
-- `04:51` agent deployed: page-count:041122-Account_Opening_Form / A - are the table columns wide enough to hold the source text at the true 6 pt size
 - `04:51` agent deployed: page-count:041122-Account_Opening_Form / B - what construct emits the duplicated right-margin text column and how many docume
 - `04:51` agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md
 - `04:51` agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:14` agent deployed: page-count / site-map - map the writer's page/segment layout model for a gated page-fit pass - returned 
 - `08:22` agent deployed: page-count / carrier - locate the blank sheet in the .docx bytes and name the arm - found body[402], th
 - `10:30` attempt 206 on 00_page_count -> reverted (0/3 moved)
+- `11:12` attempt 207 on 00_page_count -> reverted
+- `11:13` attempt 208 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 
