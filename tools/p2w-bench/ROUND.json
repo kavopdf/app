@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797666230.2752986
   },
-  "fixer_engine_at_claim": "3db8e64",
-  "fixer_last_beat": 1797664866.725891,
+  "fixer_doing": "page-fit landed (Prakashan 11->10 Google); measuring the 5 changed documents",
+  "fixer_doing_since": 1797667361.0745924,
+  "fixer_engine_at_claim": "f8e22bf28",
+  "fixer_last_beat": 1797667361.0745928,
   "fixer_started": 1797666230.2752986,
   "history": [
     {

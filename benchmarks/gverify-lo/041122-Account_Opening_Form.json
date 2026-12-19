@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-cchbj5r7/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-2d_ldw6n/041122-Account_Opening_Form.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -144,16 +144,16 @@
           {
             "page": 7,
             "runs": 14,
-            "n_out": 14,
+            "n_out": 13,
             "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 103.32,
-            "worst_over_tolerance": 29.52
+            "every_run_out": false,
+            "worst_pt": 105.92,
+            "worst_over_tolerance": 30.26
           },
           {
             "page": 8,
             "runs": 132,
-            "n_out": 124,
+            "n_out": 126,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 359.22,
@@ -169,7 +169,7 @@
             "worst_over_tolerance": 10.69
           }
         ],
-        "n_out": 981,
+        "n_out": 982,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -421,7 +421,7 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 2,
+      "render": 3,
       "ok": false
     },
     "26_text_overlap": {
@@ -662,5 +662,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-cchbj5r7/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-2d_ldw6n/041122-Account_Opening_Form.pdf"
 }

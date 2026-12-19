@@ -1,7 +1,7 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-b_8knyya/Account_Opening_Form_Fillable_filled.pdf",
-  "passed": 28,
+  "render": "/scratch/tmp/lo-one-xrlp1by0/Account_Opening_Form_Fillable_filled.pdf",
+  "passed": 27,
   "total": 47,
   "failed": [
     "04_chars_missing",
@@ -10,6 +10,7 @@
     "17_matched_runs",
     "18_displacement",
     "23_line_pitch",
+    "25_invisible_text",
     "34a_span_size_match",
     "37_super_subscript",
     "42_justification_edges",
@@ -145,16 +146,16 @@
           {
             "page": 7,
             "runs": 14,
-            "n_out": 14,
+            "n_out": 13,
             "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 103.32,
-            "worst_over_tolerance": 29.52
+            "every_run_out": false,
+            "worst_pt": 105.92,
+            "worst_over_tolerance": 30.26
           },
           {
             "page": 8,
             "runs": 132,
-            "n_out": 124,
+            "n_out": 126,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 359.22,
@@ -170,7 +171,7 @@
             "worst_over_tolerance": 10.69
           }
         ],
-        "n_out": 987,
+        "n_out": 988,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -422,8 +423,8 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 1,
+      "ok": false
     },
     "26_text_overlap": {
       "source": 524,
@@ -663,5 +664,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-b_8knyya/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-xrlp1by0/Account_Opening_Form_Fillable_filled.pdf"
 }

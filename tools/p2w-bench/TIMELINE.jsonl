@@ -30953,3 +30953,34 @@
 {"t": 1797661857.2396214, "ist": "12:00:57", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
 {"t": 1797661867.3498957, "ist": "12:01:07", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1797664866.7257936, "ist": "12:51:06", "ev": "beat", "d": "writing the report"}
+{"t": 1797666215.5708683, "ist": "13:13:35", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: relay: cloned, checking the slot"}
+{"t": 1797666232.2391515, "ist": "13:13:52", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797666232.2574902, "ist": "13:13:52", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 53 min, last heartbeat"}
+{"t": 1797666232.2821324, "ist": "13:13:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797666232.3027945, "ist": "13:13:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797666237.1211395, "ist": "13:13:57", "ev": "beat", "d": "relay: claimed the slot, reading live numbers"}
+{"t": 1797666244.503865, "ist": "13:14:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797666248.4530437, "ist": "13:14:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797666252.2773607, "ist": "13:14:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797666330.010605, "ist": "13:15:30", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797666349.2062726, "ist": "13:15:49", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797666359.3401103, "ist": "13:15:59", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797666369.1652422, "ist": "13:16:09", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797666379.5458705, "ist": "13:16:19", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1797666389.9197514, "ist": "13:16:29", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1797666399.7878761, "ist": "13:16:39", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1797666408.6182706, "ist": "13:16:48", "ev": "beat", "d": "corpus-slice: 10 of 163 converted"}
+{"t": 1797666409.6105154, "ist": "13:16:49", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797666410.7552724, "ist": "13:16:50", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1797666418.8623497, "ist": "13:16:58", "ev": "beat", "d": "corpus-slice: 20 of 163 converted"}
+{"t": 1797666420.9638891, "ist": "13:17:00", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1797666926.7189622, "ist": "13:25:26", "ev": "beat", "d": "page-fit: exact-line clamp measured - Prakashan Google 11->10, LO 10; checking corpus blast radius"}
+{"t": 1797666973.7142763, "ist": "13:26:13", "ev": "beat", "d": "corpus-slice: 10 of 69 converted"}
+{"t": 1797666983.6783824, "ist": "13:26:23", "ev": "beat", "d": "corpus-slice: 20 of 69 converted"}
+{"t": 1797666986.1998978, "ist": "13:26:26", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
+{"t": 1797666993.5546148, "ist": "13:26:33", "ev": "beat", "d": "corpus-slice: 30 of 69 converted"}
+{"t": 1797667003.58562, "ist": "13:26:43", "ev": "beat", "d": "corpus-slice: 40 of 69 converted"}
+{"t": 1797667013.5849283, "ist": "13:26:53", "ev": "beat", "d": "corpus-slice: 50 of 69 converted"}
+{"t": 1797667019.141205, "ist": "13:26:59", "ev": "beat", "d": "corpus-slice: 60 of 69 converted"}
+{"t": 1797667024.52717, "ist": "13:27:04", "ev": "beat", "d": "corpus-slice: 69 of 69 converted"}
+{"t": 1797667361.0744827, "ist": "13:32:41", "ev": "beat", "d": "page-fit landed (Prakashan 11->10 Google); measuring the 5 changed documents"}
