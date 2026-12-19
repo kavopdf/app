@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 210,
+  "attempts": 211,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-19 03:21",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "arm: every w:sz 2 -> 12 (emit 6pt on 041122). Built and measured: Google 12 -> 15 pages. REFUTED - enlarging the size makes the refusal worse, so no arm that doses the declared size can clear it. The ",
-    "total": null
-   },
    {
     "at": "2026-12-19 03:21",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "ARM: the page-7 table's overflowing third column given the width the page draws - grid 363/10636/456 -> 363/9162/1936 (col3 22.8 -> 96.8 pt, the difference taken out of col2). Measured in Google: 11 p",
     "total": null
+   },
+   {
+    "at": "2026-12-19 11:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM: the col3 grid fix plus 160 tw off each of the 15 short rows. Measured in Google: 11 pages. Page 7 ends at 815.5 pt of an 820 pt body with the Verification row on it, so 4.5 pt remain and the 41.3",
+    "total": null
    }
   ],
   "last": "2026-12-17 20:50",
@@ -414,12 +414,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ARM: the page-7 table's overflowing third column given the width the page draws - grid 363/10636/456 -> 363/9162/1936 (col3 22.8 -> 96.8 pt, the difference taken out of col2). Measured in Google: 11 pages, but page 7's last rule moves 684.5 -> 602.5 pt and the four tall rows go 52/73/58/57 -> 49/48/42/42: the section loses 82 pt and the 226.5 pt Verification row now fits page 7. THE MECHANISM IS PROVED; what is left is one 41.35 pt row carrying the page number.",
+  "reason": "ARM: the col3 grid fix plus 160 tw off each of the 15 short rows. Measured in Google: 11 pages. Page 7 ends at 815.5 pt of an 820 pt body with the Verification row on it, so 4.5 pt remain and the 41.35 pt page-number row does not fit; the second 60 tw of shave moved nothing because those rows are content-bound at 13 pt by column 2's 10 pt text at 12 pt pitch.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -583,7 +584,8 @@
    "ARM: every text-bearing run with no w:sz given sz=2 (23 runs incl. the 3,159-char Verification run in row 22), built on the postpass build, measured in Google: 11 pages before and after; page 7 ink 684.6 -> 836.4, page 8 ink 433.9 -> 482.3. REFUTES the 19 Dec hypothesis that the unsized run's 12.2pt box is the 155.75pt growth. Content hash 220d91a5.",
    "ARM: shave the declaration - row 44 w:trHeight 4630->3000 and row 45 827->400, 103.35pt out of segment 7's 845.05pt of declared rows on an 820pt body. Measured in Google: 11 pages, unchanged. Third independent proof that a row above its content is laid at its content, so no w:trHeight shave moves a page. Content hash b16b2a07.",
    "ARM: the Annexure table's grid scaled from its emitted 550pt to the 375pt band the page drew (gridCol+tcW+tblW x 0.682 on tbl19 only). Measured in Google: 11 pages, unchanged. So the table's over-width is real (60_text_column_right_edge 9, 62_table_columns 23/14) but narrowing it alone does not move a page - the column COUNT and the cell the text lands in are the defect, not the band's total width.",
-   "ARM: the page-7 table's overflowing third column given the width the page draws - grid 363/10636/456 -> 363/9162/1936 (col3 22.8 -> 96.8 pt, the difference taken out of col2). Measured in Google: 11 pages, but page 7's last rule moves 684.5 -> 602.5 pt and the four tall rows go 52/73/58/57 -> 49/48/42/42: the section loses 82 pt and the 226.5 pt Verification row now fits page 7. THE MECHANISM IS PROVED; what is left is one 41.35 pt row carrying the page number."
+   "ARM: the page-7 table's overflowing third column given the width the page draws - grid 363/10636/456 -> 363/9162/1936 (col3 22.8 -> 96.8 pt, the difference taken out of col2). Measured in Google: 11 pages, but page 7's last rule moves 684.5 -> 602.5 pt and the four tall rows go 52/73/58/57 -> 49/48/42/42: the section loses 82 pt and the 226.5 pt Verification row now fits page 7. THE MECHANISM IS PROVED; what is left is one 41.35 pt row carrying the page number.",
+   "ARM: the col3 grid fix plus 160 tw off each of the 15 short rows. Measured in Google: 11 pages. Page 7 ends at 815.5 pt of an 820 pt body with the Verification row on it, so 4.5 pt remain and the 41.35 pt page-number row does not fit; the second 60 tw of shave moved nothing because those rows are content-bound at 13 pt by column 2's 10 pt text at 12 pt pitch."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

@@ -386,10 +386,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "18:23",
-   "text": "agent deployed: 00_page_count / A - every page-count arm already tried, per document, with its measured before/after"
-  },
-  {
    "at": "18:30",
    "text": "agent deployed: 00_page_count / B - the exact list, class split and gcheck command for the 24 documents the merge to"
   },
@@ -624,6 +620,10 @@
   {
    "at": "11:18",
    "text": "agent deployed: explore / Explore - sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 0"
+  },
+  {
+   "at": "11:32",
+   "text": "attempt 210 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
