@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 06:58 → running IST · 28 min**
+**19 Dec 2026 · slot 06:58 → running IST · 30 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 16.1 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,11 +42,16 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 07:00 | **lead** | 1/None | LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the |
+| 07:01 | **lead** | 1/None | Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on |
 | 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -67,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 28 min |
+| Slot window | 06:58 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
+| Tool beats | 48 |
 | Longest silence | **18.1 min** — from 07:04:33, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 24 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **20 min of 24 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,10 +85,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **4 min** | `####` |
-| fix - diagnose and change the engine | **18 min** | `##############` |
-| record - attempt, handoff, class rows | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **2 min** | `###` |
+| fix - diagnose and change the engine | **18 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

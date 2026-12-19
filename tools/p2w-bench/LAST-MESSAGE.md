@@ -1,17 +1,119 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 06:58 → running IST · 28 min**
+**19 Dec 2026 · slot 06:58 → running IST · 30 min**
 
+**Stage A.** `gverify.py --report` at the end of this run:
 
-## Clean count
+    244 verified | 13 pass every check offered | 228 fail at least one | 3 refused (page count)
+    current against the engine in the tree (4c4ab5349244b4f2): google 244 of 244, libreoffice 244 of 244
+    refused (page count), both gates: google 3 of 244, libreoffice 0 of 244
+
+| | Google (primary) | LibreOffice (secondary) |
+|:--|--:|--:|
+| **Clean — pass every check offered** | **13 of 244** | **68 of the 241 documents paired with Google** |
+| Refused — page count differs from the source | **3 of 244** | **0 of 244** |
+| Current on the engine in the tree | 244 of 244 | 244 of 244 |
+
+The three Google refusals are the same three as at claim: `041122-Account_Opening_Form` (renders 12,
+source 9), `Account_Opening_Form_Fillable_filled` (12 / 9), `Prakashan_Print_Fidelity_Handbook`
+(11 / 10). **No refusal was cleared and no document became clean.** Pending is 201 rows, untouched —
+Stage A forbids taking one.
+
+## What landed
+
+One commit, `a3e96fe1a`, on `main`:
+
+**`19DEC-pagefit.py` was shaving two clean, non-refused documents.** `page_fit` splits the body at
+explicit `w:br type="page"` breaks, so a segment is a page. On a document with **no** page break the
+whole flow is one segment and the fit shaved a two-page document against one page's budget:
+
+    59_landscape_mixed_portrait              1 segment, model 27624 tw of a 16398 tw sheet  ->  840 tw shaved
+    landscape-page-inside-portrait-document  1 segment, model 43178 tw                      -> 3757 tw shaved
+
+Neither document is refused, which is the tell. The budget was also read once for the whole document,
+so a landscape section was measured against a portrait height. Fixed: budget per section from that
+section's own `w:pgSz`, a segment takes the tightest sheet it touches, and the fit **refuses when the
+document has no explicit page break** because then the pages are implicit and the model has no
+boundaries. Measured after the fix over all 244 documents: `page_fit` fires on **2** (the two Account
+Opening Forms, 2641 and 2651 tw), `margin_drop` fires on the same **2**, and both clean documents now
+shave 0.
+
+That commit also carries the three docx-level arm tools this run measured with
+(`19DEC-variant.py`, `19DEC-breakrpr.py`, `19DEC-brkbefore.py`) and the write-up
+`FINDINGS/19DEC-SEVEN-ARMS-THREE-REFUTATIONS-AND-THE-IMPLICIT-PAGE-DEFECT-19DEC-fixer.md`.
+
+**No engine patch is in hand.** The one narrow recipe that exists now (margin-drop + page-fit, 2
+documents, both already refused) was measured but not written into `DocxWriter`: it buys one page on
+each form and does not reach the source's 9, and this run could not have verified a Java
+implementation against the full-corpus score inside its own measurements.
+
+## The dose table, measured in Google this run
+
+Every Google number is Google's own export of bytes built in this sandbox — platform `upload` →
+convert to a Google Doc → export PDF → PyMuPDF page count, one Drive document per arm, each deleted by
+the tool's own `finally`. Every LibreOffice number is this pod's `soffice` on the same bytes.
+**15 Google renders of 15 distinct arms.**
+
+| arm | 041122 | Fillable twin | LibreOffice |
+|:--|--:|--:|--:|
+| HEAD — control (reproduces the store's 12) | 12 | 12 | 9 |
+| margin-drop + page-fit | 11 | 11 | 9 |
+| margin-drop + row-diffusion + page-fit | 10 | 10 | 9 |
+| break-run rPr only (224 runs) | 11 | — | 9 |
+| rPr + margin-drop + row-diffusion + page-fit | 10 | — | 9 |
+| rPr + that + `pageBreakBefore` fold | 10 | — | 9 |
+| rPr + `pageBreakBefore` fold | 11 | — | 9 |
+| the above at budget 16278 (−6 pt safety) | 10 | — | 9 |
+| the above + fold including the table case | 10 | — | 9 |
+
+Source is 9. **No arm reaches it.** Five different arms stop at 10, which is what says the last sheet
+is not the construct any of them touches.
+
+## What the row learned — three refutations, all measured
+
+1. **The surplus blank sheet is not the break paragraph.** Folding every pure-break paragraph into
+   `pageBreakBefore` (8 folds, 0 break paragraphs left) leaves p8 blank at 11.2 pt and moves the
+   Instruction table to p9: 10 pages either way. A fold that removes the break paragraph cannot
+   remove the blank sheet.
+2. **A safety margin buys nothing.** Fitting to 16278 tw shaves 33.5 pt more than 16398 and moves
+   page 7 from 837.4 to 833.7 pt — 3.7 pt for 33.5 pt. Under `hRule="atLeast"` a row is laid at
+   `max(declaration, content)`, so every arm aimed at `w:trHeight` is aiming at the half of the row
+   that is not laying it. The cell's `w:before` (89,222 tw across the form's 681 cell paragraphs) is
+   the lever.
+3. **The break-run rPr charge is real and is the construct `7b38fcc0f` was reverted for.** 12 → 11 in
+   Google, LibreOffice unchanged at 9 — not inert, contrary to attempt 199, because this arm touches
+   **224 runs**, not the 8 break runs: every anchor-carrier paragraph has the same shape. Blast radius
+   **234 of 244**, and it was reverted for costing 8 documents a check. One page on a still-refused
+   document does not pay for that.
+
+## Attempts
 
 | | |
-|---|---:|
-| **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **49** documents - one class fix finishes each outright |
-| 2 checks from clean | 44 documents |
-| 3 or more | 135 documents |
+|:--|:--|
+| Attempts recorded on `00_page_count` | 1 (attempt **202**, outcome `reverted`, 0 of 244 moved) |
+| Google renders taken | 15, over 15 distinct arms |
+| LibreOffice renders taken | 9 |
+| Rows closed | 0 |
+| Refusals cleared | 0 |
+| Documents made clean | 0 |
+
+## What remains, in order
+
+1. **Write margin-drop + page-fit into `DocxWriter`.** It is now a 2-document change — measured, not
+   argued — and it takes both Account Opening Forms from 12 to 11 in Google with LibreOffice at 9.
+   It is the first arm of the recipe and the only one with a small enough blast radius to re-measure.
+2. **The last sheet on both forms needs the cell-side shave.** `w:trHeight` moves the page by a tenth
+   of what it moves the declaration; the cell's `w:before`+`w:line` is what lays those rows. The
+   deficit is about 8 pt on a 24-row table.
+3. **Do not spend another arm on the break paragraph, and do not reach for row-diffusion** (136
+   documents) or the rPr charge (234 documents) to buy one page on two documents.
+4. `Prakashan_Print_Fidelity_Handbook` was not worked this run. Its surplus is `SECTION 06`'s
+   multiscript table, per the 18 Dec finding, and `page_fit` shaves 0 tw on it.
+
+## Run
+
+Claimed 06:58 IST, released about 32 minutes later. No minute count and no deadline; the run ended
+where the measurements did.
 
 ## Progress
 
@@ -23,7 +125,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 16.1 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,11 +141,16 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 07:00 | **lead** | 1/None | LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the |
+| 07:01 | **lead** | 1/None | Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on |
 | 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -64,12 +171,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 28 min |
+| Slot window | 06:58 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
+| Tool beats | 48 |
 | Longest silence | **18.1 min** — from 07:04:33, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 24 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **20 min of 24 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -77,10 +184,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **4 min** | `####` |
-| fix - diagnose and change the engine | **18 min** | `##############` |
-| record - attempt, handoff, class rows | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **2 min** | `###` |
+| fix - diagnose and change the engine | **18 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
