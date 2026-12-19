@@ -32049,3 +32049,4 @@
 {"t": 1797702713.3925006, "ist": "23:21:53", "ev": "beat", "d": "corpus-slice: 30 of 46 converted"}
 {"t": 1797702720.5286555, "ist": "23:22:00", "ev": "beat", "d": "corpus-slice: 40 of 46 converted"}
 {"t": 1797702727.6148565, "ist": "23:22:07", "ev": "beat", "d": "corpus-slice: 46 of 46 converted"}
+{"t": 1797703392.1693628, "ist": "23:33:12", "ev": "beat", "d": "growth fix measured: 11 better 2 worse -> reverted per no-regression rule; restoring corpus"}
