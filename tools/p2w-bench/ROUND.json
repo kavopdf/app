@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797708830.3890736
   },
-  "fixer_doing": "claimed, building engine",
-  "fixer_doing_since": 1797708879.134007,
+  "fixer_doing": "18_displacement: topMargin probe moved 362 from n_out 254 to 4; now pinning the spacer charge",
+  "fixer_doing_since": 1797709505.4085402,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797708879.1340072,
+  "fixer_last_beat": 1797709505.4085407,
   "fixer_started": 1797708830.3890736,
   "history": [
     {
