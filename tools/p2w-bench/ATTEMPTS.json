@@ -4673,6 +4673,38 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:06_rect_paid_stamp_red_transparent": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 02:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count p",
+    "total": 42
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass",
+  "reasons": [
+   "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "regression:07_stamp_over_table": {
   "attempts": 1,
   "history": [],

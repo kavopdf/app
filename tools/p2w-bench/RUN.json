@@ -3,8 +3,8 @@
   "regrgeneral-purpose-01",
   "regrgeneral-purpose-02"
  ],
- "attempts": 2,
- "class": "regression:mutual-fund-statement",
+ "attempts": 3,
+ "class": "regression:payslip-label-left-amount-right",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
