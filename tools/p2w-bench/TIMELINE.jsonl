@@ -2017,3 +2017,4 @@
 {"t": 1797710289.0278258, "ist": "01:28:09", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
 {"t": 1797710298.8283734, "ist": "01:28:18", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
 {"t": 1797710308.5047247, "ist": "01:28:28", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1797710318.256616, "ist": "01:28:38", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
