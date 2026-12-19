@@ -167,3 +167,28 @@ This is the arm: **the column widths of a ruled form table.** The evidence is in
 in the 42 checks (`62_table_columns` source 23 / render 14, `66_table_cell_width` source 9 / render 3)
 and now in the grid itself. It is bigger than a shave and it is the only remaining thing that changes
 what Google lays rather than what it is asked to lay.
+
+### 7c. The recipe, so the grid measurement costs two minutes and not a run
+
+    import pymupdf
+    d = pymupdf.open(corpus_pdf); p = d[page_index]
+    ys, xs = set(), set()
+    for dr in p.get_drawings():
+        for it in dr["items"]:
+            if it[0] == "l":                       # a drawn line
+                a, b = it[1], it[2]
+                if abs(a.y - b.y) < 0.6 and abs(a.x - b.x) > 50: ys.add(round(a.y, 1))   # row rule
+                if abs(a.x - b.x) < 0.6 and abs(a.y - b.y) > 20: xs.add(round(a.x, 1))   # column rule
+            elif it[0] == "re":                    # a thin filled rectangle is a rule too
+                r = it[1]
+                if r.height < 1.5 and r.width  > 50: ys.add(round(r.y0, 1))
+                if r.width  < 1.5 and r.height > 20: xs.add(round(r.x0, 1))
+    # gaps between consecutive ys are the page's row heights; gaps between consecutive xs are its columns
+
+**And a warning for whoever tries to automate it: an edge count is not a column count.** A run built
+that tool this run and abandoned it, because the same band also holds the edges of text boxes, filled
+bands and every form box: `041122` page 7 draws 5 column rules for the Annexure table, and a naive
+count of every vertical edge inside that table's x-band reads **15**, and inside the whole page's
+band reads **170**. Any rule of the form "the page draws N vertical edges, so the table has N
+columns" is wrong on this document by an order of magnitude. The columns have to be attributed to
+the table by the row rules that cross them, not by their x alone.
