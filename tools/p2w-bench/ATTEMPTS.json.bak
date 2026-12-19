@@ -2170,6 +2170,28 @@
   "state": "skipped",
   "why": "reached 10 attempts without closing"
  },
+ "defect-group-big:table": {
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-20 03:11",
+    "outcome": "reverted",
+    "reason": "eight arms on live Google Docs renders of table-with-no-header-row (control reproduced the store exactly: 46/47, 18_displacement, med_dy 11.1, worst 371.7, n_out 196). Row pitch measured from the expo"
+   },
+   {
+    "at": "2026-12-20 03:14",
+    "outcome": "reverted",
+    "reason": "ninth arm: w:pBdr bottom on all 208 cell paragraphs with tblBorders nil reaches the source's 18.40 pt row pitch in Google (med_dy 11.1->3.9) and proves the 0.75 pt charge is specifically w:tblBorders "
+   },
+   {
+    "at": "2026-12-20 03:20",
+    "outcome": "reverted",
+    "reason": "third arm, and the first that moves the document: the spacer paragraph before the table. Engine writes w:before=172 w:line=75 exact; LO lays 12.35 pt, Google lays the paragraph mark's line box and the"
+   }
+  ],
+  "last_attempt": "2026-12-19T21:50Z",
+  "state": "open"
+ },
  "defect-group-closed:ocr": {
   "attempts": 1,
   "history": [],
@@ -4672,6 +4694,38 @@
   "last_attempt": "2026-12-07T07:02Z",
   "state": "skipped",
   "why": "reached 3 attempts without closing"
+ },
+ "regression:06_rect_paid_stamp_red_transparent": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 02:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count p",
+    "total": 42
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass",
+  "reasons": [
+   "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "regression:07_stamp_over_table": {
   "attempts": 1,

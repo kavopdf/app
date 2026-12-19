@@ -32361,3 +32361,8 @@
 {"t": 1797721519.0395913, "ist": "04:35:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797721523.0914822, "ist": "04:35:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797721527.1723647, "ist": "04:35:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721537.6812162, "ist": "04:35:37", "ev": "attempt", "d": "regression:mutual-fund-statement -> lead"}
+{"t": 1797721537.7013586, "ist": "04:35:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797721537.7211561, "ist": "04:35:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721541.7373533, "ist": "04:35:41", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797721550.6557145, "ist": "04:35:50", "ev": "beat", "d": "pending.py: reading the pending gate"}

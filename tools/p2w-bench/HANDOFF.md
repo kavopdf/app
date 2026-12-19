@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:33` attempt 4 on regression:350_question_paper -> reverted (0/42 moved)
 - `14:47` attempt 5 on regression:350_question_paper -> reverted
 - `14:50` attempt 5 on regression:33_sans_nondefault_body -> lead (0/42 moved)
 - `15:37` 19dec fixer: Google page count measured live for the three documents the 15:13 relay called refused - 9/9, 9/9, 10/10, so Stage A is genuinely empty. Store page counts are still absent for 244 of 244; gpage.py can fill them.
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:45` attempt 1 on regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved)
 - `03:18` agent deployed: 18_displacement / A - decompose the residual after the table row pitch is corrected, from the committe
 - `03:18` agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers
+- `04:35` attempt 3 on regression:mutual-fund-statement -> lead
 
 ## Where the rest of the state lives
 

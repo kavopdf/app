@@ -382,10 +382,6 @@
  "next_class": "eq-fraction-03",
  "notes": [
   {
-   "at": "04:33",
-   "text": "attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)"
-  },
-  {
    "at": "04:51",
    "text": "agent deployed: page-count:041122-Account_Opening_Form / A - are the table columns wide enough to hold the source text at the true 6 pt size"
   },
@@ -620,6 +616,10 @@
   {
    "at": "03:18",
    "text": "agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers"
+  },
+  {
+   "at": "04:35",
+   "text": "attempt 3 on regression:mutual-fund-statement -> lead"
   }
  ],
  "plan": "",
