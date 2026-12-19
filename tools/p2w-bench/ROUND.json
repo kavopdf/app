@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797690950.0858996
   },
+  "fixer_doing": "stage A closed on evidence: 244/244 google page-counted, 0 refused both renderers; committing",
+  "fixer_doing_since": 1797691735.3480449,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797688511.2005918,
+  "fixer_last_beat": 1797691735.348045,
   "fixer_started": 1797690950.0858996,
   "history": [
     {

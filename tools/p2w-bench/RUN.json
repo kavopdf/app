@@ -1,30 +1,13 @@
 {
- "agents": [
-  "cach-01",
-  "fres-01"
- ],
- "attempts": 4,
- "class": "regression:gst-invoice-multipage-item-table",
- "counted": [
-  [
-   "open:very-long-single-column-table",
-   3
-  ],
-  [
-   "open:table-across-page-break-repeated-header",
-   1
-  ],
-  [
-   "open:one-page-rotated-180-degrees",
-   1
-  ]
- ],
- "docs_improved": 5,
- "ended": "19:26",
- "ended_ts": 1797688592.5535154,
- "kept": 3,
- "needs_human": 0,
+ "started_ts": 1797690950.0858996,
+ "started": "20:05",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:18",
- "started_ts": 1797684485.238722
+ "needs_human": 0
 }
