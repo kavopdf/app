@@ -1,4 +1,3 @@
-| 16 Dec 18:00 | fixer | slot claimed - fixer running |
 | 16 Dec 18:40 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 16 Dec 18:40 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 16 Dec 18:56 | fixer | attempt 00_page_count -> lead (0/244 moved) |
@@ -198,3 +197,4 @@
 | 19 Dec 14:47 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
 | 19 Dec 14:50 | fixer | attempt regression:33_sans_nondefault_body -> lead (0/42 moved) |
 | 19 Dec 15:01 | fixer | slot claimed - fixer running |
+| 19 Dec 16:20 | fixer | slot claimed - fixer running |
