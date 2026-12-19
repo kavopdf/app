@@ -78,15 +78,21 @@ def _names():
 
 
 def _checks_now():
-    """A fingerprint of the check code that produced a verdict: the file's size and mtime.
+    """A fingerprint of the check code that produced a verdict: a hash of the file's BYTES.
 
-    Size and mtime rather than a git hash, because a sandbox clone is shallow and a hash would be a
-    lookup that can fail; a rewrite always changes one of the two. Not a version number - a fingerprint
-    is all a staleness test needs.
+    It used to be size and mtime, on the argument that "a rewrite always changes one of the two".
+    That is true of a rewrite and false of a clone: `git checkout` and `git clone` write the file
+    with a fresh mtime and the same bytes, so every verdict in the store was stamped against a
+    fingerprint that the next clone could not reproduce. Measured 19 Dec on this clone: 244 of 244
+    records read as "measured against an older check" while not one line of verify_google.py had
+    changed - the staleness test was measuring the checkout, not the check.
+
+    A content hash is stable across clones and moves on exactly the edit that matters. It is read
+    from the file, not from git, so a shallow clone cannot fail the lookup.
     """
     try:
-        st = os.stat(os.path.join(HERE, "verify_google.py"))
-        return "%d-%d" % (st.st_size, int(st.st_mtime))
+        with open(os.path.join(HERE, "verify_google.py"), "rb") as f:
+            return "sha1:" + hashlib.sha1(f.read()).hexdigest()[:16]
     except Exception:
         return "unknown"
 
@@ -111,7 +117,18 @@ def stale_by_check():
                 d = json.load(open(os.path.join(RES, f), encoding="utf-8"))
             except Exception:
                 continue
-            got = d.get("checks")
+            # THE STAMP LIVES UNDER ITS OWN KEY. `checks` is the dict of per-check results on a
+            # record that carries them, and it was ALSO the fingerprint on a record that did not -
+            # one key, two meanings, so every reader that treats `checks` as a dict is blind on
+            # exactly the records that have the most evidence (measured 19 Dec: 0 of 244 google
+            # records carried a per-check `18_displacement` detail, so the displacement data the
+            # next arm was told to fit against did not exist). The fingerprint now has its own
+            # key; a legacy record that carries the old string under `checks` is still read, so
+            # no past verdict changes state.
+            got = d.get("checks_stamp")
+            if not got:
+                legacy = d.get("checks")
+                got = legacy if isinstance(legacy, str) else None
             if not got:
                 unstamped.append(f[:-5])
             elif got != cur:
@@ -926,8 +943,14 @@ def _write(name, rec):
         # check was fixed at 01:41 (79ef7075), and the 43 verdicts written at 20:17 the night before kept
         # the same engine stamp and carried no `at` at all - so the report printed "43" for a check that
         # now fails 0 of 43. A verdict is current only if it is newer than BOTH the engine and the check.
-        if isinstance(rec, dict) and not rec.get("checks"):
-            rec["checks"] = _checks_now()
+        # AND IT IS WRITTEN EVEN WHEN THE RECORD CARRIES ITS RESULTS. The old condition was
+        # `not rec.get("checks")`, so a record with a per-check dict was never stamped at all and
+        # read as stale for ever; a record without one had the fingerprint written into the key
+        # the results belong in. Two keys, one meaning each.
+    # AND IT IS OUTSIDE THE ENGINE BRANCH. Nested inside it, a record that already carried an
+    # `engine` - every record re-written by a later path - could never be stamped at all.
+    if isinstance(rec, dict) and not rec.get("checks_stamp"):
+        rec["checks_stamp"] = _checks_now()
     os.makedirs(RES, exist_ok=True)
     with open(os.path.join(RES, name + ".json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1)

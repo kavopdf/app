@@ -31830,3 +31830,4 @@
 {"t": 1797694383.4497197, "ist": "21:03:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797694407.5942986, "ist": "21:03:27", "ev": "beat", "d": "stage B row 1: reading instruments for the writer bisect"}
 {"t": 1797694635.6779428, "ist": "21:07:15", "ev": "beat", "d": "stage B row 1: clean-build engine bisect"}
+{"t": 1797695377.0329058, "ist": "21:19:37", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -5041,7 +5041,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:gst-invoice-multipage-item-table": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -5072,10 +5072,15 @@
     "at": "2026-12-19 20:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 21:19",
+    "outcome": "reverted",
+    "reason": "Engine bisect, clean build per step (stale classes in out/ had made every step read 10.44): 15 Nov 10.44, i=101 0.43, i=102 0.84, i=103 7.34, i=104 28.55. Attribution by flag: autoScope=single 28.55, "
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-19T14:54Z",
+  "last_attempt": "2026-12-19T15:49Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "reverted"
