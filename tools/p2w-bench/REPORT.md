@@ -50,6 +50,50 @@
 
 ## Why nothing moved, in this run's own words
 
+> No refusal cleared. The reason is now decomposed to a tenth of a point, and it is not what I first
+> thought.
+>
+> Segment 7 of `041122-Account_Opening_Form` is the whole refusal. In Google it needs **1,048.6 pt**
+> on a sheet of 820: page 7 carries 616 pt and page 8 carries 432.6. Page 8 breaks down exactly:
+>
+>     row 22  w:trHeight 4630, atLeast + cantSplit   231.50 pt
+>     row 23  w:trHeight  827                         41.35 pt
+>     post-table carrier                               4.00 pt
+>     residual: row 22 laid TALLER than declared      155.75 pt
+>
+> The residual is the whole Google-versus-LibreOffice difference on that page. Row 22's cell run is
+> `<w:rPr><w:rFonts w:ascii="Effra"/><w:b/><w:color w:val="2A2076"/></w:rPr>` — **no `<w:sz>`**. It
+> resolves through the `TableText` style to 10 pt, and Google lays its own ~12.2 pt box over 3,159
+> characters of one run. LibreOffice honours the declared `exact` 200 tw and keeps the row at 231.5 pt.
+>
+> I proved the obvious levers are not the lever instead of assuming it. Shaving the 32 rows above the
+> `cantSplit` row by 40 pt moved page 7's last ink from 667.3 to **673.0** — *up*. They are
+> `w:hRule="atLeast"` and render at content height, so twips taken out of a declaration change nothing
+> Google lays. Taking 6% off every exact line box in the segment changed the page count not at all.
+> Retargeting the 4,630-twip row to its own measured content did not move it either.
+>
+> What I did get, and it is the thing the last two runs could not: **the page-height model was the
+> bug, and it is fixed.** It read `w:line="240" w:lineRule="auto"` as 240 twips when it is a line
+> multiplier on 1 pt runs, which charged every such paragraph 12 pt instead of about 1.2. Corrected,
+> it reproduces Google's own count — 11 pages — on the tree's bytes, where it predicted 14. It ships
+> as `tools/p2w-bench/19DEC-segfit.py`. With it, a table-row shave takes the document 11 -> 10 pages,
+> LibreOffice unchanged at 9, checks unchanged at 24/47.
+>
+> I did not land that. Ten pages against a source of 9 is still a refusal, and the model is exact on
+> this document but 47 pt short on Prakashan, so an engine rule keyed on it would shave tables in
+> documents that do not need it. The hard rule is that no document gets worse on any check.
+>
+> I also corrected two numbers in yesterday's headline finding: 5,306 double-counts the closing tag
+> (it is 2,653), and the anchor count is not the lever — stripping every drawing gives 12 -> 11 and
+> halving them gives 12 -> 12.
+>
+> The next run has the arm, with its settling measurement named: put `<w:sz w:val="2"/>` on row 22's
+> cell run, render through `probe-docx.sh`, and read page 8's ink. If it falls from 432.6 to about
+> 277 pt, the mechanism is confirmed and the only remaining work is shaving ~28 pt of row slack. The
+> same rule predicts 162.9 pt for a Nastaliq card row declared at 63.5 pt on Prakashan.
+
+### The run before this one said
+
 > No refusal cleared, and the reason is now measured rather than argued.
 >
 > Segment 7 of `041122-Account_Opening_Form` is the whole refusal. In Google it needs **1,048.6 pt**
@@ -76,6 +120,8 @@
 > measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
 >
 > The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
+
+Accounts share 49% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
