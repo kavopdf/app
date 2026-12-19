@@ -31520,3 +31520,4 @@
 {"t": 1797681261.3378668, "ist": "17:24:21", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797681262.82209, "ist": "17:24:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797681294.993059, "ist": "17:24:54", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1797681311.7022188, "ist": "17:25:11", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
