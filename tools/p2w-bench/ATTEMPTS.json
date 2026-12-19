@@ -2171,7 +2171,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:table": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -2182,9 +2182,14 @@
     "at": "2026-12-20 03:14",
     "outcome": "reverted",
     "reason": "ninth arm: w:pBdr bottom on all 208 cell paragraphs with tblBorders nil reaches the source's 18.40 pt row pitch in Google (med_dy 11.1->3.9) and proves the 0.75 pt charge is specifically w:tblBorders "
+   },
+   {
+    "at": "2026-12-20 03:20",
+    "outcome": "reverted",
+    "reason": "third arm, and the first that moves the document: the spacer paragraph before the table. Engine writes w:before=172 w:line=75 exact; LO lays 12.35 pt, Google lays the paragraph mark's line box and the"
    }
   ],
-  "last_attempt": "2026-12-19T21:44Z",
+  "last_attempt": "2026-12-19T21:50Z",
   "state": "open"
  },
  "defect-group-closed:ocr": {

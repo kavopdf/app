@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 03:02 → running IST · 17 min**
+**20 Dec 2026 · slot 03:02 → running IST · 18 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,7 @@
 |--:|:--|--:|:--|
 | 03:11 | **reverted** | None/None | eight arms on live Google Docs renders of table-with-no-header-row (control reproduced the store exactly: 46/47, 18_displacement, med_dy 11.1, worst 371.7, n_out 196). Row pitch measured from the expo |
 | 03:14 | **reverted** | None/None | ninth arm: w:pBdr bottom on all 208 cell paragraphs with tblBorders nil reaches the source's 18.40 pt row pitch in Google (med_dy 11.1->3.9) and proves the 0.75 pt charge is specifically w:tblBorders |
+| 03:20 | **reverted** | None/None | third arm, and the first that moves the document: the spacer paragraph before the table. Engine writes w:before=172 w:line=75 exact; LO lays 12.35 pt, Google lays the paragraph mark's line box and the |
 
 ## Why nothing moved, in this run's own words
 
@@ -107,6 +108,21 @@
 >
 > So the next arm is neither the pitch nor the rule. It is the first-row step at the top of the table,
 > which accounts for about 208 of the 210 out-runs, plus the running foot for the other two.
+>
+> The third arm is the one that finally moves the document, and it is a different mechanism from the
+> border charge. The engine writes a spacer paragraph immediately before each table with its pitch as
+> `w:before=172` plus a 3.75 pt hairline `w:line` under `lineRule="exact"`. LibreOffice lays 12.35 pt.
+> Google ignores `exact` and lays the paragraph mark's own line box, so the gap from the last prose line
+> to the first table row comes out 30.42 pt against the source's 22.60. Taking 141 tw out of that one
+> `w:before` on the HEAD docx, measured on a live Google render: gap 30.42 -> 23.37, `med_dy` 11.1 ->
+> 5.3, `worst_dy` 371.7 -> 193.9, `n_out` 196 -> 164 against a budget of 11. The two mechanisms are
+> independent and additive - 0.75 pt per ruled row, plus one 7.8 pt step at every table's top - and
+> neither alone clears the check.
+>
+> It is still not landed, and for the same reason as everything else this run: 141 tw is this
+> document's own measurement, and a general rule has to come from how the engine sizes its spacers
+> against what Google charges a spacer paragraph. Guessing that number is the mistake the pipeline has
+> made before and this run is not going to repeat it in order to have something to commit.
 
 ## The txt
 
@@ -130,12 +146,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:02 → running · 17 min |
+| Slot window | 03:02 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
+| Tool beats | 22 |
 | Longest silence | **6.8 min** — from 03:03:48, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **11 min of 16 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **11 min of 18 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

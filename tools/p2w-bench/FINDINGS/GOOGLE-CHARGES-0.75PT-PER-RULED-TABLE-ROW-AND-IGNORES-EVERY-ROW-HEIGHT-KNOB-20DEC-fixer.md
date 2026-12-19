@@ -187,3 +187,43 @@ foot, flowed **207 pt too high** (2 runs of 215).
 So the next arm is not the pitch and not the rule: it is the **first-row step** — the baseline distance
 from the last pre-table paragraph to the first table row — which accounts for about 208 of the 210
 out-runs, plus the running foot for the other 2.
+
+## 9. The third arm, and the one that actually moves the document: the spacer before the table
+
+Sub-agent A localised the residual to a step at the table's top. This run then measured it directly,
+as the baseline distance from the last prose line (`Vehicle log sheet — October 2026`) to the first
+table row (`01-10-2026`):
+
+| render | prose y | first row y | gap |
+|---|---:|---:|---:|
+| source | 74.52 | 97.12 | **22.60** |
+| Google, HEAD | 72.61 | 103.03 | **30.42** |
+| Google, `tblBorders` nil | 72.61 | 102.28 | 29.67 |
+| Google, HEAD with the pre-table spacer's `w:before` 172 → 31 tw | 72.61 | 95.98 | **23.37** |
+
+The engine writes a spacer paragraph immediately before the table:
+
+```xml
+<w:p><w:pPr><w:snapToGrid w:val="0"/>
+  <w:spacing w:beforeAutospacing="0" w:afterAutospacing="0" w:before="172" w:after="0"
+             w:line="75" w:lineRule="exact"/>
+  <w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>
+```
+
+LibreOffice honours `exact` and lays `172 + 75` tw = **12.35 pt**. Google does not, and lays the
+paragraph mark's own line box instead, which for a 1 pt mark is larger than the 3.75 pt hairline it
+replaced — the gap comes out **7.8 pt** too big, and everything below the spacer moves down with it.
+
+Taking 141 tw (7.05 pt) out of that one `w:before` on the HEAD docx, measured on a live Google render:
+
+    gap          30.42 -> 23.37 pt   (source 22.60)
+    18_displacement  med_dy 11.1 -> 5.3, worst_dy 371.7 -> 193.9, n_out 196 -> 164   (budget 11)
+
+**This is the first arm in the run that moves the document's own geometry without breaking anything**,
+and it is a different mechanism from the border charge: the border charge is per row and accumulates
+(0.75 x rows), this one is a single step at every table's top. They are additive and independent, and
+neither alone clears the check.
+
+It is not landed, for the same reason as the rest: it is a per-document constant here (141 tw is this
+document's measurement), and a general rule has to be derived from how the engine sizes its spacers
+against what Google charges a spacer paragraph — which is the next run's job, not a number to guess.
