@@ -32439,3 +32439,4 @@
 {"t": 1797724416.7635686, "ist": "05:23:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797724429.958931, "ist": "05:23:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797724499.682222, "ist": "05:24:59", "ev": "beat", "d": "row 1: preparing the autoEm arm, backing up the HEAD cache"}
+{"t": 1797724582.9256475, "ist": "05:26:22", "ev": "beat", "d": "row 1 attempt 2: gating the pinned-only auto rewrite behind a property to test it"}

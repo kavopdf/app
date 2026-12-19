@@ -8,10 +8,6 @@
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
 | 19 Dec 22:51 | classifier | build-engine | started |
 | 19 Dec 22:51 | classifier | build-engine | engine unchanged, compile skipped |
-| 19 Dec 22:51 | classifier | build-engine | started |
-| 19 Dec 22:51 | classifier | build-engine | engine unchanged, compile skipped |
-| 19 Dec 22:51 | classifier | build-engine | started |
-| 19 Dec 22:51 | classifier | build-engine | engine unchanged, compile skipped |
 | 19 Dec 22:51 | ? | build-engine | started |
 | 19 Dec 22:51 | ? | build-engine | engine unchanged, compile skipped |
 | 19 Dec 22:51 | ? | build-engine | started |
@@ -406,3 +402,7 @@
 | 20 Dec 05:23 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 05:23 | fixer | claim | fixer claimed the slot |
 | 20 Dec 05:23 | fixer | stale-claim | fixer slot was stale (43 min) - the previous run ended without releasing it |
+| 20 Dec 05:25 | fixer | build-engine | started |
+| 20 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:25 | fixer | build-engine | started |
+| 20 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
