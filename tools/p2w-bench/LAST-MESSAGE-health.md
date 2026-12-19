@@ -1,37 +1,45 @@
-## Is the pipeline moving? Yes — nothing is stopped
+## Watchdog, 20 Dec — the fixer is moving, the .txt half is not, and it has never been tried
 
-health.py --stalled printed "nothing is stopped" and exited 0. No stage needed a pause, a release, a reopen or a recreation.
+**Is the pipeline moving?** On the .docx and Google side, yes. On .txt, no. Five rows from health.py:
 
-| stage | state | progress | age |
-| --- | --- | --- | --- |
-| measure-google | done | 244 of 244 | 0.6 h |
-| matrix | done | 244 of 244 | 0.6 h |
-| classify | moving | | 1.7 h |
-| fix | moving | 7 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 233 clean, 11 failing | 11.9 h |
+- measure-google: done, 244 of 244, 1.4 h
+- matrix: done, 244 of 244, 0.2 h, with 233 of those carrying the engine in the tree
+- classify: superseded, 1.2 h
+- fix: moving, 7 attempts in 3 h, 0.2 h
+- txt: stopped, 233 clean and 11 failing, 14.8 h
 
-Only 233 of the 244 LIBREOFFICE results carry the engine in the tree; the rest are re-measured by gverify.py --lo-stale.
+**The trend, 2026-12-19 against 2026-12-18.** .docx open 157 to 161, up 4. .txt failing 11 to 11, no
+change. Google measured 241 to 244, up 3. Google clean 13 to 13, no change. progress.py found today's row
+already present, so it appended nothing, and no past row was edited.
 
-## The trend row: the fixer is landing attempts and nothing is moving
+**Round.** Round 1 of 3, phase fix, and the open-class count is unchanged from the last pass.
 
-progress.py found today's row already present and appended nothing. Against the previous row: docx open 157 -> 161 (+4), txt failing 11 -> 11 no change, Google measured 241 -> 244 (+3), Google clean 13 -> 13 no change.
+**What changed this run, and what did not.** .txt crossed its 12 h threshold and now reads stopped at 14.8 h,
+the first time it has. That is a threshold and not a new failure: the table is current on the engine in the
+tree — STATE-TXT.json records an engine fingerprint this run checked against regress.engine_fingerprint on
+the tree and found equal — so the .txt numbers are today's, and the age is only the last time anything able
+to move a .txt score was touched.
 
-That flat txt figure is the one that matters. Seven fixer attempts landed in the last 3 hours and the failing count did not move by one, and it has read 11 on every committed row since 2026-12-08. The stage still reads moving because its age is file age, not defect closure.
+**The stall decision: .txt has not moved since the first week of December, and the cause is the queue, not a wall.** All 11
+failing documents are in the pending list, but every row describes them by their Google checks; not one row
+names the .txt check that fails. Most of the 11 carry no attempt record at all; eq-inline-01 has spent its
+budget and Prakashan one. The bengali, kannada, malayalam and tamil documents fail the same pair,
+t01\_word\_accuracy and t07\_symbol\_counts. So the class was not parked: parking asserts it is not winnable
+with what the engine can emit, and nothing has been tried, so there is no such proof. What is wrong is the
+ordering — a pending row names only the Google checks, so the fixer works each document for a Google
+construct and its .txt failure is never the thing in hand. The replacement, for the fixer: pending rows must
+name the failing .txt checks beside the Google checks, so the tamil document arrives as that pair and one
+construct in the .txt writer is aimed at all four scripts at once. It is in BLOCKERS.md with what would
+overturn it.
 
-## Round
+**Nothing was moved on the platform.** I have no cron tool in this run, so a paused or zombie cron cannot be
+moved by automation. That is a missing tool, not a decision. The calls it would have made: cron action list;
+cron action runs for the fixer and for its relay; and pause then resume only if a next_fire_at were
+stale. No cron was touched, so the id table in HEALTH-BRIEF is still correct and nothing was left paused. No
+slot needed releasing — the fixer beat within the last hour and is mid-work, so --release-fixer --force would
+have cut a live claim. --reopen does not apply, because the phase is fix and not done.
 
-round.py --phase prints fix, round 1 of 3.
-
-stage.py disagrees and prints classify, on the rule that the table is older than the results. The cause is commit ordering: the table was regenerated against all 244 documents at 13:57 UTC, then gverify re-measured the same 244 at 15:00 UTC. A classifier run claimed the slot at 15:34 UTC, reached the same conclusion — table current, phase fix — and stood down at 15:35 UTC. I took no action on it.
-
-## Crons
-
-This watchdog has no cron tool. tool_search for cron list, pause, resume and runs returns no cron operation, so a paused or zombie cron cannot be moved by automation. That is a missing tool, not a decision I am handing back. The exact calls I would have made are written in BLOCKERS.md. No cron was touched, so the id table in HEALTH-BRIEF.md is still correct.
-
-The pair is alive by other evidence: a fixer claimed the slot at 15:23 UTC and was inside its stale window when I read it, a classifier claimed and released between 15:34 and 15:36 UTC, and fixer commits landed at 14:49, 14:53, 14:57 and 15:00 UTC.
-
-## What I changed
-
-One entry appended to BLOCKERS.md, committed as 9eda1de6d. No past row of PROGRESS.md was edited, no class was parked, no slot was force-released.
-
-The stall rule was not invoked. txt failing has not moved in eleven days, but the condition the 18:05 entry set for parking the class is not met — it required Google measured and docx open to be flat on the same day, and both moved today. What would overturn this: the same reading on a day when Google measured is flat and docx open is flat while the fixer still lands attempts.
+**One instrument disagreement, recorded not fixed.** classpick.py refuses to open a class because of the
+pending list, and pending.py prints a larger pending count than classpick does. classpick is what decides the
+class, so the two disagreeing is a defect in one of them. I did not re-order pending.py blind, and it is
+written up for the next fixer.
