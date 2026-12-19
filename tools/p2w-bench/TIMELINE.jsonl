@@ -31901,3 +31901,9 @@
 {"t": 1797695756.8256161, "ist": "21:25:56", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797695770.079623, "ist": "21:26:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797695822.5310047, "ist": "21:27:02", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring very-long-single-column-table (1 of 244 left)"}
+{"t": 1797695609.1208103, "ist": "21:23:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797695609.141583, "ist": "21:23:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797696489.8305779, "ist": "21:38:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797696489.8654282, "ist": "21:38:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797696494.057051, "ist": "21:38:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797696494.0837057, "ist": "21:38:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
