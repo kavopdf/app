@@ -2206,7 +2206,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 28,
+  "attempts": 30,
   "history": [
    {
     "at": "2026-12-19 00:14",
@@ -2370,10 +2370,20 @@
     "outcome": "lead",
     "reason": "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the ",
     "total": null
+   },
+   {
+    "at": "2026-12-19 10:20",
+    "outcome": "reverted",
+    "reason": "ARM: page-fit on a CORRECTED segment model. The WIP fit read w:line=\"240\" w:lineRule=\"auto\" as 240 twips; with lineRule=auto it is a multiplier and these runs are w:sz=2 (1pt). Corrected (auto -> (lin"
+   },
+   {
+    "at": "2026-12-19 10:28",
+    "outcome": "reverted",
+    "reason": "ARM 2: the row DECLARATION and the cell LINE BOX are both refuted as the lever on segment 7. (a) the 4630-tw cantSplit row retargeted to 3100 tw (its own measured content): Google 11. (b) that plus 25"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-18T20:51Z",
+  "last_attempt": "2026-12-19T04:58Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3433,7 +3443,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3495,10 +3505,15 @@
     "outcome": "lead",
     "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on ",
     "total": null
+   },
+   {
+    "at": "2026-12-19 10:20",
+    "outcome": "reverted",
+    "reason": "ARM: not separately measured this run. Its 9-segment layout is byte-for-byte the same shape as 041122's (same segments, same table heights) and the corrected model gives it the same 11 pages, so the 0"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T19:12Z",
+  "last_attempt": "2026-12-19T04:50Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3519,7 +3534,7 @@
   "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "18 Dec 11:53",
@@ -3601,10 +3616,15 @@
     "outcome": "reverted",
     "reason": "row ink dedupe: a table row whose glyphs another table already writes is not written again. Removed the record panel's second copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10. Google 11 pa",
     "total": 244
+   },
+   {
+    "at": "2026-12-19 10:20",
+    "outcome": "reverted",
+    "reason": "ARM: same corrected page-fit model applied to Prakashan. Model at the true budget says all 10 segments fit (max 842.0pt on seg9) and predicts 10 pages; Google measured 11, and the page map shows seg8 "
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T19:12Z",
+  "last_attempt": "2026-12-19T04:50Z",
   "last_engine": "25fe506b0",
   "last_moved": 0,
   "last_moved_from": "google",

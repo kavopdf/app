@@ -1,37 +1,65 @@
 {
- "at": "2026-12-18T09:07:26",
- "checks": "410325-1797582387",
+ "name": "magazine-2col-pullquote-spanning",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:56:37",
+ "passed": 33,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "10_font_sizes",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "44_header_footer",
+  "45_char_accuracy",
+  "60_text_column_right_edge"
+ ],
  "displacement": {
+  "med_dy": 47.6,
+  "worst_dy": 57.5,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.7,
-  "med_dy": 64.9,
+  "runs_matched": 5,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 5,
+    "n_out": 5,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 57.5,
+    "worst_over_tolerance": 22.22
+   }
+  ],
   "n_out": 5,
   "out_runs": [
    {
-    "abs_pt": 89.45,
-    "dy": 89.45,
+    "abs_pt": 57.5,
+    "dy": 57.5,
+    "size": 7.4,
+    "text": "THE LONG WAY ROUND"
+   },
+   {
+    "abs_pt": 56.0,
+    "dy": 56.0,
     "size": 7.2,
     "text": "Words by MEERA NAIR   \u00b7   Photographs by"
    },
    {
-    "abs_pt": 81.05,
-    "dy": 81.05,
+    "abs_pt": 47.6,
+    "dy": 47.6,
     "size": 11.0,
     "text": "Six days, two passes, and a valley that "
    },
    {
-    "abs_pt": 64.94,
-    "dy": 64.94,
+    "abs_pt": 31.5,
+    "dy": 31.5,
     "size": 30.0,
     "text": "The slow road to Spiti"
-   },
-   {
-    "abs_pt": 36.05,
-    "dy": 36.05,
-    "size": 7.4,
-    "text": "THE LONG WAY ROUND"
    },
    {
     "abs_pt": 18.11,
@@ -39,39 +67,9 @@
     "size": 20.0,
     "text": "WANDER"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 5,
-    "page": 1,
-    "runs": 5,
-    "worst_over_tolerance": 35.5,
-    "worst_pt": 89.45
-   }
-  ],
-  "runs_matched": 5,
-  "worst_dy": 89.4
+  ]
  },
- "docxml": "f70981a474396e0888c7d5eb43d2004982b41e1c9bbb49dc403fa8812862cfb1",
+ "docxml": "0751691a991ccebdaba2dedef69e0b3bdd8dcc888cae76c2cb60d19a1cc8668f",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "10_font_sizes",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "44_header_footer",
-  "45_char_accuracy",
-  "60_text_column_right_edge"
- ],
- "name": "magazine-2col-pullquote-spanning",
- "passed": 34,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "checks": "410325-1797655943"
 }

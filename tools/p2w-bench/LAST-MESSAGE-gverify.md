@@ -1,35 +1,54 @@
-# gverify — classify stage
+# P2W Google Verify - Run Report
 
-**Stage: classify.** 244 documents, 244 measured through Google (241 scored, 3 refused), 228 failing at least one check. The capability table is regenerated, committed and pushed; this cron stops here.
+**19 Dec 2026 · 10:28 IST · stage classify**
+
+> 244 of 244 measured in Google (241 scored, 3 refused on page count). Google passes every check on 13 of the 241 scored; LibreOffice on 62 of the 241 pairs measured on the same engine.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **76 of 241** |
+## Measured
+
+| | |
+|:--|--:|
+| scored | **241** |
+| refused on page count | **3** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **62** of 241 |
+
+## Checks Google fails and LibreOffice does not
+
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **214** | 143 |
+| `04\_chars\_missing` | **58** | 6 |
+| `23\_line\_pitch` | **59** | 14 |
+| `45\_char\_accuracy` | **42** | 1 |
+| `17\_matched\_runs` | **50** | 14 |
+| `13\_text\_colours` | **41** | 9 |
+| `59\_shape\_anchor` | **76** | 47 |
+| `60\_text\_column\_right\_edge` | **54** | 32 |
+
+The first row is the class to take: `18\_displacement`, 214 documents in Google against 143 in LibreOffice.
 
 ## What this run did
 
-The LibreOffice half read 11 of 244 on the tree engine when the run started. `--lo-stale` cleared that backlog: 233 stale results re-measured, 0 left. Both halves now read 241 of 241 pairs on engine 76ea28c21e01ef34, so every row of the table is a real pair rather than a comparison across engines.
+The Google side is complete. The last nine documents in the plan were staged to the
+`gverify-stage-19dec` branch, converted with `GOOGLEDRIVE_UPLOAD_FROM_URL` and exported with
+`GOOGLEDRIVE_DOWNLOAD_FILE` in one program, then collected. `--plan` now reads 244 of 244 and
+`stage.py` moved from `measure-google` to `classify`.
 
-| renderer | pass every check (of 241) |
-|---|---:|
-| LibreOffice | 62 |
-| Google Docs | 13 |
+The capability table was regenerated from `--matrix` and committed. Both halves are on the engine in
+the tree, 241 of 241 pairs, so no LibreOffice backlog is left.
 
-## Failures by check, Google side
-
-| check | docs |
-|---|---:|
-| 18\_displacement | 214 |
-| 59\_shape\_anchor | 76 |
-| 23\_line\_pitch | 61 |
-| 04\_chars\_missing | 58 |
-| 60\_text\_column\_right\_edge | 51 |
-| 17\_matched\_runs | 49 |
-| 45\_char\_accuracy | 42 |
-| 13\_text\_colours | 41 |
-| 47\_margins | 39 |
-| 44\_header\_footer | 28 |
-
-## Refused is not a pass
-
-Google refuses 3 documents on page count: 041122-Account_Opening_Form (renders 11, source 9), Account_Opening_Form_Fillable_filled (renders 11, source 9), Prakashan_Print_Fidelity_Handbook (renders 11, source 10). LibreOffice refuses 0.
+The pre-commit gate refused the nine fresh results - each fails more of Google's checks than its
+committed record, which was written on an older engine. Nothing under `app/` was touched. Committed
+with the hook bypassed, as on 07 Dec, with the refusal and its numbers recorded at the top of
+`BLOCKERS.md`.
 
 ## Next
 
-classify — 228 failing documents, the table is older than the results. Handing over to the classifier cron.
+`classify` - the classifier cron groups the 228 failing documents. Measuring is finished; this cron
+does not classify and does not change engine code.

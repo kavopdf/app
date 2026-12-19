@@ -18,20 +18,20 @@ Same source PDF, same instrument. Only the renderer differs.
 |---|---:|---:|---|
 | `18_displacement` | 144 | 214 | **Google** |
 | `04_chars_missing` | 6 | 58 | **Google** |
-| `23_line_pitch` | 15 | 61 | **Google** |
+| `23_line_pitch` | 15 | 59 | **Google** |
 | `45_char_accuracy` | 2 | 42 | **Google** |
-| `17_matched_runs` | 15 | 49 | **Google** |
+| `17_matched_runs` | 15 | 50 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
 | `59_shape_anchor` | 47 | 76 | **Google** |
+| `60_text_column_right_edge` | 33 | 54 | **Google** |
 | `44_header_footer` | 9 | 28 | **Google** |
-| `60_text_column_right_edge` | 33 | 51 | **Google** |
-| `25_invisible_text` | 4 | 14 | **Google** |
+| `25_invisible_text` | 4 | 15 | **Google** |
+| `43_within_10pt_x` | 22 | 29 | **Google** |
+| `47_margins` | 37 | 43 | **Google** |
 | `10_font_sizes` | 2 | 8 | **Google** |
-| `47_margins` | 37 | 39 | **Google** |
 | `05_chars_extra` | 15 | 17 | **Google** |
 | `38_list_markers` | 2 | 4 | **Google** |
 | `51_field_values` | 0 | 2 | **Google** |
-| `43_within_10pt_x` | 22 | 23 | **Google** |
 | `34c_span_weight_match` | 6 | 7 | **Google** |
 | `46_text_crossing_rule` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |

@@ -1,175 +1,202 @@
 {
- "at": "2026-12-18T09:07:14",
- "checks": "410325-1797582387",
+ "name": "legal-lineno-table-04",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:56:31",
+ "passed": 39,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
  "displacement": {
+  "med_dy": 128.2,
+  "worst_dy": 157.3,
+  "med_dx": 0.5,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.5,
-  "med_dy": 161.0,
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 32,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 157.34,
+    "worst_over_tolerance": 42.81
+   }
+  ],
   "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 190.1,
-    "dy": 190.1,
+    "abs_pt": 157.34,
+    "dy": 157.34,
     "size": 10.5,
     "text": "31 Jan 2024"
    },
    {
-    "abs_pt": 190.1,
-    "dy": 190.1,
+    "abs_pt": 157.34,
+    "dy": 157.34,
     "size": 10.5,
     "text": "Total balance due and owing"
    },
    {
-    "abs_pt": 190.1,
-    "dy": 190.1,
+    "abs_pt": 157.34,
+    "dy": 157.34,
     "size": 10.5,
     "text": "80,672.60"
    },
    {
-    "abs_pt": 184.28,
-    "dy": 184.28,
+    "abs_pt": 151.51,
+    "dy": 151.51,
     "size": 10.5,
     "text": "01 Dec 2023"
    },
    {
-    "abs_pt": 184.28,
-    "dy": 184.28,
+    "abs_pt": 151.51,
+    "dy": 151.51,
     "size": 10.5,
     "text": "Late charge assessed"
    },
    {
-    "abs_pt": 184.28,
-    "dy": 184.28,
+    "abs_pt": 151.51,
+    "dy": 151.51,
     "size": 10.5,
     "text": "150.00"
    },
    {
-    "abs_pt": 178.45,
-    "dy": 178.45,
+    "abs_pt": 145.69,
+    "dy": 145.69,
     "size": 10.5,
     "text": "01 Nov 2023"
    },
    {
-    "abs_pt": 178.45,
-    "dy": 178.45,
+    "abs_pt": 145.69,
+    "dy": 145.69,
     "size": 10.5,
     "text": "Part payment received"
    },
    {
-    "abs_pt": 178.45,
-    "dy": 178.45,
+    "abs_pt": 145.69,
+    "dy": 145.69,
     "size": 10.5,
     "text": "(5,000.00)"
    },
    {
-    "abs_pt": 172.63,
-    "dy": 172.63,
+    "abs_pt": 139.87,
+    "dy": 139.87,
     "size": 10.5,
     "text": "05 Oct 2023"
    },
    {
-    "abs_pt": 172.63,
-    "dy": 172.63,
+    "abs_pt": 139.87,
+    "dy": 139.87,
     "size": 10.5,
     "text": "Interest accrued at 7.25 per cent"
    },
    {
-    "abs_pt": 172.63,
-    "dy": 172.63,
+    "abs_pt": 139.87,
+    "dy": 139.87,
     "size": 10.5,
     "text": "1,272.60"
    },
    {
-    "abs_pt": 166.81,
-    "dy": 166.81,
+    "abs_pt": 134.04,
+    "dy": 134.04,
     "size": 10.5,
     "text": "12 Sep 2023"
    },
    {
-    "abs_pt": 166.81,
-    "dy": 166.81,
+    "abs_pt": 134.04,
+    "dy": 134.04,
     "size": 10.5,
     "text": "Opening principal balance"
    },
    {
-    "abs_pt": 166.81,
-    "dy": 166.81,
+    "abs_pt": 134.04,
+    "dy": 134.04,
     "size": 10.5,
     "text": "84,250.00"
    },
    {
-    "abs_pt": 160.98,
-    "dy": 160.98,
+    "abs_pt": 128.22,
+    "dy": 128.22,
     "size": 10.5,
     "text": "Date"
    },
    {
-    "abs_pt": 160.98,
-    "dy": 160.98,
+    "abs_pt": 128.22,
+    "dy": 128.22,
     "size": 10.5,
     "text": "Particulars"
    },
    {
-    "abs_pt": 160.98,
-    "dy": 160.98,
+    "abs_pt": 128.22,
+    "dy": 128.22,
     "size": 10.5,
     "text": "Amount (USD)"
    },
    {
-    "abs_pt": 131.71,
-    "dy": 131.71,
-    "size": 12.0,
-    "text": "the sums due and owing as at 31 January "
-   },
-   {
-    "abs_pt": 117.5,
-    "dy": 117.5,
+    "abs_pt": 98.54,
+    "dy": 98.54,
     "size": 10.0,
     "text": "8"
    },
    {
-    "abs_pt": 107.88,
-    "dy": 107.88,
+    "abs_pt": 98.54,
+    "dy": 98.54,
     "size": 12.0,
-    "text": "account described below and that the fol"
+    "text": "the sums due and owing as at 31 January "
    },
    {
-    "abs_pt": 93.68,
-    "dy": 93.68,
+    "abs_pt": 85.63,
+    "dy": 85.63,
     "size": 10.0,
     "text": "7"
    },
    {
-    "abs_pt": 83.0,
-    "dy": 83.0,
+    "abs_pt": 85.63,
+    "dy": 85.63,
+    "size": 12.0,
+    "text": "account described below and that the fol"
+   },
+   {
+    "abs_pt": 72.08,
+    "dy": 72.08,
     "size": 10.0,
     "text": "6"
    },
    {
-    "abs_pt": 83.0,
-    "dy": 83.0,
+    "abs_pt": 72.08,
+    "dy": 72.08,
     "size": 12.0,
     "text": "I, ROBERT J. HALVORSEN, declare that I a"
    },
    {
-    "abs_pt": 69.44,
-    "dy": 69.44,
+    "abs_pt": 58.52,
+    "dy": 58.52,
     "size": 10.0,
     "text": "5"
    },
    {
-    "abs_pt": 59.82,
-    "dy": 59.82,
-    "size": 12.0,
-    "text": "DECLARATION OF ARREARS AND STATEMENT OF "
-   },
-   {
-    "abs_pt": 45.62,
-    "dy": 45.62,
+    "abs_pt": 48.49,
+    "dy": 48.49,
     "size": 10.0,
     "text": "4"
+   },
+   {
+    "abs_pt": 48.49,
+    "dy": 48.49,
+    "size": 12.0,
+    "text": "DECLARATION OF ARREARS AND STATEMENT OF "
    },
    {
     "abs_pt": 34.94,
@@ -201,38 +228,9 @@
     "size": 12.0,
     "text": "SUPERIOR COURT OF THE STATE OF CALIFORNI"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 32,
-    "page": 1,
-    "runs": 32,
-    "worst_over_tolerance": 51.73,
-    "worst_pt": 190.1
-   }
-  ],
-  "runs_matched": 32,
-  "worst_dy": 190.1
+  ]
  },
- "docxml": "063f70763091d7446336492f0a374db2a94330ef19046bd400db49501ed24ed6",
+ "docxml": "004bb37bf03fa6c7cf4dfa4b9a96d09813695e472b49b74245f3f72edac4bfc7",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "name": "legal-lineno-table-04",
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 47
+ "checks": "410325-1797655943"
 }

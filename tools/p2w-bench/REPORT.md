@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 09:14
+# Fixer report - 2026-12-19 09:59
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:14 → running IST · 41 min**
+**19 Dec 2026 · slot 09:59 → running IST · 29 min**
 
 
 ## Clean count
@@ -18,15 +18,15 @@
 
 ## Progress
 
-| Check-instances passing | **9693** of 10498 (92.3%) on 241 documents |
-| Check-instances still failing | **805** |
+| Check-instances passing | **9680** of 10498 (92.2%) on 241 documents |
+| Check-instances still failing | **818** |
 | Kept attempts vs documents clean | **14** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 9 row(s) that are not this tree's document vs 235 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 227 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (281 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,31 +36,45 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:40 | **reverted** | 0/244 | pinned growth opens the page rewrite (-Dp2w.pinnedcharge=1 -Dp2w.pinnedmin=400): 041122 page 7 rewritten in the auto construct, Google 11 -> 11 (no change), because the auto construct re-lays flow lin |
+| 10:20 | **reverted** | None/None | ARM: page-fit on a CORRECTED segment model. The WIP fit read w:line="240" w:lineRule="auto" as 240 twips; with lineRule=auto it is a multiplier and these runs are w:sz=2 (1pt). Corrected (auto -> (lin |
+| 10:20 | **reverted** | None/None | ARM: not separately measured this run. Its 9-segment layout is byte-for-byte the same shape as 041122's (same segments, same table heights) and the corrected model gives it the same 11 pages, so the 0 |
+| 10:20 | **reverted** | None/None | ARM: same corrected page-fit model applied to Prakashan. Model at the true budget says all 10 segments fit (max 842.0pt on seg9) and predicts 10 pages; Google measured 11, and the page map shows seg8 |
+| 10:28 | **reverted** | None/None | ARM 2: the row DECLARATION and the cell LINE BOX are both refuted as the lever on segment 7. (a) the 4630-tw cantSplit row retargeted to 3100 tw (its own measured content): Google 11. (b) that plus 25 |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
+> No refusal cleared, and the reason is now measured rather than argued.
 >
+> Segment 7 of `041122-Account_Opening_Form` is the whole refusal. In Google it needs **1,048.6 pt**
+> on a sheet of 820: page 7 carries 616 pt of body and page 8 carries 432.6 pt. My corrected model
+> says 792. The 256 pt difference is **not text** - it is 155 pt of Verification text plus ~275 pt of
+> empty paragraphs and **18 `wp:anchor` shapes** whose absolute y places them past the sheet.
 >
+> I proved the row declaration is not the lever instead of assuming it. Shaving the 32 rows above the
+> `cantSplit` Verification row by a further 40 pt moved page 7's last ink from 667.3 to **673.0** -
+> *up*. They are `w:hRule="atLeast"` and render at content height, so twips taken out of the
+> declaration change nothing Google lays. Taking 6% off every exact line box in the segment changed
+> the page count not at all.
 >
+> What I did get: the model that yesterday's run could not make work was wrong in one place - it read
+> `w:line="240" w:lineRule="auto"` as 240 twips when it is a multiplier, on 1 pt runs - and corrected,
+> it reproduces Google's own page count (11) on the tree's bytes where it predicted 14. With it, a
+> table-row shave takes the document 11 -> 10 pages with LibreOffice unchanged at 9 and the check
+> count unchanged at 24/47.
 >
+> I did not land that. Ten pages against a source of 9 is still a refusal, and the model is exact on
+> this document but 47 pt short on Prakashan, so an engine rule keyed on it would shave tables in
+> documents that do not need it. The hard rule is that no document gets worse on any check, and a
+> model that misses by 47 pt is not a basis for a corpus-wide byte change. The transform ships as a
+> measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
 >
->
->
->
->
->
->
+> The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
 
 ## The txt
 
@@ -81,13 +95,21 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:14 → running · 41 min |
+| Slot window | 09:59 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 0 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **9.2 min** — from 10:11:33, after `stage A: table-row fit prototype measured 041122 Google 11->10, LO 9 u` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **26 min of 28 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

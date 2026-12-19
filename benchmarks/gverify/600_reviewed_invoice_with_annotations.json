@@ -1,283 +1,282 @@
 {
- "at": "2026-12-18T09:02:43",
- "checks": "410325-1797582387",
+ "name": "600_reviewed_invoice_with_annotations",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:56:28",
+ "passed": 38,
+ "total": 44,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "47_margins",
+  "50_annotation_text",
+  "60_text_column_right_edge",
+  "62_table_columns"
+ ],
  "displacement": {
+  "med_dy": 97.8,
+  "worst_dy": 168.1,
+  "med_dx": 0.0,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.0,
-  "med_dy": 119.7,
-  "n_out": 56,
+  "runs_matched": 54,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 54,
+    "n_out": 54,
+    "budget": 3,
+    "every_run_out": true,
+    "worst_pt": 168.12,
+    "worst_over_tolerance": 52.33
+   }
+  ],
+  "n_out": 54,
   "out_runs": [
    {
-    "abs_pt": 202.09,
-    "dy": 202.09,
-    "size": 22.1,
-    "text": "APPROVED"
-   },
-   {
-    "abs_pt": 179.87,
-    "dy": 179.87,
+    "abs_pt": 168.12,
+    "dy": 168.12,
     "size": 11.0,
     "text": "Checked against PO 4471. Quantity on lin"
    },
    {
-    "abs_pt": 168.51,
-    "dy": 168.51,
+    "abs_pt": 150.17,
+    "dy": 150.17,
+    "size": 22.1,
+    "text": "APPROVED"
+   },
+   {
+    "abs_pt": 146.53,
+    "dy": 146.53,
     "size": 8.0,
     "text": "Bank: HDFC Bank, Andheri East   A/c 5020"
    },
    {
-    "abs_pt": 160.86,
-    "dy": 160.86,
+    "abs_pt": 138.89,
+    "dy": 138.89,
     "size": 8.0,
     "text": "3,510.00"
    },
    {
-    "abs_pt": 159.86,
-    "dy": 159.86,
+    "abs_pt": 137.89,
+    "dy": 137.89,
     "size": 8.0,
     "text": "Amount in words: Forty six thousand twen"
    },
    {
-    "abs_pt": 153.7,
-    "dy": 153.7,
+    "abs_pt": 131.72,
+    "dy": 131.72,
     "size": 9.0,
     "text": "Total"
    },
    {
-    "abs_pt": 153.7,
-    "dy": 153.7,
+    "abs_pt": 131.72,
+    "dy": 131.72,
     "size": 9.0,
     "text": "46,020.00"
    },
    {
-    "abs_pt": 147.59,
-    "dy": 147.59,
+    "abs_pt": 125.62,
+    "dy": 125.62,
     "size": 8.0,
     "text": "4,680.00"
    },
    {
-    "abs_pt": 146.86,
-    "dy": 146.86,
+    "abs_pt": 124.89,
+    "dy": 124.89,
     "size": 8.0,
     "text": "SGST 9%"
    },
    {
-    "abs_pt": 140.91,
-    "dy": 140.91,
+    "abs_pt": 118.94,
+    "dy": 118.94,
     "size": 8.0,
     "text": "CGST 9%"
    },
    {
-    "abs_pt": 134.96,
-    "dy": 134.96,
+    "abs_pt": 112.99,
+    "dy": 112.99,
     "size": 8.0,
     "text": "Taxable Value"
    },
    {
-    "abs_pt": 134.96,
-    "dy": 134.96,
+    "abs_pt": 112.99,
+    "dy": 112.99,
     "size": 8.0,
     "text": "39,000.00"
    },
    {
-    "abs_pt": 131.59,
-    "dy": 131.59,
+    "abs_pt": 109.62,
+    "dy": 109.62,
     "size": 8.0,
     "text": "5"
    },
    {
-    "abs_pt": 131.59,
-    "dy": 131.59,
+    "abs_pt": 109.62,
+    "dy": 109.62,
     "size": 8.0,
     "text": "Earthing electrode, 1 m"
    },
    {
-    "abs_pt": 131.59,
-    "dy": 131.59,
+    "abs_pt": 109.62,
+    "dy": 109.62,
     "size": 8.0,
     "text": "8538"
    },
    {
-    "abs_pt": 131.59,
-    "dy": 131.59,
+    "abs_pt": 109.62,
+    "dy": 109.62,
     "size": 8.0,
     "text": "6"
    },
    {
-    "abs_pt": 131.59,
-    "dy": 131.59,
+    "abs_pt": 109.62,
+    "dy": 109.62,
     "size": 8.0,
     "text": "780.00"
    },
    {
-    "abs_pt": 126.91,
-    "dy": 126.91,
+    "abs_pt": 104.94,
+    "dy": 104.94,
     "size": 8.0,
     "text": "3,510.00"
    },
    {
-    "abs_pt": 125.74,
-    "dy": 125.74,
+    "abs_pt": 103.77,
+    "dy": 103.77,
     "size": 8.0,
     "text": "4"
    },
    {
-    "abs_pt": 125.74,
-    "dy": 125.74,
+    "abs_pt": 103.77,
+    "dy": 103.77,
     "size": 8.0,
     "text": "Distribution board 8 way"
    },
    {
-    "abs_pt": 125.74,
-    "dy": 125.74,
+    "abs_pt": 103.77,
+    "dy": 103.77,
     "size": 8.0,
     "text": "8537"
    },
    {
-    "abs_pt": 125.74,
-    "dy": 125.74,
+    "abs_pt": 103.77,
+    "dy": 103.77,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 125.74,
-    "dy": 125.74,
+    "abs_pt": 103.77,
+    "dy": 103.77,
     "size": 8.0,
     "text": "2,340.00"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "Modular switch 6 A, white"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "8536"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "25"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "142.00"
    },
    {
-    "abs_pt": 119.74,
-    "dy": 119.74,
+    "abs_pt": 97.77,
+    "dy": 97.77,
     "size": 8.0,
     "text": "3,550.00"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "PVC conduit 25 mm, ISI marked"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "3917"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "40"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "96.50"
    },
    {
-    "abs_pt": 113.74,
-    "dy": 113.74,
+    "abs_pt": 91.77,
+    "dy": 91.77,
     "size": 8.0,
     "text": "3,860.00"
    },
    {
-    "abs_pt": 109.74,
-    "dy": 109.74,
+    "abs_pt": 87.77,
+    "dy": 87.77,
     "size": 8.0,
     "text": "4,680.00"
    },
    {
-    "abs_pt": 105.99,
-    "dy": 105.99,
+    "abs_pt": 84.02,
+    "dy": 84.02,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 105.99,
-    "dy": 105.99,
+    "abs_pt": 84.02,
+    "dy": 84.02,
     "size": 8.0,
     "text": "Copper wire 2.5 sq mm, 90 m coil"
    },
    {
-    "abs_pt": 105.99,
-    "dy": 105.99,
+    "abs_pt": 84.02,
+    "dy": 84.02,
     "size": 8.0,
     "text": "8544"
    },
    {
-    "abs_pt": 105.99,
-    "dy": 105.99,
+    "abs_pt": 84.02,
+    "dy": 84.02,
     "size": 8.0,
     "text": "12"
    }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": true,
-    "n_out": 56,
-    "page": 1,
-    "runs": 56,
-    "worst_over_tolerance": 60.18,
-    "worst_pt": 202.09
-   }
-  ],
-  "runs_matched": 56,
-  "worst_dy": 202.1
+  ]
  },
- "docxml": "d4819596df7c32d14ba71f96bc1323a2aeb0e85eac1605aa4cbd0c6ace3be17f",
+ "docxml": "0ec7de2401fe79903ca765a5a1cd5eb9ea169290f0c314636916f3e9ecf8796c",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "50_annotation_text",
-  "62_table_columns"
- ],
- "name": "600_reviewed_invoice_with_annotations",
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 44
+ "checks": "410325-1797655943"
 }
