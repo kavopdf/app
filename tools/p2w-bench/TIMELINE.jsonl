@@ -31957,3 +31957,14 @@
 {"t": 1797700142.574883, "ist": "22:39:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797700146.6338143, "ist": "22:39:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797700298.8134835, "ist": "22:41:38", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1797700309.7412295, "ist": "22:41:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700314.2604377, "ist": "22:41:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700318.4477298, "ist": "22:41:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700322.9271905, "ist": "22:42:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700327.0475185, "ist": "22:42:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700334.0391083, "ist": "22:42:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700338.5031428, "ist": "22:42:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700347.3697124, "ist": "22:42:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797700347.4243293, "ist": "22:42:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700351.503484, "ist": "22:42:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700355.6182942, "ist": "22:42:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
