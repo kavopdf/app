@@ -1,139 +1,119 @@
 {
- "at": "2026-12-18T09:03:11",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 65.2,
-  "n_out": 15,
-  "out_runs": [
-   {
-    "abs_pt": 123.43,
-    "dy": 123.43,
-    "size": 8.5,
-    "text": "Schedule I within twenty four hours."
-   },
-   {
-    "abs_pt": 114.23,
-    "dy": 114.23,
-    "size": 8.5,
-    "text": "register, and shall furnish a receipt in"
-   },
-   {
-    "abs_pt": 105.06,
-    "dy": 105.06,
-    "size": 8.5,
-    "text": "2."
-   },
-   {
-    "abs_pt": 95.85,
-    "dy": 95.85,
-    "size": 8.5,
-    "text": "The job worker shall receive, weigh and "
-   },
-   {
-    "abs_pt": 86.68,
-    "dy": 86.68,
-    "size": 8.5,
-    "text": "thereafter."
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.5,
-    "text": "than seven days notice of each despatch."
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.5,
-    "text": "per annum shall accrue on any amount rem"
-   },
-   {
-    "abs_pt": 65.24,
-    "dy": 65.24,
-    "size": 8.5,
-    "text": "of the receipt of the invoice, and inter"
-   },
-   {
-    "abs_pt": 55.46,
-    "dy": 55.46,
-    "size": 8.5,
-    "text": "twelve thousand metres, and shall give t"
-   },
-   {
-    "abs_pt": 45.38,
-    "dy": 45.38,
-    "size": 8.5,
-    "text": "1."
-   },
-   {
-    "abs_pt": 45.38,
-    "dy": 45.38,
-    "size": 8.5,
-    "text": "6."
-   },
-   {
-    "abs_pt": 32.52,
-    "dy": 32.52,
-    "size": 8.5,
-    "text": "The principal shall supply grey fabric i"
-   },
-   {
-    "abs_pt": 32.52,
-    "dy": 32.52,
-    "size": 8.5,
-    "text": "The principal shall pay the job work cha"
-   },
-   {
-    "abs_pt": 20.58,
-    "dy": 20.58,
-    "size": 8.5,
-    "text": "Executed at Erode on the twenty eighth d"
-   },
-   {
-    "abs_pt": 10.65,
-    "dy": 10.65,
-    "size": 12.0,
-    "text": "AGREEMENT FOR SUPPLY OF GREY FABRIC"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 15,
-    "page": 1,
-    "runs": 15,
-    "worst_over_tolerance": 41.49,
-    "worst_pt": 123.43
-   }
-  ],
-  "runs_matched": 15,
-  "worst_dy": 123.4
- },
- "docxml": "7e38f58e2888a816b52efda783ac4510be8cf564f390ed0590652bb01f25cf2e",
- "engine": "76ea28c21e01ef34",
+ "name": "69_two_col_legal_numbered_clauses",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T04:56:29",
+ "passed": 31,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "23_line_pitch",
   "38_list_markers",
+  "43_within_10pt_x",
   "44_header_footer",
   "45_char_accuracy",
+  "47_margins",
   "60_text_column_right_edge"
  ],
- "name": "69_two_col_legal_numbered_clauses",
- "passed": 32,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42
+ "displacement": {
+  "med_dy": 52.3,
+  "worst_dy": 79.8,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 12,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 12,
+    "n_out": 12,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 79.82,
+    "worst_over_tolerance": 26.83
+   }
+  ],
+  "n_out": 12,
+  "out_runs": [
+   {
+    "abs_pt": 79.82,
+    "dy": 79.82,
+    "size": 8.5,
+    "text": "Schedule I within twenty four hours."
+   },
+   {
+    "abs_pt": 79.77,
+    "dy": 79.77,
+    "size": 8.5,
+    "text": "The job worker shall receive, weigh and "
+   },
+   {
+    "abs_pt": 77.35,
+    "dy": 77.35,
+    "size": 8.5,
+    "text": "2."
+   },
+   {
+    "abs_pt": 70.59,
+    "dy": 70.59,
+    "size": 8.5,
+    "text": "thereafter."
+   },
+   {
+    "abs_pt": 69.55,
+    "dy": 69.55,
+    "size": 8.5,
+    "text": "register, and shall furnish a receipt in"
+   },
+   {
+    "abs_pt": 52.45,
+    "dy": 52.45,
+    "size": 8.5,
+    "text": "per annum shall accrue on any amount rem"
+   },
+   {
+    "abs_pt": 52.11,
+    "dy": 52.11,
+    "size": 8.5,
+    "text": "6."
+   },
+   {
+    "abs_pt": 35.81,
+    "dy": 35.81,
+    "size": 8.5,
+    "text": "The principal shall supply grey fabric i"
+   },
+   {
+    "abs_pt": 35.81,
+    "dy": 35.81,
+    "size": 8.5,
+    "text": "The principal shall pay the job work cha"
+   },
+   {
+    "abs_pt": 33.39,
+    "dy": 33.39,
+    "size": 8.5,
+    "text": "1."
+   },
+   {
+    "abs_pt": 23.88,
+    "dy": 23.88,
+    "size": 8.5,
+    "text": "Executed at Erode on the twenty eighth d"
+   },
+   {
+    "abs_pt": 13.04,
+    "dy": 13.04,
+    "size": 12.0,
+    "text": "AGREEMENT FOR SUPPLY OF GREY FABRIC"
+   }
+  ]
+ },
+ "docxml": "c41e2dcb9739130a98c6e1936b98c8023f1699a2891708d48859bf5e8e395638",
+ "engine": "76ea28c21e01ef34",
+ "checks": "410325-1797655943"
 }
