@@ -5041,7 +5041,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:gst-invoice-multipage-item-table": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -5077,10 +5077,15 @@
     "at": "2026-12-19 21:19",
     "outcome": "reverted",
     "reason": "Engine bisect, clean build per step (stale classes in out/ had made every step read 10.44): 15 Nov 10.44, i=101 0.43, i=102 0.84, i=103 7.34, i=104 28.55. Attribution by flag: autoScope=single 28.55, "
+   },
+   {
+    "at": "2026-12-19 21:39",
+    "outcome": "reverted",
+    "reason": "Arm: pay each page's overrun out of the page's own last gap before its lines are re-laid, scoped by the ratio at DocxWriter:2742. Built, measured on the tree engine: share5 28.55 -> 0.43, clean/none, "
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-19T15:49Z",
+  "last_attempt": "2026-12-19T16:09Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "reverted"
@@ -5090,8 +5095,9 @@
    "the three post-passes are innocent on this document: real-path conversion with them disabled and with them applied both read share5 28.55, identical, against a 10.44 baseline. The deficit is in the writer and needs an engine-commit bisect. Also measured: Google records carry no 18_displacement.med_dy at all (0 of 244) because 'checks' is a fingerprint string in the Google store and a check dict in the LO store, so the fit-the-charge-to-med_dy instruction has no Google data to fit; and 29 of the 78 measured regression rows are displaced UP, so no single downward charge can be the payer. See FINDINGS/19DEC-ROW-1-IS-THE-WRITER-AND-GOOGLE-HAS-NO-DISPLACEMENT-DATA-19DEC-relay.md"
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "regression:mutual-fund-statement": {
   "attempts": 1,
