@@ -440,6 +440,10 @@ def convert_one(args):
         # The sidecar itself is written by ensure_sidecar(), which the corpus path calls too -
         # it used to live only here, and the corpus never calls this function.
         ensure_sidecar(src)
+        # `_side` WAS READ HERE AND DEFINED ONLY IN THE OTHER CONVERSION PATH. Measured 19 Dec
+        # 2026: `convert_one` raised `NameError: name '_side' is not defined` on every document,
+        # so the per-document path could not convert anything at all while the corpus path worked.
+        _side = os.path.splitext(src)[0] + ".ocr.json"
         shard = "/scratch/work/.cc-shard-%s" % str(abs(hash(src)) % 100000)
         if os.path.isdir(shard):
             shutil.rmtree(shard, ignore_errors=True)

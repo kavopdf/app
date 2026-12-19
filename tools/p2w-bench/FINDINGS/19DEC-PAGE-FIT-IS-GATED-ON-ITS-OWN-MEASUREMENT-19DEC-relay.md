@@ -151,11 +151,28 @@ rather than queued.
 * **Settled:** the three documents are not a fresh-pod artifact and not a font problem. They are the
   page-fit pass, by bisection, twice-measured, on the same engine and the same bytes.
 * **Settled:** the pass can keep its two refusals cleared without costing anybody anything.
-* **Not settled, and named here so the next run does not re-derive it:** the corpus cache key is
-  `engine + pdf hash + docx size` and it does **not** include the post-pass code. A fresh conversion
-  of `041122-Account_Opening_Form` today emits `452aae839a0b...` where the committed cache holds
-  `1639bfff7b5a...`, deterministically, twice - so the cache carries bytes from an older
-  `corpus-convert.py` and a verdict measured on them is a verdict on a document the tree no longer
-  produces. That is the same class as commit `d25b0dd18` fixed for the engine binary, one level out.
-  It is why only the five documents this pass touches were re-converted here, and it is the next
-  defect to fix: the key must cover the converter.
+* **Correction to an earlier draft of this finding, kept so the error is not repeated.** This run
+  first wrote that the corpus cache key does not cover the post-pass code, on the evidence that a
+  conversion of `041122-Account_Opening_Form` produced `452aae839a0b...` where the committed cache
+  holds `1639bfff7b5a...`. **That was this run's own probe harness, not the pipeline.** The real
+  conversion path applies `ReadingOrder.apply()` as well as the three post-passes; the probe
+  harness reproduced only the post-passes. Re-run through `corpus-convert.py --force` - all 244
+  documents, the real path - exactly **2** documents move bytes against the committed
+  `benchmarks/DOCX-HASHES.json`, and they are the two this change restores
+  (`one-page-rotated-180-degrees` `0373b365` -> `ca2f5240`, `very-long-single-column-table`
+  `1ac641e8` -> `2dde22b3`). Every other document, including `041122` and the Fillable form, rebuilds
+  to its committed hash. The cache key is not the defect; a harness that skips a step of the
+  pipeline is, and it is worth writing down because it produced a plausible wrong number twice.
+
+* **Two real defects this run did find, both fixed or named:**
+  1. `corpus-convert.py::convert_one` raised `NameError: name '_side' is not defined` on every
+     document - `_side` is defined only in the corpus conversion path (line 968) and read in
+     `convert_one` (line 459). The per-document path could not convert anything at all while the
+     corpus path worked, which is exactly the sort of hole a run discovers only by calling the
+     function. Fixed in this run's commit.
+  2. `_page_fit` is **not idempotent**: an independent measurement on a fresh pod found a second
+     application moves `041122` `1639bfff` -> `657b4879` and the Fillable form `b6848c4a` ->
+     `f1a82acb` (`row_diffuse` fires again, returning `(0,79,0)` and `(0,82,0)`), while a third
+     application is a fixed point. `_merge_carriers` and `_merge_baselines` are idempotent
+     immediately (0 of 48 documents move on a second run). The gate written here copies the file
+     before the pass, so it is safe against this; a caller that applies the pass twice is not.

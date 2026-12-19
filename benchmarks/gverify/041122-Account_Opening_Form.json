@@ -2,7 +2,7 @@
  "name": "041122-Account_Opening_Form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-19T13:13:15",
+ "at": "2026-12-19T13:49:36",
  "passed": 26,
  "total": 47,
  "failed": [
@@ -69,8 +69,8 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 69.12,
-    "worst_over_tolerance": 32.91
+    "worst_pt": 69.26,
+    "worst_over_tolerance": 32.98
    },
    {
     "page": 4,
@@ -114,8 +114,8 @@
     "n_out": 103,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 78.95,
-    "worst_over_tolerance": 22.56
+    "worst_pt": 78.2,
+    "worst_over_tolerance": 22.34
    },
    {
     "page": 9,
@@ -371,7 +371,7 @@
    }
   ]
  },
- "docxml": "452aae839a0b845abde89f5a2b1adb76e33c64dd5d3606d6a5e4e35dcfb13711",
+ "docxml": "1639bfff7b5adc44309c37e07d54d39b5174805d20ab4f9ca6927a744b4583b8",
  "engine": "76ea28c21e01ef34",
  "checks": "410325-1797684323"
 }
