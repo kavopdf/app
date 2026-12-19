@@ -1,21 +1,26 @@
 # P2W Watchdog - Run Report
 
-**19 Dec 2026 · 15:03 IST**
+**19 Dec 2026 · 18:03 IST**
 
 > Nothing is stopped.
 
-This run corrected today's trend row with the tool's own amend, because it had stored a stale Google count against the live tables, and confirmed the fixer is holding a live slot and landing attempts. No stage needed moving: nothing was paused, released, reopened or recreated. This watchdog has no cron tool, so a paused or zombie cron could not be moved by automation even if one appeared - the exact calls it would have made are recorded in BLOCKERS.md.
+This pass found the pipeline moving and changed nothing in it. The fixer slot had been claimed by a live
+run minutes before the check, so no slot was released, and today's trend row was already committed, so none
+was appended. What was recorded in BLOCKERS.md instead is that the refusal count has fallen to nil, which
+removes the page-count barrier that was explaining the flat .txt row, and that this watchdog has no cron
+tool: a paused or zombie cron cannot be moved by automation from here, and the calls it would have made are
+written out there. That is a missing tool, not a decision waiting on anyone.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 1.3 h |
-| matrix | done | 244 of 244 (233 on the engine in the tree) | 1.3 h |
-| classify | superseded |  | 1.2 h |
-| fix | moving | 9 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 233 clean, 11 failing | 5.8 h |
+| measure-google | done | 244 of 244 | 4.3 h |
+| matrix | done | 244 of 244 (233 on the engine in the tree) | 4.3 h |
+| classify | superseded |  | 4.2 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 233 clean, 11 failing | 8.8 h |
 
 ## Trend
 
