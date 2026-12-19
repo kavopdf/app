@@ -31045,3 +31045,4 @@
 {"t": 1797670101.0021873, "ist": "14:18:21", "ev": "beat", "d": "relay: took the slot from a dead :50 run (43+ min without a beat); verifying the instrument before taking pending row 1"}
 {"t": 1797670344.3146758, "ist": "14:22:24", "ev": "beat", "d": "instrument fix landed (unbuilt pod no longer reads as a stale store); starting pending row 1, regression:350_question_paper"}
 {"t": 1797670499.5551882, "ist": "14:24:59", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797670519.2355227, "ist": "14:25:19", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
