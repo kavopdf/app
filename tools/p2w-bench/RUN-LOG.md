@@ -1,4 +1,3 @@
-| 16 Dec 17:18 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/1 moved) |
 | 16 Dec 17:24 | fixer | slot FORCED released - one engine arm built, measured on both renderers and through Drive, refuted on blast radius (97 of 244) and reverted - corpus byte-identical to HEAD on 244 of 244, regress PASS; two agents recorded; t |
 | 16 Dec 18:00 | fixer | slot claimed - fixer running |
 | 16 Dec 18:40 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +197,4 @@
 | 19 Dec 14:33 | fixer | attempt regression:350_question_paper -> reverted (0/42 moved) |
 | 19 Dec 14:38 | fixer | slot claimed - fixer running |
 | 19 Dec 14:47 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
+| 19 Dec 14:50 | fixer | attempt regression:33_sans_nondefault_body -> lead (0/42 moved) |

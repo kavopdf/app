@@ -795,3 +795,4 @@
 {"at": "2026-12-19 14:29", "attempt": 3, "class": "regression:350_question_paper", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-19 14:33", "attempt": 4, "class": "regression:350_question_paper", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-19 14:47", "attempt": 5, "class": "regression:350_question_paper", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-19 14:50", "attempt": 5, "class": "regression:33_sans_nondefault_body", "outcome": "lead", "requeues": 0, "round": 1, "status": null}

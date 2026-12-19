@@ -1466,3 +1466,24 @@ rebuild of `76ea28c21e01ef34` is byte-identical to the committed store on all 24
 refuted - see `FINDINGS/QUESTION-PAPER-AUTO-LINE-IS-LOAD-BEARING-19DEC-relay.md`. The short version:
 the fractional `w:line` is what keeps this document on ONE Google page, so it is not an emission
 defect; the repair is to stop writing three same-baseline fragments as three paragraphs.
+
+## 2026-12-19 15:20 IST - what this relay run found, in the order it matters
+**1. An unbuilt pod was reading as a stale store** (landed). `--report` said "244 record(s) in the
+store, 0 of them measured on the engine in the tree" over 244 records that carried that engine, because
+the byte check has nothing to hash without a build; `pending.py` read the same store as "39/42". A run
+that believes it re-renders 244 documents through Google. Now: bytes decide when the build exists, the
+stamp is the fallback when it does not, and the report prints how many rows rest on the weaker evidence.
+**2. The same rule's second copy was still byte-blind** (landed). `report.py._record_current` returned
+True on the engine stamp before looking at `docxml`, so a row measured on bytes this build does not emit
+read as current - the defect gverify fixed on 19 Dec, in the copy nobody fixed.
+**3. The queue handed out spent rows as row 1** (landed). Nine `regression` rows at 5 of 5 attempts with
+state `open`. Pending 198 -> 196; the spent rows are counted and named, and `skip.py --reset` re-opens one.
+**4. `350_question_paper`'s compaction is load-bearing** (measured, not fixed). Removing the per-page
+auto construct restores the source pitch exactly in LibreOffice and turns the document into a Google
+page-count refusal. The fold moves the page the other way. What is left is the height arm, not found.
+**5. `33_sans_nondefault_body` is an ANCHORING row, not a text row** (measured). LibreOffice matches the
+source within a point; Google is 40/42 with 59_shape_anchor reading 19 judged and 1 in place - 18
+anchored runs move inside their own boxes. The next run should take anchored-run placement, not flow.
+**6. Reproducibility is not the problem it looked like.** A forced rebuild of `76ea28c21e01ef34`
+reproduces the committed store on 244 of 244. "236 verified" on a fresh pod is a stale-classes build -
+run `pod-build`/`pod-prep.sh` before believing the store is stale.
