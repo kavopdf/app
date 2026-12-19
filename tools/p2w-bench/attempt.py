@@ -333,11 +333,28 @@ def heartbeat():
     "how long since this run last did anything", which is the question the next run is
     actually asking. A dead run frees the slot 45 minutes after its last attempt instead
     of 45 minutes after its start; a live run keeps the slot it is using.
+
+    IT TOUCHES fixer_last_beat, NOT fixer_started. This function used to write
+    `s["fixer_started"] = time.time()`, which is the one line round.py's own heartbeat
+    documents as having caused two faults ("A HEARTBEAT MUST NOT REWRITE THE CLAIM"), and
+    the same line survived here. Measured 19 Dec, fixer run claimed 11:00:
+
+      * the run's window moved forward on every attempt - RUN.json read started_ts
+        05:43:01 for a run that claimed at 05:30:15, which is the 98-minute understatement
+        in FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md by the other
+        road;
+      * and it desynchronised the sandbox-local marker claim() writes, so
+        round.py --heartbeat printed "no fixer claim held by this sandbox - beacon written,
+        slot untouched" on every beat after the first attempt. The beacon stopped landing,
+        which is exactly how a live run reads as dead to the next one.
+
+    round.py:claim() reads `newest = max(started, last_beat, doing_since)`, so last_beat is
+    the field that carries liveness, and the claim's age means what it says again.
     """
     try:
         import time
         s = json.load(open(ROUND, encoding="utf-8"))
-        s["fixer_started"] = time.time()
+        s["fixer_last_beat"] = time.time()
         json.dump(s, open(ROUND, "w", encoding="utf-8"), indent=2)
     except Exception:
         pass                    # a heartbeat that fails must never lose the attempt

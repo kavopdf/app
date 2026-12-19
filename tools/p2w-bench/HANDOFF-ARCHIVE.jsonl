@@ -1661,3 +1661,5 @@
 {"_list": "notes", "_entry": {"at": "17:23", "text": "agent deployed: explore / A - diagnose why Google paginates the four refused documents - found the 768pt-vs-42"}}
 {"_list": "agents", "_entry": {"id": "00_pB-04", "class": "00_page_count", "angle": "B", "question": "which construct puts eq-matrix-05 on two Google sheets and whether any general change clears it", "expected": "12:50", "deployed": "14:09", "status": "running", "finding": "", "deployed_at": "2026-12-18T14:09"}}
 {"_list": "notes", "_entry": {"at": "17:23", "text": "agent deployed: explore / B - synthesise the whole page-count history: 43 distinct approaches, what is proven "}}
+{"_list": "notes", "_entry": {"at": "17:25", "text": "attempt 172 on 00_page_count -> reverted (0/4 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:25", "text": "attempt 173 on 00_page_count -> reverted (0/4 moved)"}}
