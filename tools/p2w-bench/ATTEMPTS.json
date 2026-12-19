@@ -4596,12 +4596,26 @@
   "state": "closed"
  },
  "regression:350_question_paper": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-15 00:21",
     "outcome": "reverted",
     "reason": "Narrowed e46dc8b21's keepAuto to pages whose modelled Google excess is under half the sheet: LibreOffice share5 58.96 -> 0.38 and 4 of 244 documents better, 0 worse, regress.py --check PASS. Then put in front of Google with a HEAD control in the same batch: HEAD 1 page for all four, the arm 2/2/2/3 - four documents that Google renders correctly today become page-count refused. Reverted (f4fba2ddf out)."
+   },
+   {
+    "at": "2026-12-19 13:12",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/FINDINGS/QUESTION-PAPER-PAGE-PITCH-IS-A-FRACTIONAL-AUTO-LINE-19DEC-relay.md"
+     ],
+     "last_engine_commit": "no engine change - a lead, not a fix"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ARM: measure where the 93 pt goes. Google 39/42, page 1 spans 31.1-742.7 against the source's 36.0-835.4; the [08] row marks are 21.6 pt apart in the render and 26.6 pt in the source. 35 of the document's 70 paragraphs declare w:line below 200 with lineRule=auto (w:line=17 is 7 percent of a line) and Google clamps each to the glyph box. Ruled out: the post-passes (raw ConvertOne and the shipped build carry identical w:spacing) and page-fit (no tables, no explicit page break). NOT LANDED: 67 of 244 documents carry such a paragraph and this run had no budget for 67 Google renders, so the fix is named and not attempted.",
+    "total": 5
    }
   ],
   "last_attempt": "2026-12-14T18:51Z",

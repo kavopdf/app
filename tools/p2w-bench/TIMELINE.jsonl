@@ -30984,3 +30984,8 @@
 {"t": 1797667019.141205, "ist": "13:26:59", "ev": "beat", "d": "corpus-slice: 60 of 69 converted"}
 {"t": 1797667024.52717, "ist": "13:27:04", "ev": "beat", "d": "corpus-slice: 69 of 69 converted"}
 {"t": 1797667361.0744827, "ist": "13:32:41", "ev": "beat", "d": "page-fit landed (Prakashan 11->10 Google); measuring the 5 changed documents"}
+{"t": 1797668017.3214974, "ist": "13:43:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797668021.2901945, "ist": "13:43:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797668025.0653465, "ist": "13:43:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797668029.185045, "ist": "13:43:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797668033.009622, "ist": "13:43:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
