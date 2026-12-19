@@ -31184,3 +31184,4 @@
 {"t": 1797672690.9534438, "ist": "15:01:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797672697.2143445, "ist": "15:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797673232.3135855, "ist": "15:10:32", "ev": "beat", "d": "row 1 eq-fraction-03: root cause found (e3d0ac784 1.18em charge), building the two-charge variant"}
+{"t": 1797673397.2926245, "ist": "15:13:17", "ev": "beat", "d": "variant built: rewrite trigger on floor charge; 132 of 244 docx changed; scoring before/after"}
