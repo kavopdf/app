@@ -1,10 +1,10 @@
 # P2W Classifier - Run Report
 
-**19 Dec 2026 · 13:51 IST**
+**19 Dec 2026 · 21:05 IST**
 
 > 39 classes cover 231 failing documents across 244 measured in Google.
 
-This run found the phase was already `fix`, so it did not re-sort the corpus or advance anything. It did the one job a standing-down classifier still owes: the Google table had drifted out of date as new measurements landed, so the capability table was regenerated from the store, committed on its own, and the slot released. The movement since the last table is coverage, not repair - documents that had only been checked on page count were measured on the full check set, so more of them now show up failing. Nothing was fixed this run.
+This run found the pipeline already in the fix phase, with the Google capability table current against the measurement, so it stood down instead of re-sorting a table the fixer is already working from. Nothing was reclassified; the slot was released clean.
 
 ## Classes, biggest first
 
@@ -23,7 +23,7 @@ This run found the phase was already `fix`, so it did not re-sort the corpus or 
 | `44\_header\_footer` | **31** | 12 |
 | `05\_chars\_extra` | **20** | 18 |
 | `25\_invisible\_text` | **16** | 7 |
-| `26\_text\_overlap` | **13** | 14 |
+| `26\_text\_overlap` | **13** | 13 |
 | `35\_rotation` | **12** | 12 |
 
 ## Where the measurement stands
