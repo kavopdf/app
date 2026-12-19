@@ -116,12 +116,48 @@ Two things fall out of these and they matter more than the page counts:
   against a sheet of 820 pt. The model says 792.0. The difference is not text — page 8 is 155 pt of
   Verification text and ~275 pt of empty paragraphs and 18 anchored shapes.
 
-**So the next arm is not a shave of any declaration.** It is a construct question about what
-segment 7 puts on its second sheet: the 18 `wp:anchor` shapes in that segment (their absolute y
-places them past the sheet), and the empty paragraphs around the Verification block. Measure with
-`probe-docx.sh` and the page-to-segment map, and read page 8's ink against page 7's free space
-before choosing — the two numbers that decide it are 673.0 (page 7's last ink) and 152.7 (its free
-body).
+### 4c. CORRECTED the same run: the 275 pt is NOT empty paragraphs and NOT the anchors
+
+The paragraph above was written from the page ink alone and it is wrong. A source read of the bytes
+and the emitters decomposes page 8 exactly, and the decomposition is to a tenth of a point:
+
+    row 22  w:trHeight 4630, atLeast + cantSplit   231.50 pt
+    row 23  w:trHeight  827                         41.35 pt
+    post-table carrier (POST_TABLE_TW = 80 tw)       4.00 pt
+                                                   ---------
+                                                   276.85 pt   <- the "roughly 275 pt"
+    page 8 total                                    432.60 pt
+    432.60 - 276.85 =                               155.75 pt   <- Google-only row growth
+
+* **The 26 anchors in that segment (not 18 — 3 page fills, 14 hairlines, 9 tick boxes, all
+  `wps:wsp`) sit in ONE carrier paragraph and cost Google one 13.44 pt line box.** They take no flow
+  height in Word or LibreOffice because every one is `relativeFrom="page"` + `wrapNone`. My §4b
+  attribution to them was wrong.
+* **The 33 empty `<w:p>` in the segment are one per text-less cell, each `w:line="1" exact` with no
+  run, inside rows already taller than they are.** They add nothing. My §4b attribution to them was
+  wrong too.
+* **The 155.75 pt is row 22 laid taller than its own declaration.** Its cell-1 run is
+  `<w:r><w:rPr><w:rFonts w:ascii="Effra"/><w:b/><w:color w:val="2A2076"/></w:rPr>` — **no `<w:sz>`**.
+  It resolves through the `TableText` style to 10 pt, and Google lays its own ~12.2 pt box on 3,159
+  characters of one run: 155.75 / 13.44 = 11.6 extra line boxes. LibreOffice honours the declared
+  `exact` 200 tw and the row stays at 231.5 pt. **That asymmetry is the whole Google/LibreOffice
+  difference on this page.**
+
+So the two levers, and they must be applied together — neither alone clears it:
+
+1. **Make a run carry the size its line box was built from.** `runXml()` 7661-7666 and
+   `cellParaXml()` 10789-10792 both guard on `if (half > 0)`, so a run with no size inherits
+   `docDefaults` 11 pt and is laid at Google's box while the paragraph declares a 1 twip one. Note
+   the shape-run half of this is the reverted `7b38fcc0f`, which was measured on this document at
+   12 -> 11 and cost 8 documents a check — so it must be scoped to **cell text runs**, not to the
+   hairline carriers, and measured on the full corpus before it lands.
+2. **Then shave ~28 pt of row slack**, because the table's declarations total 848.1 pt on an 820 pt
+   sheet. With row 22 at its declaration the segment is 616 + 277 = 893 pt, still 73 pt over.
+
+The settling measurement, if only one is taken: put `<w:sz w:val="2"/>` on row 22's cell-1 run,
+render through `probe-docx.sh`, and read page 8's ink. If it falls from 432.6 to ~277 pt, the
+mechanism is confirmed and lever 2 is the only remaining work. Expect **162.9 pt** for a Nastaliq
+card row declared at 63.5 pt on Prakashan by the same rule.
 
 ## 5. Prakashan: the same lever, no movement
 
