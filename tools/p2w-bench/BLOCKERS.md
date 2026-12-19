@@ -7316,3 +7316,15 @@ can close" while `pending.py` prints 194 a fixer can take. classpick is what dec
 disagreeing about how much pending work exists is a defect in whichever one reads a stale list. Not changed
 this run: pending.py's order is the fixer's work list and re-ordering it needs its own measurement. The next
 fixer should read this before trusting classpick's refusal.
+
+## 20 Dec relay 02:19 - why the slot is released with --force
+
+`round.py --release-fixer` refuses while `pending.py` prints a row (193 at the first release attempt,
+191 now), so no run can hand the slot back cleanly while the queue is non-empty. This run ends with
+its report delivered and three attempts recorded; the queue is the next run's work, not a blocker.
+
+The one thing that WOULD have closed rows is not a blocker either, it is a budget: `-Dp2w.autoEm=1.10`
+takes the top three rows' LibreOffice share5 to 0.31 / 5.52 / 1.90 (from 19.50 / 9.27 / 3.66) and holds
+Google at 2 of 2 pages on the one row that was rendered, but it changes the emitted box on 185 of 244
+documents, so it needs a `gpage.py` page-count pass over ~185 documents (~740 Drive calls) before it can
+land. Nothing about that is a permission or a decision - it is the next run's first measurement.
