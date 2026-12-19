@@ -30270,3 +30270,6 @@
 {"t": 1797637789.929683, "ist": "05:19:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797637793.6417239, "ist": "05:19:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797638809.2064784, "ist": "05:36:49", "ev": "beat", "d": "recording 3 measured arms on page-count (cantSplit inert, blank page, Prakashan text loss)"}
+{"t": 1797638814.2795353, "ist": "05:36:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797638814.3218212, "ist": "05:36:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797638818.0844996, "ist": "05:36:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
