@@ -30557,3 +30557,4 @@
 {"t": 1797647038.4644513, "ist": "07:53:58", "ev": "beat", "d": "p2w.py: scoring policy-2col-spanning-section (12 in this pass)"}
 {"t": 1797647048.5149095, "ist": "07:54:08", "ev": "beat", "d": "p2w.py: scoring price-list-right-aligned-amo (2 in this pass)"}
 {"t": 1797647058.1160824, "ist": "07:54:18", "ev": "beat", "d": "p2w.py: scoring property-tax-receipt (4 in this pass)"}
+{"t": 1797647067.7335532, "ist": "07:54:27", "ev": "beat", "d": "p2w.py: scoring question-paper-marks-right-m (6 in this pass)"}
