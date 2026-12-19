@@ -1,0 +1,133 @@
+# Google charges 0.75 pt for every RULED table row and ignores every row-height knob — the table drift is 0.75 pt a row, not a line-box charge
+
+**20 Dec 2026 · fixer slot claimed 03:02 IST · engine in tree `76ea28c21e01ef34`**
+**Stage at the time: STAGE B.** `gverify.py --report`: Google refused **0**, LibreOffice refused **0**,
+pending **193**. Every number below came out of a tool this run, on a live Google Docs render.
+
+---
+
+## 1. Why this row, and why the table is the right place to look
+
+Measured on `benchmarks/gverify/*.json`, all 244 records:
+
+    documents failing exactly ONE Google check     49
+    of those, the check they fail                  18_displacement   49 of 49
+    documents failing 18_displacement in Google   217 of 244
+    documents failing 18_displacement in LibreOffice 147 of 244
+
+So the whole of the near-miss population is one check, and 40 of the 49 are ruled tables
+(`table-with-no-header-row`, `bus-timetable-station-left-times-right`, `mobile-bill`,
+`purchase-order`, `eway-bill`, `insurance-policy-schedule`, `341_shipping_manifest`,
+`362_price_list_dense`, `marksheet-university-consolidated`, ...).
+
+`18_displacement` is SKIPPED at 3/3 and carries 23 historical attempts. It was re-opened for this
+run on a **new instrument**, not on a new opinion: the previous 23 attempts all steered by a
+`med_dy` summary. This run put the docx through Google Docs itself and read the **row pitch** —
+the distance between consecutive table rows in the exported PDF — which no earlier attempt on this
+class had measured.
+
+## 2. The control: the Google loop reproduces the committed verdict
+
+`table-with-no-header-row`, HEAD docx (`docxml 0253ddb4…`, engine `76ea28c21e01ef34`), staged,
+uploaded, converted, exported, scored:
+
+    GOOGLE 46/47  fail: 18_displacement    med_dy 11.1  worst_dy 371.7  n_out 196  bad_pages [0]
+
+which is the committed `benchmarks/gverify/table-with-no-header-row.json` to the digit. The loop is
+a live control, not a new variable.
+
+## 3. The mechanism, read off three renders of the same page
+
+Row pitch, measured as the baseline distance between consecutive date cells in the left column
+(PyMuPDF, `span["origin"][1]`):
+
+| render | row pitch (pt) |
+|---|---|
+| **source PDF** | **18.40, 18.40, 18.40, 18.40, 18.40** |
+| **LibreOffice** | 18.00, 18.00, 19.00, 18.00, 19.00 (follows the declared `w:trHeight` 360/360/380 tw; mean 18.4) |
+| **Google, HEAD** | 19.15, 19.15, 18.90, 19.15, 18.90 |
+
+LibreOffice lays the row heights the engine declares, and the engine declares them so that the
+**mean** is the page's 18.40 — which is exactly why LO reads `med_dy 0.5, n_out 2 of 215` on this
+document and passes the table. Google lays **+0.75 pt on every row**, uniformly, so the drift
+accumulates down the table: 0.75 × 40 rows is the 30 pt `med_dy 11.1` / `worst_dy 371.7` reads.
+
+**The 0.75 pt is the table's RULES, and it is a flat allowance, not a width.** Eight arms, each a
+byte change to the same HEAD docx, each rendered through Google Docs and exported:
+
+| arm (only the named bytes differ from HEAD) | Google row pitch | verdict |
+|---|---|---|
+| HEAD | 19.15 / 18.90 | the state being fixed |
+| `<w:tcMar>` 0 on all 208 cells (cell margins) | 19.15 / 18.90 | **refuted** — render identical to HEAD; Google ignores cell margins here |
+| `w:trHeight val=368 hRule="exact"` on all 26 rows | 19.90 / 18.90 | **refuted, worse** — Google does not implement exact row height |
+| `w:before="0"` in all 208 cell paragraphs | 18.75 / 19.50 | content stops binding; Google = declared + 0.75 |
+| `w:line="1"` in all 208 cell paragraphs | 18.75 / 19.50 | **identical to the arm above** — `w:line` moves nothing once content is under the floor |
+| `w:trHeight val=353 (17.65) hRule="atLeast"` | 19.15 / 18.15 | **refuted** — lowering the declared height does not pull the row down; content binds |
+| `w:tblBorders w:sz="2"` | 19.15 / 18.90 | not proportional to width |
+| `w:tblBorders w:sz="8"` | 19.15 / 18.90 | **identical to sz=2 and to HEAD's sz=4** |
+| `w:tblBorders` all `nil` | **18.40 / 18.15** | the source pitch, exactly |
+
+Three conclusions, all measured:
+
+1. **Google honours no row-height knob the engine has.** `hRule="exact"` is ignored (and costs
+   0.75 pt more); `hRule="atLeast"` is a floor Google never reaches, because the content is what
+   binds; `w:tcMar` is ignored; `w:before` and `w:line` only move the row while content is above the
+   declared floor.
+2. **Google adds a flat 0.75 pt to a row that carries a rule.** sz=2, sz=4 and sz=8 all lay 19.15;
+   `nil` lays 18.40. The charge is for the rule's *presence*, not its width — which is why every
+   attempt to trade the rule's thickness failed.
+3. **The engine's row-height model is calibrated for LibreOffice only.** It writes the row "a rule
+   short" in both `w:trHeight` and the cell's `w:line` (`DocxWriter.java:9394-9401`), which is right
+   for a renderer that charges the rule once. Google charges it once more, per row.
+
+## 4. The arm that fixes the pitch, and why it still does not land
+
+`w:tblBorders` → `nil` puts Google's table pitch on the source's 18.40 pt. Measured on three
+documents through Google Docs, scored with `verify_google.py`:
+
+| document | HEAD med_dy / worst_dy / n_out | nil-borders med_dy / worst_dy / n_out | checks |
+|---|---:|---:|---|
+| `table-with-no-header-row` | 11.1 / 371.7 / 196 | **3.9** / 207.1 / **210** | 18 still fails |
+| `bus-timetable-station-left-times-right` | 10.1 / 536.8 / 174 | 10.1 / 536.8 / 174 | 18 still fails — **no change at all** |
+| `mobile-bill` | 16.4 / 164.3 / 104 | **9.7** / **182.3** / 110 | 18 still fails **and gains 59_shape_anchor** |
+
+`mobile-bill` fails `18_displacement` alone in the committed store; under nil-borders it fails
+`18_displacement` **and** `59_shape_anchor`. That is a document made worse on a check, which
+OWNERSHIP §4d does not allow to land for any reason. `table-with-no-header-row` improves `med_dy`
+but its `n_out` rises 196 → 210, and `bus-timetable` does not move at all — so the arm is not even
+a consistent improvement inside the class.
+
+**Nothing was landed. The engine is byte-identical to HEAD.** `regress.py --check` was not run
+because there is no change to check; nothing in `app/` was edited this run.
+
+## 5. What this tells the next attempt on the class
+
+The drift is **0.75 pt × (ruled rows)**, a per-row constant, and the two renderers differ by exactly
+that constant. A fix therefore cannot be a single number written into `w:trHeight`: LO needs the
+declared height to equal the pitch, Google needs declared + 0.75 to equal the pitch, and the same
+attribute cannot be both. The two shapes that could satisfy both, neither tried yet:
+
+* **Draw the rules somewhere Google does not charge for.** The charge is for `w:tblBorders`
+  membership. A horizontal rule emitted as a paragraph bottom border (`w:pBdr`) on the cell's
+  paragraph, or as an anchored line shape, is not a table border. Untested — and the engine already
+  has a shape/anchor path, so it is a real option, not a wish.
+* **Give the row its height through content, not through `w:trHeight`.** With `w:before` and
+  `w:after` split so that `before + line` is the source's row-top→baseline distance and `after`
+  carries the remainder, LO's content equals the pitch while the baseline stays put. Whether Google
+  then lays `content + 0.75` or `content` alone is unmeasured; the `before=0` arm (18.75 = declared
+  + 0.75) says the 0.75 survives even when content is tiny, so this arm is likely refuted too — but
+  it is refutable for the price of one render.
+
+The instrument to use is the one this run used: `gverify.py --stage` → upload →
+`GOOGLEDRIVE_CREATE_FILE` (as `application/vnd.google-apps.document`) →
+`GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` (PDF) → `verify_google.py <source.pdf> <export.pdf>`,
+and read the **row pitch** from the export with PyMuPDF. `med_dy` alone cannot tell a per-row
+charge from a page move; the pitch can.
+
+## 6. What this run did NOT do, said plainly
+
+* No engine change, no rebuild of the corpus, no `regress.py --check` — because no patch survived
+  measurement. The only tree changes are this finding and the attempt record.
+* The nine probe Google Docs created by this run are still in the `KavoPDF-Verify` folder
+  (`11-mkegjnnIOmVdO7c44nDSgxrw2qkWn6`); the no-delete rule stopped this run removing them, and
+  `VERIFY-GOOGLE.md`'s delete-after-each-document step is left to a run that may take it.

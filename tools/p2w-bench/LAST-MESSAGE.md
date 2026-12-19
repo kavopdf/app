@@ -1,27 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 02:18 → running IST · 26 min**
-
-## Stage, and the two refusal counts that decide it
-
-| | |
-|---|---|
-| **Stage** | **B - the pending list.** Stage A is clear: no refusal stands on either renderer |
-| Google, page-count refusals | **0 of 243** |
-| LibreOffice, page-count refusals | **0 of 244** |
-| Pending rows | **191** at claim, **191** at close |
-| **Google, pass every check offered** | **13 of 243** - the primary renderer |
-| **LibreOffice, pass every check offered** | **62 of 244** - the secondary one, never quoted alone |
-
-## Patches in hand, and what landed
-
-| | |
-|---|---|
-| Landed this run | **0** |
-| In hand, measured, not landed | **1** - `-Dp2w.autoEm=1.10`, and it improves the top three rows on the LibreOffice leg: `mutual-fund-statement` 19.50 -> 0.31, `payslip-label-left-amount-right` 9.27 -> 5.52 (under its 5.59 baseline), `06_rect_paid_stamp_red_transparent` 3.66 -> 1.90 |
-| Why not landed | it changes the emitted box on every rewritten page and this run could not re-measure Google page counts across the corpus. Landing on that gap is the trade Stage A forbids |
-| Rows closed | **0** |
-
+**20 Dec 2026 · slot 03:02 → running IST · 1 min**
 
 
 ## Clean count
@@ -36,35 +15,30 @@
 
 ## Progress
 
-| Check-instances passing | **9714** of 10591 (91.7%) on 243 documents |
-| Check-instances still failing | **877** |
+| Check-instances passing | **9759** of 10638 (91.7%) on 244 documents |
+| Check-instances still failing | **879** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **13** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:06_rect_paid_stamp_red_transparent` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 02:31 | **reverted** | 0/42 | five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only |
-| 02:44 | **reverted** | 0/38 | same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; |
-| 02:45 | **reverted** | 0/42 | -Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count p |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Row 1 was worked with five arms, each measured on both renderers, and nothing was landed. What this
 > run established is the exact size of one number the pipeline has been asserting.
@@ -118,21 +92,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrgeneral-purpose-01` | fit the per-line Google charge against displacement. | 02:36 | - | - |
-| `regrgeneral-purpose-02` | split the 86 regression rows into document damage, i | 02:43 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:18 → running · 26 min |
+| Slot window | 03:02 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
-| Longest silence | **10.3 min** — from 02:20:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **20 min of 25 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 9 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,15 +110,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `heartbeat from a run that does not hold fixer: gverify: measuring 2 remaining docs through Google`
-- `regression:mutual-fund-statement -> reverted`
-- `regression:payslip-label-left-amount-right -> reverted`
+| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -169,38 +131,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-## Three rows, one arm
-
-Rows 1 to 3 of the pending list are the same defect family - the last flow paragraph on the page is
-a footer whose gap pays the page's charged cell growth - and one arm moves all three:
-
-| row | HEAD share5 | `-Dp2w.autoEm=1.10` | baseline | closes? |
-|---|---:|---:|---:|:--|
-| `mutual-fund-statement` | 19.50 | **0.31** (`clean/none`) | 12.05 | yes, if Google holds |
-| `payslip-label-left-amount-right` | 9.27 | **5.52** | 5.59 | yes, if Google holds |
-| `06_rect_paid_stamp_red_transparent` | 3.66 | **1.90** | 0.00 | no, still above its baseline |
-
-Google page count held at 2 of 2 on row 1 through a real Drive round trip. Rows 2 and 3 were not
-rendered through Google this run, which is exactly why the arm is not landed.
-
-## The second agent: the pending list is not all document damage
-
-The 191-row queue was taken apart against the committed history, and the regression rows split three
-ways - 86 of them, not 89:
-
-| kind | rows | what it is |
-|---|---:|---|
-| damage to a document | **10** | `word/document.xml` changed inside the interval that wrote the score |
-| the instrument | **46** | the row first crossed its baseline on a commit that touched only `RANKING.csv` / `CENSUS` - 27 on `0d7d7a223` (8 Dec, 244 rows replaced in one file) and 19 on `560986db8` (27 Nov) - or moved with the bytes frozen |
-| undecidable | **30** | the score was written inside a 17-day hole in the byte manifest (29 Nov - 16 Dec), and the 15 Nov baseline has no committed byte record at all |
-
-The baseline table's provenance is not stated anywhere in it: last written 2026-12-03 by
-`586327f1e`, 115 of its 213 original values rewritten since 17 Nov, no engine, scorer, renderer or
-date field, and `RENDERER-REBASELINE.json` says it was measured by "a LibreOffice build nobody
-recorded". Only one of the 56 commits to `benchmarks/p2w.py` since 14 Nov changes the `share5`
-arithmetic (`559552528`, orientation normalisation) and it can only lower a score, so it cannot
-explain a rise.
-
-**This is recorded, not acted on.** No row was deleted, re-sorted or exempted on it: the next run
-should confirm row by row, with the byte proof, before the list shrinks.
