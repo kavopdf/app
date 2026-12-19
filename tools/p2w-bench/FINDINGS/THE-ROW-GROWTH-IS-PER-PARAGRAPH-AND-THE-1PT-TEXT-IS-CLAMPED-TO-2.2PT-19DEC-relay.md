@@ -222,3 +222,53 @@ It now writes `fixer_last_beat`. Verified in the same run: `attempt.heartbeat()`
 `fixer_started` identical before and after and moves `fixer_last_beat`, and `round.py --heartbeat`
 then answers *"fixer claim refreshed - doing: ..."* and pushes `refs/heads/beacon-fixer` where it had
 previously stood down. Commit `1d0d4eae4`.
+
+---
+
+## 9. THE CAUSE, measured to half a point: the text is in a 22.8 pt column where the page draws 96.8 pt
+
+A second agent decomposed page 7 of the HEAD export against `word/document.xml` and the numbers
+reconcile to **0.48–1.48 pt of cell inset, with nothing left over**. Every figure below is read from
+`HEAD-041122.google.pdf` (rules from `get_drawings()`, spans from `get_text("dict")`) and from the
+`.docx`'s own `word/document.xml`.
+
+    row  w:trHeight   declared   real drawn   difference   cell3 block in the render
+     19      583 tw     29.15 pt     52.00 pt     +22.85     51.12 pt   (8 lines + 7 lines + gap)
+     20      820 tw     41.00 pt     73.00 pt     +32.00     72.52 pt
+     21      820 tw     41.00 pt     58.00 pt     +17.00     56.52 pt
+     22      816 tw     40.80 pt     57.00 pt     +16.20     56.52 pt
+
+    page 7   all 22 rows: declared 559.60 pt, drawn 660.00 pt, difference +100.40 pt
+
+and the row that spills the sheet, row 22, adds up exactly:
+
+    content as declared                      34.80 pt
+    content as drawn                         56.52 pt      +21.72
+      of which  +15.00   ten line advances at 2.70 pt instead of the declared 1.20
+                + 5.40   two paragraph gaps at 13.50 pt instead of the declared w:before 10.80
+                + 1.32   the line box at 2.52 pt instead of 1.20
+    w:trHeight floor 40.80 was 6.00 pt looser than the declared content, so
+    real = 40.80 + 21.72 - 6.00 + 0.48 (cell inset) = 57.00 pt
+
+**And the reason those paragraphs are eight lines long is the column they are in.** The page-7 table
+is emitted with three columns — `w:tblGrid` **363 / 10636 / 456 twips** = 18.1 / **531.8** / **22.8 pt** —
+and the cell that overflows is the **22.8 pt** one (x ≥ 572 in the render). The page draws that
+material in a **96.8 pt** column (`FORM NO.60`'s fourth column, rules at 318.7 and 415.5). The same
+text, in a column **4.2× narrower**, wraps into 6–8 lines where the page has 2 — and at 2.25 pt the
+line box is 2.70 pt, so each of those lines costs 2.25× what the writer charged.
+
+That is the whole refusal on this document, and it explains every arm that failed:
+
+* **shaving `w:trHeight`** cannot help: the content is 21.72 pt *taller* than the declaration.
+* **giving the runs a size** cannot help: the lines are already drawn at 2.25 pt and the pitch is
+  already scaled with them.
+* **scaling the whole grid to the page's band** cannot help: it keeps the wrong RATIO between the
+  columns (531.8 : 22.8 instead of 175.7 : 96.8), so the narrow column stays narrow.
+
+**The arm for the next run, stated exactly:** give a ruled table's columns the widths the page draws
+for them, attributed by the row rules that cross them — on this document, column 2 from 531.8 pt to
+175.7 pt and column 3 from 22.8 pt to 96.8 pt. It is the same defect `62_table_columns`
+(source 23 / render 14) and `66_table_cell_width` (source 9 / render 3) have been reporting all along.
+The measurement is two minutes with §7c's recipe plus the span read in §9; the risk is that a column
+model change touches every ruled table in the corpus, so it must be measured on the full corpus and
+on Google before it lands.
