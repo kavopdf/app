@@ -198,3 +198,4 @@
 | 19 Dec 18:46 | fixer | attempt open:table-across-page-break-repeated-header -> kept (1/? moved) |
 | 19 Dec 18:46 | fixer | attempt open:one-page-rotated-180-degrees -> kept (1/? moved) |
 | 19 Dec 19:25 | fixer | attempt regression:gst-invoice-multipage-item-table -> reverted (0/? moved) |
+| 19 Dec 19:26 | fixer | slot FORCED released - no reason given |
