@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 02:18 → running IST · 18 min**
+**20 Dec 2026 · slot 02:18 → running IST · 24 min**
 
 ## Stage, and the two refusal counts that decide it
 
@@ -20,7 +20,7 @@
 | Landed this run | **0** |
 | In hand, measured, not landed | **1** - `-Dp2w.autoEm=1.10`: row 1's LibreOffice share5 **19.50 -> 0.31** (`clean/none`), Google page count held at 2 of a 2-page source |
 | Why not landed | it changes the emitted box on every rewritten page and this run could not re-measure Google page counts across the corpus. Landing on that gap is the trade Stage A forbids |
-| Committed | `b4143ef55` - two findings and `ATTEMPTS.json` |
+| Committed | findings plus `ATTEMPTS.json`, then this report |
 | Attempts | `regression:mutual-fund-statement` **1 -> 2 of 5**, reverted with its reason |
 | Rows closed | **0** |
 
@@ -105,59 +105,6 @@
 > `build-engine.sh`, and the arms whose measurement was made on a stale binary were discarded rather
 > than reported.
 
-### The run before this one said
-
-> Row 1 was worked with a real change, measured on both legs, and it was reverted on evidence -
-> one document got worse. What this run established is the size of the number the pipeline has
-> been compensating against.
->
-> The engine's spacer comment claims Google draws `w:line` exact at **21.6 %** of the declaration.
-> Measured this run through Drive, dose-response, one render per arm on `362_price_list_dense`:
-> HEAD med_dy **+16.2** (254 of 257 runs out); spacer zeroed **-2.2** (so a 15.2 pt declaration is
-> charged **18.38 pt**); all-in-`w:before` **+13.0**, which is what the 1:1-before model predicted
-> before the render. That solves to `w:before` 1:1 and `w:line` at **1.70x**. The second document
-> agrees to the twip: `59_landscape_mixed_portrait` page 2 charges 24.36 pt for 19.5 pt declared
-> (**1.82x**) and the change moved its table **4.86 pt** - the over-charge exactly. A control arm
-> (same bytes re-uploaded) reproduced +16.2, so the instrument is faithful.
->
-> So `SPACER_SPEND_FRAC` 0.70 -> 1.00 is a real win: row 1 goes med_dy 6.1 -> 1.2, n_out 38 -> 12 of
-> 39 runs, worst_over_tolerance 3.57 -> 1.83, `59_shape_anchor` anchors 30 -> 15; LibreOffice clean
-> 62 -> 82 on the full re-score. It was built, all 244 converted, **243 of 243 re-scored**, published
-> and gated - and then reverted, because `table-across-page-break-repeated-header` went share5
-> **2.01 -> 32.40**. Word and LibreOffice suppress `w:before` at the top of a page and Google honours
-> it, so on a spacer that starts a page the all-before form removes the gap from the LibreOffice leg.
-> The narrowing was tried and refuted in the same run: a writer-side guard on `ctx.newPage ||
-> ctx.flowY < 0f` does not fire (the emitted bytes for that document were unchanged), because the
-> page top is the renderer's decision. And no partial fraction exists - `before'+1.76*line'` equal to
-> the declaration with the sum held constant forces `line'=0`. All or nothing.
->
-> Zero documents became clean. One row closed (attempts exhausted, 5 of 5, now skipped and revisited
-> in the last cycle). The finding is committed and the patch is on a branch, so the next run starts
-> from the law instead of from the 21.6 % figure.
->
->
-> One attempt, on **row 1, `59_landscape_mixed_portrait`**, and it was measured, not guessed. Both
-> renderers failed `18_displacement` only (LibreOffice 41/42, Google 40/42). Matching the source
-> against a LibreOffice render run by run on page 2: the first ink is within 1.20 pt, then the
-> annexure table drifts a constant 0.5 pt per row - source pitch 18.00 pt, render 17.50 pt, exactly
-> `ROW_RUNG_UNDER_TW` compounding on a uniform grid - reaching -4.48 pt, which is 1.46 pt past the
-> check's 3.02 pt tolerance at size 9.5.
->
-> Change: `ROW_RUNG_GRID_BUDGET_TW = 50`, so a uniform grid may spend 50 twips of rung in total (five
-> rows) instead of ten rows - a row count cannot bound a sum. Built, corpus converted 244 of 244,
-> measured after: worst drift -4.48 → -3.60 pt, 23 of 244 documents moved, the check still fails.
-> **Reverted**, not frozen: it closes nothing, it moves 23 documents, and its changed set could not be
-> re-rendered through Google inside the slot; `regress.py --check` correctly refused the commit on the
-> unmeasured engine. Rows closed: **0**.
->
-> The rung is about 2.7 pt of the 4.48. Rows 1 and 2 are unchanged under the cap, so roughly 1.8 pt
-> comes from a second contribution in the same table. That is the next run's question, and the answer
-> is not a smaller budget - that would be a rule for one document.
->
-> Accounts share 19% of their significant words - a different account (the cut is 50%).
-
-Accounts share 17% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -174,17 +121,18 @@ Accounts share 17% of their significant words - a different account (the cut is 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `regrgeneral-purpose-01` | fit the per-line Google charge against displacement. | 02:36 | - | - |
+| `regrgeneral-purpose-02` | split the 86 regression rows into document damage, i | 02:43 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:18 → running · 18 min |
+| Slot window | 02:18 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
+| Tool beats | 25 |
 | Longest silence | **10.3 min** — from 02:20:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 17 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **20 min of 23 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -192,9 +140,9 @@ Accounts share 17% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##################` |
-| other - not attributed to a tool | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `###################` |
+| other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -212,11 +160,33 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 192. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 193. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 192 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 193 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## The second agent: the pending list is not all document damage
+
+The 191-row queue was taken apart against the committed history, and the regression rows split three
+ways - 86 of them, not 89:
+
+| kind | rows | what it is |
+|---|---:|---|
+| damage to a document | **10** | `word/document.xml` changed inside the interval that wrote the score |
+| the instrument | **46** | the row first crossed its baseline on a commit that touched only `RANKING.csv` / `CENSUS` - 27 on `0d7d7a223` (8 Dec, 244 rows replaced in one file) and 19 on `560986db8` (27 Nov) - or moved with the bytes frozen |
+| undecidable | **30** | the score was written inside a 17-day hole in the byte manifest (29 Nov - 16 Dec), and the 15 Nov baseline has no committed byte record at all |
+
+The baseline table's provenance is not stated anywhere in it: last written 2026-12-03 by
+`586327f1e`, 115 of its 213 original values rewritten since 17 Nov, no engine, scorer, renderer or
+date field, and `RENDERER-REBASELINE.json` says it was measured by "a LibreOffice build nobody
+recorded". Only one of the 56 commits to `benchmarks/p2w.py` since 14 Nov changes the `share5`
+arithmetic (`559552528`, orientation normalisation) and it can only lower a score, so it cannot
+explain a rise.
+
+**This is recorded, not acted on.** No row was deleted, re-sorted or exempted on it: the next run
+should confirm row by row, with the byte proof, before the list shrinks. Committed as
+`FINDINGS/PENDING-REGRESSION-PROVENANCE-10-DAMAGE-46-INSTRUMENT-30-UNDECIDABLE-20DEC-agent.md`.
