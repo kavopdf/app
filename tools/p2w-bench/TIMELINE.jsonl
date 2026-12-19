@@ -32396,3 +32396,11 @@
 {"t": 1797721770.4456487, "ist": "04:39:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797721774.5321481, "ist": "04:39:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797721778.5818126, "ist": "04:39:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721790.4112868, "ist": "04:39:50", "ev": "attempt", "d": "regression:mutual-fund-statement -> reverted"}
+{"t": 1797721790.4368787, "ist": "04:39:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797721790.4578853, "ist": "04:39:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721794.5759602, "ist": "04:39:54", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797721796.2260904, "ist": "04:39:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721800.6892188, "ist": "04:40:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797721819.388171, "ist": "04:40:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797721824.660226, "ist": "04:40:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

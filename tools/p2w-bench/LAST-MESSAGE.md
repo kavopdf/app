@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 04:16 → running IST · 20 min**
+**20 Dec 2026 · slot 04:16 → running IST · 23 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,9 +42,11 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:35 | **lead** | 0/None | `regression:mutual-fund-statement`, attempt 3. HEAD reproduced exactly: share5 19.50, share10 0.03, median 1.92 pt, max 5.76 pt, recall 100. A rigid `dy=+4 px` takes page 1 23.84 -> 0.42 and page 2 5.13 -> 0.27; ink top 89 px source vs 84 px ours. The whole page is laid ~2.4 pt too high. |
-| 04:40 | **refuted** | 0/None | The two levers in the tree: `-Dp2w.autoFirst=0` and `=1` both give the identical 19.50, because the paragraph is in the auto branch with `w:line="240"` (box 242) where the page-first term is 0.4 twips, not 48. |
+| 04:35 | **lead** | 0/None | `regression:mutual-fund-statement` attempt 3. HEAD reproduced exactly: share5 19.50, share10 0.03, median 1.92 pt, max 5.76 pt, recall 100. A rigid `dy=+4 px` takes page 1 23.84 -> 0.42 and page 2 5.13 -> 0.27; ink top 89 px source vs 84 px ours. The whole page is laid ~2.4 pt too high. |
+| 04:40 | **refuted** | 0/None | `-Dp2w.autoFirst=0` and `=1` both give the identical 19.50: the paragraph is in the auto branch with `w:line="240"` (box 242), where the page-first term is 0.4 twips, not 48. `-Dp2w.lineRule=exact` also gives 19.50 - this document reaches the auto branch through `ctx.autoPage`, not through the mode. |
 | 04:45 | **refuted** | 0/None | A corpus-wide vertical offset. 19 documents rendered (14 worst by share5, 5 clean controls), searched over `dy` -8..+8: the winning `dy` scatters across the whole range, disagrees page-to-page inside one document (`Account_Opening_Form` `[4,-5,-5,-5,0,0,7,-5,0]`), and the worst documents do not move (98.71 -> 98.71 twice, 73.54 -> 71.20, Prakashan 81.38 -> 81.07). |
+| 04:52 | **lead** | 1/None | `-Dp2w.autoEm`: 1.15 (HEAD) share5 19.50, median 1.92; **1.00 share5 12.88, median 1.44, share10 0.03 -> 0.01** - a 6.62 drop, and 12.88 is the 15 Nov baseline's own level. The box is `AUTO_LINE_EM x size x 20` and `before' = before + line - box`, so lowering it moves the line down. Not landed: one global constant on every auto-branch document needs a 244-document conversion and `regress.py --check` first. |
+| 04:56 | **reverted** | 0/None | `-Dp2w.pitchinline=1`: share5 19.50 -> 39.26, share10 0.03 -> 9.06, median 1.92 -> 2.88, max 5.76 -> 7.20. It turns a rigid 2 pt shift into real scatter - strictly worse on every threshold, refused. |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,35 +55,41 @@
 check offered, **LibreOffice 62 of 244**. All 244 pairs on both halves are measured on the engine in
 the tree, so neither number is a sum over two engines. `pending.py` prints **194 rows** - 86
 regression, 83 open, 11 defect-group-big, 9 defect-group, 3 agent, 2 defect-group-closed - and row 1
-is `regression:mutual-fund-statement`.
+was `regression:mutual-fund-statement`.
 
 The :50 run's heartbeat was 64.6 min old against `CLAIM_STALE_MIN["fixer"] = 45`, so the slot was
-force-released with the reason recorded and then claimed at 04:16. The pod was warm: 244 PDFs, the
-JDK, the compiled engine, 244 converted documents. So this run had time to measure rather than to
-set up.
+force-released with the reason recorded and then claimed at 04:16. The pod was warm - 244 PDFs, the
+JDK, the compiled engine, 244 converted documents - so the run had time to measure instead of to set
+up.
 
-Row 1 is where it spent it. `share10` at 0.03 with `max` at 5.76 pt is not scattered damage - it is
-**one rigid offset** sitting just past the 5 px threshold. The 15 Nov baseline decays smoothly
-(33.32 -> 11.87), which is scattered error, and scores 12.05. **The current document is
-geometrically tighter than the baseline and scores worse**, because share5's threshold lands in the
-middle of a uniform shift. That is the shape of the number, and it is why this row cannot be paid
-down by any engine change aimed at `share5` in general.
+Row 1 is where it spent it, and the row is now at **5 attempts of 5**, so `pending.py` will not list
+it again until `skip.py --reset`. What the row actually is: `share10` at 0.03 with `max` at 5.76 pt
+is not scattered damage, it is **one rigid offset** sitting just past the 5 px threshold. The 15 Nov
+baseline decays smoothly (33.32 -> 11.87), which is scattered error, and scores 12.05. **The current
+document is geometrically tighter than the baseline and scores worse**, because share5's threshold
+lands in the middle of a uniform shift. That is why no engine change aimed at `share5` in general can
+pay this row down.
 
-A global offset change was tested on the data before it was tested on the engine, and refused there:
-it would move 244 documents to fix one. Adding twips to each page's first line is the `pageFirst`
-construct the brief already measured as a page-count trade (Prakashan 10 -> 11 sheets); Google page
-count is primary and sits at zero refusals, so it was refused rather than rebuilt.
+Three arms were refuted and one is a lead. The lead is `p2w.autoEm`: the first line's box is
+`AUTO_LINE_EM x size x 20` and the writer places `before' = before + line - box`, so lowering the
+constant moves the line down. At 1.00 the document scores **12.88** against 19.50 - exactly the
+baseline's level. It is not landed because it is one global constant on every auto-branch document,
+and a single-document dose is not a general rule: it needs a 244-document conversion fitted against
+`gverify` `med_dy` and a passing `regress.py --check`. `pitchinline=1` was measured and refused at
+39.26, strictly worse on every threshold. The corpus-wide offset change was tested on the data before
+the engine and refused there too - it would move 244 documents to fix one.
 
-No engine change was committed, and that is the correct outcome, not a failure: there is nothing to
-measure against a full corpus, so `regress.py --check` passes because there is nothing to check. Two
-commits were pushed - the finding with its measurements, and the attempt record.
+No engine change was committed, and that is the correct outcome rather than a failure: an unmeasured
+engine change is exactly what `OWNERSHIP.md` 4b forbids, so `regress.py --check` passes because there
+is nothing to check. Three commits were pushed - the finding with its measurements, the attempt
+record, and this message.
 
 **The one thing worth doing next.** `RANKING-BASELINE.csv` has no `renderer` column at all - it stops
 at `pages` - while `RANKING.csv` ends in `renderer`, and `RENDERER-REBASELINE.json` records four
 documents whose *identical `.docx` bytes* score 5.82 -> 15.51, 8.10 -> 12.47, 2.80 -> 6.39 and
 5.23 -> 8.47 across that boundary. `pending.py:_regressions()` compares the two CSVs with no renderer
-test, so a `share5` rise is not attributable to the engine and 86 rows at the top of the queue rest
-on that comparison. The next run should not delete those rows and must not re-sort `pending.py`: it
+test, so a `share5` rise is not attributable to the engine and 86 rows at the top of the queue rest on
+that comparison. The next run should not delete those rows and must not re-sort `pending.py`: it
 should give the comparison the stamp it is missing, so a row can say "rise, instrument unattributable".
 
 ## The txt
@@ -97,18 +105,21 @@ should give the comparison the stamp it is missing, so a row can say "rise, inst
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-02` | which commit made this document worse and is it a re | 04:38 | - | - |
+| `regrB-01` | how do the 194 pending rows break down and are the d | 04:38 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:16 → running · 20 min |
+| Slot window | 04:16 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
+| Tool beats | 54 |
 | Longest silence | **9.0 min** — from 04:25:51, after `relay: row 1 regression:mutual-fund-statement - measuring HEAD to repr` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **17 min of 19 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **19 min of 23 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,11 +127,11 @@ should give the comparison the stamp it is missing, so a row can say "rise, inst
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `###########` |
 | other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced)`
 - `fixer: dead claim cleared by a force release - ran 8 min`

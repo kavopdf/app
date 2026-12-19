@@ -807,3 +807,5 @@
 {"at": "2026-12-20 02:44", "attempt": 1, "class": "regression:payslip-label-left-amount-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 02:45", "attempt": 1, "class": "regression:06_rect_paid_stamp_red_transparent", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 04:35", "attempt": 3, "class": "regression:mutual-fund-statement", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-20 04:39", "attempt": 4, "class": "regression:mutual-fund-statement", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-20 04:39", "attempt": 5, "class": "regression:mutual-fund-statement", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

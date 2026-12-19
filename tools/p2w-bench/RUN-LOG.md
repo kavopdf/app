@@ -1,5 +1,3 @@
-| 17 Dec 03:17 | fixer | slot claimed - fixer running |
-| 17 Dec 04:18 | fixer | slot claimed - fixer running |
 | 17 Dec 05:11 | fixer | attempt 00_page_count -> kept (1/? moved) |
 | 17 Dec 05:23 | fixer | slot FORCED released - no reason given |
 | 17 Dec 05:53 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 20 Dec 04:16 | fixer | slot FORCED released - no reason given |
 | 20 Dec 04:16 | fixer | slot claimed - fixer running |
 | 20 Dec 04:35 | fixer | attempt regression:mutual-fund-statement -> lead (0/? moved) |
+| 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> lead (1/? moved) |
+| 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> reverted (0/? moved) |

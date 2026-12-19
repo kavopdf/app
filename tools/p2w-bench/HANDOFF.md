@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| textpagerow-size-01-01 | text-matrix-size | pagerow-size-01 | which expression produces Glyph.size, and what a getYScale patch does  | 03:19 | 02:35 | running |  |
-| colupagestructure-census-02-01 | column-geometry | pagestructure-census-02 | where the surplus sheets of 041122 go, and an arm that removes the row | 03:19 | 03:20 | running |  |
 | pageA-02 | page-count:041122-Account_Opening_Form | A | are the table columns wide enough to hold the source text at the true  | 04:51 | 04:55 | landed | FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md |
 | pageB-02 | page-count:041122-Account_Opening_Form | B | what construct emits the duplicated right-margin text column and how m | 04:51 | 04:58 | landed | FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md |
 | 00_pA-01 | 00_page_count | A | what page-count arms have NOT been tried, with the repo evidence for e | 05:45 | 05:41 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | regrgeneral-purpose-02 | regression:mutual-fund-statement | general-purpose | split the 86 regression rows into document damage, instrument drift an | 02:43 | 02:38 | running |  |
 | 18_dA-01 | 18_displacement | A | decompose the residual after the table row pitch is corrected, from th | 03:18 | 03:52 | running |  |
 | 18_dB-01 | 18_displacement | B | read DocxWriter.java and price the w:after row-height arm, with line n | 03:18 | 03:56 | running |  |
+| regrA-02 | regression:mutual-fund-statement | A | which commit made this document worse and is it a real engine regressi | 04:38 | 04:21 | running |  |
+| regrB-01 | regression:mutual-fund-statement | B | how do the 194 pending rows break down and are the debt justifications | 04:38 | 04:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:47` attempt 5 on regression:350_question_paper -> reverted
-- `14:50` attempt 5 on regression:33_sans_nondefault_body -> lead (0/42 moved)
-- `15:37` 19dec fixer: Google page count measured live for the three documents the 15:13 relay called refused - 9/9, 9/9, 10/10, so Stage A is genuinely empty. Store page counts are still absent for 244 of 244; gpage.py can fill them.
-- `17:24` attempt 5 on regression:eq-fraction-03 -> reverted (0/4 moved)
 - `18:45` attempt 1 on open:very-long-single-column-table -> kept
 - `18:46` attempt 1 on open:table-across-page-break-repeated-header -> kept
 - `18:46` attempt 1 on open:one-page-rotated-180-degrees -> kept
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:18` agent deployed: 18_displacement / A - decompose the residual after the table row pitch is corrected, from the committe
 - `03:18` agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers
 - `04:35` attempt 3 on regression:mutual-fund-statement -> lead
+- `04:38` agent deployed: regression:mutual-fund-statement / A - which commit made this document worse and is it a real engine regression or an u
+- `04:38` agent deployed: regression:mutual-fund-statement / B - how do the 194 pending rows break down and are the debt justifications still tru
+- `04:39` attempt 4 on regression:mutual-fund-statement -> lead
+- `04:39` attempt 5 on regression:mutual-fund-statement -> reverted
 
 ## Where the rest of the state lives
 

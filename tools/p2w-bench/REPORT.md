@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 04:16 → running IST · 21 min**
+**20 Dec 2026 · slot 04:16 → running IST · 23 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 04:35 | **lead** | 0/None | MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) ta |
+| 04:39 | **lead** | 1/None | DOSE-RESPONSE FOUND, NOT LANDED. The first-line placement is the auto branch's box: boxTw = AUTO_LINE_EM * size * 20 = 1.15 * 10.5 * 20 = 242, and spacing() writes before' = before + line - box. Lower |
+| 04:39 | **reverted** | 0/None | p2w.pitchinline=1 measured and REFUSED: share5 19.50 -> 39.26, share10 0.03 -> 9.06, median 1.92 -> 2.88, max 5.76 -> 7.20. Moving the whole pitch into w:line takes the document from a rigid 2pt shift |
 
 ## Why nothing moved, in this run's own words
 
@@ -50,82 +52,41 @@
 
 ### The run before this one said
 
-> Nothing moved because nothing could land, and the reason is arithmetic that the pipeline had not
-> measured before this run.
+> **Stage B, and both refusal counts are zero.** `gverify.py --report` this turn: Google refused 0 of
+> 244, LibreOffice refused 0 of 244. Clean side by side, Google first: **Google 13 of 244** pass every
+> check offered, **LibreOffice 62 of 244**. All 244 pairs on both halves are measured on the engine in
+> the tree, so neither number is a sum over two engines. `pending.py` prints **194 rows** - 86
+> regression, 83 open, 11 defect-group-big, 9 defect-group, 3 agent, 2 defect-group-closed - and row 1
+> is `regression:mutual-fund-statement`.
 >
-> `18_displacement` is the whole of the near-miss population: **49 of 244** documents fail it and only
-> it, and **217 of 244** fail it at all. Forty of the 49 are ruled tables. The class is parked at 3/3
-> with 23 historical attempts, every one of them steered by a `med_dy` summary. This run changed the
-> instrument instead of the argument: it staged the docx, uploaded it, converted it to a Google Doc,
-> exported the PDF and read the **table row pitch** straight out of the export with PyMuPDF. No earlier
-> attempt on the class had done that.
+> The :50 run's heartbeat was 64.6 min old against `CLAIM_STALE_MIN["fixer"] = 45`, so the slot was
+> force-released with the reason recorded and then claimed at 04:16. The pod was warm: 244 PDFs, the
+> JDK, the compiled engine, 244 converted documents. So this run had time to measure rather than to
+> set up.
 >
-> The control came back exact - `table-with-no-header-row` on the HEAD docx scored `46/47, fail
-> 18_displacement, med_dy 11.1, worst_dy 371.7, n_out 196`, digit for digit the committed store. So the
-> instrument is trustworthy and the arms below are real measurements.
+> Row 1 is where it spent it. `share10` at 0.03 with `max` at 5.76 pt is not scattered damage - it is
+> **one rigid offset** sitting just past the 5 px threshold. The 15 Nov baseline decays smoothly
+> (33.32 -> 11.87), which is scattered error, and scores 12.05. **The current document is
+> geometrically tighter than the baseline and scores worse**, because share5's threshold lands in the
+> middle of a uniform shift. That is the shape of the number, and it is why this row cannot be paid
+> down by any engine change aimed at `share5` in general.
 >
-> **The drift is 0.75 pt per ruled row.** Source row pitch 18.40 pt. LibreOffice 18.40 - it lays the
-> declared `w:trHeight`, and the engine declares those so that their mean is the page's pitch, which is
-> why this document reads `med_dy 0.5, n_out 2 of 215` in LibreOffice and passes the table outright.
-> Google 19.15, uniformly, every row, and 0.75 x 40 rows is the 30 pt that `med_dy 11.1` and
-> `worst_dy 371.7` are made of.
+> A global offset change was tested on the data before it was tested on the engine, and refused there:
+> it would move 244 documents to fix one. Adding twips to each page's first line is the `pageFirst`
+> construct the brief already measured as a page-count trade (Prakashan 10 -> 11 sheets); Google page
+> count is primary and sits at zero refusals, so it was refused rather than rebuilt.
 >
-> **The 0.75 is the rule, not its width.** `tblBorders` at `sz=2`, `sz=4` and `sz=8` all lay 19.15;
-> all-`nil` lays 18.40. And Google honours no row-height knob the engine owns: `hRule="exact"` is
-> ignored and costs more (19.90); `w:tcMar` on all 208 cells is a byte change with an identical render;
-> `w:trHeight=353` does not pull the row down because the content is what binds; `w:before=0` and
-> `w:line=1` both land on `declared + 0.75`. That is eight arms, six of them refutations.
+> No engine change was committed, and that is the correct outcome, not a failure: there is nothing to
+> measure against a full corpus, so `regress.py --check` passes because there is nothing to check. Two
+> commits were pushed - the finding with its measurements, and the attempt record.
 >
-> **The arm that fixes the pitch still cannot land.** `tblBorders` to `nil` puts the pitch on the
-> source's 18.40, and on `table-with-no-header-row` it takes `med_dy` 11.1 -> 3.9. But `n_out` rises
-> 196 -> 210, `bus-timetable-station-left-times-right` does not move at all (10.1 / 536.8 either way),
-> and `mobile-bill` goes 16.4 -> 9.7 while **gaining `59_shape_anchor`** - it fails only
-> `18_displacement` in the committed store, so that is a document made worse on a check. OWNERSHIP
-> section 4d does not allow that to land for any reason, and it is right not to: a fix that trades one
-> check for another is the trade this pipeline exists to refuse.
->
-> So the engine is byte-identical to HEAD, `regress.py --check` passes because there is nothing to
-> check, and the run's product is a mechanism rather than a patch. That is the honest shape of it. The
-> next arm is named and cheap: the charge is for `w:tblBorders` membership, so the rule has to move
-> somewhere Google does not charge for - a paragraph bottom border (`w:pBdr`) or an anchored line - or
-> the row height has to be carried by `w:after` instead of `w:trHeight`. Each is one render to refute.
->
-> A ninth arm, run after the finding was first written, moved the rule off the table: `tblBorders`
-> `nil` plus a `w:pBdr` bottom border on all 208 cell paragraphs reaches the source's 18.40 pt pitch
-> and takes `med_dy` to 3.9. That proves the charge is specifically `w:tblBorders` membership - and
-> refutes the arm on geometry, not on the check: 148 segments totalling 7 598 pt against the source's
-> 29 full-width strokes totalling 14 797 pt, a median segment of 59 pt against 510. The rule stops
-> being a rule. So the row-height half of the defect now has a measured lever, and the rule half does
-> not, which is a better place for the next run than where this one started.
->
-> Two sub-agents then worked the residual, and between them they moved the question on further than the
-> arms did. The first decomposed the borders-removed render: 213 of 215 matched runs sit between +2.91
-> and +5.16 pt, so what is left is a **constant offset, not a scatter**, and it begins as a +7.07 pt step
-> at the table's top edge and decays to +4.8 by the last row. That also explains why `n_out` rose when
-> `med_dy` fell - a uniform offset puts every run out at once, where an accumulation leaves a few
-> accidentally near their baseline. The second priced the third shape (`w:after`) and closed it without
-> a render: the file already measured that content-equals-pitch lays `pitch + rule` in LibreOffice too.
-> It also caught a stale claim in this run's own finding - the engine charges the rule **once**, in
-> `w:line`, and the comment saying "in BOTH places" was superseded by the code beneath it. The finding
-> is corrected in place rather than left standing.
->
-> So the next arm is neither the pitch nor the rule. It is the first-row step at the top of the table,
-> which accounts for about 208 of the 210 out-runs, plus the running foot for the other two.
->
-> The third arm is the one that finally moves the document, and it is a different mechanism from the
-> border charge. The engine writes a spacer paragraph immediately before each table with its pitch as
-> `w:before=172` plus a 3.75 pt hairline `w:line` under `lineRule="exact"`. LibreOffice lays 12.35 pt.
-> Google ignores `exact` and lays the paragraph mark's own line box, so the gap from the last prose line
-> to the first table row comes out 30.42 pt against the source's 22.60. Taking 141 tw out of that one
-> `w:before` on the HEAD docx, measured on a live Google render: gap 30.42 -> 23.37, `med_dy` 11.1 ->
-> 5.3, `worst_dy` 371.7 -> 193.9, `n_out` 196 -> 164 against a budget of 11. The two mechanisms are
-> independent and additive - 0.75 pt per ruled row, plus one 7.8 pt step at every table's top - and
-> neither alone clears the check.
->
-> It is still not landed, and for the same reason as everything else this run: 141 tw is this
-> document's own measurement, and a general rule has to come from how the engine sizes its spacers
-> against what Google charges a spacer paragraph. Guessing that number is the mistake the pipeline has
-> made before and this run is not going to repeat it in order to have something to commit.
+> **The one thing worth doing next.** `RANKING-BASELINE.csv` has no `renderer` column at all - it stops
+> at `pages` - while `RANKING.csv` ends in `renderer`, and `RENDERER-REBASELINE.json` records four
+> documents whose *identical `.docx` bytes* score 5.82 -> 15.51, 8.10 -> 12.47, 2.80 -> 6.39 and
+> 5.23 -> 8.47 across that boundary. `pending.py:_regressions()` compares the two CSVs with no renderer
+> test, so a `share5` rise is not attributable to the engine and 86 rows at the top of the queue rest
+> on that comparison. The next run should not delete those rows and must not re-sort `pending.py`: it
+> should give the comparison the stamp it is missing, so a row can say "rise, instrument unattributable".
 
 ## The txt
 
@@ -140,18 +101,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-02` | which commit made this document worse and is it a re | 04:38 | - | - |
+| `regrB-01` | how do the 194 pending rows break down and are the d | 04:38 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:16 → running · 21 min |
+| Slot window | 04:16 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
+| Tool beats | 54 |
 | Longest silence | **9.0 min** — from 04:25:51, after `relay: row 1 regression:mutual-fund-statement - measuring HEAD to repr` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **17 min of 19 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **19 min of 23 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,11 +123,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `###########` |
 | other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced)`
 - `fixer: dead claim cleared by a force release - ran 8 min`

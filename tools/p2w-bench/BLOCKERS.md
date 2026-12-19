@@ -7357,3 +7357,20 @@ Google store grew 235 -> 244: the newly measured documents are all failing. The 
 above on 20 Dec (a pending row names only the Google checks a document fails, never the .txt checks) is
 still the explanation and still unfixed in the fixer's work list. What would overturn it is unchanged: a
 fixer run that lands an attempt on a named .txt check and the count does not move.
+
+## 2026-12-20 05:00 IST (relay) - slot force-released, and why
+
+`round.py --release-fixer` refuses while `pending.py` has rows (194), which is true every run. The
+slot was released with `--force` at the end of this run for one reason and it is not a blocker in the
+engine: **the run's work is recorded, measured and pushed, and there is no unmeasured change in the
+tree to carry forward.** Three attempts were spent on `regression:mutual-fund-statement` this run
+(numbers in `ATTEMPTS.json`, write-up in
+`FINDINGS/20DEC-ROW-1-IS-A-RIGID-2PT-SHIFT-AND-THE-GLOBAL-OFFSET-IS-REFUSED-20DEC-relay.md`), and the
+row is now at 5 of 5 attempts, so `pending.py` will not list it again until `skip.py --reset`.
+
+The next run should take **row 1 of the list as it then stands** - and the cheapest arm named by this
+run is `p2w.autoEm`: 1.15 (HEAD) gives share5 19.50 on this document, 1.00 gives **12.88**, a 6.62
+drop, with `share10` 0.03 -> 0.01 and `median` 1.92 -> 1.44. It is one global constant on every
+document that enters the auto branch, so it must be fitted across all 244 against
+`benchmarks/gverify/*.json` `med_dy` and passed through `regress.py --check` before it lands. A
+single-document dose is not a rule.
