@@ -1,5 +1,3 @@
-| 17 Dec 02:48 | classifier | slot claimed - classifier running |
-| 17 Dec 02:58 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 17 Dec 02:58 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 17 Dec 03:17 | fixer | slot claimed - fixer running |
 | 17 Dec 04:18 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 20 Dec 02:44 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 02:45 | fixer | attempt regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved) |
 | 20 Dec 03:02 | fixer | slot claimed - fixer running |
+| 20 Dec 04:16 | fixer | slot FORCED released - no reason given |
+| 20 Dec 04:16 | fixer | slot claimed - fixer running |

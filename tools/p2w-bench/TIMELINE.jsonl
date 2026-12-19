@@ -32318,3 +32318,40 @@
 {"t": 1797721194.5638735, "ist": "04:29:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797721195.2633538, "ist": "04:29:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797721195.4015048, "ist": "04:29:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797720125.9167182, "ist": "04:12:05", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797720142.5321302, "ist": "04:12:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797720142.8467655, "ist": "04:12:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797720143.2385128, "ist": "04:12:23", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797720289.063846, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797720289.2080824, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797720289.3162193, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797720289.4350219, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797720289.5475304, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797720289.667049, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797720289.7890904, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797720289.9007623, "ist": "04:14:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797720290.007787, "ist": "04:14:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797720290.1213653, "ist": "04:14:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797720290.2604363, "ist": "04:14:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797720290.356609, "ist": "04:14:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797720290.4702535, "ist": "04:14:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797720315.1283524, "ist": "04:15:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720328.6525202, "ist": "04:15:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720362.389951, "ist": "04:16:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797720381.4322147, "ist": "04:16:21", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797720390.7622216, "ist": "04:16:30", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 2 of 2 converted"}
+{"t": 1797720396.0957603, "ist": "04:16:36", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797720396.1198835, "ist": "04:16:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797720396.140849, "ist": "04:16:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720400.2314396, "ist": "04:16:40", "ev": "killed", "d": "fixer: dead claim cleared by a force release - ran 8 min"}
+{"t": 1797720408.6300583, "ist": "04:16:48", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797720408.6752684, "ist": "04:16:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797720408.6962507, "ist": "04:16:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720415.1377158, "ist": "04:16:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720419.419183, "ist": "04:16:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720423.5404508, "ist": "04:17:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720428.0149055, "ist": "04:17:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720432.083647, "ist": "04:17:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720438.3515387, "ist": "04:17:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720442.4280236, "ist": "04:17:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797720951.4335954, "ist": "04:25:51", "ev": "beat", "d": "relay: row 1 regression:mutual-fund-statement - measuring HEAD to reproduce 19.50"}
