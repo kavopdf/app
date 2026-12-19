@@ -30529,3 +30529,4 @@
 {"t": 1797646649.4054568, "ist": "07:47:29", "ev": "beat", "d": "corpus-slice: 80 of 86 converted"}
 {"t": 1797646657.243087, "ist": "07:47:37", "ev": "beat", "d": "corpus-slice: 86 of 86 converted"}
 {"t": 1797646677.763986, "ist": "07:47:57", "ev": "beat", "d": "score-slice: slice 1 starting, 102 to go"}
+{"t": 1797646699.298959, "ist": "07:48:19", "ev": "beat", "d": "p2w.py: scoring 74_balance_sheet_indented_su (2 in this pass)"}
