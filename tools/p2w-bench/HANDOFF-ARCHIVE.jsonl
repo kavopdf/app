@@ -1645,3 +1645,9 @@
 {"_list": "notes", "_entry": {"at": "14:09", "text": "agent deployed: 00_page_count / B - which construct puts eq-matrix-05 on two Google sheets and whether any general c"}}
 {"_list": "notes", "_entry": {"at": "14:42", "text": "attempt 167 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "15:07", "text": "agent deployed: 00_page_count / A - where do 041122's three surplus pages come from - per-page flow census from the "}}
+{"_list": "notes", "_entry": {"at": "15:07", "text": "agent deployed: 00_page_count / B - falsify the revert claim against the measurement store"}}
+{"_list": "agents", "_entry": {"id": "pagegeneral-purpose-02", "class": "page-count:eq-matrix-05", "angle": "general-purpose", "question": "measured five scope tests over all 244 docx: the spacer/emptiness property is inverted (eq-matrix-05 has FEWER empty paragraphs than 300_prescription_rx) and every threshold that fires on eq-matrix-05 also fires on Prakashan, which auto makes far worse - no document property separates them", "expected": "13:35", "deployed": "12:18", "status": "running", "finding": "", "deployed_at": "2026-12-18T12:18"}}
+{"_list": "notes", "_entry": {"at": "16:00", "text": "attempt 168 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "eq-m-01", "class": "eq-matrix-05: anchored-shape carrier paragraph is 440.6 pt of uncharged Google flow; arm removes 455.6 pt and does not clear the sheet", "angle": "", "question": "", "expected": "", "deployed": "14:09", "status": "running", "finding": "", "deployed_at": "2026-12-18T14:09"}}
+{"_list": "notes", "_entry": {"at": "16:00", "text": "attempt 169 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "16:02", "text": "agent deployed: 00_page_count / cell dose scoped to row pitch - does a cell fold that is a fraction of the row's own pitch clear eq-matrix 05 wi"}}

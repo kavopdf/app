@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:55 |
-| ended | still running |
-| how it ended | - |
+| ended | 06:31 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pagegeneral-purpose-02 | page-count:eq-matrix-05 | general-purpose | measured five scope tests over all 244 docx: the spacer/emptiness prop | 12:18 | 13:35 | running |  |
-| eq-m-01 | eq-matrix-05: anchored-shape carrier paragraph is 440.6 pt of uncharged Google flow; arm removes 455.6 pt and does not clear the sheet |  |  | 14:09 |  | running |  |
 | 00_pA-03 | 00_page_count | A | what Google pages 10-12 of 041122 hold and the smallest general change | 14:09 | 12:52 | landed | FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md |
 | 00_pB-04 | 00_page_count | B | which construct puts eq-matrix-05 on two Google sheets and whether any | 14:09 | 12:50 | running |  |
 | 00_pA-04 | 00_page_count | A | where do 041122's three surplus pages come from - per-page flow census | 15:07 | 041122-census.md: 9 pages declared, every page has slack, flow 4.27 pages, 2653 anchors = 57.5 page-heights, page-7 table has 5.35 pt headroom | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | pageB-02 | page-count:041122-Account_Opening_Form | B | what construct emits the duplicated right-margin text column and how m | 04:51 | 04:58 | landed | FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md |
 | 00_pA-01 | 00_page_count | A | what page-count arms have NOT been tried, with the repo evidence for e | 05:45 | 05:41 | running |  |
 | 00_pB-01 | 00_page_count | B | per-page-break geometry of Google's 12 pages against the docx rows and | 05:45 | 05:52 | running |  |
+| 00_pA-02 | 00_page_count | A | why Google keeps 47% of Prakashan's characters and which construct to  | 06:29 | 06:05 | running |  |
+| 00_pB-02 | 00_page_count | B | the exact page-by-page decomposition of 041122's 12 Google pages and t | 06:29 | 06:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:49` agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md
-- `02:11` attempt 23 on page-count:041122-Account_Opening_Form -> reverted
-- `03:19` agent deployed: text-matrix-size / pagerow-size-01 - which expression produces Glyph.size, and what a getYScale patch does to the cor
-- `03:19` agent deployed: column-geometry / pagestructure-census-02 - where the surplus sheets of 041122 go, and an arm that removes the row staircase
 - `03:21` attempt 190 on 00_page_count -> reverted
 - `03:21` attempt 191 on 00_page_count -> reverted
 - `03:22` attempt 192 on 00_page_count -> reverted
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:45` agent landed: 00_page_count / A -> FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
 - `05:47` MEASURED 19 Dec (relay 05:19): the ~2 pt claim for the blank last page is WRONG. The trailing spacer at -40 twips (2 pt) leaves Google at 12 pages with p12 still empty; at -120 twips (6 pt) it is 11 on BOTH Account Opening Forms, LibreOffice 9 -> 9 on both. The shortfall is between 2 and 6 pt, above 18_displacement's tolerance, so the rule must be measured on the other 41 checks. Also measured: stripping w:cantSplit from all 88 rows is INERT in Google (identical text per page, 12 pages) and LO stays 9 - the recorded '11/12/11, LO 8/8/10' does not reproduce. Prakashan's Google export carries 11,693 of the .docx's 29,331 chars (60% text loss) - its page count is a symptom, do not arm on it until that is explained. See FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
 - `06:24` attempt 199 on 00_page_count -> reverted (0/244 moved)
+- `06:29` agent deployed: 00_page_count / A - why Google keeps 47% of Prakashan's characters and which construct to change
+- `06:29` agent deployed: 00_page_count / B - the exact page-by-page decomposition of 041122's 12 Google pages and the smalles
+- `06:30` attempt 200 on 00_page_count -> reverted (0/244 moved)
+- `06:30` attempt 201 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
