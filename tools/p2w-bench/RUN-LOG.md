@@ -1,4 +1,3 @@
-| 16 Dec 12:51 | fixer | slot FORCED released - no reason given |
 | 16 Dec 13:14 | fixer | slot claimed - fixer running |
 | 16 Dec 13:36 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 14:29 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 19 Dec 11:00 | fixer | slot claimed - fixer running |
 | 19 Dec 11:12 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:13 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 19 Dec 11:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |

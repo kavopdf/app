@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 09:59
+# Fixer report - 2026-12-19 11:00
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:59 → 10:37 IST · 37 min**
+**19 Dec 2026 · slot 11:00 → running IST · 18 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (282 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,19 +36,78 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:20 | **reverted** | None/None | ARM: page-fit on a CORRECTED segment model. The WIP fit read w:line="240" w:lineRule="auto" as 240 twips; with lineRule=auto it is a multiplier and these runs are w:sz=2 (1pt). Corrected (auto -> (lin |
-| 10:20 | **reverted** | None/None | ARM: not separately measured this run. Its 9-segment layout is byte-for-byte the same shape as 041122's (same segments, same table heights) and the corrected model gives it the same 11 pages, so the 0 |
-| 10:20 | **reverted** | None/None | ARM: same corrected page-fit model applied to Prakashan. Model at the true budget says all 10 segments fit (max 842.0pt on seg9) and predicts 10 pages; Google measured 11, and the page map shows seg8 |
-| 10:28 | **reverted** | None/None | ARM 2: the row DECLARATION and the cell LINE BOX are both refuted as the lever on segment 7. (a) the 4630-tw cantSplit row retargeted to 3100 tw (its own measured content): Google 11. (b) that plus 25 |
-| 10:30 | **reverted** | 0/3 | mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source |
+| 11:12 | **reverted** | 0/None | ARM: every text-bearing run with no w:sz given sz=2 (23 runs incl. the 3,159-char Verification run in row 22), built on the postpass build, measured in Google: 11 pages before and after; page 7 ink 68 |
+| 11:12 | **reverted** | 0/None | ARM: shave the declaration - row 44 w:trHeight 4630->3000 and row 45 827->400, 103.35pt out of segment 7's 845.05pt of declared rows on an 820pt body. Measured in Google: 11 pages, unchanged. Third in |
+| 11:16 | **reverted** | 0/None | ARM: the Annexure table's grid scaled from its emitted 550pt to the 375pt band the page drew (gridCol+tcW+tblW x 0.682 on tbl19 only). Measured in Google: 11 pages, unchanged. So the table's over-widt |
 
 ## Why nothing moved, in this run's own words
+
+> No refusal cleared. Google stayed at 3 refused of 244 and LibreOffice at 0 refused of 244, and three
+> arms were built and measured in Google on the shipped bytes to establish why.
+>
+> **The instrument was re-proved first.** A fresh `ConvertOne` build of `041122-Account_Opening_Form`
+> plus `postpass.py` reproduces the store's HEAD probe byte for byte (content hash `6cc441f2`) and
+> renders **11 pages, 24/47** — exactly what `benchmarks/gverify/` holds. The 19 Dec post-pass fix in
+> `probe-docx.sh` step 1b is what makes that true; before it the same probe read 14 pages.
+>
+> **The 19 Dec "THE ARM" is refuted, and it was refuted wider than it was asked.** That finding said:
+> put `<w:sz w:val="2"/>` on row 22's cell run and page 8's ink should fall from 432.6 pt to about
+> 277 pt. Every text-bearing run in the document that carried no `<w:sz>` got one — 23 runs, including
+> the 3,159-character `Verification` run the finding names. Google stayed at **11 pages**, and page 8's
+> ink went **433.9 → 482.3 pt, UP**. What the arm did show is the direction: the smaller runs made the
+> rows shorter, one more table row fitted on page 7 (ink 684.6 → 836.4), and the section still needed a
+> second sheet. The spill is the table, not one row.
+>
+> **Shaving the declaration is refuted a third time.** Segment 7's rows sum to 845.05 pt of declared
+> `w:trHeight` on a body of about 820 pt. Taking 103.35 pt out of them — row 44 4630 → 3000 and row 45
+> 827 → 400 — leaves Google at **11**. A row above its content is laid at its content; the 19 Dec
+> `+60 pt margin` and `greedy shave` arms are the other two measurements of the same fact.
+>
+> **And the table's width is not the lever either.** The Annexure grid is emitted at 550 pt where the
+> page drew a 375 pt band; scaled to 375 (`gridCol`+`tcW`+`tblW` × 0.682 on that table only), Google
+> still reads **11**. The over-width is real — `60_text_column_right_edge` reads 9 — but the band's
+> total width is not what decides the page.
+>
+> **What the export says instead, and it is two measurements that replace all three arms.**
+>
+> 1. *The growth is per paragraph.* Read off the page's own drawn rules, page 7: thirteen rows lay at
+>    18.0 pt for a 17.2–17.4 pt declaration — Google's 0.75 pt bucket — while the five-paragraph rows
+>    lay at **52** and **57–58 pt** for a 41.0 pt declaration. About 3 pt a paragraph, and that is the
+>    256 pt which separates segment 7's 845 pt of declarations from the 1,048 pt it occupies.
+> 2. *The 1 pt text is drawn at 2.2 pt.* The document declares `w:sz=2` on 1,211 runs; the export's
+>    spans read 10.0 pt and **2.2 pt** — Google's sub-2.25 pt clamp, already on record from attempt 45.
+>    426 of the document's 718 exact-line paragraphs declare a line box smaller than the run inside
+>    them, and every one of those is a box Google overruns. Declaring 2.5 pt instead is measured at
+>    attempt 45 as Google 10 / LibreOffice 10 against a source of 9: it clears nothing and costs
+>    LibreOffice a refusal, which the hard rule forbids.
+>
+> **So the arm that is left is the table's column model.** `tbl19` emits six columns of
+> 18/16/**327**/68/61/60 pt = 550 pt. The page draws four columns of 175.7/**5.5**/96.6/96.8 pt = 375 pt,
+> right edge x=415.5 against the render's 572.5. The writer puts a **327 pt** column where the page drew
+> a **5.5 pt sliver**, so the row's text is laid in a column 3.4× too wide — which is exactly why the
+> row is content-driven and why every shave, every size and the band's width all land on nothing.
+> `62_table_columns` (source 23 / render 14) and `66_table_cell_width` (source 9 / render 3) name it
+> inside the 42 checks. It is bigger than a shave, and it is the only remaining thing that changes what
+> Google **lays** rather than what it is asked to lay.
+>
+> **One thing did land, and it is the pipeline's own.** `attempt.py`'s `heartbeat()` wrote
+> `s["fixer_started"] = time.time()` on every recorded attempt — the exact line `round.py`'s own
+> heartbeat documents as having caused two faults. It moved this run's window forward (RUN.json read
+> 05:43:01 for a claim at 05:30:15, the 98-minute understatement in
+> `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` by the other road) and it
+> desynchronised the sandbox-local marker `claim()` writes, so `round.py --heartbeat` answered **"no
+> fixer claim held by this sandbox — beacon written, slot untouched"** on every beat after the first
+> attempt. A live run stopped beating, which is how a live run reads as dead to the next one. It now
+> writes `fixer_last_beat`; verified the claim stamp is identical before and after a beat and the
+> beacon lands and pushes `refs/heads/beacon-fixer`.
+
+### The run before this one said
 
 > No refusal cleared. The reason is now decomposed to a tenth of a point, and it is not what I first
 > thought.
@@ -56,10 +115,10 @@
 > Segment 7 of `041122-Account_Opening_Form` is the whole refusal. In Google it needs **1,048.6 pt**
 > on a sheet of 820: page 7 carries 616 pt and page 8 carries 432.6. Page 8 breaks down exactly:
 >
->     row 22  w:trHeight 4630, atLeast + cantSplit   231.50 pt
->     row 23  w:trHeight  827                         41.35 pt
->     post-table carrier                               4.00 pt
->     residual: row 22 laid TALLER than declared      155.75 pt
+> row 22  w:trHeight 4630, atLeast + cantSplit   231.50 pt
+> row 23  w:trHeight  827                         41.35 pt
+> post-table carrier                               4.00 pt
+> residual: row 22 laid TALLER than declared      155.75 pt
 >
 > The residual is the whole Google-versus-LibreOffice difference on that page. Row 22's cell run is
 > `<w:rPr><w:rFonts w:ascii="Effra"/><w:b/><w:color w:val="2A2076"/></w:rPr>` — **no `<w:sz>`**. It
@@ -92,6 +151,8 @@
 > 277 pt, the mechanism is confirmed and the only remaining work is shaving ~28 pt of row slack. The
 > same rule predicts 162.9 pt for a Nastaliq card row declared at 63.5 pt on Prakashan.
 
+Accounts share 19% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -107,21 +168,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `3G4GCQCZ0D9Y09ARGGJA85B77B` |  | - | - | not recorded |
-| `0C0R80DA8S9PF8W94C2653ZPZJ` |  | - | - | not recorded |
-| `4ZWQMBMA4E9YRTRVBAHKT5H2EQ` |  | - | - | not recorded |
-| `53A9AMW3N99MB8BESAPAN2C7AG` |  | - | - | not recorded |
+| `explExplore-01` | sweep 767 findings + ATTEMPTS.json + git log for eve | 11:18 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → 10:37 · 37 min |
+| Slot window | 11:00 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **7.4 min** — from 10:04:11, after `stage A: reproducing the page-fit model on 041122, reading the WIP pat` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **28 min of 37 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 35 |
+| Longest silence | **4.9 min** — from 11:04:12, after `read OWNERSHIP + the newest page-fit finding; pod-prep to build engine` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **14 min of 18 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -129,8 +187,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **20 min** | `################` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#######` |
+| fix - diagnose and change the engine | **11 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **0 min** | `#` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,7 +203,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED 19 Dec relay, on the shipped bytes, Google numbers from Google's own export: (1) w:cantSplit IS INERT - stripped from all 88 rows: Google 11 unchanged and the export's text identical page by page on all 11, LibreOffice 9 unchanged. The recorded arm reading 'cantSplit OFF -> 11/12/11, LO 8/8/10' DOES NOT REPRODUCE; do not build on it. (2) THE BLANK LAST PAGE IS A TRAILING SPACER, and the '~2 pt collapse' claim is WRONG: -40 twips (2 pt) left Google at 12 with p12 still empty, on the 12-page bytes of that run; -120 twips (6 pt) gives 12 -> 11 on BOTH forms with LibreOffice 9 -> 9 and no other page moving (p11 ink 789.6 -> 783.6, exactly the 6 pt). The shortfall is between 2 and 6 pt, above 18_displacement's clamp(0.35*size,1.5,4.5), so the rule must be measured on the other 41 checks and on the full corpus - that is the next arm, and it is worth one page on two documents, never 9. (3) PRAKASHAN IS NOT A PAGE-COUNT ROW: Google's import of our .docx carries 11,693 of its 29,331 characters (60% text loss) and 480 images in place of 1,280 drawings. Do not arm on its page count until that loss is explained; the test is to export the same file with the media parts removed and compare the surviving character count. (4) STILL TRUE from earlier runs: the break-run charge is refuted; the anchor charge buys 11 and costs 8 documents a check; font family names are not the wrap count; nine explicit page breaks lock Prakashan at 10 in LibreOffice. FINDING: FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md (5) CORRECTED 19 Dec fixer, claiming 09:56: the page counts above are the STORE's, measured on 76ea28c21e01ef34 - 11/11/11, not 12/12/11; the 12s in (1)-(2) were that relay's own build and are kept because they are what it measured. The page-height model was the bug and is fixed in tools/p2w-bench/19DEC-segfit.py: it read w:line="240" w:lineRule="auto" as 240 twips when it is a line multiplier on 1 pt runs, and corrected it reproduces Google's 11 on 041122's own bytes where it predicted 14. Segment 7 is the whole 041122 refusal: row22 231.50 + row23 41.35 + carrier 4.00 = 276.85 of page 8's 432.60, and the residual 155.75 is row 22 laid TALLER than declared because its cell run carries NO w:sz and resolves to TableText 10 pt while Google lays its own ~12.2 pt box over 3159 characters. Row declarations are NOT the lever - shaving the 32 rows above moved page 7's last ink 667.3 -> 673.0, UP, because they are hRule=atLeast and render at content height. THE ARM: put <w:sz w:val="2"/> on row 22's cell run, render with probe-docx.sh, and read page 8's ink; if it falls 432.6 -> ~277 the mechanism is confirmed and only ~28 pt of row slack remains. FINDING: FINDINGS/THE-PAGE-FIT-MODEL-WAS-THE-BUG-AND-IT-STILL-CANNOT-CLEAR-041122-19DEC-agent.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). THE 19 DEC 'THE ARM' IS MEASURED AND REFUTED - do not build it: giving every text-bearing run with no w:sz a sz=2 (23 runs, incl. the 3,159-char Verification run in row 22) leaves Google at 11 and moves page 8's ink 433.9 -> 482.3, UP, not down to 277. Shaving the declaration is refuted a third time (row 44 4630->3000 + row 45 827->400, 103.35 pt out of segment 7's 845.05 pt of declared rows on an 820 pt body: 11 pages, unchanged). Scaling the Annexure table's grid from its emitted 550 pt to the page's 375 pt band: 11 pages, unchanged. THE MEASUREMENTS THAT REPLACE THEM, all on the shipped bytes: (1) page 7's row boundaries read from the export's own rules - 13 rows lay at 18.0 for a 17.2-17.4 declaration (the 0.75 pt bucket) and the 5-paragraph rows lay at 52 and 57-58 for a 41.0 declaration, so the growth is PER PARAGRAPH, ~3 pt each, and it is the 256 pt that separates segment 7's 845 pt of declarations from the 1,048 pt it occupies. (2) the export's span sizes are 10.0 pt and 2.2 pt: the document declares w:sz=2 (1 pt) on 1,211 runs and Google DRAWS them at 2.2 pt, its sub-2.25 pt clamp, so 426 of the 718 exact-line paragraphs declare a line box smaller than the run inside them and every one is a box Google overruns. Declaring 2.5 pt instead is measured at attempt 45 as Google 10 / LibreOffice 10 against a source of 9 - it clears nothing and costs LibreOffice a refusal, so OWNERSHIP 4d closes it. (3) THE ARM THAT IS LEFT: the Annexure table's column model. tbl19 emits 6 columns of 18/16/327/68/61/60 pt = 550 pt; the page draws 4 columns of 175.7/5.5/96.6/96.8 = 375 pt, right edge x=415.5 against the render's 572.5. The writer puts a 327 pt column where the page drew a 5.5 pt sliver, so the row's text is laid in a column 3.4x too wide and the row is content-driven - which is why every shave and every size lands on nothing. 62_table_columns (source 23 / render 14) and 66_table_cell_width (source 9 / render 3) name it in the 42. It is bigger than a shave and it is the only remaining thing that changes what Google LAYS. FINDING: FINDINGS/THE-ROW-GROWTH-IS-PER-PARAGRAPH-AND-THE-1PT-TEXT-IS-CLAMPED-TO-2.2PT-19DEC-relay.md. (4) LANDED THIS RUN, not a document: attempt.py's heartbeat wrote fixer_started on every attempt, which moved the run's own window forward and desynchronised the sandbox marker so round.py --heartbeat printed 'no fixer claim held by this sandbox' on every beat after the first attempt. It now writes fixer_last_beat; verified the claim stamp is unchanged across a beat and the beacon lands and pushes refs/heads/beacon-fixer.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
