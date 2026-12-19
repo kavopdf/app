@@ -1,18 +1,19 @@
 # P2W Watchdog - Run Report
 
-**19 Dec 2026 · 06:11 IST**
+**19 Dec 2026 · 09:06 IST**
 
 > **1 stage(s) stopped: txt**
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 11.9 h |
-| matrix | done | 244 of 244 (233 on the engine in the tree) | 11.7 h |
-| classify | superseded |  | 10.4 h |
-| fix | moving | 13 attempt(s) in 3 h | 0.5 h |
-| txt | **stopped** | 233 clean, 11 failing | 14.8 h |
+| measure-google | done | 244 of 244 | 1.0 h |
+| matrix | done | 244 of 244 (233 on the engine in the tree) | 0.5 h |
+| classify | superseded |  | 1.0 h |
+| fix | moving | 8 attempt(s) in 3 h | 0.9 h |
+| txt | **stopped** | 233 clean, 11 failing | 21.2 h |
 
 ## Trend
 
@@ -20,30 +21,43 @@
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
 | Google measured | 241 | **241** | no change |
-| .docx open | 157 | **157** | no change |
+| .docx open | 157 | **161** | +4 |
 | .txt failing | 11 | **11** | no change |
-
-Round 1 of 3, phase fix.
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, progress.py, round.py --phase and status.py.
-* Appended the 2026-12-19 row and committed it. It is flat on all four columns against 18 Dec, with the fixer's 13 attempt(s) in 3 h beside it - the last three attempts on the page-count class are leads, not reverts.
-* Rebuilt the stale documents table; docs-rank.py --check now exits up to date.
-* No cron was recreated, no id changed and nothing was paused: this run has no cron tool.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* **A stage is stopped** - see BLOCKERS.md.
 
-## The one stopped stage
 
-txt is the .txt leg: 233 clean, 11 failing, and health.py reports the score as current on the engine in the tree, so the failures are real and not stale. It cannot be worked yet. Google still refuses 3 of 244 and LibreOffice refuses none, and the owner's order makes the page-count row the only legal row while a refusal stands. txt is blocked by that order, not by a dead feeder - the gverify cron runs txt_gate beside the Google pass, and it has nothing to measure while Google is complete.
+## The round
 
-## STEP 5 - decided, not deferred
+`round.py --phase` reads **fix**, so the pipeline is in a fixing round and not finished; `round.py
+--reopen` was run and refused, which is the guard working - there is nothing to reopen while the phase
+is fix. The fixer slot was free at the time of this pass, and the fix stage shows attempts inside the
+last three hours with an engine arm landed, so the engine side is moving.
 
-The previous pass set its own overturn condition: a full day in which Google measured, the Google refusal count and .docx open are all unchanged. That day has now happened - all four trend columns are flat from 18 Dec to 19 Dec. So this pass decides instead of deferring, and the decision is that the class is **not** parked and the approach is **not** replaced.
+## The one thing this run cannot do
 
-The evidence is the 19 Dec finding THE-REFUSAL-IS-GOOGLES-FONT-FLOOR-NOT-A-HEIGHT-DOSE. It measured the cause of the two Account-form refusals rather than arguing it: those documents declare a 1 pt run size that Google Docs clamps upward, so the page count is U-shaped in the emitted size and its floor sits above the source's own page count; at the middle of that curve both renderers agree, and the residual sheet is a table whose content is taller than the page. That names a construct - the true drawn size and a table that fits the sheet at that size, landed together - and the fixer is already producing leads on the same class.
+**This watchdog has no cron tool.** I checked my own tool list, not the brief: no cron operation is
+declared, and a search for one returned nothing. So a paused cron and a zombie run - the two failures
+this pass exists to clear - cannot be cleared by automation here. No cron was recreated by this run,
+so no id changed and the table in HEALTH-BRIEF.md is still correct. The exact calls I would have made
+are written into BLOCKERS.md. `status.py` shows a fixer run started before the last release that is
+still unaccounted for, which is the shape of a zombie; the relay cron takes the slot twenty minutes later without
+needing that run to exit, so the work is delayed, not stopped.
 
-What would overturn this: a further day in which Google measured, the refusal count and .docx open are all unchanged, **and** no arm has produced a measured page reduction on any refused document. Then the class is parked with classpick.py --exhaust on that proof. Both flat rows, with the attempt count beside them, and this decision are written into BLOCKERS.md with the measurements they rest on.
+## Decided, not deferred
 
-## What is missing
+The `txt` row is stopped by a clock and not by a moved engine: the .txt engine fingerprint in
+`txt/ENGINE-STAMP.json` and the one `regress.engine_fingerprint("txt")` returns for this tree are the
+same string, so the committed table is still the score this engine produces. It reads stopped because
+the stamp's second test compares its commit against the newest commit anywhere under the engine
+directory, and today's page-fit commits reset that clock without moving the .txt fingerprint. Under a
+day old, so no instrument was changed this pass; if it survives past a day with the fingerprint still
+equal, the fix is one condition in `_txt_stamp()`, written into BLOCKERS.md with what would overturn
+it.
 
-This run has no cron tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and STEP 4A/4B did not run and the calls it would have made are in BLOCKERS.md verbatim. STEP 4C does not apply - the phase is fix, not a finished phase. STEP 4D does not apply - the fixer slot was claimed minutes before this pass, inside round.py's stale window, so no dead run is holding it.
+What moved today: `docx open` is up from yesterday's row, which is the fixer's last-sheet spacer floor
+landing in the count. Today's trend row was written by `progress.py` and corrected with its own
+`--amend` because the stored row disagreed with the live tables; no past row was touched.

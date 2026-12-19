@@ -7019,3 +7019,52 @@ rather than leave the slot held.
   the landed build, **10 pages not 9** - was a measurement of a `.docx` that no engine change
   produced, so it is recorded as a finding (`FINDINGS/19DEC-AFTER-THE-SPACER-FLOOR-...`) and not as
   an attempt. Counting it would have inflated the attempt number without a change in the tree.
+
+## 2026-12-19 09:04 IST — no cron tool, a possible zombie, and the .txt row's clock
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.**
+Measured this run, not assumed: `tool_search("cron list runs pause resume schedule")` returned eight
+matches, none of them a cron operation. The calls this run would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer, :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay, :10
+
+and, only if a run were still `running` with `ended_at` null, delete + create with the same prompt.
+None of that is executable here. The pair mechanism still stands: the :10 relay takes the slot when
+:50 is wedged, so a wedged :50 is a twenty-minute delay and not a stop - and **neither cron was
+touched by this run, so no id changed and the table in HEALTH-BRIEF.md is still correct.**
+
+**Why a zombie is suspected, and what the evidence actually is.** `status.py` reports a fixer run
+started 07:17 with 108 minutes elapsed, while the slot itself has been free since the 08:21 forced
+release and no fixer commit has landed after 08:21. That is consistent with the 07:17 run still being
+marked `running` above the repository and blocking the 08:50 fire - which is the zombie this brief
+describes. It is equally consistent with a run that has not claimed yet. **A clone cannot tell the
+two apart, and the one tool that could is the one this run does not have.** Left to the relay, which
+fires at :10 and does not need the :50 run to exit. No force-release was performed: the slot is
+already free, and `round.py --release-fixer` on a free slot closes a record and changes nothing.
+
+**The .txt row is stopped by a clock, not by a moved engine.** `health.py` reads `txt` stopped at
+21.2 h with 11 failing and inputs 1.0 h old. But `txt/ENGINE-STAMP.json` names `cf89e0acf4626bcc`,
+and `regress.engine_fingerprint("txt")` on this tree returns `cf89e0acf4626bcc` as well - the
+fingerprint that decides a .txt score has not moved, so the committed table is still the score this
+engine produces. `health.py` reads it as stale because `_txt_stamp()`'s second condition compares the
+commit of `STATE-TXT.json` against the newest commit of the whole `ENGINE_DIR`, and today's page-fit
+commits under `engine/` reset that clock without touching the .txt fingerprint.
+
+* Not yet 24 h, so this run changed no instrument. The row is recorded so the next pass does not
+  re-diagnose it as a feeder fault for the third time.
+* **If it still reads stopped after 24 h with the fingerprint still equal**, the fix is one condition
+  in `_txt_stamp()`: accept the stamp when it names the live .txt fingerprint, rather than requiring
+  its commit to postdate the newest engine commit of any kind.
+* **What would overturn this reading:** a re-score (`restamp_txt.py --apply`) that changes any of the
+  11 failing rows. Then the table was stale and the engine did move under it.
+
+**Movement this run.** `docx open` moved 157 -> 161 since yesterday's row - the fixer's last-sheet
+spacer floor (`f8e22bf28`) is landing in the count. `progress.py` reported today's row stored `157`
+against a live `161`; it was corrected with the tool's own `--amend`, which rewrites today's row only.
+No past row was edited.
+
+**Also ageing, not blocking:** `health.py` prints the documents table as STALE and asks for
+`docs-rank.py`. That is a ranking table, not a stage, and rebuilding it is measurement, which is not
+this cron's work - recorded here so the next baseline pass picks it up.
