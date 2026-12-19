@@ -1,21 +1,21 @@
 {
  "agents": [
   {
+   "findings": "FINDINGS/350-question-paper-auto-construct-provenance.md",
    "id": "7E57YY1MBK8ZESBAWDVYQD87C4",
-   "role": "Explore",
-   "task": "bisect the auto-line commit for 350_question_paper",
    "outcome": "named e46dc8b21 (10 Dec) as the commit that first let the per-page auto construct reach the page; matched the repo's own 14 Dec bisect",
-   "findings": "FINDINGS/350-question-paper-auto-construct-provenance.md"
+   "role": "Explore",
+   "task": "bisect the auto-line commit for 350_question_paper"
   },
   {
+   "findings": "FINDINGS/350-question-paper-segmentation-map-19DEC-relay.md",
    "id": "2SGYRX3E2J8MQAYTXNA16FMAC7",
-   "role": "Explore",
-   "task": "where the segmenter decides a same-baseline fragment is a new paragraph",
    "outcome": "the 2.0 pt same-baseline tolerance already passes; the split comes from the 0.62 spanning-slice ordering rule, sameRow's left-hand rejection and prev.hardEnd - and a fold REMOVES line boxes, so it cannot restore the 80.7 pt",
-   "findings": "FINDINGS/350-question-paper-segmentation-map-19DEC-relay.md"
+   "role": "Explore",
+   "task": "where the segmenter decides a same-baseline fragment is a new paragraph"
   }
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "regression:350_question_paper",
  "docs_improved": 0,
  "ended": null,
