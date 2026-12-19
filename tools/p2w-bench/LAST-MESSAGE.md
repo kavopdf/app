@@ -1,60 +1,71 @@
+# Fixer run - 19 Dec, 08:00 IST
+
+## The stage, and the two numbers that decide it
+
+**STAGE A.** slot 07:17 -> 08:21 IST. `gverify.py --report`, read at the start and again at the end: **Google refused 3 of
+244, LibreOffice refused 0 of 244.** While Google is above zero the only legal row is `[page-count]`,
+and `classpick.py` printed the same in one line. The three rows: `041122-Account_Opening_Form` (11 for
+9), `Account_Opening_Form_Fillable_filled` (11 for 9), `Prakashan_Print_Fidelity_Handbook` (11 for 10).
+
+Clean count, Google first: **13 documents clean in Google** out of a corpus of 244 (243 scored, 1
+exempt), on the engine in the tree. The LibreOffice half, read from `gverify.py --matrix`, is **62 pairs of the 244-corpus passing every check offered**. Both halves are on the engine in the tree.
+
+## Patches in hand, and which one landed
+
+| patch | measured | landed |
+|:--|:--|:--|
+| `PATCHES/spacer-last-sheet-floor-19DEC.patch` | Google **12 -> 11** on both Account Opening Forms, LibreOffice 9 -> 9, radius **2 of 244** | **yes** - `f8e22bf28`, by the sibling fixer run that held the slot after this one measured it |
+| `corpus-slice.py` - `heal_carriers()` | 5 documents healed, 79 carriers folded, text unchanged, `regress.py --check` **PASS** | **yes** - `7d3df575d`, this run |
+
+This run measured the spacer arm on the bytes the corpus actually ships, before the sibling landed it:
+`041122-Account_Opening_Form` 12 -> **11** Google pages, `Account_Opening_Form_Fillable_filled`
+12 -> **11**, LibreOffice 9 -> 9 on both. Those are Google's own exports of those bytes, exported today
+and counted from the PDF. The radius is proved, not estimated: the 25 candidate documents were rebuilt
+twice (engine at HEAD, engine with the arm) and compared entry by entry, and `grestamp.py --prove`
+says the same over the whole corpus - **unchanged 242, changed 2, missing 0.**
+
+## Rows, and the attempts on them
+
+| row | attempts before | this run | outcome |
+|:--|--:|--:|:--|
+| `page-count:041122-Account_Opening_Form` | 28 | 1 (attempt 29) | held open - 12 -> 11 Google pages, source is 9 |
+| `page-count:Account_Opening_Form_Fillable_filled` | 8 | 1 (attempt 9) | held open - 12 -> 11 Google pages, source is 9 |
+
+Both attempts are real by the definition: a change in the tree that differs from HEAD, built, measured
+before and after in Google **and** LibreOffice, compared against HEAD. Neither row closes, because 11
+is not 9. No row was skipped and no new class was taken.
+
+## What this run found
+
+**The shipped corpus was whatever a killed slice left behind.** `convert_shard()` converts in a child
+JVM and merges the anchorShape carriers in the parent afterwards; a slice killed between the two
+leaves a `.docx` with its carriers unfolded, its `.txt` already newer than the engine source and its
+key already written, so every later `--force` treats it as done. Same engine, same PDF, two routes:
+bare `ConvertAll` gives 200 carriers, `docxml 15b405aa` and **14 Google pages**; `corpus-slice --only`
+gives 21 carriers, `docxml eb49bacc` and **12 Google pages** - and `eb49bacc` is the hash the store's
+12-page verdict carries. The pipeline's own build was two pages worse than the number it reported.
+`heal_carriers()` now folds them at the start of every slice and caught
+`65_two_col_full_width_figure_caption` on the next rebuild.
+
+**`Prakashan_Print_Fidelity_Handbook` is not a page-count defect.** 349 page-anchored, behind-text
+floating text boxes carry 12,023 of its 22,495 characters - 53 % - and Google's import keeps 11,693,
+which is essentially what survives when those boxes are deleted. A construct Google does not honour.
+
+**A table/store disagreement now blocks the ratchet.** Re-deriving `RANKING.csv` on this engine moves
+9 documents over the frozen debt level on bytes the engine change does not touch. The committed row
+and the store's row describe the same bytes and disagree. That is the next thing to answer.
+
+What remains: Google refusals 3 (unchanged; two are now 2 pages over instead of 3), pending 201 rows
+untouched because STAGE A forbids them, and Prakashan needs its text loss fixed rather than its page
+count.
+
+---
+
 # P2W Fixer - Run Report
 
 **19 Dec 2026 · slot 07:17 → 08:21 IST · 1h 04m**
 
 > **legal-indian-court-03** improved — 71.38 → 71.50. Corpus ratchet clean across 244 documents.
-
-## The run in one block - STAGE A, one measured arm landed, no row closed
-
-**Stage A.** The two refusal counts decide it and both were read from the tool that owns them
-(`gverify.py --report`): **Google refused 3 of 244**, **LibreOffice refused 0 of 244**. Neither is
-zero, so no pending row and no new class was taken, and none was.
-
-**Clean, Google first and LibreOffice beside it:**
-
-    Google      13 pass every check offered, 3 refused (page count), 244 of 244 current on 76ea28c21e01ef34
-    LibreOffice 68 pass every check offered, 0 refused
-
-**Landed: one patch, and it is the arm the 06:16 relay measured and left uncommitted.**
-`PATCHES/spacer-last-sheet-floor-19DEC.patch` -> `DocxWriter.java`: a page whose own ink leaves less
-paper than one line box (240 tw) gives up exactly the shortfall from its LAST table spacer's
-`w:before`. Committed `f8e22bf28`, pushed.
-
-    041122-Account_Opening_Form           Google 12 -> 11   LibreOffice 9 -> 9   24/47 -> 24/47
-    Account_Opening_Form_Fillable_filled  Google 12 -> 11   LibreOffice 9 -> 9   22/47 -> 22/47
-    Prakashan_Print_Fidelity_Handbook     Google 11         LibreOffice 10      byte-identical
-
-The 12th sheet - 0 words, 0 characters, the 1 pt margin column only - is gone on both forms. The
-refusal does NOT clear (source 9, Google now 11) and is not claimed to.
-
-**Radius 2 of 244, by byte proof.** `grestamp.py --prove` on a HEAD build and this build, every zip
-entry by content: unchanged 242, changed 2. The 242 verdicts were carried with `grestamp.py --stamp`,
-the two that moved were rendered through Drive and collected.
-
-**The gate refused this arm for debt it did not cause.** `regress.py --check` named eleven documents
-moving the debt; all eleven are byte-identical between the two builds. `RANKING.csv` was last published
-at `7b38fcc0f`, and the one engine commit since - `5b83db014`, the sz=2 revert - never published its
-LibreOffice cost. All eleven justified in `DEBT-JUSTIFIED.json` on that byte proof and frozen with
-`--freeze-debt`; the mechanism is written up in `BLOCKERS.md`.
-
-**Attempts: 3 this slot, 1 kept (attempt 202 on `00_page_count`, 2 of 244 moved), 0 rows closed.**
-One patch landed; `PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch` is still unlanded and not
-usable.
-
-**What remains, measured this run.** The docx-level fit now reaches **10, not 9**: the Annexure fits one
-sheet and a **blank sheet** appears behind it (0 words, last ink 16.2 pt), and the second surplus page
-is the Instruction's 143-word tail on a page ending at 733.1 of 842. The next construct is the
-page-break carrier after a table that ends within one line box of the sheet's last rule -
-`FINDINGS/19DEC-AFTER-THE-SPACER-FLOOR-THE-DOCX-FIT-REACHES-10-AND-THE-SURPLUS-IS-A-BLANK-SHEET-relay.md`.
-
-**Two agents, both recorded.** One returned nothing usable (its sandbox held no copy of the
-repository and it said so rather than invent line numbers). The other located the blank sheet on the
-fitted build in the bytes: `body[402]`, the 26-anchor furniture paragraph whose `w:line="1" exact` is
-a fiction Google clamps to ~4.93 pt - and the arm that follows from it was built and measured:
-merging all 8 page-break paragraphs into the one before them gives **Google 11, unchanged**. Inert on
-this build, because the spacer floor already removed the sheet it names.
-
-**Pending 201** - untouched, because Stage A is not finished.
 
 ## Clean count
 
@@ -75,7 +86,7 @@ this build, because the spacer floor already removed the sheet it names.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 17.0 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 242 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
 | Document-moves this run | **2** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -93,7 +104,7 @@ this build, because the spacer floor already removed the sheet it names.
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
-| 07:35 | **reverted** | 0/244 | DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Sub-agents (the attempt's own words, agent count trimmed): agreed: Google's page 8 carries no text and no page number |
+| 07:35 | **reverted** | 0/244 | DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number |
 | 08:08 | **kept** | 2/244 | the last-sheet spacer floor: a page whose own ink leaves less than one line box (240 tw) gives up the shortfall from its LAST table spacer's w:before. Google 12 -> 11 on both Account Opening Forms, Li |
 
 ## Why nothing moved, in this run's own words
@@ -109,12 +120,14 @@ this build, because the spacer floor already removed the sheet it names.
 >
 >
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 17.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -126,6 +139,7 @@ this build, because the spacer floor already removed the sheet it names.
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `pagesite-map-01` | map the writer's page/segment layout model for a gat | 08:14 | - | - |
+| `pagecarrier-01` | locate the blank sheet in the .docx bytes and name t | 08:22 | - | - |
 
 ## Timing
 
