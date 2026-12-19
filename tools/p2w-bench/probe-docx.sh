@@ -204,10 +204,27 @@ fi
 # the raw URL is pinned to the commit sha so a CDN can never serve stale bytes for the path. A
 # throwaway worktree keeps the run's own checkout untouched. Nothing is deleted, nothing is
 # force-pushed, and main is never written.
+#
+# THE FETCH MUST LAND IN A REF THIS CLONE CAN NAME, OR THE FALLBACK PUBLISHES THE WRONG PARENT.
+# Measured 19 Dec 2026 on a fresh `git clone --depth 50` (single-branch, so no remote-tracking refs
+# exist for anything but main):
+#     git fetch --depth 1 origin probe-docx   -> writes FETCH_HEAD only, creates no origin/probe-docx
+#     git worktree add --detach "$PUB" origin/probe-docx   -> fatal: invalid reference
+#     ... so the `|| HEAD` fallback fires, the worktree is MAIN's head, and
+#     git push origin HEAD:refs/heads/probe-docx  -> non-fast-forward, REFUSED
+# Every Google probe measurement from a fresh clone died at `publish - git push to probe-docx
+# failed`, which reads like a permission and is a refspec. The fetch now names its destination, so
+# the worktree is the branch's own head and the push is a fast-forward.
 PUB="$WORK/.pub"
+# A KILLED PROBE LEAVES A REGISTERED WORKTREE BEHIND. `rm -rf` deletes the directory but git
+# still holds the registration, so the next `worktree add` at the same path fails with
+# "already registered" and the probe dies at publish - measured 19 Dec on the run that first
+# fixed the refspec above. Prune and unregister first; both are no-ops on a clean pod.
+git -C "$ROOT" worktree remove --force "$PUB" >/dev/null 2>&1 || true
+git -C "$ROOT" worktree prune >/dev/null 2>&1 || true
 rm -rf "$PUB"
-git -C "$ROOT" fetch --depth 1 origin "$BRANCH" >/dev/null 2>&1 || true
-git -C "$ROOT" worktree add --detach "$PUB" "origin/$BRANCH" >/dev/null 2>&1 \
+git -C "$ROOT" fetch --depth 1 origin "$BRANCH:refs/p2w-probe/$BRANCH" >/dev/null 2>&1 || true
+git -C "$ROOT" worktree add --detach "$PUB" "refs/p2w-probe/$BRANCH" >/dev/null 2>&1 \
   || git -C "$ROOT" worktree add --detach "$PUB" HEAD >/dev/null 2>&1 \
   || die publish "could not make a publish worktree at $PUB"
 mkdir -p "$PUB/probe-docx"
