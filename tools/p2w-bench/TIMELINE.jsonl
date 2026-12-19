@@ -31224,3 +31224,5 @@
 {"t": 1797677555.1469588, "ist": "16:22:35", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
 {"t": 1797677565.1680818, "ist": "16:22:45", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
 {"t": 1797677575.6034439, "ist": "16:22:55", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1797677710.1252437, "ist": "16:25:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797677718.9906948, "ist": "16:25:18", "ev": "beat", "d": "stage B: pending 195, row 1 = regression eq-fraction-03"}
