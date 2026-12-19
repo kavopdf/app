@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797683408.6883974
   },
-  "fixer_doing": "stage B: regression row 1, auto line-box identity root-caused by sub-agent; reading engine code",
-  "fixer_doing_since": 1797684852.0720775,
+  "fixer_doing": "proved f8e22bf28 is the 3-document regression: parent engine reads 2.36/2.01/43.32, tree reads 41.32/32.40/67.85, same pod/renderer; testing a revert",
+  "fixer_doing_since": 1797685041.6899552,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797684852.0720782,
+  "fixer_last_beat": 1797685041.6899564,
   "fixer_started": 1797683408.6883974,
   "history": [
     {
