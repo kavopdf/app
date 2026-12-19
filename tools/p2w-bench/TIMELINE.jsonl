@@ -2118,3 +2118,4 @@
 {"t": 1797711556.1839066, "ist": "01:49:16", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (8 in this pass)"}
 {"t": 1797711565.6684003, "ist": "01:49:25", "ev": "beat", "d": "p2w.py: scoring purchase-order (10 in this pass)"}
 {"t": 1797711575.2145145, "ist": "01:49:35", "ev": "beat", "d": "p2w.py: scoring report-2col-table-spanning-b (12 in this pass)"}
+{"t": 1797711597.5423496, "ist": "01:49:57", "ev": "beat", "d": "p2w.py: scoring salary-slip-factory-wages (2 in this pass)"}
