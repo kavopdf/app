@@ -1448,3 +1448,21 @@ said 0 current; after `corpus-convert.py --ensure` (244 converted, 1.7 min) the 
 changes nothing on a built pod and stops an unbuilt one lying.
 GATES: `regress.py --check` PASS (docx no document worse, txt no document worse, debt 169 unchanged,
 google-leg all 244 carry the tree engine); `txt-gate/regress-txt-gate.sh` PASS (244 vs 244).
+
+## 2026-12-19 14:20 IST - slot recovery, and two things measured that a later run should not redo
+**Slot.** The :50 run claimed at 13:13 IST, beat once at 14:02 ("page-fit landed (Prakashan 11->10
+Google); measuring the 5 changed documents"), then went 43 minutes without a beat. The relay waited
+for CLAIM_STALE_MIN rather than force-releasing a beating slot and took it at 14:18
+(`round.py --claim-fixer` archived the dead record to RUN-HISTORY.json by itself). Nothing was
+force-released.
+**Reproducibility, checked because grestamp's byte proof depends on it.** Two builds of one engine in
+this pod disagreed once: the first `corpus-convert.py --ensure` after the clone left 8 of 244 rows
+stale against the store (`--report`: "236 verified"), and after `pod-prep.sh` recompiled the tree's
+classes, the same engine reproduced **0 of 244 differing**, twice - once by the revert rebuild, once by
+`corpus-convert.py --force`. So the 8 were a stale-classes build, not nondeterminism, and a forced
+rebuild of `76ea28c21e01ef34` is byte-identical to the committed store on all 244. Anyone who sees
+"236 verified" on a fresh pod should run `pod-prep.sh` before believing the store is stale.
+**Row 1, `regression:350_question_paper`.** Attempts 3 and 4, both measured on both gates, both
+refuted - see `FINDINGS/QUESTION-PAPER-AUTO-LINE-IS-LOAD-BEARING-19DEC-relay.md`. The short version:
+the fractional `w:line` is what keeps this document on ONE Google page, so it is not an emission
+defect; the repair is to stop writing three same-baseline fragments as three paragraphs.
