@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pA-03 | 00_page_count | A | what Google pages 10-12 of 041122 hold and the smallest general change | 14:09 | 12:52 | landed | FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md |
 | 00_pB-04 | 00_page_count | B | which construct puts eq-matrix-05 on two Google sheets and whether any | 14:09 | 12:50 | running |  |
 | 00_pA-04 | 00_page_count | A | where do 041122's three surplus pages come from - per-page flow census | 15:07 | 041122-census.md: 9 pages declared, every page has slack, flow 4.27 pages, 2653 anchors = 57.5 page-heights, page-7 table has 5.35 pt headroom | running |  |
 | 00_pB-05 | 00_page_count | B | falsify the revert claim against the measurement store | 15:07 | store-audit.md: 15 of 244 google records have len(failed) != total-passed, 0 in LO, 49 docs fail exactly one check (all 18_displacement) | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | 00_pB-01 | 00_page_count | B | per-page-break geometry of Google's 12 pages against the docx rows and | 05:45 | 05:52 | running |  |
 | 00_pA-02 | 00_page_count | A | why Google keeps 47% of Prakashan's characters and which construct to  | 06:29 | 06:05 | running |  |
 | 00_pB-02 | 00_page_count | B | the exact page-by-page decomposition of 041122's 12 Google pages and t | 06:29 | 06:05 | running |  |
+| pagesite-map-01 | page-count | site-map | map the writer's page/segment layout model for a gated page-fit pass - | 08:14 | 07:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:22` attempt 192 on 00_page_count -> reverted
 - `03:22` attempt 193 on 00_page_count -> reverted
 - `04:33` attempt 194 on 00_page_count -> reverted (0/3 moved)
 - `04:33` attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:30` attempt 201 on 00_page_count -> reverted (0/244 moved)
 - `07:00` attempt 28 on page-count:041122-Account_Opening_Form -> lead
 - `08:08` attempt 202 on 00_page_count -> kept (2/244 moved)
+- `08:14` agent deployed: page-count / site-map - map the writer's page/segment layout model for a gated page-fit pass - returned 
 
 ## Where the rest of the state lives
 
