@@ -387,10 +387,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:00",
-   "text": "attempt 169 on 00_page_count -> reverted"
-  },
-  {
    "at": "16:02",
    "text": "agent deployed: 00_page_count / cell dose scoped to row pitch - does a cell fold that is a fraction of the row's own pitch clear eq-matrix 05 wi"
   },
@@ -625,6 +621,10 @@
   {
    "at": "06:29",
    "text": "agent deployed: 00_page_count / B - the exact page-by-page decomposition of 041122's 12 Google pages and the smalles"
+  },
+  {
+   "at": "06:30",
+   "text": "attempt 200 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

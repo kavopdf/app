@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 200,
+  "attempts": 201,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 20:46",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM C, the bucket SCOPED BY THE PAGE-OVERFLOW MODEL (rowbucket-page.py: split the body at w:br type=page, compute each declared page's Google laid height with the measured law before+1.2207*max(2.25,s",
-    "total": 244
-   },
    {
     "at": "2026-12-18 21:32",
     "changed": {
@@ -214,6 +202,18 @@
     "outcome": "reverted",
     "reason": "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). ",
     "total": 244
+   },
+   {
+    "at": "2026-12-19 06:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose table",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -377,12 +377,13 @@
    "lead",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow.",
+  "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -537,7 +538,8 @@
    "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196.",
    "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. The same spacer at -120 twips (6 pt): GOOGLE 11, p12 gone (attempt 196). So the shortfall is between 2 and 6 pt, and any engine rule must give up more than 4.5 pt - above the 18_displacement tolerance clamp(0.35*size, 1.5, 4.5) - which is why the rule has to be measured against the other 41 checks, not only the page count.",
    "PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 cells): Google 12 -> 12, but the Annexure table's spill page disappeared (p8 carried a 42 pt table fragment before, nothing after) - the duplicate is real, not decisive. (2) ROW-DIFFUSE alone (every w:trHeight declared on Google's 15-tw lattice with the rounding error diffused down the table, cell boxes shortened by the same delta): Google 12 -> 11, LibreOffice 9 -> 9. (3) MARGIN-DROP + DIFFUSE: 11. (4) + the Annexure table (24 rows) shaved 63 pt over its slack rows: 10. (5) + the Instruction table (33 rows) shaved 25 pt: GOOGLE 9 - the source's own count, LibreOffice 9 unchanged. The recipe reaches the goal at docx level; no engine change landed (see FINDINGS/19DEC-041122-REACHES-NINE-PAGES-...).",
-   "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow."
+   "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow.",
+   "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
