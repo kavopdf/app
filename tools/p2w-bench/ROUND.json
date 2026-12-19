@@ -5,11 +5,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797684485.238722
+    "agents_for_claim": 1797683408.6883974
   },
+  "fixer_doing": "stage B: regression row 1, auto line-box identity root-caused by sub-agent; reading engine code",
+  "fixer_doing_since": 1797684852.0720775,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797682683.699203,
-  "fixer_started": 1797684485.238722,
+  "fixer_last_beat": 1797684852.0720782,
+  "fixer_started": 1797683408.6883974,
   "history": [
     {
       "at": "2026-12-04 22:08",
