@@ -2101,3 +2101,4 @@
 {"t": 1797711339.1102803, "ist": "01:45:39", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (2 in this pass)"}
 {"t": 1797711383.08104, "ist": "01:46:23", "ev": "beat", "d": "score-slice: slice 1 starting, 81 to go"}
 {"t": 1797711404.2698178, "ist": "01:46:44", "ev": "beat", "d": "p2w.py: scoring electricity-bill (2 in this pass)"}
+{"t": 1797711417.2978504, "ist": "01:46:57", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (4 in this pass)"}
