@@ -1,22 +1,14 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: f4e824900 attempt: 00_page_count -> reverted (0 of 4)
-date:   2026-12-18T12:47Z
+commit: a8feeda1b attempt: page-count:Account_Opening_Form_Fillable_filled -> lead (1 of None)
+date:   2026-12-19T01:31Z
 
-  engine fingerprint : e6c78f00f6be9c61
-  scope of the change: docx, txt   (scope.py: both)
-  docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
-               a rise is judged as a regression, as before
-  google-leg : all 244 results carry the engine in the tree
-  docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
-  eq-matrix-05  11 -> 47 failing
-Google is the renderer the user opens. LibreOffice agreeing is not a defence. - cannot check
-  txt : no document worse than baseline
-  debt ratchet: 162 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  Account_Opening_Form_Fillable_fill 98.65 -> 99.02   DEEPENED   (page-count class: Google renders 12 pages for 9 - judged the)
-  debt ratchet: 1 movement(s), every one justified in this commit - allowed
-
-  google-safe : no construct Google ignores has spread
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 3 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/HANDOFF.json                         line 390
+    tools/p2w-bench/ROUND.json                           line 12
+    tools/p2w-bench/RUN.json                             line 6
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

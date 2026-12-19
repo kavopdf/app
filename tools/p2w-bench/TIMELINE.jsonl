@@ -30421,3 +30421,7 @@
 {"t": 1797643854.735239, "ist": "07:00:54", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797643856.3553348, "ist": "07:00:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797643856.398123, "ist": "07:00:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797643867.7949312, "ist": "07:01:07", "ev": "attempt", "d": "page-count:Account_Opening_Form_Fillable_filled -> lead"}
+{"t": 1797643867.8205664, "ist": "07:01:07", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797643867.840516, "ist": "07:01:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797643871.563809, "ist": "07:01:11", "ev": "beat", "d": "classrow.py: refreshing the class file"}

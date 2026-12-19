@@ -1,44 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 198,
+  "attempts": 201,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 20:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM A, the BODY-SCOPED line charge (bodycharge.py: w:line := round(1.2207*max(2.25,size)*20), w:before := before - the difference, so the LibreOffice advance before+line is unchanged by construction).",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 20:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 2,
-    "outcome": "lead",
-    "reason": "ARM B, ONE BUCKET UNDER EVERY RULED ROW (rowbucket.py: an atLeast w:trHeight is lowered by 15 tw where it still covers the cell's own sum of before+line, so Google's staircase lays the declaration). R",
-    "total": 244
-   },
-   {
-    "at": "2026-12-18 20:46",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM C, the bucket SCOPED BY THE PAGE-OVERFLOW MODEL (rowbucket-page.py: split the body at w:br type=page, compute each declared page's Google laid height with the measured law before+1.2207*max(2.25,s",
-    "total": 244
-   },
    {
     "at": "2026-12-18 21:32",
     "changed": {
@@ -214,14 +178,50 @@
     "outcome": "lead",
     "reason": "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. Th",
     "total": 4
+   },
+   {
+    "at": "2026-12-19 06:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 c",
+    "total": 244
+   },
+   {
+    "at": "2026-12-19 06:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). ",
+    "total": 244
+   },
+   {
+    "at": "2026-12-19 06:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose table",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
   "last_attempt": "2026-12-18T17:11Z",
   "last_engine": "5b83db014",
-  "last_moved": 1,
+  "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 4,
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -375,12 +375,15 @@
    "reverted",
    "lead",
    "lead",
-   "lead"
+   "lead",
+   "reverted",
+   "reverted",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. The same spacer at -120 twips (6 pt): GOOGLE 11, p12 gone (attempt 196). So the shortfall is between 2 and 6 pt, and any engine rule must give up more than 4.5 pt - above the 18_displacement tolerance clamp(0.35*size, 1.5, 4.5) - which is why the rule has to be measured against the other 41 checks, not only the page count.",
+  "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -533,7 +536,10 @@
    "ARM: cantSplit removed from all 88 table rows of the shipped 041122 docx (pure XML strip, no engine build). Built: the 244-doc corpus build already on this engine 4c4ab5349244b4f2 (gverify 244/244 current). Measured: LibreOffice 9 pages (unchanged, and this REFUTES the recorded arm reason 171 which had LO 8), Google 12 pages (unchanged). The Google export's per-page TEXT IS IDENTICAL to the HEAD control on all 12 pages (pymupdf get_text, page by page), so cantSplit is inert in Google on these two rows - refuting the structural reading that row 44 (231.5 pt) and row 78 (111 pt) invent the p7->p8 and p9->p10 breaks by refusing to split.",
    "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Google's p11 ends with 11.00 pt of page left and still breaks, so p12 is emitted blank. Lowering that spacer's w:before 1819 -> 1699 (6 pt, a docx-level probe, no engine build): GOOGLE 12 -> 11 pages, p12 gone, p11 ink 789.6 -> 783.6 (exactly the 6 pt), LibreOffice 9 -> 9. This is the first arm on this row that moves the Google page count without a second page appearing anywhere. It does not clear the refusal (11 != 9): segments 7 and 8 still overflow by 334 pt and 7 pt. NOT LANDED - a writer change that shaves every document's trailing spacer changes the bytes of most of the 244 and would make the whole Google store stale (OWNERSHIP 4b), and the full-corpus regression was not run.",
    "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196.",
-   "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. The same spacer at -120 twips (6 pt): GOOGLE 11, p12 gone (attempt 196). So the shortfall is between 2 and 6 pt, and any engine rule must give up more than 4.5 pt - above the 18_displacement tolerance clamp(0.35*size, 1.5, 4.5) - which is why the rule has to be measured against the other 41 checks, not only the page count."
+   "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. The same spacer at -120 twips (6 pt): GOOGLE 11, p12 gone (attempt 196). So the shortfall is between 2 and 6 pt, and any engine rule must give up more than 4.5 pt - above the 18_displacement tolerance clamp(0.35*size, 1.5, 4.5) - which is why the rule has to be measured against the other 41 checks, not only the page count.",
+   "PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 cells): Google 12 -> 12, but the Annexure table's spill page disappeared (p8 carried a 42 pt table fragment before, nothing after) - the duplicate is real, not decisive. (2) ROW-DIFFUSE alone (every w:trHeight declared on Google's 15-tw lattice with the rounding error diffused down the table, cell boxes shortened by the same delta): Google 12 -> 11, LibreOffice 9 -> 9. (3) MARGIN-DROP + DIFFUSE: 11. (4) + the Annexure table (24 rows) shaved 63 pt over its slack rows: 10. (5) + the Instruction table (33 rows) shaved 25 pt: GOOGLE 9 - the source's own count, LibreOffice 9 unchanged. The recipe reaches the goal at docx level; no engine change landed (see FINDINGS/19DEC-041122-REACHES-NINE-PAGES-...).",
+   "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow.",
+   "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -2332,7 +2338,7 @@
     "total": null
    },
    {
-    "at": "2026-12-19 06:53",
+    "at": "2026-12-19 07:00",
     "changed": {
      "files": [],
      "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
@@ -2340,7 +2346,7 @@
     "completed": 0,
     "moved": 1,
     "outcome": "lead",
-    "reason": "LAST-SHEET SPACER FLOOR (not landed - the table is not measured on this engine). A page must leave 240 tw (12 pt, one line box at 10 pt x 1.18 em) below its own last ink; if it does not, the page's la",
+    "reason": "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the ",
     "total": null
    }
   ],
@@ -2362,7 +2368,7 @@
    "reverted",
    "lead"
   ],
-  "reason": "LAST-SHEET SPACER FLOOR (not landed - the table is not measured on this engine). A page must leave 240 tw (12 pt, one line box at 10 pt x 1.18 em) below its own last ink; if it does not, the page's last table spacer gives up exactly the shortfall. Scoped to the document's LAST sheet, because on an interior page the pushed block is absorbed by the next page and costs no sheet. Measured on the corpus-path build: the only bytes that move are the last sheet's spacer w:before 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes per document. Google 12 -> 11 pages (gpage.py, release arm-sb240-correct-0625); LibreOffice 9 -> 9 (soffice + gverify --lo). Blast radius over the whole corpus, by document.xml hash against the 244-row baseline stamp: 2 of 244, these two forms. Still REFUSED (11 for 9) - this is one page, not the refusal. BLOCKED FROM LANDING by regress.py --check: RANKING.csv is measured on 4c4ab5349244b4f2 and the patch makes the tree 76ea28c21e01ef34; the table needs a full re-score (p2w.py --status: 0 of 243 measured, ~9 slices). Patch kept at PATCHES/spacer-last-sheet-floor-19DEC.patch.",
+  "reason": "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the shortfall. Scoped to the document's LAST sheet: on an interior page the pushed block is absorbed and costs no sheet. Bytes moved: last-sheet spacer w:before 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes. Google 12 -> 11 (gpage.py, release arm-sb240-correct-0625), LO 9 -> 9. Radius by document.xml hash over 244: 2 documents, these two forms. Still refused (11 for 9). Patch: PATCHES/spacer-last-sheet-floor-19DEC.patch",
   "reasons": [
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
    "ARM 1 (armB): every empty in-cell filler paragraph (173 of them, all 173 empty cells - 33 on declared page 7) given a paragraph-mark rPr sz=2/szCs=2, on the hypothesis that Google charges an empty paragraph a line box scaled by its declared size. Byte probe on the HEAD build, uploaded to Drive as a Google Doc, exported to PDF, pages counted with PyMuPDF. GOOGLE 12 -> 12. INERT. Zero tokens changed (4476 -> 4476 w:t). Declared pages unchanged at 9, so LibreOffice cannot move. Proved wrong: Google's empty-paragraph charge is NOT scaled by the paragraph mark's w:sz.",
@@ -2373,7 +2379,7 @@
    "Google 12, source 9 at HEAD (control re-measured on a fresh Drive name this run). Five size-only builds locate the mechanism: Google lays any declaration below 2.25 pt at 2.25 pt, so the 1 pt body (1445 runs) is 1.80x wider there than in LO and each fitted page overflows. Google pages by declared size 1/2/2.5/4/6 pt = 12/10/10/13/15; LO = 9/10/10/10/12; minimum 10 in both, source 9. At 2 pt both give 10 and both push the last row of table @400 (FORM NO.60, content ~104 pt over the sheet); the 88-row trHeight lattice is inert because every row is content-floored (atLeast). Next arm is the true drawn size plus a table that holds it, together - not a height, not a size.",
    "ROW LATTICE AT THE SIZE WHERE THE TWO RENDERERS AGREE - REFUTED, and this is the second independent reason the height family is dead. Variant: the 2 pt build (the size at which LibreOffice and Google both give 10) plus w:trHeight := 15*round(v/15)-8 on all 88 rows, the construct that removes Google's per-row staircase. Built and rendered in LibreOffice: 10 pages, unchanged, same page 8 carrying the same one word ('7'). Cause: every one of the 88 rows is hRule=atLeast and content-floored, so lowering a declaration the cell content already exceeds changes no height. The 19 Dec corpus arm measured the staircase at 63.0 pt of a 2,525.7 pt deficit; at 2 pt the same table's content is ~104 pt over the sheet, so the staircase is 6 percent of a deficit the content owns. Do not rebuild it.",
    "untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse",
-   "LAST-SHEET SPACER FLOOR (not landed - the table is not measured on this engine). A page must leave 240 tw (12 pt, one line box at 10 pt x 1.18 em) below its own last ink; if it does not, the page's last table spacer gives up exactly the shortfall. Scoped to the document's LAST sheet, because on an interior page the pushed block is absorbed by the next page and costs no sheet. Measured on the corpus-path build: the only bytes that move are the last sheet's spacer w:before 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes per document. Google 12 -> 11 pages (gpage.py, release arm-sb240-correct-0625); LibreOffice 9 -> 9 (soffice + gverify --lo). Blast radius over the whole corpus, by document.xml hash against the 244-row baseline stamp: 2 of 244, these two forms. Still REFUSED (11 for 9) - this is one page, not the refusal. BLOCKED FROM LANDING by regress.py --check: RANKING.csv is measured on 4c4ab5349244b4f2 and the patch makes the tree 76ea28c21e01ef34; the table needs a full re-score (p2w.py --status: 0 of 243 measured, ~9 slices). Patch kept at PATCHES/spacer-last-sheet-floor-19DEC.patch."
+   "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the shortfall. Scoped to the document's LAST sheet: on an interior page the pushed block is absorbed and costs no sheet. Bytes moved: last-sheet spacer w:before 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes. Google 12 -> 11 (gpage.py, release arm-sb240-correct-0625), LO 9 -> 9. Radius by document.xml hash over 244: 2 documents, these two forms. Still refused (11 for 9). Patch: PATCHES/spacer-last-sheet-floor-19DEC.patch"
   ],
   "skipped_at": "13 Dec 12:32",
   "state": "open",
