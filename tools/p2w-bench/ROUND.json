@@ -4,7 +4,15 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "08:20",
+        "claim": 1797644842.1633375,
+        "result": "body[402], the 26-anchor furniture paragraph with w:line=1 exact, is charged a ~4.93 pt box Google clamps, not the break paragraph; merging the 8 page breaks into the preceding paragraph measured 11 pages on the landed build - INERT there (the spacer floor already removed that blank sheet)",
+        "role": "Explore",
+        "title": "blank-sheet carrier on the fitted build"
+      }
+    ],
     "agents_for_claim": 1797644842.1633375
   },
   "fixer_doing": "score-slice: scoring, 83 s in",

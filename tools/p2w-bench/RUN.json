@@ -1,6 +1,7 @@
 {
  "agents": [
-  "pagesite-map-01"
+  "pagesite-map-01",
+  "blank-sheet carrier on the fitted build"
  ],
  "attempts": 3,
  "class": "00_page_count",

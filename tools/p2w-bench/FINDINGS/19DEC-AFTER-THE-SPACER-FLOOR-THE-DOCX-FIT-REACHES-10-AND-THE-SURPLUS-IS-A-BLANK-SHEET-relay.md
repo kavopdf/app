@@ -68,3 +68,31 @@ The recipe also costs one check (24/47 -> 23/47).
     landed build             Google 11 (refused, want 9)   LibreOffice 9
     + docx-level pagefit     Google 10 (refused, want 9)   not measured in LibreOffice
     10-page export           page 8 carries 0 words, last ink 16.2 pt
+
+## 5. The break-carrier arm, measured on the LANDED build - INERT, and why
+
+A sub-agent read the fitted build's .docx and its 10-page export and located the blank sheet
+precisely: after the Annexure table sit three body-level paragraphs -
+
+    body[401]  spacer          w:line="80" exact (4.0 pt), no runs, mark sz=2
+    body[402]  page furniture  26 <w:drawing><wp:anchor behindDoc="1"> runs, NO <w:t>, w:line="1" exact
+    body[403]  page break      <w:r><w:br w:type="page"/></w:r>, w:line="1" exact
+
+- and the paragraph that does not fit is **402**, not the break: page 7's last ink is 401's 2.25 pt
+mark at y 835.2-837.45 with ~3.9 pt of sheet left, while the two marks on page 8 sit 4.93 pt apart,
+which is the `w:line="1" exact` pair and not the 4 pt spacer. Google clamps a nominal 0.05 pt line
+box to about 4.93 pt, so the converter's own budget ("these paragraphs are free") is what is wrong.
+
+**The arm that follows from it does not work on the landed build.** All 8 page-break paragraphs were
+merged into the paragraph before them (the general form of the proposed fix), rebuilt, uploaded and
+exported: **Google 11 pages, unchanged** (24/47, same as the landed build). On the landed build the
+blank sheet the agent identified no longer exists - the spacer floor removed it - so the merge has
+nothing to save. It is a real construct and it is worth re-testing on a build that still has that
+sheet, but it is not a page on this one.
+
+    landed build              11
+    landed + break merge      11   (8 breaks merged, one render, 24/47 both)
+    landed + docx page fit    10   (blank sheet appears behind the Annexure - §2)
+
+The two surplus pages left are the Annexure's spill (p8, 523 words) and the Instruction's 143-word
+tail (p10), and neither is a carrier.

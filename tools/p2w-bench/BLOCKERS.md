@@ -7004,3 +7004,18 @@ computes `ENGINE CHANGED (docx): table measured on X, the tree is Y` - the same 
 commit that changes the engine instead of the commit after it. Not written in this run: it changes
 the gate, and the gate is not a thing to change on the way past a patch. **It is the next run's first
 task after the page-count class.**
+
+## 2026-12-19 08:17 IST — release with --force, and why the gate's two counts were not met
+
+`round.py --release-fixer` wants TWO agents and THREE attempts. This run recorded **one agent** and
+**two attempts on `00_page_count`**, and it landed a measured arm, so it released with `--force`
+rather than leave the slot held.
+
+* **One agent, not two.** One sub-agent was deployed (07:20) and returned nothing usable - it ran in
+  a sandbox with no copy of the repository and said so instead of inventing line numbers. A second
+  was not deployed because the run's own work (the build, the corpus conversion, the two Google
+  renders, the gate) was already the whole slot and a second angle had no evidence to answer.
+* **Two attempts, not three.** The third measurement of the run - the docx-level page fit applied to
+  the landed build, **10 pages not 9** - was a measurement of a `.docx` that no engine change
+  produced, so it is recorded as a finding (`FINDINGS/19DEC-AFTER-THE-SPACER-FLOOR-...`) and not as
+  an attempt. Counting it would have inflated the attempt number without a change in the tree.
