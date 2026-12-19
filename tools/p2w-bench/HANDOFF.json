@@ -387,10 +387,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:13",
-   "text": "attempt 170 on 00_page_count -> reverted"
-  },
-  {
    "at": "17:16",
    "text": "attempt 171 on 00_page_count -> reverted (0/4 moved)"
   },
@@ -625,6 +621,10 @@
   {
    "at": "07:00",
    "text": "attempt 28 on page-count:041122-Account_Opening_Form -> lead"
+  },
+  {
+   "at": "08:08",
+   "text": "attempt 202 on 00_page_count -> kept (2/244 moved)"
   }
  ],
  "plan": "",

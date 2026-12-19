@@ -6,15 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 19 Dec 07:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 07:00 | fixer | build-engine | started |
-| 19 Dec 07:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 07:00 | fixer | attempt | page-count:041122-Account_Opening_Form -> lead (1/? moved) |
-| 19 Dec 07:01 | fixer | build-engine | started |
-| 19 Dec 07:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 07:01 | fixer | build-engine | started |
-| 19 Dec 07:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 07:01 | fixer | attempt | page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
 | 19 Dec 07:01 | fixer | build-engine | started |
 | 19 Dec 07:01 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 07:01 | fixer | build-engine | started |
@@ -406,3 +397,12 @@
 | 19 Dec 08:04 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 08:05 | fixer | build-engine | started |
 | 19 Dec 08:05 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 08:08 | fixer | build-engine | started |
+| 19 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 08:08 | fixer | build-engine | started |
+| 19 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 08:08 | fixer | build-engine | started |
+| 19 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 08:08 | fixer | build-engine | started |
+| 19 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 08:08 | fixer | attempt | 00_page_count -> kept (2/244 moved) |

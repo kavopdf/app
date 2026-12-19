@@ -214,6 +214,14 @@
     "outcome": "reverted",
     "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose table",
     "total": 244
+   },
+   {
+    "at": "19 Dec 08:07",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 2,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -382,7 +390,7 @@
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
-  "pending_moved": 1,
+  "pending_moved": 2,
   "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
@@ -3411,7 +3419,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3461,22 +3469,36 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 07:01",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on ",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-17T19:12Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 2,
   "outcomes": [
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+  "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on the patched engine.",
   "reasons": [
    "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
-   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
+   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+   "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on the patched engine."
   ],
   "state": "open",
   "unskipped_at": "2026-12-17T09:54Z",
