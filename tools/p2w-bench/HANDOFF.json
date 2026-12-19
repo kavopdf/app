@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "pagestructure-census-01",
-   "class": "page-count",
-   "angle": "structure-census",
-   "question": "What in the 041122 docx produces the 3 surplus Google pages: paragraphs, line boxes, carriers or shapes?",
-   "expected": "A structural census with the paragraph/anchor/table counts, and a general engine change",
-   "deployed": "01:49",
-   "status": "landed",
-   "finding": "FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md",
-   "deployed_at": "2026-12-19T01:49",
-   "landed_at": "2026-12-19T01:49"
-  },
-  {
-   "id": "pagerow-height-code-01",
-   "class": "page-count",
-   "angle": "row-height-code",
-   "question": "Why does Google lay each table row 0.4pt taller than LibreOffice, and what is the general fix?",
-   "expected": "Quoted writer code, ranked candidate causes, one proposed change with blast radius",
-   "deployed": "01:49",
-   "status": "landed",
-   "finding": "FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md",
-   "deployed_at": "2026-12-19T01:49",
-   "landed_at": "2026-12-19T01:49"
-  },
-  {
    "id": "textpagerow-size-01-01",
    "class": "text-matrix-size",
    "angle": "pagerow-size-01",
@@ -267,6 +243,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-20T02:43"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "decompose the residual after the table row pitch is corrected, from the committed Google store and the three PDFs",
+   "expected": "03:52",
+   "deployed": "03:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-20T03:18"
+  },
+  {
+   "id": "18_dB-01",
+   "class": "18_displacement",
+   "angle": "B",
+   "question": "read DocxWriter.java and price the w:after row-height arm, with line numbers",
+   "expected": "03:56",
+   "deployed": "03:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-20T03:18"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -383,14 +381,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 193 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.",
  "next_class": "eq-fraction-03",
  "notes": [
-  {
-   "at": "03:22",
-   "text": "attempt 193 on 00_page_count -> reverted"
-  },
-  {
-   "at": "04:33",
-   "text": "attempt 194 on 00_page_count -> reverted (0/3 moved)"
-  },
   {
    "at": "04:33",
    "text": "attempt 25 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)"
@@ -622,6 +612,14 @@
   {
    "at": "02:45",
    "text": "attempt 1 on regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved)"
+  },
+  {
+   "at": "03:18",
+   "text": "agent deployed: 18_displacement / A - decompose the residual after the table row pitch is corrected, from the committe"
+  },
+  {
+   "at": "03:18",
+   "text": "agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers"
   }
  ],
  "plan": "",

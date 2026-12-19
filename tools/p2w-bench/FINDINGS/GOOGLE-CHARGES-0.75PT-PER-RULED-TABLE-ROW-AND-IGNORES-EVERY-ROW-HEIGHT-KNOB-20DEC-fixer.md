@@ -76,9 +76,14 @@ Three conclusions, all measured:
 2. **Google adds a flat 0.75 pt to a row that carries a rule.** sz=2, sz=4 and sz=8 all lay 19.15;
    `nil` lays 18.40. The charge is for the rule's *presence*, not its width — which is why every
    attempt to trade the rule's thickness failed.
-3. **The engine's row-height model is calibrated for LibreOffice only.** It writes the row "a rule
-   short" in both `w:trHeight` and the cell's `w:line` (`DocxWriter.java:9394-9401`), which is right
-   for a renderer that charges the rule once. Google charges it once more, per row.
+3. **The engine's row-height model is calibrated for LibreOffice only, and it charges the rule
+   exactly once.** `ruleTwHere` is subtracted from the cell's `w:line` only (`DocxWriter.java:9576-9577`);
+   `w:trHeight` is written as the full pitch (`rowHeightTw = Math.max(rowTwHere, rowLineTw)`, line 9677).
+   LibreOffice lays `max(pitch, content)` = the pitch, so LO is right. Google lays pitch + 0.75 because
+   the row carries a rule — a charge on top of a model that is not double-counting. **Correction, this
+   run, from sub-agent B:** an earlier draft of this section repeated the comment at 9390-9392 ("a rule
+   short, in BOTH places"); that comment is stale and superseded by 9563-9574. See
+   `FINDINGS/THE-W-AFTER-ROW-HEIGHT-ARM-IS-SELF-DEFEATING-AND-THE-RULE-IS-CHARGED-ONCE-20DEC-subagent.md`.
 
 ## 4. The arm that fixes the pitch, and why it still does not land
 
@@ -161,5 +166,24 @@ Two things are now measured and one is refuted.
   (`n_out` 210 against a budget of 11) is not the row pitch any more — it is the first-row offset and
   the running foot, which is the next arm's question and not this one's.
 
-The third shape section 5 named — carrying the height in `w:after` rather than `w:trHeight` — is
-untested and is the only one of the three left.
+The third shape section 5 named — carrying the height in `w:after` rather than `w:trHeight` — was
+priced in the same run and is **closed without a render**: the file has already measured that a
+paragraph whose content equals the pitch makes the renderer lay `pitch + rule` in LibreOffice too
+(`DocxWriter.java:9372-9376`), which is the defect the current form exists to prevent. See
+`FINDINGS/THE-W-AFTER-ROW-HEIGHT-ARM-IS-SELF-DEFEATING-AND-THE-RULE-IS-CHARGED-ONCE-20DEC-subagent.md`.
+
+## 8. What is left after the pitch, measured from the store and the three PDFs
+
+A second sub-agent decomposed the residual on the arm that does fix the pitch. Full write-up:
+`FINDINGS/RESIDUAL-AFTER-THE-ROW-PITCH-IS-A-CONSTANT-3.9PT-STEP-AT-THE-TABLE-TOP-20DEC-subagent.md`.
+The load-bearing result: on `table-with-no-header-row` with the borders removed, **213 of 215 matched
+runs sit between +2.91 and +5.16 pt — a constant offset, not a scatter** — and it begins as a
+**+7.07 pt step at the table's top edge** (the prose above the table is already right at −1.84 / −1.91
+while the first row jumps to +5.16), decaying to +4.8 by the last row. `n_out` rose 196 → 210 because
+a uniform offset puts *every* run out at once where a y-dependent accumulation left a few accidentally
+near their baseline — a smaller median with a larger count. The only other large run is the running
+foot, flowed **207 pt too high** (2 runs of 215).
+
+So the next arm is not the pitch and not the rule: it is the **first-row step** — the baseline distance
+from the last pre-table paragraph to the first table row — which accounts for about 208 of the 210
+out-runs, plus the running foot for the other 2.
