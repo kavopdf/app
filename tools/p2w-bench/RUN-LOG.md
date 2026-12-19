@@ -1,5 +1,3 @@
-| 16 Dec 16:20 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted |
-| 16 Dec 16:23 | fixer | slot FORCED released - slot end: report committed and validated (lastmessage.py EXIT 0); two arms built and measured in Google, both refuted; no engine patch in hand to land |
 | 16 Dec 16:25 | classifier | slot claimed - classifier running |
 | 16 Dec 16:59 | fixer | slot claimed - fixer running |
 | 16 Dec 17:18 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/1 moved) |
@@ -198,3 +196,5 @@
 | 19 Dec 13:50 | classifier | slot claimed - classifier running |
 | 19 Dec 14:18 | fixer | slot claimed - fixer running |
 | 19 Dec 14:18 | fixer | slot claimed - fixer running |
+| 19 Dec 14:29 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
+| 19 Dec 14:33 | fixer | attempt regression:350_question_paper -> reverted (0/42 moved) |

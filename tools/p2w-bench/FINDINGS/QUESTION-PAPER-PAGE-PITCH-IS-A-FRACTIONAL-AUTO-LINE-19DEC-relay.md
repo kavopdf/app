@@ -50,3 +50,16 @@ defect OWNERSHIP.md 4b is about.
 2. If it does, land it as an engine change and measure all 67 on Google, then LibreOffice.
 3. `share5` for this document was 0.11 on 15 Nov and is 58.96 now; whichever commit introduced the
    fractional emission is findable by bisecting the emitted `w:line` values, which costs no renders.
+
+---
+
+## Closed the same day - both repairs measured, both refuted
+
+The three steps this file asked for were done by the 14:18 relay run. `w:line="17" auto` re-emitted as
+`lineRule="exact"` takes LibreOffice from 1 sheet to 2 (pitch 24.7 -> 40.6 against the source's 26.6).
+The ablation this file proposed - no per-page auto at all - restores the pitch to 26.6 exactly and the
+page to within 7 pt **and turns the document into a Google page-count refusal (1 -> 2 pages, 34/42
+against HEAD's 39/42 at 1 page)**. So the fractional line is load-bearing for Google's page count and
+is not a defect of the emission. The bisect asked for in step 3 is answered: `e46dc8b21`, 10 Dec 2026.
+See `QUESTION-PAPER-AUTO-LINE-IS-LOAD-BEARING-19DEC-relay.md` and
+`350-question-paper-auto-construct-provenance.md`.

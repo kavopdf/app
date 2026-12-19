@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:41` attempt 197 on 00_page_count -> lead (1/4 moved)
-- `05:44` attempt 198 on 00_page_count -> lead (1/4 moved)
 - `05:45` agent deployed: 00_page_count / A - what page-count arms have NOT been tried, with the repo evidence for each
 - `05:45` agent deployed: 00_page_count / B - per-page-break geometry of Google's 12 pages against the docx rows and the sourc
 - `05:45` agent landed: 00_page_count / A -> FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:32` agent deployed: explore / Explore - decompose page 7 of the HEAD Google export against word/document.xml - per-parag
 - `12:52` agent deployed: page-count / Explore - why three documents render one extra page in Google - the per-page declared vs G
 - `12:58` agent deployed: page-count / Explore - a cell-wrap charge for page-fit.py - the per-face line box, the exact formula, a
+- `14:29` attempt 3 on regression:350_question_paper -> reverted
+- `14:33` attempt 4 on regression:350_question_paper -> reverted (0/42 moved)
 
 ## Where the rest of the state lives
 
