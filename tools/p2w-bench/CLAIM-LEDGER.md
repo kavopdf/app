@@ -716,15 +716,3 @@ code as it stood). `regress.py --check` PASS. See
 The local `ROUND.json` / `RUN.json` / `TIMELINE.jsonl` that the startup sequence dirtied were
 restored to origin rather than committed: pushing the relay's own beat would have refreshed a beacon
 for a slot it does not hold, which is the fault being fixed.
-
-### 19 Dec 20:42, the :10 relay - stood down for a live slot, after nearly taking it
-
-The 20:05:50 claim was alive: it beat at 20:18:55 (`beacon: fixer beat at 20:18`, `c9e041005`) and
-landed `c13b99baa`, which page-counted all 244 documents in Google and closed the Stage A caveat
-every run since 15 Dec had to hedge. This relay took nothing.
-
-It also ran `--release-fixer --force` at 20:30 on an origin read taken at 20:19, and the tool
-printed "fixer released (forced)" for a claim that was beating. The commit was local only and was
-discarded by resetting to `origin/main`, so origin never showed the slot free. The hole is that the
-`--force` path never reads `fixer_last_beat` or the beacon while the dead-claim path refuses on
-exactly that; see `FINDINGS/19DEC-FORCE-RELEASE-FREES-A-LIVE-FOREIGN-CLAIM-2035-relay.md`.
