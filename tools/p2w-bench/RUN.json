@@ -4,7 +4,7 @@
   "Pipeline state reconciliation"
  ],
  "attempts": 0,
- "class": "-",
+ "class": "regression:59_landscape_mixed_portrait",
  "docs_improved": 0,
  "ended": "03:00",
  "ended_ts": 1797711287.653566,

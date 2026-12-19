@@ -32133,3 +32133,14 @@
 {"t": 1797713073.1101074, "ist": "02:14:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797713077.1249247, "ist": "02:14:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797713081.1499932, "ist": "02:14:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713091.685074, "ist": "02:14:51", "ev": "attempt", "d": "regression:59_landscape_mixed_portrait -> reverted"}
+{"t": 1797713091.705615, "ist": "02:14:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797713091.7259147, "ist": "02:14:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713095.7838542, "ist": "02:14:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797713124.5221162, "ist": "02:15:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797713154.801274, "ist": "02:15:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797713160.0831726, "ist": "02:16:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797713172.83929, "ist": "02:16:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797713178.0879614, "ist": "02:16:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797713180.445121, "ist": "02:16:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797713185.718288, "ist": "02:16:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

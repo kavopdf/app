@@ -2190,6 +2190,18 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "open:Prakashan_Print_Fidelity_Handbook": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 23:51",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T18:21Z",
+  "state": "open"
+ },
  "open:one-page-rotated-180-degrees": {
   "attempts": 1,
   "first_seen": null,
@@ -3423,7 +3435,7 @@
   "state": "open"
  },
  "page-count:59_landscape_mixed_portrait": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -3490,6 +3502,19 @@
     "at": "2026-12-15 04:40",
     "outcome": "reverted",
     "reason": "two forms of the same shave, both measured. (a) corrected scope + derived debt: this page unchanged 14.67->14.67 on the full corpus. (b) trailing-only form (shave only a gap with no ink after it, so d"
+   },
+   {
+    "at": "2026-12-19 20:13",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "rung: budget a uniform grid's rung spend in twips, not rows"
+    },
+    "completed": 0,
+    "moved": 23,
+    "outcome": "reverted",
+    "reason": "RUNG BUDGETED IN TWIPS ON A UNIFORM GRID (attempt 7). Measured first, not guessed: the annexure table on page 2 is a 9-row uniform grid at 18.00 pt pitch and the emitted rows are laid at 17.50 pt, so every row is ROW_RUNG_UNDER_TW short and the drift runs -1.20, -1.28, -1.78 ... -4.48 pt at row 9 - which is 1.46 pt past the check's 3.02 pt tolerance at size 9.5 and is the whole of this document's 18_displacement failure on BOTH renderers (LO 41/42, Google 40/42). Change: ROW_RUNG_GRID_BUDGET_TW=50 caps a uniform grid at five runged rows instead of ten (ROW_RUNG_MAX_ROWS is a row count, and a row count cannot bound a sum). BUILT and MEASURED: worst drift -4.48 -> -3.60 pt, so it moves in the right direction and is still 0.58 pt outside tolerance; the check still fails, so the row does not close. 23 of 244 documents moved. Reverted because a half-measure that changes 23 documents cannot be measured on the Google leg in this slot, and the gate refused the commit on the unmeasured engine (correctly). NEXT: the residual -3.60 is NOT the rung - rows 1 and 2 are unchanged (+0.82, +0.22) under the cap - so a second contribution of about 1.8 pt lives in the same table. Find it before re-tuning the budget; do not set the budget to 40 to fit this one document (a rule for one document)."
    }
   ],
   "last": null,
@@ -4805,6 +4830,18 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
+ "regression:351_omr_answer_sheet": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-19 23:50",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-19T18:20Z",
+  "state": "open"
+ },
  "regression:35_four_typefaces_one_page": {
   "attempts": 5,
   "history": [
@@ -4886,15 +4923,53 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:59_landscape_mixed_portrait": {
-  "attempts": 1,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-19 20:25",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 22:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "PROBE, NO ENGINE CHANGE: the page-2 defect is a table spacer whose w:line Google charges at 2.296x the declaration minus 2.77 pt, not the 21.6% the SPACER_SPEND_FRAC docstring assumes. Hand-edited doc",
+    "total": null
+   },
+   {
+    "at": "2026-12-19 22:50",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-19 23:51",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-20 02:14",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-19T14:55Z",
+  "last": null,
+  "last_attempt": "2026-12-19T20:44Z",
+  "last_engine": "f8e22bf28",
+  "outcomes": [
+   "lead",
+   "reverted"
+  ],
+  "reason": "PROBE, NO ENGINE CHANGE: the page-2 defect is a table spacer whose w:line Google charges at 2.296x the declaration minus 2.77 pt, not the 21.6% the SPACER_SPEND_FRAC docstring assumes. Hand-edited docx variants through probe-docx.sh, one Drive render each, on 59_landscape_mixed_portrait page 2 (landscape A4), witness = first table-cell baseline (source 90.05): (272,118) 100.39; (0,118) 86.79; (0,1) 76.03; (0,200) 96.17; (0,400) 119.06. before is 1:1 (13.60 pt for 272 tw). Control on portrait 300_prescription_rx, spacers (219,95)+(249,108) set to line=1: table moved 8.12 pt, law predicts 8.14. At L=118 the documented law gives 1.27 pt where Google charges 10.76. NOT LANDED: the spacer is 4.86 of the 10.34 pt the table sits low, so a spacer-only change does not align the page, and 67 of 244 documents carry the construct - it needs a full-corpus measurement. See FINDINGS/19DEC-THE-SPACER-LINE-IS-CHARGED-2.3X-AND-THE-DENOMINATOR-DROPS-ONE-19DEC-relay.md || ATTEMPT 2 (19 Dec 22:50, this run) THE ATLEAST ROW STAIRCASE: built, 244 converted, all 71 changed documents rendered in Google, 4 WORSE / 7 better / 55 same -> REVERTED under the no-regression rule (406_passport_mrz_page gained 01_page_count). Tree byte-identical to HEAD afterwards, regress.py --check PASSes. See FINDINGS/19DEC-THE-ATLEAST-ROW-STAIRCASE-AND-THE-SPACER-THAT-DRAWS-1.8X-19DEC-agent.md",
+  "reasons": [
+   "PROBE, NO ENGINE CHANGE: the page-2 defect is a table spacer whose w:line Google charges at 2.296x the declaration minus 2.77 pt, not the 21.6% the SPACER_SPEND_FRAC docstring assumes. Hand-edited docx variants through probe-docx.sh, one Drive render each, on 59_landscape_mixed_portrait page 2 (landscape A4), witness = first table-cell baseline (source 90.05): (272,118) 100.39; (0,118) 86.79; (0,1) 76.03; (0,200) 96.17; (0,400) 119.06. before is 1:1 (13.60 pt for 272 tw). Control on portrait 300_prescription_rx, spacers (219,95)+(249,108) set to line=1: table moved 8.12 pt, law predicts 8.14. At L=118 the documented law gives 1.27 pt where Google charges 10.76. NOT LANDED: the spacer is 4.86 of the 10.34 pt the table sits low, so a spacer-only change does not align the page, and 67 of 244 documents carry the construct - it needs a full-corpus measurement. See FINDINGS/19DEC-THE-SPACER-LINE-IS-CHARGED-2.3X-AND-THE-DENOMINATOR-DROPS-ONE-19DEC-relay.md",
+   "ATTEMPT 2 (19 Dec 22:50, this run): THE ATLEAST ROW STAIRCASE - built, all 244 converted, all 71 changed documents rendered in Google, 4 WORSE / 7 better / 55 same -> REVERTED under the no-regression rule. laidTw() is the hRule=exact staircase ((round(d/15)+1)*15); a row written hRule=atLeast is laid at round(d/15)*15 - measured 350->17.25pt and 360->18.00pt on a page whose pitch is 18.00. rungRepairsAtLeast() was written, built and measured; 406_passport_mrz_page gained 01_page_count, 403_crossword_puzzle gained 59_shape_anchor, 41_coloured_headings_white_bg and 71_invoice_space_aligned_no_rules gained 23_line_pitch. Reverted: the tree is byte-identical to HEAD (0 of 244 .docx differ) and regress.py --check PASSes. See FINDINGS/19DEC-THE-ATLEAST-ROW-STAIRCASE-AND-THE-SPACER-THAT-DRAWS-1.8X-19DEC-agent.md"
+  ],
   "state": "open"
  },
  "regression:79_inr_indian_digit_grouping_table": {

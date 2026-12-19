@@ -6,19 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 19 Dec 19:11 | fixer | build-engine | started |
-| 19 Dec 19:11 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 19:20 | fixer | build-engine | started |
-| 19 Dec 19:20 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 19:26 | ? | build-engine | started |
-| 19 Dec 19:26 | ? | build-engine | engine unchanged, compile skipped |
-| 19 Dec 19:26 | ? | build-engine | started |
-| 19 Dec 19:26 | ? | build-engine | engine unchanged, compile skipped |
-| 19 Dec 19:26 | ? | build-engine | started |
-| 19 Dec 19:26 | ? | build-engine | engine unchanged, compile skipped |
-| 19 Dec 20:01 | ? | build-engine | started |
-| 19 Dec 20:01 | ? | build-engine | engine built in 8s |
-| 19 Dec 20:05 | ? | build-engine | started |
 | 19 Dec 20:05 | ? | build-engine | engine unchanged, compile skipped |
 | 19 Dec 20:05 | fixer | build-engine | started |
 | 19 Dec 20:05 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +393,16 @@
 | 20 Dec 01:36 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 01:43 | fixer | build-engine | started |
 | 20 Dec 01:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:14 | ? | build-engine | started |
+| 20 Dec 02:14 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:14 | ? | build-engine | started |
+| 20 Dec 02:14 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:14 | ? | attempt | regression:59_landscape_mixed_portrait -> reverted (1/? moved) |
+| 20 Dec 02:15 | ? | build-engine | started |
+| 20 Dec 02:15 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:15 | ? | build-engine | started |
+| 20 Dec 02:15 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:15 | ? | build-engine | started |
+| 20 Dec 02:15 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 02:15 | ? | build-engine | started |
+| 20 Dec 02:15 | ? | build-engine | engine unchanged, compile skipped |

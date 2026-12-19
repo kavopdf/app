@@ -1693,3 +1693,4 @@
 {"_list": "agents", "_entry": {"id": "00_pB-03", "class": "00_page_count", "angle": "B", "question": "Prakashan's 95 pt - is the multiscript table fittable without shrinking, and does shrinking break LO pagination", "expected": "21:49", "deployed": "21:52", "status": "running", "finding": "", "deployed_at": "2026-12-18T21:52"}}
 {"_list": "notes", "_entry": {"at": "01:49", "text": "agent landed: pagestructure-census-01 /  -> FINDINGS/THE-THREE-SURPLUS-PAGES-ARE-THE-TABLES-19DEC-agent.md"}}
 {"_list": "notes", "_entry": {"at": "01:49", "text": "agent landed: pagerow-height-code-01 /  -> FINDINGS/GOOGLE-ROW-HEIGHT-IS-THE-STAIRCASE-19DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "02:11", "text": "attempt 23 on page-count:041122-Account_Opening_Form -> reverted"}}
