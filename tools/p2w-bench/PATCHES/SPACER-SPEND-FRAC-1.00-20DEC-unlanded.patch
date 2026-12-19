@@ -1,0 +1,96 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c8a6ed9c8..3594fe8fe 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -156,8 +156,57 @@ public final class DocxWriter {
+      * 3 rungs: clear of the 20-tw alternation, clear of the 380-tw different class.
+      */
+     private static final int ROW_EXCESS_MAX_OVER_TW = 60;
+-    /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
+-    private static final float SPACER_SPEND_FRAC = 0.70f;
++    /**
++     * The share of a table gap moved from w:line into w:before.
++     *
++     * <p>It is 1.00 - the WHOLE gap in {@code w:before} - because the law this constant was
++     * written against is wrong by an order of magnitude. The old comment here said Google draws
++     * {@code w:line} exact at 21.6 % of the declaration; on the spacer construct it draws it at
++     * 1.70x to 1.82x, and the 21.6 % figure is a different construct's.
++     *
++     * <p>MEASURED 20 Dec, Google, one Drive render per arm, dose-response on
++     * {@code 362_price_list_dense} (spacer {@code w:before=212 w:line=92}, 15.2 pt declared):
++     *
++     * <pre>
++     *   HEAD (0.70)                 med_dy +16.2   n_out 254 of 257
++     *   spacer set to zero          med_dy  -2.2   -> the spacer is charged 18.38 pt, not 15.20
++     *   all in w:before (before=304, line=1)  med_dy +13.0  (predicted +13.0)
++     * </pre>
++     *
++     * <p>Solving those two lines: {@code w:before} is honoured 1:1 (confirmed, +13.0 predicted and
++     * measured), and {@code w:line} exact is charged 7.8 pt for a 4.6 pt declaration = 1.70x. The
++     * second document agrees exactly: on {@code 59_landscape_mixed_portrait} page 2 the spacer is
++     * {@code before=272 w:line=118} (19.5 pt declared), Google charges 24.36 pt, and moving the
++     * whole 390 twips into {@code w:before} raised the table by 4.86 pt - the over-charge to the
++     * twip (n_out 38 -> 12, med_dy 6.1 -> 1.3).
++     *
++     * <p>So the compensation ran the wrong way. Every twip left in {@code w:line} costs 0.76 pt of
++     * extra Google height, and the old 0.70 left 30 % of the gap there. The whole gap belongs in
++     * the property that is honoured 1:1.
++     *
++     * <p>READER-NEUTRAL BY CONSTRUCTION: the emitter still writes {@code before + line =
++     * spacerTw}, so LibreOffice and Word lay the identical page and cannot move. Only what Google
++     * draws changes, and it can only shrink. {@code roomTw} (the guard) reads
++     * {@code spacerSplitTw}, which this fraction never feeds back into a decision - verified at
++     * {@code DocxWriter.java:9095}, where {@code roomTw} is computed and never read.
++     */
++    private static final float SPACER_SPEND_FRAC = 1.00f;
++
++    /**
++     * The same share for a spacer that STARTS its page, and it is the old 0.70.
++     *
++     * <p>Word and LibreOffice SUPPRESS {@code w:before} on a paragraph at the top of a page;
++     * Google honours it. So on a spacer that starts a page the two renderers read the split
++     * differently, and the whole-gap-in-{@code w:before} form is not reader-neutral there - it
++     * removes the gap from LibreOffice entirely.
++     *
++     * <p>MEASURED 20 Dec, the reason this constant exists: at 1.00 corpus-wide,
++     * {@code table-across-page-break-repeated-header} went share5 2.01 -> 32.40 (median_pt
++     * 1.44 -> 3.36, worst page 3 -> 2) - its spacer starts a page, so the gap vanished from the
++     * LibreOffice leg and a block moved up. Every other document in the 243 either improved or
++     * held. The page-top case keeps the split it was measured at, so the change cannot reach it.
++     */
++    private static final float SPACER_SPEND_FRAC_PAGE_TOP = 0.70f;
+     /**
+      * The paper a page must leave below its own last ink for a table spacer to be honest, in twips.
+      *
+@@ -9094,15 +9143,23 @@ public final class DocxWriter {
+             // CLAMP, not a gate: a page that can hold part of the gap now holds that part.
+             int roomTw = Math.max(0, slackTw - ctx.spacerSplitTw - rowExcessTw);
+             int wantTw = Math.max(0, spacerTw - spacerHairTw);
+-            // THE ROOM CLAMP IS REPLACED BY A FRACTION, AND THE FRACTION IS MEASURED.
++            // THE ROOM CLAMP IS REPLACED BY A FRACTION, AND THE FRACTION IS 1.00.
+             // The clamp spent nothing on mobile-bill and electricity-bill (room 0) and both
+-            // sat 4-10 pt high; spending the whole gap overshot them by 4.7 and 5.9 pt. 70 %
+-            // of the gap is the point where both come out clean: mobile-bill 41/42 -> 42/42
+-            // and electricity-bill 41/42 -> 42/42 in Google, with 16_right_aligned_amounts and
+-            // 74_balance_sheet_indented_subitems unchanged and no page added anywhere
+-            // (27 Nov, five documents, exported through Drive). 70 % of a gap Google draws at
+-            // 21.6 % adds at most 55 % of the gap, so it can never add the whole of it.
+-            int spendTw = Math.round(SPACER_SPEND_FRAC * wantTw);
++            // sat 4-10 pt high; spending the whole gap overshot them by 4.7 and 5.9 pt, which
++            // is why 0.70 was chosen on 27 Nov against the belief that Google draws w:line at
++            // 21.6 % of the declaration. That belief is refuted by dose-response (see
++            // SPACER_SPEND_FRAC): Google draws w:line exact on this construct at 1.70-1.82x,
++            // so every twip left in w:line is EXTRA height and 0.70 was adding 0.76 pt per
++            // 20 twips of it. 1.00 puts the whole gap in the property honoured 1:1. The 27 Nov
++            // overshoot is not re-opened by this: it came from a page with NO room (roomTw 0),
++            // and roomTw is no longer read here.
++            // A spacer that STARTS its page keeps the measured split - see
++            // SPACER_SPEND_FRAC_PAGE_TOP. Word and LibreOffice drop w:before at a page top and
++            // Google does not, so the whole-gap-in-before form is only reader-neutral where
++            // something is already on the page above the spacer.
++            boolean spacerStartsPage = ctx.newPage || ctx.flowY < 0f;
++            int spendTw = Math.round((spacerStartsPage ? SPACER_SPEND_FRAC_PAGE_TOP
++                                                       : SPACER_SPEND_FRAC) * wantTw);
+             // WHAT THE READER IS CHARGED, AND WHY THE GAP MUST GO IN w:before.
+             //
+             // Google lays an exact line box at 2.5873 * max(L/240, 0.06) pt for a declaration of
