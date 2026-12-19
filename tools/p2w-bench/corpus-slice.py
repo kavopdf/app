@@ -120,6 +120,52 @@ sys.modules["corpus_convert"] = cc
 _spec.loader.exec_module(cc)
 
 
+def heal_carriers():
+    """Fold the anchorShape carriers of every .docx in the cache that still has them.
+
+    A SLICE THAT IS KILLED LEAVES A .docx THE MERGE NEVER SAW, AND NOTHING EVER GOES BACK TO IT.
+
+    convert_shard() runs the conversion in a child JVM and merges the carriers in the parent,
+    after the child returns (corpus-convert.py:821). When the 290 s call limit kills the parent
+    between those two moments, the .docx is already on disk with its carriers unfolded, its .txt
+    is already newer than the newest engine source, and every later `--force` therefore treats it
+    as done. The document ships unmerged for ever, and no number anywhere says so.
+
+    Measured 19 Dec on 041122-Account_Opening_Form: the killed slice left it with 200 carrier
+    paragraphs where the merge folds them to 21, Google rendered that .docx in 14 pages, and the
+    merged bytes - the ones the Google store was actually measured on - render in 12. The whole
+    of the difference between "the store says 12" and "the build renders 14" was this one file
+    left half-converted by a killed slice.
+
+    The merge is idempotent and cheap (folded==0 on an already-merged document), so the honest
+    place to run it is HERE, at the start of every slice: it heals a previous run's kill before
+    this run measures anything, and it costs a zip read per document that is already clean.
+    """
+    if not hasattr(cc, "_merge_carriers"):
+        return
+    healed = []
+    for f in sorted(os.listdir(cc.CACHE)):
+        if not f.endswith(".docx"):
+            continue
+        p = os.path.join(cc.CACHE, f)
+        try:
+            n = cc._merge_carriers(p)
+            if hasattr(cc, "_merge_baselines"):
+                cc._merge_baselines(p)
+        except Exception as e:
+            print("  heal: %s failed: %s: %s" % (f, type(e).__name__, e))
+            continue
+        if n:
+            healed.append((f[:-5], n))
+    if healed:
+        print("  healed %d .docx left unmerged by an earlier slice (%d carrier(s) folded)"
+              % (len(healed), sum(n for _, n in healed)))
+        for name, n in healed[:10]:
+            print("    %-46s %d" % (name, n))
+        if len(healed) > 10:
+            print("    ... and %d more" % (len(healed) - 10))
+
+
 def missing():
     """Every document this build still has to convert, or None if there is no corpus.
 
@@ -286,6 +332,7 @@ def main(argv):
         print("  no java on PATH and no JAVA_HOME - run jdk-fetch.sh")
         return 1
     os.makedirs(cc.CACHE, exist_ok=True)
+    heal_carriers()
 
     # MEASURED 30 Nov: convert_one() gives every document its own JVM. At 4 workers that is 3.8 s of
     # WALL time per document, so a 240 s slice carried ~53 documents and a cold corpus needed five

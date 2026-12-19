@@ -2208,7 +2208,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 28,
+  "attempts": 29,
   "history": [
    {
     "at": "2026-12-19 00:14",
@@ -2372,10 +2372,15 @@
     "outcome": "lead",
     "reason": "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the ",
     "total": null
+   },
+   {
+    "at": "2026-12-19 09:35",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-18T20:51Z",
+  "last_attempt": "2026-12-19T04:05Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3435,7 +3440,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3497,10 +3502,15 @@
     "outcome": "lead",
     "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on ",
     "total": null
+   },
+   {
+    "at": "2026-12-19 09:35",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T19:12Z",
+  "last_attempt": "2026-12-19T04:05Z",
   "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
