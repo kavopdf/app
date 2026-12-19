@@ -7328,3 +7328,32 @@ takes the top three rows' LibreOffice share5 to 0.31 / 5.52 / 1.90 (from 19.50 /
 Google at 2 of 2 pages on the one row that was rendered, but it changes the emitted box on 185 of 244
 documents, so it needs a `gpage.py` page-count pass over ~185 documents (~740 Drive calls) before it can
 land. Nothing about that is a permission or a decision - it is the next run's first measurement.
+
+## 20 Dec watchdog 03:07 - no `cron` tool in this watchdog, so a paused or zombie cron cannot be moved by automation
+
+This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation. STEP 3 and
+STEP 4 A/B of its brief cannot run here, and this run did not pretend they did.
+
+What is missing, exactly: a `cron(action="list")` call, and for a stopped stage
+`cron(action="runs", cron_id=...)`; a zombie would be cleared with `cron(action="delete", cron_id="<id>")`
+followed by `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`; a stale `next_fire_at`
+with `cron(action="pause", cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`. None of those
+calls exist in this tool list, so no cron was listed, recreated or resumed, and no id changed.
+
+**This is a missing tool, not a decision waiting on a person.** Every other stage of the brief was run from
+the repository: health, the trend row, `round.py --phase`, and the slot check.
+
+**Slot evidence (STEP 4 D, no `cron` needed).** `ROUND.json` shows the fixer slot claimed at 03:02 and the
+last fixer beat at 02:45; `agents` is empty, so the slot is free-standing and a run is inside it now. The
+02:18 relay run ended without releasing cleanly and released with `--force` at 02:19 (recorded above), and
+the slot was re-taken at 03:02 - so no dead run is holding it and `--release-fixer --force` was not run
+this time.
+
+**Trend, read not asserted.** Today's row against 2026-12-18: docx open 157 -> 161, google 241 -> 244,
+google clean 13 -> 13, txt failing 11 -> 11. The fixer is landing work (5 attempt(s) in 3 h) and docx open
+moved by 4, so this is not the flat-row signal the brief describes. But txt failing has read 11 on every
+row from 2026-12-06 to today, and google clean has read 13 on every row from 2026-12-15 to today, while the
+Google store grew 235 -> 244: the newly measured documents are all failing. The ordering defect recorded
+above on 20 Dec (a pending row names only the Google checks a document fails, never the .txt checks) is
+still the explanation and still unfixed in the fixer's work list. What would overturn it is unchanged: a
+fixer run that lands an attempt on a named .txt check and the count does not move.
