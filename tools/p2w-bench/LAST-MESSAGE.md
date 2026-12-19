@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:59 → running IST · 28 min**
+**19 Dec 2026 · slot 09:59 → running IST · 35 min**
 
 
 ## Clean count
@@ -15,15 +15,15 @@
 
 ## Progress
 
-| Check-instances passing | **9693** of 10498 (92.3%) on 241 documents |
-| Check-instances still failing | **805** |
+| Check-instances passing | **9680** of 10498 (92.2%) on 241 documents |
+| Check-instances still failing | **818** |
 | Kept attempts vs documents clean | **14** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 9 row(s) that are not this tree's document vs 235 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 227 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (281 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,8 +43,13 @@
 | 10:20 | **reverted** | None/None | ARM: not separately measured this run. Its 9-segment layout is byte-for-byte the same shape as 041122's (same segments, same table heights) and the corrected model gives it the same 11 pages, so the 0 |
 | 10:20 | **reverted** | None/None | ARM: same corrected page-fit model applied to Prakashan. Model at the true budget says all 10 segments fit (max 842.0pt on seg9) and predicts 10 pages; Google measured 11, and the page map shows seg8 |
 | 10:28 | **reverted** | None/None | ARM 2: the row DECLARATION and the cell LINE BOX are both refuted as the lever on segment 7. (a) the 4630-tw cantSplit row retargeted to 3100 tw (its own measured content): Google 11. (b) that plus 25 |
+| 10:30 | **reverted** | 0/3 | mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > No refusal cleared, and the reason is now measured rather than argued.
 >
@@ -72,9 +77,6 @@
 > measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
 >
 > The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
-
-### The run before this one said
-
 >
 >
 >
@@ -88,8 +90,10 @@
 >
 >
 >
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -110,12 +114,12 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 28 min |
+| Slot window | 09:59 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **9.2 min** — from 10:11:33, after `stage A: table-row fit prototype measured 041122 Google 11->10, LO 9 u` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 28 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 63 |
+| Longest silence | **7.4 min** — from 10:04:11, after `stage A: reproducing the page-fit model on 041122, reading the WIP pat` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **22 min of 30 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,8 +127,8 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **20 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,3 +147,30 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## This relay's own contribution, in its own words
+
+Two levers were built, measured in Google through `probe-docx.sh`, and reverted. Neither moved the
+page count, and both were reverted in the run that made them.
+
+**1. `mergeRules()` - fold each page's identical stroke-only rectangles into one freeform.** A new pass
+after `stampFrames()`, built on the tree engine with the corpus converted. Anchors 2,653 -> 1,395 on
+`041122` (2,463 rectangles -> 12 shapes), 2,656 -> 1,398 on the Fillable form. Google: **source=9,
+render=11, 24/47 FAIL - unchanged.** Google's own export carries **15** shape anchors out of 1,344, so
+it is not laying out thousands of anchors at all and the drawing count is not the mechanism.
+
+**2. The font - every `Effra` run renamed to `Arial`.** Both refused forms are set in a face Google
+does not have and the probe reports `10_font_sizes source=10 render=1`. Google: **source=9, render=11,
+23/47 FAIL**, with `04_chars_missing = 3349` and `10_font_sizes render = 1` identical under both names.
+
+**The handoff's own number was wrong.** `READ-ME-FIRST-LAST-CHANCE-19DEC-agent.md` prints **5,306**
+anchors for `041122`; the document holds **2,653**. The line it prescribes matches `wp:anchor` in the
+closing tag as well, so every anchor is counted twice, and its other two figures are doubled the same
+way. Both the finding and the correction are in
+`FINDINGS/19DEC-THE-ANCHOR-COUNT-IS-REFUTED-IN-GOOGLE-BOTH-LEVERS-MEASURED-19DEC-relay.md`, committed
+and pushed.
+
+**Slot.** The `:50` run was dead rather than quiet: claimed 04:29:51Z, wrote its handoff at 04:31:20Z,
+and pushed no beat or commit after that while healthy runs here beacon every one to two minutes. It was
+force-released on that evidence at 04:56Z and this run worked it until 05:00:47Z, when a sibling run
+re-claimed it. **This run does not release the slot - it is live and not this run's any more.**

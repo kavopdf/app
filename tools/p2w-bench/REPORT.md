@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:59 → running IST · 29 min**
+**19 Dec 2026 · slot 09:59 → running IST · 35 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (281 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -46,8 +46,13 @@
 | 10:20 | **reverted** | None/None | ARM: not separately measured this run. Its 9-segment layout is byte-for-byte the same shape as 041122's (same segments, same table heights) and the corrected model gives it the same 11 pages, so the 0 |
 | 10:20 | **reverted** | None/None | ARM: same corrected page-fit model applied to Prakashan. Model at the true budget says all 10 segments fit (max 842.0pt on seg9) and predicts 10 pages; Google measured 11, and the page map shows seg8 |
 | 10:28 | **reverted** | None/None | ARM 2: the row DECLARATION and the cell LINE BOX are both refuted as the lever on segment 7. (a) the 4630-tw cantSplit row retargeted to 3100 tw (its own measured content): Google 11. (b) that plus 25 |
+| 10:30 | **reverted** | 0/3 | mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > No refusal cleared, and the reason is now measured rather than argued.
 >
@@ -75,6 +80,23 @@
 > measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
 >
 > The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+> Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -95,12 +117,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 29 min |
+| Slot window | 09:59 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **9.2 min** — from 10:11:33, after `stage A: table-row fit prototype measured 041122 Google 11->10, LO 9 u` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 28 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 63 |
+| Longest silence | **7.4 min** — from 10:04:11, after `stage A: reproducing the page-fit model on 041122, reading the WIP pat` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **22 min of 30 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,8 +130,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **20 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
