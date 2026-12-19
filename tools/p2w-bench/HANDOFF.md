@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 11:00 |
-| ended | still running |
-| how it ended | - |
+| ended | 11:33 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). THE 19 DEC 'THE ARM' IS MEASURED AND REFUTED - do not build it: giving every text-bearing run with no w:sz a sz=2 (23 runs, incl. the 3,159-char Verification run in row 22) leaves Google at 11 and moves page 8's ink 433.9 -> 482.3, UP, not down to 277. Shaving the declaration is refuted a third time (row 44 4630->3000 + row 45 827->400, 103.35 pt out of segment 7's 845.05 pt of declared rows on an 820 pt body: 11 pages, unchanged). Scaling the Annexure table's grid from its emitted 550 pt to the page's 375 pt band: 11 pages, unchanged. THE MEASUREMENTS THAT REPLACE THEM, all on the shipped bytes: (1) page 7's row boundaries read from the export's own rules - 13 rows lay at 18.0 for a 17.2-17.4 declaration (the 0.75 pt bucket) and the 5-paragraph rows lay at 52 and 57-58 for a 41.0 declaration, so the growth is PER PARAGRAPH, ~3 pt each, and it is the 256 pt that separates segment 7's 845 pt of declarations from the 1,048 pt it occupies. (2) the export's span sizes are 10.0 pt and 2.2 pt: the document declares w:sz=2 (1 pt) on 1,211 runs and Google DRAWS them at 2.2 pt, its sub-2.25 pt clamp, so 426 of the 718 exact-line paragraphs declare a line box smaller than the run inside them and every one is a box Google overruns. Declaring 2.5 pt instead is measured at attempt 45 as Google 10 / LibreOffice 10 against a source of 9 - it clears nothing and costs LibreOffice a refusal, so OWNERSHIP 4d closes it. (3) THE ARM THAT IS LEFT: the Annexure table's column model. tbl19 emits 6 columns of 18/16/327/68/61/60 pt = 550 pt; the page draws 4 columns of 175.7/5.5/96.6/96.8 = 375 pt, right edge x=415.5 against the render's 572.5. The writer puts a 327 pt column where the page drew a 5.5 pt sliver, so the row's text is laid in a column 3.4x too wide and the row is content-driven - which is why every shave and every size lands on nothing. 62_table_columns (source 23 / render 14) and 66_table_cell_width (source 9 / render 3) name it in the 42. It is bigger than a shave and it is the only remaining thing that changes what Google LAYS. FINDING: FINDINGS/THE-ROW-GROWTH-IS-PER-PARAGRAPH-AND-THE-1PT-TEXT-IS-CLAMPED-TO-2.2PT-19DEC-relay.md. (4) LANDED THIS RUN, not a document: attempt.py's heartbeat wrote fixer_started on every attempt, which moved the run's own window forward and desynchronised the sandbox marker so round.py --heartbeat printed 'no fixer claim held by this sandbox' on every beat after the first attempt. It now writes fixer_last_beat; verified the claim stamp is unchanged across a beat and the beacon lands and pushes refs/heads/beacon-fixer.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). THE CAUSE IS NOW MEASURED TO HALF A POINT (attempts 207-211, all on the shipped bytes through probe-docx.sh): page 7's table is emitted with a 22.8 pt third column where the page draws 96.8 pt, so that cell's text wraps into 6-8 lines at Google's 2.25 pt clamp and 2.70 pt pitch (declared w:line=24 exact, w:sz=2). Row 22 adds up exactly: declared content 34.80 pt, drawn 56.52 pt (+15.00 pitch, +5.40 w:before at 1.25x, +1.32 line box), row real 57.00 pt against 40.80 declared; page 7 declared 559.60 pt and drew 660.00. THE ARM, MEASURED THIS RUN: give that column the page's width - grid 363/10636/456 -> 363/9162/1936 - and page 7's last rule moves 684.5 -> 602.5 pt, the four tall rows go 52/73/58/57 -> 49/48/42/42, the section loses 82 pt and the 226.5 pt Verification row fits page 7. Add 100 tw off each of the 15 short rows and page 7 reaches 815.5 pt of an 820 pt body with only ONE row left over: 827 tw = 41.35 pt carrying the page number 7. Shaving further moves nothing - those rows are content-bound at 13 pt by column 2's 10 pt text at 12 pt pitch. SO THE NEXT ARM IS THAT ROW, NOT THE TABLE: a trailing row whose only content is the page number is a page FOOT and must not cost 41.35 pt of flow at the bottom of a full page - put it in the section footer, or drop it from the flow where the page has already been charged its bottom (the POST_TABLE_TW trick at 4 pt). On this evidence that takes both forms to 10 pages. It does not reach 9: the Instruction section (pages 9-10) spills on its own 2,220 tw row, a second separate arm. REFUTED THIS RUN, do not rebuild: sz=2 on every unsized text run (11 -> 11, page 8 ink 433.9 -> 482.3 UP); shaving the declaration alone (11 -> 11); scaling the whole grid to the page's band (11 -> 11 - it keeps the wrong RATIO, 531.8:22.8 instead of 175.7:96.8); and an edge-count automation of the column measurement (a band holds 15-170 edges for a table the page draws 4 columns of - see the finding's 7c). FINDING: FINDINGS/THE-ROW-GROWTH-IS-PER-PARAGRAPH-AND-THE-1PT-TEXT-IS-CLAMPED-TO-2.2PT-19DEC-relay.md. LANDED THIS RUN, not a document: attempt.py's heartbeat wrote fixer_started on every attempt, moving the run's own window forward and desynchronising the sandbox marker so round.py --heartbeat stood down on every beat after the first attempt; it now writes fixer_last_beat and the beacon lands (commit 1d0d4eae4).
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-05 | 00_page_count | B | falsify the revert claim against the measurement store | 15:07 | store-audit.md: 15 of 244 google records have len(failed) != total-passed, 0 in LO, 49 docs fail exactly one check (all 18_displacement) | running |  |
 | 00_pcell dose scoped to row pitch-01 | 00_page_count | cell dose scoped to row pitch | does a cell fold that is a fraction of the row's own pitch clear eq-ma | 16:02 | 4 Drive page counts per variant: 12/12/11/2 base, and whether eq-matrix reaches 1 | running |  |
 | 00_pprior-arm audit-01 | 00_page_count | prior-arm audit | has the same-baseline merge ever been tried, what is the smallest meas | 16:09 | four answers with file paths, or 'not found' | running |  |
 | explA-01 | explore | A | diagnose why Google paginates the four refused documents - found the 7 | 17:23 | 17:05 | running |  |
@@ -60,15 +59,13 @@ unfinished work, not as a result.
 | pagesite-map-01 | page-count | site-map | map the writer's page/segment layout model for a gated page-fit pass - | 08:14 | 07:20 | running |  |
 | pagecarrier-01 | page-count | carrier | locate the blank sheet in the .docx bytes and name the arm - found bod | 08:22 | 08:20 | running |  |
 | explExplore-01 | explore | Explore | sweep 767 findings + ATTEMPTS.json + git log for every prior page-coun | 11:18 | 11:04 | running |  |
+| explExplore-02 | explore | Explore | decompose page 7 of the HEAD Google export against word/document.xml - | 11:32 | 11:44 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:51` agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md
-- `04:52` attempt 26 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)
-- `05:07` attempt 27 on page-count:041122-Account_Opening_Form -> reverted
 - `05:37` attempt 195 on 00_page_count -> reverted (0/4 moved)
 - `05:39` attempt 196 on 00_page_count -> lead (1/4 moved)
 - `05:41` attempt 197 on 00_page_count -> lead (1/4 moved)
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:13` attempt 208 on 00_page_count -> reverted
 - `11:16` attempt 209 on 00_page_count -> reverted
 - `11:18` agent deployed: explore / Explore - sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 0
+- `11:32` attempt 210 on 00_page_count -> reverted
+- `11:32` attempt 211 on 00_page_count -> reverted
+- `11:32` agent deployed: explore / Explore - decompose page 7 of the HEAD Google export against word/document.xml - per-parag
 
 ## Where the rest of the state lives
 

@@ -272,3 +272,44 @@ for them, attributed by the row rules that cross them — on this document, colu
 The measurement is two minutes with §7c's recipe plus the span read in §9; the risk is that a column
 model change touches every ruled table in the corpus, so it must be measured on the full corpus and
 on Google before it lands.
+
+---
+
+## 10. The column arm is real and it recovers 82 pt — and what is left is one 41.35 pt row
+
+Built on the HEAD bytes, docx-level, measured in Google through `probe-docx.sh`. The page-7 table's
+third column is the one that overflows, so it was given the width the page draws for it — column 3
+from **456 tw (22.8 pt) to 1936 tw (96.8 pt)**, the difference taken out of column 2
+(10636 → 9162 tw), so the table's total stays 573 pt:
+
+    arm                                                   Google   page 7 last rule   tall rows
+    HEAD                                                   11         684.5 pt         52 / 73 / 58 / 57
+    col3 22.8 -> 96.8 pt                                   11         602.5 pt         49 / 48 / 42 / 42
+    col3 + 100 tw off the 15 short rows                    11         815.5 pt         the 226.5 pt
+                                                                                       Verification row
+                                                                                       now fits page 7
+    col3 + 160 tw off the 15 short rows                    11         815.5 pt         unchanged
+
+**The mechanism is proved.** Widening that one column takes the four tall rows from 52/73/58/57 pt to
+49/48/42/42 — **82 pt off the section** — and with a 5 pt shave on the fifteen short rows the
+226.5 pt `Verification` row, which was the whole of page 8 in the HEAD render, now fits on page 7.
+
+**What is left is a single row: 827 tw = 41.35 pt carrying the page number `7`.** Page 7 ends at
+815.5 pt of an 820 pt body, so 4.5 pt remain and 41.35 does not fit. The second shave moved nothing
+because the fifteen short rows are **content-bound at 13 pt** — below that they hold the 10 pt text of
+column 2 at its 12 pt pitch, so their declarations no longer bind. There is no twip left to take above
+it.
+
+**So the next arm is that row, not the table.** A trailing row whose only content is the page number
+is a page FOOT, and a page foot does not belong in the flow: emitted as a `w:tr` it costs 41.35 pt at
+the bottom of a full page and pushes the spill. Two ways to take it, both to be measured on the full
+corpus:
+
+1. **put it in the section footer** (`w:footerReference` + a `w:p` in `footer1.xml`) so it occupies no
+   flow height at all; or
+2. **drop the row from the flow** where its whole content is the page number and the page has already
+   been charged its bottom, which is the same trick `POST_TABLE_TW` already plays at 4 pt.
+
+Either one takes `041122` and `Account_Opening_Form_Fillable_filled` to **10 pages** on this evidence.
+It does not reach 9: the `Instruction` section (pages 9–10) still spills on its own 2,220 tw row, and
+that is a second, separate arm.

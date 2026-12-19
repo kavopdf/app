@@ -1,12 +1,13 @@
 {
  "agents": [
-  "explExplore-01"
+  "explExplore-01",
+  "explExplore-02"
  ],
  "attempts": 5,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "11:33",
+ "ended_ts": 1797660190.911354,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
