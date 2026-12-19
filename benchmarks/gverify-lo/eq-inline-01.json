@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render": "/scratch/tmp/lo-one-9j4lsmd6/eq-inline-01.pdf",
+  "render": "/scratch/tmp/lo-one-nf9cnkz7/eq-inline-01.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
     },
     "17_matched_runs": {
       "source": 252,
-      "render": 220,
+      "render": 116,
       "ok": false
     },
     "18_displacement": {
@@ -65,100 +65,184 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 5.2,
+        "worst_dy": 138.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 220,
+        "runs_matched": 116,
         "pages": [
           {
             "page": 1,
-            "runs": 220,
-            "n_out": 13,
-            "budget": 11,
+            "runs": 116,
+            "n_out": 27,
+            "budget": 6,
             "every_run_out": false,
-            "worst_pt": 5.24,
-            "worst_over_tolerance": 1.87
+            "worst_pt": 138.93,
+            "worst_over_tolerance": 36.42
           }
         ],
-        "n_out": 13,
+        "n_out": 27,
         "out_runs": [
           {
-            "abs_pt": 5.24,
-            "dy": 5.24,
-            "size": 8.0,
-            "text": "3"
+            "abs_pt": 138.93,
+            "dy": 138.93,
+            "size": 10.9,
+            "text": "2"
           },
           {
-            "abs_pt": 4.98,
-            "dy": 4.98,
-            "size": 8.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 4.96,
-            "dy": 4.96,
+            "abs_pt": 48.03,
+            "dy": 48.03,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 4.93,
-            "dy": 4.93,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 4.63,
-            "dy": 4.63,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.63,
-            "dy": 4.63,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.56,
-            "dy": 4.56,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.3,
-            "dy": 4.3,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 4.0,
-            "dy": 4.0,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": 3.99,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": 3.99,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
+            "abs_pt": 45.01,
+            "dy": 45.01,
             "size": 8.0,
             "text": "\u2212"
           },
           {
-            "abs_pt": 3.91,
-            "dy": 3.91,
+            "abs_pt": 45.01,
+            "dy": 45.01,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 44.0,
+            "dy": 44.0,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 43.66,
+            "dy": 43.66,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 43.19,
+            "dy": 43.19,
+            "size": 10.9,
+            "text": " \u2212"
+          },
+          {
+            "abs_pt": 39.7,
+            "dy": 39.7,
+            "size": 10.9,
+            "text": "mv"
+          },
+          {
+            "abs_pt": 39.7,
+            "dy": 39.7,
+            "size": 10.9,
+            "text": ", while the gravitational potential"
+          },
+          {
+            "abs_pt": 29.36,
+            "dy": 29.36,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 25.07,
+            "dy": 25.07,
+            "size": 10.9,
+            "text": "at"
+          },
+          {
+            "abs_pt": 21.3,
+            "dy": 21.3,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 20.57,
+            "dy": -20.57,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 15.18,
+            "dy": 15.18,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 11.53,
+            "dy": 11.53,
+            "size": 10.9,
+            "text": "."
+          },
+          {
+            "abs_pt": 10.88,
+            "dy": 10.88,
+            "size": 10.9,
+            "text": "\u03c0r"
+          },
+          {
+            "abs_pt": 9.91,
+            "dy": -9.91,
+            "size": 10.9,
+            "text": "a"
+          },
+          {
+            "abs_pt": 9.91,
+            "dy": -9.91,
+            "size": 10.9,
+            "text": "of"
+          },
+          {
+            "abs_pt": 9.91,
+            "dy": -9.91,
+            "size": 10.9,
+            "text": "k"
+          },
+          {
+            "abs_pt": 9.91,
+            "dy": -9.91,
+            "size": 10.9,
+            "text": "the"
+          },
+          {
+            "abs_pt": 9.91,
+            "dy": -9.91,
+            "size": 10.9,
+            "text": "the"
+          },
+          {
+            "abs_pt": 8.56,
+            "dy": -8.56,
+            "size": 10.9,
+            "text": "is"
+          },
+          {
+            "abs_pt": 8.56,
+            "dy": -8.56,
+            "size": 10.9,
+            "text": " U"
+          },
+          {
+            "abs_pt": 8.56,
+            "dy": -8.56,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 4.99,
+            "dy": 4.99,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": 4.49,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.0,
+            "dy": 4.0,
             "size": 8.0,
             "text": "2"
           }
@@ -177,11 +261,11 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 9,
+      "render": 20,
       "ok": false,
       "detail": {
-        "wrap": 2,
-        "line_on_line": 7,
+        "wrap": 3,
+        "line_on_line": 17,
         "anchored": 0
       }
     },
@@ -207,7 +291,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 100,
+      "render": 99,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -217,7 +301,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 81,
+      "render": 78,
       "ok": false
     },
     "35_rotation": {
@@ -227,7 +311,7 @@
     },
     "36_underline_rules": {
       "source": 4,
-      "render": 1,
+      "render": 0,
       "ok": false
     },
     "37_super_subscript": {
@@ -260,7 +344,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 86,
+      "render": 53,
       "ok": false
     },
     "44_header_footer": {
@@ -279,8 +363,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 3.5,
-      "render": 138,
+      "source": 8.1,
+      "render": 91,
       "ok": false
     },
     "48_image_area": {
@@ -354,19 +438,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 3.5,
-      "worst_unregistered": 138,
+      "worst_median_pt": 8.1,
+      "worst_unregistered": 91,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 138,
-          "worst_pt": 169.8
+          "unregistered": 91,
+          "worst_pt": 484.8
         }
       ]
     }
   },
   "document": "eq-inline-01",
   "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-9j4lsmd6/eq-inline-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-nf9cnkz7/eq-inline-01.pdf"
 }

@@ -1,13 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render": "/scratch/tmp/lo-one-bafwxy0j/69_two_col_legal_numbered_clauses.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-_13475g1/69_two_col_legal_numbered_clauses.pdf",
+  "passed": 37,
   "total": 42,
   "failed": [
+    "18_displacement",
+    "26_text_overlap",
+    "43_within_10pt_x",
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,22 +50,94 @@
     },
     "17_matched_runs": {
       "source": 52,
-      "render": 52,
+      "render": 49,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 3.5,
+        "worst_dy": 50.5,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 52,
-        "pages": [],
-        "n_out": 0,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 49,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 49,
+            "n_out": 11,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 50.5,
+            "worst_over_tolerance": 16.97
+          }
+        ],
+        "n_out": 11,
         "out_runs": [
+          {
+            "abs_pt": 50.5,
+            "dy": 50.5,
+            "size": 8.5,
+            "text": "The job worker shall receive, weigh and "
+          },
+          {
+            "abs_pt": 48.08,
+            "dy": 48.08,
+            "size": 8.5,
+            "text": "2."
+          },
+          {
+            "abs_pt": 42.35,
+            "dy": 42.35,
+            "size": 8.5,
+            "text": "Schedule I within twenty four hours."
+          },
+          {
+            "abs_pt": 42.35,
+            "dy": 42.35,
+            "size": 8.5,
+            "text": "thereafter."
+          },
+          {
+            "abs_pt": 40.28,
+            "dy": 40.28,
+            "size": 8.5,
+            "text": "register, and shall furnish a receipt in"
+          },
+          {
+            "abs_pt": 38.18,
+            "dy": 38.18,
+            "size": 8.5,
+            "text": "per annum shall accrue on any amount rem"
+          },
+          {
+            "abs_pt": 35.11,
+            "dy": 35.11,
+            "size": 8.5,
+            "text": "6."
+          },
+          {
+            "abs_pt": 16.43,
+            "dy": 16.43,
+            "size": 8.5,
+            "text": "The principal shall supply grey fabric i"
+          },
+          {
+            "abs_pt": 16.43,
+            "dy": 16.43,
+            "size": 8.5,
+            "text": "The principal shall pay the job work cha"
+          },
+          {
+            "abs_pt": 14.01,
+            "dy": 14.01,
+            "size": 8.5,
+            "text": "1."
+          },
           {
             "abs_pt": 3.47,
             "dy": 3.47,
@@ -84,8 +159,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
-      "ok": true
+      "render": 13,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 13,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -162,8 +242,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 98,
-      "ok": true
+      "render": 88,
+      "ok": false
     },
     "44_header_footer": {
       "source": 4,
@@ -181,8 +261,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 0.1,
-      "render": 2,
+      "source": 0.2,
+      "render": 7,
       "ok": false
     },
     "48_image_area": {
@@ -256,19 +336,19 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 0.1,
-      "worst_unregistered": 2,
+      "worst_median_pt": 0.2,
+      "worst_unregistered": 7,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 2,
-          "worst_pt": 231.6
+          "unregistered": 7,
+          "worst_pt": 482.2
         }
       ]
     }
   },
   "document": "69_two_col_legal_numbered_clauses",
   "source_file": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render_file": "/scratch/tmp/lo-one-bafwxy0j/69_two_col_legal_numbered_clauses.pdf"
+  "render_file": "/scratch/tmp/lo-one-_13475g1/69_two_col_legal_numbered_clauses.pdf"
 }

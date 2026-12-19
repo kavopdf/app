@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render": "/scratch/tmp/lo-one-9bjt333p/script-bengali-02.pdf",
+  "render": "/scratch/tmp/lo-one-kqtl51yg/script-bengali-02.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "worst_dy": 0.5,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 29,
@@ -175,7 +175,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 8,
+      "render": 10,
       "ok": false
     },
     "48_image_area": {
@@ -250,12 +250,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 8,
+      "worst_unregistered": 10,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 8,
+          "unregistered": 10,
           "worst_pt": 26.1
         }
       ]
@@ -263,5 +263,5 @@
   },
   "document": "script-bengali-02",
   "source_file": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-9bjt333p/script-bengali-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-kqtl51yg/script-bengali-02.pdf"
 }

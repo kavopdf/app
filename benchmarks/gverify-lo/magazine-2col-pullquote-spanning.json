@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render": "/scratch/tmp/lo-one-_dtj1qeb/magazine-2col-pullquote-spanning.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-naytg5mf/magazine-2col-pullquote-spanning.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
+    "18_displacement",
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,17 +53,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.5,
+        "worst_dy": 20.8,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 54,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 54,
+            "n_out": 2,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 20.85,
+            "worst_over_tolerance": 8.05
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 20.85,
+            "dy": 20.85,
+            "size": 7.4,
+            "text": "THE LONG WAY ROUND"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 30.0,
+            "text": "The slow road to Spiti"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -155,7 +181,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 91,
+      "render": 89,
       "ok": false
     },
     "44_header_footer": {
@@ -175,7 +201,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 9,
+      "render": 10,
       "ok": false
     },
     "48_image_area": {
@@ -206,9 +232,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 4,
+      "render": 3,
       "ok": true,
-      "detail": "source has no outline; render adds 4 entries (not scored)"
+      "detail": "source has no outline; render adds 3 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -250,18 +276,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 9,
+      "worst_unregistered": 10,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 9,
-          "worst_pt": 18.3
+          "unregistered": 10,
+          "worst_pt": 82.2
         }
       ]
     }
   },
   "document": "magazine-2col-pullquote-spanning",
   "source_file": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-_dtj1qeb/magazine-2col-pullquote-spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-naytg5mf/magazine-2col-pullquote-spanning.pdf"
 }

@@ -1,14 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
-  "render": "/scratch/tmp/lo-one-p7dyw84z/script-mixed-indian-07.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-2in8jx1s/script-mixed-indian-07.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
     "18_displacement",
-    "26_text_overlap",
-    "44_header_footer"
+    "44_header_footer",
+    "47_margins",
+    "60_text_column_right_edge"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 15.5,
+        "worst_dy": 7.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,26 +68,32 @@
           {
             "page": 1,
             "runs": 28,
-            "n_out": 2,
+            "n_out": 3,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 15.5,
-            "worst_over_tolerance": 4.92
+            "worst_pt": 7.5,
+            "worst_over_tolerance": 1.95
           }
         ],
-        "n_out": 2,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 15.5,
-            "dy": -15.5,
-            "size": 9.0,
-            "text": "All four sections are set from one font "
+            "abs_pt": 7.5,
+            "dy": 7.5,
+            "size": 11.0,
+            "text": "\u098f\u0987 \u09aa\u09c3\u09b7\u09cd\u09a0\u09be\u09af\u09bc \u098f\u0995\u09b8\u0999\u09cd\u0997\u09c7"
           },
           {
-            "abs_pt": 15.4,
-            "dy": -15.4,
+            "abs_pt": 7.5,
+            "dy": 7.5,
             "size": 11.0,
-            "text": "\u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09b2\u09af\u09bc, \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0 \u098f\u09ac\u0982 \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8\u09a4\u09be\u0964"
+            "text": " \u099a\u09be\u09b0\u099f\u09bf \u09ad\u09be\u09b7\u09be \u09b0\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u09ac\u09be\u0982\u09b2\u09be \u0985\u0982\u09b6\u09c7 \u09af\u09c1\u0995\u09cd\u09a4\u09be\u0995\u09cd\u09b7"
+          },
+          {
+            "abs_pt": 5.5,
+            "dy": -5.5,
+            "size": 9.0,
+            "text": "All four sections are set from one font "
           }
         ]
       }
@@ -103,13 +110,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 4,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 4,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -206,8 +208,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 1,
-      "ok": true
+      "render": 4,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -237,9 +239,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 4,
+      "render": 2,
       "ok": true,
-      "detail": "source has no outline; render adds 4 entries (not scored)"
+      "detail": "source has no outline; render adds 2 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 4,
@@ -268,9 +270,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -281,12 +283,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 1,
+      "worst_unregistered": 4,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 4,
+          "worst_pt": 8.3
+        }
+      ]
     }
   },
   "document": "script-mixed-indian-07",
   "source_file": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-p7dyw84z/script-mixed-indian-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-2in8jx1s/script-mixed-indian-07.pdf"
 }

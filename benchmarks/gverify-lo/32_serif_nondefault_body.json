@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-jmj7tdg0/32_serif_nondefault_body.pdf",
+  "render": "/scratch/tmp/lo-one-lx2w4vr9/32_serif_nondefault_body.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -254,5 +254,5 @@
   },
   "document": "32_serif_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-jmj7tdg0/32_serif_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-lx2w4vr9/32_serif_nondefault_body.pdf"
 }

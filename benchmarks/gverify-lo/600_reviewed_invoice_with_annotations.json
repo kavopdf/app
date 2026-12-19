@@ -1,15 +1,17 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-y8cf1fli/600_reviewed_invoice_with_annotations.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-9c5sjysm/600_reviewed_invoice_with_annotations.pdf",
+  "passed": 38,
   "total": 44,
   "failed": [
     "18_displacement",
+    "47_margins",
     "50_annotation_text",
     "59_shape_anchor",
+    "60_text_column_right_edge",
     "62_table_columns"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -49,7 +51,7 @@
     },
     "17_matched_runs": {
       "source": 56,
-      "render": 56,
+      "render": 54,
       "ok": true
     },
     "18_displacement": {
@@ -57,169 +59,265 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.7,
-        "worst_dy": 22.0,
+        "med_dy": 35.8,
+        "worst_dy": 55.1,
         "med_dx": 0.7,
         "bad_pages": [
           0
         ],
-        "runs_matched": 56,
+        "runs_matched": 54,
         "pages": [
           {
             "page": 1,
-            "runs": 56,
-            "n_out": 24,
+            "runs": 54,
+            "n_out": 51,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 21.96,
-            "worst_over_tolerance": 7.84
+            "worst_pt": 55.06,
+            "worst_over_tolerance": 19.66
           }
         ],
-        "n_out": 24,
+        "n_out": 51,
         "out_runs": [
           {
-            "abs_pt": 21.96,
-            "dy": 21.96,
+            "abs_pt": 55.06,
+            "dy": 55.06,
             "size": 8.0,
             "text": "4,680.00"
           },
           {
-            "abs_pt": 9.34,
-            "dy": -9.34,
-            "size": 8.0,
-            "text": "4,680.00"
+            "abs_pt": 46.46,
+            "dy": 46.46,
+            "size": 11.0,
+            "text": "Checked against PO 4471. Quantity on lin"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 46.16,
+            "dy": 46.16,
+            "size": 8.0,
+            "text": "3,510.00"
+          },
+          {
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "2"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "PVC conduit 25 mm, ISI marked"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "3917"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "40"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "96.50"
           },
           {
-            "abs_pt": 7.66,
-            "dy": 7.66,
+            "abs_pt": 40.76,
+            "dy": 40.76,
             "size": 8.0,
             "text": "3,860.00"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "3"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "Modular switch 6 A, white"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "8536"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "25"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "142.00"
           },
           {
-            "abs_pt": 7.16,
-            "dy": 7.16,
+            "abs_pt": 40.26,
+            "dy": 40.26,
             "size": 8.0,
             "text": "3,550.00"
           },
           {
-            "abs_pt": 6.66,
-            "dy": 6.66,
+            "abs_pt": 39.76,
+            "dy": 39.76,
             "size": 8.0,
             "text": "4"
           },
           {
-            "abs_pt": 6.66,
-            "dy": 6.66,
+            "abs_pt": 39.76,
+            "dy": 39.76,
             "size": 8.0,
             "text": "Distribution board 8 way"
           },
           {
-            "abs_pt": 6.66,
-            "dy": 6.66,
+            "abs_pt": 39.76,
+            "dy": 39.76,
             "size": 8.0,
             "text": "8537"
           },
           {
-            "abs_pt": 6.66,
-            "dy": 6.66,
+            "abs_pt": 39.76,
+            "dy": 39.76,
             "size": 8.0,
             "text": "2"
           },
           {
-            "abs_pt": 6.66,
-            "dy": 6.66,
+            "abs_pt": 39.76,
+            "dy": 39.76,
             "size": 8.0,
             "text": "2,340.00"
           },
           {
-            "abs_pt": 5.96,
-            "dy": 5.96,
+            "abs_pt": 39.06,
+            "dy": 39.06,
             "size": 8.0,
             "text": "5"
           },
           {
-            "abs_pt": 5.96,
-            "dy": 5.96,
+            "abs_pt": 39.06,
+            "dy": 39.06,
             "size": 8.0,
             "text": "Earthing electrode, 1 m"
           },
           {
-            "abs_pt": 5.96,
-            "dy": 5.96,
+            "abs_pt": 39.06,
+            "dy": 39.06,
             "size": 8.0,
             "text": "8538"
           },
           {
-            "abs_pt": 5.96,
-            "dy": 5.96,
+            "abs_pt": 39.06,
+            "dy": 39.06,
             "size": 8.0,
             "text": "6"
           },
           {
-            "abs_pt": 5.96,
-            "dy": 5.96,
+            "abs_pt": 39.06,
+            "dy": 39.06,
             "size": 8.0,
             "text": "780.00"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "#"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "Description of Goods"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "HSN"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "Qty"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 35.76,
+            "dy": 35.76,
+            "size": 8.0,
+            "text": "Amount"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "Copper wire 2.5 sq mm, 90 m coil"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "8544"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "1,850.00"
+          },
+          {
+            "abs_pt": 34.16,
+            "dy": 34.16,
+            "size": 8.0,
+            "text": "22,200.00"
+          },
+          {
+            "abs_pt": 32.16,
+            "dy": 32.16,
+            "size": 8.0,
+            "text": "Taxable Value"
+          },
+          {
+            "abs_pt": 32.16,
+            "dy": 32.16,
+            "size": 8.0,
+            "text": "39,000.00"
+          },
+          {
+            "abs_pt": 32.16,
+            "dy": 32.16,
+            "size": 8.0,
+            "text": "CGST 9%"
           }
         ]
       }
@@ -281,7 +379,7 @@
     },
     "36_underline_rules": {
       "source": 1,
-      "render": 31,
+      "render": 30,
       "ok": true
     },
     "37_super_subscript": {
@@ -314,7 +412,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 94,
       "ok": true
     },
     "44_header_footer": {
@@ -334,8 +432,8 @@
     },
     "47_margins": {
       "source": 0.8,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -365,9 +463,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 5,
+      "render": 2,
       "ok": true,
-      "detail": "source has no outline; render adds 5 entries (not scored)"
+      "detail": "source has no outline; render adds 2 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -392,13 +490,13 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 7,
+      "render": 0,
       "ok": false
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -419,12 +517,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.8,
-      "worst_unregistered": 0,
+      "worst_unregistered": 3,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 3,
+          "worst_pt": 425.7
+        }
+      ]
     }
   },
   "document": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-y8cf1fli/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-9c5sjysm/600_reviewed_invoice_with_annotations.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-reqtz5sk/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-d0lw8ki0/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -23,7 +23,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -68,7 +68,7 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 9,
+      "render": 10,
       "ok": false,
       "detail": {
         "med_dy": -0.0,
@@ -77,6 +77,7 @@
         "bad_pages": [
           0,
           1,
+          2,
           3,
           4,
           5,
@@ -90,11 +91,11 @@
           {
             "page": 1,
             "runs": 74,
-            "n_out": 12,
+            "n_out": 14,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 203.96,
-            "worst_over_tolerance": 91.82
+            "worst_pt": 202.76,
+            "worst_over_tolerance": 91.27
           },
           {
             "page": 2,
@@ -104,6 +105,15 @@
             "every_run_out": false,
             "worst_pt": 58.91,
             "worst_over_tolerance": 18.3
+          },
+          {
+            "page": 3,
+            "runs": 105,
+            "n_out": 7,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 13.85,
+            "worst_over_tolerance": 5.07
           },
           {
             "page": 4,
@@ -169,7 +179,7 @@
             "worst_over_tolerance": 49.08
           }
         ],
-        "n_out": 536,
+        "n_out": 545,
         "out_runs": [
           {
             "abs_pt": 430.29,
@@ -421,17 +431,17 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 53,
+      "render": 48,
       "ok": false
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 107,
+      "render": 129,
       "ok": false,
       "detail": {
-        "wrap": 5,
-        "line_on_line": 80,
-        "anchored": 22
+        "wrap": 22,
+        "line_on_line": 94,
+        "anchored": 13
       }
     },
     "27_text_off_page": {
@@ -441,7 +451,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -503,13 +513,13 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 16,
+      "source": 15,
       "render": 15,
       "ok": false
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 98,
+      "render": 97,
       "ok": false
     },
     "44_header_footer": {
@@ -529,7 +539,7 @@
     },
     "47_margins": {
       "source": 1.1,
-      "render": 22,
+      "render": 24,
       "ok": false
     },
     "48_image_area": {
@@ -560,9 +570,9 @@
     },
     "52_outline": {
       "source": 39,
-      "render": 78,
+      "render": 76,
       "ok": false,
-      "detail": "structure differs: 39 -> 78 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
+      "detail": "structure differs: 39 -> 76 entries; missing [(2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary'), (2, 'Rules of the house')]; added [(1, 'This volume exists to be read and to be tested. Every page'), (1, 'PFS-2026-ED1'), (1, 'carries the elements a real printed document needs \u2014'), (1, 'running heads, folios, multi-column text, a merged table,')]"
     },
     "53_embedded_faces": {
       "source": 27,
@@ -587,7 +597,7 @@
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 256,
+      "render": 255,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -629,13 +639,13 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 1.1,
-      "worst_unregistered": 22,
+      "worst_unregistered": 24,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 22,
-          "worst_pt": 161.7
+          "unregistered": 24,
+          "worst_pt": 346.8
         },
         {
           "page": 2,
@@ -644,8 +654,8 @@
         },
         {
           "page": 3,
-          "unregistered": 10,
-          "worst_pt": 35.0
+          "unregistered": 11,
+          "worst_pt": 508.1
         },
         {
           "page": 7,
@@ -672,5 +682,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-reqtz5sk/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-d0lw8ki0/Prakashan_Print_Fidelity_Handbook.pdf"
 }

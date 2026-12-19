@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-lineno-table-04.pdf",
-  "render": "/scratch/tmp/lo-one-2nl7a0lk/legal-lineno-table-04.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-r7es0ft3/legal-lineno-table-04.pdf",
+  "passed": 44,
   "total": 47,
-  "failed": [],
-  "engine": "4c4ab5349244b4f2",
-  "ok": true,
+  "failed": [
+    "43_within_10pt_x",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
+  "engine": "76ea28c21e01ef34",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -152,8 +156,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
-      "ok": true
+      "render": 95,
+      "ok": false
     },
     "44_header_footer": {
       "source": 2,
@@ -172,8 +176,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -203,9 +207,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 6,
+      "render": 3,
       "ok": true,
-      "detail": "source has no outline; render adds 6 entries (not scored)"
+      "detail": "source has no outline; render adds 3 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -234,9 +238,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -272,12 +276,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 3,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 3,
+          "worst_pt": 27.9
+        }
+      ]
     }
   },
   "document": "legal-lineno-table-04",
   "source_file": "/scratch/work/p2w/corpus/legal-lineno-table-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-2nl7a0lk/legal-lineno-table-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-r7es0ft3/legal-lineno-table-04.pdf"
 }

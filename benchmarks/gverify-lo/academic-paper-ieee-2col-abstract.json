@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render": "/scratch/tmp/lo-one-u47obkhd/academic-paper-ieee-2col-abstract.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-f3l8d8l4/academic-paper-ieee-2col-abstract.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "18_displacement",
-    "26_text_overlap"
+    "26_text_overlap",
+    "60_text_column_right_edge"
   ],
-  "engine": "4c4ab5349244b4f2",
+  "engine": "76ea28c21e01ef34",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,22 +48,32 @@
     },
     "17_matched_runs": {
       "source": 134,
-      "render": 133,
+      "render": 132,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
+      "render": 2,
       "ok": false,
       "detail": {
-        "med_dy": -0.1,
+        "med_dy": 0.0,
         "worst_dy": 92.1,
         "med_dx": 0.1,
         "bad_pages": [
+          0,
           1
         ],
-        "runs_matched": 133,
+        "runs_matched": 132,
         "pages": [
+          {
+            "page": 1,
+            "runs": 69,
+            "n_out": 18,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 30.95,
+            "worst_over_tolerance": 9.94
+          },
           {
             "page": 2,
             "runs": 63,
@@ -73,7 +84,7 @@
             "worst_over_tolerance": 32.89
           }
         ],
-        "n_out": 63,
+        "n_out": 81,
         "out_runs": [
           {
             "abs_pt": 92.1,
@@ -178,6 +189,12 @@
             "text": " Line ordering accuracy by document clas"
           },
           {
+            "abs_pt": 30.95,
+            "dy": 30.95,
+            "size": 8.9,
+            "text": "annotated by two annotators working inde"
+          },
+          {
             "abs_pt": 30.62,
             "dy": -30.62,
             "size": 9.2,
@@ -196,10 +213,70 @@
             "text": "the full text width before it will cut a"
           },
           {
+            "abs_pt": 28.35,
+            "dy": 28.35,
+            "size": 8.9,
+            "text": "Our evaluation corpus is drawn from thre"
+          },
+          {
             "abs_pt": 28.22,
             "dy": -28.22,
             "size": 8.9,
             "text": "cases we intend to address next."
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.4,
+            "text": "the number of pages requiring manual cor"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.4,
+            "text": "the method fails."
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.9,
+            "text": "archive of IEEE conference proceedings, "
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.9,
+            "text": "collected from an internal conversion se"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.4,
+            "text": "column structure, removes the specific f"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.4,
+            "text": "documents the median line ordering accur"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.6,
+            "text": "Index Terms\u2014"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 9.2,
+            "text": "I. Introduction"
+          },
+          {
+            "abs_pt": 28.05,
+            "dy": 28.05,
+            "size": 8.9,
+            "text": "spreads supplied by a publisher, and 215"
           },
           {
             "abs_pt": 26.82,
@@ -208,10 +285,22 @@
             "text": "whitespace run of at least 2.4 times the"
           },
           {
+            "abs_pt": 26.65,
+            "dy": 26.65,
+            "size": 8.4,
+            "text": "document conversion, reading order, colu"
+          },
+          {
             "abs_pt": 26.62,
             "dy": -26.62,
             "size": 8.9,
             "text": "where the band boundary itself is ambigu"
+          },
+          {
+            "abs_pt": 25.25,
+            "dy": 25.25,
+            "size": 8.4,
+            "text": "The extraction of reading order from mul"
           },
           {
             "abs_pt": 25.12,
@@ -236,84 +325,6 @@
             "dy": -23.32,
             "size": 8.9,
             "text": "spanning-element case a consequence of t"
-          },
-          {
-            "abs_pt": 21.82,
-            "dy": -21.82,
-            "size": 8.9,
-            "text": "The approach has an obvious cost: band b"
-          },
-          {
-            "abs_pt": 21.62,
-            "dy": -21.62,
-            "size": 8.9,
-            "text": "Treating the page as bands rather than c"
-          },
-          {
-            "abs_pt": 20.22,
-            "dy": -20.22,
-            "size": 8.9,
-            "text": "because the failure is now structural ra"
-          },
-          {
-            "abs_pt": 19.72,
-            "dy": -19.72,
-            "size": 9.2,
-            "text": "IV. Conclusion"
-          },
-          {
-            "abs_pt": 18.52,
-            "dy": -18.52,
-            "size": 8.9,
-            "text": "the standard deviation of accuracy falls"
-          },
-          {
-            "abs_pt": 16.92,
-            "dy": -16.92,
-            "size": 8.9,
-            "text": "reduces variance: on the 39 pages with a"
-          },
-          {
-            "abs_pt": 15.22,
-            "dy": -15.22,
-            "size": 8.9,
-            "text": "two-column case with a spanning element."
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "Mixed / other"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "55"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "88.2"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "95.0"
-          },
-          {
-            "abs_pt": 13.82,
-            "dy": -13.82,
-            "size": 7.4,
-            "text": "Three-column"
-          },
-          {
-            "abs_pt": 13.82,
-            "dy": -13.82,
-            "size": 7.4,
-            "text": "26"
           }
         ]
       }
@@ -330,12 +341,12 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 16,
+      "render": 24,
       "ok": false,
       "detail": {
         "wrap": 0,
-        "line_on_line": 2,
-        "anchored": 14
+        "line_on_line": 24,
+        "anchored": 0
       }
     },
     "27_text_off_page": {
@@ -413,7 +424,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 99,
       "ok": true
     },
     "44_header_footer": {
@@ -433,7 +444,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "48_image_area": {
@@ -464,9 +475,9 @@
     },
     "52_outline": {
       "source": 0,
-      "render": 3,
+      "render": 2,
       "ok": true,
-      "detail": "source has no outline; render adds 3 entries (not scored)"
+      "detail": "source has no outline; render adds 2 entries (not scored)"
     },
     "53_embedded_faces": {
       "source": 2,
@@ -495,9 +506,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 0,
+      "source": 1,
       "render": 0,
-      "ok": true
+      "ok": false
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -533,12 +544,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 1,
       "margin_bad": [],
       "indent_bad": []
     }
   },
   "document": "academic-paper-ieee-2col-abstract",
   "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render_file": "/scratch/tmp/lo-one-u47obkhd/academic-paper-ieee-2col-abstract.pdf"
+  "render_file": "/scratch/tmp/lo-one-f3l8d8l4/academic-paper-ieee-2col-abstract.pdf"
 }

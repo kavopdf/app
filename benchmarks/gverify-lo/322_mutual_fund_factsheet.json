@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render": "/scratch/tmp/lo-one-y5hc6rkb/322_mutual_fund_factsheet.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-phwgswq8/322_mutual_fund_factsheet.pdf",
+  "passed": 44,
   "total": 47,
-  "failed": [],
-  "engine": "4c4ab5349244b4f2",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "43_within_10pt_x",
+    "47_margins"
+  ],
+  "engine": "76ea28c21e01ef34",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -44,22 +48,275 @@
     },
     "17_matched_runs": {
       "source": 87,
-      "render": 87,
+      "render": 86,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -1.2,
-        "worst_dy": 1.7,
+        "med_dy": 10.2,
+        "worst_dy": 11.9,
         "med_dx": 0.5,
-        "bad_pages": [],
-        "runs_matched": 87,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 86,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 86,
+            "n_out": 75,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 11.9,
+            "worst_over_tolerance": 4.25
+          }
+        ],
+        "n_out": 75,
+        "out_runs": [
+          {
+            "abs_pt": 11.9,
+            "dy": 11.9,
+            "size": 8.0,
+            "text": "Period"
+          },
+          {
+            "abs_pt": 11.9,
+            "dy": 11.9,
+            "size": 8.0,
+            "text": "Fund"
+          },
+          {
+            "abs_pt": 11.9,
+            "dy": 11.9,
+            "size": 8.0,
+            "text": "Benchmark (Nifty 100 TRI)"
+          },
+          {
+            "abs_pt": 11.9,
+            "dy": 11.9,
+            "size": 8.0,
+            "text": "Category average"
+          },
+          {
+            "abs_pt": 11.5,
+            "dy": 11.5,
+            "size": 8.0,
+            "text": "SCHEME PERFORMANCE (%)"
+          },
+          {
+            "abs_pt": 11.4,
+            "dy": 11.4,
+            "size": 8.0,
+            "text": "1 year"
+          },
+          {
+            "abs_pt": 11.4,
+            "dy": 11.4,
+            "size": 8.0,
+            "text": "18.42"
+          },
+          {
+            "abs_pt": 11.4,
+            "dy": 11.4,
+            "size": 8.0,
+            "text": "15.11"
+          },
+          {
+            "abs_pt": 11.4,
+            "dy": 11.4,
+            "size": 8.0,
+            "text": "16.02"
+          },
+          {
+            "abs_pt": 10.9,
+            "dy": 10.9,
+            "size": 8.0,
+            "text": "3 years"
+          },
+          {
+            "abs_pt": 10.9,
+            "dy": 10.9,
+            "size": 8.0,
+            "text": "14.87"
+          },
+          {
+            "abs_pt": 10.9,
+            "dy": 10.9,
+            "size": 8.0,
+            "text": "12.94"
+          },
+          {
+            "abs_pt": 10.9,
+            "dy": 10.9,
+            "size": 8.0,
+            "text": "13.41"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "Sector"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "Allocation (%)"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "Financial services"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "32.4"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "IT services"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "18.2"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "Oil and gas"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "11.6"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "FMCG"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "9.4"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "Others"
+          },
+          {
+            "abs_pt": 10.6,
+            "dy": 10.6,
+            "size": 8.0,
+            "text": "28.4"
+          },
+          {
+            "abs_pt": 10.4,
+            "dy": 10.4,
+            "size": 8.0,
+            "text": "5 years"
+          },
+          {
+            "abs_pt": 10.4,
+            "dy": 10.4,
+            "size": 8.0,
+            "text": "16.02"
+          },
+          {
+            "abs_pt": 10.4,
+            "dy": 10.4,
+            "size": 8.0,
+            "text": "13.88"
+          },
+          {
+            "abs_pt": 10.4,
+            "dy": 10.4,
+            "size": 8.0,
+            "text": "14.20"
+          },
+          {
+            "abs_pt": 10.3,
+            "dy": 10.3,
+            "size": 8.5,
+            "text": "A. Bose (since 2019)"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "Larsen & Toubro Ltd"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "Construction"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "5.42"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "Tata Consultancy Services"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "IT services"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "4.88"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "Bharti Airtel Ltd"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "Telecom"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "4.12"
+          },
+          {
+            "abs_pt": 10.2,
+            "dy": 10.2,
+            "size": 8.0,
+            "text": "ITC Ltd"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -152,8 +409,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
-      "ok": true
+      "render": 97,
+      "ok": false
     },
     "44_header_footer": {
       "source": 12,
@@ -172,8 +429,8 @@
     },
     "47_margins": {
       "source": 0.5,
-      "render": 1,
-      "ok": true
+      "render": 4,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -230,7 +487,7 @@
     },
     "59_shape_anchor": {
       "source": 71,
-      "render": 71,
+      "render": 68,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -272,12 +529,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.5,
-      "worst_unregistered": 1,
+      "worst_unregistered": 4,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 4,
+          "worst_pt": 429.7
+        }
+      ]
     }
   },
   "document": "322_mutual_fund_factsheet",
   "source_file": "/scratch/work/p2w/corpus/322_mutual_fund_factsheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-y5hc6rkb/322_mutual_fund_factsheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-phwgswq8/322_mutual_fund_factsheet.pdf"
 }
