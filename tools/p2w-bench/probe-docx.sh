@@ -223,7 +223,13 @@ PUB="$WORK/.pub"
 git -C "$ROOT" worktree remove --force "$PUB" >/dev/null 2>&1 || true
 git -C "$ROOT" worktree prune >/dev/null 2>&1 || true
 rm -rf "$PUB"
-git -C "$ROOT" fetch --depth 1 origin "$BRANCH:refs/p2w-probe/$BRANCH" >/dev/null 2>&1 || true
+# ... AND A SHALLOW REF CANNOT BE FAST-FORWARDED. Measured 19 Dec, second probe of the same run:
+# refs/p2w-probe/probe-docx was fetched at --depth 1, so its tip is a shallow boundary; the next
+# fetch of the same branch is then rejected `non-fast-forward`, `|| true` swallows it, the worktree
+# is the PREVIOUS commit, and the push is rejected for the same reason. The `+` forces the LOCAL
+# publish ref onto the remote head. It deletes nothing on the remote - the branch is only ever
+# appended to - and it makes the worktree the parent the push needs.
+git -C "$ROOT" fetch --depth 1 origin "+refs/heads/$BRANCH:refs/p2w-probe/$BRANCH" >/dev/null 2>&1 || true
 git -C "$ROOT" worktree add --detach "$PUB" "refs/p2w-probe/$BRANCH" >/dev/null 2>&1 \
   || git -C "$ROOT" worktree add --detach "$PUB" HEAD >/dev/null 2>&1 \
   || die publish "could not make a publish worktree at $PUB"
@@ -232,9 +238,17 @@ cp "$DOCX" "$PUB/$SLUG" || die publish "could not stage $SLUG"
 (
   cd "$PUB" || exit 1
   git add -- "$SLUG" >/dev/null 2>&1
-  git -c user.email=probe-docx@p2w -c user.name=probe-docx \
-      commit -q -m "probe-docx: $SLUG ($SHA8)" >/dev/null 2>&1 \
-    || die publish "nothing to commit for $SLUG"
+  # PROBING THE SAME BYTES TWICE IS NOT AN ERROR. The path is content-addressed, so a re-probe of
+  # a document already on the branch has nothing to stage and `git commit` exits non-zero - which
+  # used to end the run at "nothing to commit" AFTER the bytes were already published and BEFORE
+  # they were scored. Measured 19 Dec: a three-variant dose curve published all three files and
+  # scored none of them, so the whole call was spent and no number came back. When there is nothing
+  # to commit the branch head already IS this content, so use it.
+  if ! git -c user.email=probe-docx@p2w -c user.name=probe-docx \
+      commit -q -m "probe-docx: $SLUG ($SHA8)" >/dev/null 2>&1; then
+    git cat-file -e "HEAD:$SLUG" 2>/dev/null \
+      || die publish "nothing to commit for $SLUG and it is not on $BRANCH either"
+  fi
   COMMIT="$(git rev-parse HEAD)"
   git push -q origin "HEAD:refs/heads/$BRANCH" >/dev/null 2>&1 \
     || die publish "git push to $BRANCH failed"
