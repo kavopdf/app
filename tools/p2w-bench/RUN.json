@@ -1,5 +1,34 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "id": "3G4GCQCZ0D9Y09ARGGJA85B77B",
+   "title": "Anchor experiment history",
+   "at": "10:02",
+   "goal": "Search FINDINGS/ + ATTEMPTS for every prior arm on the three page-count refusals; is there a measured Google render of an anchor-stripped or border-converted variant",
+   "result": "32 arms catalogued; no Google render of a border-converted variant exists; anchor-strip already measured 12->11 and halving 12->12"
+  },
+  {
+   "id": "0C0R80DA8S9PF8W94C2653ZPZJ",
+   "title": "Engine anchor emitter",
+   "at": "10:04",
+   "goal": "Locate the code that emits wp:anchor and the existing flags that change the decision",
+   "result": "DocxWriter.java anchorShape() 8531 is the single funnel; picture() 5082 is the only wp:inline; no flag emits inline or border instead"
+  },
+  {
+   "id": "4ZWQMBMA4E9YRTRVBAHKT5H2EQ",
+   "title": "Segment 7 emitters",
+   "at": "10:33",
+   "goal": "Decompose page 8 of 041122 to the point: what emits the surplus, and the smallest general change",
+   "result": "row22 231.50 + row23 41.35 + carrier 4.00 = 276.85 of 432.60; residual 155.75 is row22 laid taller than declared because its cell run carries no w:sz and resolves to TableText 10pt"
+  },
+  {
+   "id": "53A9AMW3N99MB8BESAPAN2C7AG",
+   "title": "Model undercount",
+   "at": "10:33",
+   "goal": "Why the segment model is 47 pt short on Prakashan; report the corrected rule",
+   "result": "lineRule=exact read as a cap under-counts by 137 pt; nested-table over-counts segment 9 by 150.75 pt; corrected rule = max(declared, content) with Google's natural box for exact"
+  }
+ ],
  "attempts": 5,
  "class": "",
  "docs_improved": 0,
