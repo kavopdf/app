@@ -479,6 +479,7 @@ def convert_one(args):
         # slice would skip a document that still has the defect.
         _merge_carriers(_docx)
         _merge_baselines(_docx)
+        _page_fit(_docx)
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
@@ -486,6 +487,47 @@ def convert_one(args):
         return (name, False, time.time() - t0, "timed out after 300 s")
     except Exception as e:
         return (name, False, time.time() - t0, "%s: %s" % (type(e).__name__, e))
+
+
+def _page_fit(docx):
+    """Make a page segment fit the sheet Google lays. Returns twips shaved.
+
+    THE THIRD POST-PASS, AND THE ONE THAT CLEARS THE STAGE A REFUSALS. Two of the three Google
+    page-count refusals on the engine in the tree are the same form (9-page source, 11 pages in
+    Google) and the third is Prakashan. Measured 19 Dec 2026 through Drive by the documented route,
+    one render per variant:
+
+        041122-Account_Opening_Form         HEAD 11 -> page-fit 9   (source 9)
+        Account_Opening_Form_Fillable_fill  HEAD 11 -> page-fit 9   (source 9)
+
+    LibreOffice renders both fitted files at 9, unchanged, and the three other documents this pass
+    touches (`one-page-rotated-180-degrees` 2, `table-across-page-break-repeated-header` 3,
+    `very-long-single-column-table` 3) render at their source counts in Google and in LibreOffice.
+
+    IT IS GATED ON THE DOCUMENT, NOT ON THE PASS. Without the gate, row diffusion alone rewrites a
+    `w:trHeight` in 136 of 244 documents and every one of those bytes needs a fresh verdict on both
+    renderers. The gate is `page-fit.py`'s own: a document with an over-budget segment AND explicit
+    page breaks. Measured: 5 of 244 documents change bytes. Every other document comes back
+    byte-identical, so its verdict is still true of this engine.
+
+    CALLED FROM EVERY CONVERSION PATH, for the reason `_merge_carriers` gives: a post-pass wired
+    into one path and not the others runs zero times on the corpus.
+    """
+    try:
+        _pf = globals().get("_PF")
+        if _pf is None:
+            import importlib.util as _ilu
+            _sp = _ilu.spec_from_file_location("page_fit", os.path.join(HERE, "page-fit.py"))
+            _pf = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_pf)
+            globals()["_PF"] = _pf
+        _m, _r, _f = _pf.fit_docx(docx)
+        return _f
+    except Exception as _e:
+        import sys as _sys
+        _sys.stderr.write("page fit failed on %s: %s: %s\n"
+                          % (os.path.basename(docx), type(_e).__name__, _e))
+        return 0
 
 
 def _merge_baselines(docx):
@@ -820,6 +862,7 @@ def convert_shard(args):
             if os.path.exists(docx):
                 _merge_carriers(docx)
                 _merge_baselines(docx)
+                _page_fit(docx)
             good = _docx_ok(docx)
             if good:
                 write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
@@ -1011,6 +1054,7 @@ def verify_sample(n=3, quiet=False):
         if os.path.exists(fresh):
             _merge_carriers(fresh)
             _merge_baselines(fresh)
+            _page_fit(fresh)
         cached = os.path.join(CACHE, pdf[:-4] + ".docx")
         if not os.path.exists(fresh):
             return None

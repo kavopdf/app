@@ -66,14 +66,16 @@ def main():
     before = os.path.getsize(a.docx)
     carriers = cc._merge_carriers(a.docx)
     baselines = cc._merge_baselines(a.docx)
+    shaved = cc._page_fit(a.docx)
     after = os.path.getsize(a.docx)
     rec = {"docx": a.docx, "carriers_folded": carriers,
-           "baselines_folded": baselines, "bytes_before": before, "bytes_after": after}
+           "baselines_folded": baselines, "page_fit_shaved_tw": shaved,
+           "bytes_before": before, "bytes_after": after}
     if a.json:
         with open(a.json, "w") as f:
             json.dump(rec, f, indent=2)
-    print("postpass: %s carriers=%d baselines=%d %d bytes"
-          % (os.path.basename(a.docx), carriers, baselines, after))
+    print("postpass: %s carriers=%d baselines=%d fit=%dtw %d bytes"
+          % (os.path.basename(a.docx), carriers, baselines, shaved, after))
     return 0
 
 

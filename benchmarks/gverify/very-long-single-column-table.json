@@ -1,231 +1,258 @@
 {
- "at": "2026-12-18T09:09:37",
- "checks": "410325-1797582387",
+ "name": "very-long-single-column-table",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T07:07:48",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
  "displacement": {
+  "med_dy": -7.4,
+  "worst_dy": 632.3,
+  "med_dx": 0.3,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "med_dx": 0.3,
-  "med_dy": -11.7,
-  "n_out": 500,
+  "runs_matched": 513,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 181,
+    "n_out": 178,
+    "budget": 10,
+    "every_run_out": false,
+    "worst_pt": 52.81,
+    "worst_over_tolerance": 23.58
+   },
+   {
+    "page": 2,
+    "runs": 181,
+    "n_out": 181,
+    "budget": 10,
+    "every_run_out": true,
+    "worst_pt": 632.3,
+    "worst_over_tolerance": 244.13
+   },
+   {
+    "page": 3,
+    "runs": 151,
+    "n_out": 151,
+    "budget": 8,
+    "every_run_out": true,
+    "worst_pt": 540.3,
+    "worst_over_tolerance": 208.61
+   }
+  ],
+  "n_out": 510,
   "out_runs": [
    {
-    "abs_pt": 630.4,
-    "dy": -630.4,
+    "abs_pt": 632.3,
+    "dy": -632.3,
     "size": 7.4,
     "text": "Leave"
    },
    {
-    "abs_pt": 612.5,
-    "dy": -612.5,
+    "abs_pt": 613.9,
+    "dy": -613.9,
     "size": 7.4,
     "text": "26"
    },
    {
-    "abs_pt": 612.5,
-    "dy": -612.5,
+    "abs_pt": 613.9,
+    "dy": -613.9,
     "size": 7.4,
     "text": "0"
    },
    {
-    "abs_pt": 612.5,
-    "dy": -612.5,
+    "abs_pt": 613.9,
+    "dy": -613.9,
     "size": 7.4,
     "text": "Full attendance"
    },
    {
-    "abs_pt": 538.9,
-    "dy": -538.9,
+    "abs_pt": 540.3,
+    "dy": -540.3,
     "size": 7.4,
     "text": "Leave"
    },
    {
-    "abs_pt": 505.55,
-    "dy": 505.55,
+    "abs_pt": 356.05,
+    "dy": -356.05,
     "size": 7.4,
-    "text": "Leave"
+    "text": "26"
    },
    {
-    "abs_pt": 278.05,
-    "dy": -278.05,
+    "abs_pt": 356.05,
+    "dy": -356.05,
+    "size": 7.4,
+    "text": "0"
+   },
+   {
+    "abs_pt": 356.05,
+    "dy": -356.05,
+    "size": 7.4,
+    "text": "Full attendance"
+   },
+   {
+    "abs_pt": 282.45,
+    "dy": -282.45,
     "size": 7.4,
     "text": "24"
    },
    {
-    "abs_pt": 278.05,
-    "dy": -278.05,
+    "abs_pt": 282.45,
+    "dy": -282.45,
     "size": 7.4,
     "text": "2"
    },
    {
-    "abs_pt": 248.45,
-    "dy": 248.45,
+    "abs_pt": 227.5,
+    "dy": -227.5,
     "size": 7.4,
-    "text": "26"
+    "text": "Leave"
    },
    {
-    "abs_pt": 248.45,
-    "dy": 248.45,
-    "size": 7.4,
-    "text": "0"
-   },
-   {
-    "abs_pt": 248.45,
-    "dy": 248.45,
-    "size": 7.4,
-    "text": "Full attendance"
-   },
-   {
-    "abs_pt": 190.71,
-    "dy": -190.71,
+    "abs_pt": 210.96,
+    "dy": -210.96,
     "size": 6.4,
     "text": "Attendance register, September 2026  \u00b7  "
    },
    {
-    "abs_pt": 190.71,
-    "dy": -190.71,
+    "abs_pt": 210.96,
+    "dy": -210.96,
     "size": 6.4,
     "text": "Page 3 of 3"
    },
    {
-    "abs_pt": 185.55,
-    "dy": -185.55,
-    "size": 7.4,
-    "text": "26"
-   },
-   {
-    "abs_pt": 185.55,
-    "dy": -185.55,
-    "size": 7.4,
-    "text": "0"
-   },
-   {
-    "abs_pt": 185.55,
-    "dy": -185.55,
-    "size": 7.4,
-    "text": "Full attendance"
-   },
-   {
-    "abs_pt": 133.6,
-    "dy": -133.6,
-    "size": 7.4,
-    "text": "23"
-   },
-   {
-    "abs_pt": 133.6,
-    "dy": -133.6,
-    "size": 7.4,
-    "text": "3"
-   },
-   {
-    "abs_pt": 113.95,
-    "dy": -113.95,
+    "abs_pt": 190.45,
+    "dy": -190.45,
     "size": 7.4,
     "text": "25"
    },
    {
-    "abs_pt": 113.95,
-    "dy": -113.95,
+    "abs_pt": 190.45,
+    "dy": -190.45,
     "size": 7.4,
     "text": "1"
    },
    {
-    "abs_pt": 105.45,
-    "dy": -105.45,
-    "size": 7.4,
-    "text": "25"
-   },
-   {
-    "abs_pt": 105.45,
-    "dy": -105.45,
-    "size": 7.4,
-    "text": "1"
-   },
-   {
-    "abs_pt": 96.8,
-    "dy": -96.8,
+    "abs_pt": 135.5,
+    "dy": -135.5,
     "size": 7.4,
     "text": "23"
    },
    {
-    "abs_pt": 96.8,
-    "dy": -96.8,
+    "abs_pt": 135.5,
+    "dy": -135.5,
     "size": 7.4,
     "text": "3"
    },
    {
-    "abs_pt": 96.8,
-    "dy": -96.8,
+    "abs_pt": 116.6,
+    "dy": -116.6,
     "size": 7.4,
-    "text": "Leave"
+    "text": "25"
    },
    {
-    "abs_pt": 76.56,
-    "dy": -76.56,
+    "abs_pt": 116.6,
+    "dy": -116.6,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 101.31,
+    "dy": -101.31,
     "size": 6.4,
     "text": "Attendance register, September 2026  \u00b7  "
    },
    {
-    "abs_pt": 76.56,
-    "dy": -76.56,
+    "abs_pt": 101.31,
+    "dy": -101.31,
     "size": 6.4,
     "text": "Page 2 of 3"
    },
    {
-    "abs_pt": 76.4,
-    "dy": -76.4,
-    "size": 7.4,
-    "text": "Leave"
-   },
-   {
-    "abs_pt": 73.3,
-    "dy": 73.3,
-    "size": 7.4,
-    "text": "26"
-   },
-   {
-    "abs_pt": 73.3,
-    "dy": 73.3,
-    "size": 7.4,
-    "text": "0"
-   },
-   {
-    "abs_pt": 73.3,
-    "dy": 73.3,
-    "size": 7.4,
-    "text": "Full attendance"
-   },
-   {
-    "abs_pt": 63.95,
-    "dy": 63.95,
+    "abs_pt": 98.7,
+    "dy": -98.7,
     "size": 7.4,
     "text": "23"
    },
    {
-    "abs_pt": 63.95,
-    "dy": 63.95,
+    "abs_pt": 98.7,
+    "dy": -98.7,
     "size": 7.4,
     "text": "3"
    },
    {
-    "abs_pt": 59.4,
-    "dy": -59.4,
+    "abs_pt": 98.7,
+    "dy": -98.7,
+    "size": 7.4,
+    "text": "Leave"
+   },
+   {
+    "abs_pt": 81.55,
+    "dy": -81.55,
     "size": 7.4,
     "text": "25"
    },
    {
-    "abs_pt": 59.4,
-    "dy": -59.4,
+    "abs_pt": 81.55,
+    "dy": -81.55,
     "size": 7.4,
     "text": "1"
    },
    {
-    "abs_pt": 56.95,
-    "dy": -56.95,
+    "abs_pt": 79.8,
+    "dy": -79.8,
     "size": 7.4,
     "text": "Leave"
+   },
+   {
+    "abs_pt": 66.9,
+    "dy": 66.9,
+    "size": 7.4,
+    "text": "26"
+   },
+   {
+    "abs_pt": 66.9,
+    "dy": 66.9,
+    "size": 7.4,
+    "text": "0"
+   },
+   {
+    "abs_pt": 66.9,
+    "dy": 66.9,
+    "size": 7.4,
+    "text": "Full attendance"
+   },
+   {
+    "abs_pt": 62.9,
+    "dy": -62.9,
+    "size": 7.4,
+    "text": "23"
+   },
+   {
+    "abs_pt": 62.9,
+    "dy": -62.9,
+    "size": 7.4,
+    "text": "3"
+   },
+   {
+    "abs_pt": 52.81,
+    "dy": -52.81,
+    "size": 6.4,
+    "text": "Attendance register, September 2026  \u00b7  "
+   },
+   {
+    "abs_pt": 52.81,
+    "dy": -52.81,
+    "size": 6.4,
+    "text": "Page 1 of 3"
    },
    {
     "abs_pt": 50.47,
@@ -250,52 +277,22 @@
     "dy": -50.4,
     "size": 6.8,
     "text": "Page 2 of 3  \u00b7  96 records  \u00b7  single co"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 10,
-    "every_run_out": false,
-    "n_out": 177,
-    "page": 1,
-    "runs": 181,
-    "worst_over_tolerance": 195.19,
-    "worst_pt": 505.55
    },
    {
-    "budget": 10,
-    "every_run_out": false,
-    "n_out": 177,
-    "page": 2,
-    "runs": 181,
-    "worst_over_tolerance": 243.4,
-    "worst_pt": 630.4
+    "abs_pt": 50.4,
+    "dy": -50.4,
+    "size": 11.0,
+    "text": "NIRVAAN PACKAGING INDUSTRIES"
    },
    {
-    "budget": 8,
-    "every_run_out": false,
-    "n_out": 146,
-    "page": 3,
-    "runs": 151,
-    "worst_over_tolerance": 208.07,
-    "worst_pt": 538.9
+    "abs_pt": 50.4,
+    "dy": -50.4,
+    "size": 6.8,
+    "text": "Page 3 of 3  \u00b7  96 records  \u00b7  single co"
    }
-  ],
-  "runs_matched": 513,
-  "worst_dy": 630.4
+  ]
  },
- "docxml": "2dde22b39418259718202c7bc8f78f12ac49a0dda9625d0afe453a1deed9a73c",
+ "docxml": "1ac641e811d361b068c07b7b47dbf868d13fe8a3e19fb375cae186f70161833e",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
- "name": "very-long-single-column-table",
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 47
+ "checks": "410325-1797661692"
 }

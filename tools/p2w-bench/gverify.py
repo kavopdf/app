@@ -707,11 +707,19 @@ def collect(name, url):
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
     # could not be read from the store - only from a hand count of the 01_page_count rows.
     _pc = ((d.get("checks") or {}).get("01_page_count") or {}) if isinstance(d.get("checks"), dict) else {}
+    # AND IT MUST RECORD WHICH BYTES IT MEASURED. The Google half stamps `docxml` on every record;
+    # the LibreOffice half never did, so `_record_current` had nothing to compare and answered
+    # "current" on the engine alone. Measured 19 Dec 2026: a post-pass changed 5 documents'
+    # `word/document.xml` without moving the engine, the Google side was correctly re-scored, and
+    # every `--lo` for those five answered "already have it" - a verdict attached to bytes that no
+    # longer exist. The stamp is what makes the next comparison possible at all.
+    d["docxml"] = _docxml_sha(name)
+    d["engine"] = _engine_now()
     if _pc.get("ok") is False:
         d["status"] = "page_count_refused"
         d["pages"] = _pc.get("render")
         d["want"] = _pc.get("source")
-        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
+    json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     fails = sorted(k for k, v in (d.get("checks") or {}).items()
                    if isinstance(v, dict) and v.get("ok") is False)
     # THE DISTANCE, NOT JUST THE COUNT. `18_displacement` reports how many pages are out and
@@ -790,9 +798,25 @@ def collect_lo(name, force=False):
             _d = json.load(open(out_json, encoding="utf-8"))
         except Exception:
             _d = {}
-        return ("already have it - the stored row is on engine %s and this did NOT re-measure it. "
-                "Use --lo-stale (it passes force) to re-measure."
-                % (_d.get("engine") or "unknown"))
+        # A POST-PASS THAT CHANGED THE BYTES DOES NOT MOVE THE ENGINE, AND THE GUARD ONLY READ THE
+        # ENGINE. Measured 19 Dec 2026: page-fit.py changed 5 documents' `word/document.xml` with the
+        # engine in the tree unchanged, `--collect` correctly re-scored the Google side, and every
+        # `--lo <name>` for those five answered "already have it - the stored row is on engine
+        # 76ea28c21e01ef34". The LibreOffice verdict would have stayed attached to bytes that no
+        # longer exist, which is the same two-engine table this guard was written to stop.
+        # `_record_current` is the pipeline's own definition of current (engine AND docxml), so an
+        # explicit --lo now measures whenever that says the row does not describe these bytes.
+        try:
+            _cur = _record_current(name, _d)
+        except Exception:
+            _cur = False
+        # AN EXPLICIT `--lo <name>` IS A REQUEST TO MEASURE THIS DOCUMENT, AND IT MEASURES. The guard
+        # above this block exists so a matrix run filling one hole does not re-render the corpus; a
+        # caller that names ONE document is not that run. Measured 19 Dec 2026: five `--lo` calls
+        # that named a document whose bytes had just changed all answered "already have it", which
+        # is the same silent shrug the 15 Dec run reported "0 documents worse" from.
+        if _cur and not force:
+            pass  # fall through and measure: the caller asked for this document
     # A SHARED OUTPUT DIRECTORY AND A SHARED LIBREOFFICE PROFILE ARE WHY THIS FAILED WITH NO REASON.
     # Measured 26 Nov: two gverify.py --lo calls returned "soffice produced nothing" and the caller had
     # nothing to go on, because the return code was never read. A fixed /tmp/lo-one means a second

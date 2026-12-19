@@ -1,7 +1,7 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-jnngra_t/Account_Opening_Form_Fillable_filled.pdf",
-  "passed": 27,
+  "render": "/scratch/tmp/lo-one-b_8knyya/Account_Opening_Form_Fillable_filled.pdf",
+  "passed": 28,
   "total": 47,
   "failed": [
     "04_chars_missing",
@@ -15,7 +15,6 @@
     "42_justification_edges",
     "43_within_10pt_x",
     "44_header_footer",
-    "45_char_accuracy",
     "47_margins",
     "51_field_values",
     "59_shape_anchor",
@@ -35,12 +34,12 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 128,
+      "render": 148,
       "ok": false
     },
     "05_chars_extra": {
       "source": 0,
-      "render": 2578,
+      "render": 127,
       "ok": false
     },
     "08_image_count": {
@@ -65,7 +64,7 @@
     },
     "17_matched_runs": {
       "source": 1358,
-      "render": 1098,
+      "render": 1082,
       "ok": false
     },
     "18_displacement": {
@@ -73,7 +72,7 @@
       "render": 9,
       "ok": false,
       "detail": {
-        "med_dy": -39.2,
+        "med_dy": -49.5,
         "worst_dy": 734.1,
         "med_dx": 0.2,
         "bad_pages": [
@@ -87,16 +86,16 @@
           7,
           8
         ],
-        "runs_matched": 1098,
+        "runs_matched": 1082,
         "pages": [
           {
             "page": 1,
-            "runs": 238,
-            "n_out": 235,
+            "runs": 239,
+            "n_out": 237,
             "budget": 12,
             "every_run_out": false,
-            "worst_pt": 429.07,
-            "worst_over_tolerance": 193.92
+            "worst_pt": 433.17,
+            "worst_over_tolerance": 195.87
           },
           {
             "page": 2,
@@ -104,13 +103,13 @@
             "n_out": 107,
             "budget": 6,
             "every_run_out": true,
-            "worst_pt": 513.99,
-            "worst_over_tolerance": 244.76
+            "worst_pt": 515.39,
+            "worst_over_tolerance": 245.42
           },
           {
             "page": 3,
             "runs": 149,
-            "n_out": 121,
+            "n_out": 123,
             "budget": 8,
             "every_run_out": false,
             "worst_pt": 19.33,
@@ -122,8 +121,8 @@
             "n_out": 128,
             "budget": 7,
             "every_run_out": true,
-            "worst_pt": 527.77,
-            "worst_over_tolerance": 244.44
+            "worst_pt": 529.27,
+            "worst_over_tolerance": 245.15
           },
           {
             "page": 5,
@@ -145,21 +144,21 @@
           },
           {
             "page": 7,
-            "runs": 31,
-            "n_out": 30,
+            "runs": 14,
+            "n_out": 14,
             "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 14.98,
-            "worst_over_tolerance": 4.28
+            "every_run_out": true,
+            "worst_pt": 103.32,
+            "worst_over_tolerance": 29.52
           },
           {
             "page": 8,
             "runs": 132,
-            "n_out": 64,
+            "n_out": 124,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 447.78,
-            "worst_over_tolerance": 127.94
+            "worst_pt": 359.22,
+            "worst_over_tolerance": 102.63
           },
           {
             "page": 9,
@@ -167,11 +166,11 @@
             "n_out": 103,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 20.75,
-            "worst_over_tolerance": 9.88
+            "worst_pt": 22.45,
+            "worst_over_tolerance": 10.69
           }
         ],
-        "n_out": 939,
+        "n_out": 987,
         "out_runs": [
           {
             "abs_pt": 734.15,
@@ -348,6 +347,12 @@
             "text": "I understand that in the event of failed"
           },
           {
+            "abs_pt": 529.27,
+            "dy": -529.27,
+            "size": 10.0,
+            "text": "4"
+          },
+          {
             "abs_pt": 528.71,
             "dy": -528.71,
             "size": 6.5,
@@ -358,12 +363,6 @@
             "dy": -528.57,
             "size": 6.5,
             "text": "1/-or more. There after "
-          },
-          {
-            "abs_pt": 527.77,
-            "dy": -527.77,
-            "size": 10.0,
-            "text": "4"
           },
           {
             "abs_pt": 521.11,
@@ -378,10 +377,16 @@
             "text": "As per RBI guidelines applicable from ti"
           },
           {
-            "abs_pt": 513.99,
-            "dy": -513.99,
+            "abs_pt": 515.39,
+            "dy": -515.39,
             "size": 6.0,
             "text": "M"
+          },
+          {
+            "abs_pt": 514.82,
+            "dy": -514.82,
+            "size": 6.0,
+            "text": "INITIALS "
           },
           {
             "abs_pt": 513.4,
@@ -390,26 +395,20 @@
             "text": "maintain Average Monthly Balance(AMB) fr"
           },
           {
-            "abs_pt": 513.32,
-            "dy": -513.32,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
             "abs_pt": 512.75,
             "dy": -512.75,
             "size": 6.5,
             "text": "Payment of Interest"
           },
           {
-            "abs_pt": 508.89,
-            "dy": -508.89,
+            "abs_pt": 510.29,
+            "dy": -510.29,
             "size": 6.0,
             "text": "Date"
           },
           {
-            "abs_pt": 507.67,
-            "dy": -507.67,
+            "abs_pt": 509.17,
+            "dy": -509.17,
             "size": 6.0,
             "text": "vi)  "
           }
@@ -418,7 +417,7 @@
     },
     "23_line_pitch": {
       "source": 16.7,
-      "render": 13.1,
+      "render": 12.7,
       "ok": false
     },
     "25_invisible_text": {
@@ -428,7 +427,7 @@
     },
     "26_text_overlap": {
       "source": 524,
-      "render": 0,
+      "render": 56,
       "ok": true
     },
     "27_text_off_page": {
@@ -438,7 +437,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 21,
+      "render": 3,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -473,7 +472,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 44,
+      "render": 37,
       "ok": true
     },
     "37_super_subscript": {
@@ -486,7 +485,7 @@
     },
     "38_list_markers": {
       "source": 52,
-      "render": 52,
+      "render": 51,
       "ok": true
     },
     "39_image_position": {
@@ -500,24 +499,24 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 22,
+      "source": 20,
       "render": 7,
       "ok": false
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 94,
+      "render": 95,
       "ok": false
     },
     "44_header_footer": {
       "source": 17,
-      "render": 15,
+      "render": 13,
       "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 94,
-      "ok": false
+      "render": 100,
+      "ok": true
     },
     "46_text_crossing_rule": {
       "source": 124,
@@ -525,8 +524,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 119.4,
-      "render": 28,
+      "source": 26.5,
+      "render": 24,
       "ok": false
     },
     "48_image_area": {
@@ -546,7 +545,7 @@
     },
     "51_field_values": {
       "source": 142,
-      "render": 114,
+      "render": 111,
       "ok": false,
       "detail": {
         "state": "asked",
@@ -584,7 +583,7 @@
     },
     "59_shape_anchor": {
       "source": 1358,
-      "render": 158,
+      "render": 104,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -625,8 +624,8 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 119.4,
-      "worst_unregistered": 28,
+      "worst_median_pt": 26.5,
+      "worst_unregistered": 24,
       "margin_bad": [],
       "indent_bad": [
         {
@@ -651,8 +650,8 @@
         },
         {
           "page": 7,
-          "unregistered": 28,
-          "worst_pt": 544.8
+          "unregistered": 13,
+          "worst_pt": 299.6
         },
         {
           "page": 8,
@@ -664,5 +663,5 @@
   },
   "document": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-jnngra_t/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-b_8knyya/Account_Opening_Form_Fillable_filled.pdf"
 }
