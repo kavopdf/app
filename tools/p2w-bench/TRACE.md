@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 19 Dec 17:16 | fixer | build-engine | started |
-| 19 Dec 17:16 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 17:16 | fixer | build-engine | started |
-| 19 Dec 17:16 | fixer | build-engine | engine unchanged, compile skipped |
-| 19 Dec 17:17 | fixer | build-engine | started |
-| 19 Dec 17:17 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:17 | fixer | build-engine | started |
 | 19 Dec 17:17 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 17:18 | fixer | build-engine | started |
@@ -404,5 +398,11 @@
 | 19 Dec 22:42 | fixer | build-engine | started |
 | 19 Dec 22:42 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 22:42 | fixer | attempt | regression:59_landscape_mixed_portrait -> lead (0/? moved) |
+| 19 Dec 22:43 | fixer | build-engine | started |
+| 19 Dec 22:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 22:43 | fixer | build-engine | started |
+| 19 Dec 22:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 22:43 | fixer | build-engine | started |
+| 19 Dec 22:43 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 22:43 | fixer | build-engine | started |
 | 19 Dec 22:43 | fixer | build-engine | engine unchanged, compile skipped |
