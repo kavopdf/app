@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 03:02 → running IST · 1 min**
+**20 Dec 2026 · slot 03:02 → running IST · 11 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -34,12 +34,58 @@
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 03:11 | **reverted** | None/None | eight arms on live Google Docs renders of table-with-no-header-row (control reproduced the store exactly: 46/47, 18_displacement, med_dy 11.1, worst 371.7, n_out 196). Row pitch measured from the expo |
+
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because nothing could land, and the reason is arithmetic that the pipeline had not
+> measured before this run.
+>
+> `18_displacement` is the whole of the near-miss population: **49 of 244** documents fail it and only
+> it, and **217 of 244** fail it at all. Forty of the 49 are ruled tables. The class is parked at 3/3
+> with 23 historical attempts, every one of them steered by a `med_dy` summary. This run changed the
+> instrument instead of the argument: it staged the docx, uploaded it, converted it to a Google Doc,
+> exported the PDF and read the **table row pitch** straight out of the export with PyMuPDF. No earlier
+> attempt on the class had done that.
+>
+> The control came back exact - `table-with-no-header-row` on the HEAD docx scored `46/47, fail
+> 18_displacement, med_dy 11.1, worst_dy 371.7, n_out 196`, digit for digit the committed store. So the
+> instrument is trustworthy and the arms below are real measurements.
+>
+> **The drift is 0.75 pt per ruled row.** Source row pitch 18.40 pt. LibreOffice 18.40 - it lays the
+> declared `w:trHeight`, and the engine declares those so that their mean is the page's pitch, which is
+> why this document reads `med_dy 0.5, n_out 2 of 215` in LibreOffice and passes the table outright.
+> Google 19.15, uniformly, every row, and 0.75 x 40 rows is the 30 pt that `med_dy 11.1` and
+> `worst_dy 371.7` are made of.
+>
+> **The 0.75 is the rule, not its width.** `tblBorders` at `sz=2`, `sz=4` and `sz=8` all lay 19.15;
+> all-`nil` lays 18.40. And Google honours no row-height knob the engine owns: `hRule="exact"` is
+> ignored and costs more (19.90); `w:tcMar` on all 208 cells is a byte change with an identical render;
+> `w:trHeight=353` does not pull the row down because the content is what binds; `w:before=0` and
+> `w:line=1` both land on `declared + 0.75`. That is eight arms, six of them refutations.
+>
+> **The arm that fixes the pitch still cannot land.** `tblBorders` to `nil` puts the pitch on the
+> source's 18.40, and on `table-with-no-header-row` it takes `med_dy` 11.1 -> 3.9. But `n_out` rises
+> 196 -> 210, `bus-timetable-station-left-times-right` does not move at all (10.1 / 536.8 either way),
+> and `mobile-bill` goes 16.4 -> 9.7 while **gaining `59_shape_anchor`** - it fails only
+> `18_displacement` in the committed store, so that is a document made worse on a check. OWNERSHIP
+> section 4d does not allow that to land for any reason, and it is right not to: a fix that trades one
+> check for another is the trade this pipeline exists to refuse.
+>
+> So the engine is byte-identical to HEAD, `regress.py --check` passes because there is nothing to
+> check, and the run's product is a mechanism rather than a patch. That is the honest shape of it. The
+> next arm is named and cheap: the charge is for `w:tblBorders` membership, so the rule has to move
+> somewhere Google does not charge for - a paragraph bottom border (`w:pBdr`) or an anchored line - or
+> the row height has to be carried by `w:after` instead of `w:trHeight`. Each is one render to refute.
 
 ### The run before this one said
 
+>
+>
 > Row 1 was worked with five arms, each measured on both renderers, and nothing was landed. What this
 > run established is the exact size of one number the pipeline has been asserting.
 >
@@ -79,6 +125,8 @@
 > `build-engine.sh`, and the arms whose measurement was made on a stale binary were discarded rather
 > than reported.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -98,11 +146,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:02 → running · 1 min |
+| Slot window | 03:02 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 14 |
+| Longest silence | **6.8 min** — from 03:03:48, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **6 min of 10 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,7 +159,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -131,3 +180,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
