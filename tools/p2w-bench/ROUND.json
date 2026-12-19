@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797677394.1450448
   },
-  "fixer_doing": "corpus-slice: 56 of 56 converted",
-  "fixer_doing_since": 1797677810.648645,
+  "fixer_doing": "attempt 4 row 1: GOOGLE_CHARGE_CAP arm built",
+  "fixer_doing_since": 1797678500.6482942,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797677810.6486454,
+  "fixer_last_beat": 1797678500.6482947,
   "fixer_started": 1797677394.1450448,
   "history": [
     {
