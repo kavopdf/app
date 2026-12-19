@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797693792.6954744
   },
-  "fixer_doing": "stage B row 1: reading instruments for the writer bisect",
-  "fixer_doing_since": 1797694407.5944073,
+  "fixer_doing": "stage B row 1: clean-build engine bisect",
+  "fixer_doing_since": 1797694635.678241,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797694407.5944078,
+  "fixer_last_beat": 1797694635.6782415,
   "fixer_started": 1797693792.6954744,
   "history": [
     {
