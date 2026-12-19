@@ -386,10 +386,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "17:23",
-   "text": "agent deployed: explore / B - synthesise the whole page-count history: 43 distinct approaches, what is proven "
-  },
-  {
    "at": "17:25",
    "text": "attempt 172 on 00_page_count -> reverted (0/4 moved)"
   },
@@ -624,6 +620,10 @@
   {
    "at": "08:22",
    "text": "agent deployed: page-count / carrier - locate the blank sheet in the .docx bytes and name the arm - found body[402], th"
+  },
+  {
+   "at": "10:30",
+   "text": "attempt 206 on 00_page_count -> reverted (0/3 moved)"
   }
  ],
  "plan": "",

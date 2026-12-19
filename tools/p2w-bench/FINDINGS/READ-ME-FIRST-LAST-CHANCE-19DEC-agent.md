@@ -5,6 +5,23 @@ one file this run, read this one.
 
 ## 1. The three Google refusals have ONE cause, and it is not spacing
 
+> **REFUTED 19 DEC, IN GOOGLE, TWICE. READ THIS BEFORE BUILDING ANYTHING BELOW.**
+> `FINDINGS/19DEC-THE-ANCHOR-COUNT-IS-REFUTED-IN-GOOGLE-BOTH-LEVERS-MEASURED-19DEC-relay.md`.
+> The counts in this section are **doubled**: the line it prescribes matches `wp:anchor` in both the
+> opening and the closing tag. `041122` holds **2,653** anchors, not 5,306; the Fillable form 2,656;
+> `Prakashan` 502.
+> * Merging every identical stroke-only rectangle into one freeform per page took `041122` from
+>   **2,653 anchors to 1,395** (2,463 rects to 12 shapes), built and converted on the tree engine, and
+>   probed in Google: **source=9, render=11 - unchanged, still refused**. Google placed **15** shape
+>   anchors out of 1,344 in its own export, so it is not laying out thousands of anchors at all.
+> * Renaming every `Effra` run to `Arial` (both forms are set in a font Google does not have) and
+>   probing again: **source=9, render=11 - unchanged**, with `04_chars_missing = 3349` and
+>   `10_font_sizes render = 1` identical under both names.
+> Both reverted. The arm with a number behind it remains §1 of
+> `THE-TWO-ACCOUNT-FORMS-CARRY-A-SURPLUS-SHEET-FROM-ONE-MERGED-CELL-BLOCK-15DEC-agent.md` - one
+> Annexure-1 row declared 84.1 pt and laid 280.2 pt because a merged cell paragraph is given 59.2 pt
+> of a 531.8 pt cell and wraps 27 lines.
+
     document                          anchors   pages
     041122-Account_Opening_Form          5306    9 -> 11
     Account_Opening_Form_Fillable        5312    9 -> 11

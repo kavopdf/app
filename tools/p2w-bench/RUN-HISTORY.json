@@ -1,17 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "14:55",
-  "started_ts": 1796981129.7863567,
-  "window_for_claim": 1796981129.7863567,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started_ts": 1796989894.000878,
   "started": "17:21",
   "window_for_claim": 1796989894.000878,
@@ -1018,5 +1006,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 29.3
+ },
+ {
+  "agents": [
+   "Anchor XML anatomy: 2653/2656/502 anchors, 2316 identical 0.",
+   "Anchor hypothesis test: AUC 0.999 but 324_loan_amortisation_"
+  ],
+  "attempts": 1,
+  "class": "00_page_count",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797656185.1806767,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "09:14",
+  "started_ts": 1797651859.3373342,
+  "ended_source": "found dead, no beat",
+  "ended_how": "killed - cleared by a force release",
+  "duration_min": 72.1
  }
 ]

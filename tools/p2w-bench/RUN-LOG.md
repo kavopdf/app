@@ -1,4 +1,3 @@
-| 16 Dec 11:45 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 12:02 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 12:13 | fixer | slot claimed - fixer running |
 | 16 Dec 12:44 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 19 Dec 08:21 | fixer | slot FORCED released - two agents deployed (the site map returned nothing usable, the carrier analysis produced a measured refutation); two attempts on 00_page_count; one measured arm landed and committed (f8e22bf28) |
 | 19 Dec 10:26 | fixer | slot FORCED released - no reason given |
 | 19 Dec 10:26 | fixer | slot claimed - fixer running |
+| 19 Dec 10:30 | fixer | attempt 00_page_count -> reverted (0/3 moved) |
