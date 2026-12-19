@@ -145,3 +145,41 @@ unblocks `rank.py`, which has refused every publish since 02:38.
     python3 tools/p2w-bench/gverify.py --report | head -4      # 2 refused, 242 page-count UNMEASURED
     python3 tools/p2w-bench/gverify.py --collect 041122-Account_Opening_Form <exported.pdf>
     git show f8e22bf28^:app/src/main/java/com/kavopdf/app/engine/DocxWriter.java   # the revert
+
+---
+
+## 7. Addendum, same run — the one number that disagrees, and the control that answers it
+
+`REPORT.md`'s handover records that a 15:13 run measured these same two documents **9 for 9**
+through release `p2w-19dec-fixer-3pg` with `gpage.py`. That is a direct contradiction of the 14
+measured above and it has to be stated, not buried.
+
+What was done about it in this run: the Drive route was controlled on a fourth document — a complex,
+10-page, 42-entry package (`Prakashan_Print_Fidelity_Handbook`), rendered through the identical
+upload → copy-as-Google-Doc → export path on the same engine:
+
+| control document | source | Google | faithful |
+|:--|--:|--:|:--|
+| `very-long-single-column-table` | 3 | 3 | yes |
+| `one-page-rotated-180-degrees` | 2 | 2 | yes |
+| `table-across-page-break-repeated-header` | 3 | 3 | yes |
+| `Prakashan_Print_Fidelity_Handbook` | 10 | 10 | yes |
+| `041122-Account_Opening_Form` | 9 | **14** | — |
+| `Account_Opening_Form_Fillable_filled` | 9 | **14** | — |
+
+Four documents of 2, 3, 3 and 10 pages come back at their source count through this route; the two
+forms come back at 14 with pages 4 and 5 empty. The route is not the explanation on any document
+that was controlled.
+
+**What would settle it, and was not done here:** `gpage.py` renders a *release asset*, not the build.
+A release asset is only the tree's bytes if the run that uploaded it uploaded the tree's build, and
+nothing in this repository checks that. The check is one line:
+
+    python3 -c "import json,glob,hashlib,zipfile; \
+      print([ (json.load(open(p))['name'], json.load(open(p))['docxml']) for p in glob.glob('benchmarks/gverify/*.json') \
+              if 'Account_Opening' in p ])"
+
+against the `word/document.xml` hash of the release asset. If they differ, the 9-for-9 was measured
+on bytes nobody has built since, and 14 stands. Until that is done, the honest statement is: **two
+documents are refused at 14 pages by the route proven faithful on four controls, and a release-asset
+reading says 9 — the asset's bytes are unverified, and that is the next run's first check.**
