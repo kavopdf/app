@@ -31246,3 +31246,4 @@
 {"t": 1797678609.8663027, "ist": "16:40:09", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
 {"t": 1797678620.172426, "ist": "16:40:20", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1797678838.7560313, "ist": "16:43:58", "ev": "beat", "d": "attempt 4 row 1: gxcap=2 gives 57.10 -> 2.75 on eq-fraction-03, converting corpus"}
+{"t": 1797678862.4515293, "ist": "16:44:22", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
