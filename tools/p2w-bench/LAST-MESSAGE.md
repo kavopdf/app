@@ -1,103 +1,44 @@
+# Fixer report - 2026-12-19 20:53
+
+```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 20:05 → running IST · 20 min**
+**19 Dec 2026 · slot 20:53 → running IST · 29 min**
 
-## Which stage, and the two numbers that decide it
+## This run, in its own words
 
-**Stage A is closed on evidence, for the first time. Stage B — the pending list — is now the work.**
+**Stage B.** Google refused **0** and LibreOffice refused **0** of 244, so the pending list is the
+work and row 1 is the row. Google is clean on **13** of 244 and LibreOffice on **62** of 244 -
+never the second number alone.
 
-| | |
-|---|---|
-| **Stage** | **A closed → B** (pending list is now the work) |
-| **Google refused (page count)** | **0 of 244** — 244 of 244 carry both numbers, measured |
-| **LibreOffice refused (page count)** | **0 of 244** — 244 of 244 carry both numbers, measured |
+**Row 1, `regression:gst-invoice-multipage-item-table`, attempt 4 of 5 - measured, bisected, not
+landed.** Clean builds at both ends reproduce the row (15 Nov engine 10.44, HEAD 28.55), and the
+bisect puts the loss in three commits on 9-10 Dec: 0.43 clean on 9 Dec, then 0.84, 7.34, 28.55.
+Attribution is by flag, not by reasoning - the auto construct scoped off still reads 28.55 and the
+footer shave disabled still reads 28.55 - so the payer is the page rewrite's `lineRule="auto"`
+line boxes. The rewrite fires because `googleExtraTw` charges 2033 twips of Google line excess on
+a page Google renders at its source count (4 -> 4), where the growth sits inside table rows whose
+own height holds it (`cellGrowPinnedTw` 453 against a 1963 charge). The change that follows from
+that is to the rewrite's trigger, which every page in the corpus passes through; it needs both
+legs over the whole corpus and a Google page count on every document it moves. Not landed for
+that reason, and the exact change is written into
+`FINDINGS/19DEC-ROW1-THE-BISECT-AND-THE-STALE-OUT-TRAP-19DEC-fixer.md`.
 
-Until this run `gverify.py --report` could only say `0 of 244 row(s) carry a page number at all`. That is not a refusal count, and the tool said so itself: *"GOOGLE PAGE COUNT IS NOT ZERO, IT IS UNKNOWN."* The zero was real but unproven, so Stage B was being worked on top of a gate nobody had opened. Read from the tool after the work, not from memory:
+**Two patches landed, both instrument defects of the kind this file warns about.**
 
-    refused (page count), both gates: google 0 of 244, libreoffice 0 of 244
-    google: 244 of 244 row(s) carry a page number at all - the other 0 are page-count UNMEASURED
-    page count: 244 of 244 record(s) carry both numbers
+| patch | evidence |
+|:--|:--|
+| `gverify`: the check stamp is a content hash under its own key | `--report` byte-identical before and after; stamp stable across an mtime change, moves on an edit; `test_gverify_checks_stamp.py` 4 of 4. Before it, 244 of 244 verdicts read "measured against an older check" on a clone where no line of `verify_google.py` had changed, and 0 of 244 carried a per-check `18_displacement` detail. |
+| `pending.py`: the three kind-counts are over the list the header counts | 196 rows printed "227 closeable" before; 171 + 0 + 25 = 196 after. No row, order or verdict changed. |
 
-## Clean counts, side by side
+**And the trap that made the first bisect lie:** `javac -d out` over an existing build leaves two
+engines in one directory, so the first bisect read 10.44 at eight different commits, HEAD
+included. `tools/p2w-bench/engine-bisect.py` now clears `out/` per step.
 
-| Renderer | Pass every check offered | Refused (page count) |
-|---|---:|---:|
-| **Google (primary)** | **13 of 244** | **0 of 244** |
-| LibreOffice (secondary) | 62 of 244 | 0 of 244 |
+**Rows closed: 0. Attempts: 1.** `regress.py --check` PASS after every commit, engine unchanged
+from HEAD, corpus at HEAD, nothing deleted, no check loosened.
 
-Google is the number that matters and it is the low one. 49 documents are one check from clean and 45 are two checks from clean, so the remaining work is concentrated, not diffuse.
 
-## Patches in hand, and what landed
-
-One patch, and it landed: `c13b99baa`.
-
-| # | What was wrong | What changed | Landed |
-|---|---|---|---|
-| 1 | A Google **pass** stored no page number — only a refusal did, so a pass could never be counted page-count clean | `gverify.py` records `want`/`pages` on the ok-record: the two numbers it already compared, no verdict touched | **yes** |
-| 2 | Nothing carried a measured page count forward, so every engine commit blinded the store | `gpagecarry.py` (new) carries the 17 Dec measurement onto rows whose `.docx` entry content is byte-identical, on a `content_sha256` proof; refuses a null hash and refuses to carry a refusal onto a row the store calls ok | **yes** |
-| 3 | Nothing consumed a `gpage-all` leg — the leg measured and the store never heard | `gpage-record.py` (new) writes the measurement in, on a provenance check that the release asset's bytes hash equal to the tree's `.docx` | **yes** |
-| 4 | Multi-page running foot stays body text (pending row 1) | diagnosed, measured, **not landed** | no |
-
-The measurement itself, this run, release `p2w-19dec-fixer-pc33`, engine `76ea28c21e01ef34`, 165 s:
-
-    33 documents measured, 0 unmeasured, 0 failed
-    page-count clean 33 of 33, REFUSED 0
-
-**The seven documents GOOGLE-PAGES.json refused on 17 Dec are all clean on this engine**: 041122 (9→12), Account_Opening_Form_Fillable_filled (9→12), Prakashan (10→12), 330_cad_drawing_sheet (1→2), eq-matrix-05 (1→2), itr-computation-with-slab-table (1→2), script-devanagari-heavy-08 (1→2). They were fixed by engine changes between 17 and 19 Dec and **were never recorded as fixed, because no tool wrote a Google page count into the store** — the same defect from the other end. A fix nobody can see is a fix the next run pays for again.
-
-## Rows closed, and attempts
-
-| | |
-|---|---|
-| Page-count rows closed | **1** — `00_page_count`: 244 unknown → 244 measured, 0 refused |
-| Pending rows closed | **0** |
-| Attempts made | **3** — `00_page_count` (landed), plus pending rows 1, 2 and 3 each measured in Google and written up |
-| Rows still pending | **196** |
-
-### Rows 1, 2 and 3, each measured in Google, none patched
-
-Three pending rows were taken in `pending.py`'s order and each was measured against a real Google render before anything was changed. All three stay open; the numbers are recorded so the next run starts from a measurement.
-
-| Row | Google | Pages | share@5px (worst page) | What the displacement actually is |
-|---|---|---:|---|---|
-| 1 `gst-invoice-multipage-item-table` | 43/47 | 4 → 4 | 56.80%, median 18.72 pt | page furniture at a **different offset on every page**: letterhead ~40 pt high on all four, running foot 64.4 / 110.4 / 110.4 / 91.0 pt high on pages 1-4 |
-| 2 `59_landscape_mixed_portrait` | 40/42 | 2 → 2 | 31.21%, median 3.36 pt | page 1 **clean at 0.07%**; page 2 **stretched** — head 24.79 pt high, the table's header row 7.98 pt low |
-| 3 `mutual-fund-statement` | 42/47 | 2 → 2 | 47.49%, median 4.32 pt | **five independent defects**: displacement, invisible text on 4 pages, header/footer 14→10, shape anchors 234→37, table cell width 4→1 |
-
-Row 2 is the closest to landable: a 3.36 pt median against a ~3.0 pt tolerance for 8.5 pt text, on one page, with page 1 already clean. It is not landed because its two ends move in opposite directions — two separate spacings are wrong — so a fix for one moves the number without closing the row.
-
-`59_shape_anchor` reads 234→37 on row 3, 318→17 on row 1 and 30→0 on row 2. Three measured instances of one pattern: the source draws its rules as line shapes, a Word render draws them as table borders, and the check's 1:1 anchor matching cannot see a border. That is worth proving on one document with a pixel comparison of a rule's own row **before** any more rows are worked — if those anchors are painted in the render, the check is measuring the engine's mechanism rather than the page. The proof comes first; touching the check comes after.
-
-### Row 1 in detail, and why the obvious patch is not landable
-
-`gst-invoice-multipage-item-table`, pending row 1:
-
-    pages source=4 google=4        GOOGLE 43/47 FAIL
-      18_displacement source=0 render=4    25_invisible_text source=0 render=3
-      44_header_footer source=40 render=36   59_shape_anchor source=318 render=17
-    share@5px 56.80% (page 4), median 18.72 pt, max 33.60 pt
-
-The engine says why, in its own words:
-
-    DocxWriter.footPart(): "Single-page documents only. On a multi-page document the foot repeats and
-    the body copy of it is the only record of where the writer put it on each page; that is not
-    measured here, so this returns the document unchanged."
-    guarded by: if (xml.contains("<w:br w:type=\"page\"/>")) return xml;
-
-This document is 4 pages, so it has page breaks, so the foot hoist is skipped and the running foot stays a body paragraph with a large `w:before` — which is exactly why its offset differs on every page.
-
-I did not widen it. The single-page version carries four separate guards, each added after a measured regression on a real document, and a one-document measurement cannot regression-check a change across 244. OWNERSHIP 4d reverts any regression in the run that made it, so a patch I cannot regression-check is a finding, not a patch. The next run's plan is in `FINDINGS/19DEC-ROW1-RUNNING-FOOT-ON-A-MULTIPAGE-DOC-IS-BODY-TEXT-agent.md`.
-
-## What remains
-
-1. **196 pending rows**, in `pending.py`'s order. Row 2 is the shortest path: one page, one near miss, page 1 already clean.
-2. **13 of 244 clean in Google.** 49 are one check from clean — the shortest route to Stage C's 243 is the one-check set, not the 18_displacement long tail.
-3. `classpick.py` still refuses a new class: `PENDING FIRST: 48 item(s) you can close`. The two numbers are different counts, not a disagreement: `pending.py` counts 196 live rows, `classpick.py` counts the 48 not frozen behind the gate's watermark.
-4. One self-inflicted error to own: a `git reset --soft` of mine staged the deletion of a finding and a relay's LAST-MESSAGE that another agent had pushed while I worked. It went out in `fae08502f` and is restored byte-for-byte in `02a56571c`.
-
-## How long
-
-Claimed 14:30Z (20:00 IST) and worked the slot through. Of that, ~3 minutes were Google Drive round trips for the 33-document page-count leg, ~12 minutes were two background audits, and the rest was the tool fixes, three row measurements and the report.
 
 ## Clean count
 
@@ -118,8 +59,8 @@ Claimed 14:30Z (20:00 IST) and worked the slot through. Of that, ~3 minutes were
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 11.2 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 213 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -130,27 +71,41 @@ Claimed 14:30Z (20:00 IST) and worked the slot through. Of that, ~3 minutes were
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 21:19 | **reverted** | None/None | Engine bisect, clean build per step (stale classes in out/ had made every step read 10.44): 15 Nov 10.44, i=101 0.43, i=102 0.84, i=103 7.34, i=104 28.55. Attribution by flag: autoScope=single 28.55, |
+
+## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 11.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 12.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:05 → running · 20 min |
+| Slot window | 20:53 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **12.5 min** — from 20:06:23, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 20 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 57 |
+| Longest silence | **12.4 min** — from 21:07:15, after `stage B row 1: clean-build engine bisect` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **21 min of 28 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -158,10 +113,39 @@ Claimed 14:30Z (20:00 IST) and worked the slot through. Of that, ~3 minutes were
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `################` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `############` |
+| other - not attributed to a tool | **2 min** | `##` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `row 1 diagnosed and written up; writing the report`
+- `fixer: dead claim cleared by a new claim - ran 16 min, last heartbeat`
+- `stage B row 1: clean-build engine bisect`
+- `report`
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+## Next run
+
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 196. Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 196 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

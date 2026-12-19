@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 20:05
+# Fixer report - 2026-12-19 20:53
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 20:05 → running IST · 21 min**
+**19 Dec 2026 · slot 20:53 → running IST · 29 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 11.2 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 213 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,9 +41,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:24 | **reverted** | None/None |  |
-| 20:25 | **reverted** | None/None |  |
-| 20:25 | **reverted** | None/None |  |
+| 21:19 | **reverted** | None/None | Engine bisect, clean build per step (stale classes in out/ had made every step read 10.44): 15 Nov 10.44, i=101 0.43, i=102 0.84, i=103 7.34, i=104 28.55. Attribution by flag: autoScope=single 28.55, |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,7 +51,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 11.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 12.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -62,21 +60,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `explAUDIT-01` | is a byte-proof carry of the 17dec Google page count | 20:24 | - | - |
-| `explGATE-01` | what do pending.py 196 and classpick.py 48 each coun | 20:24 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:05 → running · 21 min |
+| Slot window | 20:53 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **12.5 min** — from 20:06:23, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 20 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 57 |
+| Longest silence | **12.4 min** — from 21:07:15, after `stage B row 1: clean-build engine bisect` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **21 min of 28 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -84,13 +79,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `################` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `############` |
+| other - not attributed to a tool | **2 min** | `##` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
-- `row 1 diagnosed and written up; writing the report`
+- `fixer: dead claim cleared by a new claim - ran 16 min, last heartbeat`
+- `stage B row 1: clean-build engine bisect`
+- `report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
