@@ -92,3 +92,24 @@ refuse anything that worsens one document.
 The engine change that would follow from §4 is a charge model, not a document fix, and it needs the
 `med_dy` fit to be done before a build - which is analysis, not a build. Landing a fourth guess at
 the constant in one run, with three already refuted, would be the trade §4d forbids.
+
+## 6. Addendum, measured: the charge is ~30x Google's real growth, and `med_dy` sees the two populations
+
+`benchmarks/gverify/*.json` carries `displacement.med_dy` / `worst_dy` for all 244 documents - the
+points Google's render actually moved against the source. Split by the 114 documents `e46dc8b21`
+worsened:
+
+    population                        med_dy median   mean   worst_dy median
+    the 114 the charge worsened              6.25     4.52        47.50
+    the other 130                           15.40    34.19        52.50
+
+Two things follow, and both are quantitative rather than arguments:
+
+1. **The scale is wrong by an order of magnitude.** The charge is **12.3 pt per LINE** (246 twips at
+   11 pt type) - 430 pt over a 35-line page. Google's real page growth, median, is **6.25 pt on the
+   population the charge hurts** and 15.40 pt on the population it serves. A per-line charge cannot
+   model a per-page quantity.
+2. **`med_dy` does see the split** - the population that got worse is the low-growth one, 6.25 against
+   15.40, which is the direction the argument needs: the charge was being applied where Google did
+   not grow. The overlap is real, so `med_dy` alone is a discriminator with a rate, not a clean cut;
+   any fitted charge must be validated document by document over all 244 before it is built.
