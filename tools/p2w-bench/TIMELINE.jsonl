@@ -30874,3 +30874,4 @@
 {"t": 1797659313.1356874, "ist": "11:18:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797659319.0987642, "ist": "11:18:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797659408.6963193, "ist": "11:20:08", "ev": "beat", "d": "final: releasing the slot and writing the report"}
+{"t": 1797660132.207532, "ist": "11:32:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
