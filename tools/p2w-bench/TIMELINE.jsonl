@@ -2108,3 +2108,4 @@
 {"t": 1797711455.2287097, "ist": "01:47:35", "ev": "beat", "d": "p2w.py: scoring gst-invoice-with-qr-code (12 in this pass)"}
 {"t": 1797711465.3874779, "ist": "01:47:45", "ev": "beat", "d": "p2w.py: scoring hand-note-plain-02 (2 in this pass)"}
 {"t": 1797711475.8983152, "ist": "01:47:55", "ev": "beat", "d": "p2w.py: scoring hand-note-stamp-04 (4 in this pass)"}
+{"t": 1797711485.818481, "ist": "01:48:05", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (6 in this pass)"}
