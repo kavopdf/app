@@ -1344,8 +1344,33 @@ def report():
                 _lo_unmarked.append(_f[:-5])
     except Exception:
         pass
+    # HOW MANY ROWS THIS COUNT WAS COMPUTED OVER - IT WAS PRINTED AS IF IT WERE ALL OF THEM.
+    #
+    # A refusal is recorded only as `status == "page_count_refused"`, and a row that never had its
+    # page count read carries neither `want` nor `pages`. Measured 19 Dec 2026 on this store: 244
+    # Google rows, 2 of them carrying a page number, 242 with none - and this line printed
+    # "google 0 of 244", which reads as "244 documents were page-count checked and none refused".
+    # It was 0 of 2. Two documents were refused on that engine at the time (`041122` and its
+    # fillable twin render 14 sheets for a 9-sheet source, re-collected and recorded this run), and
+    # the stage decision in OWNERSHIP.md 4 turned on a zero measured over two documents.
+    #
+    # A row with no page number is not a clean row. It is a row nobody has page-counted, and the
+    # only honest thing to print beside the count is how many of those there are.
+    _g_nopage = []
+    for _n in sorted(done):
+        try:
+            _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+        except Exception:
+            continue
+        if _d.get("status") == "page_count_refused":
+            continue
+        if _d.get("want") is None or _d.get("pages") is None:
+            _g_nopage.append(_n)
     print("  refused (page count), both gates: google %d of %d, libreoffice %d of %d"
           % (len(refused), len(done), len(_lo_refused), _lo_all))
+    print("    google: %d of %d row(s) carry a page number at all - the other %d are NOT page-count"
+          " clean, they are page-count UNMEASURED"
+          % (len(done) - len(_g_nopage), len(done), len(_g_nopage)))
     # GOOGLE IS PRIMARY AND ITS REFUSED DOCUMENTS WERE NEVER NAMED.
     #
     # The LO loop at the bottom of this block prints every LO refusal by name; the Google one
@@ -1364,6 +1389,11 @@ def report():
     if refused or _lo_refused:
         print("    STAGE A: both must read 0 before any other row may be taken. Google is primary;"
               " a change that clears LO and adds Google is not a fix.")
+    elif _g_nopage:
+        print("    GOOGLE PAGE COUNT IS NOT ZERO, IT IS UNKNOWN: %d of %d Google row(s) carry no page"
+              " number, so they are neither clean nor refused. The pending list is NOT the work"
+              " until they are page-counted: %s"
+              % (len(_g_nopage), len(done), _g_nopage[0]))
     else:
         print("    refusals are zero on both renderers - the pending list is the work")
     for _n in _lo_refused:
