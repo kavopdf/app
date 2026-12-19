@@ -387,10 +387,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:09",
-   "text": "agent deployed: 00_page_count / prior-arm audit - has the same-baseline merge ever been tried, what is the smallest measured count"
-  },
-  {
    "at": "16:13",
    "text": "attempt 170 on 00_page_count -> reverted"
   },
@@ -625,6 +621,10 @@
   {
    "at": "06:30",
    "text": "attempt 201 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "07:00",
+   "text": "attempt 28 on page-count:041122-Account_Opening_Form -> lead"
   }
  ],
  "plan": "",

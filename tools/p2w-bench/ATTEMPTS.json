@@ -3411,7 +3411,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3461,22 +3461,36 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-19 07:01",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on ",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-17T19:12Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "5b83db014",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 2,
   "outcomes": [
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+  "reason": "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on the patched engine.",
   "reasons": [
    "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
-   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
+   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+   "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on the patched engine."
   ],
   "state": "open",
   "unskipped_at": "2026-12-17T09:54Z",
