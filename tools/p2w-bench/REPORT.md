@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 06:16
+# Fixer report - 2026-12-19 06:58
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 06:16 → 07:03 IST · 46 min**
+**19 Dec 2026 · slot 06:58 → running IST · 28 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 15.7 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 16.1 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,60 +36,23 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:24 | **reverted** | 0/244 | PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 c |
-| 06:30 | **reverted** | 0/244 | ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). |
-| 06:30 | **reverted** | 0/244 | TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose table |
-| 07:00 | **lead** | 1/None | LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the |
-| 07:01 | **lead** | 1/None | Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on |
+| 07:22 | **reverted** | 0/244 | SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu |
 
 ## Why nothing moved, in this run's own words
 
-> The two refused Account Opening Forms each end their last sheet on a table spacer that spends 90.95 pt
-> of w:before on a page whose own lowest ink already sits 4.45 pt from the paper's edge. Google lays
-> that spend, needs one more line box for the inkless carrier under the table, and answers with a 12th
-> sheet carrying no ink at all.
->
-> This run measured the smallest general change that removes that sheet, and it works: a page must leave
-> 240 tw (12 pt - one line box at 10 pt x Google's 1.18 em) below its own lowest ink, and the page's LAST
-> table spacer gives up exactly the shortfall. On the corpus-path build the only bytes that move are that
-> spacer's w:before, 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes per document. Google renders 11 pages
-> instead of 12 on BOTH forms; LibreOffice stays at 9 on both. The blast radius over all 244 documents,
-> by word/document.xml hash against the baseline stamp, is 2 - the two forms and nothing else.
->
-> The scope that buys that radius is the LAST sheet. Without it the same arm fired on interior pages of
-> the same document (page 3 of 9 paid 156 tw for no sheet at all), because the ink test alone cannot tell
-> a full page from a page whose absolute-positioned drawings reach the bottom. An interior page absorbs a
-> pushed block; the last page cannot, which is the whole defect.
->
-> It is not landed, and the gate is right to refuse it: regress.py --check reads "table measured on
-> 4c4ab5349244b4f2, the tree is 76ea28c21e01ef34". RANKING.csv needs a full re-score - p2w.py --status
-> read measured 0/243, about nine score-slice.py calls - and this slot did not have them. It would also
-> have cleared no refusal: both documents still render 11 pages for a 9-page source. The patch is kept at
-> PATCHES/spacer-last-sheet-floor-19DEC.patch with the finding beside it.
->
-> The second finding is the more valuable one and it is not a page-count defect at all. Prakashan loses
-> 60% of its text in Google's import, and the reason is now measured: Google imports ZERO of the
-> document's 349 anchored text boxes - 10,183 of its 19,211 non-space characters, 100% lost - and redraws
-> them as 315 bitmap strips. Not clipped, not inside the images: dropped, text layer and all. Its page
-> count is downstream of that, and no page-count arm on it can be right until it is addressed.
->
-> Two instrument facts cost this run time and are worth the next one's: a hand-run `java ConvertAll` is
-> not the corpus path (no .ocr.json sidecar -> a document.xml 38 KB larger for the same PDF, which
-> measured 14 Google pages for an arm whose corpus-path build measures 11), and grestamp.py - the
-> carry-forward OWNERSHIP 4b prescribes - is called by nothing, though it works: --prove then --stamp,
-> after which regress.py --check read "google-leg: all 244 results carry the engine in the tree".
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 15.7 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 16.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,21 +61,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `spacer-code` |  | - | - | not recorded |
-| `prakashan-text` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:16 → 07:03 · 46 min |
+| Slot window | 06:58 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
-| Longest silence | **29.6 min** — from 06:31:00, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **34 min of 37 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **18.1 min** — from 07:04:33, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **21 min of 24 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,9 +80,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **29 min** | `##################` |
-| record - attempt, handoff, class rows | **4 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **4 min** | `####` |
+| fix - diagnose and change the engine | **18 min** | `##############` |
+| record - attempt, handoff, class rows | **4 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

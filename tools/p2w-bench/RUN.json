@@ -1,16 +1,13 @@
 {
- "agents": [
-  "spacer-code",
-  "prakashan-text"
- ],
- "attempts": 5,
- "class": "page-count:041122-Account_Opening_Form",
+ "agents": [],
+ "attempts": 1,
+ "class": "00_page_count",
  "docs_improved": 0,
- "ended": "01:33",
- "ended_ts": 1797643980.7262816,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "06:16",
- "started_ts": 1797641166.9853623
+ "started": "06:58",
+ "started_ts": 1797643711.209922
 }

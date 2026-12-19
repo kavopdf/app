@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 201,
+  "attempts": 202,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 21:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "BREAK-RUN CHARGE REFUTED. A page-break paragraph's run carries no w:rPr, so it inherits docDefaults (Calibri 11 pt) while its paragraph mark declares sz=2 and line=1 exact. charge-break-runs.py gives ",
-    "total": 244
-   },
    {
     "at": "2026-12-18 21:36",
     "changed": {
@@ -214,6 +202,18 @@
     "outcome": "reverted",
     "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose table",
     "total": 244
+   },
+   {
+    "at": "2026-12-19 07:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -378,12 +378,13 @@
    "lead",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
+  "reason": "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -539,7 +540,8 @@
    "DOSE CURVE FOR THE TRAILING-SPACER ARM: 2 pt is NOT enough, 6 pt is. 041122 spacer w:before 1819 -> 1779 (-40 twips, 2 pt): GOOGLE 12 pages, p12 still empty (p11 ink 789.6 -> 787.6), LibreOffice 9. The same spacer at -120 twips (6 pt): GOOGLE 11, p12 gone (attempt 196). So the shortfall is between 2 and 6 pt, and any engine rule must give up more than 4.5 pt - above the 18_displacement tolerance clamp(0.35*size, 1.5, 4.5) - which is why the rule has to be measured against the other 41 checks, not only the page count.",
    "PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 cells): Google 12 -> 12, but the Annexure table's spill page disappeared (p8 carried a 42 pt table fragment before, nothing after) - the duplicate is real, not decisive. (2) ROW-DIFFUSE alone (every w:trHeight declared on Google's 15-tw lattice with the rounding error diffused down the table, cell boxes shortened by the same delta): Google 12 -> 11, LibreOffice 9 -> 9. (3) MARGIN-DROP + DIFFUSE: 11. (4) + the Annexure table (24 rows) shaved 63 pt over its slack rows: 10. (5) + the Instruction table (33 rows) shaved 25 pt: GOOGLE 9 - the source's own count, LibreOffice 9 unchanged. The recipe reaches the goal at docx level; no engine change landed (see FINDINGS/19DEC-041122-REACHES-NINE-PAGES-...).",
    "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow.",
-   "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed."
+   "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
+   "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

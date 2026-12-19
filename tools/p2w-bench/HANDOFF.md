@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 05:55 |
-| ended | 07:04 |
-| how it ended | released |
+| started | 06:58 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -90,7 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:29` agent deployed: 00_page_count / B - the exact page-by-page decomposition of 041122's 12 Google pages and the smalles
 - `06:30` attempt 200 on 00_page_count -> reverted (0/244 moved)
 - `06:30` attempt 201 on 00_page_count -> reverted (0/244 moved)
-- `07:00` attempt 28 on page-count:041122-Account_Opening_Form -> lead
+- `07:22` attempt 202 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 

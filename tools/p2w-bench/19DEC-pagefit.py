@@ -164,12 +164,75 @@ def shave_table(tbl, need):
     return given
 
 
-def page_fit(body, budget, reserve, verbose=False):
+def sect_budget(root, body, default_budget):
+    """THE BUDGET OF THE SHEET A SEGMENT IS ACTUALLY LAID ON, per section.
+
+    A single budget for the whole document is wrong on any document with a landscape section:
+    `59_landscape_mixed_portrait` and `landscape-page-inside-portrait-document` both carry
+    `w:pgSz` 11906x16838 AND 16838x11906, and a portrait budget shaves a landscape sheet against
+    height that sheet does not have. Neither document is a page-count refusal, and both fired.
+    Measured 19 Dec 2026 - see FINDINGS/19DEC-SEVEN-ARMS-THREE-REFUTATIONS-AND-THE-IMPLICIT-PAGE-DEFECT-19DEC-fixer.md.
+
+    OOXML puts a section's `w:sectPr` in the `pPr` of the LAST paragraph of that section, so the
+    budget for an element is the one on the nearest `w:sectPr` at or after it; the body-level
+    `w:sectPr` covers the last section.
+    """
+    kids = list(body)
+    budgets = [None] * len(kids)
+    pending = default_budget
+    # walk backwards: the sectPr of a paragraph governs that paragraph and everything before it
+    # back to the previous sectPr.
+    for i in range(len(kids) - 1, -1, -1):
+        el = kids[i]
+        sp = el.find(W + "pPr/" + W + "sectPr") if etree.QName(el).localname == "p" else None
+        if sp is None:
+            sp = el.find(W + "sectPr")
+        budgets[i] = pending
+        if sp is not None:
+            pg = sp.find(W + "pgSz")
+            h = tw(pg, "h") if pg is not None else 0
+            if h:
+                pending = h - (16838 - default_budget)
+    return budgets
+
+
+def page_fit(body, budget, reserve, verbose=False, budgets=None):
+    """Shave the slack rows of a segment that is LAID TALLER THAN ITS SHEET.
+
+    A segment is a run of body elements between two explicit `w:br type="page"` breaks, so a
+    segment IS a page. On a document with no page break at all the whole flow is one "segment",
+    and fitting it to one sheet shaves a document that is two pages tall against one page's
+    budget: measured 19 Dec on `59_landscape_mixed_portrait` (one segment, model height 27624 tw
+    against a 16398 tw sheet, 840 tw shaved off a document that is not refused) and on
+    `landscape-page-inside-portrait-document` (43178 tw, 3757 tw shaved). Both are clean and
+    neither is a page-count refusal, which is the tell that the tool, not the document, was wrong.
+    So the fit refuses a document whose pages are implicit.
+    """
+    segs = segments(body)
+    closed = 0
+    for seg in segs:
+        last = seg[-1]
+        if etree.QName(last).localname == "p" and any(
+                b.get(W + "type") == "page" for b in last.iter(W + "br")):
+            closed += 1
+    if closed == 0:
+        if verbose:
+            sys.stderr.write("  no explicit page break - the pages are implicit, not fitting\n")
+        return 0
     shaved = 0
-    for seg in segments(body):
+    where = {}
+    if budgets is not None:
+        for el, b in zip(list(body), budgets):
+            where[id(el)] = b
+    for seg in segs:
+        # A segment is bounded by page breaks and can SPAN a section boundary, so it has no single
+        # sheet. Fit it to the TIGHTEST sheet it touches: a page that fits the shorter sheet fits
+        # the taller one, and the other way round is how a landscape page gets shaved against a
+        # portrait height it never had.
+        seg_budget = budget if budgets is None else min([where.get(id(el), budget) for el in seg] or [budget])
         for _ in range(6):
             h = sum(elem_tw(el, reserve) for el in seg)
-            need = h - budget
+            need = h - seg_budget
             if need <= 0:
                 break
             tables = [el for el in seg if etree.QName(el).localname == "tbl"]
@@ -184,7 +247,7 @@ def page_fit(body, budget, reserve, verbose=False):
                 moved += g
                 need -= (before - after)
             if verbose:
-                sys.stderr.write("  seg h=%d need=%d gave=%d\n" % (h, h - budget, moved))
+                sys.stderr.write("  seg h=%d need=%d gave=%d\n" % (h, h - seg_budget, moved))
             if moved == 0:
                 break
             shaved += moved
@@ -204,7 +267,8 @@ def main():
     body = root.find(W + "body")
     d = margin_drop(body)
     r = row_diffuse(body)
-    f = page_fit(body, a.budget_tw, a.reserve_tw, a.verbose)
+    budgets = sect_budget(root, body, a.budget_tw)
+    f = page_fit(body, a.budget_tw, a.reserve_tw, a.verbose, budgets)
     xml = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
     with zipfile.ZipFile(a.dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():

@@ -30436,3 +30436,34 @@
 {"t": 1797644047.7275732, "ist": "07:04:07", "ev": "release", "d": "fixer released"}
 {"t": 1797644047.7528546, "ist": "07:04:07", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797644047.773475, "ist": "07:04:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797643712.9973435, "ist": "06:58:32", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797643713.0302584, "ist": "06:58:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797643713.0500357, "ist": "06:58:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797643778.7292802, "ist": "06:59:38", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797643798.2924497, "ist": "06:59:58", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797643808.7261941, "ist": "07:00:08", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797643818.8005195, "ist": "07:00:18", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797643828.2203782, "ist": "07:00:28", "ev": "beat", "d": "corpus-slice: 10 of 163 converted"}
+{"t": 1797643838.5798104, "ist": "07:00:38", "ev": "beat", "d": "corpus-slice: 20 of 163 converted"}
+{"t": 1797643840.604956, "ist": "07:00:40", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1797643848.8076556, "ist": "07:00:48", "ev": "beat", "d": "corpus-slice: 30 of 163 converted"}
+{"t": 1797643850.7029848, "ist": "07:00:50", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1797643861.0473073, "ist": "07:01:01", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1797643868.963517, "ist": "07:01:08", "ev": "beat", "d": "corpus-slice: 40 of 163 converted"}
+{"t": 1797643871.5776656, "ist": "07:01:11", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797644059.9846394, "ist": "07:04:19", "ev": "beat", "d": "corpus-slice: 10 of 59 converted"}
+{"t": 1797644060.124429, "ist": "07:04:20", "ev": "beat", "d": "corpus-slice: 20 of 59 converted"}
+{"t": 1797644060.2386084, "ist": "07:04:20", "ev": "beat", "d": "corpus-slice: 30 of 59 converted"}
+{"t": 1797644060.3580568, "ist": "07:04:20", "ev": "beat", "d": "corpus-slice: 40 of 59 converted"}
+{"t": 1797644062.576448, "ist": "07:04:22", "ev": "beat", "d": "corpus-slice: 50 of 59 converted"}
+{"t": 1797644062.6337693, "ist": "07:04:22", "ev": "beat", "d": "corpus-slice: 59 of 59 converted"}
+{"t": 1797644066.117095, "ist": "07:04:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797644069.9700618, "ist": "07:04:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797644073.6332479, "ist": "07:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797645161.8742547, "ist": "07:22:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797645161.9231, "ist": "07:22:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797645165.7356021, "ist": "07:22:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797645169.4977353, "ist": "07:22:49", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797645169.5212178, "ist": "07:22:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797645169.5412834, "ist": "07:22:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797645173.185386, "ist": "07:22:53", "ev": "beat", "d": "classrow.py: refreshing the class file"}

@@ -1652,4 +1652,3 @@
 {"_list": "notes", "_entry": {"at": "16:00", "text": "attempt 169 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "16:02", "text": "agent deployed: 00_page_count / cell dose scoped to row pitch - does a cell fold that is a fraction of the row's own pitch clear eq-matrix 05 wi"}}
 {"_list": "notes", "_entry": {"at": "16:09", "text": "agent deployed: 00_page_count / prior-arm audit - has the same-baseline merge ever been tried, what is the smallest measured count"}}
-{"_list": "notes", "_entry": {"at": "16:13", "text": "attempt 170 on 00_page_count -> reverted"}}
