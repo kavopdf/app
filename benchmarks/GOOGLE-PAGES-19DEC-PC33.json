@@ -1,0 +1,221 @@
+{
+ "documents": 33,
+ "engine": "76ea28c21e01ef34",
+ "google_refused": 0,
+ "instrument": "tools/p2w-bench/gpage-all.py leg (upload-from-URL of release p2w-19dec-fixer-pc33, copy-to-Doc, export PDF, count with PyMuPDF, Drive copies deleted), recorded into benchmarks/gverify/ by tools/p2w-bench/gpage-record.py",
+ "measured_at": "2026-12-19T14:50Z-14:53Z",
+ "note_on_previous_refusals": "These 7 were refused when GOOGLE-PAGES.json was measured on 17 Dec (9->12, 9->12, 10->12, 1->2, 1->2, 1->2, 1->2). On the engine in the tree every one of them now renders the source page count. The refusals were fixed by engine changes between 17 and 19 Dec and were never recorded as fixed, because no tool wrote a Google page count into the store.",
+ "previous_refusals_now_clean": [
+  "041122-Account_Opening_Form",
+  "Account_Opening_Form_Fillable_filled",
+  "Prakashan_Print_Fidelity_Handbook",
+  "330_cad_drawing_sheet",
+  "eq-matrix-05",
+  "itr-computation-with-slab-table",
+  "script-devanagari-heavy-08"
+ ],
+ "release": "p2w-19dec-fixer-pc33",
+ "rows": {
+  "041122-Account_Opening_Form": {
+   "docx_content_sha256": "3c048c23a7dcbcda8bc37f1faf8bf425be6bf85e2c8734ce9a431d2d2952bdda",
+   "google": 9,
+   "refused": false,
+   "source": 9
+  },
+  "322_mutual_fund_factsheet": {
+   "docx_content_sha256": "83c15049081a4e7c597fbb7fd07ee555098a56bf7e193917c41adaa3b138a27e",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "323_credit_card_statement": {
+   "docx_content_sha256": "5d3387b478af829ce28852f5efc1d3aa8a15773efbff63b551613a3379b756d4",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "324_loan_amortisation_schedule": {
+   "docx_content_sha256": "9e19ecac66afd7c0e8c78b02f7c0dfb5ea6ae9d3852621f984d0256f02f65995",
+   "google": 7,
+   "refused": false,
+   "source": 7
+  },
+  "330_cad_drawing_sheet": {
+   "docx_content_sha256": "7f55519ad8ed7bb1fc16249a057974194352d611308e5c7bd9e90eb483f13fe2",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "353_admit_card": {
+   "docx_content_sha256": "4b1eb03d0c8fd9dcdd02823b9786df5b191aee0560e06efd1c746ec004095eb2",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "382_architecture_diagram": {
+   "docx_content_sha256": "f4ecc49272a8adf3df834aff337c3ac96505fad6dc894624ea38c99d2c1e9b87",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "412_page_labels_roman": {
+   "docx_content_sha256": "c5df9f88a9708b84ba7df1afedf8e97720b267ba868f13c25b1fba2e6735ae43",
+   "google": 5,
+   "refused": false,
+   "source": 5
+  },
+  "416_many_tiny_pages": {
+   "docx_content_sha256": "d4a03c4aeff33b22c9ff448ee6cff5e60d32ece70a476d3e27e323b8139e465c",
+   "google": 300,
+   "refused": false,
+   "source": 300
+  },
+  "417_rotate180_and_mirrored": {
+   "docx_content_sha256": "598d8af12e5bb068b5143736993c0e47d9e59a173864e8565f4f9539dc355640",
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "600_reviewed_invoice_with_annotations": {
+   "docx_content_sha256": "66103f13bb09b12f9e36b99ef07ee746828d21b21c3fdbc705c388fcf32ef5eb",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "602_bookmarked_annual_report": {
+   "docx_content_sha256": "5f9f50f91557dba275f22255fbaba6f184092f3ff057170ab285cc4e98a69324",
+   "google": 3,
+   "refused": false,
+   "source": 3
+  },
+  "65_two_col_full_width_figure_caption": {
+   "docx_content_sha256": "46770e54f61dc0928ac7a52a8527db04362c5694a1f8ac0fb62db418751fb789",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "66_two_col_footnotes_bottom": {
+   "docx_content_sha256": "5b6bed2f7ff947bbc6a1ae703c51971efe0cfcdbde6d78437c9e0db0142900f9",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "69_two_col_legal_numbered_clauses": {
+   "docx_content_sha256": "4cd7ade2a93a58b0418202683763bba5f7b8395291762cb5a9f96633bb21ed0a",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "Account_Opening_Form_Fillable_filled": {
+   "docx_content_sha256": "5334322864bd34c610d9abcb76d1520c13945f29e29f01f3c173195b47a5723a",
+   "google": 9,
+   "refused": false,
+   "source": 9
+  },
+  "Prakashan_Print_Fidelity_Handbook": {
+   "docx_content_sha256": "ca06b0e33bbbe1bf29837cb1d14ad49672f1cb22b79ad46aa05695db1c316e0e",
+   "google": 10,
+   "refused": false,
+   "source": 10
+  },
+  "academic-paper-ieee-2col-abstract": {
+   "docx_content_sha256": "35973d3f2bce861302e6d4b160c5bc0a33c974afea8531bf91b6ae1b56377626",
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "eq-inline-01": {
+   "docx_content_sha256": "0762e278c68ed20df01a0db504e3199acef4f2e81ce567dfcbc3b7bc88c42485",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-matrix-05": {
+   "docx_content_sha256": "ee367e968d5f65a5d088913d64f42e6f214a493b24d5971517a34c4a61c37f9a",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "gst-invoice-horizontal-rules-only": {
+   "docx_content_sha256": "01ef6281286cf1e75a14c413d58eb1dc064aa48e296234c4879ce708283a0272",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "gst-invoice-multipage-item-table": {
+   "docx_content_sha256": "23105fa46abd48b5039a245747fdf4c249043b7701808a39d05be1b2dd50c7ed",
+   "google": 4,
+   "refused": false,
+   "source": 4
+  },
+  "itr-computation-with-slab-table": {
+   "docx_content_sha256": "fe18a5fb8952de2917d1c2a2272ca7b0b6f040b1dfe66ba2e0bc3747fea82871",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "legal-lineno-table-04": {
+   "docx_content_sha256": "4e5d85ff361ab7bc032273bc6e439156bbf739d79b8430ea6a878934fb979baa",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "magazine-2col-pullquote-spanning": {
+   "docx_content_sha256": "0d7ad219053ff77588393278d906ff8ca2b3bcbb5fd76e0f85643cc52b08a014",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "policy-2col-spanning-section-heading": {
+   "docx_content_sha256": "6e14f0066989efd68e8bf37f37ff5605dff71f8b165158d6ed3c163598036168",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-bengali-02": {
+   "docx_content_sha256": "e0215648bddd807cf8941cb0a14307881a07ad1f6cc990310e8bb1423e385b42",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-devanagari-heavy-08": {
+   "docx_content_sha256": "003dbbcd9d046b601b3d640b1d571f32d43b4cc176b2839e52a381b1e231becc",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-gujarati-04": {
+   "docx_content_sha256": "6987215f6ce0e53f62be688d6234e791f3c2feba5df1c8efe7a5eb341fa0748d",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-kannada-05": {
+   "docx_content_sha256": "6fbcefcf0ba9ef97b26e30e6f980f18161bb093f378ec4b8fec0206ef5906f60",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-mixed-indian-07": {
+   "docx_content_sha256": "2cf2c94cfa27e6eaccfdc6c62d7a2ce80df180db1b69b147fbdfb6d674f1e70e",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-telugu-03": {
+   "docx_content_sha256": "fa13d223e0d2efaace4925a187c0028b7921b139aaf2d787ec4cf17b4fddb46c",
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-across-page-break-repeated-header": {
+   "docx_content_sha256": "6008e99159f313512b5621615389ae454c90634d02141b084668c0f533f5fcd3",
+   "google": 3,
+   "refused": false,
+   "source": 3
+  }
+ },
+ "unmeasured": 0,
+ "what": "Google Docs page count for the 33 corpus documents whose .docx entry content differs from what GOOGLE-PAGES.json measured on engine cc26032089ec6e51 - the remainder of the corpus, so that all 244 carry a measured page number on the engine in the tree",
+ "why": "gverify.py --report could say only that 244 of 244 Google rows carried no page number, which is not a refusal count. The other 211 were carried onto engine 76ea28c21e01ef34 by gpagecarry.py on a byte proof against GOOGLE-PAGES.json; these 33 could not be, because their bytes moved, so they were re-measured."
+}

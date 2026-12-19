@@ -1,42 +1,12 @@
 {
- "name": "323_credit_card_statement",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T04:16:14",
- "passed": 36,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge",
-  "66_table_cell_width"
- ],
+ "checks": "410325-1797651695",
  "displacement": {
-  "med_dy": 94.8,
-  "worst_dy": 266.1,
-  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 71,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 71,
-    "n_out": 71,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 266.14,
-    "worst_over_tolerance": 101.39
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": 94.8,
   "n_out": 71,
   "out_runs": [
    {
@@ -279,9 +249,44 @@
     "size": 7.5,
     "text": "2,418.90"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 71,
+    "page": 1,
+    "runs": 71,
+    "worst_over_tolerance": 101.39,
+    "worst_pt": 266.14
+   }
+  ],
+  "runs_matched": 71,
+  "worst_dy": 266.1
  },
  "docxml": "88be2a662e4af937034cf45ca7960051df39041bd0af1e44768009e54d79940b",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797651695"
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge",
+  "66_table_cell_width"
+ ],
+ "name": "323_credit_card_statement",
+ "page_at": "2026-12-19T14:48Z",
+ "page_engine": "76ea28c21e01ef34",
+ "page_sha": "5d3387b478af829ce28852f5efc1d3aa8a15773efbff63b551613a3379b756d4",
+ "pages": 1,
+ "passed": 36,
+ "rc": 1,
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

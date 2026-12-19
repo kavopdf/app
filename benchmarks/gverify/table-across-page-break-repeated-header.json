@@ -1,53 +1,14 @@
 {
- "name": "table-across-page-break-repeated-header",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T13:50:23",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797684323",
  "displacement": {
-  "med_dy": -27.2,
-  "worst_dy": 377.0,
-  "med_dx": 0.3,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "runs_matched": 468,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 215,
-    "n_out": 212,
-    "budget": 11,
-    "every_run_out": false,
-    "worst_pt": 360.7,
-    "worst_over_tolerance": 151.55
-   },
-   {
-    "page": 2,
-    "runs": 216,
-    "n_out": 216,
-    "budget": 11,
-    "every_run_out": true,
-    "worst_pt": 377.02,
-    "worst_over_tolerance": 158.41
-   },
-   {
-    "page": 3,
-    "runs": 37,
-    "n_out": 37,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 61.17,
-    "worst_over_tolerance": 25.75
-   }
-  ],
+  "med_dx": 0.3,
+  "med_dy": -27.2,
   "n_out": 465,
   "out_runs": [
    {
@@ -290,9 +251,53 @@
     "size": 6.8,
     "text": "Description"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 11,
+    "every_run_out": false,
+    "n_out": 212,
+    "page": 1,
+    "runs": 215,
+    "worst_over_tolerance": 151.55,
+    "worst_pt": 360.7
+   },
+   {
+    "budget": 11,
+    "every_run_out": true,
+    "n_out": 216,
+    "page": 2,
+    "runs": 216,
+    "worst_over_tolerance": 158.41,
+    "worst_pt": 377.02
+   },
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 37,
+    "page": 3,
+    "runs": 37,
+    "worst_over_tolerance": 25.75,
+    "worst_pt": 61.17
+   }
+  ],
+  "runs_matched": 468,
+  "worst_dy": 377.0
  },
  "docxml": "20c504340336277b7ffa262cea9a2a7a0d6a3bd79890e5e139499275c87fe27c",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797684323"
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "table-across-page-break-repeated-header",
+ "page_at": "2026-12-19T14:48Z",
+ "page_engine": "76ea28c21e01ef34",
+ "page_sha": "6008e99159f313512b5621615389ae454c90634d02141b084668c0f533f5fcd3",
+ "pages": 3,
+ "passed": 45,
+ "rc": 1,
+ "status": "ok",
+ "total": 47,
+ "want": 3
 }

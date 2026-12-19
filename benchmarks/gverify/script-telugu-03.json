@@ -1,37 +1,12 @@
 {
- "name": "script-telugu-03",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T04:21:19",
- "passed": 36,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "43_within_10pt_x",
-  "47_margins"
- ],
+ "checks": "410325-1797651695",
  "displacement": {
-  "med_dy": 25.5,
-  "worst_dy": 201.9,
-  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 201.95,
-    "worst_over_tolerance": 52.45
-   }
-  ],
+  "med_dx": -0.2,
+  "med_dy": 25.5,
   "n_out": 19,
   "out_runs": [
    {
@@ -148,9 +123,39 @@
     "size": 12.5,
     "text": ". "
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 19,
+    "page": 1,
+    "runs": 20,
+    "worst_over_tolerance": 52.45,
+    "worst_pt": 201.95
+   }
+  ],
+  "runs_matched": 20,
+  "worst_dy": 201.9
  },
  "docxml": "a67e92bfb767e7e158895abc4403496a4268ba921f2202d99c7c558190ab0454",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797651695"
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "script-telugu-03",
+ "page_at": "2026-12-19T14:48Z",
+ "page_engine": "76ea28c21e01ef34",
+ "page_sha": "fa13d223e0d2efaace4925a187c0028b7921b139aaf2d787ec4cf17b4fddb46c",
+ "pages": 1,
+ "passed": 36,
+ "rc": 1,
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

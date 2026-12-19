@@ -1,53 +1,14 @@
 {
- "name": "very-long-single-column-table",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T13:10:33",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797684323",
  "displacement": {
-  "med_dy": -11.7,
-  "worst_dy": 630.4,
-  "med_dx": 0.3,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "runs_matched": 513,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 181,
-    "n_out": 177,
-    "budget": 10,
-    "every_run_out": false,
-    "worst_pt": 505.55,
-    "worst_over_tolerance": 195.19
-   },
-   {
-    "page": 2,
-    "runs": 181,
-    "n_out": 177,
-    "budget": 10,
-    "every_run_out": false,
-    "worst_pt": 630.4,
-    "worst_over_tolerance": 243.4
-   },
-   {
-    "page": 3,
-    "runs": 151,
-    "n_out": 146,
-    "budget": 8,
-    "every_run_out": false,
-    "worst_pt": 538.9,
-    "worst_over_tolerance": 208.07
-   }
-  ],
+  "med_dx": 0.3,
+  "med_dy": -11.7,
   "n_out": 500,
   "out_runs": [
    {
@@ -290,9 +251,53 @@
     "size": 6.8,
     "text": "Page 2 of 3  \u00b7  96 records  \u00b7  single co"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 10,
+    "every_run_out": false,
+    "n_out": 177,
+    "page": 1,
+    "runs": 181,
+    "worst_over_tolerance": 195.19,
+    "worst_pt": 505.55
+   },
+   {
+    "budget": 10,
+    "every_run_out": false,
+    "n_out": 177,
+    "page": 2,
+    "runs": 181,
+    "worst_over_tolerance": 243.4,
+    "worst_pt": 630.4
+   },
+   {
+    "budget": 8,
+    "every_run_out": false,
+    "n_out": 146,
+    "page": 3,
+    "runs": 151,
+    "worst_over_tolerance": 208.07,
+    "worst_pt": 538.9
+   }
+  ],
+  "runs_matched": 513,
+  "worst_dy": 630.4
  },
  "docxml": "2dde22b39418259718202c7bc8f78f12ac49a0dda9625d0afe453a1deed9a73c",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797684323"
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "very-long-single-column-table",
+ "page_at": "2026-12-19T14:45Z",
+ "page_from": "cc26032089ec6e51",
+ "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 3 of 3 is true of this engine",
+ "pages": 3,
+ "passed": 45,
+ "rc": 1,
+ "status": "ok",
+ "total": 47,
+ "want": 3
 }

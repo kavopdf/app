@@ -1,42 +1,12 @@
 {
- "name": "eq-matrix-05",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T04:19:18",
- "passed": 31,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "34c_span_weight_match",
-  "38_list_markers",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797651695",
  "displacement": {
-  "med_dy": 53.3,
-  "worst_dy": 399.7,
-  "med_dx": 4.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 57,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 57,
-    "n_out": 56,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 399.68,
-    "worst_over_tolerance": 104.77
-   }
-  ],
+  "med_dx": 4.1,
+  "med_dy": 53.3,
   "n_out": 56,
   "out_runs": [
    {
@@ -279,9 +249,44 @@
     "size": 10.9,
     "text": "2"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 56,
+    "page": 1,
+    "runs": 57,
+    "worst_over_tolerance": 104.77,
+    "worst_pt": 399.68
+   }
+  ],
+  "runs_matched": 57,
+  "worst_dy": 399.7
  },
  "docxml": "df8430ea68143ccb28a5568f4d5ceca9da753669fa2f7856b2369e112b6bdaa4",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797651695"
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "34c_span_weight_match",
+  "38_list_markers",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "eq-matrix-05",
+ "page_at": "2026-12-19T14:48Z",
+ "page_engine": "76ea28c21e01ef34",
+ "page_sha": "ee367e968d5f65a5d088913d64f42e6f214a493b24d5971517a34c4a61c37f9a",
+ "pages": 1,
+ "passed": 31,
+ "rc": 1,
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

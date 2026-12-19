@@ -758,6 +758,16 @@ def collect(name, url):
     # they were taken. A timestamp cannot be wrong about that.
     rec = {"name": name, "status": "ok", "rc": r.returncode, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "passed": d.get("passed"), "total": d.get("total"), "failed": fails}
+    # A PASS MUST RECORD THE PAGE COUNT IT PASSED ON. Only the refusal branch above wrote `pages`
+    # and `want`, so a document that rendered the right number of pages stored no number at all -
+    # and `--report` then counted it as "page-count UNMEASURED" rather than clean. Measured 19 Dec
+    # 2026: 244 of 244 Google rows carried no page number, so the report could not say whether
+    # Google refused anything; it could only say the question had never been asked. A verdict of
+    # "not refused" that cannot name the two numbers it compared is not a verdict. `want` and `got`
+    # are already in hand here and got == want, because a difference took the refusal branch and
+    # returned. This records a fact, it changes no verdict.
+    rec["want"] = want
+    rec["pages"] = got
     disp = ((d.get("checks") or {}).get("18_displacement") or {}).get("detail")
     if disp:
         rec["displacement"] = disp

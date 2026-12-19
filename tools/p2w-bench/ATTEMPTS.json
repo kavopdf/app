@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 215,
+  "attempts": 216,
   "first_seen": null,
   "history": [
    {
@@ -271,6 +271,23 @@
     "outcome": "kept",
     "reason": "ARM: charge a row as max(laid(w:trHeight), tallest cell content) AND clamp an exact/atLeast line up to the face's natural box (Nastaliq 2.500 em, Naskh 1.703 em, both measured in Google 19 Dec by probe-face-em's method through Drive). Built: 244 converted in 1.7 min. Measured before: Prakashan Google 11 pages (refused, 27/47). After: Google 10 = source, 28/47, 01_page_count ok; LibreOffice 10 both. regress.py --check PASS on the full corpus; 5 documents changed bytes, all 5 the pass's own radius. This clears the last Google page-count refusal: Google refused 1 of 244 -> 0.",
     "total": 5
+   },
+   {
+    "at": "2026-12-19 14:49",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gverify.py",
+      "tools/p2w-bench/gpagecarry.py",
+      "tools/p2w-bench/gpage-record.py",
+      "benchmarks/gverify/*.json (244)"
+     ],
+     "last_engine_commit": "none - measurement tools only, no engine source touched"
+    },
+    "completed": 244,
+    "moved": 0,
+    "outcome": "landed",
+    "reason": "Google page count was UNMEASURED for 244 of 244 rows, so 'refused 0' was a zero read off a missing field. Fixed at the cause: (1) gverify.py now records want/pages on a PASS, not only on a refusal; (2) gpagecarry.py carried the 17 Dec measured page count onto 211 rows whose .docx entry content is byte-identical (content_sha256 proof), changing no verdict; (3) gpage-record.py, the missing consumer for a gpage-all leg, recorded a fresh Google measurement for the other 33 on release p2w-19dec-fixer-pc33. Result, from gverify.py --report: 244 of 244 carry both numbers, google 0 of 244 refused, libreoffice 0 of 244 refused. The 7 documents refused on 17 Dec are all clean on this engine - the refusals were fixed between 17 and 19 Dec and were never recorded as fixed because no tool wrote a Google page count into the store.",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",

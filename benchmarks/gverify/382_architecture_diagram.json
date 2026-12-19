@@ -199,11 +199,16 @@
   "23_line_pitch"
  ],
  "name": "382_architecture_diagram",
+ "page_at": "2026-12-19T14:48Z",
+ "page_engine": "76ea28c21e01ef34",
+ "page_sha": "f4ecc49272a8adf3df834aff337c3ac96505fad6dc894624ea38c99d2c1e9b87",
+ "pages": 1,
  "passed": 39,
  "rc": 1,
  "restamp_at": "2026-12-19T02:17Z",
  "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
  "restamped_from": "4c4ab5349244b4f2",
  "status": "ok",
- "total": 42
+ "total": 42,
+ "want": 1
 }

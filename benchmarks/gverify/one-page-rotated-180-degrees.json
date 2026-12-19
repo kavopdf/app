@@ -1,46 +1,13 @@
 {
- "name": "one-page-rotated-180-degrees",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-19T13:10:53",
- "passed": 42,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "63_table_rows"
- ],
+ "checks": "410325-1797684323",
  "displacement": {
-  "med_dy": 5.5,
-  "worst_dy": 90.1,
-  "med_dx": -0.5,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 122,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 61,
-    "n_out": 58,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 86.57,
-    "worst_over_tolerance": 36.5
-   },
-   {
-    "page": 2,
-    "runs": 61,
-    "n_out": 54,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 90.13,
-    "worst_over_tolerance": 34.8
-   }
-  ],
+  "med_dx": -0.5,
+  "med_dy": 5.5,
   "n_out": 112,
   "out_runs": [
    {
@@ -283,9 +250,47 @@
     "size": 7.4,
     "text": "OK"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 58,
+    "page": 1,
+    "runs": 61,
+    "worst_over_tolerance": 36.5,
+    "worst_pt": 86.57
+   },
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 54,
+    "page": 2,
+    "runs": 61,
+    "worst_over_tolerance": 34.8,
+    "worst_pt": 90.13
+   }
+  ],
+  "runs_matched": 122,
+  "worst_dy": 90.1
  },
  "docxml": "ca2f5240fcc207877764fcbebaacf508b20763fd0e51aff53aaa88933bbca41b",
  "engine": "76ea28c21e01ef34",
- "checks": "410325-1797684323"
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "63_table_rows"
+ ],
+ "name": "one-page-rotated-180-degrees",
+ "page_at": "2026-12-19T14:45Z",
+ "page_from": "cc26032089ec6e51",
+ "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 2 of 2 is true of this engine",
+ "pages": 2,
+ "passed": 42,
+ "rc": 1,
+ "status": "ok",
+ "total": 47,
+ "want": 2
 }
