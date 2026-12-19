@@ -212,7 +212,7 @@ def _apply_skip(items):
         _refusals = len(_page_count_refused()) + len(_lo_page_count_refused())
     except Exception:
         _refusals = 0
-    _keep, _gone = [], 0
+    _keep, _gone, _spent = [], 0, 0
     for _i in items:
         _id = "%s:%s" % (_i.get("kind"), _i.get("who"))
         if _id in _sk:
@@ -221,6 +221,25 @@ def _apply_skip(items):
                 continue
             _gone += 1
             continue
+        # A ROW WHOSE ATTEMPTS ARE SPENT IS NOT WORK, AND IT WAS BEING HANDED OUT AS ROW 1.
+        #
+        # Measured 19 Dec 2026: nine `regression` rows sat at exactly 5 of 5 attempts with their
+        # state still `open`, so this queue listed `regression:eq-display-02` (5 of 5) as row 1 and
+        # a run that took it would have made a sixth attempt on a budget the order had already
+        # spent - the row's own line says "attempts: 5 of 5" while the list says "take this next".
+        # attempt.py marks a row skipped at the moment it records the attempt that reaches the
+        # limit, but a row whose last attempt was recorded before that block existed never got the
+        # mark and nothing ever re-read it. The limit is skip.py's own `limit_for`, so this test
+        # cannot disagree with attempt.py's, and a page-count row stays open under the same
+        # mandatory rule attempt.py applies: a refusal outranks the budget.
+        _lim = _limit_for(_i)
+        if _lim:
+            _n_tried = (_skip_state().get(_id) or {}).get("attempts") or 0
+            if (_n_tried >= _lim and not _refusals
+                    and str(_i.get("kind")) not in ("page-count", "page-count-lo")):
+                _gone += 1
+                _spent += 1
+                continue
         # THE CHECKS THIS ROW FAILS, READ FROM ITS OWN `what`. A regression row carries them as
         # "Google on this engine 43/47, failing 04_chars_missing, 18_displacement, ...".
         _checks = []
@@ -249,7 +268,7 @@ def _apply_skip(items):
             _keep.append(_i)
             continue
         _keep.append(_i)
-    return _keep, _gone
+    return _keep, _gone, _spent
 # A PROVEN FIX THAT WAS NEVER LANDED IS OUTSTANDING WORK, AND NOTHING COUNTED IT.
 #
 # Measured 04 Dec: FINDINGS/18-PITCH-DRIFT-BOUNDED-AND-ONE-DOCUMENT-MEASURED-CLEAN-04DEC-fixer.md
@@ -1613,7 +1632,7 @@ def main(argv):
         # left in here would hold the gate shut exactly like an unskipped one. Measured 05 Dec: the
         # text path dropped a skipped row (96 -> 95) and this path still printed 111 items with the
         # skipped document in it.
-        _jitems, _n_skip = _apply_skip(items)
+        _jitems, _n_skip = _apply_skip(items)[:2]
         _jitems = _gate_first(_jitems)
         # THE MACHINE READER GETS THE SAME ORDER AS THE HUMAN ONE - gate rows first.
         #
@@ -1665,7 +1684,7 @@ def main(argv):
         return 1
 
     # A SKIPPED ROW IS NOT WORK. Applied here so every path below sees the same list.
-    items, _n_skipped = _apply_skip(items)
+    items, _n_skipped, _n_spent = _apply_skip(items)
     items = _gate_first(items)
     
     # THE ROW THE RUN IS TOLD TO TAKE MUST BE A ROW IT MAY ATTEMPT.
@@ -1785,6 +1804,12 @@ def main(argv):
         print("  %d row(s) SKIPPED by the skip rule and not counted above. They stay in"
               % _n_skipped)
         print("  ATTEMPTS.json and are revisited in the last stage of the last cycle.")
+        if _n_spent:
+            # NAMED, NOT SILENTLY DROPPED. A row whose attempts are spent is not work, but a row
+            # that vanishes from the count is a row nobody re-opens - so it is counted, said out
+            # loud with the reason, and re-opened with skip.py --reset when a new angle exists.
+            print("  of those, %d had spent their attempt budget (attempts at the skip.py limit)"
+                  " and were being handed out as row 1 anyway" % _n_spent)
     if _RUNG_UNAVAILABLE:
         # NEVER LET THE COUNT LOOK COMPLETE WHEN PART OF IT COULD NOT BE CLASSIFIED.
         print("")
