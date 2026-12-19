@@ -2111,3 +2111,4 @@
 {"t": 1797711485.818481, "ist": "01:48:05", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (6 in this pass)"}
 {"t": 1797711495.413731, "ist": "01:48:15", "ev": "beat", "d": "p2w.py: scoring journal-2col-with-footnotes (8 in this pass)"}
 {"t": 1797711505.0203478, "ist": "01:48:25", "ev": "beat", "d": "p2w.py: scoring magazine-2col-pullquote-span (10 in this pass)"}
+{"t": 1797711514.6415365, "ist": "01:48:34", "ev": "beat", "d": "p2w.py: scoring marksheet-university-consoli (12 in this pass)"}
