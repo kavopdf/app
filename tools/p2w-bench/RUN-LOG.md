@@ -1,4 +1,3 @@
-| 16 Dec 21:24 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
 | 16 Dec 21:32 | fixer | slot FORCED released - no reason given |
 | 16 Dec 22:43 | fixer | slot FORCED released - two measured attempts recorded in ATTEMPTS.json 22:30, RUN.json window belongs to the 20:57-21:32 run after a concurrent claim rewrote ROUND.json - see BLOCKERS.md 16 Dec |
 | 16 Dec 21:55 | fixer | slot claimed - fixer running |

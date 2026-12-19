@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 18:18 → running IST · 1h 07m**
+**19 Dec 2026 · slot 18:18 → 19:26 IST · 1h 08m**
 
 ## Which stage, and the two numbers that decide it
 
@@ -78,32 +78,6 @@ kept there, because the wrong number was plausible enough to be believed twice -
 harness produced a second wrong number on row 1 before it was caught.
 
 
-> **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
-
-## Clean count
-
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **49** documents - one class fix finishes each outright |
-| 2 checks from clean | 45 documents |
-| 3 or more | 137 documents |
-
-
-
-> **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
-
-## Clean count
-
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **49** documents - one class fix finishes each outright |
-| 2 checks from clean | 45 documents |
-| 3 or more | 137 documents |
-
 
 
 > **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
@@ -128,7 +102,7 @@ harness produced a second wrong number on row 1 before it was caught.
 | | |
 |:--|:--|
 | **Self-check** | **7 disagreement(s)** - .txt age: measured 10.2 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **5** — 5 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **5** — 4 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -193,12 +167,12 @@ harness produced a second wrong number on row 1 before it was caught.
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 1h 07m |
+| Slot window | 18:18 → 19:26 · 1h 08m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 69 |
 | Longest silence | **32.6 min** — from 18:49:58, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **61 min of 67 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **61 min of 68 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -207,7 +181,7 @@ harness produced a second wrong number on row 1 before it was caught.
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
 | record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 

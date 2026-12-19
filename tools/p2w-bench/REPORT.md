@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 18:18 → running IST · 1h 07m**
+**19 Dec 2026 · slot 18:18 → 19:26 IST · 1h 08m**
 
 > **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -92,12 +92,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 1h 07m |
+| Slot window | 18:18 → 19:26 · 1h 08m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 69 |
 | Longest silence | **32.6 min** — from 18:49:58, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **61 min of 67 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **61 min of 68 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,7 +106,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
 | record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 
