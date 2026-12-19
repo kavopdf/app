@@ -22,10 +22,10 @@
     ],
     "agents_for_claim": 1797677394.1450448
   },
-  "fixer_doing": "corpus-slice: 130 of 200 converted",
-  "fixer_doing_since": 1797682029.3683271,
+  "fixer_doing": "corpus-slice: 10 of 46 converted",
+  "fixer_doing_since": 1797682175.888742,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797682029.3683276,
+  "fixer_last_beat": 1797682175.8887422,
   "fixer_started": 1797677394.1450448,
   "history": [
     {
