@@ -31043,3 +31043,4 @@
 {"t": 1797670093.5334904, "ist": "14:18:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797670100.9449193, "ist": "14:18:20", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797670101.0021873, "ist": "14:18:21", "ev": "beat", "d": "relay: took the slot from a dead :50 run (43+ min without a beat); verifying the instrument before taking pending row 1"}
+{"t": 1797670344.3146758, "ist": "14:22:24", "ev": "beat", "d": "instrument fix landed (unbuilt pod no longer reads as a stale store); starting pending row 1, regression:350_question_paper"}

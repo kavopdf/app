@@ -1,4 +1,3 @@
-| 16 Dec 16:19 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted |
 | 16 Dec 16:20 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted |
 | 16 Dec 16:23 | fixer | slot FORCED released - slot end: report committed and validated (lastmessage.py EXIT 0); two arms built and measured in Google, both refuted; no engine patch in hand to land |
 | 16 Dec 16:25 | classifier | slot claimed - classifier running |
