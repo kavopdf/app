@@ -8,7 +8,7 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     clean, every check       13
     failing at least one     228
     not scored (page count)  3
-    engine                   4c4ab5349244b4f2
+    engine                   76ea28c21e01ef34
 
 ## Distance to clean
 
