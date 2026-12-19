@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-19 14:18
+# Fixer report - 2026-12-19 15:00
 
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 14:18 → 14:51 IST · 33 min**
+**19 Dec 2026 · slot 15:00 → running IST · 31 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (24 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 6.3 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -35,19 +35,24 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:33_sans_nondefault_body` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:29 | **reverted** | 0/None | ARM: a sub-box pitch (w:line=17/168 auto, 35 of 70 paragraphs) re-emitted as lineRule=exact so the reader honours the drawn offset. LibreOffice 1 sheet -> 2, the [08] pitch 24.7 -> 40.6 pt against the |
-| 14:33 | **reverted** | 0/42 | ARM: the ablation the lead asked for, measured on BOTH gates. -Dp2w.keepauto=0 (no per-page auto construct) on this document, shipped bytes via postpass, LibreOffice and a real Drive render: LibreOffi |
-| 14:47 | **reverted** | 0/None | ARM: a fragment that ENDS before the next one starts, on the same baseline, is a prefix of that row, not a column - sameRow's blanket left-hand rejection widened to allow it (PdfToWord:5733). The spli |
-| 14:50 | **lead** | 0/42 | MEASURED, both gates, on the shipped bytes. LibreOffice matches the source almost exactly (35 lines both, first baseline 49.9 against 50.9, last 797.3 against 798.5, 1 sheet) - so the LibreOffice leg |
+| 15:28 | **reverted** | None/None | A1 floor-trigger: rewrite decision on 0.069em floor, table shave keeps 1.18em; built+converted, 132 of 244 docx changed; scored 30 of them both legs: 13 better 6 worse (302_radiology 0.00->2.89, 303 0 |
+| 15:28 | **reverted** | None/None | A2 gate-on-rewrite: ask floor only on pages whose 1.18em charge exceeds the page's own written height (probed all 244 with -Dp2w.debugBudget=1, 606 pages: exactly 4 pages, eq-fraction-03 12551/13277, |
+| 15:28 | **reverted** | None/None | A3 clamp-at-page-end: the gated floor value replaces googleExtraTwSeen for EVERY page-end arm. 4 docx changed. FAILED: newsletter-3col-header-footer 6.31->90.37 (median 2.88->33.60, max 75.4->160.3) - |
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+>
+>
 > Nothing moved because every repair this run could measure was refuted by measurement, and the two
 > documents it measured are already at their last attempt.
 >
@@ -70,9 +75,6 @@
 > which had been telling a run something untrue about its own store - an unbuilt pod reading as a stale
 > corpus, a queue handing out rows whose attempts were spent, and a second copy of the currency rule
 > that was still byte-blind after the first copy was fixed.
-
-### The run before this one said
-
 >
 >
 >
@@ -80,14 +82,16 @@
 >
 >
 >
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** |
+| Measured | **2026-12-19 09:16** - 6.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -96,21 +100,18 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `7E57YY1MBK8ZESBAWDVYQD87C4` |  | - | - | not recorded |
-| `2SGYRX3E2J8MQAYTXNA16FMAC7` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:18 → 14:51 · 33 min |
+| Slot window | 15:00 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 104 |
-| Longest silence | **4.9 min** — from 14:38:12, after `fixer claimed the slot` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **24 min of 33 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 18 |
+| Longest silence | **14.8 min** — from 15:13:17, after `variant built: rewrite trigger on floor charge; 132 of 244 docx change` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **28 min of 29 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,17 +119,15 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#######` |
-| build - compiling the engine | **4 min** | `###` |
-| fix - diagnose and change the engine | **8 min** | `######` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **6 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| fix - diagnose and change the engine | **14 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#######` |
+| other - not attributed to a tool | **2 min** | `##` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 19 min, last heartbeat`
-- `relay: took the slot from a dead :50 run (43+ min without a beat); verifying the instrument before taking pend`
-- `instrument fix landed (unbuilt pod no longer reads as a stale store); starting pending row 1, regression:350_q`
+- `fixer: dead claim cleared by a new claim - ran 33 min, last heartbeat`
+- `row 1 eq-fraction-03: root cause found (e3d0ac784 1.18em charge), building the two-charge variant`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
