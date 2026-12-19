@@ -31093,3 +31093,4 @@
 {"t": 1797671274.8942757, "ist": "14:37:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797671280.9896436, "ist": "14:38:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797671292.6330037, "ist": "14:38:12", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797671589.41019, "ist": "14:43:09", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
