@@ -370,3 +370,22 @@ is not one the tool printed - re-run the generator, do not edit the numbers.
 **Never write the report by hand, and never paste this prompt into it.** The verifier refuses a message
 that contains its own instructions; that is what turned the 20 Nov gverify report into two pages of dark
 slab with the real report starting at the bottom of page three.
+
+## A RUN THAT STANDS DOWN STILL WRITES ITS REPORT
+
+Before you stop for ANY reason - wrong phase, slot already held, gate self-test failed, table
+superseded, previous run still active - write `tools/p2w-bench/LAST-MESSAGE-baseline.md` with one
+line: the IST time, the reason, and the phase you saw. Then `git add` that one file, commit, push.
+
+**Why this is a rule and not a nicety.** Measured 19 Dec: this cron ran every hour and its report
+was 56 hours old, because `not my turn - phase is <PHASE>` stopped the run BEFORE the report was
+written. `allreports.py` - the tool the fixer uses to read every cron's latest word - skips any
+report past 48 hours as stale and NAMES it. So a cron that was working correctly and standing down
+looked identical to a cron that had died, and the fixer was told to treat a 48-hour-old report as a
+stopped cron.
+
+The one line costs seconds. Without it the difference between "nothing to do" and "not running" is
+invisible, and the fixer spends its slot on the wrong question.
+
+    echo "## $(TZ=Asia/Kolkata date '+%d %b %H:%M IST') - stood down: phase is $(python3 tools/p2w-bench/round.py --phase 2>/dev/null | tail -1). Nothing classified this run." >> tools/p2w-bench/LAST-MESSAGE-baseline.md
+    git add tools/p2w-bench/LAST-MESSAGE-baseline.md && git commit -m "report: baseline stood down, phase is not baseline" && git push
