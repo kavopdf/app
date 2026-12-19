@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 06:58 → running IST · 37 min**
+**19 Dec 2026 · slot 06:58 → 07:36 IST · 38 min**
 
 **Stage A.** `gverify.py --report` at the end of this run:
 
@@ -52,7 +52,7 @@ implementation against the full-corpus score inside its own measurements.
 Every Google number is Google's own export of bytes built in this sandbox — platform `upload` →
 convert to a Google Doc → export PDF → PyMuPDF page count, one Drive document per arm, each deleted by
 the tool's own `finally`. Every LibreOffice number is this pod's `soffice` on the same bytes.
-**15 Google renders of 15 distinct arms.**
+**18 Google renders of 18 distinct arms.**
 
 | arm | 041122 | Fillable twin | LibreOffice |
 |:--|--:|--:|--:|
@@ -90,8 +90,8 @@ is not the construct any of them touches.
 
 | | |
 |:--|:--|
-| Attempts recorded on `00_page_count` | 1 (attempt **202**, outcome `reverted`, 0 of 244 moved) |
-| Google renders taken | 15, over 15 distinct arms |
+| Attempts recorded on `00_page_count` | 2 by this run (attempts **202** and **203**, both `reverted`, 0 of 244 moved) — 4 in the slot with the `:10` relay's two lead attempts |
+| Google renders taken | 18, over 18 distinct arms |
 | LibreOffice renders taken | 9 |
 | Rows closed | 0 |
 | Refusals cleared | 0 |
@@ -112,7 +112,7 @@ is not the construct any of them touches.
 
 ## Run
 
-Claimed 06:58 IST, released about 32 minutes later. No minute count and no deadline; the run ended
+Claimed 06:58 IST, released 37 minutes later. No minute count and no deadline; the run ended
 where the measurements did.
 
 ## ADDENDUM — the blank sheet is a displaced anchor carrier, and moving it is not the fix
@@ -159,7 +159,7 @@ paragraph.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 16.2 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 16.3 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
@@ -188,12 +188,14 @@ paragraph.
 ### The run before this one said
 
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 16.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 16.3 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -211,12 +213,12 @@ paragraph.
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 37 min |
+| Slot window | 06:58 → 07:36 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
+| Tool beats | 66 |
 | Longest silence | **18.1 min** — from 07:04:33, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 37 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **32 min of 38 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -224,7 +226,7 @@ paragraph.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **2 min** | `##` |
 | fix - diagnose and change the engine | **24 min** | `##################` |
 ## Best results this round
