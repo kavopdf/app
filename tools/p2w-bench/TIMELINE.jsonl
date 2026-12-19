@@ -31569,3 +31569,4 @@
 {"t": 1797682237.314546, "ist": "17:40:37", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (2 in this pass)"}
 {"t": 1797682352.9448972, "ist": "17:42:32", "ev": "beat", "d": "score-slice: scoring, 121 s in"}
 {"t": 1797682415.9527035, "ist": "17:43:35", "ev": "beat", "d": "corpus-slice: 10 of 161 converted"}
+{"t": 1797682426.0618358, "ist": "17:43:46", "ev": "beat", "d": "corpus-slice: 20 of 161 converted"}
