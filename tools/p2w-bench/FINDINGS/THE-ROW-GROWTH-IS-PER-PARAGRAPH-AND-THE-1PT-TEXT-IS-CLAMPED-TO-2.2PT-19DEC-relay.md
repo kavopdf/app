@@ -147,3 +147,23 @@ That is the mechanism behind everything above, and it is structural rather than 
 `62_table_columns` (source 23, render 14) and `66_table_cell_width` (source 9, render 3) are the two
 checks that name it, and they are already in the 42. It is a bigger arm than a shave and it is the
 only one left that changes what Google lays rather than what it is asked to lay.
+
+### 7b. The docx side of the same measurement, so the next run starts at the grid
+
+`word/document.xml` of the same build, the table that carries the Annexure (`tbl19`):
+
+    <w:tblGrid>  6 columns, widths in pt   18.0  16.0  327.0  68.0  61.0  60.0   = 550 pt
+    rows         33, cells per row        5, 5, 6, 6, 6, 6 ...
+
+    the page's own rules on source page 7   40.9 | 216.6 | 222.1 | 318.7 | 415.5
+      -> 4 columns of 175.7, 5.5, 96.6, 96.8 pt, band 375 pt wide, right edge x=415.5
+
+The source's second column is a **5.5 pt sliver**; the writer's third column is **327 pt**. The
+writer's grid is 550 pt wide against the page's 375 pt, its right edge lands at 572.5 instead of
+415.5, and the row's text is laid in a column 3.4× wider than the one the page put it in — which is
+why the row is measured as content-driven and why every shave and every size lands on nothing.
+
+This is the arm: **the column widths of a ruled form table.** The evidence is in two places already
+in the 42 checks (`62_table_columns` source 23 / render 14, `66_table_cell_width` source 9 / render 3)
+and now in the grid itself. It is bigger than a shave and it is the only remaining thing that changes
+what Google lays rather than what it is asked to lay.
