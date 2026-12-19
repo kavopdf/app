@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:59 → running IST · 28 min**
+**19 Dec 2026 · slot 09:59 → running IST · 29 min**
 
 
 ## Clean count
@@ -18,14 +18,14 @@
 
 ## Progress
 
-| Check-instances passing | **9693** of 10498 (92.3%) on 241 documents |
-| Check-instances still failing | **805** |
+| Check-instances passing | **9680** of 10498 (92.2%) on 241 documents |
+| Check-instances still failing | **818** |
 | Kept attempts vs documents clean | **14** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 9 row(s) that are not this tree's document vs 235 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 227 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (281 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -76,24 +76,6 @@
 >
 > The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
 
-### The run before this one said
-
->
->
->
->
->
->
->
->
->
->
->
->
->
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -113,7 +95,7 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 28 min |
+| Slot window | 09:59 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 16 |
 | Longest silence | **9.2 min** — from 10:11:33, after `stage A: table-row fit prototype measured 041122 Google 11->10, LO 9 u` |
