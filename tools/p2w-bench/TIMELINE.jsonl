@@ -31507,3 +31507,4 @@
 {"t": 1797680804.3988461, "ist": "17:16:44", "ev": "beat", "d": "arm refuted (newsletter +83); measuring how stale RANKING.csv is"}
 {"t": 1797680810.7303538, "ist": "17:16:50", "ev": "beat", "d": "score-slice: slice 1 starting, 4 to go"}
 {"t": 1797680823.399306, "ist": "17:17:03", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (2 in this pass)"}
+{"t": 1797680830.485784, "ist": "17:17:10", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (4 in this pass)"}
