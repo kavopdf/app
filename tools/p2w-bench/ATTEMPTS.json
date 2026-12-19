@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 202,
+  "attempts": 203,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 21:36",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "BLANK SHEET IS A 1.9 pt OVERFLOW OF PAGE 9, NOT A FREED PAGE. Arm: the break-run charge (inert alone, attempt 184) PLUS sz=2 on all 2653 anchor runs - the reverted 7b38fcc0f construct rebuilt as a pos",
-    "total": 244
-   },
    {
     "at": "2026-12-18 21:51",
     "changed": {
@@ -214,6 +202,18 @@
     "outcome": "reverted",
     "reason": "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice nu",
     "total": 244
+   },
+   {
+    "at": "2026-12-19 07:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number ",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -379,12 +379,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136.",
+  "reason": "DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number but 26 rasterised images at their original page-7 coordinates, and all 26 anchors sit in ONE body-level paragraph, seg7[2], the second paragraph AFTER the Annexure table. Segment 7 is tbl(24 rows)+spacer(80)+carrier(1) = 17091 tw against an 841.9 pt (16838 tw) box, so the carrier's 1-twip exact line box starts 252 tw (12.6 pt) below the foot of the sheet; Google starts a new sheet for it and its page-relative anchors draw there. Segment 7 is the only segment whose page-relative carrier is not first. ARM MEASURED: 19DEC-carrierfront.py moves every body-level page-relative carrier to the front of its segment - Google 041122 12 (was 12), Fillable_filled 12 (was 12), Prakashan 12 (was 11, COSTS A PAGE), LibreOffice 9/9/10 unchanged. So the carrier shows the overflow, it does not cause it: the table in front of it is 17010 tw (850.5 pt) against an 841.9 pt box, 8.6 pt too tall by itself. The remaining work on this row is 8.6 pt of CELL-side height (w:before + w:line) on a 24-row table, because hRule=atLeast lays max(declaration, content).",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -541,7 +542,8 @@
    "PAGE-FIT ARMS, all docx-level, all measured through Google (probe-docx.sh). Baseline reproduced: 041122 12 pages vs source 9. (1) MARGIN-DROP alone (the 37 duplicated 1 pt right-margin paragraphs, 7 cells): Google 12 -> 12, but the Annexure table's spill page disappeared (p8 carried a 42 pt table fragment before, nothing after) - the duplicate is real, not decisive. (2) ROW-DIFFUSE alone (every w:trHeight declared on Google's 15-tw lattice with the rounding error diffused down the table, cell boxes shortened by the same delta): Google 12 -> 11, LibreOffice 9 -> 9. (3) MARGIN-DROP + DIFFUSE: 11. (4) + the Annexure table (24 rows) shaved 63 pt over its slack rows: 10. (5) + the Instruction table (33 rows) shaved 25 pt: GOOGLE 9 - the source's own count, LibreOffice 9 unchanged. The recipe reaches the goal at docx level; no engine change landed (see FINDINGS/19DEC-041122-REACHES-NINE-PAGES-...).",
    "ENGINE IMPLEMENTATION of the page fit (fitPageTables post-pass: split the body at page breaks, sum laidTw over tables and before+line over paragraphs against a 16398 tw budget, shave the slack rows). Built, converted, fired: it shaved 225 tw on the segments it could reach and left the document at 11 pages in Google. Refuted on two measured points: its paragraph model makes two text pages 939 pt and 926 pt tall against an 820 pt sheet (so it asks for 2392 tw that do not exist), and its shave never reaches the 24-row Annexure or the 33-row Instruction table because those segments look like they fit. Reverted from the tree; kept as PATCHES/19DEC-page-fit-WIP-does-not-reach-the-goal.patch. What it proved wrong: a table-level budget is not enough - the model has to be corrected from the 820 pt measurement before the fit can fire on the tables that carry the overflow.",
    "TWIN REPRODUCTION of the docx recipe, run automatically (19DEC-pagefit.py) on Account_Opening_Form_Fillable_filled: margin drop 37 paras, 93 rows diffused, 2651 tw shaved over the segments whose tables had slack. GOOGLE 12 -> 10 (LibreOffice 9 -> 9). It stops one page short of the source's 9 because two of that document's segments are counted over budget by the paragraph model while their tables carry no slack, so the fit refuses to shave them - the model, not the construct, is what is short. Not landed.",
-   "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136."
+   "SEVEN ARMS, THREE REFUTATIONS, NO LANDING. Every Google number below is Google's own export of locally built bytes through gpage-local.py (upload -> convert -> export -> PyMuPDF); every LibreOffice number is this pod's soffice on the same bytes. 041122-Account_Opening_Form, source 9: HEAD 12/LO9 (control reproduces the store) | margin-drop + page-fit 11/LO9 | margin-drop + row-diffusion + page-fit 10/LO9 | break-run rPr 11/LO9 | rPr + marg+diffuse+fit 10/LO9 | rPr + marg+diffuse+fit + pageBreakBefore 10/LO9 | marg+diffuse+fit at budget 16278 (6pt safety) 10/LO9 | full pageBreakBefore fold including the table case 10/LO9. REFUTED: (1) the blank surplus sheet is NOT the break paragraph - folding every break into pageBreakBefore leaves p8 blank and moves the Instruction segment to p9, 10 pages either way; (2) a 6pt safety margin buys nothing - 33.5pt of extra row-declaration shave moved page 7 by 3.7pt because hRule=atLeast lays max(declaration,content) and on those rows the content wins, so the lever is the cell before/line and not the row declaration; (3) the break-run rPr charge is real (12->11) but it is the construct 7b38fcc0f was reverted for - it touches 224 runs because every anchor-carrier paragraph has the same shape, blast radius 234 of 244. TOOL DEFECT FOUND: page-fit's budget is one number for the whole document, and 2 of the 4 documents it fires on (59_landscape_mixed_portrait, landscape-page-inside-portrait-document) are mixed-orientation sections and are not refusals - so margin-drop+page-fit as the previous run recommended landing is NOT landable until the budget is per-section. NEW POSITIVE: page-fit without diffusion buys the same single page diffusion buys (11) while firing on 4 documents against diffusion's 136.",
+   "DISPLACED ANCHOR CARRIER: MEASURED, THEN REFUTED AS A FIX. Two sub-agents, one given only Google's export PDF and one only the corpus .docx, agreed: Google's page 8 carries no text and no page number but 26 rasterised images at their original page-7 coordinates, and all 26 anchors sit in ONE body-level paragraph, seg7[2], the second paragraph AFTER the Annexure table. Segment 7 is tbl(24 rows)+spacer(80)+carrier(1) = 17091 tw against an 841.9 pt (16838 tw) box, so the carrier's 1-twip exact line box starts 252 tw (12.6 pt) below the foot of the sheet; Google starts a new sheet for it and its page-relative anchors draw there. Segment 7 is the only segment whose page-relative carrier is not first. ARM MEASURED: 19DEC-carrierfront.py moves every body-level page-relative carrier to the front of its segment - Google 041122 12 (was 12), Fillable_filled 12 (was 12), Prakashan 12 (was 11, COSTS A PAGE), LibreOffice 9/9/10 unchanged. So the carrier shows the overflow, it does not cause it: the table in front of it is 17010 tw (850.5 pt) against an 841.9 pt box, 8.6 pt too tall by itself. The remaining work on this row is 8.6 pt of CELL-side height (w:before + w:line) on a 24-row table, because hRule=atLeast lays max(declaration, content)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
