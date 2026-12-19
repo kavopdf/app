@@ -7186,3 +7186,59 @@ have cut a live claim and was not run.
 **What would overturn this entry.** A full day in which Google measured, .docx open and the refusal count
 are all unchanged with the fixer still landing attempts; then the class in hand is not winnable with what
 the engine can emit and `classpick.py --exhaust` becomes the right call.
+
+## 2026-12-19 21:10 IST watchdog — nothing stopped, .txt flat at 11 with 7 attempts, stage.py and round.py disagree
+
+**No stage is stopped.** `health.py --stalled` printed "nothing is stopped" and exited 0. measure-google
+done at 244 of 244 (0.6 h); matrix done at 244 of 244, 233 of those carrying the engine in the tree
+(0.6 h); classify moving (1.7 h); fix moving with 7 attempt(s) in 3 h (0.7 h); txt moving at 233 clean
+and 11 failing (11.9 h). Nothing was paused, released, reopened, recreated or parked by this run.
+
+**The trend row did not need appending, and .txt did not move.** `progress.py` reported today's row
+already present and printed 2026-12-18 -> 2026-12-19: .docx open 157 -> 161 (+4), .txt failing 11 -> 11
+**no change**, Google measured 241 -> 244 (+3), Google clean 13 -> 13 no change. No past row was edited.
+The fixer's attempt count for the same window is **7 attempt(s) in 3 h** - so seven attempts landed and
+the .txt failure count did not move by one. .txt has read 11 on every committed row from 2026-12-08
+through today. That is the signal this entry exists to record: the fixer is not idle, it is ineffective
+on this class, and no number has said so because the stage still reads `moving` on file age.
+
+**stage.py and round.py disagree about which stage owns the work.** `stage.py` prints `classify` and
+"classify 231 failing documents - the table is older than the results"; `round.py` prints round 1 of 3,
+phase `fix`, 243 of 244 scored, 146 open classes. The cause is visible in the history: the live table
+benchmarks/DEFECT-CLASSES-GOOGLE.md was committed 13:57 UTC ("regenerated against the 244 results now on
+disk - 39 rows, 231 failing, 13 clean"), and gverify committed again at 15:00 UTC ("244 of 244 measured
+through Google, both halves on the tree engine"). stage.py compares those two commit times, so any
+re-measurement of the same 244 documents makes a table that already covers all 244 read as stale.
+
+**Decision: no action, and here is why.** A classifier run claimed the slot at 15:34 UTC, examined this
+exact question, stood down at 15:35:59 UTC with "phase is fix, Google capability table current", and
+released the slot at 15:36:15 UTC. That is the same conclusion reached independently by the tool that
+owns classification, three minutes before this pass read the tree. Re-running classify over an unchanged
+244-document set would burn a slot to move a commit timestamp. What would overturn this: the corpus
+count moving off 244 while the table still says 244 - then stage.py is right, the table no longer covers
+every document, and classify must run before the fixer's next slot is trusted.
+
+**No slot was held by a dead run.** ROUND.json shows the fixer claimed at 15:23:12 UTC by commit
+7c6a48cee, sixteen minutes before this pass read it, against a stale limit of 45 minutes. The previous
+fixer run released cleanly at 14:57:29 UTC. `--release-fixer --force` would have cut a live claim and was
+not run. `--reopen` was not run: it only applies when the phase is `done`, and the phase is `fix`.
+
+**No cron tool — a missing tool, not a decision.** `cron` is not in this run's tool list and `tool_search`
+for cron list/pause/resume returns no cron operation. This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at only
+
+No cron was touched, so the id table in HEALTH-BRIEF.md is still correct and nothing was left paused. The
+evidence that the pair is alive comes from the tree instead: a fixer claimed at 15:23, a classifier
+claimed at 15:34 and released at 15:36, and fixer commits landed at 14:49, 14:53, 14:57 and 15:00 UTC.
+
+**STEP 5 not invoked.** .txt failing has not moved in eleven days, which is older than 24 hours, but the
+overturn condition the 18:05 entry set for parking the class is not met: it required a full day in which
+Google measured, .docx open and the refusal count were all unchanged with the fixer still landing
+attempts, and today Google measured moved +3 and .docx open moved +4. `classpick.py --exhaust` was not
+run. What would overturn this: the same reading on a day when Google measured is flat and .docx open is
+flat while the fixer still lands attempts.
