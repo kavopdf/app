@@ -2002,3 +2002,4 @@
 {"t": 1797709505.4082162, "ist": "01:15:05", "ev": "beat", "d": "18_displacement: topMargin probe moved 362 from n_out 254 to 4; now pinning the spacer charge"}
 {"t": 1797709716.2816987, "ist": "01:18:36", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797709736.559896, "ist": "01:18:56", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797709746.6811144, "ist": "01:19:06", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
