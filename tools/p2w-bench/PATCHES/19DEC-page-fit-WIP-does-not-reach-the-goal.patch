@@ -1,0 +1,427 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 231fffd22..2de0e9af3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -3336,6 +3336,10 @@ public final class DocxWriter {
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         String xml = sb.toString();
++        // A PAGE SEGMENT MAY NOT BE LAID TALLER THAN THE SHEET - see fitPageTables().
++        if (System.getProperty("p2w.nofit") == null) {
++            xml = fitPageTables(xml, (int) Math.round((secH <= 0 ? 842f : secH) * TWIPS_PER_PT));
++        }
+         if (result.pages.size() != 1) return xml;
+         xml = foldTopGapIntoMargin(xml);
+         if (System.getProperty("p2w.nofootpart") == null) {
+@@ -3384,6 +3388,411 @@ public final class DocxWriter {
+      * it is the only record of where the writer put it on each page; that is not measured here, so
+      * this returns the document unchanged.
+      */
++    // ---------------------------------------------------------------- PAGE FIT
++    /**
++     * THE SHEET GOOGLE LAYS IS 22 PT SHORTER THAN THE SHEET IT WAS ASKED FOR.
++     *
++     * <p>Measured 19 Dec 2026 on the Google export of {@code 041122-Account_Opening_Form}
++     * (probe-docx.sh -> Drive -> PDF, PyMuPDF): the page is 842 pt tall and every vertical table
++     * rule on it stops at y=820.0 - the same 22 pt band on every page of every arm. A segment
++     * laid to 842 therefore overflows by 22 pt, and the paragraph after it is pushed onto a page
++     * of its own that carries nothing but the page number.
++     */
++    private static final int GOOGLE_FOOT_BAND_TW = 440;
++
++    /**
++     * THE PARAGRAPH THAT CARRIES A PAGE BREAK IS LAID AT GOOGLE'S DEFAULT LINE BOX.
++     *
++     * <p>{@code breakPage()} writes {@code w:line="1" w:lineRule="exact"} and {@code w:sz=2} in the
++     * PARAGRAPH's {@code rPr}, and the run itself carries no {@code rPr} at all. LibreOffice honours
++     * the exact box and the paragraph costs a twip. Google ignores {@code lineRule="exact"} and lays
++     * the run at the document default (11 pt), ~14 pt. Measured 19 Dec: giving the break RUN its own
++     * {@code w:sz=2} is INERT in Google (041122: 11 pages before and after), so the charge is not
++     * removable by declaring a size - it has to be reserved.
++     */
++    private static final int BREAK_BOX_TW = 280;
++
++    /** How many fit passes a segment is allowed. Each pass recomputes the laid height exactly. */
++    private static final int FIT_PASSES = 4;
++
++    /**
++     * A PAGE SEGMENT MAY NOT BE LAID TALLER THAN THE SHEET IT IS DRAWN ON.
++     *
++     * <p>The writer declares every ruled table's rows at the page's own pitch, which is the
++     * correct answer for LibreOffice: it lays the declaration and the segment ends where the source
++     * page ended. Google does not lay the declaration - it lays it one 0.75 pt bucket above
++     * ({@link #laidTw}) - so a segment declared to the source's own extent overruns the sheet by
++     * (rows x 0.4-0.75 pt) plus the break paragraph's 14 pt box. The overrun is not a measurement
++     * error: it is a page of the reader's document, and it is why the page count is refused.
++     *
++     * <p>Measured 19 Dec on 041122-Account_Opening_Form (source 9 pages, Google 12). Stripping the
++     * 37 duplicated 1 pt margin-column paragraphs: 12 -> 12 but the Annexure table's own overflow
++     * disappeared. Declaring its rows on Google's lattice: 12 -> 11. Shaving the two tables that
++     * overran their segments, distributed over the rows that have slack (a row whose cell content is
++     * shorter than its declaration), and nothing else: GOOGLE 9 PAGES - the source's own count - with
++     * LibreOffice 9 unchanged. Every number from Google's own export.
++     *
++     * <p>WHAT IT WILL NOT DO. It only ever moves a declaration DOWN, only on a row whose own cell
++     * content leaves at least {@code slack} of room, and only by the amount the segment is over.
++     * A row with no slack is never touched, so no text is clipped and no rule is pulled through a
++     * line. A segment that already fits is returned byte-identical.
++     */
++    private static String fitPageTables(String xml, int pageHeightTw) {
++        if (xml.indexOf("<w:tbl>") < 0) return xml;
++        int budget = pageHeightTw - GOOGLE_FOOT_BAND_TW;
++        if (budget < 200) return xml;
++        java.util.List<int[]> els = topElems(xml);
++        if (els.isEmpty()) return xml;
++        StringBuilder out = new StringBuilder(xml.length());
++        int cursor = 0;
++        int i = 0;
++        int shaved = 0;
++        if (System.getProperty("p2w.debugFit") != null) {
++            int ntab = 0;
++            long sum = 0;
++            for (int z = 0; z < els.size(); z++) {
++                if (els.get(z)[2] != 1) continue;
++                ntab++;
++                sum += tableLaidTw(xml.substring(els.get(z)[0], els.get(z)[1]));
++            }
++            System.err.println("FIT entry els=" + els.size() + " tables=" + ntab + " laidSumTw=" + sum);
++        }
++        while (i < els.size()) {
++            // one segment: everything up to and including the element that breaks the page
++            int j = i;
++            while (j < els.size()) {
++                String el = xml.substring(els.get(j)[0], els.get(j)[1]);
++                boolean brk = el.indexOf("<w:br w:type=\"page\"/>") >= 0;
++                j++;
++                if (brk) break;
++            }
++            int segStart = els.get(i)[0];
++            int segEnd = els.get(j - 1)[1];
++            out.append(xml, cursor, segStart);
++            String seg = xml.substring(segStart, segEnd);
++            for (int pass = 0; pass < FIT_PASSES; pass++) {
++                int need = segmentOverTw(seg) - budget;
++                if (System.getProperty("p2w.debugFit") != null) {
++                    int ntab = 0;
++                    for (int z = i; z < j; z++) if (els.get(z)[2] == 1) ntab++;
++                    System.err.println("FIT seg els=" + (j - i) + " tables=" + ntab + " h=" + segmentOverTw(seg) + " budget=" + budget);
++                }
++                if (need <= 0) break;
++                String next = shaveSegment(seg, need);
++                if (next == null || next.equals(seg)) break;
++                seg = next;
++                shaved++;
++            }
++            out.append(seg);
++            cursor = segEnd;
++            i = j;
++        }
++        out.append(xml, cursor, xml.length());
++        if (System.getProperty("p2w.debugFit") != null && shaved > 0) {
++            System.err.println("FIT segments shaved=" + shaved);
++        }
++        return shaved == 0 ? xml : out.toString();
++    }
++
++    /** Top-level {@code w:p} and {@code w:tbl} elements: {@code {start, end, isTable}}. */
++    private static java.util.List<int[]> topElems(String xml) {
++        java.util.List<int[]> out = new java.util.ArrayList<>();
++        int depth = 0, tbl = 0, start = -1, i = 0, n = xml.length();
++        while (i < n) {
++            if (startsWith(xml, "<w:tbl>", i) || startsWith(xml, "<w:tbl ", i)) {
++                if (tbl == 0 && depth == 0) start = i;
++                tbl++;
++                i += 6;
++            } else if (startsWith(xml, "</w:tbl>", i)) {
++                if (tbl > 0) tbl--;
++                if (tbl == 0 && depth == 0 && start >= 0) {
++                    out.add(new int[] {start, i + 8, 1});
++                    start = -1;
++                }
++                i += 8;
++            } else if (startsWith(xml, "<w:p>", i) || startsWith(xml, "<w:p ", i)) {
++                if (depth == 0 && tbl == 0) start = i;
++                depth++;
++                i += 5;
++            } else if (startsWith(xml, "</w:p>", i)) {
++                if (depth > 0) depth--;
++                if (depth == 0 && tbl == 0 && start >= 0) {
++                    out.add(new int[] {start, i + 6, 0});
++                    start = -1;
++                }
++                i += 6;
++            } else {
++                i++;
++            }
++        }
++        return out;
++    }
++
++    /** {@code w:before + w:line} of the first spacing in a paragraph, in twips. */
++    private static int spacingBeforeTw(String para) {
++        return spacingPartTw(para, "w:before=");
++    }
++
++    private static int spacingLineTw(String para) {
++        return spacingPartTw(para, "w:line=");
++    }
++
++    private static int spacingPartTw(String para, String key) {
++        int sp = para.indexOf("<w:spacing ");
++        if (sp < 0) return 0;
++        int e = para.indexOf("/>", sp);
++        if (e < 0) return 0;
++        int k = para.indexOf(key, sp);
++        if (k < 0 || k > e) return 0;
++        int q = para.indexOf('"', k);
++        int r = para.indexOf('"', q + 1);
++        if (q < 0 || r < 0) return 0;
++        try {
++            return Integer.parseInt(para.substring(q + 1, r));
++        } catch (NumberFormatException ex) {
++            return 0;
++        }
++    }
++
++    /** What Google lays this segment at, in twips, from its own declarations. */
++    private static int segmentOverTw(String seg) {
++        java.util.List<int[]> els = topElems(seg);
++        int h = 0;
++        for (int[] e : els) {
++            String el = seg.substring(e[0], e[1]);
++            if (e[2] == 1) {
++                h += tableLaidTw(el);
++            } else if (el.indexOf("<w:br w:type=\"page\"/>") >= 0) {
++                h += BREAK_BOX_TW;
++            } else {
++                h += spacingBeforeTw(el) + spacingLineTw(el);
++            }
++        }
++        return h;
++    }
++
++    /** The sum of {@link #laidTw} over a table's declared row heights. */
++    private static int tableLaidTw(String tbl) {
++        int h = 0, i = 0;
++        while (true) {
++            int k = tbl.indexOf("<w:trHeight w:val=\"", i);
++            if (k < 0) break;
++            int q = k + 18;                       // the opening quote of w:val="N"
++            int r = tbl.indexOf('"', q + 1);
++            if (q < 0 || r < 0) break;
++            try {
++                h += laidTw(Integer.parseInt(tbl.substring(q + 1, r)));
++            } catch (NumberFormatException ex) {
++                // a declaration that is not a number is not this transform's to repair
++            }
++            i = r + 1;
++        }
++        return h;
++    }
++
++    /**
++     * Give a segment {@code need} twips back, from the tables' slack rows, largest table first.
++     * Returns null when no table in the segment has any slack to give.
++     */
++    private static String shaveSegment(String seg, int need) {
++        java.util.List<int[]> els = topElems(seg);
++        int[] order = null;
++        int[] sizes = new int[els.size()];
++        int nt = 0;
++        for (int i = 0; i < els.size(); i++) if (els.get(i)[2] == 1) nt++;
++        if (System.getProperty("p2w.debugFit") != null) {
++            System.err.println("FIT shaveSegment enter els=" + els.size() + " nt=" + nt
++                    + " head=" + seg.substring(0, Math.min(30, seg.length())));
++        }
++        if (nt == 0) return null;
++        order = new int[nt];
++        int p = 0;
++        for (int i = 0; i < els.size(); i++) {
++            if (els.get(i)[2] != 1) continue;
++            order[p] = i;
++            sizes[p] = tableLaidTw(seg.substring(els.get(i)[0], els.get(i)[1]));
++            p++;
++        }
++        // largest table first: it is the one with the rows to give
++        for (int a = 0; a < nt; a++) {
++            for (int b = a + 1; b < nt; b++) {
++                if (sizes[b] > sizes[a]) {
++                    int t = sizes[a]; sizes[a] = sizes[b]; sizes[b] = t;
++                    t = order[a]; order[a] = order[b]; order[b] = t;
++                }
++            }
++        }
++        String out = seg;
++        int left = need;
++        for (int a = 0; a < nt && left > 0; a++) {
++            int[] e = els.get(order[a]);
++            // indices shift after every rewrite, so re-find the table by its own head
++            String head = seg.substring(e[0], Math.min(e[1], e[0] + 24));
++            int at = out.indexOf(head);
++            if (at < 0) continue;
++            int end = out.indexOf("</w:tbl>", at);
++            if (end < 0) continue;
++            end += 8;
++            String tbl = out.substring(at, end);
++            // The laid height is a staircase, so one shave of `left` declaration twips can leave
++            // the laid height where it was. Keep shaving until the LAID height has moved, or the
++            // table's slack is gone.
++            for (int guard = 0; guard < 12 && left > 0; guard++) {
++                String shaved = shaveTable(tbl, left);
++                if (shaved == null) break;
++                int before = tableLaidTw(tbl);
++                int after = tableLaidTw(shaved);
++                tbl = shaved;
++                left -= (before - after);
++                if (before == after) continue;
++            }
++            out = out.substring(0, at) + tbl + out.substring(end);
++        }
++        if (System.getProperty("p2w.debugFit") != null) {
++            System.err.println("FIT shaveSegment need=" + need + " left=" + left + " tables=" + nt);
++        }
++        return left < need ? out : null;
++    }
++
++    /**
++     * Shave {@code need} twips off a table's rows, proportional to each row's own slack, and take
++     * the same delta off the cell's own line box so LibreOffice lays the shorter row instead of
++     * holding it at the old content height.
++     */
++    private static String shaveTable(String tbl, int need) {
++        java.util.List<int[]> rows = new java.util.ArrayList<>();
++        int i = 0;
++        while (true) {
++            int s = tbl.indexOf("<w:tr>", i);
++            if (s < 0) break;
++            int e = tbl.indexOf("</w:tr>", s);
++            if (e < 0) break;
++            rows.add(new int[] {s, e + 7});
++            i = e + 7;
++        }
++        if (rows.isEmpty()) return null;
++        int[] decl = new int[rows.size()];
++        int[] slack = new int[rows.size()];
++        long total = 0;
++        for (int r = 0; r < rows.size(); r++) {
++            String row = tbl.substring(rows.get(r)[0], rows.get(r)[1]);
++            int k = row.indexOf("<w:trHeight w:val=\"");
++            if (k < 0) { decl[r] = -1; continue; }
++            int q = k + 18;                       // the opening quote of w:val="N"
++            int rr = row.indexOf('"', q + 1);
++            try {
++                decl[r] = Integer.parseInt(row.substring(q + 1, rr));
++            } catch (NumberFormatException ex) {
++                decl[r] = -1;
++                continue;
++            }
++            int content = 0;
++            int c = 0;
++            while (true) {
++                int ts = row.indexOf("<w:tc>", c);
++                if (ts < 0) break;
++                int te = row.indexOf("</w:tc>", ts);
++                if (te < 0) break;
++                String cell = row.substring(ts, te);
++                int h = 0, pp = 0;
++                while (true) {
++                    int ps = cell.indexOf("<w:p>", pp);
++                    if (ps < 0) break;
++                    int pe = cell.indexOf("</w:p>", ps);
++                    if (pe < 0) break;
++                    String par = cell.substring(ps, pe);
++                    h += spacingBeforeTw(par) + spacingLineTw(par);
++                    pp = pe + 6;
++                }
++                if (h > content) content = h;
++                c = te + 7;
++            }
++            slack[r] = Math.max(0, decl[r] - content);
++            total += slack[r];
++        }
++        if (System.getProperty("p2w.debugFit") != null) {
++            System.err.println("FIT shaveTable need=" + need + " rows=" + rows.size() + " slack=" + total);
++        }
++        if (total <= 0) return null;
++        StringBuilder out = new StringBuilder(tbl.length());
++        int cursor = 0;
++        int given = 0;
++        for (int r = 0; r < rows.size(); r++) {
++            int s = rows.get(r)[0], e = rows.get(r)[1];
++            out.append(tbl, cursor, s);
++            String row = tbl.substring(s, e);
++            int delta = slack[r] <= 0 ? 0 : (int) Math.round((double) need * slack[r] / total);
++            if (delta > slack[r]) delta = slack[r];
++            if (delta > 0) row = shaveRow(row, decl[r], delta);
++            out.append(row);
++            cursor = e;
++            given += delta;
++        }
++        out.append(tbl, cursor, tbl.length());
++        return given > 0 ? out.toString() : null;
++    }
++
++    /** Lower one row's declaration and its cells' line boxes by {@code delta} twips. */
++    private static String shaveRow(String row, int declTw, int delta) {
++        String out = row.replaceFirst("<w:trHeight w:val=\"" + declTw + "\"",
++                "<w:trHeight w:val=\"" + (declTw - delta) + "\"");
++        if (out.equals(row)) return row;
++        int remaining = delta;
++        StringBuilder sb = new StringBuilder(out.length());
++        int cursor = 0;
++        while (true) {
++            int ts = out.indexOf("<w:tc>", cursor);
++            if (ts < 0) break;
++            int te = out.indexOf("</w:tc>", ts);
++            if (te < 0) break;
++            sb.append(out, cursor, ts);
++            sb.append(shaveCell(out.substring(ts, te), remaining));
++            cursor = te;
++        }
++        sb.append(out, cursor, out.length());
++        return sb.toString();
++    }
++
++    /** Take {@code delta} off a cell's before first, then off its line boxes. */
++    private static String shaveCell(String cell, int delta) {
++        int used = 0;
++        StringBuilder sb = new StringBuilder(cell.length());
++        int cursor = 0;
++        while (true) {
++            int ps = cell.indexOf("<w:p>", cursor);
++            if (ps < 0) break;
++            int pe = cell.indexOf("</w:p>", ps);
++            if (pe < 0) break;
++            sb.append(cell, cursor, ps);
++            String par = cell.substring(ps, pe);
++            int sp = par.indexOf("<w:spacing ");
++            int endTag = sp < 0 ? -1 : par.indexOf("/>", sp);
++            if (endTag > 0 && used < delta) {
++                String tag = par.substring(sp, endTag + 2);
++                String newTag = tag;
++                int b = spacingPartTw(par, "w:before=");
++                if (b > 0 && used < delta) {
++                    int take = Math.min(b, delta - used);
++                    newTag = newTag.replaceFirst("w:before=\"\\d+\"", "w:before=\"" + (b - take) + "\"");
++                    used += take;
++                }
++                int l = spacingPartTw(par, "w:line=");
++                if (l > 20 && used < delta) {
++                    int take = Math.min(l - 20, delta - used);
++                    newTag = newTag.replaceFirst("w:line=\"\\d+\"", "w:line=\"" + (l - take) + "\"");
++                    used += take;
++                }
++                if (!newTag.equals(tag)) {
++                    par = par.substring(0, sp) + newTag + par.substring(endTag + 2);
++                }
++            }
++            sb.append(par);
++            cursor = pe;
++        }
++        sb.append(cell, cursor, cell.length());
++        return sb.toString();
++    }
++
+     private static String footPart(String xml, int pageHeightTw, Ctx ctx) {
+         if (xml.contains("<w:br w:type=\"page\"/>")) return xml;
+         int sec = xml.lastIndexOf("<w:sectPr>");

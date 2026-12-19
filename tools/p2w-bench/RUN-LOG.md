@@ -1,5 +1,3 @@
-| 16 Dec 07:15 | fixer | slot claimed - fixer running |
-| 16 Dec 07:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (1/1 moved) |
 | 16 Dec 07:55 | fixer | slot FORCED released - no reason given |
 | 16 Dec 08:22 | fixer | slot FORCED released - no reason given |
 | 16 Dec 08:22 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 19 Dec 05:39 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:41 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:44 | fixer | attempt 00_page_count -> lead (1/4 moved) |
+| 19 Dec 05:55 | fixer | slot claimed - fixer running |
+| 19 Dec 06:24 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
