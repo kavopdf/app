@@ -2099,3 +2099,4 @@
 {"t": 1797711312.1613104, "ist": "01:45:12", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (10 in this pass)"}
 {"t": 1797711321.5943992, "ist": "01:45:21", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (12 in this pass)"}
 {"t": 1797711339.1102803, "ist": "01:45:39", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (2 in this pass)"}
+{"t": 1797711383.08104, "ist": "01:46:23", "ev": "beat", "d": "score-slice: slice 1 starting, 81 to go"}
