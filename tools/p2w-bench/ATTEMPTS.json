@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 211,
+  "attempts": 212,
   "first_seen": null,
   "history": [
    {
@@ -242,10 +242,15 @@
     "outcome": "reverted",
     "reason": "ARM: the col3 grid fix plus 160 tw off each of the 15 short rows. Measured in Google: 11 pages. Page 7 ends at 815.5 pt of an 820 pt body with the Verification row on it, so 4.5 pt remain and the 41.3",
     "total": null
+   },
+   {
+    "at": "2026-12-19 12:40",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "2026-12-17 20:50",
-  "last_attempt": "2026-12-18T17:11Z",
+  "last_attempt": "2026-12-19T07:10Z",
   "last_engine": "f8e22bf28",
   "last_moved": 0,
   "last_moved_from": "proxy",

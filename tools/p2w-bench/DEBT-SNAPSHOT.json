@@ -113,7 +113,7 @@
   "78_mixed_english_devanagari_line": 67.24,
   "79_inr_indian_digit_grouping_table": 2.12,
   "80_gstin_pan_cin_ifsc_table": 5.41,
-  "Account_Opening_Form_Fillable_filled": 98.65,
+  "Account_Opening_Form_Fillable_filled": 99.02,
   "Prakashan_Print_Fidelity_Handbook": 100.0,
   "academic-paper-ieee-2col-abstract": 47.63,
   "admission-form-labels-left-boxes-right": 20.96,
@@ -173,5 +173,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-19 02:34"
+ "taken_at": "2026-12-19 07:20"
 }

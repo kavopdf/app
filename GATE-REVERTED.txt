@@ -1,14 +1,23 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: a8feeda1b attempt: page-count:Account_Opening_Form_Fillable_filled -> lead (1 of None)
-date:   2026-12-19T01:31Z
+commit: 3a3d877 attempt 212 on 00_page_count, and the finding that names Prakashan's surplus sheet
+date:   2026-12-19T07:19Z
 
-  conflict markers: 3 tracked file(s) carry a committed merge marker
-    tools/p2w-bench/HANDOFF.json                         line 390
-    tools/p2w-bench/ROUND.json                           line 12
-    tools/p2w-bench/RUN.json                             line 6
-             A marker makes a .jsonl invalid and a .json unparseable, and the
-             state files it lands in are what every other tool reads.
-             Resolve the conflict and keep BOTH sides - never pick one.
-  REFUSED. A committed conflict marker is a regression.
+  engine fingerprint : f592aad2b9dadb2c
+  scope of the change: nothing   (scope.py: no engine change)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
+               a rise is judged as a regression, as before
+  google-leg : all 244 results carry the engine in the tree
+  docx: not re-measured - the tree is the engine the table was measured on (76ea28c21e01ef34)
+  txt : not re-measured - the tree is the engine the table was measured on (cf89e0acf4626bcc)
+  debt ratchet: 169 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+    Account_Opening_Form_Fillable_filled     DEEPENED 98.65 -> 99.02
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
+
+  google-safe : no construct Google ignores has spread
+  REFUSED. This commit would land a regression or an unmeasured engine.
+  There is no override. Fix the change or revert it.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.
