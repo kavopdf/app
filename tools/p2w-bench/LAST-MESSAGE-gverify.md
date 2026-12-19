@@ -1,37 +1,28 @@
-# P2W Google Verify - Run Report
+**gverify — Google measurement complete, 244 of 244**
 
-**19 Dec 2026 · 20:30 IST · stage classify**
+The last document without a current Google result was `very-long-single-column-table`: its stored verdict carried the tree's engine stamp but a `docxml` hash the tree no longer emits, so it was re-measured rather than counted. It now reads GOOGLE 45/47 and LIBRE 45/47, failing `18_displacement` and `44_header_footer` on both renderers.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 13 of the 244 scored; LibreOffice on 62 of the 244 pairs measured on the same engine.
+| what | number |
+|---|---:|
+| documents in corpus | 244 |
+| measured through Google | 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| pass every check offered | 13 |
+| fail at least one | 231 |
 
-This run closed the measurement. The last two documents went through Google and had their LibreOffice partner taken in the same pass, both halves now sit on the engine in the tree, and the capability table was regenerated from the committed results and committed with them. Nothing was changed in the engine.
+Both halves are on the engine in the tree (76ea28c21e01ef34): Google 244 of 244, LibreOffice 244 of 244 pairs.
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+**Top failing checks in Google** — from `gverify.py --report`:
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **62** of 244 |
+| check | documents |
+|---|---:|
+| `18_displacement` | 217 |
+| `59_shape_anchor` | 78 |
+| `04_chars_missing` | 61 |
+| `23_line_pitch` | 61 |
+| `60_text_column_right_edge` | 57 |
 
-## Checks Google fails and LibreOffice does not
+**Capability table** — `benchmarks/GOOGLE-VS-LIBREOFFICE.md` regenerated and committed. It is unchanged from the committed copy: same engine, same bytes. LibreOffice passes every check offered on 62 of 244; Google on 13 of 244.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **61** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **41** | 9 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **57** | 35 |
-
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
-
+**Stage**: `stage.py` now reads `classify` — the measurement half is finished and the table is older than the results. Writing the capability table was this slot's remaining job and it is committed. Classifying the 231 failing documents is the classifier cron's work, not this one's; nothing here touched engine code.
