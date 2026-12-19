@@ -2081,3 +2081,4 @@
 {"t": 1797711126.57331, "ist": "01:42:06", "ev": "beat", "d": "re-measuring full corpus on the SPACER_SPEND_FRAC=1.00 engine: 124 of 243 scored"}
 {"t": 1797711141.8085437, "ist": "01:42:21", "ev": "beat", "d": "score-slice: slice 1 starting, 119 to go"}
 {"t": 1797711158.8538444, "ist": "01:42:38", "ev": "beat", "d": "p2w.py: scoring 56_table_indented_from_margi (2 in this pass)"}
+{"t": 1797711168.245873, "ist": "01:42:48", "ev": "beat", "d": "p2w.py: scoring 601_fillable_admission_form (4 in this pass)"}
