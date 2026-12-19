@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-20 03:02
+# Fixer report - 2026-12-20 04:16
 
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 03:02 → running IST · 18 min**
+**20 Dec 2026 · slot 04:16 → running IST · 21 min**
 
 
 ## Clean count
@@ -18,34 +18,37 @@
 
 ## Progress
 
-| Check-instances passing | **9759** of 10638 (91.7%) on 244 documents |
-| Check-instances still failing | **879** |
+| Check-instances passing | **9714** of 10591 (91.7%) on 243 documents |
+| Check-instances still failing | **877** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (37 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:mutual-fund-statement` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:11 | **reverted** | None/None | eight arms on live Google Docs renders of table-with-no-header-row (control reproduced the store exactly: 46/47, 18_displacement, med_dy 11.1, worst 371.7, n_out 196). Row pitch measured from the expo |
-| 03:14 | **reverted** | None/None | ninth arm: w:pBdr bottom on all 208 cell paragraphs with tblBorders nil reaches the source's 18.40 pt row pitch in Google (med_dy 11.1->3.9) and proves the 0.75 pt charge is specifically w:tblBorders |
-| 03:20 | **reverted** | None/None | third arm, and the first that moves the document: the spacer paragraph before the table. Engine writes w:before=172 w:line=75 exact; LO lays 12.35 pt, Google lays the paragraph mark's line box and the |
+| 04:35 | **lead** | 0/None | MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) ta |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing moved because nothing could land, and the reason is arithmetic that the pipeline had not
 > measured before this run.
@@ -128,7 +131,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-20 02:31** |
+| Measured | **2026-12-20 04:29** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -137,21 +140,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dA-01` | decompose the residual after the table row pitch is  | 03:18 | - | - |
-| `18_dB-01` | read DocxWriter.java and price the w:after row-heigh | 03:18 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:02 → running · 18 min |
+| Slot window | 04:16 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **6.8 min** — from 03:03:48, after `pending.py: reading the pending gate` |
+| Tool beats | 26 |
+| Longest silence | **9.0 min** — from 04:25:51, after `relay: row 1 regression:mutual-fund-statement - measuring HEAD to repr` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **11 min of 18 = 61%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 19 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,7 +159,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `############` |
+| other - not attributed to a tool | **4 min** | `######` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `fixer released (forced)`
+- `fixer: dead claim cleared by a force release - ran 8 min`
+- `relay: row 1 regression:mutual-fund-statement - measuring HEAD to reproduce 19.50`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
