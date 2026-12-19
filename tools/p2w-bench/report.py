@@ -914,13 +914,23 @@ def _record_current(name, j):
     `regress._verdict_on_this_build`: the engine stamp, or the `docxml` hash the verdict carries.
     A verdict with neither keeps the old behaviour exactly.
     """
-    if _same_engine(j.get("engine"), engine_now()):
-        return True
+    # THE BYTES DECIDE WHEN THE RECORD NAMES THEM - THIS COPY DID NOT, AND gverify'S DID.
+    #
+    # The paragraph above is the fix of 16 Dec and it was applied to `gverify._record_current` only.
+    # This copy still tested the engine stamp FIRST and returned True on it, so a row measured on
+    # `.docx` bytes this build does not emit read as current for as long as the engine hash matched -
+    # the exact defect gverify fixed on 19 Dec, when five records carried the tree's engine and a
+    # `docxml` the tree no longer emitted and `--report` printed "244 of 244 current". Two tools, one
+    # store, one rule written twice: this is the second copy and it was the one still wrong.
     was = j.get("docxml")
-    if not was:
-        return False
-    now = _docxml_sha(name)
-    return bool(now) and now == was
+    if was:
+        now = _docxml_sha(name)
+        if now:
+            return now == was
+        # Not built on this pod: the byte check cannot run, so fall back to the stamp - the only
+        # evidence here - exactly as gverify does, rather than calling an unbuilt row stale.
+        return _same_engine(j.get("engine"), engine_now())
+    return _same_engine(j.get("engine"), engine_now())
 
 
 def _docxml_sha(name):
