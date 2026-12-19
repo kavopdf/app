@@ -31822,3 +31822,10 @@
 {"t": 1797694342.4275477, "ist": "21:02:22", "ev": "beat", "d": "corpus-slice: 50 of 61 converted"}
 {"t": 1797694347.1034207, "ist": "21:02:27", "ev": "beat", "d": "corpus-slice: 60 of 61 converted"}
 {"t": 1797694351.996139, "ist": "21:02:31", "ev": "beat", "d": "corpus-slice: 61 of 61 converted"}
+{"t": 1797694360.6031365, "ist": "21:02:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694364.8055046, "ist": "21:02:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694368.8349605, "ist": "21:02:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694373.2604973, "ist": "21:02:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694377.280377, "ist": "21:02:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694383.4497197, "ist": "21:03:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797694407.5942986, "ist": "21:03:27", "ev": "beat", "d": "stage B row 1: reading instruments for the writer bisect"}
