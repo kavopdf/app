@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 22:58 |
-| ended | 02:17 |
-| how it ended | released |
+| started | 02:19 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:18` agent deployed: explore / Explore - sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 0
 - `11:32` attempt 210 on 00_page_count -> reverted
 - `11:32` attempt 211 on 00_page_count -> reverted
 - `11:32` agent deployed: explore / Explore - decompose page 7 of the HEAD Google export against word/document.xml - per-parag
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `22:39` attempt 2 on regression:59_landscape_mixed_portrait -> lead
 - `22:42` attempt 2 on regression:59_landscape_mixed_portrait -> lead
 - `02:14` attempt 5 on regression:59_landscape_mixed_portrait -> reverted
+- `02:31` attempt 2 on regression:mutual-fund-statement -> reverted (0/42 moved)
 
 ## Where the rest of the state lives
 

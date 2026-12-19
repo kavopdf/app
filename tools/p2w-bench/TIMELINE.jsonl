@@ -32176,3 +32176,7 @@
 {"t": 1797714141.0629318, "ist": "02:32:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797714141.7778318, "ist": "02:32:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797714141.920605, "ist": "02:32:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797714111.4204395, "ist": "02:31:51", "ev": "attempt", "d": "regression:mutual-fund-statement -> reverted"}
+{"t": 1797714111.4455, "ist": "02:31:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797714111.4670973, "ist": "02:31:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797714115.5912132, "ist": "02:31:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}

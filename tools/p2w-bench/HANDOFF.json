@@ -387,10 +387,6 @@
  "notes": [
   {
    "at": "03:19",
-   "text": "agent deployed: text-matrix-size / pagerow-size-01 - which expression produces Glyph.size, and what a getYScale patch does to the cor"
-  },
-  {
-   "at": "03:19",
    "text": "agent deployed: column-geometry / pagestructure-census-02 - where the surplus sheets of 041122 go, and an arm that removes the row staircase"
   },
   {
@@ -624,6 +620,10 @@
   {
    "at": "02:14",
    "text": "attempt 5 on regression:59_landscape_mixed_portrait -> reverted"
+  },
+  {
+   "at": "02:31",
+   "text": "attempt 2 on regression:mutual-fund-statement -> reverted (0/42 moved)"
   }
  ],
  "plan": "",

@@ -4923,7 +4923,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:59_landscape_mixed_portrait": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-19 20:25",
@@ -4956,6 +4956,18 @@
     "at": "2026-12-20 02:14",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-20 02:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "SPACER_SPEND_FRAC 0.70 -> 1.00: the whole table gap into w:before (Google honours 1:1) instead of leaving 30% in w:line, which Google charges at 1.70-1.82x, not the 21.6% the constant's own comment cl",
+    "total": null
    }
   ],
   "last": null,
@@ -4963,14 +4975,18 @@
   "last_engine": "f8e22bf28",
   "outcomes": [
    "lead",
+   "reverted",
    "reverted"
   ],
-  "reason": "PROBE, NO ENGINE CHANGE: the page-2 defect is a table spacer whose w:line Google charges at 2.296x the declaration minus 2.77 pt, not the 21.6% the SPACER_SPEND_FRAC docstring assumes. Hand-edited docx variants through probe-docx.sh, one Drive render each, on 59_landscape_mixed_portrait page 2 (landscape A4), witness = first table-cell baseline (source 90.05): (272,118) 100.39; (0,118) 86.79; (0,1) 76.03; (0,200) 96.17; (0,400) 119.06. before is 1:1 (13.60 pt for 272 tw). Control on portrait 300_prescription_rx, spacers (219,95)+(249,108) set to line=1: table moved 8.12 pt, law predicts 8.14. At L=118 the documented law gives 1.27 pt where Google charges 10.76. NOT LANDED: the spacer is 4.86 of the 10.34 pt the table sits low, so a spacer-only change does not align the page, and 67 of 244 documents carry the construct - it needs a full-corpus measurement. See FINDINGS/19DEC-THE-SPACER-LINE-IS-CHARGED-2.3X-AND-THE-DENOMINATOR-DROPS-ONE-19DEC-relay.md || ATTEMPT 2 (19 Dec 22:50, this run) THE ATLEAST ROW STAIRCASE: built, 244 converted, all 71 changed documents rendered in Google, 4 WORSE / 7 better / 55 same -> REVERTED under the no-regression rule (406_passport_mrz_page gained 01_page_count). Tree byte-identical to HEAD afterwards, regress.py --check PASSes. See FINDINGS/19DEC-THE-ATLEAST-ROW-STAIRCASE-AND-THE-SPACER-THAT-DRAWS-1.8X-19DEC-agent.md",
+  "reason": "SPACER_SPEND_FRAC 0.70 -> 1.00: the whole table gap into w:before (Google honours 1:1) instead of leaving 30% in w:line, which Google charges at 1.70-1.82x, not the 21.6% the constant's own comment claims. BUILT, corpus converted, 243 of 243 re-scored on 65f09ffcee4c1ab5, rank.py published, gate run. On the row: its page-2 spacer is before=272 line=118 (19.5 pt declared); Google charges 24.36 pt; the change moved the table exactly 4.86 pt as predicted - Google 40/42 both ways but med_dy 6.1 -> 1.2, n_out 38 -> 12 of 39 runs, worst_over_tolerance 3.57 -> 1.83, 59_shape_anchor anchors 30 -> 15. Win on 144 documents carrying the construct (mean over-charge removed 9.62 pt); LibreOffice clean 62 -> 82. REVERTED under the no-regression rule for ONE document: table-across-page-break-repeated-header share5 2.01 -> 32.40, median_pt 1.44 -> 3.36, worst page 3 -> 2. Cause: Word/LibreOffice suppress w:before at a page top and Google honours it, so on a spacer that starts a page the all-before form removes the gap from the LibreOffice leg. NARROWING ATTEMPTED AND REFUTED: a guard on ctx.newPage || ctx.flowY < 0f does not fire for it - emitted bytes unchanged (before=243 line=1); the page top is the renderer's decision, not the writer's. No partial narrowing exists (before'+1.76line' = before+line with the sum constant gives line'=0 only). Patch kept at tools/p2w-bench/PATCHES/SPACER-SPEND-FRAC-1.00-20DEC-unlanded.patch and on branch spacer-spend-frac-20dec. Tree reverted byte-identical to HEAD, corpus reconverted on 76ea28c21e01ef34, regress.py --check PASS. FINDINGS/20DEC-GOOGLE-CHARGES-W-LINE-EXACT-AT-1.7X-NOT-21.6PCT-20DEC-fixer.md",
   "reasons": [
    "PROBE, NO ENGINE CHANGE: the page-2 defect is a table spacer whose w:line Google charges at 2.296x the declaration minus 2.77 pt, not the 21.6% the SPACER_SPEND_FRAC docstring assumes. Hand-edited docx variants through probe-docx.sh, one Drive render each, on 59_landscape_mixed_portrait page 2 (landscape A4), witness = first table-cell baseline (source 90.05): (272,118) 100.39; (0,118) 86.79; (0,1) 76.03; (0,200) 96.17; (0,400) 119.06. before is 1:1 (13.60 pt for 272 tw). Control on portrait 300_prescription_rx, spacers (219,95)+(249,108) set to line=1: table moved 8.12 pt, law predicts 8.14. At L=118 the documented law gives 1.27 pt where Google charges 10.76. NOT LANDED: the spacer is 4.86 of the 10.34 pt the table sits low, so a spacer-only change does not align the page, and 67 of 244 documents carry the construct - it needs a full-corpus measurement. See FINDINGS/19DEC-THE-SPACER-LINE-IS-CHARGED-2.3X-AND-THE-DENOMINATOR-DROPS-ONE-19DEC-relay.md",
-   "ATTEMPT 2 (19 Dec 22:50, this run): THE ATLEAST ROW STAIRCASE - built, all 244 converted, all 71 changed documents rendered in Google, 4 WORSE / 7 better / 55 same -> REVERTED under the no-regression rule. laidTw() is the hRule=exact staircase ((round(d/15)+1)*15); a row written hRule=atLeast is laid at round(d/15)*15 - measured 350->17.25pt and 360->18.00pt on a page whose pitch is 18.00. rungRepairsAtLeast() was written, built and measured; 406_passport_mrz_page gained 01_page_count, 403_crossword_puzzle gained 59_shape_anchor, 41_coloured_headings_white_bg and 71_invoice_space_aligned_no_rules gained 23_line_pitch. Reverted: the tree is byte-identical to HEAD (0 of 244 .docx differ) and regress.py --check PASSes. See FINDINGS/19DEC-THE-ATLEAST-ROW-STAIRCASE-AND-THE-SPACER-THAT-DRAWS-1.8X-19DEC-agent.md"
+   "ATTEMPT 2 (19 Dec 22:50, this run): THE ATLEAST ROW STAIRCASE - built, all 244 converted, all 71 changed documents rendered in Google, 4 WORSE / 7 better / 55 same -> REVERTED under the no-regression rule. laidTw() is the hRule=exact staircase ((round(d/15)+1)*15); a row written hRule=atLeast is laid at round(d/15)*15 - measured 350->17.25pt and 360->18.00pt on a page whose pitch is 18.00. rungRepairsAtLeast() was written, built and measured; 406_passport_mrz_page gained 01_page_count, 403_crossword_puzzle gained 59_shape_anchor, 41_coloured_headings_white_bg and 71_invoice_space_aligned_no_rules gained 23_line_pitch. Reverted: the tree is byte-identical to HEAD (0 of 244 .docx differ) and regress.py --check PASSes. See FINDINGS/19DEC-THE-ATLEAST-ROW-STAIRCASE-AND-THE-SPACER-THAT-DRAWS-1.8X-19DEC-agent.md",
+   "SPACER_SPEND_FRAC 0.70 -> 1.00: the whole table gap into w:before (Google honours 1:1) instead of leaving 30% in w:line, which Google charges at 1.70-1.82x, not the 21.6% the constant's own comment claims. BUILT, corpus converted, 243 of 243 re-scored on 65f09ffcee4c1ab5, rank.py published, gate run. On the row: its page-2 spacer is before=272 line=118 (19.5 pt declared); Google charges 24.36 pt; the change moved the table exactly 4.86 pt as predicted - Google 40/42 both ways but med_dy 6.1 -> 1.2, n_out 38 -> 12 of 39 runs, worst_over_tolerance 3.57 -> 1.83, 59_shape_anchor anchors 30 -> 15. Win on 144 documents carrying the construct (mean over-charge removed 9.62 pt); LibreOffice clean 62 -> 82. REVERTED under the no-regression rule for ONE document: table-across-page-break-repeated-header share5 2.01 -> 32.40, median_pt 1.44 -> 3.36, worst page 3 -> 2. Cause: Word/LibreOffice suppress w:before at a page top and Google honours it, so on a spacer that starts a page the all-before form removes the gap from the LibreOffice leg. NARROWING ATTEMPTED AND REFUTED: a guard on ctx.newPage || ctx.flowY < 0f does not fire for it - emitted bytes unchanged (before=243 line=1); the page top is the renderer's decision, not the writer's. No partial narrowing exists (before'+1.76line' = before+line with the sum constant gives line'=0 only). Patch kept at tools/p2w-bench/PATCHES/SPACER-SPEND-FRAC-1.00-20DEC-unlanded.patch and on branch spacer-spend-frac-20dec. Tree reverted byte-identical to HEAD, corpus reconverted on 76ea28c21e01ef34, regress.py --check PASS. FINDINGS/20DEC-GOOGLE-CHARGES-W-LINE-EXACT-AT-1.7X-NOT-21.6PCT-20DEC-fixer.md"
   ],
-  "state": "open"
+  "skipped_at": "20 Dec 02:14",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:79_inr_indian_digit_grouping_table": {
   "attempts": 5,
