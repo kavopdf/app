@@ -32355,3 +32355,4 @@
 {"t": 1797720438.3515387, "ist": "04:17:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797720442.4280236, "ist": "04:17:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797720951.4335954, "ist": "04:25:51", "ev": "beat", "d": "relay: row 1 regression:mutual-fund-statement - measuring HEAD to reproduce 19.50"}
+{"t": 1797721494.0370374, "ist": "04:34:54", "ev": "beat", "d": "relay: row 1 - measuring the p2w.autoFirst page-first correction on mutual-fund-statement"}

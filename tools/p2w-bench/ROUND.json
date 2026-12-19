@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797720401.0207849
   },
-  "fixer_doing": "relay: row 1 regression:mutual-fund-statement - measuring HEAD to reproduce 19.50",
-  "fixer_doing_since": 1797720951.4336927,
+  "fixer_doing": "relay: row 1 - measuring the p2w.autoFirst page-first correction on mutual-fund-statement",
+  "fixer_doing_since": 1797721494.0373,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797720951.4336932,
+  "fixer_last_beat": 1797721494.0373008,
   "fixer_started": 1797720401.0207849,
   "history": [
     {
