@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "textpagerow-size-01-01",
-   "class": "text-matrix-size",
-   "angle": "pagerow-size-01",
-   "question": "which expression produces Glyph.size, and what a getYScale patch does to the corpus",
-   "expected": "02:35",
-   "deployed": "03:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-19T03:19"
-  },
-  {
-   "id": "colupagestructure-census-02-01",
-   "class": "column-geometry",
-   "angle": "pagestructure-census-02",
-   "question": "where the surplus sheets of 041122 go, and an arm that removes the row staircase faithfully",
-   "expected": "03:20",
-   "deployed": "03:19",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-19T03:19"
-  },
-  {
    "id": "pageA-02",
    "class": "page-count:041122-Account_Opening_Form",
    "angle": "A",
@@ -265,6 +243,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-20T03:18"
+  },
+  {
+   "id": "regrA-02",
+   "class": "regression:mutual-fund-statement",
+   "angle": "A",
+   "question": "which commit made this document worse and is it a real engine regression or an unstamped-baseline artifact",
+   "expected": "04:21",
+   "deployed": "04:38",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-20T04:38"
+  },
+  {
+   "id": "regrB-01",
+   "class": "regression:mutual-fund-statement",
+   "angle": "B",
+   "question": "how do the 194 pending rows break down and are the debt justifications still true",
+   "expected": "04:22",
+   "deployed": "04:38",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-20T04:38"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -378,17 +378,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 194 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 195 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.",
  "next_class": "eq-fraction-03",
  "notes": [
-  {
-   "at": "04:51",
-   "text": "agent deployed: page-count:041122-Account_Opening_Form / A - are the table columns wide enough to hold the source text at the true 6 pt size"
-  },
-  {
-   "at": "04:51",
-   "text": "agent deployed: page-count:041122-Account_Opening_Form / B - what construct emits the duplicated right-margin text column and how many docume"
-  },
   {
    "at": "04:51",
    "text": "agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md"
@@ -620,6 +612,14 @@
   {
    "at": "04:35",
    "text": "attempt 3 on regression:mutual-fund-statement -> lead"
+  },
+  {
+   "at": "04:38",
+   "text": "agent deployed: regression:mutual-fund-statement / A - which commit made this document worse and is it a real engine regression or an u"
+  },
+  {
+   "at": "04:38",
+   "text": "agent deployed: regression:mutual-fund-statement / B - how do the 194 pending rows break down and are the debt justifications still tru"
   }
  ],
  "plan": "",

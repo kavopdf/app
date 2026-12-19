@@ -5245,7 +5245,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:mutual-fund-statement": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-19 20:25",
@@ -5275,6 +5275,18 @@
     "outcome": "lead",
     "reason": "MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) ta",
     "total": null
+   },
+   {
+    "at": "2026-12-20 04:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "DOSE-RESPONSE FOUND, NOT LANDED. The first-line placement is the auto branch's box: boxTw = AUTO_LINE_EM * size * 20 = 1.15 * 10.5 * 20 = 242, and spacing() writes before' = before + line - box. Lower",
+    "total": null
    }
   ],
   "last": null,
@@ -5285,12 +5297,14 @@
   "last_total": 42,
   "outcomes": [
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) takes page 1 from 23.84 to 0.42 and page 2 from 5.13 to 0.27, ink top src 89px vs our 84px, bottom 1038 vs 1030. The two levers in the tree were measured and are inert here: -Dp2w.autoFirst=0 and =1 give the identical 19.50, because the first paragraph is in the auto branch with w:line=240 (box 242), where the page-first term is (1-0.8)*(242-240)=0.4 twips, not the 48 twips the hairline variant would carry. A CORPUS-WIDE rigid-offset fix was measured and refused: 19 documents (14 worst by share5, 5 clean controls) rendered and searched over dy -8..+8; the winning dy scatters -8..+8 and disagrees page-to-page inside one document (Account_Opening_Form pages: 4,-5,-5,-5,0,0,7,-5,0), and the worst documents barely move (98.71 -> 98.71; 73.54 -> 71.20; Prakashan 81.38 -> 81.07). So this row is not a global offset and the global-offset change would be a regression risk with no gain. Adding twips to the page's first line is the construct the brief already measured as a page-count trade (Prakashan 10 -> 11 sheets), and Google page count is primary, so it is refused, not rebuilt.",
+  "reason": "DOSE-RESPONSE FOUND, NOT LANDED. The first-line placement is the auto branch's box: boxTw = AUTO_LINE_EM * size * 20 = 1.15 * 10.5 * 20 = 242, and spacing() writes before' = before + line - box. Lowering the box moves the paragraph DOWN. Measured on mutual-fund-statement, one conversion each, same engine otherwise: p2w.autoEm=1.15 (HEAD) share5 19.50 median 1.92; p2w.autoEm=1.0 share5 12.88 median 1.44 (drop 6.62, and 12.88 is the 15 Nov baseline's own 12.05 level); p2w.lineRule=exact share5 19.50 unchanged, because this document enters the auto branch through ctx.autoPage, not through the lineRule mode, so that flag cannot reach it. NOT LANDED: autoEm is one global constant on every document that uses the auto branch, and landing it needs a full-corpus conversion plus regress.py --check; a single-document dose is not a general rule. Next arm: measure autoEm 1.05/1.00/0.95 across the 244 and fit against benchmarks/gverify/*.json med_dy before touching the constant.",
   "reasons": [
    "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only shave LO 24.23; autoEm=1.10 LO 19.50->0.31 with Google 2 pages held but not corpus-verified. See FINDINGS/ROW1-MUTUAL-FUND-THE-FOOTER-PAYS-161-PT-OF-GROWTH-GOOGLE-DOES-NOT-CHARGE-20DEC-agent.md",
-   "MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) takes page 1 from 23.84 to 0.42 and page 2 from 5.13 to 0.27, ink top src 89px vs our 84px, bottom 1038 vs 1030. The two levers in the tree were measured and are inert here: -Dp2w.autoFirst=0 and =1 give the identical 19.50, because the first paragraph is in the auto branch with w:line=240 (box 242), where the page-first term is (1-0.8)*(242-240)=0.4 twips, not the 48 twips the hairline variant would carry. A CORPUS-WIDE rigid-offset fix was measured and refused: 19 documents (14 worst by share5, 5 clean controls) rendered and searched over dy -8..+8; the winning dy scatters -8..+8 and disagrees page-to-page inside one document (Account_Opening_Form pages: 4,-5,-5,-5,0,0,7,-5,0), and the worst documents barely move (98.71 -> 98.71; 73.54 -> 71.20; Prakashan 81.38 -> 81.07). So this row is not a global offset and the global-offset change would be a regression risk with no gain. Adding twips to the page's first line is the construct the brief already measured as a page-count trade (Prakashan 10 -> 11 sheets), and Google page count is primary, so it is refused, not rebuilt."
+   "MEASURED, NO CHANGE LANDED. HEAD reproduces share5 19.50 (share10 0.03, median 1.92pt, max 5.76pt, recall 100). The whole document is a RIGID vertical displacement: a single global dy=+4px (1.92pt) takes page 1 from 23.84 to 0.42 and page 2 from 5.13 to 0.27, ink top src 89px vs our 84px, bottom 1038 vs 1030. The two levers in the tree were measured and are inert here: -Dp2w.autoFirst=0 and =1 give the identical 19.50, because the first paragraph is in the auto branch with w:line=240 (box 242), where the page-first term is (1-0.8)*(242-240)=0.4 twips, not the 48 twips the hairline variant would carry. A CORPUS-WIDE rigid-offset fix was measured and refused: 19 documents (14 worst by share5, 5 clean controls) rendered and searched over dy -8..+8; the winning dy scatters -8..+8 and disagrees page-to-page inside one document (Account_Opening_Form pages: 4,-5,-5,-5,0,0,7,-5,0), and the worst documents barely move (98.71 -> 98.71; 73.54 -> 71.20; Prakashan 81.38 -> 81.07). So this row is not a global offset and the global-offset change would be a regression risk with no gain. Adding twips to the page's first line is the construct the brief already measured as a page-count trade (Prakashan 10 -> 11 sheets), and Google page count is primary, so it is refused, not rebuilt.",
+   "DOSE-RESPONSE FOUND, NOT LANDED. The first-line placement is the auto branch's box: boxTw = AUTO_LINE_EM * size * 20 = 1.15 * 10.5 * 20 = 242, and spacing() writes before' = before + line - box. Lowering the box moves the paragraph DOWN. Measured on mutual-fund-statement, one conversion each, same engine otherwise: p2w.autoEm=1.15 (HEAD) share5 19.50 median 1.92; p2w.autoEm=1.0 share5 12.88 median 1.44 (drop 6.62, and 12.88 is the 15 Nov baseline's own 12.05 level); p2w.lineRule=exact share5 19.50 unchanged, because this document enters the auto branch through ctx.autoPage, not through the lineRule mode, so that flag cannot reach it. NOT LANDED: autoEm is one global constant on every document that uses the auto branch, and landing it needs a full-corpus conversion plus regress.py --check; a single-document dose is not a general rule. Next arm: measure autoEm 1.05/1.00/0.95 across the 244 and fit against benchmarks/gverify/*.json med_dy before touching the constant."
   ],
   "state": "open"
  },
