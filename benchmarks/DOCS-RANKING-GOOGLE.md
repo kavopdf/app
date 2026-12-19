@@ -6,8 +6,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     227
-    not scored (page count)  4
+    failing at least one     228
+    not scored (page count)  3
     engine                   4c4ab5349244b4f2
 
 ## Distance to clean
@@ -26,7 +26,7 @@ A document with one check left is finished outright by one class fix. This is th
 | 8 | 7 |
 | 9 | 6 |
 | 10 | 3 |
-| 11 | 2 |
+| 11 | 3 |
 | 12 | 1 |
 
 ## Every failing document, cheapest first
@@ -258,6 +258,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `69_two_col_legal_numbered_clauses` | **10** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `eq-inline-01` | **10** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `323_credit_card_statement` | **11** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
+| `eq-matrix-05` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `38_list_markers`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-mixed-06` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-integral-04` | **12** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 
@@ -287,6 +288,5 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 |---|
 | `041122-Account_Opening_Form` |
 | `Account_Opening_Form_Fillable_filled` |
-| `eq-matrix-05` |
 | `Prakashan_Print_Fidelity_Handbook` |
 
