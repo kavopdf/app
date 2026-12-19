@@ -131,3 +131,35 @@ charge from a page move; the pitch can.
 * The nine probe Google Docs created by this run are still in the `KavoPDF-Verify` folder
   (`11-mkegjnnIOmVdO7c44nDSgxrw2qkWn6`); the no-delete rule stopped this run removing them, and
   `VERIFY-GOOGLE.md`'s delete-after-each-document step is left to a run that may take it.
+
+---
+
+## 7. A ninth arm: the rule as a paragraph border escapes the charge, and does not reproduce the rule
+
+`w:tblBorders` all `nil` **plus** a `w:pBdr` bottom border on all 208 cell paragraphs — the rule moved
+from the table to the paragraph, which is the first of the two shapes section 5 named:
+
+| arm | Google row pitch | 18_displacement | horizontal strokes on the page |
+|---|---|---:|---|
+| HEAD | 19.15 / 18.90 | med_dy 11.1, worst 371.7, n_out 196 | 27 segments, total width 13 797 pt, median 511 |
+| `tblBorders` nil | 18.40 / 18.15 | med_dy 3.9, worst 207.1, n_out 210 | **0** |
+| `tblBorders` nil + `w:pBdr` bottom on 208 cells | **18.40 / 18.15** | med_dy **3.9**, worst 207.1, n_out 210 | 148 segments, total width **7 598 pt**, median **59** |
+| source | 18.40 / 18.40 | — | 29 segments, total width **14 797 pt**, median **510** |
+
+Two things are now measured and one is refuted.
+
+* **The charge is specifically `w:tblBorders` membership.** A paragraph border carries the same rule
+  at the same 18.40 pt pitch with no 0.75 pt added. That is the lever, and it is now proven rather
+  than hypothesised.
+* **It still cannot land, and this time on geometry, not on the check.** A per-cell paragraph border
+  draws one segment per cell: 148 segments whose total width is 7 598 pt against the source's 29
+  full-width strokes totalling 14 797 pt — a median segment of 59 pt against the source's 510. The
+  rule is no longer a rule, so `32_stroke_lines` and the margin checks would see a different page.
+  A paragraph border can only reproduce a full-width rule if it is written on a paragraph that spans
+  the row, and a table row has no such paragraph.
+* The 18.40 pitch is reached, so the row-height half of the defect is solved; the residual
+  (`n_out` 210 against a budget of 11) is not the row pitch any more — it is the first-row offset and
+  the running foot, which is the next arm's question and not this one's.
+
+The third shape section 5 named — carrying the height in `w:after` rather than `w:trHeight` — is
+untested and is the only one of the three left.
