@@ -20,7 +20,7 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:55 |
-| ended | 06:31 |
+| ended | 07:04 |
 | how it ended | released |
 | plan | - |
 
@@ -66,6 +66,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `03:21` attempt 191 on 00_page_count -> reverted
 - `03:22` attempt 192 on 00_page_count -> reverted
 - `03:22` attempt 193 on 00_page_count -> reverted
 - `04:33` attempt 194 on 00_page_count -> reverted (0/3 moved)
@@ -90,7 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:30` attempt 200 on 00_page_count -> reverted (0/244 moved)
 - `06:30` attempt 201 on 00_page_count -> reverted (0/244 moved)
 - `07:00` attempt 28 on page-count:041122-Account_Opening_Form -> lead
-- `07:01` attempt 8 on page-count:Account_Opening_Form_Fillable_filled -> lead
 
 ## Where the rest of the state lives
 
