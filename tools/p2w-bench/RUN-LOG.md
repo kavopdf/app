@@ -1,4 +1,3 @@
-| 16 Dec 20:58 | fixer | slot claimed - fixer running |
 | 16 Dec 21:24 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
 | 16 Dec 21:32 | fixer | slot FORCED released - no reason given |
 | 16 Dec 22:43 | fixer | slot FORCED released - two measured attempts recorded in ATTEMPTS.json 22:30, RUN.json window belongs to the 20:57-21:32 run after a concurrent claim rewrote ROUND.json - see BLOCKERS.md 16 Dec |
@@ -198,3 +197,4 @@
 | 19 Dec 18:45 | fixer | attempt open:very-long-single-column-table -> kept (3/? moved) |
 | 19 Dec 18:46 | fixer | attempt open:table-across-page-break-repeated-header -> kept (1/? moved) |
 | 19 Dec 18:46 | fixer | attempt open:one-page-rotated-180-degrees -> kept (1/? moved) |
+| 19 Dec 19:25 | fixer | attempt regression:gst-invoice-multipage-item-table -> reverted (0/? moved) |

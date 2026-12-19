@@ -3,8 +3,8 @@
   "cach-01",
   "fres-01"
  ],
- "attempts": 4,
- "class": "open:one-page-rotated-180-degrees",
+ "attempts": 5,
+ "class": "regression:gst-invoice-multipage-item-table",
  "counted": [
   [
    "open:very-long-single-column-table",

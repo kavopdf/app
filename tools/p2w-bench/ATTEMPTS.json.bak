@@ -2173,6 +2173,35 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "open:one-page-rotated-180-degrees": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-19 18:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count",
+  "reasons": [
+   "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "open:table-across-page-break-repeated-header": {
   "attempts": 1,
   "first_seen": null,

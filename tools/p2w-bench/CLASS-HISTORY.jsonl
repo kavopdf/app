@@ -799,3 +799,4 @@
 {"at": "2026-12-19 18:45", "attempt": 1, "class": "open:very-long-single-column-table", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-19 18:46", "attempt": 1, "class": "open:table-across-page-break-repeated-header", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-19 18:46", "attempt": 1, "class": "open:one-page-rotated-180-degrees", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-19 19:25", "attempt": 1, "class": "regression:gst-invoice-multipage-item-table", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

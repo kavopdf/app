@@ -31718,3 +31718,7 @@
 {"t": 1797688491.0734534, "ist": "19:24:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797688495.203948, "ist": "19:24:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797688499.2352228, "ist": "19:24:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797688511.2004673, "ist": "19:25:11", "ev": "attempt", "d": "regression:gst-invoice-multipage-item-table -> reverted"}
+{"t": 1797688511.225774, "ist": "19:25:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797688511.2465239, "ist": "19:25:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797688515.3445027, "ist": "19:25:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}
