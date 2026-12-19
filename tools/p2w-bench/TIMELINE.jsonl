@@ -30558,3 +30558,4 @@
 {"t": 1797647048.5149095, "ist": "07:54:08", "ev": "beat", "d": "p2w.py: scoring price-list-right-aligned-amo (2 in this pass)"}
 {"t": 1797647058.1160824, "ist": "07:54:18", "ev": "beat", "d": "p2w.py: scoring property-tax-receipt (4 in this pass)"}
 {"t": 1797647067.7335532, "ist": "07:54:27", "ev": "beat", "d": "p2w.py: scoring question-paper-marks-right-m (6 in this pass)"}
+{"t": 1797647077.3264413, "ist": "07:54:37", "ev": "beat", "d": "p2w.py: scoring salary-slip-corporate (8 in this pass)"}
