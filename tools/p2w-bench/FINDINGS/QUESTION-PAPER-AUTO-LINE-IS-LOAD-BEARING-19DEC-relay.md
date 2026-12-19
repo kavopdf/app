@@ -69,3 +69,14 @@ that carries same-baseline fragments - the 67 the earlier finding counted is the
 * `/scratch/work/arm/probe.json` - the 34/42 record, 8 failing checks named.
 * LibreOffice renders: `/scratch/work/lo/350_question_paper.pdf` (HEAD), `/scratch/work/lo/v2.pdf`
   (attempt 3), `/scratch/work/arm/350_question_paper.pdf` (attempt 4).
+
+## Correction, same run - the fold is not the height fix
+
+The last section of this file calls merging the same-baseline fragments "the remaining repair". A
+second Explore agent mapped the segmentation (`350-question-paper-segmentation-map-19DEC-relay.md`)
+and it corrects the direction: the 2.0 pt same-baseline tolerance **already passes** on these
+fragments - they are split by the 0.62 spanning-slice ordering rule, `sameRow`'s left-hand rejection
+and `prev.hardEnd`, not by y - and a fold **removes line boxes**, which Google bills (~2.75 pt each),
+so it can only make the page SHORTER. It cannot restore the 80.7 pt and it moves the height opposite
+to removing the auto construct. So the fold is a page-count-safety arm, not the height arm; the
+height arm has not been found yet, and the 80.7 pt stands as an open measurement.
