@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 09:59 → running IST · 35 min**
+**19 Dec 2026 · slot 09:59 → 10:37 IST · 37 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (281 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 218 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; gate snapshot: taken 2026-12-07 17:06 (282 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -49,10 +49,6 @@
 | 10:30 | **reverted** | 0/3 | mergeRules: fold each page's identical stroke-only rects into one custGeom freeform (2463 -> 12 shapes on the forms). Built, converted, and measured in Google on 041122 via probe-docx.sh: still source |
 
 ## Why nothing moved, in this run's own words
-
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
 
 > No refusal cleared, and the reason is now measured rather than argued.
 >
@@ -80,23 +76,6 @@
 > measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
 >
 > The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
->
->
->
->
->
->
->
->
->
->
->
->
->
->
->
->
-> Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -111,18 +90,23 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `3G4GCQCZ0D9Y09ARGGJA85B77B` |  | - | - | not recorded |
+| `0C0R80DA8S9PF8W94C2653ZPZJ` |  | - | - | not recorded |
+| `4ZWQMBMA4E9YRTRVBAHKT5H2EQ` |  | - | - | not recorded |
+| `53A9AMW3N99MB8BESAPAN2C7AG` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 35 min |
+| Slot window | 09:59 → 10:37 · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 63 |
+| Tool beats | 68 |
 | Longest silence | **7.4 min** — from 10:04:11, after `stage A: reproducing the page-fit model on 041122, reading the WIP pat` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **22 min of 30 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **28 min of 37 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
