@@ -5029,7 +5029,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:gst-invoice-multipage-item-table": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -5043,6 +5043,18 @@
     "outcome": "reverted",
     "reason": "the three post-passes are innocent on this document: real-path conversion with them disabled and with them applied both read share5 28.55, identical, against a 10.44 baseline. The deficit is in the wr",
     "total": null
+   },
+   {
+    "at": "2026-12-19 14:51",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "none - no engine change landed; this attempt is a diagnosis with a measured before number"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "finding",
+    "reason": "Measured the row in Google with probe.py (43/47, share@5px 56.80%, pages 4->4). The displacement is page furniture: letterhead ~40pt high on every page and the running foot 64.4/110.4/110.4/91.0pt high on pages 1/2/3/4 - a DIFFERENT offset per page, which is a line placed by flow. Cause quoted from DocxWriter.footPart: 'Single-page documents only ... on a multi-page document the foot repeats and the body copy of it is the only record of where the writer put it on each page; that is not measured here, so this returns the document unchanged', enforced by 'if (xml.contains(\"<w:br w:type=\\\"page\\\"/>\")).' This document is 4 pages, so the foot hoist is skipped. Not landed: widening footPart to multi-page needs a per-page foot band and a re-derivation of the four regression guards, and a one-document measurement cannot regression-check it across 244 - OWNERSHIP 4d. Written up in FINDINGS/19DEC-ROW1-RUNNING-FOOT-ON-A-MULTIPAGE-DOC-IS-BODY-TEXT-agent.md. Row stays OPEN.",
+    "total": 4
    }
   ],
   "last": null,
