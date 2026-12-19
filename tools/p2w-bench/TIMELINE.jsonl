@@ -2015,3 +2015,4 @@
 {"t": 1797710241.9776926, "ist": "01:27:21", "ev": "beat", "d": "corpus-slice: 63 of 63 converted"}
 {"t": 1797710267.3801258, "ist": "01:27:47", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
 {"t": 1797710289.0278258, "ist": "01:28:09", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797710298.8283734, "ist": "01:28:18", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
