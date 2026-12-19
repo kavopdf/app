@@ -31031,3 +31031,15 @@
 {"t": 1797668487.827075, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797668487.8600202, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797668487.976869, "ist": "13:51:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797669939.888024, "ist": "14:15:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797669943.7308602, "ist": "14:15:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797669947.5273433, "ist": "14:15:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797669951.5974045, "ist": "14:15:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797669955.4569995, "ist": "14:15:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797669964.0069258, "ist": "14:16:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797670093.4616737, "ist": "14:18:13", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797670093.486222, "ist": "14:18:13", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 19 min, last heartbeat"}
+{"t": 1797670093.5110476, "ist": "14:18:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797670093.5334904, "ist": "14:18:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797670100.9449193, "ist": "14:18:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797670101.0021873, "ist": "14:18:21", "ev": "beat", "d": "relay: took the slot from a dead :50 run (43+ min without a beat); verifying the instrument before taking pending row 1"}
