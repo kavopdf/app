@@ -92,37 +92,6 @@
 > 277 pt, the mechanism is confirmed and the only remaining work is shaving ~28 pt of row slack. The
 > same rule predicts 162.9 pt for a Nastaliq card row declared at 63.5 pt on Prakashan.
 
-### The run before this one said
-
-> No refusal cleared, and the reason is now measured rather than argued.
->
-> Segment 7 of `041122-Account_Opening_Form` is the whole refusal. In Google it needs **1,048.6 pt**
-> on a sheet of 820: page 7 carries 616 pt of body and page 8 carries 432.6 pt. My corrected model
-> says 792. The 256 pt difference is **not text** - it is 155 pt of Verification text plus ~275 pt of
-> empty paragraphs and **18 `wp:anchor` shapes** whose absolute y places them past the sheet.
->
-> I proved the row declaration is not the lever instead of assuming it. Shaving the 32 rows above the
-> `cantSplit` Verification row by a further 40 pt moved page 7's last ink from 667.3 to **673.0** -
-> *up*. They are `w:hRule="atLeast"` and render at content height, so twips taken out of the
-> declaration change nothing Google lays. Taking 6% off every exact line box in the segment changed
-> the page count not at all.
->
-> What I did get: the model that yesterday's run could not make work was wrong in one place - it read
-> `w:line="240" w:lineRule="auto"` as 240 twips when it is a multiplier, on 1 pt runs - and corrected,
-> it reproduces Google's own page count (11) on the tree's bytes where it predicted 14. With it, a
-> table-row shave takes the document 11 -> 10 pages with LibreOffice unchanged at 9 and the check
-> count unchanged at 24/47.
->
-> I did not land that. Ten pages against a source of 9 is still a refusal, and the model is exact on
-> this document but 47 pt short on Prakashan, so an engine rule keyed on it would shave tables in
-> documents that do not need it. The hard rule is that no document gets worse on any check, and a
-> model that misses by 47 pt is not a basis for a corpus-wide byte change. The transform ships as a
-> measurement tool (`tools/p2w-bench/19DEC-segfit.py`), not as an engine change.
->
-> The next arm is a construct question about those 18 anchors and the empty paragraphs, not a shave.
-
-Accounts share 49% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -174,7 +143,7 @@ Accounts share 49% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 4c4ab5349244b4f2 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (12 for 9), Account_Opening_Form_Fillable_filled (12 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED 19 Dec relay, on the shipped bytes, Google numbers from Google's own export: (1) w:cantSplit IS INERT - stripped from all 88 rows: Google 12 unchanged and the export's text identical page by page on all 12, LibreOffice 9 unchanged. The recorded arm reading 'cantSplit OFF -> 11/12/11, LO 8/8/10' DOES NOT REPRODUCE; do not build on it. (2) THE BLANK LAST PAGE IS A TRAILING SPACER, and the '~2 pt collapse' claim is WRONG: -40 twips (2 pt) leaves Google at 12 with p12 still empty; -120 twips (6 pt) gives 12 -> 11 on BOTH forms with LibreOffice 9 -> 9 and no other page moving (p11 ink 789.6 -> 783.6, exactly the 6 pt). The shortfall is between 2 and 6 pt, above 18_displacement's clamp(0.35*size,1.5,4.5), so the rule must be measured on the other 41 checks and on the full corpus - that is the next arm, and it is worth one page on two documents, never 9. (3) PRAKASHAN IS NOT A PAGE-COUNT ROW: Google's import of our .docx carries 11,693 of its 29,331 characters (60% text loss) and 480 images in place of 1,280 drawings. Do not arm on its page count until that loss is explained; the test is to export the same file with the media parts removed and compare the surviving character count. (4) STILL TRUE from earlier runs: the break-run charge is refuted; the anchor charge buys 11 and costs 8 documents a check; font family names are not the wrap count; nine explicit page breaks lock Prakashan at 10 in LibreOffice. FINDING: FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 201 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A. Google refused 3 of 244, LibreOffice 0 of 244, all 244 current on 76ea28c21e01ef34 - [page-count] is the only legal row. THE THREE: 041122-Account_Opening_Form (11 for 9), Account_Opening_Form_Fillable_filled (11 for 9), Prakashan_Print_Fidelity_Handbook (11 for 10). MEASURED 19 Dec relay, on the shipped bytes, Google numbers from Google's own export: (1) w:cantSplit IS INERT - stripped from all 88 rows: Google 11 unchanged and the export's text identical page by page on all 11, LibreOffice 9 unchanged. The recorded arm reading 'cantSplit OFF -> 11/12/11, LO 8/8/10' DOES NOT REPRODUCE; do not build on it. (2) THE BLANK LAST PAGE IS A TRAILING SPACER, and the '~2 pt collapse' claim is WRONG: -40 twips (2 pt) left Google at 12 with p12 still empty, on the 12-page bytes of that run; -120 twips (6 pt) gives 12 -> 11 on BOTH forms with LibreOffice 9 -> 9 and no other page moving (p11 ink 789.6 -> 783.6, exactly the 6 pt). The shortfall is between 2 and 6 pt, above 18_displacement's clamp(0.35*size,1.5,4.5), so the rule must be measured on the other 41 checks and on the full corpus - that is the next arm, and it is worth one page on two documents, never 9. (3) PRAKASHAN IS NOT A PAGE-COUNT ROW: Google's import of our .docx carries 11,693 of its 29,331 characters (60% text loss) and 480 images in place of 1,280 drawings. Do not arm on its page count until that loss is explained; the test is to export the same file with the media parts removed and compare the surviving character count. (4) STILL TRUE from earlier runs: the break-run charge is refuted; the anchor charge buys 11 and costs 8 documents a check; font family names are not the wrap count; nine explicit page breaks lock Prakashan at 10 in LibreOffice. FINDING: FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md (5) CORRECTED 19 Dec fixer, claiming 09:56: the page counts above are the STORE's, measured on 76ea28c21e01ef34 - 11/11/11, not 12/12/11; the 12s in (1)-(2) were that relay's own build and are kept because they are what it measured. The page-height model was the bug and is fixed in tools/p2w-bench/19DEC-segfit.py: it read w:line="240" w:lineRule="auto" as 240 twips when it is a line multiplier on 1 pt runs, and corrected it reproduces Google's 11 on 041122's own bytes where it predicted 14. Segment 7 is the whole 041122 refusal: row22 231.50 + row23 41.35 + carrier 4.00 = 276.85 of page 8's 432.60, and the residual 155.75 is row 22 laid TALLER than declared because its cell run carries NO w:sz and resolves to TableText 10 pt while Google lays its own ~12.2 pt box over 3159 characters. Row declarations are NOT the lever - shaving the 32 rows above moved page 7's last ink 667.3 -> 673.0, UP, because they are hRule=atLeast and render at content height. THE ARM: put <w:sz w:val="2"/> on row 22's cell run, render with probe-docx.sh, and read page 8's ink; if it falls 432.6 -> ~277 the mechanism is confirmed and only ~28 pt of row slack remains. FINDING: FINDINGS/THE-PAGE-FIT-MODEL-WAS-THE-BUG-AND-IT-STILL-CANNOT-CLEAR-041122-19DEC-agent.md
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
