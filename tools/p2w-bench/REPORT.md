@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 05:19 → running IST · 26 min**
+**19 Dec 2026 · slot 05:19 → 05:46 IST · 27 min**
 
 
 ## Clean count
@@ -53,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > STAGE A. Google refuses 3, LibreOffice refuses 0. The only legal row is [page-count].
 >
 > I took page-count:041122-Account_Opening_Form, attempt 24. The work was not a new idea on top of
@@ -128,12 +130,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:19 → running · 26 min |
+| Slot window | 05:19 → 05:46 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 48 |
 | Longest silence | **16.9 min** — from 05:19:53, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **21 min of 26 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 27 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

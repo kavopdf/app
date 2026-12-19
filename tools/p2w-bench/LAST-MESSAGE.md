@@ -1,6 +1,49 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 05:19 → running IST · 26 min**
+**19 Dec 2026 · slot 05:19 → 05:46 IST · 27 min**
+
+**STAGE A.** Google refuses **3** of 244 on page count; LibreOffice refuses **0**. While either is above
+zero the only legal row is `[page-count]`, so that is the only row this run touched. Nothing became
+clean, no refusal count moved, and no engine change was landed - what moved is the explanation.
+
+| renderer | pass every check offered | refused (page count) | rows current on the tree engine |
+|:--|--:|--:|:--|
+| **Google** (primary) | **13** (241 scored) | **3** of 244 | 244 of 244 |
+| **LibreOffice** (secondary) | **68** (241 scored) | **0** of 244 | 244 of 244 |
+
+The three refusals: `041122-Account_Opening_Form` (renders 12, source 9),
+`Account_Opening_Form_Fillable_filled` (12, source 9), `Prakashan_Print_Fidelity_Handbook` (11, source 10).
+
+### What this run measured
+
+Three arms, all on the bytes this tree ships, every Google number from Google's own export of the
+document and every LibreOffice number from `soffice` on the same file. `regress.py --check` on the full
+corpus: **PASS**.
+
+1. **`w:cantSplit` is inert in Google.** Stripped from all 88 rows: LibreOffice **9**, Google **12**, and
+   the export's text is identical page by page on all 12 pages. That refutes the recorded arm reading
+   "cantSplit OFF → 11/12/11, LO 8/8/10", and refutes the structural story that rows 44 and 78 invent
+   the p7→p8 and p9→p10 breaks.
+2. **The blank twelfth page is a trailing spacer, and it costs one page on both forms.** Lowering the
+   last spacer's `w:before` 1819 → 1699 twips (6 pt): `041122` Google **12 → 11**, p12 gone, LibreOffice
+   **9 → 9**; the twin Google **12 → 11**, LibreOffice **9 → 9**. p11's ink moves 789.6 → 783.6, exactly
+   the 6 pt, and no other page moves.
+3. **The dose curve, so the next run does not guess:** the same spacer at −2 pt leaves Google at **12**
+   with p12 still empty; at −6 pt it is **11**. The shortfall is between 2 and 6 pt - above
+   `18_displacement`'s tolerance `clamp(0.35*size, 1.5, 4.5)` - so the rule must be judged on the other
+   41 checks and on the full corpus, not on the page count alone.
+
+### The root cause, in numbers
+
+`041122` is authored as nine page segments by eight explicit page breaks. Google's 12 pages are
+**9 segments + 2 overflowed segments + 1 blank page**. LibreOffice carries the same file in 9 pages at
+7,250.8 pt of ink; Google spends 4,477.5 pt of the 10,104 pt of page it emits on empty paper. Segment 7
+(Annexure-1, FORM NO.60) needs **313 pt** more than a page in Google; segment 8 needs **7 pt**.
+
+The third refusal is not a page-count defect at all: **Google's import of `Prakashan` drops 17,638 of the
+29,331 characters in the .docx** - 60 % of the text - and turns 1,280 vector drawings into 480 images.
+Its page count is downstream of a content loss that no earlier arm on this class had measured.
+
 
 
 ## Clean count
@@ -46,10 +89,40 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+STAGE A allows one row and this run took it: page-count, on all three refused documents at once. Three
+things came out of it and none of them is a landed fix.
+
+The first is a refutation with a control. The previous runs' structural story - rows 44 and 78 refuse to
+split, so they invent the two overflow breaks - is false: stripping `w:cantSplit` from all 88 rows
+changes nothing in Google, page for page, and nothing in LibreOffice. That is the second time a recorded
+arm on this row has failed to reproduce on today's bytes, and it is the reason the next run should
+measure a "known" result again before building on it.
+
+The second is a real lever that stops one page short of a fix. The blank last page is not a rendering
+whim: it is a spacer paragraph that pushes the final paragraph past the page edge by more than the 11 pt
+that was left. Giving up 6 pt of that spacer removes the blank page on both forms, reproducibly, with
+LibreOffice unmoved. It buys 11 pages and never 9, so it clears no refusal - and it moves the last
+page's content by 6 pt, which is above the displacement tolerance, so it has to be measured against the
+other 41 checks and on the full corpus before it can land. That work is a writer change that rewrites
+the bytes of most of the 244 and would leave the whole Google store stale in a run that cannot
+re-measure 244 documents through Drive (`OWNERSHIP.md` §4b). Landing it half-measured is worse than
+leaving it measured and recorded, so it is recorded: attempts 196-198 carry the construct, the dose
+curve and the two documents it moves.
+
+The third is the largest thing found here and it was hiding behind a page count. `Prakashan` is refused
+for 11 pages against 10, and every arm ever aimed at it has been aimed at a height. Its Google export
+carries 11,693 of the 29,331 characters in our .docx. That document is not one page too long in Google;
+it is 60 % missing, and the page count is a symptom. Until that is explained, any arm on its page count
+is aimed at the wrong number.
+
+So: Google refused is still 3, LibreOffice still 0, and STAGE A is not cleared. What changed is that
+one of the three refusals is now understood to the character, one has a measured one-page lever with a
+dose curve, and one has had its diagnosis replaced with the truth.
 
 ### The run before this one said
 
+>
+>
 > STAGE A. Google refuses 3, LibreOffice refuses 0. The only legal row is [page-count].
 >
 > I took page-count:041122-Account_Opening_Form, attempt 24. The work was not a new idea on top of
@@ -125,12 +198,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:19 → running · 26 min |
+| Slot window | 05:19 → 05:46 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 48 |
 | Longest silence | **16.9 min** — from 05:19:53, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **21 min of 26 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 27 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
