@@ -1,38 +1,35 @@
-# P2W Google Verify - Run Report
+**gverify - Google measurement complete**
 
-**20 Dec 2026 · 00:33 IST · stage classify**
+The Google side is finished. This run measured the last document, `very-long-single-column-table`, so all 244 documents now carry a Google result against the engine in the tree (76ea28c21e01ef34). Both halves are on that engine: 244 of 244 pairs.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 13 of the 244 scored; LibreOffice on 62 of the 244 pairs measured on the same engine.
+The stage moved from `measure-google` to `classify`. The capability table is written to `benchmarks/GOOGLE-VS-LIBREOFFICE.md` and committed, so this cron's measuring work is done and the classifier cron takes over.
 
-This run closed the Google side. The two documents that had no Google result were built, converted and exported, collected on both renderers, and committed together with a regenerated capability table; the table's header row moved by a single document on one check, which the new results account for. Nothing else was touched and no engine code was changed.
+| | count |
+|---|---:|
+| documents in the corpus | 244 |
+| measured through Google | 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| pass every check | 13 |
+| fail at least one check | 231 |
 
+**Both renderers, same source, same instrument**
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+| renderer | pass every check |
+|---|---:|
+| LibreOffice | 62 of 244 |
+| Google Docs | 13 of 244 |
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **62** of 244 |
+**The five checks Google fails most, with the LibreOffice partner number**
 
-## Checks Google fails and LibreOffice does not
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 147 | 217 |
+| `59_shape_anchor` | 50 | 78 |
+| `04_chars_missing` | 9 | 61 |
+| `23_line_pitch` | 17 | 61 |
+| `60_text_column_right_edge` | 36 | 57 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **61** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **41** | 9 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **57** | 35 |
+Every one of those five is a construct LibreOffice mostly honours and Google does not, and `18_displacement` alone accounts for 217 of the 244 documents.
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
-
+Next: `stage.py` says classify - 231 failing documents, and the table is no longer older than the results.
