@@ -2090,3 +2090,4 @@
 {"t": 1797711225.932242, "ist": "01:43:45", "ev": "beat", "d": "p2w.py: scoring 71_invoice_space_aligned_no_ (4 in this pass)"}
 {"t": 1797711235.3969567, "ist": "01:43:55", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (6 in this pass)"}
 {"t": 1797711244.8276012, "ist": "01:44:04", "ev": "beat", "d": "p2w.py: scoring 75_merged_header_cell_three_ (8 in this pass)"}
+{"t": 1797711254.363573, "ist": "01:44:14", "ev": "beat", "d": "p2w.py: scoring 77_arabic_rtl_document (10 in this pass)"}
