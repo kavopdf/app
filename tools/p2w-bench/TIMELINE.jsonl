@@ -31627,3 +31627,6 @@
 {"t": 1797683441.2091873, "ist": "18:00:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797683446.7545788, "ist": "18:00:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797684852.0714061, "ist": "18:24:12", "ev": "beat", "d": "stage B: regression row 1, auto line-box identity root-caused by sub-agent; reading engine code"}
+{"t": 1797684871.9098263, "ist": "18:24:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797684876.0939047, "ist": "18:24:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797685041.689519, "ist": "18:27:21", "ev": "beat", "d": "proved f8e22bf28 is the 3-document regression: parent engine reads 2.36/2.01/43.32, tree reads 41.32/32.40/67.85, same pod/renderer; testing a revert"}
