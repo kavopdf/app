@@ -1,16 +1,11 @@
 {
- "agents": [
-  "explAUDIT-01",
-  "explGATE-01"
- ],
- "attempts": 3,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797693843.1532567,
+ "started": "20:54",
+ "window_for_claim": 1797693843.1532567,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "20:05",
- "started_ts": 1797690950.0858996
+ "agents": [],
+ "docs_improved": 0
 }
