@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797690950.0858996
   },
-  "fixer_doing": "row 1 diagnosed and written up; writing the report",
-  "fixer_doing_since": 1797691911.3195522,
   "fixer_engine_at_claim": "f8e22bf28",
   "fixer_last_beat": 1797691911.3195527,
-  "fixer_started": 1797690950.0858996,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
