@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 196,
+  "attempts": 197,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-18 20:00",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "HEAD"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ARM 3 REVERTED - fold-zeroparas.py deletes the paragraphs that declare 0.05 pt and draw nothing. 173/195/10 paragraphs on the three, 475 pt of measured pure charge on 041122: 12 -> 12, 12 -> 12, and Prakashan 11 -> 12 (WORSE - its last page ends at 818.9 of 842.0 pt, so 27 pt off the pages above moved a cantSplit row across a boundary and bought a sheet). Tag armF-18dec-relay.",
-    "total": 4
-   },
    {
     "at": "2026-12-18 20:10",
     "changed": {
@@ -214,6 +202,18 @@
     "outcome": "lead",
     "reason": "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Go",
     "total": 4
+   },
+   {
+    "at": "2026-12-19 05:41",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the sz=2 drawing run costs 8 documents a check and buys no clean page - 7b38fcc0f "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 i",
+    "total": 4
    }
   ],
   "last": "2026-12-17 20:50",
@@ -373,12 +373,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "lead",
    "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Google's p11 ends with 11.00 pt of page left and still breaks, so p12 is emitted blank. Lowering that spacer's w:before 1819 -> 1699 (6 pt, a docx-level probe, no engine build): GOOGLE 12 -> 11 pages, p12 gone, p11 ink 789.6 -> 783.6 (exactly the 6 pt), LibreOffice 9 -> 9. This is the first arm on this row that moves the Google page count without a second page appearing anywhere. It does not clear the refusal (11 != 9): segments 7 and 8 still overflow by 334 pt and 7 pt. NOT LANDED - a writer change that shaves every document's trailing spacer changes the bytes of most of the 244 and would make the whole Google store stale (OWNERSHIP 4b), and the full-corpus regression was not run.",
+  "reason": "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -529,7 +530,8 @@
    "arm: row staircase declared 8 twips under Google's lattice point, bucket from the cumulative height, every row keeping its source height. Built and measured: Google 11/11/11, LibreOffice 9/9/10, 041122 scores 24/47 = HEAD's 24/47. REFUTED as a fix - removes the whole 63.0pt staircase and the refusal stands, because the deficit is 2525.7pt.",
    "SIZE CURVE MEASURED IN BOTH RENDERERS - the refusal is Google's sub-2.25 pt font floor, not a height dose. 041122 declares w:sz 2 (1 pt) on 1445 runs (40143 of 50206 chars); LO honours 1 pt, Google clamps it to 2.25 pt, text 1.80x wider, every fitted page overflows. Size-only builds, all sz=2 -> N: Google 12/10/10/13/15 pages at 1.0/2.0/2.5/4.0/6.0 pt; LO 9/10/10/10/12. Minimum is 10 in BOTH renderers at 2.0-2.5 pt and the source is 9, so no size clears it and the size alone makes LO 9 -> 10 (0 -> 3 LO refusals). At 2 pt the two renderers AGREE (10/10) on both Account forms - first time - and the residual sheet is section 7's FORM NO.60 table whose content is ~104 pt over the sheet; w:trHeight is hRule=atLeast on all 88 rows so lowering it (15*round(v/15)-8 on all 88) leaves LO at 10: the row staircase is inert for a second, independent reason. Nothing landed.",
    "ARM: cantSplit removed from all 88 table rows of the shipped 041122 docx (pure XML strip, no engine build). Built: the 244-doc corpus build already on this engine 4c4ab5349244b4f2 (gverify 244/244 current). Measured: LibreOffice 9 pages (unchanged, and this REFUTES the recorded arm reason 171 which had LO 8), Google 12 pages (unchanged). The Google export's per-page TEXT IS IDENTICAL to the HEAD control on all 12 pages (pymupdf get_text, page by page), so cantSplit is inert in Google on these two rows - refuting the structural reading that row 44 (231.5 pt) and row 78 (111 pt) invent the p7->p8 and p9->p10 breaks by refusing to split.",
-   "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Google's p11 ends with 11.00 pt of page left and still breaks, so p12 is emitted blank. Lowering that spacer's w:before 1819 -> 1699 (6 pt, a docx-level probe, no engine build): GOOGLE 12 -> 11 pages, p12 gone, p11 ink 789.6 -> 783.6 (exactly the 6 pt), LibreOffice 9 -> 9. This is the first arm on this row that moves the Google page count without a second page appearing anywhere. It does not clear the refusal (11 != 9): segments 7 and 8 still overflow by 334 pt and 7 pt. NOT LANDED - a writer change that shaves every document's trailing spacer changes the bytes of most of the 244 and would make the whole Google store stale (OWNERSHIP 4b), and the full-corpus regression was not run."
+   "ARM: the trailing spacer gives up 6 pt. The shipped 041122 docx ends .../tbl(427)/p(428) and the empty spacer paragraph before that table declares w:before=1819 twips (90.95 pt) + w:line=781 exact. Google's p11 ends with 11.00 pt of page left and still breaks, so p12 is emitted blank. Lowering that spacer's w:before 1819 -> 1699 (6 pt, a docx-level probe, no engine build): GOOGLE 12 -> 11 pages, p12 gone, p11 ink 789.6 -> 783.6 (exactly the 6 pt), LibreOffice 9 -> 9. This is the first arm on this row that moves the Google page count without a second page appearing anywhere. It does not clear the refusal (11 != 9): segments 7 and 8 still overflow by 334 pt and 7 pt. NOT LANDED - a writer change that shaves every document's trailing spacer changes the bytes of most of the 244 and would make the whole Google store stale (OWNERSHIP 4b), and the full-corpus regression was not run.",
+   "ARM REPEATED ON THE TWIN: Account_Opening_Form_Fillable_filled has the identical tail (spacer w:before=1819 w:line=781). Same 6 pt shave, docx-level probe: GOOGLE 12 -> 11 pages (p12 blank gone, p11 ink 789.6 -> 783.6), LibreOffice 9 -> 9. Two of the three refused documents now show the same one-page win from the same construct, so the trailing spacer that pushes the last paragraph over the page edge is a general defect, not a quirk of one form. Still refused (11 != 9) - segments 7 and 8 overflow by 334 pt and 7 pt. NOT LANDED, same reason as attempt 196."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
