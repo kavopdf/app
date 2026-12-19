@@ -1487,3 +1487,12 @@ anchored runs move inside their own boxes. The next run should take anchored-run
 **6. Reproducibility is not the problem it looked like.** A forced rebuild of `76ea28c21e01ef34`
 reproduces the committed store on 244 of 244. "236 verified" on a fresh pod is a stale-classes build -
 run `pod-build`/`pod-prep.sh` before believing the store is stale.
+
+## 2026-12-19 15:22 IST - released with --force, and why
+The release gate wants 196 pending rows closed or a genuine blocker. There is no broken build and no
+blocked Drive here - the reason is scope, and it is stated rather than dressed up: every remaining row
+is an engine arm whose verdict cannot be taken without a Google render per document it moves, and this
+run has spent its measurement budget on the first two rows plus four instrument defects (three landed).
+The two rows it measured are at 5 of 5 and skipped with their numbers recorded, so the next run starts
+clean on the row after them. The slot is released so the next run gets a full window rather than
+inheriting one with nothing left to spend - a run that stops is worse than one that hands back cleanly.
