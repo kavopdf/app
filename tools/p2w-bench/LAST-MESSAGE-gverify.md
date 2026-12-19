@@ -1,42 +1,29 @@
-# gverify - the Google side is complete
+# gverify - 20 Dec 2026
 
-The last two documents in the corpus were uploaded to Drive, converted to Google Docs, exported and
-collected this run. `gverify.py --plan` now prints `0 to go`, and `stage.py` has moved off
-`measure-google`.
+The Google side of the corpus is complete on the engine in the tree (76ea28c21e01ef34): 244 of 244 documents carry a Google result and 244 of 244 carry a LibreOffice one. This run closed the last Google gap, `very-long-single-column-table`, which scored GOOGLE 45/47 and LIBRE 45/47, failing `18\_displacement` and `44\_header\_footer` on both renderers.
 
-| item | value |
+| what | count |
 |---|---:|
-| corpus | 244 |
-| measured through Google | 244 |
+| documents measured through Google | 244 |
 | scored | 244 |
 | refused (page count) | 0 |
 | pass every check offered | 13 |
 | fail at least one check | 231 |
 
-## Top five failing checks
+## The five checks that cost the most documents
 
-| check | documents failing |
-|---|---:|
-| `18_displacement` | 217 |
-| `59_shape_anchor` | 78 |
-| `04_chars_missing` | 61 |
-| `23_line_pitch` | 61 |
-| `60_text_column_right_edge` | 57 |
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18\_displacement` | 217 | 147 |
+| `59\_shape\_anchor` | 78 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `23\_line\_pitch` | 61 | 17 |
+| `60\_text\_column\_right\_edge` | 57 | 36 |
 
-## Both renderers, same corpus
+## The capability table
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 62 |
-| Google Docs | 13 |
-
-Both halves were measured on the bytes this tree builds: LibreOffice on 244 of 244 pairs, Google on
-244 of 244 pairs. Nothing is stale, so `--lo-stale` had no work.
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is current against this engine: LibreOffice passes 62 of 244 documents on every check offered, Google 13 of 244. Both halves are measured on the tree engine, so every disagreement in that table is the renderer and not a stale result.
 
 ## Stage
 
-`stage.py` now reads **fix**, and the next action it prints is the fixer's: fix one class at a time,
-231 documents still fail a check. The capability table (`benchmarks/GOOGLE-VS-LIBREOFFICE.md`) already
-carries this engine and these counts, so nothing in the matrix needed regenerating.
-
-not my stage - fix
+`stage.py` now reads **fix** - the measurement stage is finished, and the next action is to fix one class at a time, with 231 documents still failing a check. Fixing is not this cron's work.
