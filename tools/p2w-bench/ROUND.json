@@ -4,12 +4,27 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "10:26",
+        "claim": 1797654591.217333,
+        "result": "anchor counts by category, emitter file:line, merge recommendation",
+        "role": "Explore",
+        "title": "Anchor XML anatomy: 2653/2656/502 anchors, 2316 identical 0.4pt rects, emitter at DocxWriter shapeRun:5481; merge-by-style gives 2463->12"
+      },
+      {
+        "at": "10:26",
+        "claim": 1797654591.217333,
+        "result": "falsifier found: 1483-anchor document not refused",
+        "role": "Explore",
+        "title": "Anchor hypothesis test: AUC 0.999 but 324_loan_amortisation_schedule has 1483 anchors and is NOT refused - anchor count is a correlate, not a sufficient cause"
+      }
+    ],
     "agents_for_claim": 1797654591.217333
   },
   "fixer_engine_at_claim": "5b83db014",
   "fixer_last_beat": 1797647611.9634566,
-  "fixer_started": 1797654591.217333,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
