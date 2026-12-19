@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "Scoped foot-band arm",
+  "Google-only displacement census"
+ ],
  "attempts": 3,
  "class": "",
  "docs_improved": 0,

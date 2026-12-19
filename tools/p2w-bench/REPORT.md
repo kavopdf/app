@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 22:58 → running IST · 54 min**
+**20 Dec 2026 · slot 22:58 → running IST · 1h 22m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 14.6 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 15.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
@@ -51,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 > The row is two checks, not three: `44_header_footer` is in the stored failing set and did not appear
 > in any of the four fresh renders of the same bytes. What is left of `18_displacement` on page 2 is
 > one constant, and it is made of two errors that pull the same way:
@@ -70,7 +72,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 14.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 15.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -79,18 +81,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Scoped foot-band arm` | general-purpose | 00:20 | - | not recorded |
+| `Google-only displacement census` | Explore | 00:20 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:58 → running · 54 min |
+| Slot window | 22:58 → running · 1h 22m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
-| Longest silence | **11.1 min** — from 23:22:07, after `corpus-slice: 46 of 46 converted` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **43 min of 52 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 67 |
+| Longest silence | **14.3 min** — from 23:51:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 8 |
+| Time with no tool call | **71 min of 82 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,9 +103,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| build - compiling the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
