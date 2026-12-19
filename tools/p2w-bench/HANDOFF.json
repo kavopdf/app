@@ -383,10 +383,6 @@
  "notes": [
   {
    "at": "04:51",
-   "text": "agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md"
-  },
-  {
-   "at": "04:51",
    "text": "agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md"
   },
   {
@@ -620,6 +616,10 @@
   {
    "at": "04:38",
    "text": "agent deployed: regression:mutual-fund-statement / B - how do the 194 pending rows break down and are the debt justifications still tru"
+  },
+  {
+   "at": "04:39",
+   "text": "attempt 4 on regression:mutual-fund-statement -> lead"
   }
  ],
  "plan": "",
