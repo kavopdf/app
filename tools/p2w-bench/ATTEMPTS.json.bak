@@ -5191,15 +5191,39 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:mutual-fund-statement": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-19 20:25",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-20 02:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only",
+    "total": 42
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-19T14:55Z",
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only shave LO 24.23; autoEm=1.10 LO 19.50->0.31 with Google 2 pages held but not corpus-verified. See FINDINGS/ROW1-MUTUAL-FUND-THE-FOOTER-PAYS-161-PT-OF-GROWTH-GOOGLE-DOES-NOT-CHARGE-20DEC-agent.md",
+  "reasons": [
+   "five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only shave LO 24.23; autoEm=1.10 LO 19.50->0.31 with Google 2 pages held but not corpus-verified. See FINDINGS/ROW1-MUTUAL-FUND-THE-FOOTER-PAYS-161-PT-OF-GROWTH-GOOGLE-DOES-NOT-CHARGE-20DEC-agent.md"
+  ],
   "state": "open"
  },
  "regression:newspaper-2col-fullwidth-headline": {
@@ -5230,6 +5254,38 @@
   "reason": "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own.",
   "reasons": [
    "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "regression:payslip-label-left-amount-right": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 02:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline;",
+    "total": 38
+   }
+  ],
+  "last": null,
+  "last_engine": "f8e22bf28",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 38,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
+  "reasons": [
+   "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run"
   ],
   "requeues": 0,
   "status": "OPEN"

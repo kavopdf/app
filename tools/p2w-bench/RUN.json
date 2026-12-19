@@ -4,7 +4,7 @@
   "regrgeneral-purpose-02"
  ],
  "attempts": 3,
- "class": "regression:payslip-label-left-amount-right",
+ "class": "regression:06_rect_paid_stamp_red_transparent",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

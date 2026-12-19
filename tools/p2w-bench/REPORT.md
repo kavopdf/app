@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 02:18 → running IST · 24 min**
+**20 Dec 2026 · slot 02:18 → running IST · 26 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 212 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,13 +36,15 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:mutual-fund-statement` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:06_rect_paid_stamp_red_transparent` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 02:31 | **reverted** | 0/42 | five arms measured on both legs; footer pays 3225 tw (161 pt) of cell growth against Google's measured 26 pt, landing 133 pt high. keepauto=0 byte-identical; gap restored = 3 Google pages; pinned-only |
+| 02:44 | **reverted** | 0/38 | same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; |
+| 02:45 | **reverted** | 0/42 | -Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count p |
 
 ## Why nothing moved, in this run's own words
 
@@ -107,12 +109,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:18 → running · 24 min |
+| Slot window | 02:18 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
+| Tool beats | 41 |
 | Longest silence | **10.3 min** — from 02:20:12, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **20 min of 23 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **20 min of 25 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,14 +122,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `heartbeat from a run that does not hold fixer: gverify: measuring 2 remaining docs through Google`
 - `regression:mutual-fund-statement -> reverted`
+- `regression:payslip-label-left-amount-right -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

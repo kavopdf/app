@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "03:22",
-   "text": "attempt 192 on 00_page_count -> reverted"
-  },
-  {
-   "at": "03:22",
    "text": "attempt 193 on 00_page_count -> reverted"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "02:44",
    "text": "attempt 1 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
+  },
+  {
+   "at": "02:45",
+   "text": "attempt 1 on regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved)"
   }
  ],
  "plan": "",
