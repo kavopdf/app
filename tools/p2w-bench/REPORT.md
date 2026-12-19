@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 18:18 → running IST · 1h 04m**
+**19 Dec 2026 · slot 18:18 → running IST · 1h 07m**
 
 > **5 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.1 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **5** — 3 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 10.2 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 215 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **5** — 4 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,7 +36,7 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **27** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `open:one-page-rotated-180-degrees` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:gst-invoice-multipage-item-table` by hand instead |
 
 ## What was tried
 
@@ -45,6 +45,7 @@
 | 18:45 | **kept** | 3/None | page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documen |
 | 18:46 | **kept** | 1/None | page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the |
 | 18:46 | **kept** | 1/None | page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the |
+| 19:25 | **reverted** | 0/None | the three post-passes are innocent on this document: real-path conversion with them disabled and with them applied both read share5 28.55, identical, against a 10.44 baseline. The deficit is in the wr |
 
 ## Why nothing moved, in this run's own words
 
@@ -73,7 +74,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-19 09:16** - 10.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-19 09:16** - 10.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -82,18 +83,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `cach-01` | cache-key blast radius: a full 244 conversion throug | 19:22 | - | - |
+| `fres-01` | fresh-pod table mismatch: not a pod artifact - the t | 19:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:18 → running · 1h 04m |
+| Slot window | 18:18 → running · 1h 07m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **17.8 min** — from 18:27:21, after `proved f8e22bf28 is the 3-document regression: parent engine reads 2.3` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 31 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 62 |
+| Longest silence | **32.6 min** — from 18:49:58, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **61 min of 67 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,8 +105,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###############` |
 | record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 
@@ -116,9 +120,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 194. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 196. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 194 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 196 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B - the pending list. MEASURED THIS RUN, not read from the store: Google refused 0 and LibreOffice refused 0 of 244. The store carries no pages_src/pages_out for any of the 244, so its zero is an absent field, not a comparison - the three documents the 15:13 relay called refused were measured on the engine in the tree this run through release p2w-19dec-fixer-3pg with gpage.py: 041122-Account_Opening_Form 9 for 9, Account_Opening_Form_Fillable_filled 9 for 9, Prakashan_Print_Fidelity_Handbook 10 for 10, and the same three are 9/9/10 in LibreOffice. The relay's '11 for 9' does not reproduce; Stage A has nothing to take. PENDING FIRST: 195 rows. Row 1 regression:eq-fraction-03 has 3 of 5 attempts spent - all three measured and reverted (FINDINGS/THE-1-18EM-CHARGE-CANNOT-BE-SCOPED-ON-A-PAGE-PROPERTY-3-ARMS-MEASURED-19DEC-agent.md). DO NOT guess a fourth constant on that charge: 59 of the 89 regression rows and 69 of the 195 pending rows sit on documents the commit that landed it (e46dc8b21) made worse - 114 worse, 3 better, 126 unchanged - and the charge is 12.3 pt per LINE against Google's measured 6.25 pt median page growth on exactly the population it wrecks (FINDINGS/66-PERCENT-OF-THE-PENDING-LIST-IS-ONE-COMMITS-DEBT-19DEC-agent.md). Fit the charge to benchmarks/gverify/*.json displacement.med_dy for all 244 before building again.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

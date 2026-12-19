@@ -3,7 +3,7 @@
   "cach-01",
   "fres-01"
  ],
- "attempts": 5,
+ "attempts": 4,
  "class": "regression:gst-invoice-multipage-item-table",
  "counted": [
   [
