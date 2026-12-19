@@ -3787,3 +3787,45 @@ they disagree, Google wins and you say so.
 EVERYTHING ELSE IS YOURS. There is no person behind this pipeline for two months - not for a
 decision, not for a reboot, not for a judgement call. Decide on evidence, record the decision, and
 keep working.
+
+## 4d. NO REGRESSION OF ANY TYPE IS ACCEPTED - THE HARD RULE
+
+The user, 19 Dec: "future me kisi bhi type ke regression ko support nhi Kiya jaayega yeh hard rule
+hoga".
+
+**A change that makes any document worse on any check, on either renderer, is reverted in the run
+that made it. It is not frozen, not justified, not paid down later, not carried as debt, not
+described as a trade.** There is no exception for a change that also improves something else, and
+no exception for a check the document was already failing - worse is worse.
+
+This is stricter than the debt ratchet that was here before. That ratchet froze a document as worse
+than the 15 Nov baseline and then allowed the table to pay it down slowly. Measured 19 Dec that
+freeze holds **162 documents**. Those 162 predate this rule and are not what it is about: the rule
+governs what happens from today, and its whole point is that the number must not grow.
+
+**The check is mechanical, and it is the only one that counts:**
+
+    python3 tools/p2w-bench/regress.py --check          # must print PASS
+    python3 tools/p2w-bench/regress.py --stamp --only docx
+
+A PASS that was reached by adding a row to `DEBT-SNAPSHOT.json` is not a PASS. If the debt count is
+higher after a change than before it, the change regressed something and comes out.
+
+**Where a regression is allowed to be named at all:** in a finding, with the document, the check,
+the before number and the after number, and a statement that the change was reverted because of it.
+That record is what stops the next run rebuilding the same thing.
+
+## 4e. A FALL IN THE CLEAN COUNT IS NOT A REGRESSION UNTIL THE ENGINE MIX IS ONE
+
+Measured 19 Dec: LO read 62 clean against 68 the day before and it looked like six documents lost.
+It was not. The LO store held **11 rows still carrying an older engine** - 8 of them clean - so 62
+was a sum over two engines. On the engine in the tree the real figure was 54, with 11 documents
+simply not re-measured yet.
+
+So before calling any drop a regression, prove the population:
+
+    python3 -c "import json,glob,collections,sys; sys.path.insert(0,'tools/p2w-bench'); import gverify; t=gverify._engine_now(); print(collections.Counter(json.load(open(p)).get('engine') for p in glob.glob('benchmarks/gverify-lo/*.json')))"
+
+If more than one engine appears, the count is a mix and the only honest statement is "N measured on
+this engine, M not measured". A mixed number reported as a fall is the same disease as every other
+number in this file that did not describe the thing it was printed against.
