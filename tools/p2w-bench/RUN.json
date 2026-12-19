@@ -1,16 +1,13 @@
 {
- "agents": [
-  "refusal evidence digest",
-  "table column width probe"
- ],
- "attempts": 1,
- "class": "page-count:041122-Account_Opening_Form",
- "docs_improved": 0,
- "ended": "05:08",
- "ended_ts": 1797637082.7786136,
+ "started_ts": 1797637772.2925632,
+ "started": "05:19",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "05:04",
- "started_ts": 1797636870.765481
+ "needs_human": 0
 }

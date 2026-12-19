@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797637772.2925632
   },
+  "fixer_doing": "recording 3 measured arms on page-count (cantSplit inert, blank page, Prakashan text loss)",
+  "fixer_doing_since": 1797638809.2067592,
   "fixer_engine_at_claim": "5b83db014",
-  "fixer_last_beat": 1797634007.6312828,
+  "fixer_last_beat": 1797638809.2067597,
   "fixer_started": 1797637772.2925632,
   "history": [
     {
