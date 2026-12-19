@@ -177,4 +177,7 @@ Patches in hand that could land: **0**. Rows closed: **0**. Attempts recorded: *
 
 The next run should not guess a fourth constant. The charge is a guess at Google's real vertical
 growth, and `benchmarks/gverify/*.json` already carries `displacement.med_dy` for all 244; fit it
-there before building again.
+there before building again. Measured this run: the charge is **12.3 pt per line** (430 pt over a
+35-line page) while Google's real page growth is a median **6.25 pt** on the 114 documents it
+worsened and **15.40 pt** on the other 130 — a per-line charge cannot model a per-page quantity, and
+`med_dy` separates the two populations in the direction the argument needs.
