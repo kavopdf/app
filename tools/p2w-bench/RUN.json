@@ -1,16 +1,13 @@
 {
- "agents": [
-  "00_pA-01",
-  "00_pB-01"
- ],
- "attempts": 4,
- "class": "00_page_count",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "05:46",
- "ended_ts": 1797639417.6748679,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "05:19",
- "started_ts": 1797637772.2925632
+ "started": "05:55",
+ "started_ts": 1797639948.962096
 }
