@@ -31917,3 +31917,42 @@
 {"t": 1797696583.570587, "ist": "21:39:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797696598.68099, "ist": "21:39:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797696603.9094808, "ist": "21:40:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797698711.9792726, "ist": "22:15:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797698716.2497575, "ist": "22:15:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797698720.4333644, "ist": "22:15:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797698725.2309432, "ist": "22:15:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797698729.4837713, "ist": "22:15:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797699009.1766176, "ist": "22:20:09", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797699009.2260327, "ist": "22:20:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797699009.2481325, "ist": "22:20:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797699016.4546278, "ist": "22:20:16", "ev": "beat", "d": "relay: slot claimed 22:20, stage B row 1 (regression:59_landscape_mixed_portrait)"}
+{"t": 1797699018.91938, "ist": "22:20:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797699079.3846443, "ist": "22:21:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797699172.9212081, "ist": "22:22:52", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797699193.6885622, "ist": "22:23:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797699203.8446193, "ist": "22:23:23", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797699213.6685734, "ist": "22:23:33", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797699249.8771374, "ist": "22:24:09", "ev": "beat", "d": "corpus-slice: 10 of 162 converted"}
+{"t": 1797699259.9528604, "ist": "22:24:19", "ev": "beat", "d": "corpus-slice: 20 of 162 converted"}
+{"t": 1797699591.3933086, "ist": "22:29:51", "ev": "beat", "d": "corpus-slice: 10 of 59 converted"}
+{"t": 1797699597.4736822, "ist": "22:29:57", "ev": "beat", "d": "corpus-slice: 20 of 59 converted"}
+{"t": 1797699602.658151, "ist": "22:30:02", "ev": "beat", "d": "corpus-slice: 30 of 59 converted"}
+{"t": 1797699608.1378963, "ist": "22:30:08", "ev": "beat", "d": "corpus-slice: 40 of 59 converted"}
+{"t": 1797699613.5168827, "ist": "22:30:13", "ev": "beat", "d": "corpus-slice: 50 of 59 converted"}
+{"t": 1797699618.8022153, "ist": "22:30:18", "ev": "beat", "d": "corpus-slice: 59 of 59 converted"}
+{"t": 1797699702.146544, "ist": "22:31:42", "ev": "beat", "d": "relay: re-measuring the 11 LO rows on an older engine"}
+{"t": 1797700034.8427238, "ist": "22:37:14", "ev": "beat", "d": "relay: re-measuring 59_landscape into the store through gverify --collect"}
+{"t": 1797700094.3603113, "ist": "22:38:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700098.5350347, "ist": "22:38:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700102.544359, "ist": "22:38:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700106.9245913, "ist": "22:38:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700111.0543106, "ist": "22:38:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700120.6751754, "ist": "22:38:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797700123.2658122, "ist": "22:38:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797700123.319434, "ist": "22:38:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700127.4226973, "ist": "22:38:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700131.4026632, "ist": "22:38:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700142.529986, "ist": "22:39:02", "ev": "attempt", "d": "regression:59_landscape_mixed_portrait -> lead"}
+{"t": 1797700142.5533195, "ist": "22:39:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797700142.574883, "ist": "22:39:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797700146.6338143, "ist": "22:39:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}

@@ -199,3 +199,5 @@
 | 19 Dec 20:53 | fixer | slot claimed - fixer running |
 | 19 Dec 20:53 | fixer | slot claimed - fixer running |
 | 19 Dec 21:39 | fixer | slot FORCED released - no reason given |
+| 19 Dec 22:20 | fixer | slot claimed - fixer running |
+| 19 Dec 22:39 | fixer | attempt regression:59_landscape_mixed_portrait -> lead (0/? moved) |

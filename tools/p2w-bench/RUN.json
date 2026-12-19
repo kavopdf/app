@@ -1,16 +1,13 @@
 {
- "agents": [
-  "regrA-01",
-  "pipeB-01"
- ],
+ "agents": [],
  "attempts": 2,
- "class": "",
+ "class": "regression:59_landscape_mixed_portrait",
  "docs_improved": 0,
- "ended": "21:39",
- "ended_ts": 1797696587.6848743,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "20:53",
- "started_ts": 1797693792.6954744
+ "started": "22:20",
+ "started_ts": 1797699007.1483183
 }

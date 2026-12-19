@@ -1,251 +1,268 @@
 {
- "at": "2026-12-18T09:02:39",
- "checks": "410325-1797582387",
+ "name": "59_landscape_mixed_portrait",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-19T17:07:38",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "want": 2,
+ "pages": 2,
  "displacement": {
+  "med_dy": 6.1,
+  "worst_dy": 10.0,
+  "med_dx": -0.1,
   "bad_pages": [
    1
   ],
-  "med_dx": -0.1,
-  "med_dy": 4.1,
-  "n_out": 34,
+  "runs_matched": 55,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 39,
+    "n_out": 38,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 10.01,
+    "worst_over_tolerance": 3.57
+   }
+  ],
+  "n_out": 38,
   "out_runs": [
    {
-    "abs_pt": 24.79,
-    "dy": -24.79,
+    "abs_pt": 10.01,
+    "dy": 10.01,
     "size": 8.0,
     "text": "SVIT Civil Engineering  \u2022  Site visit re"
    },
    {
-    "abs_pt": 24.79,
-    "dy": -24.79,
+    "abs_pt": 10.01,
+    "dy": 10.01,
     "size": 8.0,
     "text": "Page 2"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 9.98,
+    "dy": 9.98,
     "size": 8.5,
     "text": "Unit"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 9.98,
+    "dy": 9.98,
     "size": 8.5,
     "text": "Dimensions"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 9.98,
+    "dy": 9.98,
     "size": 8.5,
     "text": "Detention time"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 9.98,
+    "dy": 9.98,
     "size": 8.5,
     "text": "Design value"
    },
    {
-    "abs_pt": 7.98,
-    "dy": 7.98,
+    "abs_pt": 9.98,
+    "dy": 9.98,
     "size": 8.5,
     "text": "Observed"
    },
    {
-    "abs_pt": 6.38,
-    "dy": 6.38,
+    "abs_pt": 8.38,
+    "dy": 8.38,
     "size": 8.5,
     "text": "Inlet chamber"
    },
    {
-    "abs_pt": 6.38,
-    "dy": 6.38,
+    "abs_pt": 8.38,
+    "dy": 8.38,
     "size": 8.5,
     "text": "2.4 m x 1.8 m x 2.1 m"
    },
    {
-    "abs_pt": 6.38,
-    "dy": 6.38,
+    "abs_pt": 8.38,
+    "dy": 8.38,
     "size": 8.5,
     "text": "18 min"
    },
    {
-    "abs_pt": 6.38,
-    "dy": 6.38,
+    "abs_pt": 8.38,
+    "dy": 8.38,
     "size": 8.5,
     "text": "15 min"
    },
    {
-    "abs_pt": 6.38,
-    "dy": 6.38,
+    "abs_pt": 8.38,
+    "dy": 8.38,
     "size": 8.5,
     "text": "17 min"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
+    "abs_pt": 7.63,
+    "dy": 7.63,
     "size": 8.5,
     "text": "Equalisation tank"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
+    "abs_pt": 7.63,
+    "dy": 7.63,
     "size": 8.5,
     "text": "9.0 m x 6.0 m x 3.5 m"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
+    "abs_pt": 7.63,
+    "dy": 7.63,
     "size": 8.5,
     "text": "7.6 h"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
+    "abs_pt": 7.63,
+    "dy": 7.63,
     "size": 8.5,
     "text": "8 h"
    },
    {
-    "abs_pt": 5.63,
-    "dy": 5.63,
+    "abs_pt": 7.63,
+    "dy": 7.63,
     "size": 8.5,
     "text": "7.4 h"
    },
    {
-    "abs_pt": 4.88,
-    "dy": 4.88,
+    "abs_pt": 6.88,
+    "dy": 6.88,
     "size": 8.5,
     "text": "SBR basin 1"
    },
    {
-    "abs_pt": 4.88,
-    "dy": 4.88,
+    "abs_pt": 6.88,
+    "dy": 6.88,
     "size": 8.5,
     "text": "12.0 m x 8.0 m x 4.5 m"
    },
    {
-    "abs_pt": 4.88,
-    "dy": 4.88,
+    "abs_pt": 6.88,
+    "dy": 6.88,
     "size": 8.5,
     "text": "11.2 h"
    },
    {
-    "abs_pt": 4.88,
-    "dy": 4.88,
+    "abs_pt": 6.88,
+    "dy": 6.88,
     "size": 8.5,
     "text": "10 h"
    },
    {
-    "abs_pt": 4.88,
-    "dy": 4.88,
+    "abs_pt": 6.88,
+    "dy": 6.88,
     "size": 8.5,
     "text": "11.0 h"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "Sludge drying bed"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "6.0 m x 4.0 m (4 beds)"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "\u2014"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "SBR basin 2"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "12.0 m x 8.0 m x 4.5 m"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "11.2 h"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "10 h"
    },
    {
-    "abs_pt": 4.13,
-    "dy": 4.13,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 8.5,
     "text": "11.4 h"
    },
    {
-    "abs_pt": 3.82,
-    "dy": 3.82,
+    "abs_pt": 5.82,
+    "dy": 5.82,
     "size": 9.5,
     "text": "Dr. S. Vedavathi"
    },
    {
-    "abs_pt": 3.82,
-    "dy": 3.82,
+    "abs_pt": 5.82,
+    "dy": 5.82,
     "size": 9.5,
     "text": "Head of Department, Civil"
-   }
-  ],
-  "pages": [
+   },
    {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 34,
-    "page": 2,
-    "runs": 39,
-    "worst_over_tolerance": 8.85,
-    "worst_pt": 24.79
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 9.0,
+    "text": "with a single section orientation cannot"
+   },
+   {
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 9.0,
+    "text": "This page is landscape\u037e the page before "
+   },
+   {
+    "abs_pt": 4.05,
+    "dy": 4.05,
+    "size": 9.5,
+    "text": "cent of its design capacity on the day o"
+   },
+   {
+    "abs_pt": 4.04,
+    "dy": 4.04,
+    "size": 9.5,
+    "text": "The measured detention times are within "
    }
-  ],
-  "runs_matched": 55,
-  "worst_dy": 24.8
+  ]
  },
  "docxml": "65354eb88c16f28be63a39a9ccbc543474de9b7346058e021a4b5478eb366baa",
  "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "44_header_footer",
-  "59_shape_anchor"
- ],
- "name": "59_landscape_mixed_portrait",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 2 of 2 is true of this engine",
- "pages": 2,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 2
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }
