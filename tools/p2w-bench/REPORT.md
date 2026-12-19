@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 22:58 → running IST · 1h 22m**
+**20 Dec 2026 · slot 22:58 → 00:22 IST · 1h 23m**
 
 
 ## Clean count
@@ -53,6 +53,8 @@
 
 >
 >
+>
+>
 > The row is two checks, not three: `44_header_footer` is in the stored failing set and did not appear
 > in any of the four fresh renders of the same bytes. What is left of `18_displacement` on page 2 is
 > one constant, and it is made of two errors that pull the same way:
@@ -90,12 +92,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:58 → running · 1h 22m |
+| Slot window | 22:58 → 00:22 · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 67 |
+| Tool beats | 72 |
 | Longest silence | **14.3 min** — from 23:51:07, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 8 |
-| Time with no tool call | **71 min of 82 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **71 min of 83 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -103,9 +105,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
 | build - compiling the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `###################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

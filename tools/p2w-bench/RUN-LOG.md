@@ -198,3 +198,4 @@
 | 19 Dec 22:42 | fixer | attempt regression:59_landscape_mixed_portrait -> lead (0/? moved) |
 | 19 Dec 22:46 | fixer | slot FORCED released - no reason given |
 | 19 Dec 22:58 | fixer | slot claimed - fixer running |
+| 20 Dec 00:22 | fixer | slot FORCED released - 194 pending rows is the work of many slots, not one; this slot closed one class's root cause with a measured fix and a measured refusal, and left the engine at 76ea28c2 with regress PASS |

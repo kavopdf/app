@@ -1,6 +1,92 @@
+# Fixer run — 20 Dec 2026 · slot 22:58 → 00:22 IST · 1h 23m
+
+## Which stage, and the two numbers that decide it
+
+**STAGE B — the pending list.** Both refusal counts read zero, so Stage A is closed and the only work
+is `pending.py`'s own list, 194 rows a fixer can take.
+
+| | |
+|---|---:|
+| Google, refused (page count) | **0** of 244 |
+| LibreOffice, refused (page count) | **0** of 244 |
+| **Documents clean in Google** | **13** of 244 |
+| Documents clean in LibreOffice | **62** of 244 |
+
+Google is primary. LibreOffice is quoted beside it, never alone.
+
+## What this run measured
+
+I took the subject the pending list is actually made of: `18_displacement`, which 217 of 244 documents
+fail in Google and 147 in LibreOffice, and which 49 fail in Google and **nothing else**.
+
+**The root cause is pinned to the twip, on seven documents.** The foot band of a page is pulled up by a
+charge the renderer never applies. `DocxWriter` charges every table cell line the excess of Google's
+1.18 em box over a **hairline**; on `table-with-no-header-row` the cells already declare `w:line=175
+exact` (8.75 pt) against Google's own 8.73 pt box, so the real growth is zero and the charge is 4264
+twips. The `FOOTERGAP` arm then pays that invented charge back out of the band's gap. Charged 213.2 pt,
+measured 215.67 pt. The same identity holds six more times — `eway-bill` 189.7 against 194.57,
+`insurance-policy-schedule` 174.8 against 180.97, `320_balance_sheet_statutory` 175.4 against 175.68,
+`351_omr_answer_sheet` 91.5 against 100.38, `landscape-page-inside-portrait-document` 90.2 against
+91.44, `301_lab_report_panel` 42.6 against 57.98.
+
+**Three forms of the fix were built and measured on the whole corpus, and all three are refused.**
+
+| form | LibreOffice clean | better | worse | why it is refused |
+|:--|--:|--:|--:|:--|
+| charge the excess over the declared box | **70** of 244 | 11 | 2 | 2 documents worse — reverted |
+| + a real-growth gate on the `FOOTERGAP` fallbacks | 62 of 244 | 0 | 0 | changes nothing; one document 14 → 16 out-runs |
+| scope it to the page whose crossing it causes | 67 of 244 | 6 | 0 | 5 documents gain one `w:before-any` — the google-safe ratchet refuses |
+
+The engine is back at `76ea28c21e01ef34`, the corpus reconverted, the LibreOffice half re-measured:
+**0 of 244 verdicts differ from the store the run started with**, so every number above is the change
+and not the instrument. `regress.py --check`: **PASS** on the full corpus.
+
+The last table row is the one worth carrying forward, because the check table cannot see it: the six
+wins and the five leaks are **one mechanism**. The corrected charge does not move the flow ledger at
+all (16590 twips before and after) — it moves the page-fit verdict, which turns `FOOTERGAP` off and the
+`AUTOPAGE` rewrite on, and the rewrite is what emits `w:before-any`. That is written into the finding so
+nobody rebuilds the scoped form.
+
+## Patches in hand
+
+| Patch | State |
+|:--|:--|
+| `PATCHES/19DEC-CELL-GROWTH-OVER-THE-DECLARED-LINE-8-CLEAN-2-REGRESSED.patch` | measured, **not landed** — 2 regressions |
+| scoped form | measured, **not landed** — 5 `w:before-any` |
+| real-growth gate on the `FOOTERGAP` fallbacks | measured, **discarded** — no effect |
+
+Landed: the finding, the patch file, the attempt records, the measurement state. Commit
+`425f478ca`, pushed to main.
+
+## Rows closed and attempts
+
+**Rows closed: 0.** No document became clean on either renderer, because every change that would have
+made one clean was refused by a rule this pipeline is required to keep.
+
+| Row | Attempt | What it measured |
+|:--|--:|:--|
+| `regression:59_landscape_mixed_portrait` | 3 of 5 | unchanged under all three forms — still fails `18_displacement` + `59_shape_anchor` |
+| `regression:351_omr_answer_sheet` | 1 of 5 | 41/42 → 42/42 under the fix, back to 41/42 on revert |
+| `open:Prakashan_Print_Fidelity_Handbook` | 1 of 3 | 29/47 → 28/47 under the unscoped fix — one of the two that refused it |
+
+Two agents deployed. The census one answered the question the next attempt needs: of the **71**
+documents that fail `18_displacement` in Google and pass it in LibreOffice, **32** are a whole-page
+offset, **21** a drift ladder, **3** a foot-band tail, **15** are not separable from the stored fields —
+and only **1** document is the reverse case. That is a population, not a single cause, and it is now on
+record with the counts.
+
+## What remains
+
+`18_displacement` still holds 217 Google documents, 49 of them solo. The class cannot be paid by the
+cell-growth charge without either making the auto rewrite stop emitting `w:before-any` or making the
+auto construct something Google honours. Both are larger than this class, and both need the Google leg
+measured before they land — 228 of 244 Google rows were current this run and none were re-rendered on
+a changed engine.
+
+The slot was released forced: 194 pending rows is the work of many slots, not one.
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 22:58 → running IST · 1h 22m**
+**20 Dec 2026 · slot 22:58 → 00:22 IST · 1h 23m**
 
 
 ## Clean count
@@ -50,6 +136,8 @@
 
 >
 >
+>
+>
 > The row is two checks, not three: `44_header_footer` is in the stored failing set and did not appear
 > in any of the four fresh renders of the same bytes. What is left of `18_displacement` on page 2 is
 > one constant, and it is made of two errors that pull the same way:
@@ -87,12 +175,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:58 → running · 1h 22m |
+| Slot window | 22:58 → 00:22 · 1h 23m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 67 |
+| Tool beats | 72 |
 | Longest silence | **14.3 min** — from 23:51:07, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 8 |
-| Time with no tool call | **71 min of 82 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **71 min of 83 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -100,9 +188,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
 | build - compiling the engine | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `###################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -123,3 +211,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

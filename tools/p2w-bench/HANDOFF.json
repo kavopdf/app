@@ -279,11 +279,6 @@
    "plan": ""
   },
   {
-   "at": "21:53",
-   "how": "released",
-   "plan": ""
-  },
-  {
    "at": "23:11",
    "how": "forced",
    "plan": ""
@@ -370,6 +365,11 @@
   },
   {
    "at": "22:46",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "00:21",
    "how": "forced",
    "plan": ""
   }
@@ -629,7 +629,7 @@
  "plan": "",
  "run": {
   "started": "22:58",
-  "ended": null,
-  "ended_how": null
+  "ended": "00:21",
+  "ended_how": "forced"
  }
 }
