@@ -22,10 +22,10 @@
     ],
     "agents_for_claim": 1797677394.1450448
   },
-  "fixer_doing": "p2w.py: scoring product-catalogue-code-left- (2 in this pass)",
-  "fixer_doing_since": 1797682237.3147128,
+  "fixer_doing": "score-slice: scoring, 121 s in",
+  "fixer_doing_since": 1797682352.9451632,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797682237.314713,
+  "fixer_last_beat": 1797682352.9451637,
   "fixer_started": 1797677394.1450448,
   "history": [
     {
