@@ -2197,6 +2197,35 @@ Every cron already writes its report into this repo and commits it:
     LAST-MESSAGE-health.md       stage state and ages
     LAST-MESSAGE-baseline.md     the corpus pass
     LAST-MESSAGE-classifier.md   the class table
+    LAST-MESSAGE-truth.md        the :30 clean count (new 19 Dec - it had no .md report at all)
+    LAST-MESSAGE-apk.md          the daily APK gate (was written, was not on this list)
+    LAST-MESSAGE-relay.md        the :10 relay (was written, was not on this list)
+
+**READ THEM FIRST, THEN WORK - WITH A CAP, AND MARK WHAT YOU READ.**
+
+The user, 19 Dec: "fixer cron aaye sabhi ka sabse latest report read kare usko read mark kare uske
+baad apne kaam ko karna start kar de isse kya hoga koi issue ya failure hoga toh usko fix karega."
+And: "ek cap lagana ki wo kitne number me aur kitne old report read kar sakta hai aisa na ho wo
+poora time report hee read kare."
+
+    python3 tools/p2w-bench/allreports.py --unread --mark-read   # what no run has read; marks them
+
+The cap is in the tool, not in your judgement, so you cannot talk yourself past it:
+
+    9 reports   - one per cron. The dated files (LAST-MESSAGE-fixer-0402.md, -relay-1447.md) are
+                  HISTORY, not a cron's current word: thirteen of the sixteen matching files were
+                  history, so an uncapped read spent most of its words on runs that are over.
+    48 hours    - a report older than this is NAMED AND SKIPPED, never read. Its numbers describe
+                  an engine that is not in the tree, and acting on them fixes a defect that may no
+                  longer exist. Measured 19 Dec: classifier 84 h, relay 64 h, baseline 56 h.
+
+**A skipped report is a finding in itself.** If a cron's report is past 48 h, that cron has stopped
+or is failing - say so in your report and let the watchdog's subject be your subject. Silence from
+a cron is not "nothing to say"; it is the thing this whole list exists to catch.
+
+**Budget: this read is minutes, not the slot.** `--unread` on a quiet day is one or two files. If it
+returns more than three, read them, note the one line that matters from each, and go to work - a run
+that spends its slot reading has fixed nothing, and the next run will read the same words.
 
     NEXT-RUN-03DEC-AGENT-FINDINGS.md   FOUR PROVED FINDINGS + the order to work them in
 

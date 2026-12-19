@@ -146,6 +146,30 @@ def main(argv):
     fp_before = fingerprint(before) if before else None
 
     changed = (fp_now != fp_before)
+
+    # THE REPORT FILE IS WRITTEN ON EVERY RUN, INCLUDING THE SILENT ONES.
+    #
+    # Silence is right for the chat: the user asked for this cron to speak only on change. But
+    # silence left the fixer with no truth report at all - measured 19 Dec, `allreports.py` named
+    # nine crons and this one had no `LAST-MESSAGE-truth.md` to read, only `TRUTH-LAST.json`. A
+    # cron that is working and a cron that is dead looked identical from the fixer's side, which
+    # is the failure mode allreports.py exists to close.
+    #
+    # So: the chat stays quiet, the repo gets a line with the time it was measured. The file is
+    # data, not instruction - the fixer weighs it like every other report.
+    try:
+        _lines = list(describe(now, before))
+        with open(os.path.join(HERE, "LAST-MESSAGE-truth.md"), "w", encoding="utf-8") as _f:
+            _f.write("# P2W truth - clean count\n\n")
+            _f.write("Measured %s. %s\n\n" % (
+                now.get("measured_newest") or "never",
+                "The numbers changed since the last run." if changed
+                else "No change since the last run - the chat stayed silent, this file did not."))
+            for _l in _lines:
+                _f.write("%s\n" % _l)
+    except Exception:
+        pass
+
     if not changed and "--force" not in argv:
         return 0                      # silence: the cron sends nothing
 

@@ -27,7 +27,24 @@ CURSOR = os.path.join(HERE, "REPORTS-READ.json")
 
 # The files each cron writes. Ordered so the fixer's own report reads first when times tie.
 ORDER = ["LAST-MESSAGE.md", "LAST-MESSAGE-gverify.md", "LAST-MESSAGE-watchdog.md",
-         "LAST-MESSAGE-health.md", "LAST-MESSAGE-baseline.md", "LAST-MESSAGE-classifier.md"]
+         "LAST-MESSAGE-health.md", "LAST-MESSAGE-baseline.md", "LAST-MESSAGE-classifier.md",
+         "LAST-MESSAGE-truth.md", "LAST-MESSAGE-apk.md", "LAST-MESSAGE-relay.md"]
+
+# A CAP, SO A RUN DOES NOT SPEND ITS SLOT READING.
+#
+# The user, 19 Dec: "ek cap lagana ki wo kitne number me aur kitne old report read kar sakta hai
+# aisa na ho wo poora time report hee read kare ... sabhi ka sabse latest report read kare".
+#
+# Two numbers, both about the report and never about the clock a run happens to start on:
+#   MAX_REPORTS - one report per cron. Nine crons, nine reports. The dated files
+#                 (LAST-MESSAGE-fixer-0402.md, -relay-1447.md) are HISTORY, not a cron's current
+#                 report: measured 19 Dec, thirteen of the sixteen files matching LAST-MESSAGE*.md
+#                 were history, so an uncapped read spent most of its words on runs that are over.
+#   MAX_AGE_H   - a report older than this is named and skipped, not read. Its numbers describe an
+#                 engine that is no longer in the tree, and a run that acts on them fixes a defect
+#                 that may not exist. Measured 19 Dec: classifier 15 Dec, baseline 17 Dec.
+MAX_REPORTS = 9
+MAX_AGE_H = 48.0
 
 # Lines that carry a problem rather than a number. A report's numbers are checked by lastmessage.py; these
 # are the sentences a run has to decide about.
@@ -64,9 +81,35 @@ def _reports():
     # An archived report (LAST-MESSAGE-fixer-1356.md) is history, not the cron's current word.
     out = [r for r in out if not re.search(r"-\d{4}\.md$", r[0])]
     rank = {n: i for i, n in enumerate(
-        ["fixer", "gverify", "watchdog", "health", "baseline", "classifier"])}
+        ["fixer", "gverify", "watchdog", "health", "baseline", "classifier",
+         "truth", "apk", "relay"])}
     out.sort(key=lambda r: (rank.get(r[2], 99), -r[1]))
+    # THE CAP, APPLIED HERE SO EVERY CALLER GETS IT.
+    #
+    # One report per cron, then the age cut. A report past MAX_AGE_H is returned separately by
+    # _too_old() so the run can name it instead of reading it - silence would read as "nothing to
+    # say", and the whole reason this file exists is that silence is the failure mode.
+    out = out[:MAX_REPORTS]
     return out
+
+
+def _too_old(rows):
+    """[(name, hours)] for reports past MAX_AGE_H. Named, never silently dropped."""
+    out = []
+    for p, _mtime, name in rows:
+        try:
+            age_h = (time.time() - _committed_at(p)) / 3600.0
+        except Exception:
+            continue
+        if age_h > MAX_AGE_H:
+            out.append((name, age_h))
+    return out
+
+
+def _fresh(rows):
+    """The rows a run should actually read: everything not past MAX_AGE_H."""
+    stale = {n for n, _h in _too_old(rows)}
+    return [r for r in rows if r[2] not in stale]
 
 
 def _cursor():
@@ -166,6 +209,21 @@ def main(argv):
         return 2
 
     now = time.time()
+    # THE AGE CUT, BEFORE ANYTHING IS PRINTED. A report past MAX_AGE_H describes an engine that is
+    # no longer in the tree; reading it invites a run to fix a defect that may not exist. It is
+    # NAMED here rather than dropped, because a silently missing report reads as "that cron has
+    # nothing to say" - and this file exists precisely because silence is the failure mode.
+    aged = _too_old(rows)
+    if aged and not only_unread:
+        print("!! %d report(s) are older than %.0f h and are NOT read - their numbers describe an "
+              "engine that is not in this tree:" % (len(aged), MAX_AGE_H))
+        for _n, _h in sorted(aged, key=lambda x: -x[1]):
+            print("     %-12s %.1f h old" % (_n, _h))
+        print()
+    rows = _fresh(rows)
+    if not rows:
+        print("every cron report is older than %.0f h - nothing current to read" % MAX_AGE_H)
+        return 3
     silent = _silent(rows)
     if silent and not only_unread:
         print("!! %d report(s) are far older than the rest - those crons may not be running:"
