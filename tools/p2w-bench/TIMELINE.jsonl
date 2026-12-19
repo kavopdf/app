@@ -30844,3 +30844,8 @@
 {"t": 1797658452.4546947, "ist": "11:04:12", "ev": "beat", "d": "read OWNERSHIP + the newest page-fit finding; pod-prep to build engine and corpus"}
 {"t": 1797658746.5888414, "ist": "11:09:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797658961.1627686, "ist": "11:12:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797658969.420324, "ist": "11:12:49", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797658969.4462206, "ist": "11:12:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797658969.4669452, "ist": "11:12:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797658973.2960591, "ist": "11:12:53", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797658973.3377674, "ist": "11:12:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
