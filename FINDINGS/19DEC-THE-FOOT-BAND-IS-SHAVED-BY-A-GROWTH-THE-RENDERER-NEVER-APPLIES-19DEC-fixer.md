@@ -147,3 +147,49 @@ refusal anywhere, since this is the ledger that decides page fit and a refusal o
 
 No detector was loosened, no document exempted, no row of `PROGRESS.md` rewritten, nothing deleted.
 `regress.py --check` PASS on the full corpus at the end of the run, with the engine reverted.
+
+---
+
+## The scoped arm was built in the same run, and it is REFUSED too — it leaks a `w:before-any`
+
+The scope named above was implemented and measured end to end on this run's own pod (244 of 244
+converted, LibreOffice re-measured on the new engine `90a573e2539b7b20`, compared document by
+document against the store at HEAD):
+
+    LibreOffice clean  62 -> 67     6 documents better, 0 documents worse on any of the 42 checks
+    238 of 244 documents unchanged on every check
+
+    table-with-no-header-row             46/47 -> 47/47
+    very-long-single-column-table        45/47 -> 47/47
+    301_lab_report_panel                 46/47 -> 47/47
+    320_balance_sheet_statutory          46/47 -> 47/47
+    351_omr_answer_sheet                 41/42 -> 42/42
+    02_stamp_rotated_15deg_upleft        40/42 -> 41/42
+
+`gst-invoice-3line-items` emits **byte-identical `word/document.xml` to HEAD** under the scope — its
+crossing is 2075 twips against a correction of 1807, so it is out of scope by construction — and
+`Prakashan` no longer gains `46_text_crossing_rule`. The two regressions of the unscoped form are gone.
+
+**And it is still not landable, for a reason the check table cannot see.** `regress.py --check` prints
+**REFUSED** on the `google-safe` ratchet: five documents gain one `w:before-any` each —
+
+    314_tender_rfp_boq 81->82 · 325_demat_holdings_statement 80->81 · 326_itr_computation 69->70
+    333_datasheet_spec_tables 139->140 · 381_incident_report_timeline 62->63
+
+None of the five moves on any of the 42 checks in either renderer, and that is exactly why this is
+worth writing down: the scope admits pages to the pinned-growth rewrite, the rewrite emits the auto
+construct, and the auto construct carries `w:before-any`. `regress.py --check` passes at HEAD, so the
+five rises are the change and not a stale mark. A construct Google does not honour spreading to five
+pages outranks six documents gaining a check — non-negotiable 4 — and the arm comes out.
+
+### The narrowing this leaves
+
+The scope must be tightened one level further: a page may keep the corrected charge only where the
+rewrite it admits **does not** emit `w:before-any` — i.e. the corrected charge may un-clamp the foot
+band's gap (which is what the six wins need) but must not be what decides *whether the page is
+rewritten at all*. The six wins all come from the gap no longer being clamped; the five leaks all come
+from a page being rewritten that was not. Those are two different decisions sharing one charge, and
+separating them is the arm to build.
+
+Also still unmeasured, and it must be measured before anything lands: the Google leg on the new
+engine. 228 of 244 Google rows were current this run and none were re-rendered on it.
