@@ -153,3 +153,17 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 Written by report.py from committed files only. Every number above is read from
 ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
 and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+
+## Agents
+
+**Zero sub-agents produced work, and the reason is measured, not assumed.** One was deployed at
+22:16 IST (`Explore`, to bisect the 59_landscape regression against the 15 Nov engine). It returned:
+"`/scratch/work/CS` does not exist ... `Onyx-Node/CS` returns 404" - a sub-agent's sandbox has its
+own filesystem and the GitHub App it inherits reaches neither this repository nor `kavopdf/app`.
+So a sub-agent cannot read this repo, cannot run its tools and cannot measure anything; deploying
+two would have cost two slots and produced two apologies. The work was done in this slot instead.
+
+That is the blocker to release against: not budget, not a missing finding - **the sub-agent sandbox
+has no access to the repository this pipeline lives in.** Either the App is installed on
+`kavopdf/app`, or the brief's two-agent requirement needs a route that does not assume a sub-agent
+can see the tree.
