@@ -1550,3 +1550,23 @@ VERIFIED on one leg only, and this is the honest limit: with the gate READY the 
 the store currently reads `236 verified of 244` (see the reproducibility defect in
 `FINDINGS/59-LANDSCAPE-IS-A-COMPOUNDING-RUNG-NOT-A-PLACEMENT-20DEC-relay.md`), and with 8 rows
 unmeasured `stage.py` returns `measure-google` before it ever reaches the classify test.
+
+## 20 Dec 02:30 - the gverify cron prompt still carries the wrong Drive sample
+
+The cron prompt for the gverify slot still tells the run to call
+`GOOGLEDRIVE_UPLOAD_FILE(path=..., folder_id=...)` and then export. All three parts are wrong: the tool
+takes `file_to_upload={name,mimetype,s3key}` and `folder_to_upload_to`, an uploaded .docx is a blob and
+cannot be exported, and the working flow is three calls. The brief already carries the correction.
+
+Measured 20 Dec, the route that actually ran and closed the Google side: push the staged .docx to a
+branch, then inside one `run_program`
+
+    GOOGLEDRIVE_UPLOAD_FROM_URL(source_url=<raw.githubusercontent.com/.../benchmarks/gverify-stage/<name>.docx>,
+                                name=<name>, mime_type="application/vnd.google-apps.document",
+                                parent_folder_id="1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij")
+    GOOGLEDRIVE_DOWNLOAD_FILE(fileId=<id>, mime_type="application/pdf")
+    subprocess: gverify.py --collect <name> <workspace_path from artifacts[0]>
+
+No staging failure, no refusal, no per-document `upload` call. `--collect` takes the local
+`workspace_path` the download returns, not an s3url. The staging branch is left in place - OWNERSHIP.md
+section 5 forbids deleting anything.

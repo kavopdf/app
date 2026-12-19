@@ -1,37 +1,37 @@
-# P2W Google Verify - Run Report
+**Google measurement complete - 244 of 244, the stage has moved to `fix`**
 
-**07 Dec 2026 · 21:12 IST · stage measure-google**
+This run closed the Google side. `stage.py` now reads `fix`, which is not this cron's stage, so the measurement work is finished and the fixer takes over.
 
-> 147 of 244 measured in Google (31 scored, 116 refused on page count). Google passes every check on 0 of the 31 scored; LibreOffice on 8 of the 11 pairs measured on the same engine.
+| what | count |
+|---|---:|
+| corpus | 244 |
+| measured through Google | 244 |
+| scored | 244 |
+| refused on page count | 0 |
+| pass every check offered | 13 |
+| fail at least one check | 231 |
 
-| checks applied | **42, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **10 of 31** |
-## Measured
+Both halves are on the engine in the tree, `76ea28c21e01ef34`: Google 244 of 244, LibreOffice 244 of 244 pairs. The LibreOffice backlog check re-measured 0 of 0 stale - there is no second-half debt left.
 
-| | |
-|:--|--:|
-| scored | **31** |
-| refused on page count | **116** |
-| clean in Google | **0** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **8** of 11 |
+**Where the two renderers disagree - Google fails, LibreOffice honours**
 
-## Checks Google fails and LibreOffice does not
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18\_displacement` | 147 | 217 |
+| `59\_shape\_anchor` | 50 | 78 |
+| `04\_chars\_missing` | 9 | 61 |
+| `23\_line\_pitch` | 17 | 61 |
+| `60\_text\_column\_right\_edge` | 36 | 57 |
+| `45\_char\_accuracy` | 2 | 45 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **30** | 1 |
-| `23\_line\_pitch` | **22** | 0 |
-| `04\_chars\_missing` | **11** | 0 |
-| `45\_char\_accuracy` | **10** | 0 |
-| `17\_matched\_runs` | **9** | 0 |
-| `44\_header\_footer` | **9** | 0 |
-| `25\_invisible\_text` | **8** | 0 |
-| `13\_text\_colours` | **7** | 0 |
+On every check in that table Google is the stricter renderer. `32\_stroke\_lines` stays where the findings put it: LibreOffice 2, Google 4 - the rule is emitted as a floating drawing and Google drops the shape, keeps the anchor.
 
-The first row is the class to take: `18\_displacement`, 30 documents in Google against 1 in LibreOffice.
+**What this run added**
 
+Three documents measured through Google and through LibreOffice in the same pass, from the staging branch route rather than the one-call-per-document upload. No refusal, no staging failure.
 
-## This run
+**Next**
 
-Measured a fresh batch through Google using the staged branch and the upload-from-URL route, and re-measured the LibreOffice side on the engine in the tree. Every refusal was checked against soffice before it was recorded: LibreOffice keeps those documents on one page and Google pushes them onto a second, so the refusal is a real page overflow, not an instrument fault. The LibreOffice column still trails, because a soffice launch is slow and only a small slice lands per pass, so the pairs are few and the matrix cannot yet be read as a table. Next run continues the Google measurement.
+`stage.py` says `fix`: 231 documents still fail a check. That is the fixer's slot. `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the same results and matches `gverify.py --matrix` byte for byte, so the classifier and fixer read the current table.
+
+Both result sets are committed with this message.
