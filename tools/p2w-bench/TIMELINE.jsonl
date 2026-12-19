@@ -2078,3 +2078,4 @@
 {"t": 1797711056.993539, "ist": "01:40:56", "ev": "beat", "d": "p2w.py: scoring 50_invoice_coloured_total_ro (4 in this pass)"}
 {"t": 1797711066.6935377, "ist": "01:41:06", "ev": "beat", "d": "p2w.py: scoring 52_one_cm_margin_wide_body (6 in this pass)"}
 {"t": 1797711076.4857242, "ist": "01:41:16", "ev": "beat", "d": "p2w.py: scoring 54_two_column_body_full_widt (8 in this pass)"}
+{"t": 1797711126.57331, "ist": "01:42:06", "ev": "beat", "d": "re-measuring full corpus on the SPACER_SPEND_FRAC=1.00 engine: 124 of 243 scored"}
