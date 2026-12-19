@@ -3435,7 +3435,7 @@
   "state": "open"
  },
  "page-count:59_landscape_mixed_portrait": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -3502,6 +3502,19 @@
     "at": "2026-12-15 04:40",
     "outcome": "reverted",
     "reason": "two forms of the same shave, both measured. (a) corrected scope + derived debt: this page unchanged 14.67->14.67 on the full corpus. (b) trailing-only form (shave only a gap with no ink after it, so d"
+   },
+   {
+    "at": "2026-12-19 20:13",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "rung: budget a uniform grid's rung spend in twips, not rows"
+    },
+    "completed": 0,
+    "moved": 23,
+    "outcome": "reverted",
+    "reason": "RUNG BUDGETED IN TWIPS ON A UNIFORM GRID (attempt 7). Measured first, not guessed: the annexure table on page 2 is a 9-row uniform grid at 18.00 pt pitch and the emitted rows are laid at 17.50 pt, so every row is ROW_RUNG_UNDER_TW short and the drift runs -1.20, -1.28, -1.78 ... -4.48 pt at row 9 - which is 1.46 pt past the check's 3.02 pt tolerance at size 9.5 and is the whole of this document's 18_displacement failure on BOTH renderers (LO 41/42, Google 40/42). Change: ROW_RUNG_GRID_BUDGET_TW=50 caps a uniform grid at five runged rows instead of ten (ROW_RUNG_MAX_ROWS is a row count, and a row count cannot bound a sum). BUILT and MEASURED: worst drift -4.48 -> -3.60 pt, so it moves in the right direction and is still 0.58 pt outside tolerance; the check still fails, so the row does not close. 23 of 244 documents moved. Reverted because a half-measure that changes 23 documents cannot be measured on the Google leg in this slot, and the gate refused the commit on the unmeasured engine (correctly). NEXT: the residual -3.60 is NOT the rung - rows 1 and 2 are unchanged (+0.82, +0.22) under the cap - so a second contribution of about 1.8 pt lives in the same table. Find it before re-tuning the budget; do not set the budget to 40 to fit this one document (a rule for one document)."
    }
   ],
   "last": null,

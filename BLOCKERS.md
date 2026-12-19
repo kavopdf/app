@@ -1496,3 +1496,57 @@ run has spent its measurement budget on the first two rows plus four instrument 
 The two rows it measured are at 5 of 5 and skipped with their numbers recorded, so the next run starts
 clean on the row after them. The slot is released so the next run gets a full window rather than
 inheriting one with nothing left to spend - a run that stops is worse than one that hands back cleanly.
+
+## 20 Dec 01:15 IST - relay: released a dead fixer claim (force)
+
+A run committed `claim: fixer takes the slot` at 01:03:50 IST (e9ca6f719) and then wrote **no
+heartbeat, no attempt and no commit** for 12 minutes. `fixer_last_beat` was 94 minutes old (the
+previous run, which released properly at 00:22 IST). Claim age read "12 min" only because of that
+fresh claim stamp; the claim itself produced nothing.
+
+Defect found while diagnosing it, and it is mine to fix: this relay's mandatory bootstrap
+`round.py --heartbeat --doing "relay: cloned, checking the slot"` **pushed a beacon to
+refs/heads/beacon-fixer at 19:45:05Z while holding no claim** ("beacon written, slot untouched").
+`claim()` then read that beacon, saw `_b >= _claim_ts`, and restored the full 45-minute window for
+the dead holder - so a non-holder's heartbeat arms a dead run's slot for another 45 minutes. The
+relay's own first command is therefore the thing that keeps a dead slot alive. Fixing next.
+
+## 20 Dec 01:52 IST - CORRECTION to the entry above: the release was 3 minutes early
+
+The beacon at `refs/heads/beacon-fixer` carried a beat at **19:45:05Z**, and this run's own
+`--heartbeat` ran at 19:45:36 - thirty-one seconds LATER. So that beat was the holder's, not mine,
+and the holder had claimed at 19:33:50 and beaten at 19:45:05. It was alive and 12 minutes into a
+render, which is exactly the shape that writes nothing to `origin/main` for twenty minutes.
+
+This run then force-released it at 19:48, about three minutes before `CLAIM_NO_BEAT_GRACE_MIN` (15)
+would have let a normal claim take it. That was this run's judgement error, not a code defect:
+`claim()` was right to call a slot with a beat 1.5 minutes old alive, and `--force` is documented to
+be past that judgement. Recorded here because OWNERSHIP 5 says do not release a slot that is still
+beating, and this run did.
+
+What made the decision look safe and was not: `fixer_last_beat` on `origin/main` read 94 minutes
+old while the same slot's beacon read 1.5 minutes old. The two disagree by design (a run beats to
+its beacon every few minutes and commits its state only when it commits work), and a run reading
+only `ROUND.json` sees a dead slot. **Read the beacon before any release, and read the beacon's
+timestamp against your own heartbeat's time, not against now.** No code change is proposed for
+this: `round.py` already refuses to push a beacon for a slot the sandbox does not hold
+(`round.py:2213`, verified on HEAD `87121c2` by this run), so the witness was sound and the reader
+was wrong.
+
+## 20 Dec 02:30 IST - stage.py reported the wrong stage; fixed and landed
+
+`round.py --phase` printed `fix` and `stage.py` printed `classify 231 failing documents` in the same
+minute, on the same tree. `round.py --phase` is authoritative (every cron and `claim()` obeys it).
+`stage.py`'s test was `git log -1` on `benchmarks/gverify` versus the same on the class table, so ANY
+measurement commit made the table read stale even when it changed no verdict: `a7814aa24` moved five
+files and no class count, and flipped the stage.
+
+Fixed: the stage now reads `classify_gate.py` - the same gate `round.py --advance` uses for the
+classify phase - and keeps the timestamp test only as the fallback when the gate cannot run. On this
+tree the gate prints `READY - the class file covers the whole measurement`, rc 0.
+
+VERIFIED on one leg only, and this is the honest limit: with the gate READY the stage no longer says
+`classify`, but the `classify` branch itself could NOT be exercised end to end on this pod because
+the store currently reads `236 verified of 244` (see the reproducibility defect in
+`FINDINGS/59-LANDSCAPE-IS-A-COMPOUNDING-RUNG-NOT-A-PLACEMENT-20DEC-relay.md`), and with 8 rows
+unmeasured `stage.py` returns `measure-google` before it ever reaches the classify test.

@@ -206,9 +206,37 @@ def compute():
         # Proved on 21 Nov: gverify's last commit 42bdcda 01:44:38, the live table's last
         # commit e86a88a 04:47:32. The table is current; the old code called it stale.
         classes = os.path.join(ROOT, "benchmarks", "DEFECT-CLASSES-GOOGLE.md")
-        have = _last_commit(os.path.join("benchmarks", "DEFECT-CLASSES-GOOGLE.md"))
-        newest = _last_commit(os.path.join("benchmarks", "gverify"))
-        if not os.path.exists(classes) or (have and have < newest):
+        # A NEWER RESULT IS NOT A CLASSIFIER OWING WORK - THE GATE IS.
+        #
+        # The test below compared the class table's last COMMIT with the newest commit under
+        # benchmarks/gverify. Any measurement commit therefore made the table read as stale, even
+        # when it changed no verdict at all, and `stage.py` then printed `classify` while the
+        # phase every cron actually obeys (`round.py --phase`, which reads ROUND.json) said `fix`.
+        #
+        # Measured 20 Dec 01:15 IST, on the tree at 76ea28c21e01ef34: the table's last commit was
+        # ff1e9627e 17:22:15Z and gverify's was a7814aa24 19:02:59Z, so `have < newest` and the
+        # stage read `classify 231 failing documents`. a7814aa24 touched five files - two Google
+        # rows, their two LibreOffice twins and GOOGLE-VS-LIBREOFFICE.md - and changed no class
+        # count. Meanwhile round.py's own classify exit condition, `classify_gate.py`, printed
+        # `READY - the class file covers the whole measurement` (rc 0), and all 39 signatures in
+        # the table equalled the count computed from the store. Two tools, one state, opposite
+        # answers, and the wrong one was advisory but printed first in every run's log.
+        #
+        # So the stage reads the gate instead of a timestamp: a table is stale when the gate that
+        # judges it says so, and the timestamp test is kept only as the fallback for a gate that
+        # cannot run (no python, no file). This is the same rule OWNERSHIP 4b states one level up:
+        # a number is only true for the instrument that owns it.
+        _stale = not os.path.exists(classes)
+        if not _stale:
+            try:
+                _gate = subprocess.run([sys.executable, os.path.join(HERE, "classify_gate.py")],
+                                       capture_output=True, text=True, timeout=180)
+                _stale = _gate.returncode != 0
+            except Exception:
+                have = _last_commit(os.path.join("benchmarks", "DEFECT-CLASSES-GOOGLE.md"))
+                newest = _last_commit(os.path.join("benchmarks", "gverify"))
+                _stale = bool(have and have < newest)
+        if _stale:
             return {"stage": "classify", "total": total, "measured": done,
                     "scored": ok, "refused": refused,
                     "failing": len(bad),
