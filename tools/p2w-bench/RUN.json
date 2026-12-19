@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Scoped foot-band arm",
-  "Google-only displacement census"
- ],
- "attempts": 3,
+ "started_ts": 1797708830.3890736,
+ "started": "01:03",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "00:22",
- "ended_ts": 1797706324.0703187,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "22:58",
- "started_ts": 1797701301.4721842
+ "needs_human": 0
 }
