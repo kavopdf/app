@@ -2167,6 +2167,7 @@
   "state": "skipped",
   "why": "reached 6 attempts without closing"
  },
+ "last_attempt": "2026-12-19T11:25Z",
  "open:364_event_ticket": {
   "attempts": 1,
   "history": [],
@@ -4860,8 +4861,13 @@
   "state": "open"
  },
  "regression:eq-fraction-03": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
+   {
+    "at": "2026-12-19 16:55",
+    "outcome": "reverted",
+    "reason": "attempt 4: CAP ON THE CHARGE (p2w.gxcap). googleLineExcessTw charges one 1.18em box per mixed-size auto line, and on a display-equation sheet that is a full box per line: probed 606 pages of 244, exactly 4 pages carry a charge larger than their own written content, eq-fraction-03 worst at extra=13277 vs written=12551. Mode 1 clamp to written: GXCAP fires (13277->12551) and the .docx is BYTE-IDENTICAL (zero zip entries differ) and share5 57.10 -> 57.10 - the page-end arms read the charge as a threshold, not a dose, which closes every dose/scope/clamp arm on this class. Mode 2 drop the charge when it exceeds written: whole corpus converted, exactly 4 of 244 bodies change; scored both ways on one pod, one engine, property on/off only: newsletter-3col-header-footer 6.31 -> 89.67 (+83.36), eq-fraction-03 57.10 -> 49.42, eq-mixed-06 70.67 -> 66.01, product-catalogue-code-left-price-right 70.44 -> 0.47. Three better, one destroyed by 83 points: REFUSED under OWNERSHIP 4d. Engine reverted, corpus rebuilt on 76ea28c21e01ef34 (244/244), regress.py --check PASS. ALSO MEASURED: measure1.py (raw ConvertAll) reads 2.75 on this arm where the corpus path (which applies the merge) reads 49.42 - a 46-point gap, so measure1.py is not an instrument for this document."
+   },
    {
     "at": "2026-12-19 15:28",
     "outcome": "reverted",
