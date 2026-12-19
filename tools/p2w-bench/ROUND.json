@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797724383.531831
   },
+  "fixer_doing": "row 1: preparing the autoEm arm, backing up the HEAD cache",
+  "fixer_doing_since": 1797724499.6824777,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797721790.4113991,
+  "fixer_last_beat": 1797724499.6824784,
   "fixer_started": 1797724383.531831,
   "history": [
     {
