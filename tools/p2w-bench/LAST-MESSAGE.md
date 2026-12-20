@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 11:14 → running IST · 28 min**
+**20 Dec 2026 · slot 11:14 → 11:51 IST · 37 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 162 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,13 +33,15 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **26** — improved, not fixed |
 | Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 11:27 | **reverted** | 0/None | spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_fil |
+| 11:51 | **reverted** | 0/None | spacer hairline 20tw (1pt) with dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - a floor on an exact line box is REFUTED as the cause |
+| 11:51 | **reverted** | 0/None | page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppresse |
+| 11:51 | **reverted** | 0/None | dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 |
 
 ## Why nothing moved, in this run's own words
 
@@ -104,18 +106,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-02` | read every finding on 18_displacement and 23_line_pi | 11:43 | 11:43 | not recorded |
+| `18_dB-02` | decompose the residual on the 47 sole-18 documents i | 11:50 | 11:50 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:14 → running · 28 min |
+| Slot window | 11:14 → 11:51 · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
+| Tool beats | 48 |
 | Longest silence | **12.2 min** — from 11:15:01, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 20 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **31 min of 37 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,9 +128,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **3 min** | `####` |
-| fix - diagnose and change the engine | **12 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **3 min** | `###` |
+| fix - diagnose and change the engine | **12 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
 | record - attempt, handoff, class rows | **4 min** | `####` |
 ## Best results this round
 

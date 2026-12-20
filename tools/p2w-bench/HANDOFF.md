@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 11:00 |
-| ended | still running |
-| how it ended | - |
+| ended | 11:52 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:18` agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers
-- `04:35` attempt 3 on regression:mutual-fund-statement -> lead
-- `04:38` agent deployed: regression:mutual-fund-statement / A - which commit made this document worse and is it a real engine regression or an u
 - `04:38` agent deployed: regression:mutual-fund-statement / B - how do the 194 pending rows break down and are the debt justifications still tru
 - `04:39` attempt 4 on regression:mutual-fund-statement -> lead
 - `04:39` attempt 5 on regression:mutual-fund-statement -> reverted
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:43` agent landed: 18_d / A -> tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md
 - `11:50` agent deployed: 18_d / B - decompose the residual on the 47 sole-18 documents into four shapes and name the
 - `11:50` agent landed: 18_d / B -> tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md
+- `11:51` attempt 26 on 18_displacement -> reverted
+- `11:51` attempt 27 on 18_displacement -> reverted
+- `11:51` attempt 28 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

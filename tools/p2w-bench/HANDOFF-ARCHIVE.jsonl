@@ -1740,3 +1740,6 @@
 {"_list": "notes", "_entry": {"at": "08:14", "text": "agent deployed: page-count / site-map - map the writer's page/segment layout model for a gated page-fit pass - returned "}}
 {"_list": "agents", "_entry": {"id": "explExplore-01", "class": "explore", "angle": "Explore", "question": "sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 041122 / Fillable / Prakashan, with measured before/after numbers and the untried arms named", "expected": "11:04", "deployed": "11:18", "status": "running", "finding": "", "deployed_at": "2026-12-19T11:18"}}
 {"_list": "notes", "_entry": {"at": "08:22", "text": "agent deployed: page-count / carrier - locate the blank sheet in the .docx bytes and name the arm - found body[402], th"}}
+{"_list": "notes", "_entry": {"at": "10:30", "text": "attempt 206 on 00_page_count -> reverted (0/3 moved)"}}
+{"_list": "notes", "_entry": {"at": "11:12", "text": "attempt 207 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "11:13", "text": "attempt 208 on 00_page_count -> reverted"}}
