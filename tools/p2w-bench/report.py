@@ -229,6 +229,18 @@ def _attempts_in_window(r):
     return n
 
 
+# THE RESTAMP PROOF, PRINTED AS A FACT AND NOT COUNTED AS A DISAGREEMENT.
+#
+# `grestamp.py --stamp` carries a verdict onto the engine in the tree on a byte proof (OWNERSHIP.md
+# 4b): if this engine produces the same word/document.xml, the render that was measured IS the render
+# this engine makes. Measured 20 Dec: all 172 restamped Google rows carry a docxml identical to the
+# body this tree builds - 172 of 172, no exception - yet the self-check counted every one of them as
+# a disagreement, so every run was told the store was suspect when it was exactly as trustworthy as a
+# fresh render. The line below now fires only on a row whose bytes do NOT match; the proved rows are
+# reported in their own row so nothing is hidden.
+_RESTAMP_NOTE = ""
+
+
 def self_check():
     """Every number this report prints that TWO files also describe, compared. Disagreements are listed.
 
@@ -489,7 +501,15 @@ def self_check():
     # was reporting inherited verdicts; GATE-SNAPSHOT.json had been frozen since 07 Dec while the
     # gate read it as today's work list. Nobody asked, so nobody saw. This block asks every run.
     try:
+        global _RESTAMP_NOTE
+        _RESTAMP_NOTE = ""
         _rs = 0
+        _rs_ok = 0
+        _rs_bad = []
+        try:
+            _TREE_BODIES = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")) or {}).get("bodies") or {}
+        except Exception:
+            _TREE_BODIES = {}
         _old = None
         for _leg in ("gverify", "gverify-lo"):
             _c = {}
@@ -505,6 +525,11 @@ def self_check():
                 if _leg == "gverify":
                     if _d.get("restamp_at"):
                         _rs += 1
+                        _w = (_TREE_BODIES or {}).get(str(_d.get("name") or ""))
+                        if _w and str(_d.get("docxml") or "") == str(_w):
+                            _rs_ok += 1
+                        else:
+                            _rs_bad.append(str(_d.get("name") or "?"))
                     _at = str(_d.get("at") or "")
                     if _at and (_old is None or _at < _old):
                         _old = _at
@@ -554,9 +579,15 @@ def self_check():
                             "1 engine over the %d row(s) that are not this tree's document"
                             % sum(_stale.values()),
                             "%d row(s) are the tree's document and were measured for it" % _cur))
-        if _rs:
-            out.append(("restamped rows", "%d rows carry restamp_at" % _rs,
-                        "those verdicts are inherited, not measured on the engine in the tree"))
+        if _rs_bad:
+            out.append(("restamped rows", "%d of %d restamped row(s) do NOT carry the tree's document bytes: %s"
+                        % (len(_rs_bad), _rs, ", ".join(_rs_bad[:3])),
+                        "those verdicts are inherited for a DIFFERENT document and are not true of this "
+                        "engine - re-measure them"))
+        elif _rs:
+            _RESTAMP_NOTE = ("%d restamped row(s), and %d of them carry the word/document.xml this tree "
+                             "builds, so each verdict is true of this engine by the byte proof "
+                             "OWNERSHIP.md 4b allows" % (_rs, _rs_ok))
         if _old:
             try:
                 _h = (time.time() - time.mktime(time.strptime(_old[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600.0
@@ -2194,6 +2225,8 @@ def main(argv):
                 len(_sc), "; ".join("%s: %s vs %s" % (f, a, b) for f, a, b in _sc[:3])))
         else:
             L.append("| Self-check | **every field agrees with its second source** |")
+        if _RESTAMP_NOTE:
+            L.append("| Restamp proof | %s |" % _RESTAMP_NOTE)
         L.append("| Document-moves this run | **%d** — %d attempt(s), %d kept (a sum: a document moved "
                  "twice counts twice) |"
                  % (tr["docs_improved"], tr["attempts"], tr["kept"]))
