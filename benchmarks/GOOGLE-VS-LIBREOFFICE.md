@@ -2,13 +2,13 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 62 of 244 pass every check offered
-    Google Docs : 13 of 244 pass every check offered
+    LibreOffice : 70 of 244 pass every check offered
+    Google Docs : 21 of 244 pass every check offered
 
 ## Which engine each half was measured on
 
     measured on        : the bytes this tree builds - both halves, 244 of 244 pairs
-    tree now           : 76ea28c21e01ef34
+    tree now           : 52aee07e3fb0f26f
     Google on the tree engine      : 244 of 244 pairs
     LibreOffice on the tree engine : 244 of 244 pairs
 
@@ -18,19 +18,19 @@ Same source PDF, same instrument. Only the renderer differs.
 |---|---:|---:|---|
 | `18_displacement` | 147 | 217 | **Google** |
 | `04_chars_missing` | 9 | 61 | **Google** |
-| `23_line_pitch` | 17 | 61 | **Google** |
+| `23_line_pitch` | 17 | 60 | **Google** |
 | `45_char_accuracy` | 2 | 45 | **Google** |
 | `17_matched_runs` | 18 | 53 | **Google** |
-| `13_text_colours` | 9 | 41 | **Google** |
+| `13_text_colours` | 1 | 33 | **Google** |
 | `59_shape_anchor` | 50 | 78 | **Google** |
-| `60_text_column_right_edge` | 36 | 57 | **Google** |
+| `60_text_column_right_edge` | 36 | 56 | **Google** |
 | `44_header_footer` | 12 | 30 | **Google** |
-| `25_invisible_text` | 7 | 16 | **Google** |
+| `25_invisible_text` | 7 | 15 | **Google** |
 | `43_within_10pt_x` | 25 | 32 | **Google** |
 | `47_margins` | 40 | 46 | **Google** |
 | `10_font_sizes` | 5 | 11 | **Google** |
 | `38_list_markers` | 2 | 7 | **Google** |
-| `05_chars_extra` | 18 | 20 | **Google** |
+| `05_chars_extra` | 10 | 12 | **Google** |
 | `32_stroke_lines` | 2 | 4 | **Google** |
 | `51_field_values` | 1 | 3 | **Google** |
 | `34c_span_weight_match` | 6 | 7 | **Google** |
@@ -40,7 +40,6 @@ Same source PDF, same instrument. Only the renderer differs.
 | `26_text_overlap` | 13 | 13 | same |
 | `35_rotation` | 12 | 12 | same |
 | `37_super_subscript` | 9 | 9 | same |
-| `28_clipped_at_edge` | 8 | 8 | same |
 | `66_table_cell_width` | 8 | 8 | same |
 | `63_table_rows` | 6 | 6 | same |
 | `53_embedded_faces` | 5 | 5 | same |
