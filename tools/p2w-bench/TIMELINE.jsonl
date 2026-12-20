@@ -32894,3 +32894,4 @@
 {"t": 1797740268.0956144, "ist": "09:47:48", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (2 in this pass)"}
 {"t": 1797740272.434135, "ist": "09:47:52", "ev": "beat", "d": "p2w.py: scoring eq-integral-04 (4 in this pass)"}
 {"t": 1797740276.5221648, "ist": "09:47:56", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (6 in this pass)"}
+{"t": 1797740280.992942, "ist": "09:48:00", "ev": "beat", "d": "p2w.py: scoring gst-invoice-3line-items (8 in this pass)"}
