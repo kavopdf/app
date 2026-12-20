@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797724383.531831
   },
-  "fixer_doing": "row 1 attempt 2: gating the pinned-only auto rewrite behind a property to test it",
-  "fixer_doing_since": 1797724582.92592,
   "fixer_engine_at_claim": "f8e22bf28",
   "fixer_last_beat": 1797725126.879903,
-  "fixer_started": 1797724383.531831,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
