@@ -33682,3 +33682,4 @@
 {"t": 1797788679.54066, "ist": "23:14:39", "ev": "beat", "d": "corpus-slice: 20 of 177 converted"}
 {"t": 1797788846.930151, "ist": "23:17:26", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
 {"t": 1797788875.0361762, "ist": "23:17:55", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797788900.5579653, "ist": "23:18:20", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
