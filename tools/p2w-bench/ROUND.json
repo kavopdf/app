@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797809375.412983
   },
-  "fixer_doing": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)",
-  "fixer_doing_since": 1797810820.7470427,
+  "fixer_doing": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)",
+  "fixer_doing_since": 1797810829.8063328,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797810820.747043,
+  "fixer_last_beat": 1797810829.806333,
   "fixer_started": 1797809375.412983,
   "history": [
     {
