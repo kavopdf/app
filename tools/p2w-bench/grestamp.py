@@ -99,6 +99,23 @@ def cmd_prove(a):
         "at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
                 .strftime("%Y-%m-%dT%H:%MZ"),
     }
+    # THE PROOF MUST ALSO SAY WHAT THE NEW BUILD'S document.xml IS, PER DOCUMENT.
+    #
+    # The name-in-`unchanged` test answers "the two engines agree with each other". It does NOT
+    # answer "the row's verdict was taken on these bytes": a row whose render predates BOTH engines
+    # sits in `unchanged` and gets carried as if it were the from_engine's. Measured 20 Dec:
+    # `table-across-page-break-repeated-header` carried docxml 20c50434 while BOTH 76ea28c and
+    # a252139c emit d677f6a8, so the row was restamped on a proof that said nothing about the bytes
+    # its verdict described. Record the build's own hash so --stamp can hold the row to it.
+    proof["docxml"] = {}
+    for f in sorted(os.listdir(new)):
+        if not f.endswith(".docx"):
+            continue
+        try:
+            proof["docxml"][f[:-5]] = hashlib.sha256(
+                zipfile.ZipFile(os.path.join(new, f)).read("word/document.xml")).hexdigest()
+        except Exception:
+            pass
     json.dump(proof, open(PROOF, "w"), indent=1, sort_keys=True)
     print("proof written to %s" % PROOF)
     print("  from %s -> to %s" % (proof["from_engine"], proof["to_engine"]))
@@ -142,7 +159,18 @@ def cmd_stamp(a):
             continue
         name = r.get("name") or r.get("document") or f[:-5]
         eng = r.get("engine") or ""
-        if eng == tree:
+        # THE PAGE COUNT IS A VERDICT TOO, AND THIS TOOL LEFT IT BEHIND.
+        #
+        # A row carries TWO engine stamps: `engine` (the 42 checks on the exported PDF) and
+        # `page_engine` (the page count). This tool moved only the first. Measured 20 Dec: 181 rows
+        # were restamped onto a252139c and 27 of them still read `page_engine: 76ea28c`, so
+        # gverify.py --report counted 233 of 244 rows current while the stamp itself said 244 - the
+        # carry-forward had run and the number still could not be true. The byte proof is about the
+        # .docx, and the page count is a statement about the same .docx: if every zip entry is
+        # identical then the pages Google laid out are the pages this engine's document produces.
+        # So the page verdict carries on the same proof, or the proof covers neither.
+        peng = r.get("page_engine") or ""
+        if eng == tree and peng in ("", tree):
             skipped.append((name, "already on the tree engine"))
             continue
         if name in changed:
@@ -151,18 +179,39 @@ def cmd_stamp(a):
         if name not in unchanged:
             refused.append((name, "not covered by the byte proof"))
             continue
-        if a.from_engine and eng and eng != a.from_engine:
+        # THE ROW'S OWN BYTES, HELD TO THE PROOF. gverify.py --record_current counts a row current
+        # only when the row's docxml is the hash this build emits; this tool must use the same test
+        # or it carries a verdict about bytes nobody has. A row with no docxml is an old row and is
+        # left to the name test above.
+        _want = (proof.get("docxml") or {}).get(name)
+        _have = r.get("docxml")
+        if _want and _have and _have != _want:
+            refused.append((name, "the row's verdict was taken on document.xml %s, this build emits "
+                                   "%s - the proof does not cover it" % (_have[:8], _want[:8])))
+            continue
+        if eng and eng != tree and a.from_engine and eng != a.from_engine:
             refused.append((name, "row is on %s, the proof is from %s" % (eng, a.from_engine)))
+            continue
+        # THE PAGE STAMP IS HELD TO THE SAME STANDARD. A page count taken on a THIRD engine is not
+        # covered by this proof, so it stays stale and the row stays out of the count - the honest
+        # label - rather than being carried on a proof that says nothing about it.
+        if peng and peng != tree and a.from_engine and peng != a.from_engine:
+            refused.append((name, "page count is on %s, the proof is from %s"
+                            % (peng, a.from_engine)))
             continue
         if not a.write:
             done.append(name)
             continue
-        r["restamped_from"] = eng
-        r["restamp_proof"] = ("grestamp.py: every zip entry of this document's .docx is identical "
-                              "between %s and %s, so the render this verdict was taken on is the "
-                              "render the tree makes" % (eng or "an unstamped build", tree))
-        r["restamp_at"] = proof.get("at")
-        r["engine"] = tree
+        if eng != tree:
+            r["restamped_from"] = eng
+            r["restamp_proof"] = ("grestamp.py: every zip entry of this document's .docx is identical "
+                                  "between %s and %s, so the render this verdict was taken on is the "
+                                  "render the tree makes" % (eng or "an unstamped build", tree))
+            r["restamp_at"] = proof.get("at")
+            r["engine"] = tree
+        if peng and peng != tree:
+            r["page_restamped_from"] = peng
+            r["page_engine"] = tree
         json.dump(r, open(p, "w", encoding="utf-8"), indent=1, sort_keys=True)
         done.append(name)
     verb = "stamped" if a.write else "would stamp"

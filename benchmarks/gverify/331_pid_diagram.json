@@ -1,37 +1,10 @@
 {
- "at": "2026-12-18T08:57:36",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": 0.2,
-  "med_dy": 7.2,
-  "n_out": 1,
-  "out_runs": [
-   {
-    "abs_pt": 7.23,
-    "dy": 7.23,
-    "size": 8.0,
-    "text": "PIPING AND INSTRUMENTATION DIAGRAM - CHI"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 1,
-    "page": 1,
-    "runs": 1,
-    "worst_over_tolerance": 2.58,
-    "worst_pt": 7.23
-   }
-  ],
-  "runs_matched": 1,
-  "worst_dy": 7.2
- },
- "docxml": "316714de5b2253fd5f867280c6757b252dc31517702fca0aa108fee4aef5e9cb",
- "engine": "76ea28c21e01ef34",
+ "name": "331_pid_diagram",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T07:01:11",
+ "passed": 33,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -43,17 +16,38 @@
   "47_margins",
   "59_shape_anchor"
  ],
- "name": "331_pid_diagram",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 33,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 12.8,
+  "worst_dy": 12.8,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 1,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 1,
+    "n_out": 1,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 12.78,
+    "worst_over_tolerance": 4.56
+   }
+  ],
+  "n_out": 1,
+  "out_runs": [
+   {
+    "abs_pt": 12.78,
+    "dy": 12.78,
+    "size": 8.0,
+    "text": "PIPING AND INSTRUMENTATION DIAGRAM - CHI"
+   }
+  ]
+ },
+ "docxml": "212193b25174205dbee1806e46f78e22fe8a3d15d98aa7a266a06d2a1607c3bd",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

@@ -1,34 +1,24 @@
 {
- "at": "2026-12-18T09:06:42",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [],
-  "med_dx": 0.0,
-  "med_dy": 0.0,
-  "n_out": 0,
-  "out_runs": [],
-  "pages": [],
-  "runs_matched": 0,
-  "worst_dy": 0
- },
- "docxml": "c38a32707b87c98a246f5130c71bfbc1c3e18383090ccfb8efefa5c527a03549",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "05_chars_extra",
-  "13_text_colours",
-  "28_clipped_at_edge"
- ],
  "name": "hand-note-ruled-01",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
  "status": "ok",
+ "rc": 0,
+ "at": "2026-12-20T07:04:51",
+ "passed": 41,
  "total": 41,
- "want": 1
+ "failed": [],
+ "want": 1,
+ "pages": 1,
+ "displacement": {
+  "med_dy": 0.0,
+  "worst_dy": 0,
+  "med_dx": 0.0,
+  "bad_pages": [],
+  "runs_matched": 0,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
+ },
+ "docxml": "2578c1fe0dd6c0c713d928e7e5e4b3ba5856cadff993f41f640f7c9896c81e45",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

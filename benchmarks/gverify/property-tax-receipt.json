@@ -1,12 +1,36 @@
 {
- "at": "2026-12-18T09:07:56",
- "checks": "410325-1797582387",
+ "name": "property-tax-receipt",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T07:01:27",
+ "passed": 44,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 17.4,
+  "worst_dy": 120.6,
+  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.1,
-  "med_dy": 17.4,
+  "runs_matched": 104,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 104,
+    "n_out": 99,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 120.63,
+    "worst_over_tolerance": 47.87
+   }
+  ],
   "n_out": 99,
   "out_runs": [
    {
@@ -249,39 +273,9 @@
     "size": 7.2,
     "text": "Sub-total"
    }
-  ],
-  "pages": [
-   {
-    "budget": 6,
-    "every_run_out": false,
-    "n_out": 99,
-    "page": 1,
-    "runs": 104,
-    "worst_over_tolerance": 47.87,
-    "worst_pt": 120.63
-   }
-  ],
-  "runs_matched": 104,
-  "worst_dy": 120.6
+  ]
  },
- "docxml": "609365d63028d00f69037cd692cc10d68ef52d782c41f8c6c169ec74f8d73430",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement"
- ],
- "name": "property-tax-receipt",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 44,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 47,
- "want": 1
+ "docxml": "7b674600e63fdb007d3850ba660f41c488610fc3f31ee29ac5cdeeeef46c8724",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

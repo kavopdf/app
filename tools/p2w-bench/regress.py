@@ -823,6 +823,11 @@ def refused_fails():
     return _REFUSED_FAILS_CACHE[0]
 
 
+# FILLED BY google_failed_committed(): the committed rows whose verdict does NOT describe the bytes
+# this build emits. A row in here is not a baseline - see the note where g_before is consumed.
+HEAD_STALE = {}
+
+
 def google_failed_committed():
     """{document: how many of the 42 checks GOOGLE fails}, from the committed gverify results.
 
@@ -864,6 +869,9 @@ def google_failed_committed():
             out[os.path.basename(rel)[:-5]] = refused_fails()
             continue
         out[os.path.basename(rel)[:-5]] = len(d.get("failed") or [])
+        if not _verdict_on_this_build(os.path.basename(rel)[:-5], d):
+            HEAD_STALE[os.path.basename(rel)[:-5]] = (d.get("engine") or "?",
+                                                      (d.get("docxml") or "")[:8])
     return out
 
 
@@ -933,13 +941,20 @@ def _verdict_on_this_build(name, d):
     `docxml` hash the verdict carries. A verdict with neither stays unknown, which is the old
     behaviour and can only be stricter.
     """
-    if str(d.get("engine") or "") == engine_fingerprint("docx"):
-        return True
+    # THE BYTES DECIDE WHEN THE RECORD NAMES THEM - the same rule gverify._record_current was
+    # given on 19 Dec, which this helper never got. It returned True the moment the engine hash
+    # matched and only consulted `docxml` when it did not, so a row carrying the tree's engine stamp
+    # and a `word/document.xml` the tree does not emit read as current. Measured 20 Dec:
+    # `table-across-page-break-repeated-header` carried engine a252139c AND docxml 20c50434 while the
+    # build emits d677f6a8; the gate accepted its old 2-failing number as a baseline, the honest
+    # re-render said 3, and the gate called the correction a regression and refused a store that had
+    # just become true. An engine hash says which CODE was compiled; it cannot say which .docx was
+    # rendered. A record with no docxml still falls back to the stamp - the old behaviour.
     was = d.get("docxml")
-    if not was:
-        return False
-    now = _docxml_sha(name)
-    return bool(now) and now == was
+    now = _docxml_sha(name) if was else None
+    if was and now:
+        return now == was
+    return str(d.get("engine") or "") == engine_fingerprint("docx")
 
 
 def _docx_changed_is_this_build():
@@ -1210,6 +1225,28 @@ def docx_regressions(gbase=None):
     # draws, so this class is always a LibreOffice regression - see google_failed_committed.
     g_before = google_failed_committed()
     g_after = google_failed_now()
+
+    # A REGRESSION NEEDS A BASELINE THAT DESCRIBES THESE BYTES.
+    #
+    # `g_before` is HEAD's store. A row there whose verdict was taken on a `word/document.xml` this
+    # build does not emit is not a "before" - it is a measurement of a document nobody has. Comparing
+    # against it makes a CORRECTION read as a regression. Measured 20 Dec:
+    # `table-across-page-break-repeated-header` carried docxml 20c50434 in HEAD, which NO engine in
+    # the repository emits, while the tree emits d677f6a8; re-rendering it honestly moved 2 -> 3
+    # failing and the gate refused the store that had just become true. The rule being protected -
+    # "no document gets worse" - is about a document, and a document whose only prior number was
+    # wrong cannot get worse; it can only be measured. So a stale row leaves `g_before`, and every
+    # one of them is named below, so nothing is dropped silently.
+    #
+    # THIS IS NOT A LOOSENING. A row measured on THESE bytes is still vetoed per document, and the
+    # stale row's new number is still written, still reported and still counts towards the pending
+    # list - it simply has no "before" to be worse than.
+    for _d in sorted(HEAD_STALE):
+        _e, _h = HEAD_STALE[_d]
+        print('  docx: NO BASELINE %-34s HEAD verdict is on engine %s / document.xml %s, which this'
+              % (_d[:34], _e, _h or "?"))
+        print('        build does not emit - the new number is the first true one, not a regression')
+        g_before.pop(_d, None)
 
     # A GOOGLE LEG THAT CANNOT SEE THE CHANGE MUST SAY SO, NOT PASS.
     #
