@@ -2367,7 +2367,7 @@
   "status": "OPEN"
  },
  "open:very-long-single-column-table": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2381,16 +2381,30 @@
     "outcome": "kept",
     "reason": "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documen",
     "total": null
+   },
+   {
+    "at": "2026-12-21 03:02",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "f8e22bf28",
+  "last_engine": "6179d975b",
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
-  "reason": "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused",
+  "reason": "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md",
   "reasons": [
-   "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused"
+   "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused",
+   "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md"
   ],
   "requeues": 0,
   "status": "OPEN"
