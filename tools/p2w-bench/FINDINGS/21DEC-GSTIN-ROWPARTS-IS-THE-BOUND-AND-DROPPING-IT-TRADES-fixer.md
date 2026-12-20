@@ -100,3 +100,29 @@ preserved. That is not measured here and is the next attempt's shape, not this r
 document; dropping it takes the row 5.41 -> 3.00 and worsens four other documents, one into a new
 failing class, so it is recorded and not landed, and the arm's real defect is that it models an
 N-line cell as one line box.
+
+---
+
+## 6. Addendum: the next shape is geometrically blocked (so the lever is not in this arm)
+
+Attempt 5 named the next form as "declare **N x GOOGLE_LINE_EM** as the box and take the whole
+difference out of `w:before`". Attempt 5's own instrumented trace shows that cannot work here:
+
+| | box (tw) | `<= rowLineTw` (225) | `<= rowHeightTw` (280) |
+|---|---:|---|---|
+| N = 1 | 165 | yes | yes |
+| N = 2 | **330** | **no** (over by 105) | **no** (over by 50 = 2.5 pt) |
+
+The row is 280 tw; two Google line boxes need 330 tw. The arm's own bound
+`googleBoxTw <= rowLineTw` - which exists precisely so the arm cannot lift `before + box` above the
+declared `w:trHeight` and grow a row in LibreOffice - rejects the N-line box outright, and **there is
+no room in the row to declare it even if that bound were relaxed.**
+
+So the 50 tw gap **is** the growth, and it cannot be absorbed inside the cell. The fix for a
+two-line cell needs the row's declared height (`w:trHeight`) to carry the second line box, which
+moves page height and is therefore a **page-count decision (Stage A territory)**, not a cell-box
+decision. That is why attempts 3, 4 and 5 - all of which swept cell-box and fill parameters - could
+not close this row: **the lever is outside the arm they were sweeping.**
+
+No code was changed for this addendum. It is recorded because it is the reason the next run should
+not spend a fourth attempt on the same arm.
