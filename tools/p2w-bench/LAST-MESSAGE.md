@@ -1,6 +1,6 @@
 # P2W Fixer run report — 20 Dec 2026
 
-**20 Dec 2026 · slot 05:23 → 05:37 IST · 14 min** — that is `RUN.json`'s own clock, which is what `report.py` prints and what the checker verifies. It is SHORT: the sandbox clock says this run held the slot for 59 minutes (claimed 04:50 IST, report written 05:50 IST). The 14 is `round.py` restamping the claim when the slot was re-taken after a rebase — FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md, still open.
+**20 Dec 2026 · slot 05:23 → 05:37 IST · 14 min** — that is `RUN.json`'s own clock, which is what `report.py` prints and what the checker verifies. It is SHORT: the sandbox clock says this run held the slot for 61 minutes (claimed 04:50 IST, report written 05:52 IST). The 14 is `round.py` restamping the claim when the slot was re-taken after a rebase — `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open.
 
 **Stage B.** Both refusal counts are zero, so the page-count class is closed and `pending.py` is the
 work. Nothing new was started.
@@ -14,53 +14,54 @@ work. Nothing new was started.
     Google Docs  : 13 of 244 pass every check offered
     LibreOffice  : 62 of 244 pass every check offered
 
-Google is 49 documents behind LibreOffice; that gap is where the corpus's work is.
+Google is 49 documents behind LibreOffice, and that gap is where the corpus's work is.
 
 ## Patches in hand
 
-One patch was built and measured. **None landed.**
+Two patches were built and measured. **None landed.**
 
-| Patch | Where | Measured | Landed |
-|---|---|---|---|
-| Drop the `roomTw` clamp in the Google-box arm so `w:before` keeps the baseline | `DocxWriter.java:10359` | 243 of 243 documents, engine `e453f33a` vs HEAD `76ea28c2`: **16 worse, 2 better** | **No — reverted in this run** |
+| # | Patch | Where | Measured | Landed |
+|--:|---|---|---|---|
+| 1 | Drop the `roomTw` clamp so `w:before` keeps the baseline | `DocxWriter.java:10359` | 243 of 243 documents, engine `e453f33a` vs HEAD `76ea28c2`: **16 worse, 2 better** | **No — reverted** |
+| 2 | Arm-off guard: where the clamp would bind, leave the row untouched | `DocxWriter.java:10355` | `measure1.py`, same tool both engines: payslip share5 **9.27 → 8.28** (median 1.44 and max 4.32 unchanged, so the gain is in the >5 px tail) | **No — trades `47_margins` for `23_line_pitch` on Google** |
 
-The numbers that refuted it, on the full corpus: `302_radiology_report` 0.00 → 33.46,
+Patch 1's refutation, on the full corpus: `302_radiology_report` 0.00 → 33.46,
 `table-across-page-break-repeated-header` 2.01 → 32.40, `balance-sheet-two-columns-of-figures`
 2.10 → 32.32, `363_warranty_card` 7.63 → 35.47, and `payslip-label-left-amount-right` itself
-9.27 → 34.58. The document the patch was written for got three and a half times worse. Cause: a row
-is `hRule="atLeast"`, so `before + box` past `w:trHeight` grows the row in the renderer while
-`spacingTw()` still charges `w:trHeight`, and everything below the table moves down. Recorded in
-`FINDINGS/20DEC-THE-CLAMP-IS-LOAD-BEARING-PAYSLIP-ROW1-ATTEMPT2-agent.md`, commit `b40d9fd9c`.
+9.27 → 34.58. Cause: a row is `hRule="atLeast"`, so `before + box` past `w:trHeight` grows the row
+in the renderer while `spacingTw()` still charges `w:trHeight`, and everything below the table moves
+down. `FINDINGS/20DEC-THE-CLAMP-IS-LOAD-BEARING-PAYSLIP-ROW1-ATTEMPT2-agent.md`, commits `b40d9fd9c`
+and `c34e90477`.
 
 ## Rows closed
 
-**0.** Row 1 of `pending.py` (`regression:payslip-label-left-amount-right`) is now at **attempt 2 of
-5**; this run spent attempt 2 on it. A row closes two ways — an attempt that lands, or attempts that
-prove it cannot — and one refuted attempt is not yet proof.
+**0.** Row 1 of `pending.py` (`regression:payslip-label-left-amount-right`) is now at **attempt 3 of
+5**; this run spent attempts 2 and 3 on it. A row closes two ways — an attempt that lands, or
+attempts that prove it cannot — and two refuted attempts are not yet proof.
 
 ## Attempts
 
-**1 attempt this run**, on row 1, measured before and after on 243 of 243 documents, reverted.
-The run before this one left attempt 1 on the same row.
+**2 attempts this run, both on row 1**, both measured before and after, both reverted. The run before
+this one left attempt 1 on the same row.
 
 ## What remains
 
-194 pending rows. Row 1's next angle is the row's own declared height or the foot band the previous
-run measured (a 157.65 pt charge where the page needs 82 pt, page staying one page at +82 pt) — not
-`w:before`. The arm-off variant is ruled out by arithmetic: it swaps `47_margins` for
-`23_line_pitch`, which is a regression under the 19 Dec hard rule.
+194 pending rows. Row 1's next angle is now precise and is written into the finding: keep Google's box
+and the baseline, and declare the row taller by the overflow so the page model stays true — which
+needs `w:trHeight` (emitted at `DocxWriter.java:9894`) to move behind the cell loop that computes the
+overflow (`10352-10361`), and then a full-corpus page-count measurement, because a taller row is page
+height. The arm-off variant is ruled out: it swaps `47_margins` for `23_line_pitch`, a regression
+under the 19 Dec hard rule.
 
 ## How long the run took
 
-**58 minutes** — claimed 23:20:54 UTC (04:50:54 IST), report written 00:19 UTC.
-`report.py`'s header line says "slot 05:23 → 05:37 IST · 14 min" because `round.py` restamped the
-claim when the slot was re-taken after a rebase; that is the window defect named in
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, not this run's real length.
+**61 minutes** by the sandbox clock — claimed 23:20:54 UTC (04:50:54 IST), report written
+05:52 IST. `report.py`'s own header reads 14 min for the reason in the first line.
 
 ---
 
-Below is `report.py`'s own report for this run, verbatim — every number in it is
-printed by the tool that owns it, not retyped.
+Below is `report.py`'s own report for this run, verbatim — every number in it is printed by the tool
+that owns it, not retyped.
 
 # P2W Fixer - Run Report
 
@@ -103,6 +104,7 @@ printed by the tool that owns it, not retyped.
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 05:47 | **reverted** | None/None | ATTEMPT 2 (20 Dec, fixer :50): dropped the roomTw clamp in the Google-box arm (DocxWriter.java:10359) so w:before keeps the baseline (before = cellBeforeTw - shift) instead of clamping to rowHeight - |
+| 05:51 | **reverted** | None/None | ATTEMPT 3 (20 Dec): arm-off guard - where the roomTw clamp would bind, leave the row untouched (roomFits test added to the arm's condition at DocxWriter.java:10355). Built, measured payslip with measu |
 
 ## Why nothing moved, in this run's own words
 
@@ -161,6 +163,60 @@ printed by the tool that owns it, not retyped.
 
 ### The run before this one said
 
+> # Why nothing moved, in this run's own words
+>
+> **Stage B, row 1, attempt 2 — and the attempt was a probe that came back refuted.**
+>
+> The two refusal counts are zero on both renderers (`google 0 of 244, libreoffice 0 of 244`), so this
+> run is in STAGE B: `pending.py` is the work, and its row 1 is
+> `regression:payslip-label-left-amount-right`. Nothing else was touched.
+>
+> Row 1 is a document that was better on 15 Nov (`share5 5.59`) than it is now (`9.27`), and the whole
+> Google-side movement is one check: `47_margins` arrived at engine `574f5e4b` (commit `21aa6c2e2`,
+> 15 Dec), which is also the only document in the 244 that commit made worse.
+>
+> I read the arm that arrived with it — `DocxWriter.java:10352-10361`, "a row Google would grow gets
+> the box Google itself lays" — and the mechanism is arithmetic, not opinion: the arm's identity is
+> `before + 0.8 * box = const`, and when its `roomTw` clamp binds, the identity stops holding and the
+> baseline rises by exactly `0.2 * (googleBox - cellBox)`. On payslip's YTD table that is 36 twips =
+> 1.8 pt per row over six rows, and the document's own measured LibreOffice `med_dy` is −2.4 pt.
+>
+> So the attempt was to keep the box Google's and let `w:before` keep the baseline: drop the clamp.
+> It looked safe because a row is written `hRule="atLeast"`, so a row that cannot hold `before + box`
+> grows instead of clipping, and both renderers would then lay the same `before + 1.18 em`.
+>
+> **It is wrong, and 243 measured documents say so.** The engine's page-height model charges a table by
+> `w:trHeight` alone (`spacingTw()`, `DocxWriter.java:654-662`). Letting `before + box` pass
+> `w:trHeight` grows the row *in the renderer* while the model still believes the page is the height it
+> declared — so every row below the table moves down, cumulatively.
+>
+> full corpus, 243 of 243, engine e453f33a vs HEAD 76ea28c2
+> share5 up on 16 documents, down on 2
+> 302_radiology_report                    0.00 -> 33.46
+> table-across-page-break-repeated-header 2.01 -> 32.40
+> balance-sheet-two-columns-of-figures    2.10 -> 32.32
+> 363_warranty_card                       7.63 -> 35.47
+> payslip-label-left-amount-right         9.27 -> 34.58   (the document it was written for)
+>
+> Reverted in this run, `regress.py --check` PASS on the reverted tree, and the corpus cache restored
+> from a byte copy taken before the patch. Nothing was published from the patched engine.
+>
+> **What the run now knows that it did not before.** The clamp is not a defensive bound on a
+> theoretical overflow; it is what keeps `w:trHeight` an honest declaration of the page the engine laid
+> out. Any future arm that wants that 1.8 pt back has to pay for it *inside* `w:trHeight` — a taller
+> row, charged to the page — and must be measured against the page count, because a taller row is page
+> height. The arm-off variant is ruled out without a run: it restores `23_line_pitch` (the hairline box
+> is a lie about the pitch) in exchange for `47_margins`, which is a swap of one failing check for
+> another and a regression against the current verdict.
+>
+> The next angle for this row is the row's own declared height, or the foot band the run before this
+> one measured (a 157.65 pt charge where the page needs 82 pt, with the page staying one page at
+> +82 pt). It is not `w:before`.
+>
+> A probe that refutes a patch is measurement, not progress: the clean count did not move, and this
+> report does not claim it did.
+>
+>
 > Nothing moved on the clean count, and the reason is a number rather than a shortage of arms.
 >
 > Row 1 is `regression:payslip-label-left-amount-right`. Its whole Google defect is one rigid vertical
@@ -193,8 +249,10 @@ printed by the tool that owns it, not retyped.
 > needs is a corpus pass I could not start and finish honestly in this slot. What I could do was make
 > the next run's first move a single probe instead of a fifth guess, and fix the tool that told me the
 > wrong size of the queue.
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+Accounts share 63% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
