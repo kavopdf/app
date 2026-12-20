@@ -1,6 +1,7 @@
 {
  "agents": [
-  "Expl-01"
+  "Expl-01",
+  "regrB-04"
  ],
  "attempts": 1,
  "class": "regression:06_rect_paid_stamp_red_transparent",

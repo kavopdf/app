@@ -102,55 +102,79 @@ CASH BILL −0.40, Bill No −0.41, table header −0.39, every item row −0.39
 change clears both the displacement check and the shape anchor without touching a table, a cell, a row
 height or a line box.** Two of the five failures on this row are bought by 11.05 pt of declaration.
 
-## 5. What the three steps are, and what is still not separable
+## 5. What the three steps are — and the one part of the earlier draft of this section that was WRONG
 
-**The paragraph box (1.80 pt and 2.94 pt).** Solving `gap(prev -> this) = box(prev) + w:before(this)` on
-both renders — the arm's gaps are correct, so the boxes it implies are Google's own:
+**Corrected in this run, before the finding was committed.** The first draft of this section decomposed each
+gap as `box(prev) + w:before(this)` and reported that the engine had declared a **9.20 pt box for 12 pt text
+(0.77 em)**. A second agent instrumented `spacing()` on its own build of this engine and printed the
+engine's actual numbers. The engine's box is `AUTO_LINE_EM × size` with `AUTO_LINE_EM = 1.15` — **13.80 pt
+for 12 pt text, 9.20 for 8 pt, 10.95 for 9.5 pt, 9.75 for 8.5 pt**. There is no 0.77 em box in this build,
+and the 9.20 pt is paragraph 1 (8 pt), not paragraph 0:
 
-| paragraph | size | box the engine declared | box Google laid | error |
-|:--|--:|--:|--:|--:|
-| 0 title | 12 pt | 9.20 (0.77 em) | 11.00 (0.92 em) | **−1.80** |
-| 1 address | 8 pt | 9.20 (1.15 em) | 9.20 (1.15 em) | 0 |
-| 2 licence | 8 pt | 10.95 (1.37 em) | 10.61 (1.33 em) | +0.34 |
-| 3 CASH BILL | 9.5 pt | 9.75 (1.03 em) | 12.69 (1.34 em) | **−2.94** |
-| 4 Bill No | 8.5 pt | — | — | see below |
+| # | paragraph | size read | `beforeTw` | `lineTw` | box = 1.15·size | `w:before` emitted |
+|:--|:--|--:|--:|--:|--:|--:|
+| P0 | CHANDANA MEDICALS… | 12.0 | 1190 | 13 | 276 tw = **13.80 pt** | 927 → folded to **0** |
+| P1 | No. 47, 4th Main… | 8.0 | 269 | 11 | 184 = 9.20 | 96 |
+| P2 | Drug Licence… | 8.0 | 229 | 11 | 184 = 9.20 | 56 |
+| P3 | CASH BILL / RETAIL INVOICE | 9.5 | 507 | 13 | 219 = 10.95 | 301 |
+| P4 | Bill No. CM/25/8842… | 8.5 | 268 | 12 | 195 = 9.75 | 85 |
+| P5 | spacer | 0.1 | 0 | 59 (exact) | — | 135 |
 
-The engine's own numbers are **not monotonic in size and not a constant multiple of it**: 9.20 pt at 8 pt
-(1.15 em), 10.95 at 8 pt again (1.37 em, same size, different paragraph), 9.75 at 9.5 pt, 9.20 at 12 pt
-(0.77 em — a line box shorter than the font it holds). So this is **not** one wrong constant and it is not
-the `GOOGLE_LINE_EM` family either: the engine is producing a box per paragraph that does not follow from
-the size at all, and on two of five it lands under what Google draws. Any fix has to read the engine's own
-computation, which is what the next attempt must instrument (`-Dp2w.debugFlow` prints the fitted per-page
-numbers), not fit a ratio to these five points.
+**Why the first draft's arithmetic was wrong, so nobody repeats it:** P0's `beforeTw` is 1190 twips and
+`foldTopGapIntoMargin` (`DocxWriter.java:3778–3803`) moves 927 of it into `w:pgMar w:top="927"` and writes
+`w:before="0"`. The gap from P0's baseline to P1's is therefore **not** `box(P0) + before(P1)` — the page's
+top margin is inside it. The `9.20` was the 8 pt box of P1 leaking into a slot that belongs to P0.
 
-**The spacer (6.32 pt), which is not separable from paragraph 4's box by these two renders.** The gap from
-paragraph 4's baseline to the table's first row is `box(p4) + w:before + charge(w:line=59 exact)`:
+**What survives, and it is the part that matters:** the measured per-gap over-charge (+1.80, +2.94, +6.32)
+and the arm that clears two checks on it (section 4). What does **not** survive is the claim that the engine
+declares a sub-1-em box — it does not, on this document.
 
-    tree : 29.37 = box(p4) + 6.75 + charge
-    arm  : 23.07 = box(p4) + 0.45 + charge
+**And one part of the decomposition is still not separable, stated as such:** for P4→table the two renders
+give `29.37 = box(P4) + 6.75 + charge` and `23.07 = box(P4) + 0.45 + charge`. With `box(P4)` now known to be
+9.75 pt, the charge on `w:line="59" exact` is **13.62 pt in the tree render and 12.87 pt in the arm** — 4.4×
+and 4.6× its 2.95 pt declaration, against the 1.82× the 19 Dec finding measured on a 118-twip line on
+`59_landscape_mixed_portrait`. So the drawn height of an exact `w:line` on an `sz=2` spacer is not a
+multiple of its declaration, and the difference between 13.62 and 12.87 (0.75 pt) is the same staircase step
+the atLeast rows show.
 
-Two equations, two unknowns, and the charge is the same in both — so the arm proves the **step** is 6.30 pt
-and proves it is inside the spacer's declaration, but it does not separate `box(p4)` from the charge. The
-two consistent readings are `box(p4)=13.35, charge=9.27` (3.14× the 2.95 pt declared) or `box(p4)=9.20,
-charge=13.42` (4.5×). **Both are far from the 1.82× the 19 Dec finding measured on a 118-twip line on
-`59_landscape_mixed_portrait`**, so the drawn height of an exact `w:line` on an `sz=2` spacer is not a
-multiple of its declaration — which is exactly why no fraction (`SPACER_SPEND_FRAC` 0.70, 1.00) and no
-dose-response curve can fix it, and why the 20 Dec 1.00 arm bought 1.1 pt here and lost `25_invisible_text`
-on four documents. **The arm that would separate them: change only the spacer's `w:before`, one render.**
+## 5b. The engine's box is one constant for every face — the 17 Dec measurement says it cannot be
+
+`AUTO_LINE_EM = 1.15` (`DocxWriter.java:322`) is applied to every paragraph whatever the face. Google lays
+the substituted face's own height, and `FINDINGS/17DEC-THE-CHARGE-ARM-IS-DOUBLE-COUNTED…` measured those at
+**NotoSerifDevanagari 1.5550, NotoSansTelugu 1.3520, NotoSans 1.3620, NotoSansDevanagari 1.3040,
+NotoSansTamil 1.2400, Arial 1.1500**. This document is Arial — 1.1500, the one face where 1.15 is exactly
+right — and it still reads 1.80 pt over on one paragraph, which is the `w:before`-vs-box accounting and not
+the em constant. **A face table is therefore not this row's fix** and must not be built for it.
+
+## 5c. The candidate change the second agent found, and why it is not landed here
+
+`DocxWriter.java:412` — when the auto remainder floors at zero, the line shrinks to the pitch the page drew:
+`lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);`. Paragraphs P7–P12 of this document then declare
+119, 141, 140, 120, 159 and **101** twips (5.05–7.95 pt) against 7.5–8.5 pt runs — a line box **under its own
+font**, which is the defect the first draft wrongly attributed to P0. The minimal general change:
+
+    lineOut = (int) Math.max(Math.round(Math.max(1f, size) * TWIPS_PER_PT), (long) beforeTw + lineTw);
+
+It fires only where the floor already fires; the repo's own census
+(`tools/p2w-bench/floored-line-narrowing-set.csv`) lists **68 of the 244 documents**. Its recorded
+counter-example is in the code's own comment at lines 404–409: `newsletter-3col-header-footer`, 25 floored
+cell paragraphs × 228 tw = 285 pt, which is the whole reason the floor clause exists. So it must be measured
+on those 68 in Google, and refused if any page re-splits — hard rule 4d. **This run did not measure it and
+does not claim it.**
 
 ## 6. What the next attempt on this row must test, and what it must not
 
 * **Do not rebuild** the cell-line-box arm (`DocxWriter.java:10417`), the atLeast row rung, the cell-wrap
   charge, or `SPACER_SPEND_FRAC` — sections 2 and 5 measure all four to zero or near-zero here.
-* **Step 1 of the next attempt: instrument, do not fit.** Run this document with `-Dp2w.debugFlow` and
-  print the engine's own box for each of the five paragraphs above the table, then compare with the five
-  measured in section 5 (`9.20 / 9.20 / 10.61→10.95 / 9.75 / —`). The engine's boxes are not a function of
-  the size (1.15 em, 1.37 em, 1.03 em, 0.77 em at four sizes, two of them the same 8 pt), so the defect is
-  inside that computation and a ratio fitted to five points would be a rule for one document.
+* **Step 1 is done, this run** (section 5): the engine's box is `1.15 × size` for every paragraph, no
+  `-Dp2w.debugFlow` prints it, and `spacing()` had to be instrumented to read it. So the next attempt starts
+  from the numbers in section 5 and section 5c — it does not need to re-derive them, and it must not fit a
+  ratio to five points.
 * **Two general legs are already provable from the measurement, and each is a floor, not a constant:**
-  1. **A box under 1 em is not a box.** Paragraph 0 is declared 9.20 pt for 12 pt text (0.77 em) and Google
-     lays 11.00. No renderer draws a line shorter than its font, so `box < 1.0 × size` is a defect that
-     needs no Google render to detect — it would have caught 1.80 of the 10.66 pt on inspection.
+  1. **A line box under its own font is not a box.** Not paragraph 0 (that was the first draft's error —
+     see section 5), but the floored paragraphs P7–P12, which declare 5.05–7.95 pt of line for 7.5–8.5 pt
+     runs. `DocxWriter.java:412` is the line, the fix is in section 5c, and the census is 68 of 244
+     documents.
   2. **The spacer's `w:line` is not a height.** Its drawn height is a line box whatever it declares
      (3.1–4.5× on this page, 1.82× on `59_landscape_mixed_portrait`), so the gap it carries must be
      computed with that height and the declaration reduced to match — the 20 Dec finding's own
