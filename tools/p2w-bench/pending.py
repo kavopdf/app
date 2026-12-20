@@ -639,6 +639,28 @@ def _google_before_rung():
     try:
         import subprocess
         root = os.path.join(HERE, "..", "..")
+        # A SHALLOW CLONE IS DEEPENED BEFORE IT IS READ, NOT MERELY APOLOGISED FOR.
+        #
+        # Measured 20 Dec 2026, this relay: the clone the fixer cron works in was SHALLOW - six
+        # commits, five entries in .git/shallow - even though the run cloned without `--depth`.
+        # `pending.py` detected it, set _RUNG_UNAVAILABLE and printed the note below, and then
+        # printed `PENDING (243)` where the same tree on a full clone prints `PENDING (194)`.
+        # A note under a wrong headline is still a wrong headline: this run read 243 first, took
+        # row 1 on it, and only found the 49-row gap when it re-read the list after
+        # `git fetch --unshallow`. gverify.py has deepened its own clone since 19 Dec for exactly
+        # this reason; the list that decides which row a run works had no such guard.
+        #
+        # The deepen is best-effort and never fatal: where there is no network, or the clone is
+        # already full, nothing changes and the note below still tells the reader the truth.
+        try:
+            _sh = subprocess.run(
+                ["git", "-C", root, "rev-parse", "--is-shallow-repository"],
+                capture_output=True, text=True, timeout=20).stdout.strip()
+            if _sh == "true":
+                subprocess.run(["git", "-C", root, "fetch", "-q", "--unshallow"],
+                               capture_output=True, text=True, timeout=240)
+        except Exception:
+            pass
         # ONE call for the whole history, date and file list together: a `git show -s` per commit is
         # 76 more subprocesses and this runs on every pending.py, which many tools call.
         log = subprocess.run(

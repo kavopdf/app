@@ -202,3 +202,29 @@ my first draft:
   (`pinnedrewrite=0`, share5 4.44) comes from removing the page re-layout, not from any gap or box
   tuning, and it costs a Google page. On this document the two renderers want opposite things from
   the same paragraph, and the only place that can be settled is Google, which is why nothing landed.
+
+## 9. A pipeline defect this run found and fixed: the clone is shallow and `pending.py` printed a wrong headline
+
+While re-reading the queue at the end of this run, `pending.py` printed
+
+    PENDING (243) - this is the work
+
+against the `PENDING (194)` the same tree had printed three hours earlier. The list had not grown by
+49 rows. The clone the fixer cron works in is **shallow** - `git rev-parse --is-shallow-repository`
+answers `true`, six commits, five entries in `.git/shallow` - even though the run cloned without
+`--depth`. `pending.py` needs the pre-rung git history to split a share5 rise that lost a Google
+check from one that did not, and a shallow clone cannot answer, so it falls back to listing every
+share5 row as work:
+
+    PENDING (243)   shallow clone
+    PENDING (194)   after `git fetch --unshallow`
+
+`pending.py` already detected this and printed a NOTE saying the proxy split did not run - but the
+note sat under a headline 49 rows too big, and a run reads the headline. This run did. `gverify.py`
+has deepened its own clone since 19 Dec for the same reason; the tool that decides **which row a run
+works** had no such guard.
+
+Fixed here: `_google_before_rung()` now runs `git rev-parse --is-shallow-repository` and, when the
+answer is `true`, `git fetch -q --unshallow` before it reads the log - best-effort, never fatal, so a
+pod with no network still gets the note and the honest caveat. Verified on this tree: `PENDING (194)`
+before and after, and `regress.py --check` PASS.
