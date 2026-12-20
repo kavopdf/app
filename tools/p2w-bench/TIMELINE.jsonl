@@ -32704,3 +32704,4 @@
 {"t": 1797731117.0977366, "ist": "07:15:17", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (8 in this pass)"}
 {"t": 1797731126.8102927, "ist": "07:15:26", "ev": "beat", "d": "p2w.py: scoring table-across-page-break-repe (10 in this pass)"}
 {"t": 1797731137.0206792, "ist": "07:15:37", "ev": "beat", "d": "p2w.py: scoring gst-invoice-multipage-item-t (12 in this pass)"}
+{"t": 1797731212.4050405, "ist": "07:16:52", "ev": "beat", "d": "score-slice: scoring, 221 s in"}
