@@ -32702,3 +32702,4 @@
 {"t": 1797731100.1086516, "ist": "07:15:00", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-01 (4 in this pass)"}
 {"t": 1797731108.3361394, "ist": "07:15:08", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (6 in this pass)"}
 {"t": 1797731117.0977366, "ist": "07:15:17", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (8 in this pass)"}
+{"t": 1797731126.8102927, "ist": "07:15:26", "ev": "beat", "d": "p2w.py: scoring table-across-page-break-repe (10 in this pass)"}
