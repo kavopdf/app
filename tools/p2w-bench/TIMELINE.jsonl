@@ -33905,3 +33905,4 @@
 {"t": 1797802716.7437737, "ist": "03:08:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797802716.7784705, "ist": "03:08:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797802722.3246496, "ist": "03:08:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797802587.825683, "ist": "03:06:27", "ev": "beat", "d": "attempt 3: probing -Dp2w.autoEm=1.12 against the 3 breakers"}
