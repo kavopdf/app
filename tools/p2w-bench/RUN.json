@@ -1,16 +1,11 @@
 {
- "agents": [
-  "regrExplore-01",
-  "regrExplore-02"
- ],
- "attempts": 1,
- "class": "regression:table-across-page-break-repeated-header",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797773471.7962492,
+ "started": "19:01",
+ "window_for_claim": 1797773471.7962492,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "18:17",
- "started_ts": 1797770833.6490946
+ "agents": [],
+ "docs_improved": 0
 }
