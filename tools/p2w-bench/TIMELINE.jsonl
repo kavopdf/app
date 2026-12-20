@@ -33037,3 +33037,9 @@
 {"t": 1797744619.0619214, "ist": "11:00:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797744619.082567, "ist": "11:00:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797744629.0322726, "ist": "11:00:29", "ev": "beat", "d": "read OWNERSHIP, reading live numbers"}
+{"t": 1797744637.792161, "ist": "11:00:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797744641.9754066, "ist": "11:00:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797744646.059782, "ist": "11:00:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797744650.527776, "ist": "11:00:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797744654.665742, "ist": "11:00:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797745061.5038252, "ist": "11:07:41", "ev": "beat", "d": "reading the 20 Dec residual finding, choosing the arm"}
