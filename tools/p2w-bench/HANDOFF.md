@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 07:24 |
+| started | 08:24 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 195 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 193 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 4 of 5 attempts. DO NOT BUILD THE SOURCE ANCHOR AND DO NOT TOUCH THE FOOT BAND - the 20 Dec relay executed the section-6b probe and the premise is dead: the foot band is drawn in grey #5C5C5C (92) and position()'s ink mask is <68, so the source carries 0 ink pixels in the band's row band and share5 is IDENTICAL (9.2734, median 1.44, max 4.32) at w:before = 0, 1681, 2000, 2211 and 2314 - five values and 110.6 pt of travel that the metric cannot see. The probe also answers 6b: at before=1681 the band residual is -26.51 pt in LibreOffice and -4.63 pt in Google (spread 21.88), and the renderers' table bottoms are 647.20 vs 663.48 against a source 647.87 (spread 16.28), so 16.28 pt of the 21.88 is renderer table height and 5.65 pt is renderer line gap - no charge function closes it, and mutual-fund-statement already measured the anchor at 3 pages. The 9.27 is the EARNINGS TABLE: header text -2.02 pt, rows 1-8 -4.05 pt, row pitch identical at 13.40 in both. Byte arm: header row w:trHeight 320->360 (+40 tw) takes LibreOffice share5 9.27 -> 0.30 and the problem to 'none', but Google is unchanged at 38/42 with the same four failures, and the same +10 tw on every row makes it WORSE (9.27 -> 15.11), so it is a per-document constant and must not be landed as an engine rule. OPEN LEAD, arithmetic not a fit: ROW_RUNG_MAX_ROWS=10 is derived from a misread tolerance - its javadoc says the metric scores a pixel wrong at '5 pt' but the threshold is 5 PIXELS = 2.40 pt at DPI 150 (PT=0.48, max_pt = 9 px * 0.48 = 4.32), so 2.40/0.50 is 4.8 rows. This document has 8 runged rows accumulating 4.05 pt and fails at exactly 9.27. Do NOT change the constant before measuring a corpus sample with the rung withheld on 5-10 row tables on BOTH renderers - the naive form is refuted on this document. Also: -Dp2w.autoEm=1.10 is CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py deepens a shallow clone itself; the queue is 193. Evidence: FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md
 
 ## Agents deployed and not yet accounted for
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:25` attempt 1 on regression:gst-invoice-multipage-item-table -> reverted
 - `20:24` agent deployed: explore / AUDIT - is a byte-proof carry of the 17dec Google page count onto this engine sound? - v
 - `20:24` agent deployed: explore / GATE - what do pending.py 196 and classpick.py 48 each count, and does regress.py --che
 - `21:38` agent deployed: regression:gst-invoice-multipage-item-table / A - the rewrite trigger's googleExtraTw charge on a table page - measured arm clears
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:33` agent deployed: regression:payslip-label-left-amount-right / A - independent audit of this run's arithmetic on the foot band - killed the slack b
 - `05:33` agent deployed: regression:payslip-label-left-amount-right / B - charge model vs source anchor - named the anchor arm and the one probe that deci
 - `05:35` attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
+- `08:30` attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
 
 ## Where the rest of the state lives
 
