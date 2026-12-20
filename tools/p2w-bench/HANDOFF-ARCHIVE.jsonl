@@ -1712,3 +1712,5 @@
 {"_list": "agents", "_entry": {"id": "colupagestructure-census-02-01", "class": "column-geometry", "angle": "pagestructure-census-02", "question": "where the surplus sheets of 041122 go, and an arm that removes the row staircase faithfully", "expected": "03:20", "deployed": "03:19", "status": "running", "finding": "", "deployed_at": "2026-12-19T03:19"}}
 {"_list": "notes", "_entry": {"at": "04:51", "text": "agent landed: page-count:041122-Account_Opening_Form / A -> FINDINGS/19DEC-COLUMNS-AT-TRUE-SIZE-ARE-NOT-NARROW-19DEC-relay.md"}}
 {"_list": "notes", "_entry": {"at": "04:51", "text": "agent landed: page-count:041122-Account_Opening_Form / B -> FINDINGS/19DEC-THE-PHANTOM-RIGHT-MARGIN-COLUMN-19DEC-relay.md"}}
+{"_list": "notes", "_entry": {"at": "04:52", "text": "attempt 26 on page-count:041122-Account_Opening_Form -> reverted (0/1 moved)"}}
+{"_list": "notes", "_entry": {"at": "05:07", "text": "attempt 27 on page-count:041122-Account_Opening_Form -> reverted"}}

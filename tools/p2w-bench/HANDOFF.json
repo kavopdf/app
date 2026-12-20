@@ -382,10 +382,6 @@
  "next_class": "eq-fraction-03",
  "notes": [
   {
-   "at": "05:07",
-   "text": "attempt 27 on page-count:041122-Account_Opening_Form -> reverted"
-  },
-  {
    "at": "05:37",
    "text": "attempt 195 on 00_page_count -> reverted (0/4 moved)"
   },
@@ -620,6 +616,10 @@
   {
    "at": "05:28",
    "text": "attempt 2 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
+  },
+  {
+   "at": "05:29",
+   "text": "attempt 3 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
   }
  ],
  "plan": "",

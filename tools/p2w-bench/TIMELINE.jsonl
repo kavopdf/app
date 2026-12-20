@@ -32453,3 +32453,7 @@
 {"t": 1797724738.3018746, "ist": "05:28:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797724741.858031, "ist": "05:29:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797724745.395218, "ist": "05:29:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797724756.7132797, "ist": "05:29:16", "ev": "attempt", "d": "regression:payslip-label-left-amount-right -> reverted"}
+{"t": 1797724756.7382107, "ist": "05:29:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797724756.7595162, "ist": "05:29:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797724760.3216457, "ist": "05:29:20", "ev": "beat", "d": "classrow.py: refreshing the class file"}
