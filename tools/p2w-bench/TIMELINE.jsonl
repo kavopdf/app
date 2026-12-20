@@ -33685,3 +33685,4 @@
 {"t": 1797788900.5579653, "ist": "23:18:20", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
 {"t": 1797788935.1377833, "ist": "23:18:55", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
 {"t": 1797790742.8626332, "ist": "23:49:02", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797790753.0812447, "ist": "23:49:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
