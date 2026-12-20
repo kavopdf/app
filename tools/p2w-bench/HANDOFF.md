@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 19:59 |
-| ended | still running |
-| how it ended | - |
+| ended | 20:21 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -59,7 +59,7 @@ unfinished work, not as a result.
 | regrExplore-01 | regression:table-across-page-break-repeated-header | Explore | is 18_displacement mispairing repeated text across pages, or is the dr | 18:34 | 18:30 | running |  |
 | regrExplore-02 | regression:table-across-page-break-repeated-header | Explore | map all 185 pending rows by kind and failing check, and the past-attem | 18:34 | 18:28 | running |  |
 | Expl-01 | regression:06_rect_paid_stamp_red_transparent | Explore | find the commit since 15 Nov that regressed this document, read its pe | 20:05 | 20:15 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
-| regrB-04 | regression:06_rect_paid_stamp_red_transparent | B | instrument spacing() on a build of this engine: print the box it compu | 20:17 | 20:20 | running |  |
+| regrB-04 | regression:06_rect_paid_stamp_red_transparent | B | instrument spacing() on a build of this engine: print the box it compu | 20:17 | 20:20 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
