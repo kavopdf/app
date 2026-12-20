@@ -7571,3 +7571,60 @@ new docx ranking (7451aad43f6bda44) and reading the same 233 clean, 11 failing, 
 lying. What would overturn this: `pending.py` printing no closeable row while .txt failing stays 11; an
 arm that is kept and moves .docx open without moving .txt failing; or the .txt failing set changing
 identity without the count moving, which would make this a ranking defect rather than a queue.
+
+## 2026-12-20 15:12 IST (watchdog) - the fixer slot was held by a dead claim and it was released on the 12 Dec threshold
+
+**Nothing was stopped.** `health.py --stalled` prints "nothing is stopped" over all five rows:
+measure-google `unreadable` 8 of 244 at 1.2 h, matrix `done` 244 of 244 at 1.2 h, classify `waiting`
+at 0.2 h, fix `moving` at 1.2 h with 0 attempt(s) in 3 h, txt `moving` 233 clean and 11 failing at
+0.2 h. STEP 4 A and B have nothing to act on, and STEP 4 C does not apply - `round.py --phase` prints
+`fix`, so there is nothing to reopen.
+
+**The trend row was amended, not appended, and it moved on one column.** `progress.py` found today's
+row already written and disagreeing with the live tables - google stored 11/13 against a live 11/21 -
+and `--amend` rewrote today's row only, naming what it used to say. No past row was touched. Against
+19 Dec the amended row reads: docx open 161 -> 161 no change, txt failing 11 -> 11 no change, google
+244 -> 244 no change, google clean 13 -> 21, up 8. So the two outcome counters the brief names are
+still flat, and the fixer's attempt count beside them is 0 attempt(s) in 3 h, 0 this run, 0 kept.
+The 8 clean Google documents are the 08:21Z engine commit, and they landed in GOOGLE only: the .txt
+table re-scored at 08:47Z reads 0 newly clean, 0 newly failing, 244 unchanged.
+
+**The slot was held by a claim with no beat of its own, and that is why it was released.** ROUND.json
+at the decision: `fixer_started` 1797756947 (08:55:46Z), `fixer_last_beat` 1797753312 (07:55Z) - the
+last beat is 60 minutes OLDER than the claim and belongs to the previous run, which released at 08:55Z
+(`aded42f5e`). So the claim's only liveness field was the claim stamp itself: 39 minutes, no beat, no
+attempt, no commit of its own (the newest commit at the decision was `3bf541cce` truth-watch at
+09:22Z). `status.py` read verdict SILENT, "no beacon for 39 min", 0 attempt(s), 0.0 attempts/hour.
+39 minutes is past the 35-minute threshold the 12 Dec sweep derived from 131 claims - dead-claim
+silence p90 18.2 min, live first-evidence p90 21.9 min - and it is the same shape as the claim the
+relay cleared that morning, not the 16.5-minute one the 12 Dec watchdog correctly left alone.
+`round.py --release-fixer --force` printed "fixer: releasing after 39 minute(s) with 0 attempt(s),
+FORCED past 41 frozen item(s) (136 in the list, 95 deferred)", committed `ed9fdad10` release: fixer
+frees the slot, and `status.py` now reads IDLE - "no fixer claim - the slot is free". The engine was
+not reverted: the tree is clean and the 08:21Z keep is untouched (`git diff 6179d975b HEAD --
+app/src/main/java/com/kavopdf/app/engine/` is empty). Both fixer crons - the :50 fixer and its :10
+relay - were left in place; the pair is the mechanism for surviving a zombie and one of them was not
+deleted.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation in its tool
+list, so no cron state was read, nothing was paused, resumed, deleted or recreated, no cron id
+changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls it would
+have made, in the brief's order: cron(action="list"); then cron(action="runs", cron_id=<id>) for both
+fixer crons, ids read from HEALTH-BRIEF's table and never from memory; then cron(action="pause")
+followed by cron(action="resume") once per stalled stage for a stale next_fire_at; and
+cron(action="delete") then cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only
+for a zombie run whose newest run is running with ended_at null and a free slot. Consequence: whether
+the :50 fixer and the :10 relay are enabled and firing is unverified by this pass - the evidence of a
+live fixer is the claim, the beacon and the commits, which is repository evidence, not platform
+evidence.
+
+**The `unreadable` measure-google row is this pod, unchanged, and it is not new.** `corpus-convert.py
+--status` reads corpus PDFs 0 (none found), .docx cached 0, state COLD. The row cannot be read
+against the engine in the tree because the corpus is not built here, so this pass did not rebuild it:
+that is a measurement step and this cron does not measure.
+
+**What would overturn this.** The :10 relay claiming the freed slot and recording an attempt - that
+confirms the release was right and the pair works. A fixer claim on the next pass at 35 minutes with
+a beat of its own would mean this threshold is too tight and the 39 minutes here was live work. The
+two flat outcome columns moving without an attempt being recorded would mean the counters and the
+attempt log disagree, which is an instrument fault, not a stall.

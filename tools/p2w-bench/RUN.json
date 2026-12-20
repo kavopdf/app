@@ -1,13 +1,16 @@
 {
  "started_ts": 1797751975.4965444,
  "started": "13:02",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797753312.1414769,
+ "ended": "(never)",
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
  "agents": [],
  "obstacles_cleared": 0,
- "needs_human": 0
+ "needs_human": 0,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 22.3
 }
