@@ -148,3 +148,50 @@ It did not build the arm. Three reasons, all of them the same reason:
   looks per-line. It is named here so the next run does not read the fit as 3 of 3.
 * **An arm that sets `AUTO_LINE_EM` per face and moves nothing in Google.** Then the box is not what
   Google lays and `w:lineRule="auto"` means Google ignores the declared box entirely.
+
+---
+
+## 7. TRYING TO PROVE IT WRONG - and the arm fails, measured, in the same run
+
+The mechanism above is confirmed. **The construct built on it does not survive LibreOffice, and the
+numbers are below.** `-Dp2w.autoEm` already sets `AUTO_LINE_EM` (`DocxWriter.java:322-323`), so the
+dose can be measured with no code change at all: `measure1.py` with `P2W_JAVA_OPTS`. Same tree, same
+source, same instrument, LibreOffice leg:
+
+| document | face / size | baseline `autoEm=1.15` | arm at the face's typo box | verdict |
+|:--|:--|--:|--:|:--|
+| `310_court_judgment` | DejaVuSerif 10 pt | **1.01** | **59.76** (`autoEm=1.2002`) | catastrophically worse |
+| `313_power_of_attorney` | DejaVuSerif 10 pt | **0.37** | **50.37** (`autoEm=1.2002`) | catastrophically worse |
+| `legal-pleading-us-01` | Courier New 10 pt | **44.10** | **63.87** (`autoEm=1.1328`) | worse |
+
+Read the direction: raising the assumed box **reduces** the emitted `w:before` by `(new - 1.15) x size`
+per paragraph, so each line advances less. On `310` that is 0.0502 x 10 = **0.50 pt per line**, and
+over a page of numbered lines the render walks off the source by ~15 pt - which is exactly the 59.76.
+
+**And that is the refutation that matters: Google and LibreOffice do not lay the same box for the same
+face, and `w:before` is one number that both of them honour 1:1.**
+
+| renderer | box it lays for DejaVu Serif | evidence |
+|:--|--:|:--|
+| Google | **1.2002** (typo + lineGap) | the measured 0.50 pt/line step on `310` and `313`, matched exactly in §2 |
+| LibreOffice | **1.1641** (win / hhea) | `DejaVuSerif.ttf` read with fontTools on this pod: win 1901/483 = 1.1641, typo 1.1556+0.492+0.410 = 1.2002 |
+
+So the tree's flat 1.15 is wrong for Google on this face by +0.0502 em and wrong for LibreOffice by
+-0.0141 em **in the opposite direction**. One `w:before` value cannot be right for both, and the hard
+rule of 19 Dec ("no document gets worse on either renderer") therefore refuses every dose of this
+construct - not because the dose is mistuned, but because **the carrier is shared**.
+
+### 7.1 What this leaves
+
+* The measurement in §1-§4 stands: Google lays the face's **typo** box, the engine assumes 1.15 em, and
+  on `legal-pleading-us-01` (Courier New, box 1.1328) and `310`/`313` (DejaVu Serif, box 1.2002) the
+  per-line error is exactly (facebox - 1.15) x size, signed.
+* The **carrier** is the problem, not the box. `w:before` is out. `w:line` with `lineRule="exact"` is
+  also out - `FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md` §2 R1 measured **0 of 308** exact
+  paragraphs surviving import as exact.
+* So the next attempt on class (iii) must first find an attribute **Google honours and LibreOffice
+  does not**, or one whose value differs per renderer. That is the opposite of the usual rule in this
+  repo ("no construct Google ignores"), and it is worth saying plainly: for this class the pipeline
+  needs the mirror image, and no such attribute has been measured yet.
+* **Do not build the arm again from §6.2 of `18-DISPLACEMENT-RESIDUAL-CLASSES`.** It is refuted here,
+  in the LibreOffice leg, with the numbers above.
