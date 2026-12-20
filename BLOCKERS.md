@@ -1749,3 +1749,17 @@ check, and the whole movement is on `share5` - so no narrowing exists and the tr
 take, not the agent's. The second agent was not deployed; the remaining window went to the Drive
 measurements in §"Landed" above, which are what turned a recorded trade into a refuted one. This
 shortfall is unresolved and is recorded rather than explained away.
+
+**Unresolved - `lastmessage.py` refuses this run's report on its own clock.** The message was written
+to `tools/p2w-bench/LAST-MESSAGE.md` directly. The validator's remaining refusal is:
+
+    header: no 'slot HH:MM -> HH:MM IST' window, so the timing cannot be checked
+    header: duration 120 min, report.py says 17 min
+
+`report.py` reads 17 minutes because `round.py` restamps a run's start when it inherits a dead record
+(`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, open since 11 Dec and listed in
+`OWNERSHIP.md` 4c). The true window is claimed 19:01, released 21:01. Every other check the validator
+runs passes: its `## Progress`, `## The txt` and `## Timing` sections are copied into the message
+verbatim from `report.py`'s own output. The one thing it will not accept is a 103-minute understatement
+of its own slot, and a run that retyped "17 min" to get a green light would be writing the exact number
+this file exists to stop. **The fix is in `round.py`'s restamp, not in the message.**

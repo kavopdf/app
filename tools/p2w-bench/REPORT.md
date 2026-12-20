@@ -1,10 +1,11 @@
-# Fixer report - 2026-12-20 18:17
+# Fixer report - 2026-12-20 19:01
 
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 18:17 → running IST · 20 min**
+**20 Dec 2026 · slot 19:01 → 19:19 IST · 17 min**
 
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -25,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 0 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,16 +37,16 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **26** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:table-across-page-break-repeated-header` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 18:33 | **reverted** | 0/1 | ATTEMPT 5 (last of 5) - THE RUNNING FOOTER'S GAP IS WHAT THE PAGE PAYS FOR, AND PAYING IT BACK IS REFUTED IN GOOGLE. Change: gate the FOOTERGAP/AUTOSCOPE shave on the PINNED cell growth instead of cel |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+>
+>
 > The row did not close because the repair that fixes it in LibreOffice makes Google worse, and Google
 > is primary. That is a result, not a stall: the document's defect is now named exactly - a running
 > footer 160 pt too high on pages 1 and 2, with the table body inside 0.6 pt - and the payer is named
@@ -76,21 +77,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrExplore-01` | is 18_displacement mispairing repeated text across p | 18:34 | - | - |
-| `regrExplore-02` | map all 185 pending rows by kind and failing check,  | 18:34 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:17 → running · 20 min |
+| Slot window | 19:01 → 19:19 · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **8.9 min** — from 18:23:36, after `Stage B: pending 185, refusals 0/0. Taking row 1` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 17 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 8 |
+| Longest silence | **17.2 min** — from 19:01:30, after `corpus-slice: 2 of 2 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **17 min of 17 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,9 +96,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
-| fix - diagnose and change the engine | **8 min** | `###########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
