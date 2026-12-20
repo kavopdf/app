@@ -32660,3 +32660,4 @@
 {"t": 1797730573.4837213, "ist": "07:06:13", "ev": "beat", "d": "p2w.py: scoring annual-review-2col-uneven-co (2 in this pass)"}
 {"t": 1797730580.2323127, "ist": "07:06:20", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (4 in this pass)"}
 {"t": 1797730586.8658211, "ist": "07:06:26", "ev": "beat", "d": "p2w.py: scoring boq-tender-bill-of-quantitie (6 in this pass)"}
+{"t": 1797730690.996334, "ist": "07:08:10", "ev": "beat", "d": "score-slice: scoring, 254 s in"}
