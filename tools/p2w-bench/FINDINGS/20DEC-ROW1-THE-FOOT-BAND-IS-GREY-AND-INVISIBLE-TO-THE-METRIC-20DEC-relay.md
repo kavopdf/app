@@ -80,8 +80,13 @@ function. It was run: the tree's `.docx` with the band's `w:before` at 1681 tw (
 
 The 21.88 pt residual spread **is** 16.28 pt of renderer table height **plus** 5.65 pt of renderer
 line gap. Both terms are the renderer's, neither is the engine's placement. The band's own response
-to the declaration is exactly 1:1 in both renderers (84.05 pt declared, 84.05 pt moved in
-LibreOffice, 84.05 pt in Google), so the placement path is unbiased and the disagreement is not in it.
+to the declaration is 1:1 in both renderers (84.05 pt declared: 84.10 pt moved in LibreOffice, 84.05 pt
+in Google - a slope of 1.0006, not exactly 1, and that 0.05 pt is the whole of the 0.05 pt that
+separates 21.93 from 21.88), so the placement path is unbiased and the disagreement is not in it.
+
+The single value each renderer wants, from the same two lines: **LibreOffice 2212 twips**
+(= 762.91 - 647.20 - 5.10, and 2211 measured to land the band at 762.90 against a source 762.91),
+**Google 1774 twips**. They differ by 439 twips = 21.93 pt. No single `w:before` serves both.
 
 **Section 6b's question is answered: yes, the disagreement is renderer table height.** No charge
 function can close it, and the SOURCE ANCHOR must not be built as an engine rule. Page count stayed
