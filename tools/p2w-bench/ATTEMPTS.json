@@ -4780,7 +4780,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:06_rect_paid_stamp_red_transparent": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4816,10 +4816,15 @@
     "at": "2026-12-20 21:29",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-20 23:53",
+    "outcome": "reverted",
+    "reason": "p2w.floorSolve=1: DocxWriter spacing() floored branch wrote line=pitchTw under lineRule=auto, so the reader advances pitchTw/240 x its own line height - the pitch is scaled by boxTw/240 (x0.72 at 7.5p"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-20T15:59Z",
+  "last_attempt": "2026-12-20T18:23Z",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -4834,8 +4839,9 @@
    "LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charge: 96->60, 85->26, spacer 135->9, 221 tw total) measured 39/42 in Google: 18_displacement and 59_shape_anchor both clear, whole page back to +/-0.4 pt from +10.66. Table row pitch is exact in both renders (16.50), so the cell-line-box, atLeast-rung, cell-wrap and SPACER_SPEND_FRAC arms are all zero here. See FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md"
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "regression:07_stamp_over_table": {
   "attempts": 1,

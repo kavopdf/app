@@ -1,23 +1,5 @@
 [
  {
-  "agents": [
-   "rewrA-01",
-   "lo-rB-01"
-  ],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797049532.4794147,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "08:56",
-  "started_ts": 1797045974.184082,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat"
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "page-count:77_arabic_rtl_document",
@@ -1084,5 +1066,22 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 35.7
+ },
+ {
+  "started_ts": 1797783825.949869,
+  "started": "21:53",
+  "window_for_claim": 1797783825.949869,
+  "ended_ts": 1797786603.8523877,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [
+   "regrB-05",
+   "writB-01"
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 46.3
  }
 ]
