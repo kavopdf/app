@@ -33676,3 +33676,4 @@
 {"t": 1797788552.8819156, "ist": "23:12:32", "ev": "beat", "d": "floorSolve fix: row1 3.66->0.00, full-corpus regression now"}
 {"t": 1797788569.070309, "ist": "23:12:49", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797788588.8240087, "ist": "23:13:08", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797788598.8895645, "ist": "23:13:18", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
