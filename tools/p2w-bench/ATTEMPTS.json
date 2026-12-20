@@ -5475,7 +5475,7 @@
   "state": "open"
  },
  "regression:table-across-page-break-repeated-header": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -5489,9 +5489,15 @@
     "outcome": "reverted",
     "reason": "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40",
     "total": 1
+   },
+   {
+    "at": "2026-12-20 16:23",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 - THE RECORDED BLOCKER IS REMOVED IN PRINCIPLE AND MEASURED, BUT THE REPAIR CANNOT LAND THIS RUN. Attempt 1 proved the row cannot close until 59_shape_anchor is repaired on the un-fitted byt"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-20T10:53Z",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -5504,6 +5510,7 @@
    "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40 share5 and 45/47 Google, the un-fitted bytes at 0.54 and 44/47, so undoing it buys 31.86 share5 and costs 59_shape_anchor in Google. OWNERSHIP 4d forbids either direction. Verified on the tree engine this run: raw engine bytes measure share5 2.01 (measure1.py), the corpus bytes that ship measure 32.40 (a full 243-document pass), and gverify.py --lo reproduces 45/47 failing 18_displacement,44_header_footer. The row cannot be closed by a patch until 59_shape_anchor is repaired on the un-fitted bytes, which is what that file's _how_to_leave says."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:table-with-no-header-row": {

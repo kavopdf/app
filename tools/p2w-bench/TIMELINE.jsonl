@@ -33254,3 +33254,4 @@
 {"t": 1797763654.6073759, "ist": "16:17:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797763658.8471267, "ist": "16:17:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797763719.2658916, "ist": "16:18:39", "ev": "beat", "d": "row1 attempt2: probing raw engine bytes in Google to isolate the 59_shape_anchor run"}
+{"t": 1797763991.8540437, "ist": "16:23:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
