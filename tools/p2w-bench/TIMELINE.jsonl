@@ -33149,3 +33149,9 @@
 {"t": 1797749307.0102022, "ist": "12:18:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797749307.032313, "ist": "12:18:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749318.633779, "ist": "12:18:38", "ev": "beat", "d": "relay: claimed free slot, reading live numbers"}
+{"t": 1797749322.4354925, "ist": "12:18:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749326.781749, "ist": "12:18:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749330.8508685, "ist": "12:18:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749335.6226952, "ist": "12:18:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749339.875073, "ist": "12:18:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749691.6096976, "ist": "12:24:51", "ev": "beat", "d": "relay: corpus built 244 docx, carrying verdicts forward with grestamp"}
