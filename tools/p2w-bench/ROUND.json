@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797751975.4965444
   },
-  "fixer_doing": "measured the 18 stale Google rows: 244/244 now on tree bytes",
-  "fixer_doing_since": 1797752594.3078763,
+  "fixer_doing": "corpus-slice: 10 of 228 converted",
+  "fixer_doing_since": 1797753195.5380003,
   "fixer_engine_at_claim": "50b05f463",
-  "fixer_last_beat": 1797752594.3078766,
+  "fixer_last_beat": 1797753195.538001,
   "fixer_started": 1797751975.4965444,
   "history": [
     {
