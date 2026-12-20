@@ -33244,3 +33244,7 @@
 {"t": 1797762834.4910545, "ist": "16:03:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797762838.515774, "ist": "16:03:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797763490.2388084, "ist": "16:14:50", "ev": "beat", "d": "row1: 59_shape_anchor diagnosed - line box below natural; reading DocxWriter cell placement"}
+{"t": 1797763558.012369, "ist": "16:15:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763578.2450686, "ist": "16:16:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763593.260238, "ist": "16:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763600.2718453, "ist": "16:16:40", "ev": "beat", "d": "pending.py: one currency rule from gverify; list 137->184, closeable 0->159; running gates"}
