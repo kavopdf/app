@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 16:03 → running IST · 33 min**
+**20 Dec 2026 · slot 16:03 → running IST · 36 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (50 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,6 +42,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 16:23 | **reverted** | None/None | ATTEMPT 2 - THE RECORDED BLOCKER IS REMOVED IN PRINCIPLE AND MEASURED, BUT THE REPAIR CANNOT LAND THIS RUN. Attempt 1 proved the row cannot close until 59_shape_anchor is repaired on the un-fitted byt |
+| 16:39 | **reverted** | None/None | ATTEMPT 1 - REFUTED: the collapsed line box is not this document's defect. Hypothesis, taken from row 1's repair: the page-level paragraphs carry w:line=13 w:lineRule=exact on 10.5 pt runs, so if Goog |
+| 16:39 | **reverted** | None/None | ATTEMPT 3 - THE ROW-SLACK GUARD MAKES THE PAGE OVERFLOW UNREACHABLE, AND THE ARM STILL CLEARS 59. Attempt 2's objection was reach, not effect: the repair rewrites 193 documents and a row with no slack |
 
 ## Why nothing moved, in this run's own words
 
@@ -88,12 +90,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:03 → running · 33 min |
+| Slot window | 16:03 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
+| Tool beats | 27 |
 | Longest silence | **12.6 min** — from 16:24:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 33 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **30 min of 36 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,14 +103,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `###` |
+| other - not attributed to a tool | **5 min** | `####` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `row1 attempt2: probing raw engine bytes in Google to isolate the 59_shape_anchor run`
+- `row1 attempt 3 recorded: row-slack guard, page counts hold, 59 clears`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

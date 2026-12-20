@@ -75,12 +75,22 @@ of 9**. So the bound on HEAD is **18 measured, 0 page-count changes** - and 18 i
 the two movers prove the failure mode is reachable. It ships as an idempotent post-pass with the
 rollout order written down instead.
 
+### Row 2, and why it is not the same document
+
+`regression:06_rect_paid_stamp_red_transparent`, 37/42. The same repair was applied to it as the one
+that carries row 1 - 84 paragraphs rewritten, row-slack guarded - and re-rendered: **37/42, failing
+the same five checks, check for check**. The construct does not carry this document, so the row is not
+one patch away. Its own numbers say where it is instead: 101 of the 108 runs it matched out on one page, the worst
+159.9 pt from its baseline against a tolerance 57.09 pt over, on a page that also fails
+`35_rotation` and `13_text_colours` - a rotated stamp drawn as text, and a page-level reflow, not a
+line-box offset.
+
 ## Rows, attempts, and what remains
 
 | | |
 |---|---:|
 | Rows closed | **0** |
-| Attempts recorded | **1** - row 1, attempt 2 of 5 |
+| Attempts recorded | **3** - row 1 attempts 2 and 3, row 2 attempt 2 |
 | Patches landed | **2** |
 | Patches proven and not landed | **1** - `postpass-cellbox-natural.py` |
 | Pending after this run | **184** (159 closeable, 25 no verdict) |
@@ -112,12 +122,12 @@ single check and now the one the rotation names.
 
 | | |
 |:--|:--|
-| Slot window | 16:03 → running · 33 min |
+| Slot window | 16:03 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
+| Tool beats | 27 |
 | Longest silence | **12.6 min** — from 16:24:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 33 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **30 min of 36 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,14 +135,15 @@ single check and now the one the rotation names.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `###` |
+| other - not attributed to a tool | **5 min** | `####` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `row1 attempt2: probing raw engine bytes in Google to isolate the 59_shape_anchor run`
+- `row1 attempt 3 recorded: row-slack guard, page counts hold, 59 clears`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

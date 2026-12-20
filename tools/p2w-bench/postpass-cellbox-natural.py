@@ -44,6 +44,28 @@ probe-docx.sh route, control = the shipped .docx in benchmarks/gverify/:
 
 2 gained, 4 unchanged, 0 lost a check, 0 changed page count.
 
+THE ROW-SLACK GUARD, AND WHY IT IS NOT OPTIONAL.
+
+Measured 20 Dec by a second agent on 18 documents: without the guard, `041122-Account_Opening_Form`
+and its filled twin grew by one page on a build whose boxes ran 0.2 em taller than HEAD's. Re-verified
+on HEAD, both hold at 9 -> 9 - so the movers were a property of that build - but the failure mode is
+real: a row with no slack charges the increase to the page. The guard makes it unreachable rather
+than unlikely. A row is repaired only when its cell's content plus the increase still fits inside its
+own `w:trHeight`, so no repaired row can ever be taller than the row the writer already declared:
+
+    cell_content = sum(before + line) over the cell's paragraphs
+    delta        = sum(0.2 * (natural - line)) over its sub-natural exact boxes
+    repair the row  <=>  cell_content + delta <= w:trHeight
+
+MEASURED 20 DEC 2026 with the guard on, this pod's HEAD build (52aee07e3fb0f26f):
+    document                                   paragraphs repaired / of   pages before -> after
+    table-across-page-break-repeated-header           450 / 452                     3 -> 3
+    342_packing_list                                   35 /  35                     1 -> 1
+    041122-Account_Opening_Form                       388 / 426                     9 -> 9
+    Account_Opening_Form_Fillable_filled              360 / 413                     9 -> 9
+and in Google, one render each: `table-across-page-break-repeated-header` 45/47 (59 PASS, nothing
+lost) and `342_packing_list` 46/47 with 59 gained.
+
 USAGE (as a check, not as a change - it rewrites the file in place):
     python3 tools/p2w-bench/postpass-cellbox-natural.py <docx> [--dry-run]
 """
@@ -53,27 +75,72 @@ import zipfile
 
 SPACING = re.compile(r'(<w:spacing[^>]*w:before=")(\d+)("[^>]*w:line=")(\d+)(" w:lineRule="exact")')
 SZ = re.compile(r'<w:sz w:val="(\d+)"/>')
+TR = re.compile(r'<w:trHeight w:val="(\d+)"')
+ROW = re.compile(r'<w:tr>.*?</w:tr>', re.S)
+CELL = re.compile(r'<w:tc>.*?</w:tc>', re.S)
+PARA = re.compile(r'<w:p>.*?</w:p>', re.S)
 
 
-def repair_paragraph(para):
-    """One paragraph's exact line boxes, floored at the run's natural box. Returns (text, n)."""
+def _natural(sz_halfpoints):
+    return int(round(1.2 * (int(sz_halfpoints) / 2.0) * 20))
+
+
+def _cell_cost(cell):
+    """(content_tw, growth_tw) for one cell - what it holds now, and what the repair adds."""
+    content = growth = 0
+    for p in PARA.findall(cell):
+        m = SPACING.search(p)
+        if not m:
+            content += 240
+            continue
+        before, line = int(m.group(2)), int(m.group(4))
+        content += before + line
+        sz = SZ.search(p)
+        if sz:
+            nat = _natural(sz.group(1))
+            if line < nat:
+                growth += int(round(0.2 * (nat - line)))
+    return content, growth
+
+
+def _repair_paragraph(para, budget):
+    """Floor this paragraph's exact boxes at the run's natural box. Counts against `budget`."""
     sz = SZ.search(para)
     if not sz:
-        return para, 0
-    natural = int(round(1.2 * (int(sz.group(1)) / 2.0) * 20))
-    n = 0
+        return para
+    nat = _natural(sz.group(1))
 
     def one(m):
-        nonlocal n
         before, line = int(m.group(2)), int(m.group(4))
-        if line >= natural:
+        if line >= nat or budget[0] <= 0:
             return m.group(0)
-        delta = natural - line
-        nb = max(0, before - int(round(0.8 * delta)))
-        n += 1
-        return m.group(1) + str(nb) + m.group(3) + str(natural) + m.group(5)
+        budget[0] -= 1
+        nb = max(0, before - int(round(0.8 * (nat - line))))
+        return m.group(1) + str(nb) + m.group(3) + str(nat) + m.group(5)
 
-    return SPACING.sub(one, para), n
+    return SPACING.sub(one, para)
+
+
+def _repair_row(row):
+    """Repair one <w:tr> only if every cell still fits inside the row's own height."""
+    tr = TR.search(row)
+    if not tr:
+        return row, 0
+    rowh = int(tr.group(1))
+    need = growth = 0
+    for c in CELL.findall(row):
+        n, g = _cell_cost(c)
+        need = max(need, n)
+        growth = max(growth, g)
+    if not growth or need + growth > rowh:
+        # NO SLACK: the increase would be charged to the page, not absorbed by the row.
+        return row, 0
+    # count what this row actually changes, by repairing it and diffing the paragraphs touched
+    budget = [10 ** 9]
+    out = PARA.sub(lambda mm: _repair_paragraph(mm.group(0), budget), row)
+    changed = 0 if out == row else sum(
+        1 for a, b in zip(PARA.findall(row), PARA.findall(out)) if a != b)
+    return out, changed
 
 
 def repair(docx, dry_run=False):
@@ -83,12 +150,12 @@ def repair(docx, dry_run=False):
     s = items["word/document.xml"].decode("utf-8")
     total = [0]
 
-    def para(mm):
-        out, n = repair_paragraph(mm.group(0))
+    def row(mm):
+        out, n = _repair_row(mm.group(0))
         total[0] += n
         return out
 
-    out = re.sub(r"<w:p>.*?</w:p>", para, s, flags=re.S)
+    out = ROW.sub(row, s)
     if not total[0]:
         return 0
     if dry_run:

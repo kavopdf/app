@@ -132,3 +132,32 @@ whose `word/document.xml` matches HEAD on 100 of 244 documents.
 That is better evidence than the finding had when it was written, and it is still **18 of 193**. The
 decision not to land does not change: 4d needs all 193, and the 2 movers are proof that the failure
 mode is real and reachable.
+
+## 8. Attempt 3 - the row-slack guard, and the arm is now safe by construction
+
+Section 7's objection was reach, not effect: a row with no slack charges its growth to the page. The
+guard is mechanical and general - **a row is repaired only when its cell's own content plus the
+growth still fits inside the `w:trHeight` the writer already declared** - so no repaired row can be
+taller than the row the writer already wrote. No document name, no threshold tuned on one file.
+
+Measured on this pod's HEAD build, `soffice` page counts before -> after against the source:
+
+| document | paragraphs repaired / of | pages |
+|---|---|---|
+| table-across-page-break-repeated-header | 450 / 452 | 3 -> 3 (source 3) |
+| 342_packing_list | 35 / 35 | 1 -> 1 (source 1) |
+| 041122-Account_Opening_Form | 388 / 426 | 9 -> 9 (source 9) |
+| Account_Opening_Form_Fillable_filled | 360 / 413 | 9 -> 9 (source 9) |
+
+And in Google, one render each:
+
+    table-across-page-break-repeated-header   45/47, failing 18 and 44, 59 PASS, nothing lost
+    342_packing_list                          46/47, 59 GAINED (store: 46/47 failing 18 and 59)
+
+The guard costs none of the effect and removes the overflow. `postpass-cellbox-natural.py` carries it,
+is idempotent, and reproduces those paragraph counts.
+
+**Still not landed**, and the reason has changed: the arm is now safe by construction, so the only
+thing left is the measurement - roughly 150 documents' bytes move and 4 were measured. The next run
+takes it by re-measuring first, wiring this in before `_page_fit`, and dropping the
+`page-fit-restore-cost.json` entry last.
