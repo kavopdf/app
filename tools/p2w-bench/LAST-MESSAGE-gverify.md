@@ -1,24 +1,43 @@
-**gverify - the Google measurement is complete. Stage has moved to `fix`, which is not this cron's stage.**
+# Google verification — measure-google finished, the corpus is complete
 
-The last document, `table-across-page-break-repeated-header`, is measured through Google this run. Both halves now stand at 244 of 244 on the engine in the tree. Results are committed and pushed.
+The stage at the start of this run was `measure-google` with 2 documents outstanding. Both are now
+measured, so the Google side is closed: 244 of 244, 0 refused on page count.
 
-| | documents |
+## The last two documents
+
+| document | Google | LibreOffice |
+|---|---:|---:|
+| `table-across-page-break-repeated-header` | 44/47 | 45/47 |
+| `very-long-single-column-table` | 45/47 | 45/47 |
+
+## Where the corpus stands
+
+| measure | count |
 |---|---:|
-| verified through Google | 244 |
-| pass every check | 21 |
-| fail at least one | 223 |
-| refused on page count | 0 |
+| verified through both renderers | 244 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
+| refused (page count), google | 0 |
 
-**Capability table, 244 documents:** LibreOffice 70 of 244 pass every check offered; Google Docs 21 of 244.
+The capability table now covers the whole corpus: LibreOffice passes 70 of 244 documents, Google Docs
+passes 21 of 244. Every pair was measured on the same engine, 52aee07e3fb0f26f.
 
-**The five checks that cost the most documents:**
+## What the fixer should aim at
 
-| check | documents |
+Failures by check, largest class first — fix the class, not the document:
+
+| check | Google fails |
 |---|---:|
-| 18\_displacement | 217 |
-| 59\_shape\_anchor | 77 |
-| 04\_chars\_missing | 61 |
-| 23\_line\_pitch | 60 |
-| 60\_text\_column\_right\_edge | 56 |
+| `18_displacement` | 217 |
+| `59_shape_anchor` | 78 |
+| `04_chars_missing` | 61 |
+| `23_line_pitch` | 60 |
+| `60_text_column_right_edge` | 56 |
+| `17_matched_runs` | 53 |
+| `47_margins` | 46 |
+| `45_char_accuracy` | 45 |
 
-**Stage:** `fix`. Next is the fixer's: one class at a time, with 223 documents still failing a check. No LibreOffice backlog is outstanding - both renderers are on the tree engine for every pair, so nothing is routed back to this cron.
+## Stage after this run
+
+`stage.py` now reads `fix`, changed from `measure-google`: 223 documents still fail a check. That is
+not my stage — the fixer owns it. Results for both halves are committed and pushed.
