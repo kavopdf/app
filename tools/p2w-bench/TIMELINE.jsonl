@@ -32696,3 +32696,4 @@
 {"t": 1797731044.121933, "ist": "07:14:04", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (4 in this pass)"}
 {"t": 1797731051.3130107, "ist": "07:14:11", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (6 in this pass)"}
 {"t": 1797731058.886637, "ist": "07:14:18", "ev": "beat", "d": "p2w.py: scoring 417_rotate180_and_mirrored (8 in this pass)"}
+{"t": 1797731067.4528165, "ist": "07:14:27", "ev": "beat", "d": "p2w.py: scoring 58_header_rule_footer_rule (10 in this pass)"}
