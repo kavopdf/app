@@ -32572,3 +32572,4 @@
 {"t": 1797728552.1781921, "ist": "06:32:32", "ev": "beat", "d": "verified p2w.py scheduler charge bug; reading digest"}
 {"t": 1797728780.5505474, "ist": "06:36:20", "ev": "beat", "d": "corpus-slice: 10 of 60 converted"}
 {"t": 1797728790.1152549, "ist": "06:36:30", "ev": "beat", "d": "corpus-slice: 20 of 60 converted"}
+{"t": 1797729083.0054026, "ist": "06:41:23", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
