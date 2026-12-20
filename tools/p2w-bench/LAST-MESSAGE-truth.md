@@ -2,13 +2,17 @@
 
 Measured 2026-12-20 07:59 UTC. The numbers changed since the last run.
 
-TRUTH: 13 clean of 244 scored
+TRUTH: 13 clean of 236 scored
 
-Clean     13 of 244
-Failing   231
+Clean     13 of 236
+Failing   223
 Refused   0
 Engine    a252139c
-Measured  07:59 UTC (3 min ago)
+Set aside 8 on another engine
+Measured  07:59 UTC (82 min ago)
+
+WARNING   the tree builds 52aee07e
+          this store is from an older engine
 
 TXT
 Clean     233 of 244 measured
