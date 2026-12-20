@@ -33960,3 +33960,10 @@
 {"t": 1797806477.2911806, "ist": "04:11:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797806482.1756508, "ist": "04:11:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797806482.2229908, "ist": "04:11:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806493.831918, "ist": "04:11:33", "ev": "attempt", "d": "regression:14_stamp_chars_positioned_td -> lead"}
+{"t": 1797806493.8548477, "ist": "04:11:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797806493.8754852, "ist": "04:11:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806498.2378678, "ist": "04:11:38", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797806520.8721802, "ist": "04:12:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797807394.8386896, "ist": "04:26:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797807394.8886702, "ist": "04:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "21:38",
-   "text": "agent deployed: pipeline / B - sweep tools/p2w-bench for numbers printed against the wrong population - no repo"
-  },
-  {
    "at": "22:39",
    "text": "attempt 2 on regression:59_landscape_mixed_portrait -> lead"
   },
@@ -623,6 +619,10 @@
   {
    "at": "03:11",
    "text": "attempt 3 on open:very-long-single-column-table -> reverted"
+  },
+  {
+   "at": "04:11",
+   "text": "attempt 1 on regression:14_stamp_chars_positioned_td -> lead"
   }
  ],
  "plan": "",
