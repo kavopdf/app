@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "18:46",
-   "text": "attempt 1 on open:one-page-rotated-180-degrees -> kept"
-  },
-  {
    "at": "19:22",
    "text": "agent deployed: cache-key blast radius: a full 244 conversion through the real path moves exactly 2 documents (the two the gate restores); convert_one's _side NameError; _page_fit not idempotent; 246 s per full conversion at -j2 /  - "
   },
@@ -623,6 +619,10 @@
   {
    "at": "22:44",
    "text": "agent deployed: writer / B - which sites a face-dependent line box would touch - found -Dp2w.autoEm, which ma"
+  },
+  {
+   "at": "00:28",
+   "text": "attempt 3 on regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved)"
   }
  ],
  "plan": "",

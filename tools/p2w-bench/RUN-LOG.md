@@ -1,5 +1,3 @@
-| 17 Dec 23:00 | fixer | slot claimed - fixer running |
-| 17 Dec 23:59 | fixer | slot claimed - fixer running |
 | 17 Dec 23:59 | fixer | slot claimed - fixer running |
 | 18 Dec 01:41 | fixer | slot claimed - fixer running |
 | 18 Dec 01:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
@@ -198,3 +196,5 @@
 | 20 Dec 21:30 | fixer | attempt 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved) |
 | 20 Dec 21:46 | fixer | slot FORCED released - 2 attempts recorded: one arm (p2w.lineFloor=1, 63 documents measured in Google, 9 worse / 11 refused / 6 better) refuted and reverted, plus one stale-verdict re-measure. The third attempt slot went to |
 | 20 Dec 23:01 | fixer | slot claimed - fixer running |
+| 21 Dec 00:22 | fixer | slot claimed - fixer running |
+| 21 Dec 00:28 | fixer | attempt regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved) |

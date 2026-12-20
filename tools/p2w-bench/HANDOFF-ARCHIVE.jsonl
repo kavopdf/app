@@ -1762,3 +1762,4 @@
 {"_list": "agents", "_entry": {"id": "pipeB-01", "class": "pipeline", "angle": "B", "question": "sweep tools/p2w-bench for numbers printed against the wrong population - no repo access in its sandbox, returned nothing usable", "expected": "21:41", "deployed": "21:38", "status": "running", "finding": "", "deployed_at": "2026-12-19T21:38"}}
 {"_list": "notes", "_entry": {"at": "18:46", "text": "attempt 1 on open:table-across-page-break-repeated-header -> kept"}}
 {"_list": "agents", "_entry": {"id": "regrgeneral-purpose-01", "class": "regression:mutual-fund-statement", "angle": "general-purpose", "question": "fit the per-line Google charge against displacement.med_dy for all 244", "expected": "02:29", "deployed": "02:36", "status": "running", "finding": "", "deployed_at": "2026-12-20T02:36"}}
+{"_list": "notes", "_entry": {"at": "18:46", "text": "attempt 1 on open:one-page-rotated-180-degrees -> kept"}}

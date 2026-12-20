@@ -1,26 +1,6 @@
 [
  {
   "agents": [],
-  "attempts": 1,
-  "class": "page-count:77_arabic_rtl_document",
-  "counted": [
-   [
-    "page-count:77_arabic_rtl_document",
-    1
-   ]
-  ],
-  "docs_improved": 1,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "10:23",
-  "started_ts": 1797051191.267212,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
-  "agents": [],
   "attempts": 2,
   "class": "00_page_count",
   "counted": [],
@@ -1083,5 +1063,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 46.3
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797791293.2595448,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "23:01",
+  "started_ts": 1797787879.4989028,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 56.9
  }
 ]

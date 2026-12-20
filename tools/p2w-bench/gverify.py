@@ -1129,9 +1129,27 @@ def matrix():
         _carried.pop("", None)
         _on = _carried.most_common(1)[0][0] if _carried else "unknown"
         print("    measured on        : %s" % _on)
-        print("    tree now           : %s%s"
-              % (now or "unknown",
-                 "" if _same_engine(_on, now) else "  <- MOVED: this table is stale, re-run --matrix"))
+        # A BANNER THAT SAYS "STALE" OVER TWO COUNTS THAT SAY CURRENT IS THE LIE THIS FILE KEEPS
+        # HAVING TO FIX. Measured 21 Dec: the two lines directly below this one read
+        # "Google on the tree engine 243 of 244" and "LibreOffice on the tree engine 244 of 244"
+        # while this banner said "MOVED: this table is stale, re-run --matrix" - because one pair
+        # of 244 was not on the tree engine, so the branch above (`g_on == both and l_on == both`)
+        # did not fire, and the modal engine string then declared the whole table stale. The
+        # remedy a reader takes from that banner is a full Google re-measure: ~1000 Drive calls
+        # over several runs, spent re-learning 243 verdicts that are current by their bytes.
+        # The counts below are the bytes test. This line now states the SAME quantity they do -
+        # how many pairs are not on the engine in the tree - and only calls the table stale when
+        # that number is every pair, which is the one case where it is true.
+        _short = both - min(g_on, l_on)
+        if _same_engine(_on, now):
+            print("    tree now           : %s" % (now or "unknown"))
+        elif _short >= both:
+            print("    tree now           : %s  <- MOVED: this table is stale, re-run --matrix"
+                  % (now or "unknown"))
+        else:
+            print("    tree now           : %s  <- %d of %d pair(s) not on this engine; the other "
+                  "%d are current by their bytes, so this table is not stale"
+                  % (now or "unknown", _short, both, both - _short))
     print("    Google on the tree engine      : %d of %d pairs" % (g_on, both))
     print("    LibreOffice on the tree engine : %d of %d pairs" % (l_on, both))
     print()

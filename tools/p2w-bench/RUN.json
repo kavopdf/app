@@ -1,7 +1,7 @@
 {
  "agents": [],
- "attempts": 1,
- "class": "",
+ "attempts": 2,
+ "class": "regression:80_gstin_pan_cin_ifsc_table",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

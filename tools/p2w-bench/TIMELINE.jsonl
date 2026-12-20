@@ -33748,3 +33748,7 @@
 {"t": 1797793113.8151562, "ist": "00:28:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797793118.0973768, "ist": "00:28:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797793122.396856, "ist": "00:28:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797793134.4909673, "ist": "00:28:54", "ev": "attempt", "d": "regression:80_gstin_pan_cin_ifsc_table -> reverted"}
+{"t": 1797793134.5162046, "ist": "00:28:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797793134.53794, "ist": "00:28:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797793138.8520525, "ist": "00:28:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
