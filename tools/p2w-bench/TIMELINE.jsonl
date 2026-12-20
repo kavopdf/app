@@ -33951,3 +33951,9 @@
 {"t": 1797806082.1839378, "ist": "04:04:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797806094.6176162, "ist": "04:04:54", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797806096.8328967, "ist": "04:04:56", "ev": "beat", "d": "read OWNERSHIP, reading live numbers"}
+{"t": 1797806104.2210183, "ist": "04:05:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806108.5883062, "ist": "04:05:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806112.8180187, "ist": "04:05:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806117.42353, "ist": "04:05:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806121.6608343, "ist": "04:05:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797806363.2994673, "ist": "04:09:23", "ev": "beat", "d": "row1 14_stamp: measuring rung=0 experiment"}

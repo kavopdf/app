@@ -1,4 +1,3 @@
-| 18 Dec 03:44 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 18 Dec 03:51 | fixer | slot FORCED released - no reason given |
 | 18 Dec 04:07 | baseline | slot claimed - baseline running |
 | 18 Dec 05:50 | fixer | slot FORCED released - no reason given |
