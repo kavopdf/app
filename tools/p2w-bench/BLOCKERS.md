@@ -7747,3 +7747,23 @@ That is a cold pod, not a stopped stage, and the previous pass read the same row
 `health.py` reports the documents table STALE and asks for `docs-rank.py`; it was not rebuilt here
 because it is not a watchdog step and rebuilding it on a pod with no corpus would write a table from
 nothing.
+
+## 21 Dec 01:25 IST (relay) - the :50 slot was dead and was force-released
+
+`round.py --status` read phase `fix`; origin's `ROUND.json` read `fixer_started` 23.8 min old and
+`fixer_last_beat` **55.9 min old**, past `CLAIM_STALE_MIN["fixer"]` = 45. The run that held it had
+recorded one attempt (`regression:80_gstin_pan_cin_ifsc_table`, attempt 3, 00:28) and stopped
+beating. Released with `--release-fixer --force` (the tool printed: "releasing after 23 minute(s)
+with 1 attempt(s), FORCED past 44 frozen item(s)") and claimed at 01:25.
+
+**What this run then did with the slot, and what it deliberately did not do.** Row 1 of the pending
+list was measured on the Google leg for the first time: four controlled renders of this document's
+own bytes through Drive, recorded in
+`FINDINGS/21DEC-GOOGLE-DROPS-THE-THREE-FLOATING-TEXT-BOXES-AND-THE-SAME-TEXT-AS-A-PARAGRAPH-SURVIVES-21DEC-fixer.md`.
+Google drops three floating text boxes (13 of 168 words, including one `Status: VERIFIED`); the same
+three strings as body paragraphs are all present at the same page count. No engine change was landed
+on the strength of it: the fix that follows from the measurement (a foot-band line emitted as a
+paragraph instead of an absolutely-positioned text box, so `footPart` can place it in
+`word/footer1.xml`) changes every document carrying foot-band text boxes and must be built,
+converted and regressed on the full corpus, which this run's window did not allow. `regress.py
+--check` PASS at the tree, debt ratchet 170, nothing joined or deepened.
