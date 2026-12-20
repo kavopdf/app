@@ -1743,3 +1743,5 @@
 {"_list": "notes", "_entry": {"at": "10:30", "text": "attempt 206 on 00_page_count -> reverted (0/3 moved)"}}
 {"_list": "notes", "_entry": {"at": "11:12", "text": "attempt 207 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "11:13", "text": "attempt 208 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "11:32", "text": "agent deployed: explore / Explore - decompose page 7 of the HEAD Google export against word/document.xml - per-parag"}}
+{"_list": "agents", "_entry": {"id": "pageExplore-02", "class": "page-count", "angle": "Explore", "question": "a cell-wrap charge for page-fit.py - the per-face line box, the exact formula, and the one measurement that would falsify it", "expected": "13:36", "deployed": "12:58", "status": "running", "finding": "", "deployed_at": "2026-12-19T12:58"}}
