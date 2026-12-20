@@ -32875,3 +32875,4 @@
 {"t": 1797740175.3214202, "ist": "09:46:15", "ev": "beat", "d": "score-slice: slice 1 starting, 115 to go"}
 {"t": 1797740181.3779762, "ist": "09:46:21", "ev": "beat", "d": "p2w.py: scoring 61_two_col_abstract_spanning (2 in this pass)"}
 {"t": 1797740185.6987882, "ist": "09:46:25", "ev": "beat", "d": "p2w.py: scoring 63_three_column_brochure (4 in this pass)"}
+{"t": 1797740189.8272943, "ist": "09:46:29", "ev": "beat", "d": "p2w.py: scoring 65_two_col_full_width_figure (6 in this pass)"}
