@@ -2,10 +2,15 @@
  "started_ts": 1797751452.8687172,
  "started": "12:54",
  "window_for_claim": 1797751452.8687172,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797751631.1191983,
+ "ended": "(never)",
  "attempts": 0,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "agents": [
+  "geneA-01"
+ ],
+ "docs_improved": 0,
+ "ended_source": "found dead, no beat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 3.0
 }

@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "explExplore-02",
-   "class": "explore",
-   "angle": "Explore",
-   "question": "decompose page 7 of the HEAD Google export against word/document.xml - per-paragraph line pitch, row heights and the column that overflows; found the 22.8 pt vs 96.8 pt column and reconciled row 22 to 0.48 pt",
-   "expected": "11:44",
-   "deployed": "11:32",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-19T11:32"
-  },
-  {
    "id": "pageExplore-01",
    "class": "page-count",
    "angle": "Explore",
@@ -267,15 +256,22 @@
    "finding": "tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md",
    "deployed_at": "2026-12-20T11:50",
    "landed_at": "2026-12-20T11:50"
+  },
+  {
+   "id": "geneA-01",
+   "class": "general-purpose",
+   "angle": "A",
+   "question": "18_displacement: partition the 217 into clusters by the spacing construct each out-run's paragraph carries, and name the narrowest change for the largest",
+   "expected": "12:26",
+   "deployed": "12:58",
+   "status": "landed",
+   "finding": "FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md",
+   "deployed_at": "2026-12-20T12:58",
+   "landed_at": "2026-12-20T12:58"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
  "history": [
-  {
-   "at": "04:52",
-   "how": "released",
-   "plan": ""
-  },
   {
    "at": "05:07",
    "how": "forced",
@@ -370,6 +366,11 @@
    "at": "11:52",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "12:57",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -380,17 +381,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 186 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
  "next_class": "payslip-label-left-amount-right",
  "notes": [
-  {
-   "at": "11:16",
-   "text": "attempt 209 on 00_page_count -> reverted"
-  },
-  {
-   "at": "11:18",
-   "text": "agent deployed: explore / Explore - sweep 767 findings + ATTEMPTS.json + git log for every prior page-count arm on 0"
-  },
   {
    "at": "11:32",
    "text": "attempt 210 on 00_page_count -> reverted"
@@ -622,12 +615,20 @@
   {
    "at": "11:51",
    "text": "attempt 28 on 18_displacement -> reverted"
+  },
+  {
+   "at": "12:58",
+   "text": "agent deployed: general-purpose / A - 18_displacement: partition the 217 into clusters by the spacing construct each o"
+  },
+  {
+   "at": "12:58",
+   "text": "agent landed: general-purpose / A -> FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md"
   }
  ],
  "plan": "",
  "run": {
   "started": "12:18",
-  "ended": null,
-  "ended_how": null
+  "ended": "12:57",
+  "ended_how": "forced"
  }
 }

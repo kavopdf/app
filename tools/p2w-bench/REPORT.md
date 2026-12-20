@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-20 12:18
+# Fixer report - 2026-12-20 12:54
 
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 12:18 → running IST · 20 min**
+**20 Dec 2026 · slot 12:54 → 12:57 IST · 2 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (46 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (47 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
@@ -34,69 +34,12 @@
 | **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **26** — improved, not fixed |
-| Classes solved | 0 of 39 clear — 39 class(es) still have an OPEN document |
+| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> One patch was built, converted, and measured on both renderers. It did not land, and the reason is
-> measured rather than argued.
->
-> **What was tested.** `18_displacement` fails on 217 of 244 documents and is the SOLE failing check on
-> 47 of them, so it is the largest lever in the pipeline. The engine splits every table spacer's gap
-> 70 % into `w:before` and 30 % into `w:line`, on the law written at `DocxWriter.java:160` that Google
-> draws an `sz=2` exact line at 21.6 % of its declaration. A two-arm measurement on
-> `362_price_list_dense` (spacer `before="212" w:line="92"`, a 304-twip gap) solves
-> `charge = a·before + b·line` at **a = 1.00, b = 1.70** - Google charges that line at **170 %**, not
-> 21.6 %. So the spacer is charged 1.21 of its gap and every table sits 0.21 of its gap lower in Google
-> than the page drew it: a constant downward step at every table top, which is the constant offset the
-> 20 Dec residual finding measured there (signed median +3.91 pt, 213 of 215 pairs inside a 2.25 pt
-> spread, largest at the top of the table).
->
-> **What it measured.** Dose 0.70 -> 1.00 (`before + line` unchanged to the twip, so no reader that
-> honours both can move). Built, 244 converted, 131 of 244 documents carry a spent spacer. In Google,
-> `362_price_list_dense` went med_dy **7.7 -> 4.4**, worst **11.1 -> 7.9** - 3.3 pt against a predicted
-> 3.18. On LibreOffice the whole corpus was re-measured, 244 of 244: **243 unchanged, 0 better, 1 worse**
-> - `Account_Opening_Form_Fillable_filled` 27/47 -> 26/47, gaining `46_text_crossing_rule`.
->
-> **Why it came out of the tree.** Two measured reasons and no third. It cleared no document on any
-> check - 3.18 pt was 3.18 of 7.67, and `362` still fails `18_displacement` at 4.4 pt. And it costs one
-> document one check on the secondary renderer. OWNERSHIP §4d has no exception for a change that also
-> improves something else, so the engine is reverted to HEAD, the corpus rebuilt at the default dose and
-> `benchmarks/` restored; the tree this report describes is the tree the run found.
->
-> **And the run found the narrowing that unblocks it.** On the one document that refused the arm,
-> `Account_Opening_Form_Fillable_filled`, built at each dose and rendered in LibreOffice: HEAD 27/47,
-> dose 1.00 with a 1-twip hairline 26/47 (`46_text_crossing_rule`), with a 1 pt hairline 26/47, and with
-> a **2 pt hairline 27/47 - HEAD's number exactly**. It is the spacer's paragraph MARK: an `exact` line
-> box smaller than the `sz=2` mark lays the mark outside its own box, where LibreOffice draws it across a
-> rule. A page-top narrowing was built and measured too and does NOT clear it. And the 2 pt hairline
-> costs the arm nothing in Google - `362_price_list_dense` reads med_dy **4.3** at a 2 pt hairline
-> against **4.4** at 1 twip and **7.7** at HEAD. So the construct is `SPACER_SPEND_FRAC` 0.70 -> 1.00
-> plus a 40-twip hairline, measured on both renderers, and what is left is the full-corpus pass on the
-> 131 documents the arm touches - which is calls, not a question.
->
-> **What the run leaves.** The 21.6 % law is refuted and β = 1.70 is the correct constant; the construct
-> is 131 documents wide; the intersection of the 13 Google-clean documents with those 131 is EMPTY, so
-> the arm cannot break a document that is currently clean in Google. And the narrowing is FOUND, not
-> guessed: `SPACER_SPEND_FRAC` 0.70 -> 1.00 **plus a 40-twip spacer hairline**, both measured on both
-> renderers. What is left is the full-corpus pass on the 131 documents the arm touches - calls, not a
-> question.
->
-> The second lever is named by the second agent. Of the 47 documents whose only failure is
-> `18_displacement`, **22 are not a constant offset at all - they are a per-line pitch shortfall** that
-> accumulates down the page (0.017-0.070 em per line), against 13 constant over the page, 5 constant from
-> a table top and 7 localised. On `legal-pleading-us-01` the slope is -0.716 pt per 100 pt at R² = 1.0000
-> and the construct - the source's own measured baseline pitch carried in `w:spacing w:before` on every
-> flow paragraph - predicts 7.67 -> 3.02 pt at the foot with `n_out` 25 -> 0. That is
-> `tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md`,
-> committed and pushed.
->
-> Both findings are committed with this report.
 
 ## The txt
 
@@ -111,18 +54,19 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `geneA-01` | 18_displacement: partition the 217 into clusters by  | 12:58 | 12:58 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:18 → running · 20 min |
+| Slot window | 12:54 → 12:57 · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Longest silence | **5.9 min** — from 12:18:59, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 20 = 54%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 10 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,15 +74,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
-| other - not attributed to a tool | **3 min** | `####` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: corpus built 244 docx, carrying verdicts forward with grestamp`
-- `relay: 181 Google verdicts carried and pushed; taking pending row 1`
-- `relay: establishing regress baseline before touching the engine`
+| build - compiling the engine | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
