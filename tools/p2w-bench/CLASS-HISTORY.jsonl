@@ -814,3 +814,5 @@
 {"at": "2026-12-20 05:35", "attempt": 4, "class": "regression:payslip-label-left-amount-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 08:30", "attempt": 4, "class": "regression:payslip-label-left-amount-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 10:04", "attempt": 24, "class": "18_displacement", "outcome": "kept", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-20 11:27", "attempt": 25, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-20 11:30", "attempt": 26, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}

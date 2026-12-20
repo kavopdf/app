@@ -842,7 +842,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 26,
+  "attempts": 25,
   "first_seen": null,
   "history": [
    {
@@ -1068,18 +1068,6 @@
    },
    {
     "at": "2026-12-20 11:27",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_fil",
-    "total": null
-   },
-   {
-    "at": "2026-12-20 11:30",
     "changed": {
      "files": [],
      "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"

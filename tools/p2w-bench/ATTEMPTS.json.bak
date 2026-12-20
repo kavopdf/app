@@ -842,33 +842,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 23,
+  "attempts": 25,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-05 20:28",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "per-row Bresenham ramp: two-tables-stacked-with-no-gap 5 out -> 25 out in Google against a same-engine control (med_dy -1.2 -> -2.2); 4 of 5 converted tables byte-identical because decl >= rowLineTw r",
-    "total": 1
-   },
-   {
-    "at": "2026-12-05 22:59",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "Revert \"txt: column-interleaving fix - gutter needs lines on both sides, floor of 10 right"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "TXT-RESIDUAL patch measured on the docx leg for the first time: full corpus 243/243 on the patched engine, 3 documents worse (checkbox-mixed-07 0.00->14.99, 70_magazine_drop_cap_photo_caption 1.16->13",
-    "total": 3
-   },
    {
     "at": "2026-12-06 03:26",
     "changed": {
@@ -1089,13 +1065,37 @@
     "outcome": "kept",
     "reason": "row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats",
     "total": 244
+   },
+   {
+    "at": "2026-12-20 10:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "cell slack (DocxWriter GOOGLE_CELL_SLACK_TW=40): a cell the page drew on ONE line that fits its declared width by less than 40 tw is broken in half by Google and only by Google - measured dose-respons",
+    "total": 56
+   },
+   {
+    "at": "2026-12-20 11:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_fil",
+    "total": null
    }
   ],
   "last": "2026-12-06 07:40",
-  "last_engine": "5de0d2407",
-  "last_moved": 3,
-  "last_moved_from": "proxy",
-  "last_total": 244,
+  "last_engine": "50b05f463",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 56,
   "outcomes": [
    "lead",
    "error",
@@ -1119,13 +1119,15 @@
    "reverted",
    "kept",
    "error",
-   "kept"
+   "kept",
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats",
+  "reason": "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_filled lost 46_text_crossing_rule on LO (27/47->26/47), so reverted under 4d. FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1148,7 +1150,9 @@
    "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14.",
    "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules 12.53 -> 6.56; 242 of 243 unchanged, 0 worse. regress.py --check PASS. Guarded to !ctx.lastWasTable (without it salary-slip-corporate 2.38 -> 3.56).",
    "",
-   "row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats"
+   "row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats",
+   "cell slack (DocxWriter GOOGLE_CELL_SLACK_TW=40): a cell the page drew on ONE line that fits its declared width by less than 40 tw is broken in half by Google and only by Google - measured dose-response on 362_price_list_dense through Drive: -10 and -20 tw of right indent still wrap, -30 and -60 do not - and the extra line makes a cantSplit row taller, moving every row under it: 18_displacement, med_dy 16.18 -> 7.67. w:noWrap does NOT do it (260 cells carrying it still wrap). 56 documents / 497 cells take the indent and NOT ONE of them is clean today, so no clean document can be lost. Google measured on 7 documents (362 improved; the other 6 identical with and without the change on the same pod, HEAD control). Full-corpus LO pass on a252139c6eb989ca: 243/243 scored, 82 clean, regress.py --check PASS with one debt row justified (table-across-page-break-repeated-header: its .docx is byte-identical to HEAD's, content c8cb9c093833fe0c, and its 32.40 is HEAD's own level, not this change's).",
+   "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_filled lost 46_text_crossing_rule on LO (27/47->26/47), so reverted under 4d. FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
