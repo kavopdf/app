@@ -33045,3 +33045,4 @@
 {"t": 1797745061.5038252, "ist": "11:07:41", "ev": "beat", "d": "reading the 20 Dec residual finding, choosing the arm"}
 {"t": 1797746231.1167502, "ist": "11:27:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797746256.9627404, "ist": "11:27:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797746280.2506187, "ist": "11:28:00", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
