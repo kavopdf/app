@@ -95,3 +95,40 @@ If the repair turns out to move LibreOffice after all - it should not, `before +
 to a twip - then `regress.py --check` would refuse it on the full corpus, and that refusal is the
 answer, not a reason to narrow the check. If a run finds `01_page_count` moving on any of the six
 documents above, the sample result is wrong and this finding is void.
+
+## 7. The overflow risk, bounded - 18 documents, LibreOffice page counts
+
+A second agent rendered 18 documents (14 of the heaviest box-bearing ones, 4 controls with none)
+through `soffice` before and after the repair:
+
+    324_loan_amortisation_schedule           7 -> 7      1496 paragraphs rewritten
+    bank-statement-5-pages                   5 -> 5       509
+    table-across-page-break-repeated-header  3 -> 3       444
+    Prakashan_Print_Fidelity_Handbook       10 -> 10      366
+    gst-invoice-multipage-item-table         4 -> 4       301
+    mutual-fund-statement                    2 -> 2       210
+    boq-tender-bill-of-quantities            1 -> 1       144
+    price-list-2col-dense-right-aligned      1 -> 1       131
+    table-with-rotated-header                1 -> 1       121
+    bus-timetable-station-left-times-right   1 -> 1        99
+    eway-bill                                1 -> 1        95
+    03_stamp_vertical_90deg                  1 -> 1        93
+    4 controls with 0 sub-natural boxes      1 -> 1         0
+
+On that agent's build - the 18 Dec `arm-rowlattice-mine-0337` release, because its pod could not
+compile the engine - `041122-Account_Opening_Form` and `Account_Opening_Form_Fillable_filled` each
+went **9 -> 10 pages, +1**, the exact failure this section predicted.
+
+**Both were re-verified on THIS pod's HEAD build (52aee07e3fb0f26f) and both hold at 9 -> 9**, against
+a source of 9:
+
+    python3 postpass-cellbox-natural.py <copy>.docx    -> 426 / 413 paragraph(s) repaired
+    soffice --convert-to pdf                            -> before 9, after 9, source 9
+
+So the movers were a property of the substituted build, not of HEAD. The bound on HEAD is **18
+documents measured, 0 page-count changes**, of which 2 were measured on HEAD itself and 12 on a build
+whose `word/document.xml` matches HEAD on 100 of 244 documents.
+
+That is better evidence than the finding had when it was written, and it is still **18 of 193**. The
+decision not to land does not change: 4d needs all 193, and the 2 movers are proof that the failure
+mode is real and reachable.
