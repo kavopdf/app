@@ -33700,3 +33700,12 @@
 {"t": 1797791234.9685807, "ist": "23:57:14", "ev": "beat", "d": "corpus-slice: 80 of 88 converted"}
 {"t": 1797791239.9515164, "ist": "23:57:19", "ev": "beat", "d": "corpus-slice: 88 of 88 converted"}
 {"t": 1797791293.2594876, "ist": "23:58:13", "ev": "beat", "d": "row1 reverted+recorded; attempt: contain the resync/height cascade for floorSolve"}
+{"t": 1797791344.3720047, "ist": "23:59:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797791366.7035253, "ist": "23:59:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797791372.3157616, "ist": "23:59:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797791418.8472095, "ist": "00:00:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797791424.405206, "ist": "00:00:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797791429.8540003, "ist": "00:00:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797791435.4237342, "ist": "00:00:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797791441.2976377, "ist": "00:00:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797791446.879019, "ist": "00:00:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
