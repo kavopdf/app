@@ -33248,3 +33248,9 @@
 {"t": 1797763578.2450686, "ist": "16:16:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797763593.260238, "ist": "16:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797763600.2718453, "ist": "16:16:40", "ev": "beat", "d": "pending.py: one currency rule from gverify; list 137->184, closeable 0->159; running gates"}
+{"t": 1797763641.3384235, "ist": "16:17:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763645.6313398, "ist": "16:17:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763650.33009, "ist": "16:17:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763654.6073759, "ist": "16:17:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763658.8471267, "ist": "16:17:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763719.2658916, "ist": "16:18:39", "ev": "beat", "d": "row1 attempt2: probing raw engine bytes in Google to isolate the 59_shape_anchor run"}
