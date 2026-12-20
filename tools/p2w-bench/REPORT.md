@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 21:53 → running IST · 41 min**
+**20 Dec 2026 · slot 21:53 → running IST · 43 min**
 
 
 ## Clean count
@@ -18,21 +18,22 @@
 
 ## Progress
 
-| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **850** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (56 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (317 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (56 h ago) vs the oldest verdict in the store is a day or more old |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -80,6 +81,45 @@
 
 ### The run before this one said
 
+> # Why nothing moved: no document became clean this run
+>
+> **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 191 at the claim). No engine
+> attempt was made, and the reason is a measurement, not a preference.
+>
+> 1. **The tree was unbuilt and unmeasured when this run claimed it.** `gverify.py --report` read
+> "google 194 of 194, libreoffice 242 of 244" measured against engine `a252139c6eb989ca` while the
+> tree hashed `52aee07e3fb0f26f`, and 65 of 244 verdicts carried a `word/document.xml` hash whose
+> `.docx` was not on the pod at all. OWNERSHIP 4b is explicit: on an unmeasured tree, re-measuring
+> the corpus is the only work, and a run that lands a change on it makes the numbers wronger.
+> So the slot went there: `pod-prep.sh` (244/244 converted), `score-slice.py` to DONE (243/243),
+> `rank.py`, `corpus-changed.py --record`. Both halves now read 244 of 244 on the tree engine.
+>
+> 2. **The commit gate refused the first honest result, and the refusal was a real pipeline defect,
+> not noise.** `regress.py --check` printed REFUSED on four documents that this run had not touched
+> (`scan-form-shadow-06` 0.84 -> 0.90, `scan-tilted-08` 0.17 -> 0.23, `scan-form-clean-05` 1.06 ->
+> 1.39, `hand-note-ruled-01` 13.88 -> 14.23). Re-measuring two of them twice with `measure1.py`
+> returned the same numbers both times, so the movement is between two pods' LibreOffice runs, not
+> within one. The gate already knows how to say that - it excuses a document whose `.docx` content
+> this build did not change - but only when `corpus-changed.py --record` has been run, which is the
+> step OWNERSHIP 4b names and no cron prompt performs. Recorded: 1 of 244 moved, the gate then
+> printed the four as UNCHANGED-BYTES and PASSed. Nothing was silenced; every excused row is printed
+> with both numbers.
+>
+> 3. **Row 1 was left with one attempt and this run did not spend it blind.** `regression:06_rect_
+> paid_stamp_red_transparent` stands at 4 of 5. Its last attempt is the only budget it has, the
+> general form of its fix (shrink the over-charged `w:before` chain) touches every table that
+> follows prose, and the two arms already measured on that shape this week were 4 worse/7 better and
+> 3 better/7 worse. Under the 19 Dec hard rule no trade lands, so a fifth build without a mechanism
+> that is right on 243 other documents is a wasted attempt, not progress. The mechanism to
+> instrument is written down in `FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-
+> STEPS-20DEC-fixer.md`: read `-Dp2w.debugFlow`'s five boxes above this table and compare them with
+> the five measured ones, instead of fitting a ratio to five points.
+>
+> **What did move is the truth of every number in this repo**: 185 pending rows instead of 191, 160 of
+> them patch-closeable instead of 128, Google clean 21 of 244 and LibreOffice clean 70 of 244 both on
+> the engine in the tree, and a commit (`ae5659db0`) that says so.
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 185). One row worked:
@@ -262,14 +302,16 @@
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 29% of their significant words - a different account (the cut is 50%).
 
-Accounts share 29% of their significant words - a different account (the cut is 50%).
+Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-20 18:05** |
+| Measured | **2026-12-20 22:36** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -284,13 +326,24 @@ Accounts share 29% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 21:53 → running · 41 min |
+| Slot window | 21:53 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 2 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Longest silence | **42.0 min** — from 21:54:21, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **42 min of 42 = 99%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| other - not attributed to a tool | **1 min** | `######################` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `heartbeat from a run that does not hold fixer: gverify: measuring the last 1 of 244 documents through Google`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -303,9 +356,9 @@ Accounts share 29% of their significant words - a different account (the cut is 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 185. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 184. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 185 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 184 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

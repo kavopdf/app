@@ -107,3 +107,31 @@ scored it **2.01** - a 30-point swing on the same document, and `corpus-changed.
 a property of the engine; it is a property of one conversion. A debt row whose value moves 32.4 ->
 2.01 across two builds of the same code is evidence about the writer's determinism, not about the
 document, and it should not be allowed to hold a freeze row.
+
+### 6b. Measured after the finding was first written: the conversion is deterministic NOW, which is worse, not better
+
+`measure1.py table-across-page-break-repeated-header`, three times on the tree engine, same source,
+same instrument:
+
+    share5 2.01   share10 0.49   median 1.44   max 12.00   displacement/content-present-partly-displaced
+    share5 2.01   share10 0.49   median 1.44   max 12.00   displacement/content-present-partly-displaced
+    share5 2.01   share10 0.49   median 1.44   max 12.00   displacement/content-present-partly-displaced
+
+So the writer does not swing on every run - it swung ONCE, between the build that wrote the 20 Dec
+freeze row (32.4, which is also the value in `benchmarks/RANKING.csv` at HEAD) and this pod's build of
+the same engine fingerprint (`2.01`, whose `word/document.xml` differs). A reproducible defect can be
+bisected; a rare one cannot, and this is the rarer and worse kind: **the same code, the same source
+and the same instrument produced two documents 30 share5 apart, and the one that got frozen is the
+bad one.**
+
+Two consequences worth acting on, both cheap:
+
+1. **The freeze row is false and should be dropped, not paid down.** A row that reads 32.4 when the
+   document measures 2.01 cannot hold a freeze. This is the one row in the eight where the evidence
+   is already in hand.
+2. **`corpus-changed.py --record` IS the nondeterminism detector, and until this run nothing called
+   it on a build.** Its "N changed since the last record" on a rebuild at an unchanged engine is
+   exactly the set of documents the writer does not reproduce - here 1 of 244. This run made
+   `pod-prep.sh` call it after every complete conversion (commit `9e0f94875`), so from now on a build
+   that cannot reproduce a document says so at build time instead of turning up as an unexplained
+   score swing weeks later.
