@@ -75,6 +75,17 @@ of 9**. So the bound on HEAD is **18 measured, 0 page-count changes** - and 18 i
 the two movers prove the failure mode is reachable. It ships as an idempotent post-pass with the
 rollout order written down instead.
 
+### How narrow the arm is - eight documents, not one
+
+The repair was probed on eight documents in Google. **2 gained `59_shape_anchor`**
+(`table-across-page-break-repeated-header`, `342_packing_list`), **6 came back check-for-check
+identical**, and **none of the 8 lost a check**. Three of the six were probed on the hypothesis that
+the line-box construct was their defect - `06_rect_paid_stamp_red_transparent`,
+`80_gstin_pan_cin_ifsc_table` and row 1's own document - and two of those were unchanged. So this is a
+narrow lever, not a corpus-wide one: at this rate it buys about a quarter of the 77 documents that
+fail 59, in exchange for re-measuring every document whose bytes move. Worth taking; not the change
+that reaches 243.
+
 ### Row 2, and why it is not the same document
 
 `regression:06_rect_paid_stamp_red_transparent`, 37/42. The same repair was applied to it as the one
@@ -90,7 +101,7 @@ line-box offset.
 | | |
 |---|---:|
 | Rows closed | **0** |
-| Attempts recorded | **3** - row 1 attempts 2 and 3, row 2 attempt 2 |
+| Attempts recorded | **4** - row 1 attempts 2 and 3, row 2 and row 3 attempt 2 |
 | Patches landed | **2** |
 | Patches proven and not landed | **1** - `postpass-cellbox-natural.py` |
 | Pending after this run | **184** (159 closeable, 25 no verdict) |
@@ -122,12 +133,12 @@ single check and now the one the rotation names.
 
 | | |
 |:--|:--|
-| Slot window | 16:03 → running · 36 min |
+| Slot window | 16:03 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 32 |
 | Longest silence | **12.6 min** — from 16:24:11, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **30 min of 36 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **30 min of 37 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,10 +146,10 @@ single check and now the one the rotation names.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **5 min** | `####` |
+| other - not attributed to a tool | **5 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
