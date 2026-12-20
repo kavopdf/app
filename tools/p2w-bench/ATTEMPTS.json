@@ -746,6 +746,38 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "06_rect_paid_stamp_red_transparent": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 21:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "p2w.lineFloor=1 (floor a floored auto line box at one em, DocxWriter.java:412 = the 20DEC finding's 5c). 63 of 68 floored documents changed bytes; measured in Google on all 63: 9 worse, 11 refused (pa",
+    "total": 63
+   }
+  ],
+  "last": null,
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 63,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "p2w.lineFloor=1 (floor a floored auto line box at one em, DocxWriter.java:412 = the 20DEC finding's 5c). 63 of 68 floored documents changed bytes; measured in Google on all 63: 9 worse, 11 refused (page count), 6 better, 37 same. Hard rule 4d and stage A both refuse it. Reverted in the same run; engine rebuilt to 52aee07e3fb0f26f, regress.py --check PASS. FINDINGS/20DEC-THE-FLOORED-LINE-BOX-ARM-IS-REFUTED-9-WORSE-11-REFUSED-20DEC-fixer.md",
+  "reasons": [
+   "p2w.lineFloor=1 (floor a floored auto line box at one em, DocxWriter.java:412 = the 20DEC finding's 5c). 63 of 68 floored documents changed bytes; measured in Google on all 63: 9 worse, 11 refused (page count), 6 better, 37 same. Hard rule 4d and stage A both refuse it. Reverted in the same run; engine rebuilt to 52aee07e3fb0f26f, regress.py --check PASS. FINDINGS/20DEC-THE-FLOORED-LINE-BOX-ARM-IS-REFUTED-9-WORSE-11-REFUSED-20DEC-fixer.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "07_stamp_over_table": {
   "attempts": 2,
   "first_seen": null,
@@ -4748,7 +4780,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:06_rect_paid_stamp_red_transparent": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -4779,10 +4811,15 @@
     "outcome": "lead",
     "reason": "LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charg",
     "total": 42
+   },
+   {
+    "at": "2026-12-20 21:29",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-20T11:09Z",
+  "last_attempt": "2026-12-20T15:59Z",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "google",
