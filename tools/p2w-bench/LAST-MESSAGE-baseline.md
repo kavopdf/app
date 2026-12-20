@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**20 Dec 2026 · 02:15 IST**
+**20 Dec 2026 · 07:09 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
 
-Stood down at 02:15 IST: the phase is `fix`, not `measure`, and the .txt table is already current against the engine and verifier now in the tree, so a conversion and re-score could not have moved a single row. Nothing was measured, nothing was converted, and the corpus was left exactly as the fixer handed it over.
+Stood down at 07:09 IST: the phase is `fix`, not `measure`, and the .txt table is already current against the engine and verifier now in the tree, so a conversion and re-score could not have moved a single row. Nothing was converted, nothing was measured, and no slot was claimed. The brief's section 0 check was run against `current`, not `state`, and it came back current on both the clone and after rebasing onto the fixer's latest beacons.
 
 ## Corpus
 
