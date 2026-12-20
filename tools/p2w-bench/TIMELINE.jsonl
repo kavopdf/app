@@ -32808,3 +32808,4 @@
 {"t": 1797739574.6456242, "ist": "09:36:14", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
 {"t": 1797739591.0349884, "ist": "09:36:31", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
 {"t": 1797739595.303156, "ist": "09:36:35", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797739599.504204, "ist": "09:36:39", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
