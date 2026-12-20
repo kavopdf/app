@@ -33103,3 +33103,4 @@
 {"t": 1797747633.997256, "ist": "11:50:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797747638.2477455, "ist": "11:50:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797747638.2743437, "ist": "11:50:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797747666.1523848, "ist": "11:51:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
