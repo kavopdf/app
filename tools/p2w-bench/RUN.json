@@ -1,16 +1,11 @@
 {
- "agents": [
-  "Row 2 diagnosis",
-  "Regression damage list"
- ],
- "attempts": 2,
- "class": "06_rect_paid_stamp_red_transparent",
- "docs_improved": 0,
- "ended": "21:46",
- "ended_ts": 1797783416.889241,
+ "started_ts": 1797783825.949869,
+ "started": "21:53",
+ "window_for_claim": 1797783825.949869,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "20:58",
- "started_ts": 1797780504.8683481
+ "agents": [],
+ "docs_improved": 0
 }
