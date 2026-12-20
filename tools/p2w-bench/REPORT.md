@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-20 19:59
+# Fixer report - 2026-12-20 20:58
 
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 19:59 → 20:21 IST · 21 min**
+**20 Dec 2026 · slot 20:58 → running IST · 2 min**
 
 
 ## Clean count
@@ -25,9 +25,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (54 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (315 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (55 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (316 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 172 restamped row(s), and 172 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,15 +36,13 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **26** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:06_rect_paid_stamp_red_transparent` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 20:10 | **lead** | 0/42 | LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charg |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved: no document became clean this run
 >
@@ -54,33 +52,32 @@
 > the hard rule and the size of the measurement the lead needs.
 >
 > 1. **The row's defect was localised, with numbers, and the localisation is a measured arm, not a theory.**
->    The tree's `.docx` scores 37/42 in Google (`med_dy 10.6`, `n_out 101/108`). A hand-edited copy with three
->    `w:before` values cut by exactly the over-charge the two renders measure — 96→60, 85→26, spacer 135→9,
->    221 twips in all — scores **39/42**: `18_displacement` and `59_shape_anchor` both clear, and every span on
->    the page comes back to within ±0.4 pt of the source from +10.66 pt.
+> The tree's `.docx` scores 37/42 in Google (`med_dy 10.6`, `n_out 101/108`). A hand-edited copy with three
+> `w:before` values cut by exactly the over-charge the two renders measure — 96→60, 85→26, spacer 135→9,
+> 221 twips in all — scores **39/42**: `18_displacement` and `59_shape_anchor` both clear, and every span on
+> the page comes back to within ±0.4 pt of the source from +10.66 pt.
 >
 > 2. **The fix cannot be landed as a hand edit, and the general form is a corpus-wide change.** The two
->    mechanisms are (a) the engine's per-paragraph line box — a single constant 1.15 em for every face (measured per-face in Google: Arial 1.1500, NotoSans 1.3620,
->    NotoSerifDevanagari 1.5550) — and (b) the pre-table spacer's `w:line`, drawn at 4.4–4.6× its declaration here
->    and 1.82× on `59_landscape_mixed_portrait`. Neither is a constant, so neither can be landed as a
->    coefficient. Both touch every table that follows prose.
+> mechanisms are (a) the engine's per-paragraph line box — a single constant 1.15 em for every face (measured per-face in Google: Arial 1.1500, NotoSans 1.3620,
+> NotoSerifDevanagari 1.5550) — and (b) the pre-table spacer's `w:line`, drawn at 4.4–4.6× its declaration here
+> and 1.82× on `59_landscape_mixed_portrait`. Neither is a constant, so neither can be landed as a
+> coefficient. Both touch every table that follows prose.
 >
 > 3. **Landing that shape needs a measurement this run did not have**: build, convert all 244, diff the bytes,
->    render every changed document in Google, refuse on the first document that gains a check. 19 Dec measured
->    exactly this shape at 4 worse / 7 better and reverted it; 20 Dec measured `SPACER_SPEND_FRAC 1.00` at 3
->    better / 7 worse and reverted it. The hard rule of 19 Dec admits no trade, so an arm that is right on this
->    document and unmeasured on 243 others cannot go in.
+> render every changed document in Google, refuse on the first document that gains a check. 19 Dec measured
+> exactly this shape at 4 worse / 7 better and reverted it; 20 Dec measured `SPACER_SPEND_FRAC 1.00` at 3
+> better / 7 worse and reverted it. The hard rule of 19 Dec admits no trade, so an arm that is right on this
+> document and unmeasured on 243 others cannot go in.
 >
 > 4. **What did move is information.** `pending.py` was describing 65 of the 244 regression rows with only the
->    first four of their failing checks — row 1 hid `59_shape_anchor` entirely. That is fixed and committed
->    (`c06d5c08f`), and it is why this run could see the check nobody had looked at.
+> first four of their failing checks — row 1 hid `59_shape_anchor` entirely. That is fixed and committed
+> (`c06d5c08f`), and it is why this run could see the check nobody had looked at.
 >
 > The next run's step 1 is written down in the finding: instrument the engine's own box computation
 > (`-Dp2w.debugFlow`) and compare its five boxes above this table with the five measured here, rather than
 > fitting a ratio to five points.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage B, refusals 0 on both renderers, pending 184. One row worked: `regression:06_rect_paid_stamp_red_transparent`.**
@@ -153,8 +150,8 @@
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 95% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -169,21 +166,17 @@ Accounts share 92% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Expl-01` |  | - | - | not recorded |
-| `regrB-04` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:59 → 20:21 · 21 min |
+| Slot window | 20:58 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
-| Longest silence | **5.8 min** — from 20:00:04, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **12 min of 21 = 59%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 15 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -191,10 +184,7 @@ Accounts share 92% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#########` |
-| fix - diagnose and change the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

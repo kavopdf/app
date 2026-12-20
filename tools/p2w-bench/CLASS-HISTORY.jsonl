@@ -822,3 +822,4 @@
 {"at": "2026-12-20 15:07", "attempt": 1, "class": "regression:table-across-page-break-repeated-header", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 18:33", "attempt": 5, "class": "regression:table-across-page-break-repeated-header", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-20 20:10", "attempt": 3, "class": "regression:06_rect_paid_stamp_red_transparent", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-20 21:30", "attempt": 1, "class": "06_rect_paid_stamp_red_transparent", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

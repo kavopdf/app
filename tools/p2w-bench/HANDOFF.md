@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:34` agent landed: regression:payslip-label-left-amount-right / B -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md
 - `10:04` attempt 24 on 18_displacement -> kept (1/56 moved)
 - `10:31` agent deployed: Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit /  - 
 - `10:31` agent deployed: general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md /  - 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:10` attempt 3 on regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved)
 - `20:11` agent deployed: Explore /  - 
 - `20:17` agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th
+- `21:30` attempt 1 on 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved)
 
 ## Where the rest of the state lives
 

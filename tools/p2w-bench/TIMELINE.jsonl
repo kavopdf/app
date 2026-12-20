@@ -33563,3 +33563,7 @@
 {"t": 1797782423.7166908, "ist": "21:30:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797782423.762242, "ist": "21:30:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797782428.0278292, "ist": "21:30:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797782438.359914, "ist": "21:30:38", "ev": "attempt", "d": "06_rect_paid_stamp_red_transparent -> reverted"}
+{"t": 1797782438.380039, "ist": "21:30:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797782438.4006677, "ist": "21:30:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797782442.7527993, "ist": "21:30:42", "ev": "beat", "d": "classrow.py: refreshing the class file"}

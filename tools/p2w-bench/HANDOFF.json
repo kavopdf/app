@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "17:24",
-   "text": "attempt 5 on regression:eq-fraction-03 -> reverted (0/4 moved)"
-  },
-  {
    "at": "18:45",
    "text": "attempt 1 on open:very-long-single-column-table -> kept"
   },
@@ -623,6 +619,10 @@
   {
    "at": "20:17",
    "text": "agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th"
+  },
+  {
+   "at": "21:30",
+   "text": "attempt 1 on 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved)"
   }
  ],
  "plan": "",
