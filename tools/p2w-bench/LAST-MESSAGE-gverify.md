@@ -1,29 +1,35 @@
-# gverify - 20 Dec 2026
+# P2W Google Verify - Run Report
 
-The Google side of the corpus is complete on the engine in the tree (76ea28c21e01ef34): 244 of 244 documents carry a Google result and 244 of 244 carry a LibreOffice one. This run closed the last Google gap, `very-long-single-column-table`, which scored GOOGLE 45/47 and LIBRE 45/47, failing `18\_displacement` and `44\_header\_footer` on both renderers.
+**20 Dec 2026 · 05:43 IST · stage fix**
 
-| what | count |
-|---|---:|
-| documents measured through Google | 244 |
-| scored | 244 |
-| refused (page count) | 0 |
-| pass every check offered | 13 |
-| fail at least one check | 231 |
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 13 of the 244 scored; LibreOffice on 62 of the 244 pairs measured on the same engine.
 
-## The five checks that cost the most documents
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18\_displacement` | 217 | 147 |
-| `59\_shape\_anchor` | 78 | 50 |
-| `04\_chars\_missing` | 61 | 9 |
-| `23\_line\_pitch` | 61 | 17 |
-| `60\_text\_column\_right\_edge` | 57 | 36 |
+| | |
+|:--|--:|
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **62** of 244 |
 
-## The capability table
+## Checks Google fails and LibreOffice does not
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is current against this engine: LibreOffice passes 62 of 244 documents on every check offered, Google 13 of 244. Both halves are measured on the tree engine, so every disagreement in that table is the renderer and not a stale result.
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **217** | 146 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **61** | 16 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `17\_matched\_runs` | **53** | 17 |
+| `13\_text\_colours` | **41** | 9 |
+| `59\_shape\_anchor` | **78** | 50 |
+| `60\_text\_column\_right\_edge` | **57** | 35 |
 
-## Stage
+The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
 
-`stage.py` now reads **fix** - the measurement stage is finished, and the next action is to fix one class at a time, with 231 documents still failing a check. Fixing is not this cron's work.
