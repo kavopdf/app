@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797770833.6490946
   },
-  "fixer_doing": "release gate wants 3 attempts: taking the next pending row",
-  "fixer_doing_since": 1797771959.7639875,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797771959.763988,
-  "fixer_started": 1797770833.6490946,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
