@@ -33399,3 +33399,4 @@
 {"t": 1797773525.978487, "ist": "19:02:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797773530.225353, "ist": "19:02:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797773974.0075235, "ist": "19:09:34", "ev": "beat", "d": "stage B; row1 06_rect stamp-rotation diagnosed, reading the else-branch construct"}
+{"t": 1797774211.196717, "ist": "19:13:31", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
