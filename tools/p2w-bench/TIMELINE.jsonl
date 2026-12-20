@@ -32907,3 +32907,4 @@
 {"t": 1797740347.3399923, "ist": "09:49:07", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (4 in this pass)"}
 {"t": 1797740351.406527, "ist": "09:49:11", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (6 in this pass)"}
 {"t": 1797740444.2687721, "ist": "09:50:44", "ev": "beat", "d": "score-slice: scoring, 266 s in"}
+{"t": 1797740464.389025, "ist": "09:51:04", "ev": "beat", "d": "score-slice: slice 1 starting, 49 to go"}
