@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 05:23 → running IST · 11 min**
+**20 Dec 2026 · slot 05:23 → running IST · 12 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (39 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,7 @@
 |--:|:--|--:|:--|
 | 05:28 | **reverted** | 0/38 | -Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unc |
 | 05:29 | **reverted** | 0/38 | A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Pr |
+| 05:35 | **reverted** | 0/38 | -Dp2w.autoBox=advance (the pre-existing flag that makes the auto box exactly the 240-twip advance the reader puts back, so before' = before). Engine rebuilt from the tree, converted with the flag, mea |
 
 ## Why nothing moved, in this run's own words
 
@@ -79,52 +80,6 @@
 > the next run's first move a single probe instead of a fifth guess, and fix the tool that told me the
 > wrong size of the queue.
 
-### The run before this one said
-
-> **Stage B, and both refusal counts are zero.** `gverify.py --report` this turn: Google refused 0 of
-> 244, LibreOffice refused 0 of 244. Clean side by side, Google first: **Google 13 of 244** pass every
-> check offered, **LibreOffice 62 of 244**. All 244 pairs on both halves are measured on the engine in
-> the tree, so neither number is a sum over two engines. `pending.py` prints **194 rows** - 86
-> regression, 83 open, 11 defect-group-big, 9 defect-group, 3 agent, 2 defect-group-closed - and row 1
-> was `regression:mutual-fund-statement`.
->
-> The :50 run's heartbeat was 64.6 min old against `CLAIM_STALE_MIN["fixer"] = 45`, so the slot was
-> force-released with the reason recorded and then claimed at 04:16. The pod was warm - 244 PDFs, the
-> JDK, the compiled engine, 244 converted documents - so the run had time to measure instead of to set
-> up.
->
-> Row 1 is where it spent it, and the row is now at **5 attempts of 5**, so `pending.py` will not list
-> it again until `skip.py --reset`. What the row actually is: `share10` at 0.03 with `max` at 5.76 pt
-> is not scattered damage, it is **one rigid offset** sitting just past the 5 px threshold. The 15 Nov
-> baseline decays smoothly (33.32 -> 11.87), which is scattered error, and scores 12.05. **The current
-> document is geometrically tighter than the baseline and scores worse**, because share5's threshold
-> lands in the middle of a uniform shift. That is why no engine change aimed at `share5` in general can
-> pay this row down.
->
-> Three arms were refuted and one is a lead. The lead is `p2w.autoEm`: the first line's box is
-> `AUTO_LINE_EM x size x 20` and the writer places `before' = before + line - box`, so lowering the
-> constant moves the line down. At 1.00 the document scores **12.88** against 19.50 - exactly the
-> baseline's level. It is not landed because it is one global constant on every auto-branch document,
-> and a single-document dose is not a general rule: it needs a 244-document conversion fitted against
-> `gverify` `med_dy` and a passing `regress.py --check`. `pitchinline=1` was measured and refused at
-> 39.26, strictly worse on every threshold. The corpus-wide offset change was tested on the data before
-> the engine and refused there too - it would move 244 documents to fix one.
->
-> No engine change was committed, and that is the correct outcome rather than a failure: an unmeasured
-> engine change is exactly what `OWNERSHIP.md` 4b forbids, so `regress.py --check` passes because there
-> is nothing to check. Three commits were pushed - the finding with its measurements, the attempt
-> record, and this message.
->
-> **The one thing worth doing next.** `RANKING-BASELINE.csv` has no `renderer` column at all - it stops
-> at `pages` - while `RANKING.csv` ends in `renderer`, and `RENDERER-REBASELINE.json` records four
-> documents whose *identical `.docx` bytes* score 5.82 -> 15.51, 8.10 -> 12.47, 2.80 -> 6.39 and
-> 5.23 -> 8.47 across that boundary. `pending.py:_regressions()` compares the two CSVs with no renderer
-> test, so a `share5` rise is not attributable to the engine and 86 rows at the top of the queue rest on
-> that comparison. The next run should not delete those rows and must not re-sort `pending.py`: it
-> should give the comparison the stamp it is missing, so a row can say "rise, instrument unattributable".
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -147,12 +102,12 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 05:23 → running · 11 min |
+| Slot window | 05:23 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 50 |
 | Longest silence | **2.1 min** — from 05:26:22, after `row 1 attempt 2: gating the pinned-only auto rewrite behind a property` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **4 min of 10 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **4 min of 12 = 34%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,7 +115,7 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `########` |
 | fix - diagnose and change the engine | **2 min** | `####` |
 | record - attempt, handoff, class rows | **3 min** | `#######` |
 | other - not attributed to a tool | **1 min** | `###` |

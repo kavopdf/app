@@ -2,7 +2,7 @@
 
 **20 Dec 2026, relay fixer slot (05:23 IST). Stage B, refusals 0/0 on both renderers, pending 194.
 Row 1 taken, three engine arms and three byte arms measured on Google and on LibreOffice, nothing
-landed. Every number below came out of a tool in this run.**
+landed. Every engine arm was measured on both renderers. Every number below came out of a tool in this run.**
 
 ---
 
@@ -94,6 +94,12 @@ that lands it, and that is why this row has now survived four attempts.
 | HEAD | 9.27 | 38/42, 1 page, med_dy 6.5 | the state being fixed |
 | `-Dp2w.autoEm=1.10` | **5.52** | 38/42, 1 page, med_dy 6.5 -> **7.1**, n_out 82 | **Google no-op, LO win only** |
 | `-Dp2w.pinnedrewrite=0` (new property) | **4.44** | 38/42 -> **33/42**, `01_page_count source=1 render=2` | **re-opens a Stage A refusal - refused** |
+| `-Dp2w.autoBox=advance` | 7.36, but share10 **0.00 -> 1.59** and max **4.32 -> 8.64** | 38/42, 1 page, `17_matched_runs` render 87 -> 86 | **Google no-op and two LO thresholds worse - refused** |
+
+The third arm is the pre-existing flag that makes the auto box exactly the 240-twip advance the reader
+puts back (`before' = before`). It buys share5 9.27 -> 7.36 and pays for it with share10 0.00 -> 1.59
+and max 4.32 -> 8.64. Two thresholds worse to buy one is a regression on this document whatever the
+headline share5 does, and Google does not move at all.
 
 **`autoEm` had never been measured on the Google leg** - the 02:44 attempt recorded "not landed
 because the corpus Google page count is unverified this run". It is measured now: the arm does

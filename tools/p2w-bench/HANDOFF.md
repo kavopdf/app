@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:22` agent deployed: fresh-pod table mismatch: not a pod artifact - the three documents are the page-fit post-pass, and the committed table's numbers for them are 15 Nov bytes /  - 
 - `19:25` attempt 1 on regression:gst-invoice-multipage-item-table -> reverted
 - `20:24` agent deployed: explore / AUDIT - is a byte-proof carry of the 17dec Google page count onto this engine sound? - v
 - `20:24` agent deployed: explore / GATE - what do pending.py 196 and classpick.py 48 each count, and does regress.py --che
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:29` attempt 3 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
 - `05:33` agent deployed: regression:payslip-label-left-amount-right / A - independent audit of this run's arithmetic on the foot band - killed the slack b
 - `05:33` agent deployed: regression:payslip-label-left-amount-right / B - charge model vs source anchor - named the anchor arm and the one probe that deci
+- `05:35` attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
 
 ## Where the rest of the state lives
 
