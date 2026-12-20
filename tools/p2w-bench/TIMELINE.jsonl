@@ -33957,3 +33957,6 @@
 {"t": 1797806117.42353, "ist": "04:05:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797806121.6608343, "ist": "04:05:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797806363.2994673, "ist": "04:09:23", "ev": "beat", "d": "row1 14_stamp: measuring rung=0 experiment"}
+{"t": 1797806477.2911806, "ist": "04:11:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797806482.1756508, "ist": "04:11:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797806482.2229908, "ist": "04:11:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
