@@ -196,6 +196,18 @@ than the 15 Nov baseline and then allowed the table to pay it down slowly. Measu
 freeze holds **162 documents**. Those 162 predate this rule and are not what it is about: the rule
 governs what happens from today, and its whole point is that the number must not grow.
 
+**Measured 20 Dec: it grew to 170, and the sentence above is the reason nobody saw it.**
+`DEBT-SNAPSHOT.json` read 162 at `2f7f5f10d` (17 Dec), **169** at `f8e22bf28` (19 Dec) and **170** at
+`50b05f463` (20 Dec). `git log 2f7f5f10d..f8e22bf28` contains exactly one engine commit, so the seven
+documents that joined and the four that deepened at the 19 Dec step are that commit's - including
+`eq-inline-01` 6.16 -> **38.86** - and it bought two Account Opening Forms' page count 12 -> 11.
+That is the trade this section forbids. **Read the count and diff it against the previous commit's
+copy on every run; a constant printed on every run is not a check.**
+`FINDINGS/20DEC-THE-DEBT-GREW-BY-EIGHT-AFTER-THE-HARD-RULE-AND-THE-RATCHET-RECORDED-IT-20DEC-fixer.md`
+carries the eleven rows, the two commits, and why a wholesale revert of `f8e22bf28` is not the fix
+(it re-creates two page-count refusals, which Stage A forbids): the fix is a narrow form that keeps
+the page count and deepens no row.
+
 **The check is mechanical, and it is the only one that counts:**
 
     python3 tools/p2w-bench/regress.py --check          # must print PASS
