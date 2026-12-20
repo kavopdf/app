@@ -1,4 +1,3 @@
-| 17 Dec 07:26 | fixer | attempt 00_page_count -> reverted (0/7 moved) |
 | 17 Dec 07:27 | fixer | attempt 00_page_count -> reverted (1/7 moved) |
 | 17 Dec 08:23 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 17 Dec 08:43 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
