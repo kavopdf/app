@@ -1,16 +1,13 @@
 {
- "agents": [
-  "regrA-02",
-  "regrB-01"
- ],
- "attempts": 2,
- "class": "regression:14_stamp_chars_positioned_td",
- "docs_improved": 0,
- "ended": "04:35",
- "ended_ts": 1797807910.2874284,
+ "started_ts": 1797809375.412983,
+ "started": "04:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "04:04",
- "started_ts": 1797806075.3011851
+ "needs_human": 0
 }

@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797809375.412983
   },
+  "fixer_doing": "read txbx writer, two agents returned: floating table keeps text in Google (delta 0.2/0.3pt), rotation ignored, 2nd table per page collapses",
+  "fixer_doing_since": 1797810003.7589877,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797807405.1154568,
+  "fixer_last_beat": 1797810003.7589884,
   "fixer_started": 1797809375.412983,
   "history": [
     {
