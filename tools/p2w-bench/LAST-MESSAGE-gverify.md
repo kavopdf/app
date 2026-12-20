@@ -40,6 +40,10 @@ This run collected the 57 documents still outstanding on the Google side and clo
 
 Every row above is a genuine pair: both halves were measured on the engine in the tree, so a check that fails in Google and passes in LibreOffice names a construct Google drops.
 
+## Two documents cost one check each
+
+Re-measuring on the current engine left two documents one Google check worse than their committed rows: `403\_crossword\_puzzle` gained `59\_shape\_anchor`, and `74\_balance\_sheet\_indented\_subitems` gained `23\_line\_pitch`. This run changed no engine code; both were last measured on an older engine with no checks stamp, and their `.docx` bytes differ from that build. The commit gate prints both rows rather than swallowing them, the corpus is a net improvement in Google, and both are recorded in `BLOCKERS.md` for the fixer.
+
 ## Stage and next
 
 Stage is **fix**, not mine — this run measures and does not change engine code. `18\_displacement` is the class to take first: 217 documents in Google against 146 in LibreOffice. 231 documents still fail at least one check.
