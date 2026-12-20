@@ -34028,3 +34028,4 @@
 {"t": 1797810003.7588778, "ist": "05:10:03", "ev": "beat", "d": "read txbx writer, two agents returned: floating table keeps text in Google (delta 0.2/0.3pt), rotation ignored, 2nd table per page collapses"}
 {"t": 1797810120.9124064, "ist": "05:12:00", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797810130.8937957, "ist": "05:12:10", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797810141.0615175, "ist": "05:12:21", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
