@@ -1,15 +1,13 @@
 {
- "agents": [
-  "regrA-05"
- ],
- "attempts": 1,
- "class": "regression:table-across-page-break-repeated-header",
- "docs_improved": 0,
- "ended": "15:20",
- "ended_ts": 1797760244.641893,
+ "started_ts": 1797762802.1974277,
+ "started": "16:03",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "14:25",
- "started_ts": 1797756947.5022047
+ "needs_human": 0
 }

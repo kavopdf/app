@@ -33235,3 +33235,12 @@
 {"t": 1797759442.0257306, "ist": "15:07:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797759442.060457, "ist": "15:07:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797759445.9941134, "ist": "15:07:25", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797762809.2972214, "ist": "16:03:29", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797762809.331748, "ist": "16:03:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797762809.3538678, "ist": "16:03:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797762821.7446969, "ist": "16:03:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797762825.9429154, "ist": "16:03:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797762830.0401871, "ist": "16:03:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797762834.4910545, "ist": "16:03:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797762838.515774, "ist": "16:03:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797763490.2388084, "ist": "16:14:50", "ev": "beat", "d": "row1: 59_shape_anchor diagnosed - line box below natural; reading DocxWriter cell placement"}

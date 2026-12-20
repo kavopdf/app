@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797762802.1974277
   },
-  "fixer_engine_at_claim": "50b05f463",
-  "fixer_last_beat": 1797753312.1414769,
+  "fixer_doing": "row1: 59_shape_anchor diagnosed - line box below natural; reading DocxWriter cell placement",
+  "fixer_doing_since": 1797763490.2395878,
+  "fixer_engine_at_claim": "6179d975b",
+  "fixer_last_beat": 1797763490.2395883,
   "fixer_started": 1797762802.1974277,
   "history": [
     {
