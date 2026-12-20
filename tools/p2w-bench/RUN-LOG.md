@@ -198,3 +198,4 @@
 | 20 Dec 05:55 | fixer | slot claimed - fixer running |
 | 20 Dec 08:24 | fixer | slot claimed - fixer running |
 | 20 Dec 08:30 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
+| 20 Dec 08:35 | fixer | slot FORCED released - no reason given |
