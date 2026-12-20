@@ -33189,3 +33189,5 @@
 {"t": 1797751480.5013852, "ist": "12:54:40", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
 {"t": 1797751499.4067433, "ist": "12:54:59", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1797751510.089056, "ist": "12:55:10", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1797752563.8920157, "ist": "13:12:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797752594.3078094, "ist": "13:13:14", "ev": "beat", "d": "measured the 18 stale Google rows: 244/244 now on tree bytes"}
