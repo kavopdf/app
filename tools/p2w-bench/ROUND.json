@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797737128.4395707
   },
-  "fixer_doing": "p2w.py: scoring boq-tender-bill-of-quantitie (4 in this pass)",
-  "fixer_doing_since": 1797740236.6842282,
+  "fixer_doing": "p2w.py: scoring bus-timetable-station-left-t (6 in this pass)",
+  "fixer_doing_since": 1797740240.9307702,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797740236.6842284,
+  "fixer_last_beat": 1797740240.9307706,
   "fixer_started": 1797737128.4395707,
   "history": [
     {
