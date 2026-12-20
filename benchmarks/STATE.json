@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-20T04:26:14",
- "engine": "f8e22bf28+0e99a53f19",
+ "ran_at": "2026-12-20T17:02:10",
+ "engine": "6179d975b",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,24 +22,24 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [
+  "regressions": [],
+  "improvements": [
    {
     "document": "table-across-page-break-repeated-header",
-    "was": 2.01,
-    "now": 32.4,
-    "delta": 30.39
+    "was": 32.4,
+    "now": 2.01,
+    "delta": -30.39
    }
   ],
-  "improvements": [],
   "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 1 document(s) worse than baseline",
+ "verdict": "OK: no regressions against baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine a252139c6eb989ca == tree a252139c6eb989ca"
+  "corpus stamp engine 52aee07e3fb0f26f == tree 52aee07e3fb0f26f"
  ]
 }

@@ -1,26 +1,12 @@
 {
 "changed": [
-"hand-note-mixed-03",
-"hand-note-plain-02",
-"hand-note-ruled-01",
-"hand-note-stamp-04",
-"scan-form-clean-05",
-"scan-form-shadow-06",
-"scan-receipt-07",
-"scan-tilted-08"
+"table-across-page-break-repeated-header"
 ],
 "unmeasured": [],
 "todo": [
-"hand-note-mixed-03",
-"hand-note-plain-02",
-"hand-note-ruled-01",
-"hand-note-stamp-04",
-"scan-form-clean-05",
-"scan-form-shadow-06",
-"scan-receipt-07",
-"scan-tilted-08"
+"table-across-page-break-repeated-header"
 ],
 "of": 244,
-"at": "2026-12-20T08:05:08",
+"at": "2026-12-20T17:03:05",
 "engine": "52aee07e3fb0f26f"
 }
