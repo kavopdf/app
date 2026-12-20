@@ -1644,3 +1644,32 @@ branch, then inside one `run_program`
 No staging failure, no refusal, no per-document `upload` call. `--collect` takes the local
 `workspace_path` the download returns, not an s3url. The staging branch is left in place - OWNERSHIP.md
 section 5 forbids deleting anything.
+
+---
+
+# BLOCKER - 20 Dec, fixer slot, relay 14:25 IST
+
+**1. The :50 slot was dead and was force-released.** `ROUND.json` on origin held the fixer with
+`fixer_last_beat` at 07:55 IST and `fixer_doing` "corpus-slice: 20 of 177 converted" - 60 minutes
+old against `CLAIM_STALE_MIN` 45, and 82 minutes after `fixer_started` with **0 attempts recorded**.
+`round.py --release-fixer --force` was run at 14:24 and `--claim-fixer` at 14:25. The forced release
+also reported "41 frozen item(s)" in the pending queue it walked past.
+
+**2. The tree's engine carries four small scan regressions, so a complete scoring pass cannot be
+published.** See `FINDINGS/20DEC-ROW-ONE-IS-A-RECORDED-TRADE-AND-FOUR-SCANS-REFUSE-THE-TABLE-fixer.md`.
+The pass itself is done and honest - 243 of 243 scored on `52aee07e3fb0f26f`, `rank.py` published with
+verdict `OK: no regressions against baseline` - and `regress.py --check` then **refused the commit**
+on four documents that are worse than the last commit's table:
+
+    hand-note-ruled-01      13.88 -> 14.23
+    scan-form-clean-05       1.06 -> 1.39
+    scan-form-shadow-06      0.84 -> 0.90
+    scan-tilted-08           0.17 -> 0.23
+
+All four are image-only scans whose `.docx` carries the OCR transcript, and the commit that put the
+transcript in the tree is `6179d975b` ("the scan's OCR transcript was drawn on top of the scan -
+w:vanish, eight documents clean"). That commit's own claim is eight documents CLEAN; these four are
+the ones it moved the other way, by 0.06 to 0.35 share5. The table was reverted rather than committed
+- a refused table is evidence, not a number to publish. The next run should bisect `6179d975b` on
+these four (one build, one conversion each, `measure1.py`) and either narrow the transcript's
+`w:vanish` scope or land it knowing the four.

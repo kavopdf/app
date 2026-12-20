@@ -48,6 +48,17 @@ def convert(pdf, outdir):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d, exist_ok=True)
     os.symlink(pdf, os.path.join(d, os.path.basename(pdf)))
+    # THE OCR SIDECAR HAS TO COME TOO, OR EVERY BISECT OF AN OCR-RELATED COMMIT IS A FALSE NEGATIVE.
+    # ConvertAll.sidecarHook() looks for `<name>.ocr.json` in the PDF's parent directory, and the real
+    # pipeline (corpus-convert.py:convert_shard) symlinks it in beside the PDF. This tool symlinked
+    # only the PDF, so the eight image-only scans converted with NO text layer and the engine's
+    # transcript path never ran. Measured 20 Dec 2026, two builds of the same engine on the four scans
+    # 6179d975b moved: this tool printed 14.23 / 1.39 / 0.90 / 0.23 on BOTH builds - "no difference,
+    # commit innocent" - while the pipeline's own conversion showed 13.88 / 1.06 / 0.84 / 0.17 on the
+    # parent and 14.23 / 1.39 / 0.90 / 0.23 on the commit. The answer was in the sidecar.
+    _side = os.path.splitext(pdf)[0] + ".ocr.json"
+    if os.path.exists(_side):
+        os.symlink(_side, os.path.join(d, os.path.basename(_side)))
     r = subprocess.run([JAVA, "-cp", CP] + JAVA_OPTS + ["ConvertAll", d, outdir],
                        cwd=ENG, capture_output=True, text=True, timeout=280)
     dx = os.path.join(outdir, os.path.basename(pdf)[:-4] + ".docx")
