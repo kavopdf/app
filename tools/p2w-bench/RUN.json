@@ -1,7 +1,7 @@
 {
  "agents": [],
- "attempts": 2,
- "class": "",
+ "attempts": 3,
+ "class": "open:very-long-single-column-table",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:43` agent deployed: 18_d / A - read every finding on 18_displacement and 23_line_pitch and separate closed arms
 - `11:43` agent landed: 18_d / A -> tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md
 - `11:50` agent deployed: 18_d / B - decompose the residual on the 47 sole-18 documents into four shapes and name the
 - `11:50` agent landed: 18_d / B -> tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:28` attempt 3 on regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved)
 - `00:51` agent deployed: regression:80_gstin_pan_cin_ifsc_table / A - independently re-measure the fill dose curve on a fresh clone and build
 - `00:51` agent deployed: regression:14_stamp_chars_positioned_td / B - which construct makes LibreOffice render a rotated text box rotated
+- `03:02` attempt 2 on open:very-long-single-column-table -> reverted
 
 ## Where the rest of the state lives
 

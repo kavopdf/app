@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "19:25",
-   "text": "attempt 1 on regression:gst-invoice-multipage-item-table -> reverted"
-  },
-  {
    "at": "20:24",
    "text": "agent deployed: explore / AUDIT - is a byte-proof carry of the 17dec Google page count onto this engine sound? - v"
   },
@@ -623,6 +619,10 @@
   {
    "at": "00:51",
    "text": "agent deployed: regression:14_stamp_chars_positioned_td / B - which construct makes LibreOffice render a rotated text box rotated"
+  },
+  {
+   "at": "03:02",
+   "text": "attempt 2 on open:very-long-single-column-table -> reverted"
   }
  ],
  "plan": "",
