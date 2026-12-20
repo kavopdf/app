@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797796520.3727107
   },
-  "fixer_doing": "corpus-slice: 45 of 45 converted",
-  "fixer_doing_since": 1797795697.5285895,
+  "fixer_doing": "attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp",
+  "fixer_doing_since": 1797795845.3249748,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797795697.52859,
+  "fixer_last_beat": 1797795845.3249753,
   "fixer_started": 1797795066.9401517,
   "history": [
     {
