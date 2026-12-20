@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797744611.3677998
   },
-  "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797742381.1327991,
+  "fixer_doing": "read OWNERSHIP, reading live numbers",
+  "fixer_doing_since": 1797744629.0323327,
+  "fixer_engine_at_claim": "50b05f463",
+  "fixer_last_beat": 1797744629.032333,
   "fixer_started": 1797744611.3677998,
   "history": [
     {

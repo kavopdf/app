@@ -33032,3 +33032,8 @@
 {"t": 1797744347.0404468, "ist": "10:55:47", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1797744361.5460532, "ist": "10:56:01", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1797744368.8349166, "ist": "10:56:08", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1797744619.0315838, "ist": "11:00:19", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797744619.0377746, "ist": "11:00:19", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 6 min, found dead, no beat"}
+{"t": 1797744619.0619214, "ist": "11:00:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797744619.082567, "ist": "11:00:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797744629.0322726, "ist": "11:00:29", "ev": "beat", "d": "read OWNERSHIP, reading live numbers"}
