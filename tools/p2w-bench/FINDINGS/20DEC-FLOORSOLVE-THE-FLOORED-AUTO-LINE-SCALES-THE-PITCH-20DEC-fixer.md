@@ -169,3 +169,57 @@ at attempt 5 of 5 and SKIPPED — the row is closed by evidence, not by being ig
 * 51 documents' worth of measured improvement that a future run can re-derive in one build, and the
   exact 14 that block it, so it starts from the cascade and not from the gate.
 * No engine change. `regress.py --check` PASS on the reverted tree.
+
+---
+
+## 8. THE LEAD THIS RUN FOUND AND DID NOT HAVE TIME TO MEASURE
+
+`DocxWriter` already contains the correct model of what LibreOffice lays for an auto line, and it
+already contains the gate that keeps this class of change off pages it does not own. Both were
+written for the shave arm and neither is used by `spacing()`:
+
+    /** One top-level paragraph's share of loAutoDeficitTw. */
+    float em = loFaceEm(face);
+    if (em < 0f) return;                       // unmeasured face: the page is NOT this arm's to move
+    if (line < 120) out[1] = 1;                // a floored fragment
+    int effLine = Math.max(line, 120);         // LO clamps proportional spacing at half a line
+    float sTw = em * (maxSz / 2f) * TWIPS_PER_PT;
+    int charge = Math.round(effLine / 240f * sTw);
+
+    private static float loFaceEm(String face) {
+        case "NotoSansDevanagari": return 1.3036f;
+        case "NotoSerifTamil":     return 1.5586f;
+        case "NotoSans":           return 1.3636f;
+        case "Times New Roman":    return 1.1517f;
+        case "Liberation Serif":   return 1.1517f;
+        case "Liberation Sans":    return 1.1509f;
+        default:                   return -1f;   // not measured: do not guess
+    }
+
+Three things follow, and they change the shape of the fix:
+
+1. **`max(line, 120)` is the real mechanism, not `line/240 × 1.15em`.** LO clamps proportional
+   spacing at half a line, so every floored line — 5, 66, 101, 119 tw — lays the SAME half-line.
+   That is why the block compressed uniformly by 9 pt and why §3's "×0.72" is the right direction
+   but the wrong arithmetic. The line to write is `round(240 × pitchPt / S)`, not
+   `pitchTw × 240 / boxTw`.
+
+2. **`loFaceEm()` returning -1 IS the gate.** This file's own comment records the measurement that
+   makes it one: *"Measured on this engine with a 1.30 default: bank-statement-horizontal-rules-only
+   (Arial 6.5 pt, 19 floored fragments) and 350_question_paper (DejaVuSans 8 pt, 18) were each shaved
+   76-77 pt of white space and gained nothing… Restricting the arm to a measured face removes both
+   and keeps every document it actually fixes."* `350_question_paper` is the SECOND-WORST row in §4.
+   The predicate that excludes it is already written and already measured — §5's two gates were
+   invented from scratch while this one sat in the same file.
+
+3. **Arial is the one missing entry.** `06_rect`'s `.docx` carries `w:ascii="Arial"` and `Arial` is
+   not in the table, so the gate as written would exclude the row this run fixed. LibreOffice
+   substitutes **Liberation Sans** for Arial and the code already treats `Times New Roman` and
+   `Liberation Serif` as the same 1.1517 — so `"Arial" → 1.1509f` is the same substitution this table
+   already makes for the serif pair, not a new guess.
+
+**The next attempt is therefore:** solve `lineOut = round(12 × pitchTw / (em × size))` for floored
+lines, gated on `loFaceEm(face) >= 0` with `Arial` mapped to Liberation Sans's 1.1509 — and, because
+§5 proved the harm travels through `resync()`, the page's height accounting (`spacingTw` charges
+`line` as twips and would charge the solved value as extra height) must use the advance, not the
+line. Measure both arms, full corpus, 0 worse, or it does not land.
