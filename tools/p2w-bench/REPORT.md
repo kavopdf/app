@@ -155,6 +155,60 @@
 > report does not claim it did.
 >
 >
+> # Why nothing moved, in this run's own words
+>
+> **Stage B, row 1, attempt 2 — and the attempt was a probe that came back refuted.**
+>
+> The two refusal counts are zero on both renderers (`google 0 of 244, libreoffice 0 of 244`), so this
+> run is in STAGE B: `pending.py` is the work, and its row 1 is
+> `regression:payslip-label-left-amount-right`. Nothing else was touched.
+>
+> Row 1 is a document that was better on 15 Nov (`share5 5.59`) than it is now (`9.27`), and the whole
+> Google-side movement is one check: `47_margins` arrived at engine `574f5e4b` (commit `21aa6c2e2`,
+> 15 Dec), which is also the only document in the 244 that commit made worse.
+>
+> I read the arm that arrived with it — `DocxWriter.java:10352-10361`, "a row Google would grow gets
+> the box Google itself lays" — and the mechanism is arithmetic, not opinion: the arm's identity is
+> `before + 0.8 * box = const`, and when its `roomTw` clamp binds, the identity stops holding and the
+> baseline rises by exactly `0.2 * (googleBox - cellBox)`. On payslip's YTD table that is 36 twips =
+> 1.8 pt per row over six rows, and the document's own measured LibreOffice `med_dy` is −2.4 pt.
+>
+> So the attempt was to keep the box Google's and let `w:before` keep the baseline: drop the clamp.
+> It looked safe because a row is written `hRule="atLeast"`, so a row that cannot hold `before + box`
+> grows instead of clipping, and both renderers would then lay the same `before + 1.18 em`.
+>
+> **It is wrong, and 243 measured documents say so.** The engine's page-height model charges a table by
+> `w:trHeight` alone (`spacingTw()`, `DocxWriter.java:654-662`). Letting `before + box` pass
+> `w:trHeight` grows the row *in the renderer* while the model still believes the page is the height it
+> declared — so every row below the table moves down, cumulatively.
+>
+> full corpus, 243 of 243, engine e453f33a vs HEAD 76ea28c2
+> share5 up on 16 documents, down on 2
+> 302_radiology_report                    0.00 -> 33.46
+> table-across-page-break-repeated-header 2.01 -> 32.40
+> balance-sheet-two-columns-of-figures    2.10 -> 32.32
+> 363_warranty_card                       7.63 -> 35.47
+> payslip-label-left-amount-right         9.27 -> 34.58   (the document it was written for)
+>
+> Reverted in this run, `regress.py --check` PASS on the reverted tree, and the corpus cache restored
+> from a byte copy taken before the patch. Nothing was published from the patched engine.
+>
+> **What the run now knows that it did not before.** The clamp is not a defensive bound on a
+> theoretical overflow; it is what keeps `w:trHeight` an honest declaration of the page the engine laid
+> out. Any future arm that wants that 1.8 pt back has to pay for it *inside* `w:trHeight` — a taller
+> row, charged to the page — and must be measured against the page count, because a taller row is page
+> height. The arm-off variant is ruled out without a run: it restores `23_line_pitch` (the hairline box
+> is a lie about the pitch) in exchange for `47_margins`, which is a swap of one failing check for
+> another and a regression against the current verdict.
+>
+> The next angle for this row is the row's own declared height, or the foot band the run before this
+> one measured (a 157.65 pt charge where the page needs 82 pt, with the page staying one page at
+> +82 pt). It is not `w:before`.
+>
+> A probe that refutes a patch is measurement, not progress: the clean count did not move, and this
+> report does not claim it did.
+>
+>
 > Nothing moved on the clean count, and the reason is a number rather than a shortage of arms.
 >
 > Row 1 is `regression:payslip-label-left-amount-right`. Its whole Google defect is one rigid vertical
@@ -189,8 +243,10 @@
 > wrong size of the queue.
 >
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 63% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 63% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
