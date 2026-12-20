@@ -5193,7 +5193,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:80_gstin_pan_cin_ifsc_table": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-20 16:41",
@@ -5211,10 +5211,15 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each",
     "total": 6
+   },
+   {
+    "at": "2026-12-21 01:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 of 5 - the autoPage conjunct is NOT this row's lever: REFUTED BY BYTES, not by reasoning. 1. READ: DocxWriter.java:10417 declares a single-line cell's box as Google's 1.18em box and takes the difference out of w:before, scoped by 'ctx.autoPage && rowParts <= 1 && cellSz > 0f && cellBoxTw > 0 && vspan <= 1 && !cell.isEmpty()'. FINDINGS/20DEC-ROW2-...-agent.md par.4 proposed deleting 'ctx.autoPage &&' as a one-conjunct, general widening. 2. BUILT: javac clean, corpus reconverted 244/244 on engine 252ba4ee000ff6ee. 3. MEASURED: corpus-changed.py --record reports 18 of 244 documents moved, and 80_gstin_pan_cin_ifsc_table IS NOT ONE OF THEM - its word/document.xml hash stayed 14f2a3b99c28... exactly as HEAD emits it. The arm does not fire on this document, so the row's own defect cannot be that conjunct and the 20 Dec proposal is refuted for this row. 4. The 18 that DID move, scored with measure1.py (same p2w.measure_doc the corpus pass uses; control: it reproduces RANKING.csv's 5.41 for gstin to the hundredth): WIDE form, 4 better - 600_reviewed_invoice_with_annotations 38.53->8.31, 322_mutual_fund_factsheet 7.04->0.00, 323_credit_card_statement 4.55->0.00, legal-lineno-table-04 1.58->0.00 - and 2 WORSE: Prakashan_Print_Fidelity_Handbook 68.08->68.95, 76_devanagari_table 12.25->12.34, both where the before-shift clamp binds. 5. NARROWED to the exact shift (apply only when newBefore lands in [0, roomTw], which is the condition under which before + LINE_BASE*box - the LibreOffice baseline - is preserved EXACTLY): 76_devanagari_table returns to 12.25, Prakashan stays 68.95. 6. CONTROL THAT KILLED THE APPARENT WIN: rebuilding HEAD and measuring the same four documents gives 322=0.00, 323=0.00, 600=8.22, legal-lineno=0.00 and Prakashan=68.95 - i.e. the narrowed arm buys ZERO on LibreOffice, and RANKING.csv's 7.04/4.55/38.53/1.58/68.08 are stale against the engine in the tree (see FINDINGS/21DEC-RANKING-CSV-IS-STALE-...). A change that moves 18 documents' bytes for no measured gain and an unmeasured Google leg is not landable, so it is DROPPED and the stash is kept as fixer/autopage-exact-shift-21dec. regress.py --check PASSES on the reverted tree (full corpus, both legs)."
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-20T11:11Z",
+  "last_attempt": "2026-12-20T19:55Z",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "google",

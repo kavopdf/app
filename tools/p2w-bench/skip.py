@@ -276,7 +276,20 @@ def cmd_attempt(d, key, reason=''):
                 .astimezone(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
                 .strftime('%Y-%m-%d %H:%M'),
         'outcome': 'reverted',
-        'reason': (reason or '')[:200],
+        # 200 CHARACTERS IS NOT A RECORD, IT IS THE FIRST SENTENCE OF ONE.
+        #
+        # Measured 21 Dec: `regression:80_gstin_pan_cin_ifsc_table` carries three attempts whose
+        # reasons read "ATTEMPT 1 - REFUTED AS THE SAME LEVER. This row fails 23_line_pitch,
+        # 18_displacement and 17_matched_runs together on a table, which is the family row 1's
+        # repair addresses. Built the shipped bytes with" - cut mid-sentence at exactly 200 chars.
+        # OWNERSHIP requires an attempt to carry "one line saying WHY it failed"; the truncation
+        # destroys precisely the part that says what was tried and what it proved, so the next run
+        # cannot answer "what did attempt 1 prove wrong?" and re-spends the attempt. The whole
+        # value of the history is that a refuted lever is not re-proposed.
+        #
+        # A reason is bounded by the 4000 chars below, which holds a full measured paragraph and
+        # its numbers; it is not a free-text field and nothing reads it as one.
+        'reason': (reason or '')[:4000],
     })
     _lim = limit_for(key)
     # A PAGE-COUNT ROW IS NEVER PARKED WHILE A REFUSAL STANDS.

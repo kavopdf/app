@@ -1027,7 +1027,9 @@ def add(args):
     # explanation even after five later attempts overwrite the field.
     _hist = row.setdefault("history", [])
     _hist.append({"outcome": outcome,
-                  "reason": (args.reason or "")[:200],
+                  # 4000, not 200 - see skip.py for the measurement: a 200-char cap cut three
+                  # recorded attempts mid-sentence and made them unreadable to the next run.
+                  "reason": (args.reason or "")[:4000],
                   # IST, like every other timestamp in this pipeline. time.strftime follows the
                   # sandbox clock, which is UTC, so the history said 08:14 for an attempt made at
                   # 13:44 - a five-and-a-half-hour lie in a file whose job is to be checkable.
