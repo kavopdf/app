@@ -33161,3 +33161,5 @@
 {"t": 1797749739.0504289, "ist": "12:25:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749743.0762436, "ist": "12:25:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749808.8719368, "ist": "12:26:48", "ev": "beat", "d": "relay: proving bytes between engine 76ea28c (f8e22bf28) and the tree so 172 Google verdicts can be carried, not re-rendered"}
+{"t": 1797749935.4118104, "ist": "12:28:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749959.79594, "ist": "12:29:19", "ev": "beat", "d": "relay: 181 Google verdicts carried and pushed; taking pending row 1"}

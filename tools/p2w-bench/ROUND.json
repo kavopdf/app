@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797749305.2397234
   },
-  "fixer_doing": "relay: proving bytes between engine 76ea28c (f8e22bf28) and the tree so 172 Google verdicts can be carried, not re-rendered",
-  "fixer_doing_since": 1797749808.872176,
+  "fixer_doing": "relay: 181 Google verdicts carried and pushed; taking pending row 1",
+  "fixer_doing_since": 1797749959.7961776,
   "fixer_engine_at_claim": "50b05f463",
-  "fixer_last_beat": 1797749808.8721762,
+  "fixer_last_beat": 1797749959.7961779,
   "fixer_started": 1797749305.2397234,
   "history": [
     {
