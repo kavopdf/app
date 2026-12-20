@@ -758,3 +758,45 @@ One thing worth naming, because it has cost this slot before: the mandated start
 `round.py --heartbeat` from a sandbox that holds no claim printed "beacon written, slot untouched" and
 pushed **no** beacon - `ls-remote` was unchanged by it. The 11 Dec `owned_slot()` fix is holding on the
 beacon path. The relay therefore read the *holder's* beacon, not its own.
+
+### 20 Dec 10:11 IST, the :10 relay - stood down again for the same live slot; Stage B, 193 pending
+
+The `:50` slot is **held and beating**. `round.py --claim-fixer` was not run, nothing was released and
+nothing was taken. The evidence, read from the tools, in this order:
+
+    refs/heads/beacon-fixer   81053453, "beacon: fixer beat at 10:03", committed 04:33:49Z
+    ROUND.json on that beacon fixer_started 1797737128 = 03:25:28Z, fixer_last_beat 1797741229 = 04:33:49Z
+    beat age at 04:47:42Z     13.9 min   against CLAIM_STALE_MIN["fixer"] = 45
+    claim age                 82.2 min
+
+13.9 minutes of silence is not a dead slot. It is also under `CLAIM_NO_BEAT_GRACE_MIN` = 15, so the
+strict reading does not apply either. Release nothing, take nothing.
+
+**The work is moving, and this is the difference from a quiet slot.** Since that 03:25:28 claim the
+holder has landed two commits on `main` - `85b75134b` and `6970fa87b`, both at 04:04Z, "Google
+measurement complete - 244 of 244 measured, 0 refused". Its beacon says
+`fixer_doing` = "corpus-slice: 27 of 27 converted". That is OWNERSHIP.md 4b's catch-up being done by
+the slot holder, and it is why the numbers below read the tree engine on both halves rather than a mix.
+
+Measured this run, from the tools:
+
+    gverify.py --report  : google 0 of 244 refused, libreoffice 0 of 244 refused
+                           13 pass every check offered, 231 fail at least one
+                           244 of 244 measured on the engine in the tree (76ea28c21e01ef34)
+    gverify.py --matrix  : LibreOffice 62 of 244 clean, Google 13 of 244 clean
+                           both halves 244 of 244 pairs on the tree engine - no engine mix
+    pending.py           : PENDING 193 - 168 closeable by a patch, 0 blocked on a Google measurement,
+                           25 with no verdict; 15 rows skipped by the skip rule
+    classpick.py         : "PENDING FIRST: 45 item(s) you can close" - no new class
+
+So the stage is **B**: both refusal counts are 0, pending is 193, and the pending list is the work.
+Row 1 is still `regression:payslip-label-left-amount-right`, the row four attempts have now measured
+and the 03:05 relay's finding says the `share5` metric cannot see the defect those attempts were
+measured on - the foot band is grey and contributes 0.00. That is a row whose instrument is in
+question, not a row the next run should attack with a fifth guess at the same premise.
+
+Two relays in a row have now stood down for this one claim (09:11 and 10:11). That is correct while the
+beat is fresh, and it is also the shape of the "fixer runs are too short" complaint read from the other
+end: an 82-minute claim with two commits and 27 documents converted is a claim that is working, so
+standing down costs the corpus nothing. If the next relay reads a beat older than 45 minutes it is the
+other case - force the release, put the reason here, and claim.

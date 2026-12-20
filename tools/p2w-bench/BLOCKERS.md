@@ -7478,3 +7478,35 @@ Beside it: health.py reads 1 attempt(s) in 3 h and status.py reads this run at 1
 0 partial, 1.5 attempts/hour. So the fixer is attempting and nothing it attempts is landing as a closed
 document — that is the flat-row signal the brief describes, not a dead pipeline. What would overturn it:
 an attempt that lands on a named .txt check and moves txt failing off 11.
+
+## 2026-12-20 10:11 IST (relay) — a stood-down relay cannot produce a report lastmessage.py accepts
+
+`lastmessage.py --file /tmp/report.md` exits 3 on any honest stand-down report, and the reason is not
+a wrong number in the report. It is that the validator's header rule and its `Timing:` section are
+both read out of `RUN.json`, and `RUN.json` describes the last run that **claimed** the slot.
+
+Measured this run:
+
+    report.py --json | .run   : present true, started 08:24, ended 08:35, minutes 11,
+                                class regression:payslip-label-left-amount-right
+    this relay                : cloned 10:41... (04:41:04Z), stood down 04:53Z, held no claim
+
+The 08:24 -> 08:35 window is the 08:54 IST claim (`ed501bc3f`), released at 03:05Z. So a relay that
+correctly stands down for a live `:50` slot has no window of its own to write, and the two ways to pass
+the check are both forbidden by OWNERSHIP.md §5:
+
+  * copy `slot 08:24 -> 08:35 IST · 11 min` and the `Timing:` rows (26 tool beats, 5.9 min longest
+    silence, "8 min of 11 = 73%") into this relay's message — numbers that describe the 03:05 run
+    printed against this one, which is the exact defect §5 names as "a number that does not describe
+    the thing it is printed against";
+  * or leave LAST-MESSAGE.md alone, which is what happened.
+
+**What this run did instead:** recorded the stand-down in `CLAIM-LEDGER.md` (`2b24ff033`, pushed) and
+left `LAST-MESSAGE.md` holding the 03:05 relay's report (`02ccc057a`), which is the same thing the
+09:11 relay did. The report reached the user as the cron's own message.
+
+**What would overturn it / the fix, for a run that owns the slot:** `report.py` should emit
+`run.present: false` with a stated reason when `RUN.json`'s window predates the current beacon's claim,
+and `lastmessage.py` should then require the message to say the duration is not recorded rather than
+require a window. That is a validator change, and it is not this relay's to make: STEP 0 says take
+nothing while the beat is fresh, and this relay's beat was 13.9 min against a 45-min window.
