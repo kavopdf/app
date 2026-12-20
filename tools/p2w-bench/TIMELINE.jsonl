@@ -32685,3 +32685,4 @@
 {"t": 1797730868.6759129, "ist": "07:11:08", "ev": "beat", "d": "p2w.py: scoring salary-slip-corporate (6 in this pass)"}
 {"t": 1797730875.5008922, "ist": "07:11:15", "ev": "beat", "d": "p2w.py: scoring scan-form-clean-05 (8 in this pass)"}
 {"t": 1797730956.4738467, "ist": "07:12:36", "ev": "beat", "d": "score-slice: scoring, 237 s in"}
+{"t": 1797730982.3479605, "ist": "07:13:02", "ev": "beat", "d": "score-slice: slice 1 starting, 42 to go"}
