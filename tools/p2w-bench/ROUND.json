@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797737128.4395707
   },
-  "fixer_doing": "diagnosing 18_displacement page-0 rigid +16.2pt shift on 362; about to probe Google",
-  "fixer_doing_since": 1797738082.5082824,
+  "fixer_doing": "score-slice: slice 1 starting, 243 to go",
+  "fixer_doing_since": 1797739574.6459234,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797738082.5082827,
+  "fixer_last_beat": 1797739574.6459239,
   "fixer_started": 1797737128.4395707,
   "history": [
     {
