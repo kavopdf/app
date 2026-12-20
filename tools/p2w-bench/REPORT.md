@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-20 16:03
+# Fixer report - 2026-12-20 18:17
 
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 16:03 → 16:39 IST · 35 min**
+**20 Dec 2026 · slot 18:17 → running IST · 18 min**
 
 
 ## Clean count
@@ -18,37 +18,50 @@
 
 ## Progress
 
-| Check-instances passing | **9786** of 10638 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9741** of 10591 (92.0%) on 243 documents |
+| Check-instances still failing | **850** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (52 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **26** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:table-across-page-break-repeated-header` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:23 | **reverted** | None/None | ATTEMPT 2 - THE RECORDED BLOCKER IS REMOVED IN PRINCIPLE AND MEASURED, BUT THE REPAIR CANNOT LAND THIS RUN. Attempt 1 proved the row cannot close until 59_shape_anchor is repaired on the un-fitted byt |
-| 16:39 | **reverted** | None/None | ATTEMPT 1 - REFUTED: the collapsed line box is not this document's defect. Hypothesis, taken from row 1's repair: the page-level paragraphs carry w:line=13 w:lineRule=exact on 10.5 pt runs, so if Goog |
-| 16:39 | **reverted** | None/None | ATTEMPT 3 - THE ROW-SLACK GUARD MAKES THE PAGE OVERFLOW UNREACHABLE, AND THE ARM STILL CLEARS 59. Attempt 2's objection was reach, not effect: the repair rewrites 193 documents and a row with no slack |
-| 16:41 | **reverted** | None/None | ATTEMPT 1 - REFUTED AS THE SAME LEVER. This row fails 23_line_pitch, 18_displacement and 17_matched_runs together on a table, which is the family row 1's repair addresses. Built the shipped bytes with |
+| 18:33 | **reverted** | 0/1 | ATTEMPT 5 (last of 5) - THE RUNNING FOOTER'S GAP IS WHAT THE PAGE PAYS FOR, AND PAYING IT BACK IS REFUTED IN GOOGLE. Change: gate the FOOTERGAP/AUTOSCOPE shave on the PINNED cell growth instead of cel |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The row did not close because the repair that fixes it in LibreOffice makes Google worse, and Google
+> is primary. That is a result, not a stall: the document's defect is now named exactly - a running
+> footer 160 pt too high on pages 1 and 2, with the table body inside 0.6 pt - and the payer is named
+> exactly: cellGrowTw charging 6.9 pt of growth per 6.4 pt cell line on rows whose w:trHeight="atLeast"
+> absorbs all of it, spent out of the footer's gap by shaveLastGap.
+>
+> Gating that charge on the pinned growth takes the raw build 45/47 -> 47/47 in LibreOffice and
+> 45/47 -> 43/47 in Google. The divergence has one cause: corpus-convert.py's third post-pass
+> _page_fit shaves a further fit=2533tw (126.6 pt) after the engine writes, so the shipped bytes are
+> not the bytes measured locally, and on the shipped bytes the same arm is 44/47. _page_fit re-spends
+> the gap an engine-side footer repair has just stopped spending, and nothing measures where its shave
+> puts the footer - only Google's page count.
+>
+> So the next run's subject is _page_fit in corpus-convert.py, not the engine: it is Python, its own
+> docstring scopes it to 5 of 244 documents, and corpus-convert.py already reports which documents
+> move. Falsifier: score the SHIPPED bytes in Google; if 43/47 holds, the engine arm is dead.
 
 ## The txt
 
@@ -65,19 +78,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `diagA-01` | locate and explain the 59_shape_anchor failure on th | 16:24 | - | - |
-| `riskB-01` | render 18 documents in LibreOffice before and after  | 16:36 | - | - |
+| `regrExplore-01` | is 18_displacement mispairing repeated text across p | 18:34 | - | - |
+| `regrExplore-02` | map all 185 pending rows by kind and failing check,  | 18:34 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:03 → 16:39 · 35 min |
+| Slot window | 18:17 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
-| Longest silence | **12.6 min** — from 16:24:11, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **30 min of 35 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Longest silence | **8.9 min** — from 18:23:36, after `Stage B: pending 185, refusals 0/0. Taking row 1` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **13 min of 16 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,15 +98,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#########` |
+| fix - diagnose and change the engine | **8 min** | `############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `###` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `row1 attempt2: probing raw engine bytes in Google to isolate the 59_shape_anchor run`
-- `row1 attempt 3 recorded: row-slack guard, page counts hold, 59 clears`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

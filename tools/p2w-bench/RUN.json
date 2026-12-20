@@ -1,7 +1,10 @@
 {
- "agents": [],
+ "agents": [
+  "regrExplore-01",
+  "regrExplore-02"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "regression:table-across-page-break-repeated-header",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

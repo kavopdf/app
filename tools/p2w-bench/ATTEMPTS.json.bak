@@ -842,21 +842,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-06 12:04",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "fixer 06dec: report - the 15 Nov regression is the row rung, measured corpus-wide (51 bett"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "page-baseline arm for one-paragraph cells: price-list 27.89->2.69 (-25.20) but marksheet 10.71->18.42 (+7.71) - the same trade as the 05 Dec tail patch, so placement is not a third lever; engine rever",
-    "total": null
-   },
    {
     "at": "2026-12-06 13:40",
     "changed": {
@@ -1086,6 +1074,18 @@
     "outcome": "reverted",
     "reason": "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppresse",
     "total": null
+   },
+   {
+    "at": "2026-12-20 11:51",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell value that just fits its cell is broken in half by Google - give it two poi"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7",
+    "total": null
    }
   ],
   "last": "2026-12-06 07:40",
@@ -1121,13 +1121,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppressed at a page top is REFUTED as the cause",
+  "reason": "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1155,7 +1156,8 @@
    "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_filled lost 46_text_crossing_rule on LO (27/47->26/47), so reverted under 4d. FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md",
    "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_filled lost 46_text_crossing_rule on LO (27/47->26/47), so reverted under 4d. FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md",
    "spacer hairline 20tw (1pt) with dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - a floor on an exact line box is REFUTED as the cause",
-   "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppressed at a page top is REFUTED as the cause"
+   "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppressed at a page top is REFUTED as the cause",
+   "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own"
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
@@ -2232,6 +2234,18 @@
   "last_attempt": "2026-12-09T23:01Z",
   "state": "skipped",
   "why": "reached 6 attempts without closing"
+ },
+ "ocr-vanish-hidden": {
+  "at": "2026-12-20T08:20:00",
+  "attempts": 1,
+  "change": "w:vanish on the OCR transcript of a page with no text layer (PdfToWord.Para.hidden + DocxWriter.runXml/flowParagraph)",
+  "class": "ocr-text-layer",
+  "engine": "52aee07e3fb0f26f",
+  "finding": "FINDINGS/20DEC-THE-SCANS-OCR-TRANSCRIPT-WAS-DRAWN-ON-TOP-OF-THE-SCAN-EIGHT-DOCUMENTS-CLEAN-20DEC-fixer.md",
+  "kind": "construct",
+  "measured_after": "8 documents 41/41 in Google and 41/41 in LibreOffice; Google clean 13 -> 21 of 244, LO 62 -> 70 of 244, refusals 0 both",
+  "measured_before": "8 documents 38/41 in Google and 38/41 in LibreOffice, failing 05_chars_extra (source 0 chars, render 569), 13_text_colours, 28_clipped_at_edge",
+  "status": "LANDED"
  },
  "open:364_event_ticket": {
   "attempts": 1,
@@ -4723,7 +4737,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:06_rect_paid_stamp_red_transparent": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -4737,9 +4751,15 @@
     "outcome": "reverted",
     "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count p",
     "total": 42
+   },
+   {
+    "at": "2026-12-20 16:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - REFUTED: the collapsed line box is not this document's defect. Hypothesis, taken from row 1's repair: the page-level paragraphs carry w:line=13 w:lineRule=exact on 10.5 pt runs, so if Goog"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-20T11:09Z",
   "last_engine": "f8e22bf28",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -4752,6 +4772,7 @@
    "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass"
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:07_stamp_over_table": {
@@ -5104,12 +5125,20 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:80_gstin_pan_cin_ifsc_table": {
-  "attempts": 1,
-  "history": [],
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-20 16:41",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - REFUTED AS THE SAME LEVER. This row fails 23_line_pitch, 18_displacement and 17_matched_runs together on a table, which is the family row 1's repair addresses. Built the shipped bytes with"
+   }
+  ],
+  "last_attempt": "2026-12-20T11:11Z",
   "reason": "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced.",
   "reasons": [
    "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced."
-  ]
+  ],
+  "state": "open"
  },
  "regression:eq-display-02": {
   "attempts": 5,
@@ -5459,6 +5488,57 @@
   "history": [],
   "last_attempt": "2026-12-08T02:11Z",
   "state": "open"
+ },
+ "regression:table-across-page-break-repeated-header": {
+  "attempts": 4,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 15:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40",
+    "total": 1
+   },
+   {
+    "at": "2026-12-20 16:23",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 - THE RECORDED BLOCKER IS REMOVED IN PRINCIPLE AND MEASURED, BUT THE REPAIR CANNOT LAND THIS RUN. Attempt 1 proved the row cannot close until 59_shape_anchor is repaired on the un-fitted byt"
+   },
+   {
+    "at": "2026-12-20 16:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 - THE ROW-SLACK GUARD MAKES THE PAGE OVERFLOW UNREACHABLE, AND THE ARM STILL CLEARS 59. Attempt 2's objection was reach, not effect: the repair rewrites 193 documents and a row with no slack"
+   },
+   {
+    "at": "2026-12-20 18:02",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 - THE SPACER-SPEND 1.00 ARM, APPLIED AND MEASURED ON THE WHOLE CORPUS IN GOOGLE. Change: SPACER_SPEND_FRAC 0.70 -> 1.00 with a new SPACER_SPEND_FRAC_PAGE_TOP 0.70 for a spacer that starts a page (the PATCHES/SPACER-SPEND-FRAC-1.00-20DEC-unlanded.patch, re-applied by hand because HEAD had moved). Built engine 9074a65b27118d7f; 131 of 244 .docx moved; corpus converted; LibreOffice scored 243/243 (share5 82 clean before and after, 238 identical, 1 better, 4 worse by <=0.35, regress.py --check PASS); Google measured for all 131 changed documents through release fixer-20dec-spacer100, 0 refused, 0 not measured. RESULT: 3 better, 7 worse, net -4 Google checks, 0 documents newly clean. Four of the seven losses are one check - 25_invisible_text - because the whole-gap form forces w:line to a 1-twip hairline and a collapsed line box reads as invisible text in Google. The premise (w:line exact is charged 1.69x, not 21.6%) is confirmed; the remedy is wrong. REVERTED: engine and store restored to HEAD, regress.py --check PASS. Evidence: FINDINGS/THE-SPACER-SPEND-100-ARM-IS-REFUTED-ON-GOOGLE-20DEC-fixer.md and its per-document CSV. Do not rebuild this arm and do not tune the fraction - the failure is the hairline, not the dose.",
+    "moved": 7,
+    "completed": null
+   }
+  ],
+  "last": null,
+  "last_attempt": "2026-12-20T12:32Z",
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40 share5 and 45/47 Google, the un-fitted bytes at 0.54 and 44/47, so undoing it buys 31.86 share5 and costs 59_shape_anchor in Google. OWNERSHIP 4d forbids either direction. Verified on the tree engine this run: raw engine bytes measure share5 2.01 (measure1.py), the corpus bytes that ship measure 32.40 (a full 243-document pass), and gverify.py --lo reproduces 45/47 failing 18_displacement,44_header_footer. The row cannot be closed by a patch until 59_shape_anchor is repaired on the un-fitted bytes, which is what that file's _how_to_leave says.",
+  "reasons": [
+   "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40 share5 and 45/47 Google, the un-fitted bytes at 0.54 and 44/47, so undoing it buys 31.86 share5 and costs 59_shape_anchor in Google. OWNERSHIP 4d forbids either direction. Verified on the tree engine this run: raw engine bytes measure share5 2.01 (measure1.py), the corpus bytes that ship measure 32.40 (a full 243-document pass), and gverify.py --lo reproduces 45/47 failing 18_displacement,44_header_footer. The row cannot be closed by a patch until 59_shape_anchor is repaired on the un-fitted bytes, which is what that file's _how_to_leave says."
+  ],
+  "requeues": 0,
+  "state": "open",
+  "status": "OPEN"
  },
  "regression:table-with-no-header-row": {
   "attempts": 1,

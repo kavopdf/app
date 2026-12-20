@@ -820,3 +820,4 @@
 {"at": "2026-12-20 11:51", "attempt": 27, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-20 11:51", "attempt": 28, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-20 15:07", "attempt": 1, "class": "regression:table-across-page-break-repeated-header", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-20 18:33", "attempt": 5, "class": "regression:table-across-page-break-repeated-header", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
