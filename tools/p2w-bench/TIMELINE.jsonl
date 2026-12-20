@@ -32707,3 +32707,4 @@
 {"t": 1797731212.4050405, "ist": "07:16:52", "ev": "beat", "d": "score-slice: scoring, 221 s in"}
 {"t": 1797731236.5747435, "ist": "07:17:16", "ev": "beat", "d": "score-slice: slice 1 starting, 6 to go"}
 {"t": 1797731300.0264044, "ist": "07:18:20", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (2 in this pass)"}
+{"t": 1797731315.3536572, "ist": "07:18:35", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (4 in this pass)"}
