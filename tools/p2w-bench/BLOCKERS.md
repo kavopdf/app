@@ -7413,3 +7413,68 @@ round.py's CLAIM_STALE_MIN for the fixer is 45 min, so the run is inside the win
 waits for, health.py correctly reads fix as moving, and no later run is blocked by it. STEP 4 D was not
 run: `round.py --release-fixer --force` would release a claim that is not dead. STEP 4 C does not apply
 either - `round.py --phase` prints `fix`, so the phase is not done and `--reopen` has nothing to reopen.
+
+## 2026-12-20 09:03 IST (watchdog) — classify stopped 10.2 h, and still no `cron` tool to move it
+
+Read, not reported. health.py prints: measure-google done 244 of 244 at 3.3 h, matrix done 244 of 244
+at 3.3 h (233 on the engine in the tree), classify **stopped at 10.2 h**, fix moving (1 attempt(s) in
+3 h, age 0.5 h), txt moving (233 clean, 11 failing, age 3.3 h). Corpus 244. health.py --stalled exits
+1 on classify alone.
+
+The stop is evidence, not age. health.py calls the class table `stopped` because
+`benchmarks/DEFECT-CLASSES-GOOGLE.md` is older than the newest Google result, so the documents measured
+in the last pass are not in it. `ROUND.json` `classifier_last_beat` reads 2026-12-18 13:51 IST, 43.2 h
+before this run. The classifier cron (01M733RFR3D71C2E0T2TQ9PW0R, hourly :40) has landed nothing in
+that window; the 06:10 watchdog entry above recorded the same cron at 40 h.
+
+What is missing, exactly: this watchdog has no `cron` tool, so a paused or zombie cron cannot be moved
+by automation. The calls that would answer it are `cron(action="list")`, then
+`cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")` to see whether its runs are failing or its
+`next_fire_at` is stale, then `cron(action="pause", cron_id=...)` followed by
+`cron(action="resume", cron_id=...)` if it is stale, or `delete` then `create` if the newest run is a
+zombie. None of those exist in this tool list, so no cron was listed, paused, resumed, deleted or
+recreated this run, and no id in HEALTH-BRIEF's table changed. **This is a missing tool, not a decision
+waiting on a person.**
+
+## 2026-12-20 09:03 IST (watchdog) — the classify stall decided on the evidence, not left waiting
+
+The stall is older than 24 h (43.2 h since the classifier's last beat), so STEP 5 applies and the
+decision is mine to make. It is not one of the three STEP 5 shapes, and I am not dressing it as one:
+
+* The class is not shown unwinnable. 146 classes are OPEN and the fixer is landing attempts on them, so
+  `classpick.py --exhaust` has no evidence behind it and was not run.
+* The approach is not shown wrong. Nothing measured this run contradicts a settled decision.
+* The instrument is not lying. health.py, round.py and status.py agree with the files; the class table
+  is genuinely older than the results. The cron that writes it is not firing.
+
+**Decision: the classify stall does not stop the pipeline, and I did not substitute for it.** `round.py
+--phase` prints `fix`, not `classify`, and `round.py --status` prints round 1 of 3 with 146 open
+classes — so the fixer has a full work list and is working it off the class table that already exists.
+A watchdog may not classify, so re-deriving the table here would be the one thing this role is not
+allowed to do. What would overturn this decision: the fixer closing the open classes down while
+`classify` still reads stopped, because at that point there is no work list and the stale table becomes
+the thing blocking the pipeline. That is the trigger to escalate this from a logged stall to the
+pipeline's stop.
+
+## 2026-12-20 09:03 IST (watchdog) — the slot is live, and the baseline cron is silent but covered
+
+STEP 4 D was not run. `status.py` reads the fixer `WORKING` on a beacon 8 min old with a claim 8 min
+old, `ROUND.json` `fixer_last_beat` is 0.5 h ago, and health.py reads fix as moving — the claim is not
+dead and `round.py --release-fixer --force` would close a live run's record. STEP 4 C was not run
+either: `round.py --reopen` refuses with "the phase is fix, not done - there is nothing to reopen".
+
+One more silent cron, recorded because health.py cannot see it: `ROUND.json` `baseline_last_beat` reads
+2026-12-15 21:25 IST, 107.6 h ago. Its stage is not stopped — matrix reads done 244 of 244 at 3.3 h,
+because the gverify cron fills that table too — so this is a dead schedule whose work is covered, not a
+stopped stage. No action taken; the same missing `cron` tool would be the one to move it.
+
+## 2026-12-20 09:03 IST (watchdog) — the trend row is flat on all four columns, attempt count beside it
+
+progress.py appended nothing (today already has a row) and printed the change against 2026-12-19:
+docx open 161 -> 161, txt failing 11 -> 11, google 244 -> 244, google clean 13 -> 13. Flat on every
+column, and unchanged from the 06:10 watchdog entry above, which read the same four numbers.
+
+Beside it: health.py reads 1 attempt(s) in 3 h and status.py reads this run at 1 attempt(s), 0 kept,
+0 partial, 1.5 attempts/hour. So the fixer is attempting and nothing it attempts is landing as a closed
+document — that is the flat-row signal the brief describes, not a dead pipeline. What would overturn it:
+an attempt that lands on a named .txt check and moves txt failing off 11.
