@@ -33165,3 +33165,4 @@
 {"t": 1797749959.79594, "ist": "12:29:19", "ev": "beat", "d": "relay: 181 Google verdicts carried and pushed; taking pending row 1"}
 {"t": 1797749962.0281918, "ist": "12:29:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749989.8763793, "ist": "12:29:49", "ev": "beat", "d": "relay: establishing regress baseline before touching the engine"}
+{"t": 1797750047.7364829, "ist": "12:30:47", "ev": "beat", "d": "relay: measuring the 6 documents with no tree-engine Google verdict"}
