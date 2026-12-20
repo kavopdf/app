@@ -119,3 +119,33 @@ full-corpus byte diff cheap (`corpus-convert.py` already reports which documents
 `/scratch/work/mA` (HEAD build), `/scratch/work/mC` (pinned gate), `/scratch/work/post/pp.docx`
 (mC after `postpass.py`), `/scratch/work/mC-google.json` (the Drive verdict), and the traces under
 `/scratch/work/trace.txt`. The numbers in §1-§4 are copied from those runs.
+
+---
+
+## 7. Row 2, diagnosed and NOT attempted: `regression:06_rect_paid_stamp_red_transparent`
+
+Taken after row 1's budget was spent, and left as a diagnosis because the change it needs is not one
+that can be measured and regression-checked in the time this run had left. The numbers are measured.
+
+Raw build + `postpass.py` (`carriers=0 baselines=0 fit=0tw`) + LibreOffice render, scored with
+`verify_google.py`: **39/42**, failing `18_displacement`, `35_rotation`, `59_shape_anchor`. The stored
+verdict on the corpus build is 37/42 and adds `04_chars_missing` and `13_text_colours`.
+
+`35_rotation` is a one-line defect with a named cause:
+
+    35_rotation: 0 of 1 rotated run(s) kept their angle in the .docx (need 1, |d angle| <= 2.0 deg).
+    Lost: -8.0 deg 'PAID'
+
+The `PAID` run is written inside a `wps:wsp` text box whose `wps:spPr/a:xfrm` carries **`a:off` and
+`a:ext` and no `rot` attribute at all**; the -8 degrees is expressed instead as a `a:custGeom`
+parallelogram. So the outline tilts and the text does not. `anchorShape(...)` in
+`DocxWriter.java:8591` does write `rot` from its `rotDeg` argument, so the caller passed `0` — the
+non-stamp branch at `:5831` ("the line is placed on its own origin with no rotation"). The repair is
+to route this line through `stampBox()`'s one rotated text box, which is the construct the engine
+already uses for `01_stamp_rotated_15deg_upright` and which Google renders tilted and in place.
+
+Why it was not done here: it is a placement change on the stamp path, which every stamp document in
+the corpus shares, and a change to it must carry a full-corpus `regress.py --check` plus a Google
+page-count leg before it can land. Two attempts on this row are already spent
+(`-Dp2w.autoEm=1.10` refuted, collapsed line box refuted); this diagnosis is attempt 3's starting
+point, not its result.

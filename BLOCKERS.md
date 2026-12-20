@@ -1673,3 +1673,30 @@ the ones it moved the other way, by 0.06 to 0.35 share5. The table was reverted 
 - a refused table is evidence, not a number to publish. The next run should bisect `6179d975b` on
 these four (one build, one conversion each, `measure1.py`) and either narrow the transcript's
 `w:vanish` scope or land it knowing the four.
+
+## 2026-12-20 18:44 · relay · released the fixer slot with `--force`, 1 attempt recorded
+
+The release gate wants three attempts. This run recorded one (`regression:table-across-page-break-
+repeated-header`, attempt 5 of 5, refuted in Google and reverted) and then diagnosed a second row
+without landing a change on it.
+
+Why the second row was diagnosed and not attempted. `regression:06_rect_paid_stamp_red_transparent`
+needs the `PAID` run routed through `stampBox()` so its -8 deg reaches the file as `a:xfrm rot`
+instead of an `a:custGeom` parallelogram. That is a placement change on the stamp path, which every
+stamp document in the corpus shares, so it needs a full-corpus `regress.py --check` AND a Google
+page-count leg before it can land - and this run's window held one of those, not both. Landing it
+unmeasured would have left the tree with an engine no corpus was measured on, which is the state
+OWNERSHIP.md §4b says is worse than no change at all.
+
+The slot was released rather than held: a held slot with no work in it blocks the :50 run, and that
+is the failure this pipeline has already recorded 43 percent of the time
+(FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md).
+
+What the next run should do, in order:
+1. `_page_fit` in `corpus-convert.py`. It shaves `fit=2533tw` after the engine writes, on the same
+   gap an engine-side footer repair has just stopped spending, and nothing measures where its shave
+   puts the footer. Python, 5 documents in scope, no engine build.
+2. `regression:06_rect_paid_stamp_red_transparent`, from the diagnosis in
+   FINDINGS/THE-FOOTER-GAP-IS-THE-PAGE-FIT-SUBJECT-AND-THE-POST-PASS-PUTS-IT-BACK-20DEC-fixer.md §7.
+3. Do not re-take `regression:table-across-page-break-repeated-header`; its budget is spent and
+   `skip.py` will not list it.

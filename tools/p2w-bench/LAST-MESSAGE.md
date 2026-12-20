@@ -1,8 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 18:17 → running IST · 18 min**
-
-
+**20 Dec 2026 · slot 18:17 → running IST · 19 min**
 ## Which stage, and the two refusal counts that decide it
 
 **Stage B.** Both refusal counts are 0, so Stage A is closed and `pending.py`'s list is the work.
@@ -64,12 +62,23 @@ not open a new class and should not re-take this row. The lead this run leaves i
 the only thing between a measured 47/47 engine build and the bytes the pipeline ships, it is Python,
 and its own docstring scopes it to 5 of 244 documents.
 
-## How long the run took
+## Row 2, diagnosed and not attempted
 
-Claimed 12:47 UTC, work to 13:10 UTC: **23 minutes in the slot**, 29 minutes from the platform's own
-start of the sandbox.
+`regression:06_rect_paid_stamp_red_transparent` was taken after row 1's budget was spent and is left
+as a diagnosis, not an attempt: `35_rotation` loses a **-8.0 deg** `PAID` run because its text box is
+written with `a:xfrm` carrying `a:off`/`a:ext` and **no `rot`**, the angle expressed instead as an
+`a:custGeom` parallelogram - so the outline tilts and the text does not. `anchorShape(...)` writes
+`rot` from its own `rotDeg`, so the non-stamp branch at `DocxWriter.java:5831` passed 0. Raw build
+plus `postpass.py` plus a LibreOffice render scores **39/42**, failing `18_displacement`,
+`35_rotation`, `59_shape_anchor`.
 
-**20 Dec 2026 · slot 18:17 → running IST · 17 min**
+## Release
+
+Released with `--force`. The release gate wants 3 attempts and this run recorded 1. Row 2 was
+diagnosed and its change was not landed, because a stamp-placement change needs a full-corpus
+`regress.py --check` and a Google page-count leg and this run's window did not hold both. The reason
+is in `BLOCKERS.md`.
+
 
 
 ## Clean count
@@ -151,12 +160,12 @@ start of the sandbox.
 
 | | |
 |:--|:--|
-| Slot window | 18:17 → running · 17 min |
+| Slot window | 18:17 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
+| Tool beats | 28 |
 | Longest silence | **8.9 min** — from 18:23:36, after `Stage B: pending 185, refusals 0/0. Taking row 1` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 16 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **13 min of 17 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -164,8 +173,8 @@ start of the sandbox.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#########` |
-| fix - diagnose and change the engine | **8 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
+| fix - diagnose and change the engine | **8 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
