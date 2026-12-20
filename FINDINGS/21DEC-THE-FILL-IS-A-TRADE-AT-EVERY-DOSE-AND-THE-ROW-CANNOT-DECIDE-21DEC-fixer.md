@@ -101,3 +101,29 @@ No document became clean, no share5 fell corpus-wide, and the engine is unchange
 produced is the measurement that stops the next four runs rebuilding the same dose: the fill family
 is closed at every threshold, the separation is proved impossible on the row, and the direction that
 is left is named.
+
+---
+
+## Lead left on row 2 (`regression:14_stamp_chars_positioned_td`, 0 attempts) - NOT an attempt
+
+Read this before starting row 2, so the first attempt does not spend itself on the wrong question.
+
+Measured at HEAD: share5 **6.84** (`p2w.measure_doc`, matches RANKING.csv), 36/42 in Google,
+failing `04_chars_missing, 13_text_colours, 18_displacement, 45_char_accuracy, 59_shape_anchor,
+60_text_column_right_edge`. The visual diff is one thing: the diagonal stamp.
+
+* Source (`fitz`, page 1): `SUNRISE FASTENERS` at `dir=(0.99255, 0.12187)`, i.e. **7.00 deg
+  clockwise**, bbox origin `(259.3, 406.7)`; `QUALITY ASSURED` the same angle at `(267.6, 444.3)`.
+* Our `.docx` already emits it as a rotated textbox and the **angle is right**:
+  `<a:xfrm rot="420000">` (= 7.000 deg), anchored at `posOffset x=3300792 y=5396924` EMU =
+  `(259.9, 425.0) pt` against the source bbox top of 406.7 pt.
+* **LibreOffice renders that textbox unrotated** - the LO render shows the stamp flat and about
+  18 pt low, which is exactly the `18_displacement` / `59_shape_anchor` signature on the LO side.
+
+So the first question on row 2 is not "does the writer rotate the stamp" (it does, correctly) but
+"which renderer honours `a:xfrm rot` on a `wps:wsp` textbox with `behindDoc=1` and `wrap=none`".
+Test `01_stamp_rotated_15deg_upright` in the same harness before touching the writer: if LO renders
+that one rotated, the difference is in this shape's other attributes (`behindDoc`, `wrap`, the
+`w:txbxContent` line box) and not in `rot`. Do not change the angle, and do not fall back to
+positioned characters - the source's per-character positions are already resolved to one line at
+7.00 deg, which is the better construct.
