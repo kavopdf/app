@@ -5490,7 +5490,7 @@
   "state": "open"
  },
  "regression:table-across-page-break-repeated-header": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -5514,10 +5514,17 @@
     "at": "2026-12-20 16:39",
     "outcome": "reverted",
     "reason": "ATTEMPT 3 - THE ROW-SLACK GUARD MAKES THE PAGE OVERFLOW UNREACHABLE, AND THE ARM STILL CLEARS 59. Attempt 2's objection was reach, not effect: the repair rewrites 193 documents and a row with no slack"
+   },
+   {
+    "at": "2026-12-20 18:02",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 - THE SPACER-SPEND 1.00 ARM, APPLIED AND MEASURED ON THE WHOLE CORPUS IN GOOGLE. Change: SPACER_SPEND_FRAC 0.70 -> 1.00 with a new SPACER_SPEND_FRAC_PAGE_TOP 0.70 for a spacer that starts a page (the PATCHES/SPACER-SPEND-FRAC-1.00-20DEC-unlanded.patch, re-applied by hand because HEAD had moved). Built engine 9074a65b27118d7f; 131 of 244 .docx moved; corpus converted; LibreOffice scored 243/243 (share5 82 clean before and after, 238 identical, 1 better, 4 worse by <=0.35, regress.py --check PASS); Google measured for all 131 changed documents through release fixer-20dec-spacer100, 0 refused, 0 not measured. RESULT: 3 better, 7 worse, net -4 Google checks, 0 documents newly clean. Four of the seven losses are one check - 25_invisible_text - because the whole-gap form forces w:line to a 1-twip hairline and a collapsed line box reads as invisible text in Google. The premise (w:line exact is charged 1.69x, not 21.6%) is confirmed; the remedy is wrong. REVERTED: engine and store restored to HEAD, regress.py --check PASS. Evidence: FINDINGS/THE-SPACER-SPEND-100-ARM-IS-REFUTED-ON-GOOGLE-20DEC-fixer.md and its per-document CSV. Do not rebuild this arm and do not tune the fraction - the failure is the hairline, not the dose.",
+    "moved": 7,
+    "completed": null
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-20T11:09Z",
+  "last_attempt": "2026-12-20T12:32Z",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "proxy",

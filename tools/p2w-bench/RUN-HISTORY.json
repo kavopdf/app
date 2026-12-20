@@ -1081,8 +1081,8 @@
   "obstacles_cleared": 0,
   "started": "16:03",
   "started_ts": 1797762802.1974277,
+  "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
   "duration_min": 35.7
  }
 ]
