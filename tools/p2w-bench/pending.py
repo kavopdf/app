@@ -560,6 +560,52 @@ def _regressions():
     return out
 
 
+def _verdict_current(name, rec):
+    """Is this stored Google record true of the bytes this build emits?
+
+    ONE CURRENCY RULE, AND IT LIVES IN THE TOOL THAT OWNS IT.
+
+    pending.py used to answer this question three times, three ways, in one file:
+
+      * the `open` catch-all compared the record's `engine` STRING with the tree's engine hash;
+      * the summary under the header compared it again, the same way;
+      * the regression rows did not ask at all, so a verdict from any engine counted.
+
+    A string compare is only one of the two ways a verdict can be true of the bytes this build
+    emits. gverify.py's `_record_current` is the other, and the sharper one: a record whose
+    `docxml` is the hash this build emits describes the SAME .docx, so its verdict is true of the
+    tree whatever engine compiled it.
+
+    MEASURED 20 Dec 2026 on the tree engine 52aee07e3fb0f26f: the committed store holds 244
+    records, 236 stamped a252139c6eb989ca and 8 stamped the tree's engine. `gverify.py --report`
+    read that store as "google 243 of 243" current, because 235 of the 236 carry a `docxml` this
+    build emits. `pending.py` read the SAME store as 137 rows "with no verdict" and 0 closeable,
+    because a string compare can see only the 8. Two tools, one store, opposite answers - the same
+    defect gverify.py's own `_record_current` comment already records ("pending.py read the same
+    store as 'Google on this engine 39/42' for row 1").
+
+    The cost is not cosmetic: a list that cannot see 235 verdicts cannot tell a clean document from
+    an unmeasured one, so it cannot say which rows are real work, and the gate it holds shut can
+    never open. This loosens nothing - it reads MORE evidence, and a row leaves the list only when
+    the verdict says the document is clean.
+    """
+    if not isinstance(rec, dict) or not rec:
+        return False
+    try:
+        import gverify as _gv
+        return bool(_gv._record_current(name, rec))
+    except Exception:
+        # The bytes cannot be hashed on this pod and the engine string is the only evidence there
+        # is - exactly the fallback gverify._record_current itself takes.
+        try:
+            import regress as _rg2
+            _fp = _rg2.engine_fingerprint("docx")
+        except Exception:
+            _fp = ""
+        e = str(rec.get("engine") or "")
+        return bool(_fp and e and (e == _fp or _fp.startswith(e) or e.startswith(_fp)))
+
+
 def _google_store():
     """Every gverify verdict in the committed store, keyed by document name.
 
@@ -967,7 +1013,7 @@ def collect():
         _g = _gvr.get(_rg["doc"]) or {}
         _failed = _g.get("failed")
         _passed, _total = _g.get("passed"), _g.get("total")
-        if isinstance(_failed, list) and _g:
+        if isinstance(_failed, list) and _g and _verdict_current(_rg["doc"], _g):
             # WHY THE THRESHOLD IS 42 AND NOT 47. A verdict's `total` is the number of checks the
             # document was OFFERED, and the sets in the store are 41 / 42 / 44 / 47: the table
             # checks 62-66 are not offered on a document with no page grid under a table, and the
@@ -1170,7 +1216,7 @@ def collect():
         if _d in _exempt_docx:
             continue
         _gvv = _gstore.get(_d) or {}
-        if _gvv and _google_saw(_gvv.get("engine")):
+        if _gvv and _verdict_current(_d, _gvv):
             _fails = _gvv.get("failed") or []
             if not _fails:
                 continue          # Google passes every check it offers: genuinely clean
@@ -1788,9 +1834,12 @@ def main(argv):
         if not _v:
             _it["closeable"] = None
             _noverdict += 1
-        elif _tree_engine and _v.get("engine") and _v.get("engine") != _tree_engine:
-            # measured on an engine this tree no longer has - no verdict here, and if it was a
-            # refusal that refusal is history, not a current block.
+        elif not _verdict_current(_it.get("who") or "", _v):
+            # Measured on bytes this build does not emit - no verdict here, and if it was a
+            # refusal that refusal is history, not a current block. THE TEST IS THE BYTES, NOT THE
+            # ENGINE STRING: a record whose `docxml` is the hash this build emits describes the
+            # same .docx, and gverify --report already counts it as current. A string compare here
+            # printed "137 with no verdict" about a store gverify read as "243 of 243 current".
             if _v.get("status") == "page_count_refused":
                 _stale_refusals += 1
             _it["closeable"] = None
