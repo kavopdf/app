@@ -4,14 +4,27 @@
   "classifier_last_beat": 1797582067.5254877,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "07:23",
+        "claim": 1797726327.050007,
+        "result": "Read ATTEMPTS.json, RANKING.csv, RANKING-BASELINE.csv and ~30 FINDINGS for the top 25 pending rows. Found: rows 1-14 and 24-25 are regression rows whose share5 is a LibreOffice proxy, not Google; a 20 Dec provenance analysis sorts 86 regression rows into 10 real damage / 46 instrument (closable only by re-measuring) / 30 undecidable; 18_displacement is a skipped class that blocks row 11 outright. Concluded the highest-leverage item was the instrument, not a fixer arm.",
+        "role": "Explore",
+        "title": "Pending top-25 digest"
+      },
+      {
+        "at": "07:23",
+        "claim": 1797726327.050007,
+        "result": "Read score-slice.py and p2w.py end to end, rebuilt the corpus, ran real slices, and located the starvation in prerender()/_never_ran(): a launch is judged by SOFFICE_MIN_LAUNCH_S=10s while it is handed as little as 12s, so a document needing 24s is charged as a document failure and two charges retire it. Also proved _instrument_key() hashes p2w.py's own bytes, which is why the 07 Dec CHUNK 12->3 workaround discarded its pass. I verified its timing claim independently (24.6s / 24.8s) before changing anything.",
+        "role": "general-purpose",
+        "title": "score-slice starvation diagnosis"
+      }
+    ],
     "agents_for_claim": 1797726327.050007
   },
-  "fixer_doing": "score-slice: scoring, 129 s in",
-  "fixer_doing_since": 1797731371.3832755,
   "fixer_engine_at_claim": "f8e22bf28",
   "fixer_last_beat": 1797731371.383276,
-  "fixer_started": 1797726327.050007,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
