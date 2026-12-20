@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 21:53 → running IST · 43 min**
+**20 Dec 2026 · slot 21:53 → running IST · 46 min**
 
 
 ## Clean count
@@ -81,6 +81,45 @@
 
 ### The run before this one said
 
+> # Why nothing moved: no document became clean this run
+>
+> **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 191 at the claim). No engine
+> attempt was made, and the reason is a measurement, not a preference.
+>
+> 1. **The tree was unbuilt and unmeasured when this run claimed it.** `gverify.py --report` read
+> "google 194 of 194, libreoffice 242 of 244" measured against engine `a252139c6eb989ca` while the
+> tree hashed `52aee07e3fb0f26f`, and 65 of 244 verdicts carried a `word/document.xml` hash whose
+> `.docx` was not on the pod at all. OWNERSHIP 4b is explicit: on an unmeasured tree, re-measuring
+> the corpus is the only work, and a run that lands a change on it makes the numbers wronger.
+> So the slot went there: `pod-prep.sh` (244/244 converted), `score-slice.py` to DONE (243/243),
+> `rank.py`, `corpus-changed.py --record`. Both halves now read 244 of 244 on the tree engine.
+>
+> 2. **The commit gate refused the first honest result, and the refusal was a real pipeline defect,
+> not noise.** `regress.py --check` printed REFUSED on four documents that this run had not touched
+> (`scan-form-shadow-06` 0.84 -> 0.90, `scan-tilted-08` 0.17 -> 0.23, `scan-form-clean-05` 1.06 ->
+> 1.39, `hand-note-ruled-01` 13.88 -> 14.23). Re-measuring two of them twice with `measure1.py`
+> returned the same numbers both times, so the movement is between two pods' LibreOffice runs, not
+> within one. The gate already knows how to say that - it excuses a document whose `.docx` content
+> this build did not change - but only when `corpus-changed.py --record` has been run, which is the
+> step OWNERSHIP 4b names and no cron prompt performs. Recorded: 1 of 244 moved, the gate then
+> printed the four as UNCHANGED-BYTES and PASSed. Nothing was silenced; every excused row is printed
+> with both numbers.
+>
+> 3. **Row 1 was left with one attempt and this run did not spend it blind.** `regression:06_rect_
+> paid_stamp_red_transparent` stands at 4 of 5. Its last attempt is the only budget it has, the
+> general form of its fix (shrink the over-charged `w:before` chain) touches every table that
+> follows prose, and the two arms already measured on that shape this week were 4 worse/7 better and
+> 3 better/7 worse. Under the 19 Dec hard rule no trade lands, so a fifth build without a mechanism
+> that is right on 243 other documents is a wasted attempt, not progress. The mechanism to
+> instrument is written down in `FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-
+> STEPS-20DEC-fixer.md`: read `-Dp2w.debugFlow`'s five boxes above this table and compare them with
+> the five measured ones, instead of fitting a ratio to five points.
+>
+> **What did move is the truth of every number in this repo**: 185 pending rows instead of 191, 160 of
+> them patch-closeable instead of 128, Google clean 21 of 244 and LibreOffice clean 70 of 244 both on
+> the engine in the tree, and a commit (`ae5659db0`) that says so.
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 191 at the claim). No engine
@@ -304,6 +343,8 @@
 > Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 29% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -326,12 +367,12 @@ Accounts share 53% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 21:53 → running · 43 min |
+| Slot window | 21:53 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
+| Tool beats | 4 |
 | Longest silence | **42.0 min** — from 21:54:21, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **42 min of 42 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **45 min of 46 = 99%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -341,9 +382,10 @@ Accounts share 53% of their significant words - **the same blocker, named twice*
 |:--|--:|:--|
 | other - not attributed to a tool | **1 min** | `######################` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `heartbeat from a run that does not hold fixer: gverify: measuring the last 1 of 244 documents through Google`
+- `findings landed: debt grew to 170, per-line pitch is the face typo box`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
