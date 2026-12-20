@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797787879.4989028
   },
-  "fixer_doing": "row1 reverted+recorded; attempt: contain the resync/height cascade for floorSolve",
-  "fixer_doing_since": 1797791293.2595444,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797791293.2595448,
-  "fixer_started": 1797787879.4989028,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
