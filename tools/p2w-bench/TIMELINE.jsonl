@@ -32935,3 +32935,4 @@
 {"t": 1797740696.9186547, "ist": "09:54:56", "ev": "beat", "d": "score-slice: slice 1 starting, 3 to go"}
 {"t": 1797740710.403321, "ist": "09:55:10", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
 {"t": 1797740754.0369868, "ist": "09:55:54", "ev": "beat", "d": "score-slice: scoring, 54 s in"}
+{"t": 1797740895.316674, "ist": "09:58:15", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
