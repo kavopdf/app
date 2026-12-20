@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-form-shadow-06.pdf",
-  "render": "/scratch/tmp/lo-one-la8vdro6/scan-form-shadow-06.pdf",
+  "render": "/scratch/tmp/lo-one-0q2z57on/scan-form-shadow-06.pdf",
   "passed": 41,
   "total": 41,
   "failed": [],
@@ -249,5 +249,5 @@
   },
   "document": "scan-form-shadow-06",
   "source_file": "/scratch/work/p2w/corpus/scan-form-shadow-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-la8vdro6/scan-form-shadow-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-0q2z57on/scan-form-shadow-06.pdf"
 }
