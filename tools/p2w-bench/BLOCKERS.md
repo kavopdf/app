@@ -7633,3 +7633,56 @@ confirms the release was right and the pair works. A fixer claim on the next pas
 a beat of its own would mean this threshold is too tight and the 39 minutes here was live work. The
 two flat outcome columns moving without an attempt being recorded would mean the counters and the
 attempt log disagree, which is an instrument fault, not a stall.
+
+## 2026-12-20 21:09 IST (watchdog) - nothing stopped, the 15:12 release is confirmed right, and the two outcome counters are still flat
+
+**No stage is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google
+`unreadable` 9 of 244 at 4.7 h, matrix `done` 244 of 244 (234 on the engine in the tree) at 1.9 h,
+classify `waiting` at 6.3 h, fix `moving` 2 attempt(s) in 3 h at 1.0 h, txt `moving` 233 clean and 11
+failing at 3.0 h. Corpus 244. `round.py --phase` prints `fix`, round 1 of 3, so STEP 4 C does not apply -
+there is nothing to reopen.
+
+**The 15:12 release was right, and the evidence that was asked for has arrived.** That entry said what
+would overturn it: "the :10 relay claiming the freed slot and recording an attempt". `ATTEMPTS.json`
+records attempts at 16:39, 16:41, 18:02, 18:33 and a 20:10 lead after the release - five pieces of work in
+the five hours since, where the three hours before it produced none. The pair of fixer crons did its job
+and neither was deleted.
+
+**The slot is held by a live run, not a dead one, and it was left alone.** `status.py` reads verdict
+SILENT - "no beacon for 11 min" - with the claim 11 min old, the run started 19:59 and 1 attempt
+recorded. The 12 Dec threshold this file derives from 131 claims is 35 minutes, and 11 is inside it. The
+03 Dec entry above is the reason this pass did not touch it: a beat only lands in a clone when the run
+commits, so an 11-minute silence is a run inside one step, not a wedge. `round.py --release-fixer --force`
+was not run.
+
+**The trend row is flat on both outcome counters, and the attempt count is beside it.** Against 19 Dec:
+docx open 161 -> 161 no change, txt failing 11 -> 11 no change, google 244 -> 244 no change, google clean
+13 -> 21, up 8. The 8 clean Google documents are the 08:21Z engine commit and they landed in GOOGLE only.
+Beside the two flat columns, this pass's fixer count is 2 attempt(s) in 3 h, 1 attempt this run, 0 kept,
+0 partial, 0.9 attempts/hour - `status.py` itself flags under 1.5 an hour as a run not making attempts.
+So the .txt counter has now read 11 on every row since 10 Dec and the .docx counter has read 157 or 161
+since 11 Dec, which is the flat-row signal the brief describes.
+
+**STEP 5, decided on this pass's evidence, and not handed to a person.** The stall is older than 24 h on
+both counters. It is not the class being unwinnable and it is not the instrument lying: the 18:02 attempt
+moved 7 documents on the spacer-spend arm before it was reverted, so the counters respond to engine work,
+and `classpick.py` refuses with "PENDING FIRST: 44 item(s) you can close" rather than naming an exhausted
+class - the fixer is not short of work, it is short of an arm that survives a Google measurement. That is
+a fixer problem, and the fixer is the one cron allowed in the engine. **I did not park a class with
+`classpick.py --exhaust` and I did not substitute for the fixer.** What would overturn this: `pending.py`
+printing no closeable row while txt failing stays 11; or the next two passes recording no attempt at all,
+which would make it coordination again rather than engine work; or an arm kept on .docx that does not move
+the .txt counter at all, which would make the .txt instrument the fault.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation in its tool list
+- `tool_call(name="cron")` returns TOOL_NOT_FOUND, "'cron' is not available" - so no cron state was read,
+nothing was paused, resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is
+untouched and no cron was left paused. The calls it would have made, in the brief's order:
+cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons - 01M7Y5WNJ9E0N78KRHX2TRJGQ6
+at :50 and its relay 01M7Y6DSBB2KBYAREFVMHYAB4D at :10 - with the ids read from HEALTH-BRIEF's table and
+never from memory; then cron(action="pause") followed by cron(action="resume") once per stalled stage for
+a stale next_fire_at; and cron(action="delete") then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>) only for a zombie run whose newest run is running with ended_at null and a free slot.
+Consequence: whether the :50 fixer and the :10 relay are enabled and firing is unverified by this pass.
+The evidence of a live fixer here is the claim, the beacon and the attempt log, which is repository
+evidence and not platform evidence - and it is why a paused cron would still look healthy to this tool.
