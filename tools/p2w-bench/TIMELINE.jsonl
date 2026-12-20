@@ -33155,3 +33155,9 @@
 {"t": 1797749335.6226952, "ist": "12:18:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749339.875073, "ist": "12:18:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797749691.6096976, "ist": "12:24:51", "ev": "beat", "d": "relay: corpus built 244 docx, carrying verdicts forward with grestamp"}
+{"t": 1797749725.9807632, "ist": "12:25:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749730.5852072, "ist": "12:25:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749734.639612, "ist": "12:25:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749739.0504289, "ist": "12:25:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749743.0762436, "ist": "12:25:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797749808.8719368, "ist": "12:26:48", "ev": "beat", "d": "relay: proving bytes between engine 76ea28c (f8e22bf28) and the tree so 172 Google verdicts can be carried, not re-rendered"}
