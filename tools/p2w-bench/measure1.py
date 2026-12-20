@@ -65,6 +65,41 @@ def convert(pdf, outdir):
     if not os.path.exists(dx):
         print("CONVERT FAILED rc=%s %s %s" % (r.returncode, r.stdout[-300:], r.stderr[-300:]))
         return None
+    # THE THREE POST-PASSES, OR THIS TOOL CONVERTS A DOCUMENT THE PIPELINE NEVER MAKES.
+    #
+    # corpus-convert.py runs these three immediately after ConvertAll returns, at :485-487
+    # (convert_one) and again at :989-991 (convert_shard), and _page_fit's own comment at :518
+    # says "CALLED FROM EVERY CONVERSION PATH". This tool is a conversion path and called none of
+    # them, so it measured a document the pipeline does not produce.
+    #
+    # MEASURED 21 DEC on 322_mutual_fund_factsheet, one engine:
+    #   raw ConvertAll output      word/document.xml 65580dffb2d741e2...   share5  0.00
+    #   + _merge_carriers (6)      -> 48c802cb3e627779...
+    #   + _merge_baselines (1)     -> 9cff75fae04cc348...
+    #   + _page_fit (0)            -> 9cff75fae04cc348...
+    #   the pipeline's cache       word/document.xml 9cff75fae04cc348...   share5  7.04
+    # Two post-passes turn this tool's document into the pipeline's byte for byte, and 0.00 into
+    # 7.04. Surveyed across the corpus: 42 of the 228 documents that have a cached pipeline .docx
+    # (18.4%) differ, and 186 are byte-identical either way.
+    #
+    # This matters because measure1.py is what the pipeline bisects the engine with - its header
+    # says so. A bisect conclusion drawn on any of those 42 documents was drawn on the wrong
+    # document. The import is by path because corpus-convert.py has a hyphen in its name and its
+    # main() is guarded, so importing it runs no conversion.
+    try:
+        _spec = importlib.util.spec_from_file_location(
+            "corpus_convert", os.path.join(HERE, "corpus-convert.py"))
+        _cc = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_cc)
+        _cc._merge_carriers(dx)
+        _cc._merge_baselines(dx)
+        _cc._page_fit(dx)
+    except Exception as e:
+        # A SILENT CATCH HERE WOULD HIDE THE VERY BUG THIS FIXES - say so and fail loudly, because
+        # a document without its post-passes is a different document and the score is not this
+        # engine's.
+        print("POST-PASS FAILED %s: %s" % (type(e).__name__, e))
+        return None
     return dx
 
 

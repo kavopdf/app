@@ -59,25 +59,48 @@ stands, score it against its source, print the number, and stop". Every bisect c
 with it on a document whose conversion is sensitive is suspect, including the byte-manifest argument
 in `FINDINGS/20DEC-ROW2-80_gstin_pan_cin_ifsc_table-...-agent.md`.
 
-**Why the two paths differ is not established by this run, and I will not guess.** The candidates,
-each a one-command check for the next run:
+**The cause is established, and it is fixed in this run.** `measure1.py` did not run the pipeline's
+three DOCX post-passes. `corpus-convert.py` calls them immediately after `ConvertAll` returns, at
+`:485-487` (`convert_one`) and again at `:989-991` (`convert_shard`):
 
-1. `measure1.py` symlinks only the PDF (and its `.ocr.json` sidecar) into its own input directory.
-   `corpus-convert.py` may present a different directory, and if any engine path keys off the input
-   directory name or its contents the output can differ. This is the same class of bug
-   `measure1.py`'s own header records for the sidecar - it already found one instance of "this tool
-   did not give the engine the same input the pipeline gives it".
-2. `ConvertAll` may be non-deterministic per invocation (a timestamp, a generated id, or an
-   iteration order inside `word/document.xml`).
-3. `measure1.py` passes no layout flags unless `P2W_JAVA_OPTS` is set; `corpus-convert.py` passes
-   the flags the cache is keyed on. `ENGINE-FLAGS.md` and `regress.py:132-157` both record that a
-   flag is invisible to a sources-only fingerprint, so a flag difference would look exactly like
-   this.
+```
+_merge_carriers(_docx)
+_merge_baselines(_docx)
+_page_fit(_docx)
+```
 
-**The decisive test** is to convert the same PDF twice through `corpus-convert.py`'s own path and
-diff the two `word/document.xml`; if they differ, it is (2) and the engine is non-deterministic. If
-they agree, run `measure1.py` twice and diff against them, which separates (1) from (3). That is
-cheap and it is the first thing the next run should do.
+and `_page_fit`'s own comment at `corpus-convert.py:518` says **"CALLED FROM EVERY CONVERSION
+PATH"**. `measure1.py`'s `convert()` is a conversion path and called none of them.
+
+The byte proof, on `322_mutual_fund_factsheet`, one engine, applying the pipeline's own functions to
+measure1's raw output:
+
+| step | `word/document.xml` | share5 |
+|---|---|---|
+| raw `ConvertAll` output | `65580dffb2d741e2` | **0.00** |
+| `+ _merge_carriers` (6 carriers folded) | `48c802cb3e627779` | - |
+| `+ _merge_baselines` (1) | `9cff75fae04cc348` | - |
+| `+ _page_fit` (0) | `9cff75fae04cc348` | **7.04** |
+| the pipeline's cache | `9cff75fae04cc348` | **7.04** |
+
+**Two post-passes turn this tool's document into the pipeline's, byte for byte, and 0.00 into 7.04.**
+
+Corpus survey: **42 of the 228** documents that have a cached pipeline `.docx` (18.4%) differ without
+the post-passes; **186 are byte-identical either way**. On the 19 of the 42 re-scored, the score
+moved visibly on only some - `322_mutual_fund_factsheet` loses 7.04, while others (e.g.
+`041122-Account_Opening_Form` 99.02, `05_round_company_seal_curved_text` 0.78) score identically.
+So the defect corrupts 42 documents' bytes and depresses the score on a subset of them; on any of
+the 42 it makes `measure1.py` a bisect instrument measuring a document the engine does not emit.
+
+**Ruled out, by measurement:** non-determinism (two `measure1.py` runs on one document give the same
+hash `65580dff`); shard-dependence (a one-PDF dir and a 3-PDF shard through `ConvertAll` both give
+`65580dff`); and layout flags (both `P2W_PROPS` and `P2W_JAVA_OPTS` are unset).
+
+**The fix, landed in this run**, is in `measure1.py`'s `convert()`: import `corpus-convert.py` by
+path and call the three post-passes on the converted file, failing loudly rather than silently if
+they raise - a silent catch here would hide the very bug being fixed. Verified after the fix:
+`measure1.py 322_mutual_fund_factsheet` now emits `9cff75fae04cc348` and scores **7.04**, the
+pipeline's own number, instead of `65580dff` and 0.00.
 
 ## 3. What this run's attempt-4 numbers are worth
 
