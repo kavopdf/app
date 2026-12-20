@@ -33917,3 +33917,7 @@
 {"t": 1797802928.4219043, "ist": "03:12:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797802933.1291108, "ist": "03:12:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797802940.6390436, "ist": "03:12:20", "ev": "beat", "d": "probe: autoEm=1.12 + autoScope=single, the scope that excludes the last breaker"}
+{"t": 1797803252.2579377, "ist": "03:17:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797803257.8393817, "ist": "03:17:37", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797803265.5263777, "ist": "03:17:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797803271.0081778, "ist": "03:17:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

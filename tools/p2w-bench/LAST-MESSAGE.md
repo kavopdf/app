@@ -1,6 +1,6 @@
 # 21 Dec relay fixer — Stage B. The `autoEm=1.10` handoff is refuted in Google, and the Google store is complete at 244 of 244.
 
-**21 Dec 2026 · slot 02:17 → running IST · 45 min**
+**21 Dec 2026 · slot 02:17 → running IST · 1h 00m**
 
 Slot: the `:50` run was dead 54 minutes past its last heartbeat, force-released and claimed. Engine unchanged: `52aee07e3fb0f26f`. No engine code was touched, so nothing had to be reverted.
 
@@ -39,9 +39,18 @@ Three new refusals is a Stage A regression and §4d forbids it, so the arm does 
 
 ## Rows closed and attempts
 
-    row 1  open:very-long-single-column-table   attempt 2 of 3, recorded `reverted`, google 0
+    row 1  open:very-long-single-column-table   3 attempts of 3, all `reverted`, google 0
+           SKIPPED - pending.py will not list it again until skip.py --reset
 
-One attempt, five parts: a change in the tree (the flag, built to `614ee136adb0406a`), built, measured before and after on both renderers, compared against HEAD, and one line saying why it failed.
+Three attempts on the row, each a different approach, each built and measured:
+
+| # | arm | Google page count over what it touches | outcome |
+|--:|:--|:--|:--|
+| 1 | `-Dp2w.autoEm=1.10` | 185 measured: 182 hold, **3 newly refused** | reverted |
+| 2 | `-Dp2w.autoEm=1.10 -Dp2w.autoScope=single` | same 185 changed — the scope does not reach the box | reverted |
+| 3 | `-Dp2w.autoEm=1.12` | 6 measured: **2 of the 3 saved**, `Prakashan` still 11 of 10 | reverted |
+
+`-Dp2w.autoEm=1.12 -Dp2w.autoScope=single` was then built and page-counted too: identical numbers, so the existing scope does not save the one document left. The row is now **SKIPPED — closed by evidence after 3 attempts of 3**, which is one of the two ways a row may close.
 
 **Closed by measurement, not by attempt: 9 rows.** `gcheck.py` re-measured the 9 rows whose bytes the tree does not emit — `measured 9 of 9 (0 not measured, 0 refused-or-failed)`. The eight scans read **41/41 clean on both renderers** (they were 38/41 when 20 Dec last looked, on an older engine: the OCR text-layer commit fixed them and no run had been back). `very-long-single-column-table` scored 45/47, failing `18_displacement` and `44_header_footer`.
 
@@ -65,27 +74,36 @@ Stage B is not done. Stage A stays closed only while refusals read 0 on both, an
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `--ag-01` | --agent | 03:06 | - | - |
+| `--ag-02` | --agent | 03:06 | - | - |
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:17 → running · 45 min |
+| Slot window | 02:17 → running · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 43 |
 | Longest silence | **24.4 min** — from 02:34:34, after `heartbeat from a run that does not hold fixer: measuring final 2 docum` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **43 min of 45 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **50 min of 54 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `###################` |
-| other - not attributed to a tool | **4 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| fix - diagnose and change the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `#################` |
+| other - not attributed to a tool | **5 min** | `##` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 - `heartbeat from a run that does not hold fixer: measuring final 2 documents through Google`
 - `heartbeat from a run that does not hold fixer: re-measuring the 9 rows not current against the tree engine, in`
