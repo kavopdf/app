@@ -1,38 +1,42 @@
-# P2W Google Verify - Run Report
+# Google verification — 21 Dec 2026
 
-**20 Dec 2026 · 23:39 IST · stage fix**
+**The Google measurement is complete: 244 of 244 documents measured, 0 refused on page count.**
+**Stage is now `fix`, which is not this cron's stage — this cron stops here.**
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+This run measured the last two documents, `305_vaccination_certificate` and `311_fir_police_form`,
+through Google, and `--collect` wrote the LibreOffice partner for each in the same pass. Both halves
+now stand on the engine in the tree (`52aee07e3fb0f26f`): Google 244 of 244, LibreOffice 244 of 244.
 
-This run finished the Google side and handed the pipeline on. The documents that still had no Google render were staged, converted and collected, including one whose earlier result predated the engine now in the tree, and the LibreOffice half was already complete on that same engine, so both halves of every document now sit on one engine and the capability table is no longer stale. Both result directories are committed. That moves the stage off measure-google: it is not my stage - fix.
+## Where the corpus stands
 
+| measure | value |
+|---|---:|
+| documents in the corpus | 244 |
+| measured through Google | 244 |
+| refused on page count | 0 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+## The capability table
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **21** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the completed pair:
 
-## Checks Google fails and LibreOffice does not
+    LibreOffice : 70 of 244 pass every check offered
+    Google Docs : 21 of 244 pass every check offered
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
+## Top five failing checks — fix the class, not the document
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
+| check | documents failing |
+|---|---:|
+| 18\_displacement | 217 |
+| 59\_shape\_anchor | 78 |
+| 04\_chars\_missing | 61 |
+| 23\_line\_pitch | 60 |
+| 60\_text\_column\_right\_edge | 56 |
 
+## Next
+
+`stage.py` says `fix`. The fixer owns the next move: pick the class with `classpick.py`, change one
+construct, measure before and after. This cron does not touch engine code.
+
+Committed: `benchmarks/gverify/`, `benchmarks/gverify-lo/`, `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
