@@ -86,3 +86,43 @@ Render `table-across-page-break-repeated-header.docx` with the current engine in
 compare it to the same document rendered by the engine that produced 9.41. If the two renders are
 identical and the score still differs, the rise is a scorer change, not an engine one, and the
 finding is misattributed.
+
+## The corpus is HEAD's output, and that contradicts an earlier finding
+
+Before calling this a measurement I checked the bytes, because the previous run's own report in
+`REPORT.md` records the identical signature:
+
+> full corpus, 243 of 243, engine e453f33a vs HEAD 76ea28c2
+> table-across-page-break-repeated-header 2.01 -> 32.40
+
+i.e. that run attributed `32.40` to a clamp-dropping patch in `DocxWriter.java` and reverted it.
+
+`corpus-convert.py --status` on this pod:
+
+    engine : 76ea28c21e01ef34
+    stamp  : ... "table-across-page-break-repeated-header": "20c504340336277b7ffa262cea9a2a7a0d6a3bd79890e5e139499275c87fe27c"
+
+and the `.docx` actually scored here:
+
+    word/document.xml sha256 = 20c504340336277b...
+
+**They match.** The corpus that measured `32.40` is the output of engine `76ea28c21e01ef34` — the
+engine in the tree — and the `.docx` mtimes are `01:02` on 20 Dec, inside this run's own
+`pod-prep.sh` conversion. So `32.40` is a property of **HEAD**, not of the reverted patch.
+
+That means the earlier finding's attribution is wrong: the rise it read as evidence against the
+clamp-dropping patch is present on HEAD **without** that patch. Either the two numbers in that
+report are the other way round, or the document was never re-measured on HEAD after the revert.
+Both are the same class of error the OWNERSHIP file keeps naming — a number printed against
+something it does not describe.
+
+This does **not** make the reverted patch correct, and this run does not propose reinstating it. It
+means the regression on this document is **unexplained and unowned**, and the next run must not
+assume the revert already fixed it.
+
+## What would prove this wrong
+
+Render `table-across-page-break-repeated-header.docx` from engine `76ea28c2` in LibreOffice a second
+time, independently of `p2w.py`, and compare the page geometry to the source PDF. If that render
+agrees with the source, then `p2w.py`'s own render cache is being read for this document and the
+`32.40` is an instrument artifact, not a document defect.
