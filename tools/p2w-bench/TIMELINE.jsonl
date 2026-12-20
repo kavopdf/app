@@ -32874,3 +32874,4 @@
 {"t": 1797740172.283185, "ist": "09:46:12", "ev": "beat", "d": "LO full-corpus pass on cell-slack engine a252139c (115 docs to go)"}
 {"t": 1797740175.3214202, "ist": "09:46:15", "ev": "beat", "d": "score-slice: slice 1 starting, 115 to go"}
 {"t": 1797740181.3779762, "ist": "09:46:21", "ev": "beat", "d": "p2w.py: scoring 61_two_col_abstract_spanning (2 in this pass)"}
+{"t": 1797740185.6987882, "ist": "09:46:25", "ev": "beat", "d": "p2w.py: scoring 63_three_column_brochure (4 in this pass)"}
