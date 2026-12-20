@@ -33330,3 +33330,8 @@
 {"t": 1797770915.5266771, "ist": "18:18:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797770919.767963, "ist": "18:18:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797771216.3468559, "ist": "18:23:36", "ev": "beat", "d": "Stage B: pending 185, refusals 0/0. Taking row 1"}
+{"t": 1797771752.1391335, "ist": "18:32:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797771760.684073, "ist": "18:32:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797771760.7308555, "ist": "18:32:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797771771.4904795, "ist": "18:32:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797771775.868885, "ist": "18:32:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
