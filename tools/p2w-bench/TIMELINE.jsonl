@@ -33914,3 +33914,6 @@
 {"t": 1797802916.4999454, "ist": "03:11:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797802916.5207224, "ist": "03:11:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797802920.941722, "ist": "03:12:00", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797802928.4219043, "ist": "03:12:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802933.1291108, "ist": "03:12:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802940.6390436, "ist": "03:12:20", "ev": "beat", "d": "probe: autoEm=1.12 + autoScope=single, the scope that excludes the last breaker"}

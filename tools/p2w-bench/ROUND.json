@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797799655.3791647
   },
-  "fixer_doing": "attempt 3: probing -Dp2w.autoEm=1.12 against the 3 breakers",
-  "fixer_doing_since": 1797802587.8257477,
+  "fixer_doing": "probe: autoEm=1.12 + autoScope=single, the scope that excludes the last breaker",
+  "fixer_doing_since": 1797802940.6392715,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797802916.474887,
+  "fixer_last_beat": 1797802940.6392717,
   "fixer_started": 1797799655.3791647,
   "history": [
     {
