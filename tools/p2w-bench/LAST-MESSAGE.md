@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 162 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -84,14 +84,21 @@
 >
 > **What the run leaves.** The 21.6 % law is refuted and β = 1.70 is the correct constant; the construct
 > is 131 documents wide; the intersection of the 13 Google-clean documents with those 131 is EMPTY, so
-> the arm cannot break a document that is currently clean in Google. One render stands between the arm
-> and a landing: the smallest hairline LibreOffice also honours (`w:line="20"` costs 0.7 pt of Google
-> charge and keeps the 3.18). If `46_text_crossing_rule` survives that, the cause is `w:before`
-> suppressed at a page top, and the narrowing is general - a spacer that is the first flow on its page
-> keeps the old split.
+> the arm cannot break a document that is currently clean in Google. And the narrowing is FOUND, not
+> guessed: `SPACER_SPEND_FRAC` 0.70 -> 1.00 **plus a 40-twip spacer hairline**, both measured on both
+> renderers. What is left is the full-corpus pass on the 131 documents the arm touches - calls, not a
+> question.
 >
-> Written up in `tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md`,
-> committed and pushed with this report.
+> The second lever is named by the second agent. Of the 47 documents whose only failure is
+> `18_displacement`, **22 are not a constant offset at all - they are a per-line pitch shortfall** that
+> accumulates down the page (0.017-0.070 em per line), against 13 constant over the page, 5 constant from
+> a table top and 7 localised. On `legal-pleading-us-01` the slope is -0.716 pt per 100 pt at R² = 1.0000
+> and the construct - the source's own measured baseline pitch carried in `w:spacing w:before` on every
+> flow paragraph - predicts 7.67 -> 3.02 pt at the foot with `n_out` 25 -> 0. That is
+> `tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md`,
+> committed and pushed.
+>
+> Both findings are committed with this report.
 
 ## The txt
 
