@@ -33864,3 +33864,10 @@
 {"t": 1797800759.570987, "ist": "02:35:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797800760.2719975, "ist": "02:36:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797800760.4131029, "ist": "02:36:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797802139.6370265, "ist": "02:58:59", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: re-measuring the 9 rows not current against the tree engine, in Google"}
+{"t": 1797802287.764979, "ist": "03:01:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802297.9227135, "ist": "03:01:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797802297.9308207, "ist": "03:01:37", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 22 min, last heartbeat"}
+{"t": 1797802297.9551544, "ist": "03:01:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797802297.9810216, "ist": "03:01:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802302.35969, "ist": "03:01:42", "ev": "beat", "d": "writing the finding and the report"}

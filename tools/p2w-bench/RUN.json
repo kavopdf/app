@@ -1,32 +1,13 @@
 {
- "agents": [
-  {
-   "at": "2026-12-21 02:15",
-   "goal": "Why does measure1.py produce a different .docx than corpus-convert.py for the same PDF on the same engine?",
-   "id": "658XTC26HR8RPVS94QAWB8E2ZQ",
-   "landed": "tools/p2w-bench/measure1.py + FINDINGS/21DEC-MEASURE1-CONVERTS-A-DIFFERENT-DOCUMENT-THAN-THE-PIPELINE-fixer.md",
-   "outcome": "FOUND IT: measure1.py never ran the pipeline's three DOCX post-passes (_merge_carriers, _merge_baselines, _page_fit) which corpus-convert.py calls at :485-487 and :989-991. Applying them to measure1's raw output reproduces the pipeline's word/document.xml byte for byte (65580dff -> 9cff75fa) and turns share5 0.00 into 7.04. 42 of 228 documents affected. Ruled out non-determinism, shard-dependence and layout flags. FIX LANDED (9832ddb67) and verified by this run.",
-   "status": "partial (time budget)",
-   "title": "measure1 vs pipeline"
-  },
-  {
-   "at": "2026-12-21 02:22",
-   "goal": "Which bound in the single-line-cell Google-box arm at DocxWriter.java:10417 stops it firing on 80_gstin_pan_cin_ifsc_table, and what general change would reach it without worsening any document?",
-   "id": "0ZKNKNXS7R9PASRMXZS4CK9NP8",
-   "landed": "FINDINGS/21DEC-GSTIN-ROWPARTS-IS-THE-BOUND-AND-DROPPING-IT-TRADES-fixer.md + ATTEMPTS.json",
-   "outcome": "rowParts <= 1 is the only failing bound (24 cells at rowParts=2, 1 at rowParts=3; rowParts counts WRAP not paragraphs). Dropping it takes the row 5.41 -> 3.00 and moves 27 documents: 6 better, 4 worse, one into a NEW failing class. Not landable under OWNERSHIP 4d. Recorded as attempt 5/5; row now closed by proven attempts.",
-   "status": "completed",
-   "title": "gstin arm bound"
-  }
- ],
- "attempts": 2,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797799655.3791647,
+ "started": "02:17",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "01:01",
- "started_ts": 1797795066.9401517
+ "needs_human": 0
 }
