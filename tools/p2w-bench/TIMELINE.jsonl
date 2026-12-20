@@ -32687,3 +32687,4 @@
 {"t": 1797730956.4738467, "ist": "07:12:36", "ev": "beat", "d": "score-slice: scoring, 237 s in"}
 {"t": 1797730982.3479605, "ist": "07:13:02", "ev": "beat", "d": "score-slice: slice 1 starting, 42 to go"}
 {"t": 1797730994.5723782, "ist": "07:13:14", "ev": "beat", "d": "p2w.py: scoring scan-receipt-07 (2 in this pass)"}
+{"t": 1797731002.3148272, "ist": "07:13:22", "ev": "beat", "d": "p2w.py: scoring script-bengali-02 (4 in this pass)"}
