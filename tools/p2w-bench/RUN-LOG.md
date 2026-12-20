@@ -198,3 +198,4 @@
 | 20 Dec 15:20 | fixer | slot FORCED released - no reason given |
 | 20 Dec 16:03 | fixer | slot claimed - fixer running |
 | 20 Dec 18:04 | fixer | slot FORCED released - watchdog: fixer run claimed 11:29 UTC and never beaconed; last beat 11:09 UTC, 63 min past the 45-min window, status.py LIKELY DEAD |
+| 20 Dec 18:18 | fixer | slot claimed - fixer running |
