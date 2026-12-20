@@ -1,7 +1,10 @@
 {
- "agents": [],
+ "agents": [
+  "regrA-04",
+  "regrB-03"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "regression:payslip-label-left-amount-right",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

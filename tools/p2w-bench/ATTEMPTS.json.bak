@@ -1618,6 +1618,26 @@
   "last_attempt": "2026-12-07T14:25Z",
   "state": "open"
  },
+ "INSTRUMENT_score_starvation": {
+  "attempts": 1,
+  "first_seen": "2026-12-20 01:10",
+  "history": [
+   {
+    "at": "2026-12-20 01:10",
+    "changed": {
+     "files": [
+      "benchmarks/p2w.py"
+     ],
+     "last_engine_commit": "p2w: judge a launch by the window it was given, not by the 10s launch floor - fffc0fd77"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt.py refuses this key because the ledger is keyed by benchmarks/DEFECT-CLASSES.md, and a scheduler bug has no user-visible class. Recorded here directly, in attempt.py's own schema, because OWNERSHIP 4b requires a landed change to be in this file in the run that landed it. COMMIT fffc0fd77. p2w.py's isolated retry was handed min(end,t_one+PER_DOC) seconds - as little as 12s - while _never_ran() judged that launch by SOFFICE_MIN_LAUNCH_S=10s. Measured 20 Dec on this pod, one soffice launch each: 041122-Account_Opening_Form needs 24.6s (9 pages), Account_Opening_Form_Fillable_filled needs 24.8s (9 pages). A launch given 12s therefore wrote no PDF, was charged as a DOCUMENT failure, and 2 charges reach SOFFICE_FAIL_LIMIT=2 - the document is skipped on every later call and gets no score at all. Fix: _never_ran's 'granted' half now tests PER_DOC=90 (the full window its own docstring names, and the window the retry is actually given), and prerender only launches a retry with PER_DOC left. Unit-proven, not argued: granted=90/ran=90 still CHARGED (a real failure is still detected - no detector silenced), granted=90/ran=0.2 not charged, granted=12 not charged, granted=24 not charged. regress.py --check PASS (244 docs, debt ratchet 169 frozen, none deepened), txt-gate PASS 244/244. Google clean 13 of 244, unchanged: this changes no emitted byte, it stops the scorer destroying measurements - the starvation that blocked patches/18-displacement-PGMAR-TOP-ONE-PAGE-GUARD-07DEC.patch.",
+    "total": 244
+   }
+  ]
+ },
  "TXT_COLUMN_REORDER": {
   "attempts": 5,
   "first_seen": null,
@@ -5373,47 +5393,31 @@
     "total": 38
    },
    {
-    "at": "2026-12-20 05:28",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "claim: fixer takes the slot"
-    },
-    "completed": null,
-    "moved": 0,
+    "at": "2026-12-20 05:47",
     "outcome": "reverted",
-    "reason": "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unc",
-    "total": 38
+    "reason": "ATTEMPT 2 (20 Dec, fixer :50): dropped the roomTw clamp in the Google-box arm (DocxWriter.java:10359) so w:before keeps the baseline (before = cellBeforeTw - shift) instead of clamping to rowHeight - "
    },
    {
-    "at": "2026-12-20 05:29",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "claim: fixer takes the slot"
-    },
-    "completed": null,
-    "moved": 0,
+    "at": "2026-12-20 05:51",
     "outcome": "reverted",
-    "reason": "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Pr",
-    "total": 38
+    "reason": "ATTEMPT 3 (20 Dec): arm-off guard - where the roomTw clamp would bind, leave the row untouched (roomFits test added to the arm's condition at DocxWriter.java:10355). Built, measured payslip with measu"
    }
   ],
   "last": null,
-  "last_engine": "9c94bad47",
+  "last_attempt": "2026-12-20T00:21Z",
+  "last_engine": "f8e22bf28",
   "last_moved": 0,
-  "last_moved_from": "google",
+  "last_moved_from": "proxy",
   "last_total": 38,
   "outcomes": [
-   "reverted",
-   "reverted",
    "reverted"
   ],
-  "reason": "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Property added to DocxWriter.java, engine rebuilt, default proven byte-identical (payslip content sha 5c44b3d2b240e143 both builds). Result: LibreOffice share5 9.27 -> 4.44 (better than autoEm's 5.52 and below the 5.59 baseline) but GOOGLE 38/42 -> 33/42 with 01_page_count source=1 render=2 - it RE-OPENS A STAGE A REFUSAL, which is the one thing Stage A forbids. Refuted on Google, patch reverted, tree rebuilt from HEAD.",
+  "reason": "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
   "reasons": [
-   "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
-   "-Dp2w.autoEm=1.10 measured on the GOOGLE leg for the first time (the 02:44 attempt could not: 'the corpus Google page count is unverified this run'). probe-docx.sh on the built bytes: Google 38/42 unchanged, same four failures (17_matched_runs, 18_displacement, 47_margins, 53_embedded_faces), page count 1/1, 18_displacement med_dy 6.5 -> 7.1 and n_out 82 -> 82. LibreOffice share5 9.27 -> 5.52 reproduced. So the arm is a LibreOffice-proxy win and a GOOGLE-side no-op, and Google is primary: not landed. Blast radius is 185 of 244 documents (FINDINGS 20DEC), so the page-count pass it would need buys nothing on the renderer that counts.",
-   "A DIFFERENT APPROACH: gate the pinned-only auto rewrite behind -Dp2w.pinnedrewrite=0, so a page whose FLOW already fits is written on the exact model instead of being re-laid in the auto construct. Property added to DocxWriter.java, engine rebuilt, default proven byte-identical (payslip content sha 5c44b3d2b240e143 both builds). Result: LibreOffice share5 9.27 -> 4.44 (better than autoEm's 5.52 and below the 5.59 baseline) but GOOGLE 38/42 -> 33/42 with 01_page_count source=1 render=2 - it RE-OPENS A STAGE A REFUSAL, which is the one thing Stage A forbids. Refuted on Google, patch reverted, tree rebuilt from HEAD."
+   "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run"
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:price-list-2col-dense-right-aligned": {

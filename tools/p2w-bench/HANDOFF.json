@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "00_pA-01",
-   "class": "00_page_count",
-   "angle": "A",
-   "question": "what page-count arms have NOT been tried, with the repo evidence for each",
-   "expected": "05:41",
-   "deployed": "05:45",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-19T05:45"
-  },
-  {
-   "id": "00_pB-01",
-   "class": "00_page_count",
-   "angle": "B",
-   "question": "per-page-break geometry of Google's 12 pages against the docx rows and the source PDF",
-   "expected": "05:52",
-   "deployed": "05:45",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-19T05:45"
-  },
-  {
    "id": "00_pA-02",
    "class": "00_page_count",
    "angle": "A",
@@ -249,9 +227,10 @@
    "question": "independent audit of this run's arithmetic on the foot band - killed the slack bound (148 twips, inert) and the 1.9x-growth sentence",
    "expected": "05:55",
    "deployed": "05:33",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-20T05:33"
+   "status": "landed",
+   "finding": "FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md",
+   "deployed_at": "2026-12-20T05:33",
+   "landed_at": "2026-12-20T08:34"
   },
   {
    "id": "regrB-02",
@@ -260,9 +239,32 @@
    "question": "charge model vs source anchor - named the anchor arm and the one probe that decides it",
    "expected": "05:56",
    "deployed": "05:33",
+   "status": "landed",
+   "finding": "FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md",
+   "deployed_at": "2026-12-20T05:33",
+   "landed_at": "2026-12-20T08:34"
+  },
+  {
+   "id": "regrA-04",
+   "class": "regression:payslip-label-left-amount-right",
+   "angle": "A",
+   "question": "audit the metric arithmetic: grey ink, the 2.40 pt tolerance, and whether a metric can be blind to a paragraph's vertical move",
+   "expected": "09:10",
+   "deployed": "08:34",
    "status": "running",
    "finding": "",
-   "deployed_at": "2026-12-20T05:33"
+   "deployed_at": "2026-12-20T08:34"
+  },
+  {
+   "id": "regrB-03",
+   "class": "regression:payslip-label-left-amount-right",
+   "angle": "B",
+   "question": "audit the two-renderer geometry decomposition and name the w:before each renderer wants",
+   "expected": "09:10",
+   "deployed": "08:34",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-20T08:34"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -379,26 +381,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 193 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
  "next_class": "payslip-label-left-amount-right",
  "notes": [
-  {
-   "at": "05:44",
-   "text": "attempt 198 on 00_page_count -> lead (1/4 moved)"
-  },
-  {
-   "at": "05:45",
-   "text": "agent deployed: 00_page_count / A - what page-count arms have NOT been tried, with the repo evidence for each"
-  },
-  {
-   "at": "05:45",
-   "text": "agent deployed: 00_page_count / B - per-page-break geometry of Google's 12 pages against the docx rows and the sourc"
-  },
-  {
-   "at": "05:45",
-   "text": "agent landed: 00_page_count / A -> FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md"
-  },
-  {
-   "at": "05:47",
-   "text": "MEASURED 19 Dec (relay 05:19): the ~2 pt claim for the blank last page is WRONG. The trailing spacer at -40 twips (2 pt) leaves Google at 12 pages with p12 still empty; at -120 twips (6 pt) it is 11 on BOTH Account Opening Forms, LibreOffice 9 -> 9 on both. The shortfall is between 2 and 6 pt, above 18_displacement's tolerance, so the rule must be measured on the other 41 checks. Also measured: stripping w:cantSplit from all 88 rows is INERT in Google (identical text per page, 12 pages) and LO stays 9 - the recorded '11/12/11, LO 8/8/10' does not reproduce. Prakashan's Google export carries 11,693 of the .docx's 29,331 chars (60% text loss) - its page count is a symptom, do not arm on it until that is explained. See FINDINGS/THE-BLANK-LAST-PAGE-IS-A-SPACER-AND-THE-SEGMENTS-ARE-THE-REAL-DEBT-19DEC-relay.md"
-  },
   {
    "at": "06:24",
    "text": "attempt 199 on 00_page_count -> reverted (0/244 moved)"
@@ -618,6 +600,26 @@
   {
    "at": "05:35",
    "text": "attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
+  },
+  {
+   "at": "08:30",
+   "text": "attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
+  },
+  {
+   "at": "08:34",
+   "text": "agent deployed: regression:payslip-label-left-amount-right / A - audit the metric arithmetic: grey ink, the 2.40 pt tolerance, and whether a metr"
+  },
+  {
+   "at": "08:34",
+   "text": "agent deployed: regression:payslip-label-left-amount-right / B - audit the two-renderer geometry decomposition and name the w:before each rendere"
+  },
+  {
+   "at": "08:34",
+   "text": "agent landed: regression:payslip-label-left-amount-right / A -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md"
+  },
+  {
+   "at": "08:34",
+   "text": "agent landed: regression:payslip-label-left-amount-right / B -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md"
   }
  ],
  "plan": "",
