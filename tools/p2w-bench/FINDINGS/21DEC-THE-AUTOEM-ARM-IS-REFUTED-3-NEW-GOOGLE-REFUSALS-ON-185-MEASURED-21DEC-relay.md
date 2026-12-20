@@ -127,3 +127,32 @@ been back to see it.
 history of this store, because both halves are measured on one engine and there is no unmeasured row
 left for either to sum differently. The 185-document Google page-count pass is one release plus two
 `gpage.py` calls of ~4.5 minutes each - it is no longer a reason to leave an arm unmeasured.
+
+---
+
+## 7. Attempt 3: a smaller step, `-Dp2w.autoEm=1.12`, holds 2 of the 3 breakers
+
+Different approach, same instrument. Built to `585be0069077cb6f`, `word/document.xml` changed on the
+same 185 documents, page-counted in Google (release `p2w-21dec-relay-em112`, `--suffix relay21e`):
+
+| document | source | HEAD | 1.10 | **1.12** |
+|---|---:|---:|---:|---:|
+| `12_stamp_across_page_break` | 2 | 2 | 3 | **2** |
+| `bank-statement-horizontal-rules-only` | 1 | 1 | 2 | **1** |
+| `Prakashan_Print_Fidelity_Handbook` | 10 | 10 | 11 | **11** |
+| `mutual-fund-statement` | 2 | 2 | 2 | **2** |
+| `payslip-label-left-amount-right` | 1 | 1 | 1 | **1** |
+| `06_rect_paid_stamp_red_transparent` | 1 | 1 | 1 | **1** |
+
+So the arm is not refuted at every value: at 1.12 it costs **one** new refusal, not three, and
+`Prakashan_Print_Fidelity_Handbook` is the only one left. It is also the document the 15 Dec finding
+named for this exact construct ("autoEm=1.18 takes ... Prakashan 10 -> 11 in LibreOffice"), and it is a
+**ten-sheet source** — the one property `p2w.autoScope=single` tests (`docSourcePages == 1`, and the
+page-first correction at `:400` is already gated on it).
+
+**The gap in this run's own work, stated plainly:** the scoped build
+(`autoEm=1.10 autoScope=single`) was diffed but never page-counted, so this run cannot say whether
+`autoScope=single` saves Prakashan. It changes the same 185 documents' *membership*, not necessarily
+their *bytes*, and a changed set is not a changed page count. The next run's first probe is
+`-Dp2w.autoEm=1.12 -Dp2w.autoScope=single` page-counted on the 185 — one release, two `gpage.py`
+calls, about 10 minutes — before anything else is built on this arm.
