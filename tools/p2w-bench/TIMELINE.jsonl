@@ -32814,3 +32814,4 @@
 {"t": 1797739612.272875, "ist": "09:36:52", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
 {"t": 1797739626.4981058, "ist": "09:37:06", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
 {"t": 1797739631.0503304, "ist": "09:37:11", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1797739635.2881799, "ist": "09:37:15", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
