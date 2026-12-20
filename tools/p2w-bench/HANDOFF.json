@@ -384,10 +384,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "10:30",
-   "text": "attempt 206 on 00_page_count -> reverted (0/3 moved)"
-  },
-  {
    "at": "11:12",
    "text": "attempt 207 on 00_page_count -> reverted"
   },
@@ -622,6 +618,10 @@
   {
    "at": "11:50",
    "text": "agent landed: 18_d / B -> tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md"
+  },
+  {
+   "at": "11:51",
+   "text": "attempt 26 on 18_displacement -> reverted"
   }
  ],
  "plan": "",
