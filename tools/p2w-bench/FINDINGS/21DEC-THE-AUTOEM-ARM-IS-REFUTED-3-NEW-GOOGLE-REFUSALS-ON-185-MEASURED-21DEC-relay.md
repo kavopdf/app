@@ -150,9 +150,26 @@ named for this exact construct ("autoEm=1.18 takes ... Prakashan 10 -> 11 in Lib
 **ten-sheet source** — the one property `p2w.autoScope=single` tests (`docSourcePages == 1`, and the
 page-first correction at `:400` is already gated on it).
 
-**The gap in this run's own work, stated plainly:** the scoped build
-(`autoEm=1.10 autoScope=single`) was diffed but never page-counted, so this run cannot say whether
-`autoScope=single` saves Prakashan. It changes the same 185 documents' *membership*, not necessarily
-their *bytes*, and a changed set is not a changed page count. The next run's first probe is
-`-Dp2w.autoEm=1.12 -Dp2w.autoScope=single` page-counted on the 185 — one release, two `gpage.py`
-calls, about 10 minutes — before anything else is built on this arm.
+### And the scope does not save it either — measured, not assumed
+
+The gap this run first left was that the scoped build was diffed but never page-counted. Closed here.
+Built `-Dp2w.autoEm=1.12 -Dp2w.autoScope=single` (engine `a981fde79825995e`), same 185 documents
+changed, page-counted in Google (release `p2w-21dec-relay-sc112`, `--suffix relay21s2`):
+
+| document | source | HEAD | 1.10 | 1.12 | **1.12 + single** |
+|---|---:|---:|---:|---:|---:|
+| `12_stamp_across_page_break` | 2 | 2 | 3 | 2 | **2** |
+| `bank-statement-horizontal-rules-only` | 1 | 1 | 2 | 1 | **1** |
+| `Prakashan_Print_Fidelity_Handbook` | 10 | 10 | 11 | 11 | **11** |
+| `mutual-fund-statement` | 2 | 2 | 2 | 2 | **2** |
+
+`autoScope=single` changes nothing on the page count. The reason is §3: the term that decides the
+height is `boxTw` at `:371`, and `autoScopeOk()` does not gate it. A scope that does not reach the
+term cannot save the document the term breaks.
+
+**So the honest state of this arm is: at 1.10 it costs three new refusals, at 1.12 it costs one, and
+no existing scope removes the one. `Prakashan_Print_Fidelity_Handbook` is the whole of the cost.**
+The general fix is the post-pass the run's second agent specified — a guard at `:2737` that restores
+`exactXmlBefore` when the page's own sum plus the box growth it owes exceeds its budget, which is
+inert at HEAD (`boxOwedTw == 0`) and therefore byte-identical on all 244. It is not implemented, and
+it is not a reason to land the flag as a default.
