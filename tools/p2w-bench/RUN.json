@@ -1,20 +1,13 @@
 {
- "agents": [
-  {
-   "at": "20:05",
-   "finding": "the four are 41/41 and lose no check - they are four of the eight 6179d975b made clean; the whole regression is on share5, and no narrowing exists because they are a subset of the eight and 05_chars_extra is zero-tolerance on a 0-character page",
-   "goal": "bisect commit 6179d975b on the four image-only scans regress.py names, and say whether the w:vanish scope can be narrowed",
-   "kind": "general-purpose",
-   "returned": "ran inside the turn, not as a background deployment; report and patch written to its /scratch/output",
-   "title": "Scan transcript bisect"
-  }
- ],
- "attempts": 0,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "19:19",
- "ended_ts": 1797774542.5172477,
- "kept": 1,
- "started": "19:01",
- "started_ts": 1797773471.7962492,
- "window_for_claim": 1797773471.7962492
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "19:59",
+ "started_ts": 1797776971.3169081
 }

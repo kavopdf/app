@@ -4748,7 +4748,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:06_rect_paid_stamp_red_transparent": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -4767,20 +4767,34 @@
     "at": "2026-12-20 16:39",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 - REFUTED: the collapsed line box is not this document's defect. Hypothesis, taken from row 1's repair: the page-level paragraphs carry w:line=13 w:lineRule=exact on 10.5 pt runs, so if Goog"
+   },
+   {
+    "at": "2026-12-20 20:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charg",
+    "total": 42
    }
   ],
   "last": null,
   "last_attempt": "2026-12-20T11:09Z",
-  "last_engine": "f8e22bf28",
+  "last_engine": "6179d975b",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 42,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass",
+  "reason": "LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charge: 96->60, 85->26, spacer 135->9, 221 tw total) measured 39/42 in Google: 18_displacement and 59_shape_anchor both clear, whole page back to +/-0.4 pt from +10.66. Table row pitch is exact in both renders (16.50), so the cell-line-box, atLeast-rung, cell-wrap and SPACER_SPEND_FRAC arms are all zero here. See FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md",
   "reasons": [
-   "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass"
+   "-Dp2w.autoEm=1.10 takes LibreOffice share5 3.66 -> 1.90 (median 1.92 -> 1.44); still above the 0.00 baseline so the row does not close, and the arm is not landable without a corpus Google page-count pass",
+   "LEAD, not an attempt: no engine change, nothing built. Google render of the tree docx 37/42 reproduced the stored verdict. A hand-edited w:before-only docx (three values cut by the measured over-charge: 96->60, 85->26, spacer 135->9, 221 tw total) measured 39/42 in Google: 18_displacement and 59_shape_anchor both clear, whole page back to +/-0.4 pt from +10.66. Table row pitch is exact in both renders (16.50), so the cell-line-box, atLeast-rung, cell-wrap and SPACER_SPEND_FRAC arms are all zero here. See FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md"
   ],
   "requeues": 0,
   "state": "open",
