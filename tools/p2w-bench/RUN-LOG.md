@@ -1,4 +1,3 @@
-| 17 Dec 16:16 | fixer | slot FORCED released - no reason given |
 | 17 Dec 16:17 | fixer | slot claimed - fixer running |
 | 17 Dec 17:01 | fixer | attempt 00_page_count -> reverted (1/7 moved) |
 | 17 Dec 17:26 | fixer | attempt 00_page_count -> reverted (0/7 moved) |
@@ -198,3 +197,4 @@
 | 20 Dec 18:04 | fixer | slot FORCED released - watchdog: fixer run claimed 11:29 UTC and never beaconed; last beat 11:09 UTC, 63 min past the 45-min window, status.py LIKELY DEAD |
 | 20 Dec 18:18 | fixer | slot claimed - fixer running |
 | 20 Dec 18:33 | fixer | attempt regression:table-across-page-break-repeated-header -> reverted (0/1 moved) |
+| 20 Dec 19:01 | fixer | slot claimed - fixer running |

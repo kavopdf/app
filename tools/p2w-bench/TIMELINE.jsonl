@@ -33389,3 +33389,13 @@
 {"t": 1797773467.9324656, "ist": "19:01:07", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797773469.4661229, "ist": "19:01:09", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: cloned, claiming"}
 {"t": 1797773490.6961195, "ist": "19:01:30", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
+{"t": 1797773501.733338, "ist": "19:01:41", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797773501.7437227, "ist": "19:01:41", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 0 min, found dead, no beat"}
+{"t": 1797773501.7693715, "ist": "19:01:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797773501.790892, "ist": "19:01:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773512.6940022, "ist": "19:01:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773517.0770903, "ist": "19:01:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773521.3415706, "ist": "19:02:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773525.978487, "ist": "19:02:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773530.225353, "ist": "19:02:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797773974.0075235, "ist": "19:09:34", "ev": "beat", "d": "stage B; row1 06_rect stamp-rotation diagnosed, reading the else-branch construct"}
