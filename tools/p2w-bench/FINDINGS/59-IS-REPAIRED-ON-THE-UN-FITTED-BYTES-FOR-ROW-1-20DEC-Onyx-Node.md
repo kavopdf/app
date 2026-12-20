@@ -161,3 +161,29 @@ is idempotent, and reproduces those paragraph counts.
 thing left is the measurement - roughly 150 documents' bytes move and 4 were measured. The next run
 takes it by re-measuring first, wiring this in before `_page_fit`, and dropping the
 `page-fit-restore-cost.json` entry last.
+
+## 9. How narrow the arm is - eight documents, not one
+
+The same repair, with the row-slack guard, applied to the shipped bytes of every document probed
+today and rendered in Google:
+
+| document | store | with the repair | 59 |
+|---|---|---|---|
+| table-across-page-break-repeated-header | 45/47, 59 FAIL | 45/47 | **gained** |
+| 342_packing_list | 46/47, 59 FAIL | 46/47 | **gained** |
+| 10_stamp_as_image | 40/42 | 40/42 | unchanged |
+| 42_table_coloured_header_alternating_rows | 40/42 | 40/42 | unchanged |
+| 56_table_indented_from_margin | 40/42 | 40/42 | unchanged |
+| 68_journal_wide_table_spanning | 40/42 | 40/42 | unchanged |
+| 06_rect_paid_stamp_red_transparent | 37/42 | 37/42 | unchanged |
+| 80_gstin_pan_cin_ifsc_table | 35/42 | 35/42 | unchanged |
+
+**2 of 8 gained it; 0 lost a check on any of the 8.** So this is a narrow lever, not a corpus-wide
+one: at this rate it buys about a quarter of the 77 documents that fail 59, in exchange for
+re-measuring every document whose bytes move. That is worth taking, and it is not the run that
+reaches 243 - which is why the arm ships as a proven post-pass rather than a landed change.
+
+Three of the eight were probed on the hypothesis that the line-box construct was their defect
+(`06_rect_paid_stamp_red_transparent`, `80_gstin_pan_cin_ifsc_table`, and row 1's own document): two
+of those came back check-for-check identical. The construct is one defect among many, and the corpus's
+biggest check, `18_displacement` at 216 of 243 documents, is not this one.
