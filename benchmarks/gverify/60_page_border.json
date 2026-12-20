@@ -19,7 +19,7 @@
   "worst_dy": 4.3
  },
  "docxml": "7e7980896cbe496bc2a36fe2fadb58b9fb942491b4c789abb960f0c69ea3b766",
- "engine": "76ea28c21e01ef34",
+ "engine": "a252139c6eb989ca",
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
@@ -32,9 +32,9 @@
  "pages": 1,
  "passed": 37,
  "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
+ "restamp_at": "2026-12-20T06:58Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "76ea28c21e01ef34",
  "status": "ok",
  "total": 42,
  "want": 1

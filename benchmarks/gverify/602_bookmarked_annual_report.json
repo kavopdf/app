@@ -183,7 +183,7 @@
   "worst_dy": 57.8
  },
  "docxml": "e66f0f688fe6ea957d622a1b7ce8a4d8c0225879aece404b01376871ee282749",
- "engine": "76ea28c21e01ef34",
+ "engine": "a252139c6eb989ca",
  "failed": [
   "18_displacement",
   "23_line_pitch",
@@ -196,6 +196,9 @@
  "pages": 3,
  "passed": 39,
  "rc": 1,
+ "restamp_at": "2026-12-20T06:58Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "76ea28c21e01ef34",
  "status": "ok",
  "total": 42,
  "want": 3
