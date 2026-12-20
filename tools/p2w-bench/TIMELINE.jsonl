@@ -32909,3 +32909,4 @@
 {"t": 1797740444.2687721, "ist": "09:50:44", "ev": "beat", "d": "score-slice: scoring, 266 s in"}
 {"t": 1797740464.389025, "ist": "09:51:04", "ev": "beat", "d": "score-slice: slice 1 starting, 49 to go"}
 {"t": 1797740470.6022873, "ist": "09:51:10", "ev": "beat", "d": "p2w.py: scoring purchase-order (2 in this pass)"}
+{"t": 1797740474.7514048, "ist": "09:51:14", "ev": "beat", "d": "p2w.py: scoring report-2col-table-spanning-b (4 in this pass)"}
