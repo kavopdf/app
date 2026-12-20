@@ -1,3 +1,44 @@
+# BLOCKER - 20 Dec, fixer slot 05:55 IST
+
+**A complete scoring pass cannot be persisted, and that is why Stage B cannot advance.**
+
+`score-slice.py` ran to completion on engine `76ea28c21e01ef34` for the first time: 243 of 243 scored,
+1 exempt, `PRE/.soffice-fail` empty, no document retired. `rank.py` then found one document above the
+15 Nov baseline:
+
+    table-across-page-break-repeated-header  share5 9.41 -> 32.40   (not in DEBT-SNAPSHOT.json)
+
+`regress.py --check` refuses a table containing that row (`1 document(s) move the debt and are NOT
+justified in this commit`), and OWNERSHIP 4d forbids accepting it. So `RANKING.csv`, `STATE.json` and
+`CENSUS.csv` were generated and then **reverted**; the gate is back to PASS.
+
+The blocker is structural, not a document:
+
+1. The score store is **outside the repository** — `p2w.py` writes `DIST=/scratch/work/p2w/dist2` and
+   `git ls-files | grep -c dist2` is **0**. The only durable form of a scoring pass is
+   `benchmarks/RANKING.csv`.
+2. The gate refuses that table whenever any document is worse than the five-week-old baseline.
+3. Therefore a complete, honest pass is thrown away when the pod dies, and the next run pays the full
+   ~45 minutes again.
+
+**What is NOT the blocker:** the gate is not wrong to refuse a *change* that worsens a document. What
+it does not currently distinguish is a *measurement* that reveals a pre-existing regression from a
+*change* that creates one. The fix is to make the score store durable so the measurement survives
+without the table — **not** to loosen the ratchet, and not to add a `DEBT-SNAPSHOT.json` row (4d).
+
+**Not caused by this run.** `fffc0fd77` touched only `benchmarks/p2w.py` (26+/4-), the engine
+fingerprint `f592aad2b9dadb2c` was unchanged, and the scored `.docx` is HEAD's own output — the stamp
+hash `20c504340336277b...` matches. Two findings record it:
+`FINDINGS/20DEC-COMPLETE-SCORING-PASS-REVEALS-ONE-REGRESSION-AND-CANNOT-BE-PUBLISHED-agent.md` and
+`FINDINGS/20DEC-SCORER-RETIRED-DOCUMENTS-FOR-A-WINDOW-IT-NEVER-GAVE-THEM-agent.md`.
+
+**Two sub-agents were deployed in the first ten minutes** (pending top-25 digest; score-slice
+starvation diagnosis) and both returned findings that shaped this run: the digest showed 46 of 86
+regression rows can only close by re-measuring, and the diagnosis located the starvation that blocked
+`patches/18-displacement-PGMAR-TOP-ONE-PAGE-GUARD-07DEC.patch`.
+
+---
+
 # BLOCKER - 19 Dec, gverify slot 10:21 IST
 
 **The Google ratchet refuses the nine results this run measured, and they are a measurement of the engine
