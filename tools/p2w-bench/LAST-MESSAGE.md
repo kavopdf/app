@@ -1,110 +1,7 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 23:01 → running IST · 58 min**
+**21 Dec 2026 · slot 00:22 → running IST · 10 min**
 
-
-
-# Fixer run — 20 Dec 2026, 17:31–18:29 UTC (58 min)
-
-**Stage B — pending zero. Nothing new started.** Refusals are zero on both renderers, so Stage A is
-closed and the pending list is the work.
-
-## The two numbers that decide the stage
-
-| | value | tool |
-|:--|--:|:--|
-| Google refused (page count) | **0 of 243** | `gverify.py --report` |
-| LibreOffice refused (page count) | **0 of 244** | `gverify.py --report` |
-
-## Clean count, both renderers, Google first
-
-| renderer | clean of 244 | tool |
-|:--|--:|:--|
-| **Google Docs (primary)** | **21** | `gverify.py --matrix` |
-| LibreOffice (secondary) | 70 | `gverify.py --matrix` |
-
-Google is 21 and LibreOffice is 70; the gap is the 49 documents LO calls clean and Google does not.
-Google is the number that matters and it is the lower one.
-
-## Pending
-
-**183** rows at the end of the run, from **184** at the start. `pending.py` prints 158 closeable by a
-patch, 0 blocked on a Google measurement, 26 with no verdict.
-
-## Patches in hand, and what landed
-
-**None landed. One attempt, measured on both arms, reverted on the rule.** Row 1 of `pending.py`:
-
-`regression:06_rect_paid_stamp_red_transparent` — `share5` 0.00 on the 15 Nov baseline, 3.66 now.
-
-* Reproduced on the engine in the tree: `measure1.py` prints `share5 3.66  median 1.92  max 8.64`.
-* Root cause, from `-Dp2w.traceLines` on the engine's own numbers: the page's two columns are laid
-  as ONE flow, so each line's pitch is the gap to the line beside it (5.95–8.95 pt under 7.5–8.5 pt
-  type). Every one is under a line box, so `DocxWriter.spacing()` floors it and writes
-  `w:lineRule="auto"` with `w:before="0"` — and under `auto` a reader advances
-  `line/240 × its own line height`, not the pitch in twips. The block landed 9 pt high against the
-  source, cumulatively, over ten lines.
-* The change — solve `lineOut` so the advance equals the pitch the page drew — **closed the row**:
-  `06_rect` went `share5 3.66 → 0.00`, `clean/none`.
-* **Full corpus, LibreOffice, 244 of 244 measured on both arms: 51 better, 178 same, 14 WORSE.**
-  Worst: `46_chart_coloured_labels_body_text` 7.30 → 57.66; then `350_question_paper` 58.96 → 66.46,
-  `55_sidebar_box_beside_body` 27.54 → 34.13, `70_magazine_drop_cap_photo_caption` 32.69 → 37.00,
-  `journal-2col-with-footnotes` 45.94 → 48.13. No page-count refusal on either arm, all 14 keep
-  their source page count.
-* Two narrowings built and measured, both still regressed (`46_chart` 57.66 → 29.80 → 29.80). The
-  diff of `word/document.xml` between the arms shows why: non-floored paragraphs move too
-  (`w:before` 86 → 91, 442 → 454, 2018 → 2059) because `resync()` re-syncs to what was written, so
-  one solved line moves every line after it. A predicate on the floored line cannot contain that.
-* **Reverted** — OWNERSHIP 4d forbids the trade outright. Engine rebuilt to `8c70c77ab0a19600`;
-  `06_rect` measures `3.66` again; `regress.py --check` **PASS** on the reverted tree.
-
-## Rows closed
-
-**1.** `regression:06_rect_paid_stamp_red_transparent` — attempt **5 of 5**, recorded through
-`skip.py --attempt` with the numbers, now SKIPPED. Closed by attempts that proved the trade, which
-is one of the two ways a row may close.
-
-## Attempts, and on which rows
-
-| row | attempts after this run | outcome |
-|:--|:--|:--|
-| `regression:06_rect_paid_stamp_red_transparent` | 5 of 5 | changed, built, measured both arms full corpus, reverted, recorded |
-
-## What this run committed
-
-`1921ab407` and `f912dc1c6`, both pushed to `main`:
-
-* `FINDINGS/20DEC-FLOORSOLVE-THE-FLOORED-AUTO-LINE-SCALES-THE-PITCH-20DEC-fixer.md` — the trace, the
-  before/after table for all ten lines, all 14 regression rows with their numbers, both narrowings
-  and why they fail, the decision and what would overturn it.
-* §8 of that finding is the actionable part: `DocxWriter` already contains `loFaceEm()` — a
-  measured per-face line-height table whose `-1` return means *"this page is not this arm's to
-  move"* — and `max(line, 120)`, LibreOffice's half-line clamp, which is the real mechanism. The
-  file's own comment records that this gate was measured to remove `350_question_paper`, the
-  second-worst row in the regression list. The next attempt solves
-  `lineOut = round(12 × pitchTw / (em × size))`, gated on `loFaceEm(face) >= 0` with `Arial` mapped
-  to Liberation Sans's 1.1509, and fixes the height accounting in `spacingTw` so the solved line is
-  not charged as extra page height.
-* `ATTEMPTS.json` — the attempt, in the same run that made it.
-
-## What remains
-
-Stage B: **183 pending rows**, to be taken in `pending.py`'s order, row 1 first. No new class until
-that list prints zero — `classpick.py` refuses one and it is right to.
-
-## How long the run took
-
-58 minutes, claim at 17:31 UTC to this report at 18:29 UTC.
-
-## One thing this run did not do, said plainly
-
-It did not land a document fix. It lowered nothing that counts as clean and closed one row by
-evidence rather than by a patch. The measured finding is that a single change worth **51 documents
-better** is blocked by **14 documents worse**, and the run identified the exact gate the repository
-already owns to separate them — `loFaceEm()` — and did not have the runway to build and measure it.
-That is a FINDING, not a success, and it is recorded as one.
-
----
 
 ## Clean count
 
@@ -118,14 +15,15 @@ That is a FINDING, not a success, and it is recorded as one.
 
 ## Progress
 
-| Check-instances passing | **9746** of 10595 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **850** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 1 of 158 restamped row(s) do NOT carry the tree's document bytes: legal-pleading-us-02 vs those verdicts are inherited for a DIFFERENT document and are not true of this engine - re-measure them |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (58 h ago) vs the oldest verdict in the store is a day or more old |
+| Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -136,15 +34,19 @@ That is a FINDING, not a success, and it is recorded as one.
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:80_gstin_pan_cin_ifsc_table` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:53 | **reverted** | None/None | p2w.floorSolve=1: DocxWriter spacing() floored branch wrote line=pitchTw under lineRule=auto, so the reader advances pitchTw/240 x its own line height - the pitch is scaled by boxTw/240 (x0.72 at 7.5p |
+| 00:28 | **reverted** | 0/6 | ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved: no document became clean this run
 >
@@ -156,25 +58,25 @@ That is a FINDING, not a success, and it is recorded as one.
 > of its fix touched every table that follows prose. This run did not guess at that shape. It read the
 > engine's own numbers first:
 >
->     P2W_JAVA_OPTS="-Dp2w.traceLines=/scratch/work/trace.tsv" measure1.py 06_rect_...
+> P2W_JAVA_OPTS="-Dp2w.traceLines=/scratch/work/trace.tsv" measure1.py 06_rect_...
 >
->     1 flowRow     y=350.00  before=314 line=12   Sub Total
->     1 flowFromBox y=356.00  before=109 line=10   Amount in words: Rupees One Thousand Three H
->     1 flowRow     y=363.00  before=129 line=12   Discount 5%
->     1 flowFromBox y=370.00  before=129 line=11   Pharmacist: K. Ramesh, D.Pharm  •  Reg. No.
->     1 flowRow     y=376.00  before=108 line=12   CGST 6%
->     1 flowFromBox y=384.00  before=149 line=10   Store timing: 8:00 AM to 10:00 PM, all days
->     1 flowRow     y=389.00  before=89  line=12   SGST 6%
->     1 flowFromBox y=398.00  before=169 line=10   Prescription No. 4471 dt. 02-09-2025 — Dr. S
->     1 flowRow     y=415.00  before=328 line=13   NET AMOUNT
->     1 flowFromBox y=430.00  before=290 line=10   Goods once sold are not returnable. Keep med
+> 1 flowRow     y=350.00  before=314 line=12   Sub Total
+> 1 flowFromBox y=356.00  before=109 line=10   Amount in words: Rupees One Thousand Three H
+> 1 flowRow     y=363.00  before=129 line=12   Discount 5%
+> 1 flowFromBox y=370.00  before=129 line=11   Pharmacist: K. Ramesh, D.Pharm  •  Reg. No.
+> 1 flowRow     y=376.00  before=108 line=12   CGST 6%
+> 1 flowFromBox y=384.00  before=149 line=10   Store timing: 8:00 AM to 10:00 PM, all days
+> 1 flowRow     y=389.00  before=89  line=12   SGST 6%
+> 1 flowFromBox y=398.00  before=169 line=10   Prescription No. 4471 dt. 02-09-2025 — Dr. S
+> 1 flowRow     y=415.00  before=328 line=13   NET AMOUNT
+> 1 flowFromBox y=430.00  before=290 line=10   Goods once sold are not returnable. Keep med
 >
 > That is the diagnosis, and it is not the one the previous finding guessed. The page's two columns are
 > laid as **one flow**, so each line's pitch is the gap to the line *beside* it — 5.95 to 8.95 pt under
 > 7.5 to 8.5 pt type. Every one is under one line box, so `DocxWriter.spacing()` floors it and emits
 > `w:lineRule="auto"` with `w:before="0"`:
 >
->     <w:spacing … w:before="0" w:after="0" w:line="119" w:lineRule="auto"/>   Amount in words …
+> <w:spacing … w:before="0" w:after="0" w:line="119" w:lineRule="auto"/>   Amount in words …
 >
 > Under `auto` a reader advances `line/240 × its own line height`, not the pitch in twips. The pitch is
 > therefore scaled, once per floored paragraph, and ten of them is the 9 pt compression the pixel
@@ -184,11 +86,11 @@ That is a FINDING, not a success, and it is recorded as one.
 > So the attempt was a change, not a reading: solve `lineOut` so the advance equals the pitch the page
 > drew. Built, and the row closed —
 >
->     06_rect_paid_stamp_red_transparent   share5 0.00  share10 0.00  median 0.96  max 2.40  clean/none
+> 06_rect_paid_stamp_red_transparent   share5 0.00  share10 0.00  median 0.96  max 2.40  clean/none
 >
 > — and then the full corpus was measured on **both** arms, all 244 documents, one JVM per document:
 >
->     BETTER 51    SAME 178    WORSE 14
+> BETTER 51    SAME 178    WORSE 14
 >
 > Best movers: `66_two_col_footnotes_bottom` 78.06 → 2.92, `312_affidavit_stamp_paper` 64.13 → 1.99,
 > `gst-invoice-horizontal-rules-only` 46.21 → 0.38, `eq-inline-01` 38.86 → 6.16,
@@ -227,11 +129,10 @@ That is a FINDING, not a success, and it is recorded as one.
 >
 > The honest sentence is: 51 documents better, 14 worse, nothing landed. That is a finding, and it is
 > in `FINDINGS/20DEC-FLOORSOLVE-THE-FLOORED-AUTO-LINE-SCALES-THE-PITCH-20DEC-fixer.md`.
-
-### The run before this one said
-
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 22% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -252,12 +153,12 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 23:01 → running · 58 min |
+| Slot window | 00:22 → running · 10 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
-| Longest silence | **30.1 min** — from 23:18:55, after `p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **50 min of 57 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **5.1 min** — from 00:22:17, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 9 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -265,16 +166,9 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **10 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###############` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
-- `stage B, row 1 regression analysis`
-- `floorSolve fix: row1 3.66->0.00, full-corpus regression now`
+| setup - claim, housekeeping, reading the gate | **1 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###########` |
+| record - attempt, handoff, class rows | **3 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -297,3 +191,81 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## Which stage, and the two counts that decide it
+
+**STAGE B** - both refusal counts read **0**, so no `[page-count]` row is the work and `pending.py`'s
+own list is. Google is primary and it is named first.
+
+| gate | refused (page count) | pass every check offered |
+|---|---:|---:|
+| **Google (primary)** | **0 of 243** | **21 of 243** |
+| LibreOffice (secondary) | **0 of 244** | **70 of 244** |
+
+`gverify.py --report`: 243 verified, 21 pass every check offered, 222 fail at least one, 0 refused.
+`gverify.py --matrix`: LibreOffice 70 of 244, Google 21 of 244.
+
+## The slot, and the patch that landed
+
+The :50 run was not wedged - it had finished and released at 18:31 UTC (`ca04e98ab`). The claim was
+free, `round.py --claim-fixer` took it, and it recovered the dead 23:01 record on the way in.
+
+| patch | outcome |
+|---|---|
+| `gverify.py --matrix` banner | **LANDED** (`cf11d172f`) |
+| engine (`DocxWriter.java`) | probe only, **reverted** - the tree builds the engine every stored verdict is current against |
+
+The banner fix: `--matrix` printed **"MOVED: this table is stale, re-run --matrix"** directly above
+**"Google on the tree engine 243 of 244"** and **"LibreOffice on the tree engine 244 of 244"**. One
+pair of 244 was not on the tree engine, so the branch that names the bytes did not fire and the modal
+engine string then declared the whole table stale. The remedy a reader takes from that line is a full
+Google re-measure, about a thousand Drive calls over several runs, to re-learn 243 verdicts that are
+current by their bytes. The line now prints the quantity the counts print - "1 of 244 pair(s) not on
+this engine; the other 243 are current by their bytes, so this table is not stale" - and keeps the
+word stale for the one case where it is true, every pair.
+
+`regress.py --check`: **PASS**. `txt-gate/regress-txt-gate.sh`: **GATE: PASS** (244 compared).
+
+## The row this run worked, and what it proved
+
+`pending.py` row 1, `regression:80_gstin_pan_cin_ifsc_table`, **attempt 3 of 5, reverted**. Attempt 1
+retired the cell fill and was refused for six documents; attempt 2 called it the same lever. This run
+asked what neither asked: is there a dose, or a row test, that separates the documents the fill helps
+from the ones it hurts.
+
+`MAX_FILL_TW` was made a property and swept over the six documents the retirement touches, every dose
+scored with `p2w.measure_doc` - the harness reproduces `RANKING.csv` exactly on all six, so these are
+the gate's own numbers. The full curve, the row dump with `cellPlaced` instrumented, and the argument
+are in
+`FINDINGS/21DEC-THE-FILL-IS-A-TRADE-AT-EVERY-DOSE-AND-THE-ROW-CANNOT-DECIDE-21DEC-fixer.md`.
+
+The two results that matter: every dose that improves the row makes `payslip-label-left-amount-right`
+6.80 worse, and **the discriminator is proved impossible on the declaration** - salary-slip's firing
+row is payslip's firing row to the twip with the opposite verdict, and marksheet's is the row's own to
+the twip with the opposite verdict. All six documents' firing rows are `cellPlaced=true`, so no test
+on row height, before, box, deficit, share of row or `cellPlaced` separates them. What separates them
+is the source page's ink at the row's foot, which the writer does not model.
+
+The sweep also found a defect of the code's own prose: `DocxWriter.java:10332` documents a
+`cellPlaced` guard that the condition at `:10371` does not implement - the fill fires on placed cells
+50/50, 48/48, 82/82, 36/36 and 66/70, spending the page's own slack, which is exactly what that
+comment says it must not do. It is not landable as a fix (adding the guard is the T=0 trade above);
+it is recorded so the next run does not trust the comment.
+
+Row 2 (`regression:14_stamp_chars_positioned_td`) was opened and measured - share5 6.84, 36/42 - and
+its cause is written down as a **lead, not an attempt**, because no change was built: the stamp's
+rotation is emitted and correct (`a:xfrm rot="420000"`, the source's own 7.00 deg) and LibreOffice
+renders that textbox flat, which is the LO-side displacement. The next run's first question there is
+which renderer honours `rot` on a `wps:wsp` textbox with `backgDoc=1` and `wrap=none`, not how to
+compute the angle.
+
+## What remains, and what this run did not do
+
+- **Pending** is unchanged at the claim's count: 158 closeable by a patch, 25 with no verdict, 0
+  blocked on a Google measurement. Row 1 sits at attempt 3 of 5.
+- **Google clean is 21.** The goal is 243 of 244. Nothing this run moved that number, and the report
+  says so rather than implying otherwise: no document became clean, no share5 fell corpus-wide, and
+  the engine is byte-identical to what it cloned.
+- The two things that outlive the run: a banner that no longer sends the next run into a re-measure
+  it does not need, and a proof that the fill family is closed at every dose and cannot be separated
+  on the row - so the remaining attempts on that row must come from the source ink.

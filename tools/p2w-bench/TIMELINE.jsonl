@@ -33752,3 +33752,10 @@
 {"t": 1797793134.5162046, "ist": "00:28:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797793134.53794, "ist": "00:28:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797793138.8520525, "ist": "00:28:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797793308.250046, "ist": "00:31:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797793334.1863573, "ist": "00:32:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797793339.6843228, "ist": "00:32:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797793342.5864484, "ist": "00:32:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797793348.1995428, "ist": "00:32:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797793376.0159485, "ist": "00:32:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797793381.6007626, "ist": "00:33:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
