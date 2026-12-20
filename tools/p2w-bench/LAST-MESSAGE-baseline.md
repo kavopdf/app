@@ -1,10 +1,14 @@
 # P2W Baseline - Run Report
 
-**20 Dec 2026 · 07:09 IST**
+**20 Dec 2026 · 13:17 IST**
 
-> 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
+> 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 123.5% FURTHER from the 15 Nov baseline than it started.
 
-Stood down at 07:09 IST: the phase is `fix`, not `measure`, and the .txt table is already current against the engine and verifier now in the tree, so a conversion and re-score could not have moved a single row. Nothing was converted, nothing was measured, and no slot was claimed. The brief's section 0 check was run against `current`, not `state`, and it came back current on both the clone and after rebasing onto the fixer's latest beacons.
+This run stood down: the phase is `fix`, so the corpus belongs to the fixer, and the `.txt` table
+came back `current` against the engine in the tree, so there was nothing to refresh. No document was
+converted or re-scored this run, no LibreOffice re-measurement was run, and no regression row was
+cleared - the conversion loop and any soffice render write no beacon, so absence of that work here is
+the honest reading of this report, not a missing step.
 
 ## Corpus
 
@@ -22,9 +26,9 @@ Stood down at 07:09 IST: the phase is `fix`, not `measure`, and the .txt table i
 
 | | baseline | now | change |
 |:--|--:|--:|--:|
-| mean share@5 | 6.71 | **14.88** | +121.66% |
-| documents improved at all (any fall) | | **41** | |
-| documents worse than the 15 Nov baseline (frozen debt) | | **154** | LOOK |
+| mean share@5 | 6.71 | **15.01** | +123.49% |
+| documents improved at all (any fall) | | **40** | |
+| documents worse than the 15 Nov baseline (frozen debt) | | **155** | LOOK |
 | of those, new since the last measurement (what the gate refuses) | | **0** | none |
 
 Regressions are a defect, not a result:
@@ -40,3 +44,5 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
+
+## 20 Dec 13:17 IST - stood down: phase is fix. Nothing measured this run; the .txt table was already current.
