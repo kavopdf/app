@@ -7375,3 +7375,40 @@ drop, with `share10` 0.03 -> 0.01 and `median` 1.92 -> 1.44. It is one global co
 document that enters the auto branch, so it must be fitted across all 244 against
 `benchmarks/gverify/*.json` `med_dy` and passed through `regress.py --check` before it lands. A
 single-document dose is not a rule.
+
+## 2026-12-20 06:10 IST (watchdog) — classify stopped 7.3 h, and no `cron` tool to move it
+
+Read, not reported. health.py prints: measure-google done 0.5 h, matrix done 0.5 h, classify
+**stopped 7.3 h**, fix moving (8 attempt(s) in 3 h, age 0.3 h), txt moving (233 clean, 11 failing,
+age 0.5 h).
+
+The classify stop is evidence, not age alone. health.py calls a class table `superseded` when it is
+newer than the newest Google result and `stopped` when it is older; it printed `stopped`, so
+`benchmarks/DEFECT-CLASSES-GOOGLE.md` predates the Google results that landed 0.5 h ago. A classify run
+is due and none has landed in 7.3 h. The classifier cron (01M733RFR3D71C2E0T2TQ9PW0R, hourly :40) last
+beat 2026-12-18 13:51 IST, 40 h ago.
+
+What is missing, exactly: this watchdog has no `cron` tool, so a paused or zombie cron cannot be moved
+by automation. The calls that would answer it are `cron(action="list")`, then
+`cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")` to see whether the runs are failing or
+`next_fire_at` is stale, then `cron(action="pause", cron_id=...)` followed by
+`cron(action="resume", cron_id=...)` if it is stale. None of those exist in this tool list, so no cron
+was listed, paused, resumed, deleted or recreated, and no id changed. **This is a missing tool, not a
+decision waiting on a person.**
+
+## 2026-12-20 06:10 IST (watchdog) — the trend row did not move, with the fixer's attempt count beside it
+
+progress.py appended 2026-12-20: docx open 161/243, txt failing 11/244, google 244 (clean 13). Against
+2026-12-19 that is 161 -> 161, 11 -> 11, 244 -> 244, 13 -> 13. Flat on all four.
+
+Beside it: 8 attempt(s) in 3 h (health.py). The fixer is attempting; nothing it attempts is landing as a
+closed document. That is the flat-row signal, and it reads the same as the 03:07 watchdog row one day
+earlier. What would overturn it: an attempt that lands on a named .txt check and moves txt failing off 11.
+
+## 2026-12-20 06:10 IST (watchdog) — the slot was checked and NOT released
+
+ROUND.json shows the fixer slot claimed at 05:55 IST; status.py reads SILENT with a 15 min beacon age.
+round.py's CLAIM_STALE_MIN for the fixer is 45 min, so the run is inside the window the pipeline itself
+waits for, health.py correctly reads fix as moving, and no later run is blocked by it. STEP 4 D was not
+run: `round.py --release-fixer --force` would release a claim that is not dead. STEP 4 C does not apply
+either - `round.py --phase` prints `fix`, so the phase is not done and `--reopen` has nothing to reopen.
