@@ -7574,11 +7574,15 @@ identity without the count moving, which would make this a ranking defect rather
 
 ## 2026-12-20 15:12 IST (watchdog) - the fixer slot was held by a dead claim and it was released on the 12 Dec threshold
 
-**Nothing was stopped.** `health.py --stalled` prints "nothing is stopped" over all five rows:
-measure-google `unreadable` 8 of 244 at 1.2 h, matrix `done` 244 of 244 at 1.2 h, classify `waiting`
-at 0.2 h, fix `moving` at 1.2 h with 0 attempt(s) in 3 h, txt `moving` 233 clean and 11 failing at
-0.2 h. STEP 4 A and B have nothing to act on, and STEP 4 C does not apply - `round.py --phase` prints
-`fix`, so there is nothing to reopen.
+**The fix row read `moving` when this pass opened, and that reading was the claim talking.**
+`health.py` at 15:03 read measure-google `unreadable` 8 of 244 at 1.2 h, matrix `done` 244 of 244 at
+1.2 h, classify `waiting` at 0.2 h, fix `moving` at 1.2 h with 0 attempt(s) in 3 h, txt `moving` 233
+clean and 11 failing at 0.2 h, and `--stalled` printed "nothing is stopped". A held claim counts as
+movement to that row. Once the dead claim below was released, the same tool on the same data read fix
+`stopped` with 0 attempt(s) in 3 h, and `--stalled` printed "STOPPED: fix". So the stage has not been
+moving; the claim was the only thing saying it was, and that is the failure this file exists to catch.
+STEP 4 C does not apply - `round.py --phase` prints `fix`, so there is nothing to reopen - and STEP 4
+A and B need the `cron` tool, which this pass does not have.
 
 **The trend row was amended, not appended, and it moved on one column.** `progress.py` found today's
 row already written and disagreeing with the live tables - google stored 11/13 against a live 11/21 -
