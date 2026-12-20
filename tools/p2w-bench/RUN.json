@@ -1,16 +1,13 @@
 {
- "agents": [
-  "regrA-01",
-  "regrB-06"
- ],
- "attempts": 1,
- "class": "regression:80_gstin_pan_cin_ifsc_table",
- "docs_improved": 0,
- "ended": "00:52",
- "ended_ts": 1797794570.8934345,
+ "started_ts": 1797795066.9401517,
+ "started": "01:01",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "00:22",
- "started_ts": 1797792722.042328
+ "needs_human": 0
 }
