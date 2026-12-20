@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 18:18 |
-| ended | 19:18 |
-| how it ended | forced |
+| started | 19:59 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 185 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 184 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| explGATE-01 | explore | GATE | what do pending.py 196 and classpick.py 48 each count, and does regres | 20:24 | 14:40 | running |  |
 | regrA-01 | regression:gst-invoice-multipage-item-table | A | the rewrite trigger's googleExtraTw charge on a table page - measured  | 21:38 | 21:40 | running |  |
 | pipeB-01 | pipeline | B | sweep tools/p2w-bench for numbers printed against the wrong population | 21:38 | 21:41 | running |  |
 | regrgeneral-purpose-01 | regression:mutual-fund-statement | general-purpose | fit the per-line Google charge against displacement.med_dy for all 244 | 02:36 | 02:29 | running |  |
@@ -60,14 +59,13 @@ unfinished work, not as a result.
 | riskB-01 | risk-bound | B | render 18 documents in LibreOffice before and after the cellbox repair | 16:36 | 16:44 | running |  |
 | regrExplore-01 | regression:table-across-page-break-repeated-header | Explore | is 18_displacement mispairing repeated text across pages, or is the dr | 18:34 | 18:30 | running |  |
 | regrExplore-02 | regression:table-across-page-break-repeated-header | Explore | map all 185 pending rows by kind and failing check, and the past-attem | 18:34 | 18:28 | running |  |
+| Expl-01 | Explore |  |  | 20:11 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:34` agent deployed: regression:payslip-label-left-amount-right / A - audit the metric arithmetic: grey ink, the 2.40 pt tolerance, and whether a metr
-- `08:34` agent deployed: regression:payslip-label-left-amount-right / B - audit the two-renderer geometry decomposition and name the w:before each rendere
 - `08:34` agent landed: regression:payslip-label-left-amount-right / A -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md
 - `08:34` agent landed: regression:payslip-label-left-amount-right / B -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md
 - `10:04` attempt 24 on 18_displacement -> kept (1/56 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:33` attempt 5 on regression:table-across-page-break-repeated-header -> reverted (0/1 moved)
 - `18:34` agent deployed: regression:table-across-page-break-repeated-header / Explore - is 18_displacement mispairing repeated text across pages, or is the drift real
 - `18:34` agent deployed: regression:table-across-page-break-repeated-header / Explore - map all 185 pending rows by kind and failing check, and the past-attempt reasons
+- `20:10` attempt 3 on regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved)
+- `20:11` agent deployed: Explore /  - 
 
 ## Where the rest of the state lives
 

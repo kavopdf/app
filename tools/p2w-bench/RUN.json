@@ -1,7 +1,9 @@
 {
- "agents": [],
+ "agents": [
+  "Expl-01"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "regression:06_rect_paid_stamp_red_transparent",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

@@ -33441,3 +33441,19 @@
 {"t": 1797777624.3294306, "ist": "20:10:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797777635.046477, "ist": "20:10:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797777639.2803786, "ist": "20:10:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797777651.043115, "ist": "20:10:51", "ev": "attempt", "d": "regression:06_rect_paid_stamp_red_transparent -> lead"}
+{"t": 1797777651.066918, "ist": "20:10:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797777651.0885983, "ist": "20:10:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797777655.3973699, "ist": "20:10:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797777673.9412274, "ist": "20:11:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797777679.4970052, "ist": "20:11:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797777681.7581973, "ist": "20:11:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797777687.2630093, "ist": "20:11:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797777702.0428724, "ist": "20:11:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797777702.0675776, "ist": "20:11:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797777708.8307548, "ist": "20:11:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797777708.893469, "ist": "20:11:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797777741.1863759, "ist": "20:12:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797777746.6126041, "ist": "20:12:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797777748.9772642, "ist": "20:12:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797777754.4807916, "ist": "20:12:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
