@@ -1,15 +1,11 @@
 {
  "name": "scan-form-shadow-06",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-20T07:42:03",
- "passed": 38,
+ "rc": 0,
+ "at": "2026-12-20T08:19:53",
+ "passed": 41,
  "total": 41,
- "failed": [
-  "05_chars_extra",
-  "13_text_colours",
-  "28_clipped_at_edge"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
@@ -22,7 +18,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "30fe780af4aa624aef71f90ac77421377a66c0fe00a510856127075b283d6b7d",
- "engine": "a252139c6eb989ca",
+ "docxml": "4034ac0299c71b9dd229ff89635564ef02bd71b686a9ebe12daf5cef175de04d",
+ "engine": "52aee07e3fb0f26f",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

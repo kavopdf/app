@@ -126,6 +126,26 @@ public final class PdfToWord {
          * margin over "Name of candidate". See {@code DocxWriter.pinnedBoxes}.
          */
         public boolean pinned;
+        /**
+         * True when this paragraph is a scanned page's OCR text - a searchable text layer for a
+         * page that has NO text of its own.
+         *
+         * <p>MEASURED 20 DEC 2026, AND IT IS A PRODUCT DEFECT, NOT A METRIC ONE. The OCR blocks
+         * were written as ordinary body paragraphs at the top of the page, so the render carried
+         * the page's whole transcript in 11 pt black ON TOP OF the scan image it describes.
+         * {@code scan-form-clean-05} opened in LibreOffice as the scanned form with the words
+         * "ANNAPURNA POLYMERS PVT." through "White copy : Stores | Yellow copy : Accounts" typed
+         * across its header and its table, and read 569 characters where the source has 0
+         * ({@code 05_chars_extra}), 21 runs clipped at the edge ({@code 28_clipped_at_edge}) and
+         * {@code 13_text_colours}. The same three checks, in that same order, on all eight scan
+         * documents in the corpus.
+         *
+         * <p>The text is kept and marked {@code w:vanish} instead: it stays in the .docx as the
+         * searchable layer a scanned page needs, and it renders as nothing, which is what the
+         * page drew. Measured on the same document: 41/41 in LibreOffice, the render's text
+         * layer 0 characters, equal to the source's 0.
+         */
+        public boolean hidden;
         public int column;           // which column band it sits in
         /** The lines the PDF actually drew, in order. A .txt has no paragraph concept, so the
          *  plain-text output keeps them instead of hard-wrapping a paragraph back into lines
@@ -193,6 +213,7 @@ public final class PdfToWord {
             q.right = right;
             q.stamp = stamp;
             q.pinned = pinned;
+            q.hidden = hidden;
             q.column = column;
             q.lines.addAll(lines);
             q.lineX.addAll(lineX);
@@ -1017,6 +1038,9 @@ public final class PdfToWord {
                     if (t.isEmpty()) continue;
                     Para p = new Para();
                     p.runs.add(new Run(t.replaceAll("\\s*\\n\\s*", " "), false, false, 11f));
+                    // The page has no text layer: this is a transcript of a picture, and a
+                    // transcript drawn over the picture is not the page. See Para.hidden.
+                    p.hidden = true;
                     p.top = 0;
                     page.blocks.add(p);
                     report.paragraphs++;
@@ -1043,6 +1067,9 @@ public final class PdfToWord {
                     if (t.isEmpty()) continue;
                     Para p = new Para();
                     p.runs.add(new Run(t.replaceAll("\\s*\\n\\s*", " "), false, false, 11f));
+                    // The page has no text layer: this is a transcript of a picture, and a
+                    // transcript drawn over the picture is not the page. See Para.hidden.
+                    p.hidden = true;
                     p.top = 0;
                     page.blocks.add(p);
                     report.paragraphs++;

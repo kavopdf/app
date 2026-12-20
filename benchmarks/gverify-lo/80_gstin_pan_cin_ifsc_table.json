@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render": "/scratch/tmp/lo-one-c6njy_kp/80_gstin_pan_cin_ifsc_table.pdf",
+  "render": "/scratch/tmp/lo-one-yby8pvma/80_gstin_pan_cin_ifsc_table.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "a252139c6eb989ca",
+  "engine": "52aee07e3fb0f26f",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -299,5 +299,5 @@
   },
   "document": "80_gstin_pan_cin_ifsc_table",
   "source_file": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-c6njy_kp/80_gstin_pan_cin_ifsc_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-yby8pvma/80_gstin_pan_cin_ifsc_table.pdf"
 }

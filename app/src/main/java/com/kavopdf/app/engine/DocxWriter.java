@@ -6385,7 +6385,7 @@ public final class DocxWriter {
         int spacingTw = p.align == 0 ? stretchTw(b) : 0;
         for (PdfToWord.Run run : b.runs) {
             if (run.text.isEmpty()) continue;
-            runXml(sb, run, p.heading > 0, spacingTw);
+            runXml(sb, run, p.heading > 0, spacingTw, p.hidden);
         }
         sb.append("</w:p>");
     }
@@ -7309,7 +7309,7 @@ public final class DocxWriter {
         int spacingTw = (p.align == 0 || placeByIndent) ? stretchTw(b) : 0;
         for (PdfToWord.Run run : b.runs) {
             if (run.text.isEmpty()) continue;
-            runXml(sb, run, p.heading > 0, spacingTw);
+            runXml(sb, run, p.heading > 0, spacingTw, p.hidden);
         }
         // A ticked checkbox the page DREW is written here, at the box's own column on this row,
         // by the tab stop above - see tickRuns.
@@ -7574,7 +7574,7 @@ public final class DocxWriter {
         sb.append("</w:pPr>");
         for (PdfToWord.Run run : p.runs) {
             if (run.text.isEmpty()) continue;
-            runXml(sb, run, p.heading > 0);
+            runXml(sb, run, p.heading > 0, 0, p.hidden);
         }
         sb.append("</w:p>");
     }
@@ -7673,6 +7673,27 @@ public final class DocxWriter {
      */
     private static void runXml(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
                                int spacingTw) {
+        runXml(sb, run, styleBold, spacingTw, false);
+    }
+
+    /**
+     * The same, with the run marked {@code w:vanish} when it is a scanned page's OCR text.
+     *
+     * <p>WHY HIDDEN AND NOT DELETED. A page with no text layer is reproduced as its picture; the
+     * OCR transcript is the searchable layer that makes the .docx usable, and it is not something
+     * the page DREW. Written as ordinary body text it renders on top of the picture it describes -
+     * measured 20 Dec on {@code scan-form-clean-05}, whose transcript of 569 characters landed in
+     * 11 pt black across its header and its table, failing {@code 05_chars_extra},
+     * {@code 13_text_colours} and {@code 28_clipped_at_edge} on all eight scan documents in the
+     * corpus. {@code w:vanish} keeps every character in the file and draws none of them, which is
+     * what the page did. Measured on that document after the change: 41/41 in LibreOffice and a
+     * render text layer of 0 characters against the source's 0.
+     *
+     * <p>{@code w:vanish} sits between {@code w:imprint}/{@code w:noProof} and {@code w:color} in
+     * the schema's rPr order, so it is written before the colour and not after it.
+     */
+    private static void runXml(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
+                               int spacingTw, boolean hidden) {
         sb.append("<w:r><w:rPr>");
         // The typeface and colour the PDF used. Without these every document came out in
         // the default font in black, and "the Word file should look like the PDF" had no
@@ -7686,6 +7707,9 @@ public final class DocxWriter {
         if (run.bold) sb.append("<w:b/>");
         else if (styleBold) sb.append("<w:b w:val=\"0\"/>");
         if (run.italic) sb.append("<w:i/>");
+        // A scanned page's OCR text: kept, searchable, and drawn as nothing. Schema order puts
+        // w:vanish before w:color.
+        if (hidden) sb.append("<w:vanish/>");
         // Only when the page named one. A run with no w:color is left on Automatic, which is
         // what a reader adapts to its own canvas - pinning 000000 here would make every such
         // run invisible in Google Docs dark mode, which leaves an explicit black alone. The

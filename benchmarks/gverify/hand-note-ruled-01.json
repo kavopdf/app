@@ -1,15 +1,11 @@
 {
  "name": "hand-note-ruled-01",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-20T07:40:53",
- "passed": 38,
+ "rc": 0,
+ "at": "2026-12-20T08:18:53",
+ "passed": 41,
  "total": 41,
- "failed": [
-  "05_chars_extra",
-  "13_text_colours",
-  "28_clipped_at_edge"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
@@ -22,7 +18,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "c38a32707b87c98a246f5130c71bfbc1c3e18383090ccfb8efefa5c527a03549",
- "engine": "a252139c6eb989ca",
+ "docxml": "0e954de4b9b6149bd036322602ef6fa84699df54f58847b6223637cc11664cc8",
+ "engine": "52aee07e3fb0f26f",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

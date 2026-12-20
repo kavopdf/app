@@ -191,10 +191,10 @@
 "gst-invoice-horizontal-rules-only": "26f5fccc806fcb82ab290c8beed7ac761c33af2945ce40d3fed9132610b41eaf",
 "gst-invoice-multipage-item-table": "74b1ddde42a92bad8181f431c5e83f6c370ba9e74955ff133a9b7cb068054453",
 "gst-invoice-with-qr-code": "dd565cae5ab8141f6e0cf329a2482ca28409b53f65d8c739042d2649bad1551e",
-"hand-note-mixed-03": "6a723157ec8cdece3bea54a7e56668a6e69da73e2cdd62c66dde873eaba07421",
-"hand-note-plain-02": "d5444252e19cdf30fff56061f1578288d84ec1efa499fe8b39bcab0eab6c88d4",
-"hand-note-ruled-01": "c38a32707b87c98a246f5130c71bfbc1c3e18383090ccfb8efefa5c527a03549",
-"hand-note-stamp-04": "9aedc66bf98524eae0bd361416f067bc93487517d7a3abbce3dadde7d129121b",
+"hand-note-mixed-03": "db61d661f3ddbe8ea3e5d9ee40642e6a4d7c6ae6aced9f94aa71f82228ddfa6f",
+"hand-note-plain-02": "09a2fb8a15626d59d17da7527d5954f62ebe630a06d7d4b8f885f85e9cbb597a",
+"hand-note-ruled-01": "0e954de4b9b6149bd036322602ef6fa84699df54f58847b6223637cc11664cc8",
+"hand-note-stamp-04": "480b08dc3e29a2a7911c7c814268e25a1cf3e6db7a99c09d31af9e94b03ce186",
 "insurance-policy-schedule": "890b19cb1f3c5f5f8b2c3eefe5890604c27bdfb9d043a4fa7fa28830b636ca1e",
 "invoice-line-items-qty-rate-amount": "7fac546933e4155d058a238e62909fd6f2a9a9cae1844be0908b7fa04abbc3bd",
 "itr-computation-with-slab-table": "3fa6349db2dcc150237bba53e9346531d3344a329fa970c301bec87077733ce0",
@@ -223,10 +223,10 @@
 "report-2col-table-spanning-both-columns": "e78950e6e79415987ebec5029044e9532c0b93ab41897de7771a0494e95d04c8",
 "salary-slip-corporate": "0615701294d16916ae9d977fffc381b8a043d2f991da93deb113096a6a862268",
 "salary-slip-factory-wages": "ac9ec3c945c54d9f55766f7c75614236ace8924c562fc6fb74ee88b4a94941df",
-"scan-form-clean-05": "c25d739096a989ecaa5993461902b2ead50a8b4148a115b7af18acda0bb69102",
-"scan-form-shadow-06": "30fe780af4aa624aef71f90ac77421377a66c0fe00a510856127075b283d6b7d",
-"scan-receipt-07": "56169c8f5559fc4706bd1522c576d5e318ce78117de702a8a0906586e96be213",
-"scan-tilted-08": "c8c8c667df602eab0180325315f17523b8e674738ce88d8264000e4158c3aa9e",
+"scan-form-clean-05": "f8027066d7764c009a9053127cecc28cb5cffa67cdfd498dfaec6435cd2ea82b",
+"scan-form-shadow-06": "4034ac0299c71b9dd229ff89635564ef02bd71b686a9ebe12daf5cef175de04d",
+"scan-receipt-07": "e26bc2a776e47612e6f976c9871467b3a83f5e9b4a6ed30a2b6257e86331b72c",
+"scan-tilted-08": "0d8411c16b0cc65a2217d2067235324c81aa93af1a563beafbf13b475986b8ac",
 "script-bengali-02": "ed74cbcfed1705c38085ab750dc59c825f5b692cf6006b849c6020736507d032",
 "script-devanagari-heavy-08": "1b92ff0295585c58227b893c3263fd8030298103c17779dcd019642a8a143ec0",
 "script-gujarati-04": "f44515ea3919b571ef996a601cdf9cc2a81fb3ce9d4d7476dd86d19000b0dbb2",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "d2cbde82f8cbf208bcfcaee20c5f5d63ba49b73b78ccf7f5e4d12aa4a674c21f",
 "very-long-single-column-table": "2dde22b39418259718202c7bc8f78f12ac49a0dda9625d0afe453a1deed9a73c"
 },
-"at": "2026-12-20T07:33:57"
+"at": "2026-12-20T08:05:08"
 }

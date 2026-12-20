@@ -5641,5 +5641,17 @@
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
+ },
+ "ocr-vanish-hidden": {
+  "kind": "construct",
+  "class": "ocr-text-layer",
+  "attempts": 1,
+  "status": "LANDED",
+  "change": "w:vanish on the OCR transcript of a page with no text layer (PdfToWord.Para.hidden + DocxWriter.runXml/flowParagraph)",
+  "measured_before": "8 documents 38/41 in Google and 38/41 in LibreOffice, failing 05_chars_extra (source 0 chars, render 569), 13_text_colours, 28_clipped_at_edge",
+  "measured_after": "8 documents 41/41 in Google and 41/41 in LibreOffice; Google clean 13 -> 21 of 244, LO 62 -> 70 of 244, refusals 0 both",
+  "engine": "52aee07e3fb0f26f",
+  "at": "2026-12-20T08:20:00",
+  "finding": "FINDINGS/20DEC-THE-SCANS-OCR-TRANSCRIPT-WAS-DRAWN-ON-TOP-OF-THE-SCAN-EIGHT-DOCUMENTS-CLEAN-20DEC-fixer.md"
  }
 }
