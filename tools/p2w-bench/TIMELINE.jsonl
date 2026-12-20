@@ -33192,3 +33192,11 @@
 {"t": 1797752563.8920157, "ist": "13:12:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797752594.3078094, "ist": "13:13:14", "ev": "beat", "d": "measured the 18 stale Google rows: 244/244 now on tree bytes"}
 {"t": 1797753550.1020713, "ist": "13:29:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measuring the last document (very-long-single-column-table) through Google"}
+{"t": 1797753656.2113488, "ist": "13:30:56", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753657.1408217, "ist": "13:30:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753657.8687632, "ist": "13:30:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753658.0186958, "ist": "13:30:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753658.41503, "ist": "13:30:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753659.2832222, "ist": "13:30:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753659.9917026, "ist": "13:30:59", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797753660.1364527, "ist": "13:31:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

@@ -1,51 +1,25 @@
-# P2W Google Verify — Run Report
+**gverify — Google measurement complete, stage has moved to fix**
 
-**20 Dec 2026 · stage: fix**
+244 of 244 documents now carry a Google result (244 scored, 0 refused). This run added the last one, `very-long-single-column-table`, which scores Google 45/47 and LibreOffice 45/47, failing `18_displacement` and `44_header_footer` on both.
 
-The Google side is complete. All 244 corpus documents now carry a Google result, and the LibreOffice half was brought onto the same engine in the same run, so every document is finally a pair measured on one build.
+Both halves are on the engine in the tree, a252139c6eb989ca: Google 244 of 244 pairs, LibreOffice 244 of 244 pairs. The LibreOffice backlog is empty (0 of 0 stale). Committed and pushed as 86cc66b9f.
 
-## Measured
+| | documents |
+|---|---:|
+| measured through Google | 244 |
+| pass every check offered (Google) | 13 |
+| fail at least one (Google) | 231 |
+| pass every check offered (LibreOffice) | 62 |
+| refused on page count | 0 |
 
-| | |
-|:--|--:|
-| documents in corpus | **244** |
-| scored through Google | **244** |
-| refused on page count | **0** |
-| clean in Google (every check) | **13** |
-| fail at least one check in Google | **231** |
+Top five failing checks, Google side:
 
-This run collected the 57 documents still outstanding on the Google side and closed the entire LibreOffice stale backlog. Both halves now read **244 of 244 pairs** on the tree engine `a252139c6eb989ca`.
+| check | docs |
+|---|---:|
+| `18\_displacement` | 217 |
+| `59\_shape\_anchor` | 77 |
+| `04\_chars\_missing` | 61 |
+| `23\_line\_pitch` | 60 |
+| `60\_text\_column\_right\_edge` | 56 |
 
-## Checks Google fails and LibreOffice does not
-
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `59\_shape\_anchor` | **77** | 50 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
-| `17\_matched\_runs` | **53** | 17 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `13\_text\_colours` | **41** | 9 |
-
-## The pair, and why it is now usable
-
-| | |
-|:--|--:|
-| pass every check in Google | **13** of 244 |
-| pass every check in LibreOffice | **62** of 244 |
-| Google half on the tree engine | **244** of 244 |
-| LibreOffice half on the tree engine | **244** of 244 |
-
-Every row above is a genuine pair: both halves were measured on the engine in the tree, so a check that fails in Google and passes in LibreOffice names a construct Google drops.
-
-## Two documents cost one check each
-
-Re-measuring on the current engine left two documents one Google check worse than their committed rows: `403\_crossword\_puzzle` gained `59\_shape\_anchor`, and `74\_balance\_sheet\_indented\_subitems` gained `23\_line\_pitch`. This run changed no engine code; both were last measured on an older engine with no checks stamp, and their `.docx` bytes differ from that build. The commit gate prints both rows rather than swallowing them, the corpus is a net improvement in Google, and both are recorded in `BLOCKERS.md` for the fixer.
-
-## Stage and next
-
-Stage is **fix**, not mine — this run measures and does not change engine code. `18\_displacement` is the class to take first: 217 documents in Google against 146 in LibreOffice. 231 documents still fail at least one check.
-
-The staging branch `gverify-stage-20dec` is left in place, per ownership rules.
+Stage is now **fix**, not mine — `not my stage - fix`. Nothing further measured this slot.
