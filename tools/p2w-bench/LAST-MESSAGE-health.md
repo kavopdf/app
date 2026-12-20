@@ -1,28 +1,33 @@
-# Pipeline health — 2026-12-20
+# P2W Watchdog - Run Report
 
-## Is it moving?
-Partly: two stages done, two moving, one stopped.
+**20 Dec 2026 · 09:03 IST**
 
-- measure-google: done, 244 of 244, age 0.5 h
-- matrix: done, 244 of 244, age 0.5 h (233 of the 244 LibreOffice results carry the engine in the tree)
-- classify: stopped, age 7.3 h
-- fix: moving, age 0.3 h
-- txt: moving, 233 clean, 11 failing, age 0.5 h
+> **1 stage(s) stopped: classify**
 
-## The trend
-Today's row against the previous one: docx open 161, txt failing 11, google 244 with 13 clean — no
-change on any of them. The fixer is inside its slot and attempting; nothing it attempts is closing a
-document. That flat row, with the fixer's attempt count beside it, is written into BLOCKERS.md.
+The picture is the same one the earlier pass this morning left: measurement and the matrix are complete, the fixer is live on the slot and landing attempts, and the .txt table is fresh. Classify is the one stage not moving, and the reason is outside the repository — the cron that writes the class table has not landed a beat in well over a day, and this watchdog has no cron tool, so it cannot list, pause, resume, delete or recreate it. I decided that stall on the evidence rather than leaving it to wait: the round is in the fix phase with a full list of open classes, so the fixer has work that does not depend on a fresh table, and reclassifying is not something this role may do. I checked the fixer slot and did not release it, and I ran no reopen because the phase is not done. Everything I did and the exact calls I could not make are in BLOCKERS.md.
 
-## The round
-round.py --phase prints fix. The slot is claimed and the run holding it is still inside round.py's own
-stale window, so fix reads moving, not hung. I did not force-release the slot: no dead run holds it.
-The reopen check does not apply — the phase is not done, so there is nothing to reopen.
+## Stages
 
-## What I acted on
-- classify: the class table is older than the newest Google result, so a classify run is due and none has
-  landed for 7.3 h. This watchdog has no cron tool. It could not list the classifier cron, read its runs,
-  or pause and resume it, so no cron was recreated and no id changed. The exact calls that are missing are
-  written into BLOCKERS.md.
-- The two fixer crons were left alone: one slot across two crons is the mechanism that survives a zombie.
-- Nothing under engine/ was touched, no verification script was edited, no past PROGRESS.md row was changed.
+
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 3.3 h |
+| matrix | done | 244 of 244 (233 on the engine in the tree) | 3.3 h |
+| classify | **stopped** |  | 10.2 h |
+| fix | moving | 1 attempt(s) in 3 h | 0.5 h |
+| txt | moving | 233 clean, 11 failing | 3.3 h |
+
+## Trend
+
+| | 2026-12-19 | 2026-12-20 | |
+|:--|--:|--:|:--|
+| Google clean | 13 | **13** | no change |
+| Google measured | 244 | **244** | no change |
+| .docx open | 161 | **161** | no change |
+| .txt failing | 11 | **11** | no change |
+
+## What this pass did
+
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* **A stage is stopped** - see BLOCKERS.md.
+
