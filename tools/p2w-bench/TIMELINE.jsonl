@@ -32669,3 +32669,4 @@
 {"t": 1797730748.9711146, "ist": "07:09:08", "ev": "beat", "d": "p2w.py: scoring eq-inline-01 (10 in this pass)"}
 {"t": 1797730755.6438503, "ist": "07:09:15", "ev": "beat", "d": "p2w.py: scoring eq-matrix-05 (12 in this pass)"}
 {"t": 1797730762.4376502, "ist": "07:09:22", "ev": "beat", "d": "p2w.py: scoring eway-bill (2 in this pass)"}
+{"t": 1797730769.291064, "ist": "07:09:29", "ev": "beat", "d": "p2w.py: scoring gst-invoice-horizontal-rules (4 in this pass)"}
