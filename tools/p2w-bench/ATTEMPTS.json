@@ -1618,6 +1618,26 @@
   "last_attempt": "2026-12-07T14:25Z",
   "state": "open"
  },
+ "INSTRUMENT_score_starvation": {
+  "attempts": 1,
+  "first_seen": "2026-12-20 01:10",
+  "history": [
+   {
+    "at": "2026-12-20 01:10",
+    "changed": {
+     "files": [
+      "benchmarks/p2w.py"
+     ],
+     "last_engine_commit": "p2w: judge a launch by the window it was given, not by the 10s launch floor - fffc0fd77"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt.py refuses this key because the ledger is keyed by benchmarks/DEFECT-CLASSES.md, and a scheduler bug has no user-visible class. Recorded here directly, in attempt.py's own schema, because OWNERSHIP 4b requires a landed change to be in this file in the run that landed it. COMMIT fffc0fd77. p2w.py's isolated retry was handed min(end,t_one+PER_DOC) seconds - as little as 12s - while _never_ran() judged that launch by SOFFICE_MIN_LAUNCH_S=10s. Measured 20 Dec on this pod, one soffice launch each: 041122-Account_Opening_Form needs 24.6s (9 pages), Account_Opening_Form_Fillable_filled needs 24.8s (9 pages). A launch given 12s therefore wrote no PDF, was charged as a DOCUMENT failure, and 2 charges reach SOFFICE_FAIL_LIMIT=2 - the document is skipped on every later call and gets no score at all. Fix: _never_ran's 'granted' half now tests PER_DOC=90 (the full window its own docstring names, and the window the retry is actually given), and prerender only launches a retry with PER_DOC left. Unit-proven, not argued: granted=90/ran=90 still CHARGED (a real failure is still detected - no detector silenced), granted=90/ran=0.2 not charged, granted=12 not charged, granted=24 not charged. regress.py --check PASS (244 docs, debt ratchet 169 frozen, none deepened), txt-gate PASS 244/244. Google clean 13 of 244, unchanged: this changes no emitted byte, it stops the scorer destroying measurements - the starvation that blocked patches/18-displacement-PGMAR-TOP-ONE-PAGE-GUARD-07DEC.patch.",
+    "total": 244
+   }
+  ]
+ },
  "TXT_COLUMN_REORDER": {
   "attempts": 5,
   "first_seen": null,
