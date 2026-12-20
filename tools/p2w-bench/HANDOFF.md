@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pagecarrier-01 | page-count | carrier | locate the blank sheet in the .docx bytes and name the arm - found bod | 08:22 | 08:20 | running |  |
-| explExplore-01 | explore | Explore | sweep 767 findings + ATTEMPTS.json + git log for every prior page-coun | 11:18 | 11:04 | running |  |
 | explExplore-02 | explore | Explore | decompose page 7 of the HEAD Google export against word/document.xml - | 11:32 | 11:44 | running |  |
 | pageExplore-01 | page-count | Explore | why three documents render one extra page in Google - the per-page dec | 12:52 | 12:20 | running |  |
 | pageExplore-02 | page-count | Explore | a cell-wrap charge for page-fit.py - the per-face line box, the exact  | 12:58 | 13:36 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | Rese-01 | Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit |  |  | 10:31 |  | running |  |
 | gene-01 | general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md |  |  | 10:31 |  | running |  |
 | gene-02 | general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md |  |  | 10:31 |  | running |  |
+| 18_dA-02 | 18_d | A | read every finding on 18_displacement and 23_line_pitch and separate c | 11:43 | 11:04 | landed | tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md |
+| 18_dB-02 | 18_d | B | decompose the residual on the 47 sole-18 documents into four shapes an | 11:50 | 12:15 | landed | tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:43` agent deployed: regression:mutual-fund-statement / general-purpose - split the 86 regression rows into document damage, instrument drift and undecida
-- `02:44` attempt 1 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
-- `02:45` attempt 1 on regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved)
-- `03:18` agent deployed: 18_displacement / A - decompose the residual after the table row pitch is corrected, from the committe
 - `03:18` agent deployed: 18_displacement / B - read DocxWriter.java and price the w:after row-height arm, with line numbers
 - `04:35` attempt 3 on regression:mutual-fund-statement -> lead
 - `04:38` agent deployed: regression:mutual-fund-statement / A - which commit made this document worse and is it a real engine regression or an u
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:31` agent deployed: general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md /  - 
 - `10:31` agent deployed: general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md /  - 
 - `11:34` attempt 26 on 18_displacement -> reverted
+- `11:43` agent deployed: 18_d / A - read every finding on 18_displacement and 23_line_pitch and separate closed arms
+- `11:43` agent landed: 18_d / A -> tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md
+- `11:50` agent deployed: 18_d / B - decompose the residual on the 47 sole-18 documents into four shapes and name the
+- `11:50` agent landed: 18_d / B -> tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md
 
 ## Where the rest of the state lives
 
