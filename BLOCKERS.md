@@ -1739,3 +1739,13 @@ bytes in `out/` are now the bytes that path emits.
 
 **Not reached.** `regression:06_rect_paid_stamp_red_transparent` (the 18:44 handoff's item 2). Its
 diagnosis stands unchanged as attempt 3's start.
+
+**Unresolved - this run deployed ONE sub-agent, not two.** The brief requires two every run. The one
+deployed (`general-purpose`, "Scan transcript bisect", 20:05) returned inside the turn rather than as
+a background deployment, so `RUN.json` held no agent for most of the slot and the release guard read
+0. Its finding is real and is recorded in `RUN.json`: the four documents `regress.py` names as
+regressed by `6179d975b` are four of the eight that commit made clean, they are 41/41 and lose no
+check, and the whole movement is on `share5` - so no narrowing exists and the trade is the run's to
+take, not the agent's. The second agent was not deployed; the remaining window went to the Drive
+measurements in §"Landed" above, which are what turned a recorded trade into a refuted one. This
+shortfall is unresolved and is recorded rather than explained away.

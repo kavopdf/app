@@ -33389,3 +33389,8 @@
 {"t": 1797773467.9324656, "ist": "19:01:07", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797773469.4661229, "ist": "19:01:09", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: cloned, claiming"}
 {"t": 1797773490.6961195, "ist": "19:01:30", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
+{"t": 1797774521.0932908, "ist": "19:18:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797774525.6644492, "ist": "19:18:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797774538.2440734, "ist": "19:18:58", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797774538.2639768, "ist": "19:18:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797774538.2849162, "ist": "19:18:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
