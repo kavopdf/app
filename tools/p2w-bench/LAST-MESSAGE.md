@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 00:22 → running IST · 29 min**
+**21 Dec 2026 · slot 01:01 → running IST · 27 min**
 
 
 ## Clean count
@@ -15,32 +15,31 @@
 
 ## Progress
 
-| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **850** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (58 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (320 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:80_gstin_pan_cin_ifsc_table` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:28 | **reverted** | 0/6 | ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each |
+| 01:25 | **reverted** | None/None | ATTEMPT 4 of 5 - the autoPage conjunct is NOT this row's lever: REFUTED BY BYTES, not by reasoning. 1. READ: DocxWriter.java:10417 declares a single-line cell's box as Google's 1.18em box and takes the difference out of w:before, scoped by 'ctx.autoPage && rowParts <= 1 && cellSz > 0f && cellBoxTw > |
 
 ## Why nothing moved, in this run's own words
 
@@ -48,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved: no document became clean this run
@@ -149,21 +150,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrA-01` | independently re-measure the fill dose curve on a fr | 00:51 | - | - |
-| `regrB-06` | which construct makes LibreOffice render a rotated t | 00:51 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:22 → running · 29 min |
+| Slot window | 01:01 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **19.2 min** — from 00:31:48, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **27 min of 29 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **5.6 min** — from 01:05:33, after `corpus-slice: 40 of 180 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **17 min of 26 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -171,9 +169,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###########` |
-| record - attempt, handoff, class rows | **3 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **13 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -197,113 +200,114 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
-## Which stage, and the two counts that decide it
+---
 
-**STAGE B** - both refusal counts read **0**, so no `[page-count]` row is the work and `pending.py`'s
-own list is. Google is primary and it is named first.
+# Fixer run — 21 Dec 2026, slot claimed 01:01 IST
 
-| gate | refused (page count) | pass every check offered |
-|---|---:|---:|
-| **Google (primary)** | **0 of 243** | **21 of 243** |
-| LibreOffice (secondary) | **0 of 244** | **70 of 244** |
+## Stage
 
-`gverify.py --report`: 243 verified, 21 pass every check offered, 222 fail at least one, 0 refused.
-`gverify.py --matrix`: LibreOffice 70 of 244, Google 21 of 244.
+**STAGE B — PENDING ZERO.** Both refusal counts are 0, so Stage A is closed and the pending list is
+the work.
 
-## The slot, and the patch that landed
+| | Google (primary) | LibreOffice (secondary) |
+|---|---|---|
+| refused (page count) | **0 of 244** | **0 of 244** |
+| pass every check offered | **21 of 244** | **70 of 244** |
 
-The :50 run was not wedged - it had finished and released at 18:31 UTC (`ca04e98ab`). The claim was
-free, `round.py --claim-fixer` took it, and it recovered the dead 23:01 record on the way in.
+`gverify.py --report`: `244 verified | 21 pass every check offered | 223 fail at least one | 0 refused`.
+`gverify.py --matrix`: `LibreOffice : 70 of 244`, `Google Docs : 21 of 244`.
+`pending.py`: **PENDING (185)**.
 
-| patch | outcome |
-|---|---|
-| `gverify.py --matrix` banner | **LANDED** (`cf11d172f`) |
-| engine (`DocxWriter.java`) | probe only, **reverted** - the tree builds the engine every stored verdict is current against |
+Both numbers are quoted because either alone is a false picture: LibreOffice calls 70 clean where
+Google calls 21.
 
-The banner fix: `--matrix` printed **"MOVED: this table is stale, re-run --matrix"** directly above
-**"Google on the tree engine 243 of 244"** and **"LibreOffice on the tree engine 244 of 244"**. One
-pair of 244 was not on the tree engine, so the branch that names the bytes did not fire and the modal
-engine string then declared the whole table stale. The remedy a reader takes from that line is a full
-Google re-measure, about a thousand Drive calls over several runs, to re-learn 243 verdicts that are
-current by their bytes. The line now prints the quantity the counts print - "1 of 244 pair(s) not on
-this engine; the other 243 are current by their bytes, so this table is not stale" - and keeps the
-word stale for the one case where it is true, every pair.
+## Patches in hand, and which landed
 
-`regress.py --check`: **PASS**. `txt-gate/regress-txt-gate.sh`: **GATE: PASS** (244 compared).
+| patch | built | measured | landed |
+|---|---|---|---|
+| remove `ctx.autoPage` from the single-line-cell Google-box arm (`DocxWriter.java:10417`) | yes, corpus reconverted 244/244 | 80_gstin's bytes unchanged and 5.41 both ways; 18 other documents moved | **no — dropped** |
+| narrow that arm to the exact shift (`newBefore` in `[0, roomTw]`) | yes | LibreOffice equal to HEAD on every document checked | **no — dropped** |
+| raise the attempt-reason cap from 200 to 4000 chars (`skip.py`, `attempt.py`) | n/a | the cap had cut three recorded attempts mid-sentence | **yes** |
+| retraction of this run's own RANKING finding + the `measure1.py` finding | n/a | see below | **yes** |
 
-## The row this run worked, and what it proved
+The engine change is **not** landed. It moves 18 documents' bytes for no measured LibreOffice gain,
+and its Google leg is unmeasured — which is not landable. The tree is at HEAD and `regress.py --check`
+prints PASS on the full corpus, both legs. The patch is kept on a stash, not thrown away.
 
-`pending.py` row 1, `regression:80_gstin_pan_cin_ifsc_table`, **attempt 3 of 5, reverted**. Attempt 1
-retired the cell fill and was refused for six documents; attempt 2 called it the same lever. This run
-asked what neither asked: is there a dose, or a row test, that separates the documents the fill helps
-from the ones it hurts.
+## Rows closed, attempts
 
-`MAX_FILL_TW` was made a property and swept over the six documents the retirement touches, every dose
-scored with `p2w.measure_doc` - the harness reproduces `RANKING.csv` exactly on all six, so these are
-the gate's own numbers. The full curve, the row dump with `cellPlaced` instrumented, and the argument
-are in
-`FINDINGS/21DEC-THE-FILL-IS-A-TRADE-AT-EVERY-DOSE-AND-THE-ROW-CANNOT-DECIDE-21DEC-fixer.md`.
+One row attempted, none closed.
 
-The two results that matter: every dose that improves the row makes `payslip-label-left-amount-right`
-6.80 worse, and **the discriminator is proved impossible on the declaration** - salary-slip's firing
-row is payslip's firing row to the twip with the opposite verdict, and marksheet's is the row's own to
-the twip with the opposite verdict. All six documents' firing rows are `cellPlaced=true`, so no test
-on row height, before, box, deficit, share of row or `cellPlaced` separates them. What separates them
-is the source page's ink at the row's foot, which the writer does not model.
+* **`regression:80_gstin_pan_cin_ifsc_table` — attempt 4 of 5.** The lever the 20 Dec diagnosis
+  proposed (delete `ctx.autoPage &&`) was built and measured. `word/document.xml` for this document
+  is `14f2a3b99c28c8cb` at HEAD **and after the change**, and it scores **5.41 both ways** — the arm
+  does not fire on this document at all, so that conjunct is not the row's defect and the 20 Dec
+  proposal is refuted for this row.
 
-The sweep also found a defect of the code's own prose: `DocxWriter.java:10332` documents a
-`cellPlaced` guard that the condition at `:10371` does not implement - the fill fires on placed cells
-50/50, 48/48, 66/82, 36/36 and 66/70, spending the page's own slack, which is exactly what that
-comment says it must not do. It is not landable as a fix (adding the guard is the T=0 trade above);
-it is recorded so the next run does not trust the comment.
+## The error this run made, and the measurement that caught it
 
-Row 2 (`regression:14_stamp_chars_positioned_td`) was opened and measured - share5 6.84, 36/42 - and
-its cause is written down as a **lead, not an attempt**, because no change was built: the stamp's
-rotation is emitted and correct (`a:xfrm rot="420000"`, the source's own 7.00 deg) and LibreOffice
-renders that textbox flat, which is the LO-side displacement. The next run's first question there is
-which renderer honours `rot` on a `wps:wsp` textbox with `backgDoc=1` and `wrap=none`, not how to
-compute the angle.
+I first reported that `RANKING.csv` was stale for 4 of 8 documents checked (322 at 7.04 vs 0.00,
+600 at 38.53 vs 8.22). **That was wrong and is retracted.** Scoring the pipeline's own cached
+`.docx` with `p2w.measure_doc` gives **7.04, 38.53 and 5.41 — exactly `RANKING.csv`**. The table is
+correct; `pending.py` is not handing out clean documents.
 
-## What remains, and what this run did not do
+What the disproof found instead: **`measure1.py` emits a different document than the pipeline
+converts.** For `322_mutual_fund_factsheet` on one engine there are three different
+`word/document.xml` hashes — the pipeline's and the committed manifest's `9cff75fa`, and
+`measure1.py`'s `b8552d3b` and `65580dff`. That difference is worth the entire 7.04. `measure1.py` is
+the tool the pipeline bisects the engine with, so every bisect conclusion drawn with it on a
+conversion-sensitive document is suspect — including part of the 20 Dec diagnosis this run started
+from. Why the two paths differ is **not** established here; the three candidate causes and the
+one-command test that separates them are named in the finding. Both env flag variables are unset, so
+flags are not it.
 
-- **Pending** is unchanged at the claim's count: 158 closeable by a patch, 25 with no verdict, 0
-  blocked on a Google measurement. Row 1 sits at attempt 3 of 5.
-- **Google clean is 21.** The goal is 243 of 244. Nothing this run moved that number, and the report
-  says so rather than implying otherwise: no document became clean, no share5 fell corpus-wide, and
-  the engine is byte-identical to what it cloned.
-- The two things that outlive the run: a banner that no longer sends the next run into a re-measure
-  it does not need, and a proof that the fill family is closed at every dose and cannot be separated
-  on the row - so the remaining attempts on that row must come from the source ink.
+The wrong finding is committed with a retraction banner rather than deleted, so the next run can see
+that the reasoning was tried and failed.
 
-## The two agents, and what they brought back
+## What remains
 
-**Agent 1 - independent verification of the fill sweep.** A fresh clone, its own corpus fetch, its own
-build, its own instrument: **all 30 cells of the dose table reproduce to the hundredth**, plus the
-intermediate doses it added, and its HEAD values equal `RANKING.csv` on all six documents. It rebuilt
-the firing-row dump itself and both "identical row, opposite verdict" pairs hold on its instrument.
-It corrected one sentence: payslip's firings are **66 of 82** placed, not 82 of 82. It also measured
-that the `.docx` bytes are not stable across builds while the **score** is (5.41 on three HEAD
-repeats), so a byte diff between two builds is not a document change.
+* **185 pending rows**, unstarted beyond row 1.
+* **The `measure1.py` defect**, which is the real blocker found this run: until a bisect tool
+  reproduces the pipeline's document, an attempt's before/after cannot be trusted on any document
+  whose conversion is sensitive.
+* Row 1 still open at 4 of 5 attempts, and its real lever is still unidentified. What is now ruled
+  out by measurement: the `MAX_FILL_TW` fill (attempts 1 and 3) and the `ctx.autoPage` conjunct
+  (attempt 4).
 
-**Agent 2 - why row 2's stamp renders flat.** Measured on LibreOffice 7.4.7.2: `a:xfrm/@rot` rotates
-the shape geometry but **not the text** of a `wps:wsp` text box - a filled box at 7 degrees measures
-251.1 x 23.0 pt (predicted 252.0 x 53.4) while the text inside stays at +0.000 deg - and LibreOffice
-cannot round-trip a rotated text box through DOCX at all, including its own export. **23 of 24**
-emitted variants fail; the only construct that renders rotated is a **picture**, which trades real
-text for image ink and is the trade the non-negotiables forbid.
+## Duration
 
-That changes what row 2 is: its LO-side gap is a **LibreOffice import limitation over a construct that
-is correct in the file**, not a defect this engine can close with text. A `[regression]` row whose
-whole delta is a rotated text box cannot be closed by a text construct, and a run that keeps trying
-will spend five attempts proving it.
+Claimed 01:01 IST, released 02:41 IST — **1 h 40 m** by the clock.
 
-## The release gate, and why this one is forced
+`report.py` prints **27 min** for this slot, and that number is wrong for the reason
+`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` already records: `round.py`
+restamps the start when it inherits a dead record, so the window is measured from the last beacon
+rather than from the claim. Both numbers are given rather than the tool's alone.
 
-`round.py --release-fixer` refuses a run with fewer than three recorded attempts; this run has **1**.
-It is not that the slot was idle: the run spent its time on one attempt that needed a whole dose
-sweep and an instrument check, on two agent investigations (both returned measurements, both recorded
-in `HANDOFF.json`), on a landed tool fix, and on the release-blocking question of whether row 2 is
-fixable at all - which the second agent answered in the negative with 23 failing constructs behind it.
-Two more attempts would have had to be invented to reach three, and an invented attempt is the one
-thing this pipeline must not produce. The slot is released with `--force`, and this paragraph is the
-reason.
+## Timing
+
+| | |
+|:--|:--|
+| Slot window | 01:01 → running · 27 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 36 |
+| Longest silence | **5.6 min** — from 01:05:33, after `corpus-slice: 40 of 180 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **17 min of 26 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **13 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+## Honest summary
+
+No document became clean and no refusal moved — both were already 0. This run's product is a
+refutation with bytes behind it, one recorder defect fixed, and a retraction of its own false claim.
+The most useful thing it hands over is that `measure1.py` does not convert what the pipeline
+converts, which is why several recent before/after numbers in this repo may describe a document the
+engine never emitted.

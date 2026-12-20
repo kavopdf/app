@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-21 00:22
+# Fixer report - 2026-12-21 01:01
 
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 00:22 → running IST · 30 min**
+**21 Dec 2026 · slot 01:01 → running IST · 27 min**
 
 
 ## Clean count
@@ -18,32 +18,31 @@
 
 ## Progress
 
-| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **850** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (58 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (320 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:80_gstin_pan_cin_ifsc_table` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:28 | **reverted** | 0/6 | ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each |
+| 01:25 | **reverted** | None/None | ATTEMPT 4 of 5 - the autoPage conjunct is NOT this row's lever: REFUTED BY BYTES, not by reasoning. 1. READ: DocxWriter.java:10417 declares a single-line cell's box as Google's 1.18em box and takes the difference out of w:before, scoped by 'ctx.autoPage && rowParts <= 1 && cellSz > 0f && cellBoxTw > |
 
 ## Why nothing moved, in this run's own words
 
@@ -154,21 +153,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrA-01` | independently re-measure the fill dose curve on a fr | 00:51 | - | - |
-| `regrB-06` | which construct makes LibreOffice render a rotated t | 00:51 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:22 → running · 30 min |
+| Slot window | 01:01 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **19.2 min** — from 00:31:48, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **27 min of 29 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **5.6 min** — from 01:05:33, after `corpus-slice: 40 of 180 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **17 min of 26 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,9 +172,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###########` |
-| record - attempt, handoff, class rows | **3 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **13 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
