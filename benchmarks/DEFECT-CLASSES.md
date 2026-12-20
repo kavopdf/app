@@ -34,7 +34,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 
 | # | document | problem | share5 | max_pt | worst_page | status | note |
 |---|---|---|---|---|---|---|---|
-| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 68.53 | 276.48 | 9 | OPEN | - |
+| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 68.08 | 276.48 | 9 | OPEN | - |
 | 2 | `69_two_col_legal_numbered_clauses` | content-present-partly-displaced | 17.71 | 22.08 | 1 | OPEN | - |
 | 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.61 | 4.32 | 1 | OPEN | - |
 | 4 | `312_affidavit_stamp_paper` | content-partly-lost-and-displaced | 64.13 | 49.92 | 1 | OPEN | - |
@@ -69,7 +69,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 33 | `very-long-single-column-table` | content-present-partly-displaced | 2.36 | 5.76 | 3 | OPEN | - |
 | 34 | `electricity-bill` | content-present-wholly-displaced | 28.83 | 15.36 | 1 | OPEN | - |
 | 35 | `salary-slip-factory-wages` | content-present-wholly-displaced | 34.21 | 12.48 | 1 | OPEN | - |
-| 36 | `table-across-page-break-repeated-header` | content-present-wholly-displaced | 2.01 | 12.00 | 2 | FIXED | no defect |
+| 36 | `table-across-page-break-repeated-header` | content-present-wholly-displaced | 32.40 | 10.08 | 2 | FIXED | no defect |
 | 37 | `table-inside-two-column-page` | content-present-wholly-displaced | 39.80 | 43.20 | 1 | OPEN | - |
 | 38 | `mobile-bill` | content-present-wholly-displaced | 29.56 | 17.76 | 1 | OPEN | - |
 | 39 | `price-list-2col-dense-right-aligned` | content-present-partly-displaced | 2.66 | 6.72 | 1 | OPEN | - |

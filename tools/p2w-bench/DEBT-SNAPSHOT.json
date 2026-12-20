@@ -1,6 +1,6 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 169,
+ "count": 170,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
@@ -168,10 +168,11 @@
   "script-kannada-05": 8.97,
   "script-mixed-indian-07": 13.37,
   "script-tamil-01": 71.03,
+  "table-across-page-break-repeated-header": 32.4,
   "table-of-contents-dot-leaders": 63.93,
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-19 07:20"
+ "taken_at": "2026-12-20 04:27"
 }

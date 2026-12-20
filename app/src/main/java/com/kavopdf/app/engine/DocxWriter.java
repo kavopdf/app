@@ -159,6 +159,48 @@ public final class DocxWriter {
     /** The share of a table gap moved from w:line (Google draws 21.6 %) into w:before (1:1). */
     private static final float SPACER_SPEND_FRAC = 0.70f;
     /**
+     * The room Google leaves a table cell's text short of the cell's declared width, in twips,
+     * and therefore the room a value that fits its cell by less than this must be given back.
+     *
+     * <p>MEASURED 20 DEC 2026 through the real Drive loop on {@code 362_price_list_dense}, one
+     * render per arm, instrument {@code verify_google.py}. The header row's "HANDLING" is 41.61 pt
+     * in a cell declared 840 tw (42.00 pt) - 0.39 pt to spare - and Google breaks it as
+     * "HANDLIN" / "G" while LibreOffice draws it on one line and the page drew it on one line. The
+     * row is {@code cantSplit} with {@code w:trHeight atLeast}, so the wrapped line makes the row
+     * taller, every row under it moves down, and the document fails {@code 18_displacement} with a
+     * rigid offset over the whole table: {@code med_dy} 16.2 pt, worst 16.2, 254 of 258 runs out.
+     *
+     * <p>WHAT GOOGLE ACTUALLY LEAVES. A negative right indent buys the text room without moving
+     * where the text starts and without changing the cell, the column or the font, so the arm is
+     * a dose-response with nothing else moving:
+     *
+     * <pre>
+     *   arm                    med_dy   "HANDLING"
+     *   HEAD (no indent)        16.18   "HANDLIN" / "G"
+     *   w:ind w:right="-10"     16.18   still broken
+     *   w:ind w:right="-20"     16.18   still broken
+     *   w:ind w:right="-30"      7.67   one line
+     *   w:ind w:right="-60"      7.67   one line
+     * </pre>
+     *
+     * <p>So the shortfall is between 1.0 and 1.5 pt on a cell with 0.39 pt to spare - about a
+     * point and a half of the cell's own width, spent on padding the declaration does not carry
+     * ({@code w:tblCellMar} is zero on every side and Google does not read it that way). Forty
+     * twips is two points: clear of the measured shortfall by half a point, and small enough that
+     * a value which already fits cannot be re-broken by it.
+     *
+     * <p>{@code w:noWrap} does NOT do this job: measured on the same document, all 260 cells
+     * carrying {@code w:noWrap} still render "HANDLIN" / "G" and {@code med_dy} stays 16.18.
+     * Google ignores it. The indent is the construct Google honours.
+     *
+     * <p>AND IT CANNOT MOVE LIBREOFFICE. The indent widens the measure; it does not move the
+     * text's start, it does not change the font, and it is applied only where the page drew the
+     * cell's text on ONE line that already fits the cell - so the reader that was already drawing
+     * it on one line has nothing to re-break. That is why this is emitted beside a measure that
+     * only ever grows, and why the full-corpus LibreOffice pass is the test of it.
+     */
+    private static final int GOOGLE_CELL_SLACK_TW = 40;
+    /**
      * The paper a page must leave below its own last ink for a table spacer to be honest, in twips.
      *
      * <p>240 tw is 12 pt: one line box at the 10 pt body size most of this corpus is set in, at the
@@ -10466,7 +10508,27 @@ public final class DocxWriter {
                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                         .append("<w:snapToGrid w:val=\"0\"/>")
                         .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
-                if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                // THE CELL'S OWN MEASURE IS A POINT AND A HALF WIDER THAN THE READER GIVES IT.
+                // See GOOGLE_CELL_SLACK_TW: a value the page drew on ONE line that fits its cell
+                // with less than that to spare is broken in half by Google and by nothing else,
+                // and the extra line makes a cantSplit row taller, which moves every row under it
+                // and fails 18_displacement over the whole table. The indent widens the MEASURE
+                // and moves nothing: w:left is unchanged, the font is unchanged, the cell and the
+                // column are unchanged. It is asked for only where the text already fits, so the
+                // reader that was already drawing it on one line has nothing to re-break.
+                int cellRightTw = 0;
+                if (!Float.isNaN(textR) && textR > 0f && rowParts <= 1 && wrapParts <= 1) {
+                    int cellSlackTw = (spanTw - insetTw) - (int) Math.ceil(textR);
+                    if (cellSlackTw >= 0 && cellSlackTw < GOOGLE_CELL_SLACK_TW) {
+                        cellRightTw = GOOGLE_CELL_SLACK_TW;
+                    }
+                }
+                if (cellRightTw > 0) {
+                    inner.append("<w:ind w:left=\"").append(insetTw)
+                            .append("\" w:right=\"-").append(cellRightTw).append("\"/>");
+                } else if (insetTw > 0) {
+                    inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                }
                 inner.append("</w:pPr>");
                 if (!cell.isEmpty()) {
                     inner.append("<w:r><w:rPr>");
