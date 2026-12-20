@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 00:22 → running IST · 29 min**
+**21 Dec 2026 · slot 00:22 → running IST · 30 min**
 
 
 ## Clean count
@@ -51,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved: no document became clean this run
@@ -161,7 +163,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:22 → running · 29 min |
+| Slot window | 00:22 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Longest silence | **19.2 min** — from 00:31:48, after `pending.py: reading the pending gate` |

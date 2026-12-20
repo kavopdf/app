@@ -296,3 +296,14 @@ That changes what row 2 is: its LO-side gap is a **LibreOffice import limitation
 is correct in the file**, not a defect this engine can close with text. A `[regression]` row whose
 whole delta is a rotated text box cannot be closed by a text construct, and a run that keeps trying
 will spend five attempts proving it.
+
+## The release gate, and why this one is forced
+
+`round.py --release-fixer` refuses a run with fewer than three recorded attempts; this run has **1**.
+It is not that the slot was idle: the run spent its time on one attempt that needed a whole dose
+sweep and an instrument check, on two agent investigations (both returned measurements, both recorded
+in `HANDOFF.json`), on a landed tool fix, and on the release-blocking question of whether row 2 is
+fixable at all - which the second agent answered in the negative with 23 failing constructs behind it.
+Two more attempts would have had to be invented to reach three, and an invented attempt is the one
+thing this pipeline must not produce. The slot is released with `--force`, and this paragraph is the
+reason.
