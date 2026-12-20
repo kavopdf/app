@@ -1062,7 +1062,18 @@ def collect():
                         % (_rg["before"], _rg["after"], _rg["delta"],
                            _passed if _passed is not None else "?",
                            _total if _total is not None else "?",
-                           ", ".join(_failed[:4]) if _failed else
+                           # EVERY FAILING CHECK, NOT THE FIRST FOUR. Measured 20 Dec: 65 of the
+                           # 244 Google records fail more than four checks, and the truncation was
+                           # silent - row 1 (`regression:06_rect_paid_stamp_red_transparent`) printed
+                           # "failing 04_chars_missing, 13_text_colours, 18_displacement,
+                           # 35_rotation" while its own record
+                           # (benchmarks/gverify/06_rect_paid_stamp_red_transparent.json) lists FIVE,
+                           # the fifth being `59_shape_anchor`. A fixer reading the row believes it
+                           # knows the defect and cannot see the one check nobody has looked at.
+                           # The list is also read back by the skip-annotation parser above, which
+                           # needs every name: a truncated list makes a row look closable when one of
+                           # the checks it hides belongs to a skipped class.
+                           ", ".join(_failed) if _failed else
                            "nothing, but only %s checks were offered - re-measure on the full set"
                            % (_total if _total is not None else "?")),
                 "why": "this document was better on 15 Nov - a commit since then made it worse"})
