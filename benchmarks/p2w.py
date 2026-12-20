@@ -980,7 +980,20 @@ def _never_ran(path):
     ev = _conv_evidence(path)
     if not ev:
         return False          # no evidence recorded: charge as before, do not launder a failure
-    return ev.get("granted", 0.0) < SOFFICE_MIN_LAUNCH_S or ev.get("ran", 0.0) < SOFFICE_MIN_LAUNCH_S
+    # THE FIRST HALF IS THE FULL WINDOW, NOT THE LAUNCH FLOOR. The docstring above says "granted
+    # its full window" - and the full window this file gives a document is PER_DOC (:1058,
+    # `deadline=min(end, t_one+PER_DOC)`), not SOFFICE_MIN_LAUNCH_S. Judging a 24 s document by a
+    # 10 s floor charged it for not rendering in a window it was never given.
+    #
+    # Measured 20 Dec on this pod, one soffice launch each, cold profile warmed by soffice_pdf:
+    #   041122-Account_Opening_Form.docx            24.6 s -> 9 pages
+    #   Account_Opening_Form_Fillable_filled.docx   24.8 s -> 9 pages
+    # Both were handed 12-13 s by a slice running out of budget, both were charged, and two
+    # charges reach SOFFICE_FAIL_LIMIT (:964) - the document is then skipped on every later call
+    # and never gets a score at all. The second half stays on the launch floor on purpose: a
+    # conversion that RAN for 0.2 s and wrote nothing is the wedged-renderer case, and that is
+    # evidence about the launch, which is what SOFFICE_MIN_LAUNCH_S was measured for.
+    return ev.get("granted", 0.0) < PER_DOC or ev.get("ran", 0.0) < SOFFICE_MIN_LAUNCH_S
 
 
 def _fails_load():
@@ -1050,9 +1063,18 @@ def prerender(names,end):
                 #
                 # So: do not start a conversion that cannot finish. Below the floor there is no
                 # point launching at all, and nothing is recorded against the document.
-                if (end - time.time()) < SOFFICE_MIN_LAUNCH_S: 
-                    log("prerender: %.0fs of budget left - not launching the rest; "
-                        "nothing recorded against them" % max(0.0, end - time.time()))
+                #
+                # AND THE FLOOR IS THE WINDOW THE RETRY IS ABOUT TO BE GIVEN, NOT THE LAUNCH FLOOR.
+                # The retry's deadline is min(end, t_one+PER_DOC), so with less than PER_DOC left it
+                # is handed a window smaller than the one _never_ran() judges it by - it cannot
+                # render in it, and the branch below charges the document for it. Measured 20 Dec:
+                # a slice with 12 s left handed 041122-Account_Opening_Form 12 s for a 24.6 s
+                # render. Not launching records nothing, the render is still uncached, and the next
+                # slice reaches this chunk with a full budget - so the deferral is self-correcting.
+                if (end - time.time()) < PER_DOC:
+                    log("prerender: %.0fs of budget left - less than one document's %ds window; "
+                        "not launching the rest, nothing recorded against them"
+                        % (max(0.0, end - time.time()), PER_DOC))
                     break
                 t_one=time.time()
                 launches+=1
