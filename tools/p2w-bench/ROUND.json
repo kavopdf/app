@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797737128.4395707
   },
-  "fixer_doing": "p2w.py: scoring gst-invoice-with-qr-code (10 in this pass)",
-  "fixer_doing_since": 1797740285.3018537,
+  "fixer_doing": "p2w.py: scoring hand-note-plain-02 (12 in this pass)",
+  "fixer_doing_since": 1797740289.973837,
   "fixer_engine_at_claim": "f8e22bf28",
-  "fixer_last_beat": 1797740285.3018541,
+  "fixer_last_beat": 1797740289.9738374,
   "fixer_started": 1797737128.4395707,
   "history": [
     {

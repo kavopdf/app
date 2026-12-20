@@ -32896,3 +32896,4 @@
 {"t": 1797740276.5221648, "ist": "09:47:56", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (6 in this pass)"}
 {"t": 1797740280.992942, "ist": "09:48:00", "ev": "beat", "d": "p2w.py: scoring gst-invoice-3line-items (8 in this pass)"}
 {"t": 1797740285.3017893, "ist": "09:48:05", "ev": "beat", "d": "p2w.py: scoring gst-invoice-with-qr-code (10 in this pass)"}
+{"t": 1797740289.9737685, "ist": "09:48:09", "ev": "beat", "d": "p2w.py: scoring hand-note-plain-02 (12 in this pass)"}
