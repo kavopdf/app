@@ -74,7 +74,7 @@ which is why the fill is a coin toss it cannot call, and why every dose is a tra
 
 The condition at `:10371` tests `vspan`, emptiness, `rowTwHere`, `cellBoxTw`, `rungToPitch`,
 `deficitTw` and the quarter-of-row bound — **and not `cellPlaced`**. Measured on the six documents,
-the fill fires on placed cells almost exclusively (80_gstin 50/50, salary 48/48, payslip 82/82,
+the fill fires on placed cells almost exclusively (80_gstin 50/50, salary 48/48, payslip 66/82,
 gst-invoice 36/36, itr 66/70). The block therefore spends the page's own slack, which is precisely
 the harm the comment says it exists to avoid, and the 08 Dec regression that produced that comment
 (`35_four_typefaces_one_page` 2.19 -> 9.10) was closed by a bound, not by the guard described.
@@ -127,3 +127,58 @@ that one rotated, the difference is in this shape's other attributes (`behindDoc
 `w:txbxContent` line box) and not in `rot`. Do not change the angle, and do not fall back to
 positioned characters - the source's per-character positions are already resolved to one line at
 7.00 deg, which is the better construct.
+
+---
+
+## Independent verification (21 Dec, second agent, fresh clone, own build)
+
+A separate agent cloned the repository, fetched the corpus, built the engine and re-ran the whole
+sweep with its own instrument. **All 30 cells of the dose table reproduce to the hundredth**, plus
+the intermediate doses it added as a stricter test, and its HEAD values equal `RANKING.csv` on all
+six documents. It also rebuilt the firing-row table by copying the engine sources outside the clone
+and printing `rowHeightTw / before / box / deficit / cellPlaced` itself: both "identical row,
+opposite verdict" pairs are real on its instrument too, and it confirmed statically that the
+condition at `:10371` does not test `cellPlaced`.
+
+It corrected one sentence of this file: payslip's firings are **66 of 82 placed**, not 82 of 82 -
+16 are `placed=false`. Corrected above. That makes the missing-guard defect *narrower and more
+interesting*: the fill spends the page's slack on placed cells for five of the six documents, and on
+16 guess-cells in payslip, which is the population the comment says the raise exists for.
+
+It also measured that the `.docx` bytes are not stable (four distinct SHA-256 over six conversions of
+one document, because `ConvertAll` calls `ReadingOrder.apply(r)` and `ConvertOne` does not) while the
+**score** is: 5.41 on three HEAD repeats and identical T=0 values twice. So the numbers above are
+reproducible, not luck - and a future run must not read a byte diff between two builds as a document
+change.
+
+## Row 2's question, answered (21 Dec, second agent, measured)
+
+`regression:14_stamp_chars_positioned_td` renders its 7.00-degree stamp flat in LibreOffice, and the
+cause is not this engine's XML. Measured on LibreOffice 7.4.7.2: `a:xfrm/@rot` rotates the **shape
+geometry** but the text of a `wps:wsp` text box is laid out in a separate Writer text frame that the
+rotation never reaches - a red-filled box at 7 degrees measures 251.1 x 23.0 pt (predicted 252.0 x
+53.4) while the text inside it stays at `dir=(1,0)`, +0.000 deg. LibreOffice cannot round-trip a
+rotated text box through DOCX at all: an ODT frame with `draw:transform="rotate(...)"` renders at
+-7.000 deg, and the same document exported by LibreOffice to DOCX and re-imported renders flat.
+
+**23 of 24 emitted variants fail**, including `behindDoc="0"`, `wrapSquare`, no wrap element,
+`bodyPr wrap/anchor/rot`, `wp:inline`, `mc:AlternateContent` with a VML fallback, three VML rotation
+encodings, `wpg:wgp` group rotation and `w:textDirection`. The only construct that renders at 7
+degrees is a **picture** (`pic:pic` with the same `a:xfrm rot`) carrying the stamp pre-rendered as a
+PNG - which trades real text for image ink and is therefore not a fix this pipeline may make: it
+makes the stamp unselectable, unsearchable and uneditable, and it is exactly the "construct Google
+ignores / text lost" trade the non-negotiables forbid.
+
+**Consequence for the pending list, and it is not small:** this document's LO-side `share5` gap is a
+LibreOffice import limitation over a construct that is correct in the file. Any `[regression]` row
+whose whole delta is a rotated text box cannot be closed by a text construct, and a run that keeps
+trying will burn five attempts proving it. Check the next such row for `a:xfrm rot` before working it.
+
+## The run's own clock is still short (open finding, re-measured)
+
+`report.py` printed **"slot 00:22 → running IST · 29 min"** for a run that claimed at 00:17 IST and
+wrote this file after 02:15 IST. The header is the tool's number and the report copies it, but the
+truth is about four times larger. This is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`
+still open: the window is restamped, so every report understates its own duration. Nothing in this
+run fixed it, and it is worth a run of its own - a slot that looks 29 minutes long is a slot the next
+cron will judge as having done very little.

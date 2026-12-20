@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "regrA-01",
+  "regrB-06"
+ ],
  "attempts": 1,
  "class": "regression:80_gstin_pan_cin_ifsc_table",
  "docs_improved": 0,
