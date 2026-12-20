@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 16:03 → running IST · 38 min**
+**20 Dec 2026 · slot 16:03 → 16:39 IST · 35 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (50 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; restamped rows: 172 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (52 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **36** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-124.41%** — mean 6.71 → 15.07 |
 | Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,32 +48,13 @@
 
 ## Why nothing moved, in this run's own words
 
-> No document became clean this run, and the reason is measured rather than argued.
->
-> Row 1 is `regression:table-across-page-break-repeated-header`. Its recorded blocker is that the
-> page-fit post-pass must stay on it, because undoing the fit costs `59_shape_anchor` in Google while
-> buying 31.86 of pixel score - and OWNERSHIP 4d accepts a worsening in neither direction.
->
-> This run removed that blocker on paper and measured it. The un-fitted bytes were built and rendered
-> in Google: 44/47, failing 18, 44, 59 - the record reproduced exactly. One general rule was then
-> applied - floor every `w:lineRule="exact"` box at the run's natural 1.2 em box and take 0.8 of the
-> increase back out of `w:before`, which holds LibreOffice's baseline constant to a twip - and the same
-> bytes came back 45/47 with 59 PASS, page count unchanged at 3, share5 2.01 against 32.40 on the
-> shipped page-fit bytes.
->
-> So the document would be strictly better with the repair and no fit. It was not landed because the
-> rule rewrites `word/document.xml` on 193 of 244 documents, and six documents were measured. A dense
-> table with no row slack grows 1.47 pt a row and would overflow, turning a clean document into a
-> page-count refusal. Shipping that on a six-document sample is the one thing 4d exists to stop.
->
-> The repair ships as an idempotent post-pass with its rollout order written down. The document does
-> not move today; the measurement that says it can move is committed.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-20 14:51** |
+| Measured | **2026-12-20 18:05** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -91,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:03 → running · 38 min |
+| Slot window | 16:03 → 16:39 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
+| Tool beats | 26 |
 | Longest silence | **12.6 min** — from 16:24:11, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **30 min of 37 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **30 min of 35 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -104,10 +85,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **5 min** | `###` |
+| other - not attributed to a tool | **4 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
