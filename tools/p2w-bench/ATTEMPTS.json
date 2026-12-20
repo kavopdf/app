@@ -5377,7 +5377,7 @@
   "status": "OPEN"
  },
  "regression:payslip-label-left-amount-right": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -5401,20 +5401,34 @@
     "at": "2026-12-20 05:51",
     "outcome": "reverted",
     "reason": "ATTEMPT 3 (20 Dec): arm-off guard - where the roomTw clamp would bind, leave the row untouched (roomFits test added to the arm's condition at DocxWriter.java:10355). Built, measured payslip with measu"
+   },
+   {
+    "at": "2026-12-20 08:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last-sheet spacer floor - 12 -> 11 Google pages on both Account Opening Forms,"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 (20 Dec relay): executed the previous run's section-6b probe and refuted the foot-band premise. The band is grey #5C5C5C(92) and position()'s ink mask is <68, so the source carries 0 ink px ",
+    "total": 38
    }
   ],
   "last": null,
   "last_attempt": "2026-12-20T00:21Z",
   "last_engine": "f8e22bf28",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 38,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
+  "reason": "ATTEMPT 4 (20 Dec relay): executed the previous run's section-6b probe and refuted the foot-band premise. The band is grey #5C5C5C(92) and position()'s ink mask is <68, so the source carries 0 ink px in the band's row band and share5 is IDENTICAL (9.2734) at w:before = 0/1681/2000/2211/2314 - five values, 110.6 pt of travel. position() called directly returns the same dict at all four values rendered. Probe result: renderer table bottom LO 647.20 vs Google 663.48 (spread 16.28 pt) and band residual at 1681 LO -26.51 vs Google -4.63 (spread 21.88) = 16.28 table + 5.65 line gap, so the anchor cannot close both renderers. The 9.27 is the EARNINGS table: header -2.02, rows 1-8 -4.05, pitch identical at 13.40. Byte arm header trHeight 320->360 gives LO share5 0.30 / problem none but Google 38/42 unchanged and the same arm on every row makes it worse (15.11 at +10tw), so it is a per-document constant and not landable. Evidence: FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md",
   "reasons": [
-   "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run"
+   "same defect family as row 1: the last flow paragraph is a footer whose gap pays the page's charged cell growth. -Dp2w.autoEm=1.10 takes LibreOffice share5 9.27 -> 5.52, below the 5.59 15 Nov baseline; not landed because the corpus Google page count is unverified this run",
+   "ATTEMPT 4 (20 Dec relay): executed the previous run's section-6b probe and refuted the foot-band premise. The band is grey #5C5C5C(92) and position()'s ink mask is <68, so the source carries 0 ink px in the band's row band and share5 is IDENTICAL (9.2734) at w:before = 0/1681/2000/2211/2314 - five values, 110.6 pt of travel. position() called directly returns the same dict at all four values rendered. Probe result: renderer table bottom LO 647.20 vs Google 663.48 (spread 16.28 pt) and band residual at 1681 LO -26.51 vs Google -4.63 (spread 21.88) = 16.28 table + 5.65 line gap, so the anchor cannot close both renderers. The 9.27 is the EARNINGS table: header -2.02, rows 1-8 -4.05, pitch identical at 13.40. Byte arm header trHeight 320->360 gives LO share5 0.30 / problem none but Google 38/42 unchanged and the same arm on every row makes it worse (15.11 at +10tw), so it is a per-document constant and not landable. Evidence: FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md"
   ],
   "requeues": 0,
   "state": "open",

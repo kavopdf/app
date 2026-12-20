@@ -1,16 +1,13 @@
 {
- "started_ts": 1797726327.050007,
- "started": "05:55",
- "ended_ts": 1797731610.1375294,
- "ended": "07:23",
+ "agents": [],
+ "attempts": 1,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [
-  "Pending top-25 digest",
-  "score-slice starvation diagnosis"
- ],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "08:24",
+ "started_ts": 1797735252.2728682
 }
