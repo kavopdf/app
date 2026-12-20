@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| cach-01 | cache-key blast radius: a full 244 conversion through the real path moves exactly 2 documents (the two the gate restores); convert_one's _side NameError; _page_fit not idempotent; 246 s per full conversion at -j2 |  |  | 19:22 |  | running |  |
 | fres-01 | fresh-pod table mismatch: not a pod artifact - the three documents are the page-fit post-pass, and the committed table's numbers for them are 15 Nov bytes |  |  | 19:22 |  | running |  |
 | explAUDIT-01 | explore | AUDIT | is a byte-proof carry of the 17dec Google page count onto this engine  | 20:24 | 14:32 | running |  |
 | explGATE-01 | explore | GATE | what do pending.py 196 and classpick.py 48 each count, and does regres | 20:24 | 14:40 | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | geneA-01 | general-purpose | A | 18_displacement: partition the 217 into clusters by the spacing constr | 12:58 | 12:26 | landed | FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md |
 | regrA-05 | regression:table-across-page-break-repeated-header | A | bisect 6179d975b on the four scans that refuse the table - two builds, | 15:21 | 15:05 | running |  |
 | diagA-01 | diagnosis | A | locate and explain the 59_shape_anchor failure on the un-fitted bytes  | 16:24 | 16:10 | running |  |
+| riskB-01 | risk-bound | B | render 18 documents in LibreOffice before and after the cellbox repair | 16:36 | 16:44 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:33` agent deployed: regression:payslip-label-left-amount-right / A - independent audit of this run's arithmetic on the foot band - killed the slack b
 - `05:33` agent deployed: regression:payslip-label-left-amount-right / B - charge model vs source anchor - named the anchor arm and the one probe that deci
 - `05:35` attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
 - `08:30` attempt 4 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:07` attempt 1 on regression:table-across-page-break-repeated-header -> reverted (0/1 moved)
 - `15:21` agent deployed: regression:table-across-page-break-repeated-header / A - bisect 6179d975b on the four scans that refuse the table - two builds, four docu
 - `16:24` agent deployed: diagnosis / A - locate and explain the 59_shape_anchor failure on the un-fitted bytes of table-a
+- `16:36` agent deployed: risk-bound / B - render 18 documents in LibreOffice before and after the cellbox repair and count
 
 ## Where the rest of the state lives
 
