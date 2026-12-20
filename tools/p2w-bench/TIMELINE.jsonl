@@ -32803,3 +32803,4 @@
 {"t": 1797737828.7033887, "ist": "09:07:08", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
 {"t": 1797737830.673451, "ist": "09:07:10", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1797737832.7406313, "ist": "09:07:12", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1797737869.4799132, "ist": "09:07:49", "ev": "beat", "d": "pod prepped, corpus built on 76ea28c, reading row-1 finding"}
