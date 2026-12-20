@@ -33906,3 +33906,7 @@
 {"t": 1797802716.7784705, "ist": "03:08:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797802722.3246496, "ist": "03:08:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797802587.825683, "ist": "03:06:27", "ev": "beat", "d": "attempt 3: probing -Dp2w.autoEm=1.12 against the 3 breakers"}
+{"t": 1797802902.1318085, "ist": "03:11:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797802902.177291, "ist": "03:11:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802906.5743225, "ist": "03:11:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802910.9509015, "ist": "03:11:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
