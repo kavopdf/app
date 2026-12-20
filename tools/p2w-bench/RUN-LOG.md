@@ -1,5 +1,3 @@
-| 17 Dec 08:43 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
-| 17 Dec 08:45 | fixer | slot FORCED released - no reason given |
 | 17 Dec 10:15 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 10:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 10:20 | fixer | attempt 00_page_count -> reverted (0/? moved) |
@@ -199,3 +197,4 @@
 | 20 Dec 08:24 | fixer | slot claimed - fixer running |
 | 20 Dec 08:30 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 08:35 | fixer | slot FORCED released - no reason given |
+| 20 Dec 08:55 | fixer | slot claimed - fixer running |
