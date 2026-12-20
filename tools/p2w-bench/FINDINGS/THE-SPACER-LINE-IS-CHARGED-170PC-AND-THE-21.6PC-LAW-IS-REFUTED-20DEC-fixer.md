@@ -143,3 +143,54 @@ one thing that blocks it is LibreOffice's treatment of an exact `w:line="1"` —
   mechanism (the 20 DEC finding ranks the first-row step at the table's top and the header cell's
   `w:before`).
 - It does not touch `23_line_pitch` (60 documents) or `04_chars_missing` (61).
+
+---
+
+## 6. THE NARROWING IS FOUND: the hairline is LibreOffice's, and it is between 20 and 40 twips
+
+Measured after §3, on the one blocking document, `Account_Opening_Form_Fillable_filled`, converted
+with `ConvertOne` at each dose and rendered with `soffice`, scored by `verify_google.py … --docx`
+against the source PDF (the same 47-check set the LibreOffice store uses):
+
+| arm | `w:line` on the spacer | LibreOffice checks | `46_text_crossing_rule` |
+|---|---|---:|---|
+| HEAD, dose 0.70 | `max(1, 0.30G)` | **27/47** | pass |
+| dose 1.00 | **1 tw** (0.05 pt) | **26/47** | **FAIL** |
+| dose 1.00, hairline 20 tw (1 pt) | 20 | **26/47** | **FAIL** |
+| dose 1.00, hairline **40 tw (2 pt)** | 40 | **27/47** | **pass** |
+| dose 1.00, page-top narrowing | 1 | **26/47** | **FAIL** |
+
+So it is neither a floor on an exact line box nor `w:before` suppressed at a page top — the page-top
+narrowing was built and measured and does **not** clear it. It is the **paragraph mark**: an empty
+paragraph still carries one, its size is the `sz=2` mark in `pPr/rPr`, and an `exact` line box smaller
+than that mark lays the mark outside its own box, where LibreOffice draws it across a rule. At 2 pt
+the mark fits and the check returns.
+
+**And 2 pt costs the arm nothing in Google.** `362_price_list_dense`, same probe path as §3:
+
+| arm | med_dy | worst_dy | n_out |
+|---|---:|---:|---:|
+| HEAD, dose 0.70 | 7.7 | 11.1 | 255 |
+| dose 1.00, hairline 1 tw | 4.4 | 7.9 | 255 |
+| dose 1.00, hairline **40 tw** | **4.3** | **7.8** | 255 |
+
+The gain is 3.4 pt at a 1-twip hairline and 3.4 pt at a 2-pt hairline. The hairline is a construct
+constant, not a dose, and the arm does not depend on it.
+
+### What the next run must do to land it
+
+1. `SPACER_SPEND_FRAC` 0.70 → 1.00 **and** the spacer hairline 1 → 40 tw, as one change. Both are
+   read from `-Dp2w.spacerfrac` / `-Dp2w.spacerhair` in the tree this run built and then reverted, so
+   the properties have to be re-added (the two accessors are 10 lines, at `DocxWriter.java:160` and
+   the `int spacerHairTw = 1;` at `:9165`).
+2. Convert, then re-measure **all 244 in LibreOffice** (`gverify.py --lo-stale 250`) — the 131
+   documents carrying a spacer all move, and `Account_Opening_Form_Fillable_filled` is the one that
+   refused the arm, so it is the one to check first.
+3. Google: the 131 changed documents need the real Drive loop. **0 of the 13 currently-clean
+   documents are in that set**, so no clean document can break there, and `362` and
+   `27_two_column_left_short_txtpos` are already measured on this construct. The rest are the pass
+   this run did not have the calls for.
+4. It still clears nothing on its own — `362` sits at 4.3 pt of residual. The landing is a
+   **prerequisite**, not a fix: it removes a constant offset that is one of the two terms in the
+   7.67 pt residual, and the other term (the first-row step at the table's top) is what the next arm
+   after it must take.
