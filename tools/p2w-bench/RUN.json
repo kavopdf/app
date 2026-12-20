@@ -1,6 +1,7 @@
 {
  "agents": [
-  "--ag-01"
+  "--ag-01",
+  "--ag-02"
  ],
  "attempts": 2,
  "class": "open:very-long-single-column-table",

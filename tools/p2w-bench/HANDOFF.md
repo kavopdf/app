@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regrA-02 | regression:mutual-fund-statement | A | which commit made this document worse and is it a real engine regressi | 04:38 | 04:21 | running |  |
 | regrB-01 | regression:mutual-fund-statement | B | how do the 194 pending rows break down and are the debt justifications | 04:38 | 04:22 | running |  |
 | regrA-03 | regression:payslip-label-left-amount-right | A | independent audit of this run's arithmetic on the foot band - killed t | 05:33 | 05:55 | landed | FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md |
 | regrB-02 | regression:payslip-label-left-amount-right | B | charge model vs source anchor - named the anchor arm and the one probe | 05:33 | 05:56 | landed | FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | regrA-01 | regression:80_gstin_pan_cin_ifsc_table | A | independently re-measure the fill dose curve on a fresh clone and buil | 00:51 | 00:35 | running |  |
 | regrB-06 | regression:14_stamp_chars_positioned_td | B | which construct makes LibreOffice render a rotated text box rotated | 00:51 | 01:20 | running |  |
 | --ag-01 | --agent |  |  | 03:06 |  | running |  |
+| --ag-02 | --agent |  |  | 03:06 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:50` agent deployed: 18_d / B - decompose the residual on the 47 sole-18 documents into four shapes and name the
 - `11:50` agent landed: 18_d / B -> tools/p2w-bench/FINDINGS/18-DISPLACEMENT-RESIDUAL-CLASSES-22-OF-47-ARE-A-PER-LINE-PITCH-SHORTFALL-20DEC-agent.md
 - `11:51` attempt 26 on 18_displacement -> reverted
 - `11:51` attempt 27 on 18_displacement -> reverted
@@ -90,6 +89,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:51` agent deployed: regression:80_gstin_pan_cin_ifsc_table / A - independently re-measure the fill dose curve on a fresh clone and build
 - `00:51` agent deployed: regression:14_stamp_chars_positioned_td / B - which construct makes LibreOffice render a rotated text box rotated
 - `03:02` attempt 2 on open:very-long-single-column-table -> reverted
+- `03:06` agent deployed: --agent /  - 
 - `03:06` agent deployed: --agent /  - 
 
 ## Where the rest of the state lives
