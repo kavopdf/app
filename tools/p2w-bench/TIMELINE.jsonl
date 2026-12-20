@@ -32617,3 +32617,4 @@
 {"t": 1797729960.0708277, "ist": "06:56:00", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (4 in this pass)"}
 {"t": 1797729971.907785, "ist": "06:56:11", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (6 in this pass)"}
 {"t": 1797729983.564572, "ist": "06:56:23", "ev": "beat", "d": "p2w.py: scoring 364_event_ticket (8 in this pass)"}
+{"t": 1797729995.2986457, "ist": "06:56:35", "ev": "beat", "d": "p2w.py: scoring 36_embedded_subset_font (10 in this pass)"}
