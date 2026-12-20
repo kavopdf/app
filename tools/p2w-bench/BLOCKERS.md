@@ -7690,3 +7690,60 @@ evidence and not platform evidence - and it is why a paused cron would still loo
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
 | 2026-12-20 23:05 | reading the live numbers at the top of the slot: `regress.py --check` prints the freeze as "170 document(s) frozen in DEBT-SNAPSHOT.json as worse than the 15 Nov baseline", and OWNERSHIP.md 4d quotes **162** | **THE FREEZE GREW BY EIGHT AFTER THE 19 DEC HARD RULE, AND NOTHING IN THE PIPELINE READS THE COUNT AS A TREND.** `git show <c>:tools/p2w-bench/DEBT-SNAPSHOT.json` reads 162 at `2f7f5f10d` (17 Dec), 169 at `f8e22bf28` (19 Dec) and 170 at `50b05f463` (20 Dec). `git log 2f7f5f10d..f8e22bf28` over the whole repo contains exactly ONE engine commit, `f8e22bf28`, so the 7 joins + 4 deepenings at the 19 Dec step are that commit's - `322_mutual_fund_factsheet` 7.04, `66_two_col_footnotes_bottom` 78.06, `69_two_col_legal_numbered_clauses` 17.71, `gst-invoice-horizontal-rules-only` 46.21, `legal-lineno-table-04` 1.58, `magazine-2col-pullquote-spanning` 12.72, `policy-2col-spanning-section-heading` 6.38 joined; `323_credit_card_statement` 0.09 -> 4.55, `eq-inline-01` 6.16 -> **38.86**, `script-kannada-05` 8.47 -> 8.97, `script-mixed-indian-07` 6.39 -> 13.37 deepened. It bought 12 -> 11 Google pages on the two Account Opening Forms. 4d forbids exactly this trade, and `regress.py --check` cannot see it because a document joining the freeze is what the freeze is for. | **Not reverted, and the reason is a rule conflict this run would not paper over.** Reverting `f8e22bf28` wholesale returns both Account Opening Forms to 12 Google pages against an 11-page source - two page-count REFUSALS - and Stage A makes refusals zero the first and only work. So a blind revert swaps a 4d violation for a Stage A violation. What would close it: a narrow form of that commit that keeps the page count AND deepens no freeze row, measured on the full corpus; or a rebuild of `f8e22bf28`'s engine showing the eleven rows were pod drift, which the 6.16 -> 38.86 row makes implausible (drift measured on this pod this run was 0.06-0.35 share5). Recorded in `FINDINGS/20DEC-THE-DEBT-GREW-BY-EIGHT-AFTER-THE-HARD-RULE-AND-THE-RATCHET-RECORDED-IT-20DEC-fixer.md`, and OWNERSHIP.md 4d now carries the measured 170 with an instruction to diff the count every run. |
+
+## 2026-12-21 00:10 IST (watchdog) - nothing stopped, the fixer is alive and just exited cleanly, and the cron platform is unreadable from this run
+
+**No stage is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". Corpus 244.
+measure-google `unreadable` 26 of 244 at 0.5 h, matrix `done` 244 of 244 (234 on the engine in the tree)
+at 0.5 h, classify `waiting` at 2.2 h, fix `moving` 3 attempt(s) in 3 h at 0.2 h, txt `moving` 233 clean
+and 11 failing at 1.5 h. `round.py --phase` prints `fix`, round 1 of 3, so STEP 4 C does not apply -
+there is nothing to reopen. `status.py` reads verdict IDLE with no fixer claim, so STEP 4 D does not
+apply either: the slot is free, not held by a dead run, and `round.py --release-fixer --force` was not
+run.
+
+**The fixer finished and freed the slot itself, four minutes before this pass.** The commit graph reads
+`3f24adea6` and `a86feaf6d` and `d2c3538b9` as beacons at 18:27Z, `1921ab407` recording row 1's
+regression attempt as reverted at 18:27Z, `c02cb0942` as the fixer's LAST-MESSAGE at 18:30Z and
+`ca04e98ab` as "release: fixer frees the slot" at 18:31Z. That is a run that worked, measured, reverted
+what did not hold and exited - the exact shape the 03 Dec entry says a silent clone cannot see. No
+release was forced on it.
+
+**The trend row is flat on both outcome counters for another pass, with the attempt count beside it.**
+`progress.py` found today's row already written and appended nothing, so nothing was committed for it.
+Against 19 Dec: docx open 161 -> 161 no change, txt failing 11 -> 11 no change, google 244 -> 244 no
+change, google clean 13 -> 21, up 8. This pass's fixer count is 3 attempt(s) in 3 h, up from 2 at the
+21:09 pass, and the last one was reverted - so the pipeline is running and the counters are not moving,
+which is the flat-row signal the brief describes. The .txt counter has now read 11 on every row since
+10 Dec and the .docx counter 157 or 161 since 11 Dec.
+
+**STEP 5 - the previous pass's decision is left standing, and this is why it is not re-decided.** That
+entry said what would overturn it: `pending.py` printing no closeable row while txt failing stays 11, or
+the next two passes recording no attempt at all. Neither happened - attempts were recorded at 18:02Z,
+18:27Z and inside this pass's 3 h window, and the 18:27Z one was a measured regression attempt that was
+reverted, not a refusal to work. So this remains a fixer problem and the fixer is the one cron allowed
+in the engine. I did not park a class with `classpick.py --exhaust` and did not substitute for the
+fixer. What would overturn it on a later pass is unchanged: two consecutive passes with no attempt, or
+an arm kept on .docx that does not move the .txt counter at all.
+
+**No cron tool - a missing tool, not a decision.** This watchdog's declared tool list carries no `cron`
+operation, and a `tool_search` for cron list/create/pause/resume returned no cron tool at all. So no
+cron state was read, nothing was paused, resumed, deleted or recreated, no cron id changed, the table in
+HEALTH-BRIEF.md is untouched and no cron was left paused. The calls it would have made, in the brief's
+order: cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons -
+01M7Y5WNJ9E0N78KRHX2TRJGQ6 at :50 and its relay 01M7Y6DSBB2KBYAREFVMHYAB4D at :10 - with the ids read
+from HEALTH-BRIEF's table and never from memory; then cron(action="pause") followed by
+cron(action="resume") once per stalled stage for a stale next_fire_at; and cron(action="delete") then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run whose newest
+run is running with ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay
+are enabled, paused or firing is unverified by this pass, and a paused cron would still look healthy to
+this tool. The evidence of a live fixer here is repository evidence - the claim, the beacon and the
+attempt log - not platform evidence.
+
+**Two instrument readings this pass could not take, recorded so the next pass does not read them as
+health.** measure-google answers over 26 of 244 because 218 verdicts carry a word/document.xml hash
+whose .docx is not on this pod: `corpus-convert.py --status` reads 0 corpus PDFs, 0 cached .docx and
+state COLD, so this pod never had the corpus and the row cannot be compared to the engine in the tree.
+That is a cold pod, not a stopped stage, and the previous pass read the same row the same way. Separately
+`health.py` reports the documents table STALE and asks for `docs-rank.py`; it was not rebuilt here
+because it is not a watchdog step and rebuilding it on a pod with no corpus would write a table from
+nothing.

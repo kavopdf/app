@@ -1,21 +1,21 @@
 # P2W Watchdog - Run Report
 
-**20 Dec 2026 · 21:10 IST**
+**21 Dec 2026 · 00:07 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
-Nothing needed moving this pass. All five rows were read, nothing was stopped, and the fixer slot was left with the run that holds it because its silence is well inside the threshold this file derived. What is worth saying plainly is that the release made at the previous pass was the right call: work started landing in the attempt log within hours of it and has kept landing since. The blocker written this pass carries the two flat outcome counters and the fixer count beside them, and the step-five decision on them, which is that the engine work continues and I did not park a class.
+Nothing needed moving this pass. No stage was stopped, the fixer slot was free rather than held, and the run that last held it freed it itself minutes before this pass after measuring an arm and reverting it, so neither a reopen nor a force-release applied. The two outcome counters are flat against yesterday's row while the attempt log keeps growing, and that flat row with the fixer count beside it is written into the blockers file. What this pass could not do at all is look at the cron platform: the cron tool is not in this run's tool list, so whether the fixer pair is enabled and firing is unverified here, and the blocker carries the exact calls it would have made.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 9 of 244 | 4.7 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 1.9 h |
-| classify | waiting |  | 6.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 1.0 h |
-| txt | moving | 233 clean, 11 failing | 3.1 h |
+| measure-google | unreadable | 26 of 244 | 0.5 h |
+| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.5 h |
+| classify | waiting |  | 2.2 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 233 clean, 11 failing | 1.5 h |
 
 ## Trend
 
