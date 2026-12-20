@@ -32499,3 +32499,31 @@
 {"t": 1797725266.7916906, "ist": "05:37:46", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797725266.8160195, "ist": "05:37:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797725266.8406506, "ist": "05:37:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797725089.1866138, "ist": "05:34:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797725108.2729192, "ist": "05:35:08", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797725117.6161556, "ist": "05:35:17", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 2 of 2 converted"}
+{"t": 1797725307.4914744, "ist": "05:38:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797725326.0238295, "ist": "05:38:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797725326.4592156, "ist": "05:38:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797725326.798975, "ist": "05:38:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797725488.1736264, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797725488.2683969, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797725488.3803937, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797725488.5042922, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797725488.6168997, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797725488.7380297, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797725488.8751059, "ist": "05:41:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797725489.0178301, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797725489.1369295, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797725489.2492106, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797725489.374551, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797725489.4840922, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797725489.600684, "ist": "05:41:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797725521.667587, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1797725521.778612, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1797725521.828449, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1797725521.881314, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1797725521.9126754, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1797725521.9444702, "ist": "05:42:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1797725536.7581422, "ist": "05:42:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797725556.0521839, "ist": "05:42:36", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}

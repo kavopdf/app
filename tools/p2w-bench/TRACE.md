@@ -6,6 +6,59 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
+| 19 Dec 23:01 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:01 | fixer | build-engine | started |
+| 19 Dec 23:01 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:04 | fixer | build-engine | started |
+| 19 Dec 23:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:07 | fixer | build-engine | started |
+| 19 Dec 23:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:08 | fixer | build-engine | started |
+| 19 Dec 23:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:08 | fixer | build-engine | started |
+| 19 Dec 23:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:11 | fixer | build-engine | started |
+| 19 Dec 23:11 | fixer | build-engine | engine built in 7s |
+| 19 Dec 23:11 | fixer | build-engine | started |
+| 19 Dec 23:11 | fixer | build-engine | engine built in 7s |
+| 19 Dec 23:12 | fixer | build-engine | started |
+| 19 Dec 23:12 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:12 | fixer | build-engine | started |
+| 19 Dec 23:13 | fixer | build-engine | engine built in 7s |
+| 19 Dec 23:13 | fixer | build-engine | started |
+| 19 Dec 23:13 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:14 | fixer | build-engine | started |
+| 19 Dec 23:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:14 | fixer | build-engine | started |
+| 19 Dec 23:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:14 | fixer | build-engine | started |
+| 19 Dec 23:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:14 | fixer | build-engine | started |
+| 19 Dec 23:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:18 | fixer | build-engine | started |
+| 19 Dec 23:18 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:21 | fixer | build-engine | started |
+| 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:21 | fixer | build-engine | started |
+| 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:21 | fixer | build-engine | started |
+| 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:21 | fixer | build-engine | started |
+| 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
+| 19 Dec 23:21 | fixer | build-engine | started |
+| 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 23:21 | fixer | build-engine | started |
 | 19 Dec 23:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 19 Dec 23:22 | fixer | build-engine | started |
@@ -337,72 +390,19 @@
 | 20 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 05:25 | fixer | build-engine | started |
 | 20 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:26 | fixer | build-engine | started |
-| 20 Dec 05:26 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:26 | fixer | build-engine | started |
-| 20 Dec 05:26 | fixer | build-engine | engine built in 7s |
-| 20 Dec 05:27 | fixer | build-engine | started |
-| 20 Dec 05:27 | fixer | build-engine | engine built in 7s |
-| 20 Dec 05:28 | fixer | build-engine | started |
-| 20 Dec 05:28 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:28 | fixer | build-engine | started |
-| 20 Dec 05:28 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:28 | fixer | attempt | regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:29 | fixer | build-engine | started |
-| 20 Dec 05:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:29 | fixer | build-engine | started |
-| 20 Dec 05:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:29 | fixer | attempt | regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:29 | fixer | build-engine | started |
-| 20 Dec 05:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:31 | fixer | build-engine | started |
-| 20 Dec 05:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:31 | fixer | build-engine | started |
-| 20 Dec 05:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:31 | fixer | build-engine | started |
-| 20 Dec 05:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:32 | fixer | build-engine | started |
-| 20 Dec 05:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:32 | fixer | build-engine | started |
-| 20 Dec 05:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:32 | fixer | build-engine | started |
-| 20 Dec 05:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:32 | fixer | build-engine | started |
-| 20 Dec 05:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:34 | fixer | build-engine | started |
-| 20 Dec 05:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:34 | fixer | build-engine | started |
-| 20 Dec 05:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 05:34 | fixer | build-engine | started |
 | 20 Dec 05:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 05:35 | fixer | build-engine | started |
 | 20 Dec 05:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 05:35 | fixer | build-engine | started |
 | 20 Dec 05:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:35 | fixer | attempt | regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:36 | fixer | build-engine | started |
-| 20 Dec 05:36 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | fixer | build-engine | started |
-| 20 Dec 05:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | fixer | build-engine | started |
-| 20 Dec 05:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | fixer | build-engine | started |
-| 20 Dec 05:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | ? | build-engine | started |
-| 20 Dec 05:37 | ? | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | ? | build-engine | started |
-| 20 Dec 05:37 | ? | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | ? | build-engine | started |
-| 20 Dec 05:37 | ? | build-engine | engine unchanged, compile skipped |
-| 20 Dec 05:37 | ? | build-engine | started |
-| 20 Dec 05:37 | ? | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:35 | fixer | build-engine | started |
+| 20 Dec 05:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:35 | fixer | build-engine | started |
+| 20 Dec 05:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:35 | fixer | build-engine | started |
+| 20 Dec 05:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:38 | fixer | build-engine | started |
+| 20 Dec 05:38 | fixer | build-engine | engine unchanged, compile skipped |
+| 20 Dec 05:42 | fixer | build-engine | started |
+| 20 Dec 05:42 | fixer | build-engine | engine unchanged, compile skipped |
