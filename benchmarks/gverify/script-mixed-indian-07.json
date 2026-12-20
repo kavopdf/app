@@ -1,12 +1,38 @@
 {
- "at": "2026-12-19T04:17:04",
- "checks": "410325-1797651695",
+ "name": "script-mixed-indian-07",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T16:06:56",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 114.4,
+  "worst_dy": 232.1,
+  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.5,
-  "med_dy": 114.4,
+  "runs_matched": 20,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 20,
+    "n_out": 20,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 232.11,
+    "worst_over_tolerance": 73.69
+   }
+  ],
   "n_out": 20,
   "out_runs": [
    {
@@ -129,42 +155,9 @@
     "size": 17.0,
     "text": "Multi"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 20,
-    "page": 1,
-    "runs": 20,
-    "worst_over_tolerance": 73.69,
-    "worst_pt": 232.11
-   }
-  ],
-  "runs_matched": 20,
-  "worst_dy": 232.1
+  ]
  },
  "docxml": "c46c049fd73858a162c2546681c993b13edc49cc83197240037ea88a6fdea9b7",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch"
- ],
- "name": "script-mixed-indian-07",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "2cf2c94cfa27e6eaccfdc6c62d7a2ce80df180db1b69b147fbdfb6d674f1e70e",
- "pages": 1,
- "passed": 37,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "52aee07e3fb0f26f",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

@@ -1,12 +1,35 @@
 {
- "at": "2026-12-18T09:09:19",
- "checks": "410325-1797582387",
+ "name": "table-inside-two-column-page",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T16:06:59",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 6.3,
+  "worst_dy": 15.8,
+  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.5,
-  "med_dy": 6.3,
+  "runs_matched": 64,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 64,
+    "n_out": 49,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 15.76,
+    "worst_over_tolerance": 6.62
+   }
+  ],
   "n_out": 49,
   "out_runs": [
    {
@@ -249,38 +272,9 @@
     "size": 8.9,
     "text": "competing. A geometric pass establishes "
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 49,
-    "page": 1,
-    "runs": 64,
-    "worst_over_tolerance": 6.62,
-    "worst_pt": 15.76
-   }
-  ],
-  "runs_matched": 64,
-  "worst_dy": 15.8
+  ]
  },
  "docxml": "2ca9353fea0e8dfd6786d9e214808c3b1f056025010c7577b007680f3f18e267",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
- "name": "table-inside-two-column-page",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "52aee07e3fb0f26f",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

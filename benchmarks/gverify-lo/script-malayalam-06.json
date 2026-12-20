@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render": "/scratch/tmp/lo-one-l06e7gvj/script-malayalam-06.pdf",
+  "render": "/scratch/tmp/lo-one-yzbbf7gf/script-malayalam-06.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -264,5 +264,5 @@
   },
   "document": "script-malayalam-06",
   "source_file": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-l06e7gvj/script-malayalam-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-yzbbf7gf/script-malayalam-06.pdf"
 }

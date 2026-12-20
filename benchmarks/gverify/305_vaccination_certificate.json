@@ -1,12 +1,41 @@
 {
- "at": "2026-12-20T04:03:37",
- "checks_stamp": "sha1:5b05aab2fe0b34a9",
+ "name": "305_vaccination_certificate",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T16:06:40",
+ "passed": 39,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "34b_span_colour_match",
+  "34c_span_weight_match",
+  "43_within_10pt_x",
+  "45_char_accuracy"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 20.0,
+  "worst_dy": 53.5,
+  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.1,
-  "med_dy": 20.0,
+  "runs_matched": 47,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 37,
+    "n_out": 36,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 53.48,
+    "worst_over_tolerance": 19.1
+   }
+  ],
   "n_out": 36,
   "out_runs": [
    {
@@ -225,41 +254,9 @@
     "size": 7.5,
     "text": "Government of India  |  Certificate of C"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 36,
-    "page": 1,
-    "runs": 37,
-    "worst_over_tolerance": 19.1,
-    "worst_pt": 53.48
-   }
-  ],
-  "runs_matched": 47,
-  "worst_dy": 53.5
+  ]
  },
  "docxml": "9178c272822a6196c89a2a364cb53ea49435d5d004c2323f87fa8ae3fb5acd35",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "34b_span_colour_match",
-  "34c_span_weight_match",
-  "43_within_10pt_x",
-  "45_char_accuracy"
- ],
- "name": "305_vaccination_certificate",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "52aee07e3fb0f26f",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

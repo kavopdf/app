@@ -1,263 +1,143 @@
 {
- "at": "2026-12-18T09:09:21",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.7,
-  "med_dy": -3.2,
-  "n_out": 36,
-  "out_runs": [
-   {
-    "abs_pt": 6.66,
-    "dy": -6.66,
-    "size": 9.4,
-    "text": "Notes to the financial statements"
-   },
-   {
-    "abs_pt": 6.66,
-    "dy": -6.66,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 6.64,
-    "dy": -6.64,
-    "size": 7.6,
-    "text": "11"
-   },
-   {
-    "abs_pt": 6.6,
-    "dy": -6.6,
-    "size": 7.6,
-    "text": "10"
-   },
-   {
-    "abs_pt": 6.55,
-    "dy": -6.55,
-    "size": 7.6,
-    "text": "09"
-   },
-   {
-    "abs_pt": 6.5,
-    "dy": -6.5,
-    "size": 7.6,
-    "text": "08"
-   },
-   {
-    "abs_pt": 6.18,
-    "dy": -6.18,
-    "size": 9.4,
-    "text": "Cash flow statement"
-   },
-   {
-    "abs_pt": 6.18,
-    "dy": -6.18,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 5.7,
-    "dy": -5.7,
-    "size": 9.4,
-    "text": "Statement of profit and loss"
-   },
-   {
-    "abs_pt": 5.7,
-    "dy": -5.7,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 5.22,
-    "dy": -5.22,
-    "size": 9.4,
-    "text": "Balance sheet"
-   },
-   {
-    "abs_pt": 5.22,
-    "dy": -5.22,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.74,
-    "dy": -4.74,
-    "size": 9.4,
-    "text": "Independent auditor\u2019s report"
-   },
-   {
-    "abs_pt": 4.74,
-    "dy": -4.74,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.49,
-    "dy": -4.49,
-    "size": 10.4,
-    "text": "Shareholder information and investor gri"
-   },
-   {
-    "abs_pt": 4.49,
-    "dy": -4.49,
-    "size": 10.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.45,
-    "dy": -4.45,
-    "size": 10.4,
-    "text": "Five year financial highlights"
-   },
-   {
-    "abs_pt": 4.45,
-    "dy": -4.45,
-    "size": 10.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.4,
-    "dy": -4.4,
-    "size": 10.4,
-    "text": "Notice of the annual general meeting"
-   },
-   {
-    "abs_pt": 4.4,
-    "dy": -4.4,
-    "size": 10.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.35,
-    "dy": -4.35,
-    "size": 10.4,
-    "text": "Consolidated financial statements"
-   },
-   {
-    "abs_pt": 4.35,
-    "dy": -4.35,
-    "size": 10.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.21,
-    "dy": -4.21,
-    "size": 9.4,
-    "text": "71"
-   },
-   {
-    "abs_pt": 4.07,
-    "dy": -4.07,
-    "size": 9.4,
-    "text": "3.4  Risk management framework"
-   },
-   {
-    "abs_pt": 4.07,
-    "dy": -4.07,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   },
-   {
-    "abs_pt": 4.06,
-    "dy": -4.06,
-    "size": 7.6,
-    "text": "07"
-   },
-   {
-    "abs_pt": 4.01,
-    "dy": -4.01,
-    "size": 7.6,
-    "text": "06"
-   },
-   {
-    "abs_pt": 3.97,
-    "dy": -3.97,
-    "size": 7.6,
-    "text": "05"
-   },
-   {
-    "abs_pt": 3.92,
-    "dy": -3.92,
-    "size": 7.6,
-    "text": "04"
-   },
-   {
-    "abs_pt": 3.8,
-    "dy": -3.8,
-    "size": 10.4,
-    "text": "144"
-   },
-   {
-    "abs_pt": 3.76,
-    "dy": -3.76,
-    "size": 10.4,
-    "text": "141"
-   },
-   {
-    "abs_pt": 3.73,
-    "dy": -3.73,
-    "size": 9.4,
-    "text": "69"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": -3.71,
-    "size": 10.4,
-    "text": "132"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 10.4,
-    "text": "108"
-   },
-   {
-    "abs_pt": 3.59,
-    "dy": -3.59,
-    "size": 9.4,
-    "text": "3.3  Exports and the rupee"
-   },
-   {
-    "abs_pt": 3.59,
-    "dy": -3.59,
-    "size": 9.4,
-    "text": ". . . . . . . . . . . . . . . . . . . . "
-   }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 36,
-    "page": 1,
-    "runs": 76,
-    "worst_over_tolerance": 2.5,
-    "worst_pt": 6.66
-   }
-  ],
-  "runs_matched": 76,
-  "worst_dy": 6.7
- },
- "docxml": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
- "engine": "a252139c6eb989ca",
+ "name": "table-of-contents-dot-leaders",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T16:07:12",
+ "passed": 39,
+ "total": 42,
  "failed": [
   "18_displacement",
   "47_margins",
   "60_text_column_right_edge"
  ],
- "name": "table-of-contents-dot-leaders",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 1.2,
+  "worst_dy": 5.8,
+  "med_dx": -0.7,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 76,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 76,
+    "n_out": 17,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 5.78,
+    "worst_over_tolerance": 1.59
+   }
+  ],
+  "n_out": 17,
+  "out_runs": [
+   {
+    "abs_pt": 5.78,
+    "dy": 5.78,
+    "size": 10.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.73,
+    "dy": 5.73,
+    "size": 10.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 5.69,
+    "dy": 5.69,
+    "size": 10.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": 5.09,
+    "size": 10.4,
+    "text": "Board of Directors and key managerial pe"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": 5.09,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 10.4,
+    "text": "Chairman\u2019s statement to shareholders"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 5.0,
+    "dy": 5.0,
+    "size": 10.4,
+    "text": "Management discussion and analysis"
+   },
+   {
+    "abs_pt": 5.0,
+    "dy": 5.0,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": 4.62,
+    "size": 9.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 9.4,
+    "text": "15"
+   },
+   {
+    "abs_pt": 3.72,
+    "dy": 3.72,
+    "size": 10.4,
+    "text": "24"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 10.4,
+    "text": "33"
+   },
+   {
+    "abs_pt": 3.66,
+    "dy": 3.66,
+    "size": 9.4,
+    "text": "18"
+   },
+   {
+    "abs_pt": 2.94,
+    "dy": 2.94,
+    "size": 7.6,
+    "text": "01"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": 2.89,
+    "size": 7.6,
+    "text": "02"
+   },
+   {
+    "abs_pt": 2.85,
+    "dy": 2.85,
+    "size": 7.6,
+    "text": "03"
+   }
+  ]
+ },
+ "docxml": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
+ "engine": "52aee07e3fb0f26f",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

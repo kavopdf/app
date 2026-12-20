@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render": "/scratch/tmp/lo-one-25r1aloe/script-kannada-05.pdf",
+  "render": "/scratch/tmp/lo-one-klsxnvxd/script-kannada-05.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -307,5 +307,5 @@
   },
   "document": "script-kannada-05",
   "source_file": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-25r1aloe/script-kannada-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-klsxnvxd/script-kannada-05.pdf"
 }
