@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render": "/scratch/tmp/lo-one-ifnl4sn0/academic-paper-ieee-2col-abstract.pdf",
+  "render": "/scratch/tmp/lo-one-a_771xb0/academic-paper-ieee-2col-abstract.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "26_text_overlap",
     "60_text_column_right_edge"
   ],
-  "engine": "3780970b7ce7eb4b",
+  "engine": "52aee07e3fb0f26f",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -551,5 +551,5 @@
   },
   "document": "academic-paper-ieee-2col-abstract",
   "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render_file": "/scratch/tmp/lo-one-ifnl4sn0/academic-paper-ieee-2col-abstract.pdf"
+  "render_file": "/scratch/tmp/lo-one-a_771xb0/academic-paper-ieee-2col-abstract.pdf"
 }
