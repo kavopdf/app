@@ -198,3 +198,4 @@
 | 20 Dec 23:01 | fixer | slot claimed - fixer running |
 | 21 Dec 00:22 | fixer | slot claimed - fixer running |
 | 21 Dec 00:28 | fixer | attempt regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved) |
+| 21 Dec 00:52 | fixer | slot FORCED released - no reason given |
