@@ -1,7 +1,39 @@
 {
- "at": "2026-12-19T13:49:36",
- "checks": "410325-1797684323",
+ "name": "041122-Account_Opening_Form",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:07:58",
+ "passed": 26,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "14_filled_shapes",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "32_stroke_lines",
+  "34a_span_size_match",
+  "37_super_subscript",
+  "38_list_markers",
+  "42_justification_edges",
+  "43_within_10pt_x",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "65_table_span_down",
+  "66_table_cell_width"
+ ],
+ "want": 9,
+ "pages": 9,
  "displacement": {
+  "med_dy": -60.6,
+  "worst_dy": 621.1,
+  "med_dx": -0.3,
   "bad_pages": [
    0,
    1,
@@ -13,8 +45,90 @@
    7,
    8
   ],
-  "med_dx": -0.3,
-  "med_dy": -60.6,
+  "runs_matched": 893,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 234,
+    "n_out": 231,
+    "budget": 12,
+    "every_run_out": false,
+    "worst_pt": 195.39,
+    "worst_over_tolerance": 91.23
+   },
+   {
+    "page": 2,
+    "runs": 110,
+    "n_out": 110,
+    "budget": 6,
+    "every_run_out": true,
+    "worst_pt": 308.37,
+    "worst_over_tolerance": 146.84
+   },
+   {
+    "page": 3,
+    "runs": 26,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 69.26,
+    "worst_over_tolerance": 32.98
+   },
+   {
+    "page": 4,
+    "runs": 123,
+    "n_out": 123,
+    "budget": 7,
+    "every_run_out": true,
+    "worst_pt": 265.29,
+    "worst_over_tolerance": 126.33
+   },
+   {
+    "page": 5,
+    "runs": 75,
+    "n_out": 75,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 573.36,
+    "worst_over_tolerance": 247.88
+   },
+   {
+    "page": 6,
+    "runs": 76,
+    "n_out": 76,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 621.12,
+    "worst_over_tolerance": 224.99
+   },
+   {
+    "page": 7,
+    "runs": 22,
+    "n_out": 16,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 474.93,
+    "worst_over_tolerance": 135.69
+   },
+   {
+    "page": 8,
+    "runs": 127,
+    "n_out": 103,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 78.2,
+    "worst_over_tolerance": 22.34
+   },
+   {
+    "page": 9,
+    "runs": 100,
+    "n_out": 100,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 217.77,
+    "worst_over_tolerance": 103.7
+   }
+  ],
   "n_out": 860,
   "out_runs": [
    {
@@ -257,126 +371,9 @@
     "size": 6.5,
     "text": "from BSBD."
    }
-  ],
-  "pages": [
-   {
-    "budget": 12,
-    "every_run_out": false,
-    "n_out": 231,
-    "page": 1,
-    "runs": 234,
-    "worst_over_tolerance": 91.23,
-    "worst_pt": 195.39
-   },
-   {
-    "budget": 6,
-    "every_run_out": true,
-    "n_out": 110,
-    "page": 2,
-    "runs": 110,
-    "worst_over_tolerance": 146.84,
-    "worst_pt": 308.37
-   },
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 26,
-    "page": 3,
-    "runs": 26,
-    "worst_over_tolerance": 32.98,
-    "worst_pt": 69.26
-   },
-   {
-    "budget": 7,
-    "every_run_out": true,
-    "n_out": 123,
-    "page": 4,
-    "runs": 123,
-    "worst_over_tolerance": 126.33,
-    "worst_pt": 265.29
-   },
-   {
-    "budget": 4,
-    "every_run_out": true,
-    "n_out": 75,
-    "page": 5,
-    "runs": 75,
-    "worst_over_tolerance": 247.88,
-    "worst_pt": 573.36
-   },
-   {
-    "budget": 4,
-    "every_run_out": true,
-    "n_out": 76,
-    "page": 6,
-    "runs": 76,
-    "worst_over_tolerance": 224.99,
-    "worst_pt": 621.12
-   },
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 16,
-    "page": 7,
-    "runs": 22,
-    "worst_over_tolerance": 135.69,
-    "worst_pt": 474.93
-   },
-   {
-    "budget": 7,
-    "every_run_out": false,
-    "n_out": 103,
-    "page": 8,
-    "runs": 127,
-    "worst_over_tolerance": 22.34,
-    "worst_pt": 78.2
-   },
-   {
-    "budget": 5,
-    "every_run_out": true,
-    "n_out": 100,
-    "page": 9,
-    "runs": 100,
-    "worst_over_tolerance": 103.7,
-    "worst_pt": 217.77
-   }
-  ],
-  "runs_matched": 893,
-  "worst_dy": 621.1
+  ]
  },
- "docxml": "1639bfff7b5adc44309c37e07d54d39b5174805d20ab4f9ca6927a744b4583b8",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "10_font_sizes",
-  "14_filled_shapes",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "32_stroke_lines",
-  "34a_span_size_match",
-  "37_super_subscript",
-  "38_list_markers",
-  "42_justification_edges",
-  "43_within_10pt_x",
-  "44_header_footer",
-  "45_char_accuracy",
-  "47_margins",
-  "59_shape_anchor",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "65_table_span_down",
-  "66_table_cell_width"
- ],
- "name": "041122-Account_Opening_Form",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "76ea28c21e01ef34",
- "page_sha": "3c048c23a7dcbcda8bc37f1faf8bf425be6bf85e2c8734ce9a431d2d2952bdda",
- "pages": 9,
- "passed": 26,
- "rc": 1,
- "status": "ok",
- "total": 47,
- "want": 9
+ "docxml": "88924f3eba290f76fad7bffa65a2ece5ecf2d31b8bb37f05c471a6b93cab763a",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

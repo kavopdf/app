@@ -1,240 +1,246 @@
 {
- "at": "2026-12-18T08:59:59",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.6,
-  "med_dy": 19.0,
-  "n_out": 32,
-  "out_runs": [
-   {
-    "abs_pt": 72.96,
-    "dy": 72.96,
-    "size": 9.0,
-    "text": "420"
-   },
-   {
-    "abs_pt": 72.96,
-    "dy": 72.96,
-    "size": 9.0,
-    "text": "186"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Mix"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Cement"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Quarry dust"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Fine aggregate"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Water"
-   },
-   {
-    "abs_pt": 22.21,
-    "dy": 22.21,
-    "size": 9.0,
-    "text": "Strength (MPa)"
-   },
-   {
-    "abs_pt": 20.46,
-    "dy": 20.46,
-    "size": 9.0,
-    "text": "M1"
-   },
-   {
-    "abs_pt": 20.46,
-    "dy": 20.46,
-    "size": 9.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 20.46,
-    "dy": 20.46,
-    "size": 9.0,
-    "text": "760"
-   },
-   {
-    "abs_pt": 20.46,
-    "dy": 20.46,
-    "size": 9.0,
-    "text": "38.4"
-   },
-   {
-    "abs_pt": 19.71,
-    "dy": 19.71,
-    "size": 9.0,
-    "text": "M2"
-   },
-   {
-    "abs_pt": 19.71,
-    "dy": 19.71,
-    "size": 9.0,
-    "text": "190"
-   },
-   {
-    "abs_pt": 19.71,
-    "dy": 19.71,
-    "size": 9.0,
-    "text": "570"
-   },
-   {
-    "abs_pt": 19.71,
-    "dy": 19.71,
-    "size": 9.0,
-    "text": "41.2"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "M3"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "380"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "380"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "43.8"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "M4"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "570"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "190"
-   },
-   {
-    "abs_pt": 18.96,
-    "dy": 18.96,
-    "size": 9.0,
-    "text": "40.1"
-   },
-   {
-    "abs_pt": 18.63,
-    "dy": 18.63,
-    "size": 9.5,
-    "text": "Guide: Dr. H. S. Prakash"
-   },
-   {
-    "abs_pt": 18.63,
-    "dy": 18.63,
-    "size": 9.5,
-    "text": "Head of Department: Dr. S. Vedavathi"
-   },
-   {
-    "abs_pt": 16.96,
-    "dy": 16.96,
-    "size": 9.0,
-    "text": "The bold is a stroke drawn over the fill"
-   },
-   {
-    "abs_pt": 16.96,
-    "dy": 16.96,
-    "size": 9.0,
-    "text": "Note on this file: bold and italic on th"
-   },
-   {
-    "abs_pt": 16.96,
-    "dy": 16.96,
-    "size": 9.0,
-    "text": "text matrix. A Word file that names a re"
-   },
-   {
-    "abs_pt": 16.78,
-    "dy": 16.78,
-    "size": 10.0,
-    "text": "The mixes were prepared with a water to "
-   },
-   {
-    "abs_pt": 16.76,
-    "dy": 16.76,
-    "size": 10.0,
-    "text": "measured by the slump flow test, and all"
-   },
-   {
-    "abs_pt": 10.66,
-    "dy": 10.66,
-    "size": 9.5,
-    "text": "Submitted in partial fulfilment of the r"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 32,
-    "page": 1,
-    "runs": 44,
-    "worst_over_tolerance": 23.16,
-    "worst_pt": 72.96
-   }
-  ],
-  "runs_matched": 44,
-  "worst_dy": 73.0
- },
- "docxml": "eedeb2d5fb2f8142d3735bffab524ed47057c85ad21300185f640ef3675f3012",
- "engine": "76ea28c21e01ef34",
+ "name": "38_faux_bold_italic_synthesised",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:08:40",
+ "passed": 38,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "18_displacement",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "name": "38_faux_bold_italic_synthesised",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 19.8,
+  "worst_dy": 73.8,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 44,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 44,
+    "n_out": 34,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 73.81,
+    "worst_over_tolerance": 23.43
+   }
+  ],
+  "n_out": 34,
+  "out_runs": [
+   {
+    "abs_pt": 73.81,
+    "dy": 73.81,
+    "size": 9.0,
+    "text": "420"
+   },
+   {
+    "abs_pt": 73.81,
+    "dy": 73.81,
+    "size": 9.0,
+    "text": "186"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Mix"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Cement"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Quarry dust"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Fine aggregate"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Water"
+   },
+   {
+    "abs_pt": 23.06,
+    "dy": 23.06,
+    "size": 9.0,
+    "text": "Strength (MPa)"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "M1"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "760"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "38.4"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "M2"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "190"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "570"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "41.2"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "M3"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "380"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "380"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "43.8"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "M4"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "570"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "190"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "40.1"
+   },
+   {
+    "abs_pt": 19.48,
+    "dy": 19.48,
+    "size": 9.5,
+    "text": "Guide: Dr. H. S. Prakash"
+   },
+   {
+    "abs_pt": 19.48,
+    "dy": 19.48,
+    "size": 9.5,
+    "text": "Head of Department: Dr. S. Vedavathi"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "Note on this file: bold and italic on th"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "The bold is a stroke drawn over the fill"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "text matrix. A Word file that names a re"
+   },
+   {
+    "abs_pt": 17.63,
+    "dy": 17.63,
+    "size": 10.0,
+    "text": "The mixes were prepared with a water to "
+   },
+   {
+    "abs_pt": 17.61,
+    "dy": 17.61,
+    "size": 10.0,
+    "text": "measured by the slump flow test, and all"
+   },
+   {
+    "abs_pt": 11.51,
+    "dy": 11.51,
+    "size": 9.5,
+    "text": "Submitted in partial fulfilment of the r"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": 3.31,
+    "size": 9.0,
+    "text": "420"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": 3.31,
+    "size": 9.0,
+    "text": "186"
+   }
+  ]
+ },
+ "docxml": "259fa69e2228a0ebb5a9230ab3c9d0ca65fce11b95897271c2166deb08ea907d",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

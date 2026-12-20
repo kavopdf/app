@@ -1,37 +1,47 @@
-**gverify - Google measurement is complete: 244 of 244**
+# P2W Google Verify — Run Report
 
-This slot finished the last two documents of the corpus through Google Docs
-(`305_vaccination_certificate`, `311_fir_police_form`). Both were scored, neither was refused.
+**20 Dec 2026 · stage: fix**
+
+The Google side is complete. All 244 corpus documents now carry a Google result, and the LibreOffice half was brought onto the same engine in the same run, so every document is finally a pair measured on one build.
+
+## Measured
 
 | | |
-|---|---:|
-| corpus documents | 244 |
-| measured through Google | 244 |
-| scored | 244 |
-| refused (page count) | 0 |
-| pass every check | 13 |
-| fail at least one check | 231 |
+|:--|--:|
+| documents in corpus | **244** |
+| scored through Google | **244** |
+| refused on page count | **0** |
+| clean in Google (every check) | **13** |
+| fail at least one check in Google | **231** |
 
-LibreOffice is complete too: 244 of 244 measured, 0 refused, and 62 of 244 pass every check
-against Google's 13.
+This run collected the 57 documents still outstanding on the Google side and closed the entire LibreOffice stale backlog. Both halves now read **244 of 244 pairs** on the tree engine `a252139c6eb989ca`.
 
-**The checks that cost the most documents** (Google fails / LibreOffice fails):
+## Checks Google fails and LibreOffice does not
 
 | check | Google | LibreOffice |
-|---|---:|---:|
-| `18\_displacement` | 217 | 147 |
-| `59\_shape\_anchor` | 78 | 50 |
-| `04\_chars\_missing` | 61 | 9 |
-| `23\_line\_pitch` | 61 | 17 |
-| `60\_text\_column\_right\_edge` | 57 | 36 |
-| `17\_matched\_runs` | 53 | 18 |
-| `45\_char\_accuracy` | 45 | 2 |
+|:--|--:|--:|
+| `18\_displacement` | **217** | 146 |
+| `59\_shape\_anchor` | **77** | 50 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **60** | 16 |
+| `60\_text\_column\_right\_edge` | **56** | 35 |
+| `17\_matched\_runs` | **53** | 17 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `13\_text\_colours` | **41** | 9 |
 
-`18_displacement` alone is 217 of the 231 failing documents, and it is the widest gap between the
-two renderers in the table.
+## The pair, and why it is now usable
 
-**Stage: fix.** The evidence moved `measure-google` to `fix` the moment the last two landed, so
-this cron's work here is done. Next is the fixer's: fix one class at a time, 231 documents still
-fail a check.
+| | |
+|:--|--:|
+| pass every check in Google | **13** of 244 |
+| pass every check in LibreOffice | **62** of 244 |
+| Google half on the tree engine | **244** of 244 |
+| LibreOffice half on the tree engine | **244** of 244 |
 
-Results are committed in `benchmarks/gverify/` and `benchmarks/gverify-lo/`.
+Every row above is a genuine pair: both halves were measured on the engine in the tree, so a check that fails in Google and passes in LibreOffice names a construct Google drops.
+
+## Stage and next
+
+Stage is **fix**, not mine — this run measures and does not change engine code. `18\_displacement` is the class to take first: 217 documents in Google against 146 in LibreOffice. 231 documents still fail at least one check.
+
+The staging branch `gverify-stage-20dec` is left in place, per ownership rules.

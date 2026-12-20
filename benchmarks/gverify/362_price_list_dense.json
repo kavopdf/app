@@ -1,285 +1,279 @@
 {
- "at": "2026-12-18T08:59:14",
- "checks": "410325-1797582387",
+ "name": "362_price_list_dense",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:07:24",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 7.7,
+  "worst_dy": 11.1,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": 16.2,
-  "n_out": 254,
+  "runs_matched": 258,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 258,
+    "n_out": 255,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 11.12,
+    "worst_over_tolerance": 4.54
+   }
+  ],
+  "n_out": 255,
   "out_runs": [
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 11.12,
+    "dy": 11.12,
+    "size": 7.0,
+    "text": "PACKAGING"
+   },
+   {
+    "abs_pt": 11.12,
+    "dy": 11.12,
+    "size": 7.0,
+    "text": "HANDLING"
+   },
+   {
+    "abs_pt": 11.12,
+    "dy": 11.12,
+    "size": 7.0,
+    "text": "SAFETY"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1000"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Carton 1"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "219.50"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1001"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Tape 2"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "866.82"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "PA-1002"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "Film 3"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "131.17"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1003"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Pallet 4"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "640.24"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1005"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Helmet 6"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "237.75"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1006"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Label 7"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "899.23"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "PA-1007"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "Strap 8"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "204.27"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1008"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Carton 9"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "584.84"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "PA-1010"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "Film 11"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "418.76"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1013"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Helmet 14"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "750.86"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1014"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Label 15"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "98.82"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "PA-1015"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "Strap 16"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
-    "size": 5.8,
-    "text": "226.08"
-   },
-   {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1018"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "Film 19"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "378.74"
    },
    {
-    "abs_pt": 16.18,
-    "dy": 16.18,
+    "abs_pt": 7.67,
+    "dy": 7.67,
     "size": 5.8,
     "text": "PA-1019"
-   }
-  ],
-  "pages": [
+   },
    {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 254,
-    "page": 1,
-    "runs": 257,
-    "worst_over_tolerance": 7.97,
-    "worst_pt": 16.18
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "Pallet 20"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "813.82"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "PA-1023"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "Strap 24"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "892.61"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "HA-1100"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "Carton 1"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "317.83"
+   },
+   {
+    "abs_pt": 7.67,
+    "dy": 7.67,
+    "size": 5.8,
+    "text": "HA-1101"
    }
-  ],
-  "runs_matched": 257,
-  "worst_dy": 16.2
+  ]
  },
- "docxml": "509f3d3cb3f50e10b4cd0c103ff8358f6274ecd4cef2253a74235e33915c247f",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement"
- ],
- "name": "362_price_list_dense",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "60d2350525d243fb165e1dfd881f8a124560a2ccf25a3fa2390c154c227a5a92",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

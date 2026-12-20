@@ -1,142 +1,178 @@
 {
- "at": "2026-12-18T08:56:32",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 2.7,
-  "n_out": 16,
-  "out_runs": [
-   {
-    "abs_pt": 10.41,
-    "dy": 10.41,
-    "size": 9.0,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 10.41,
-    "dy": 10.41,
-    "size": 9.0,
-    "text": "Amount (Rs.)"
-   },
-   {
-    "abs_pt": 8.66,
-    "dy": 8.66,
-    "size": 9.0,
-    "text": "Tuition fee \u2014 first year"
-   },
-   {
-    "abs_pt": 8.66,
-    "dy": 8.66,
-    "size": 9.0,
-    "text": "58,750.00"
-   },
-   {
-    "abs_pt": 7.91,
-    "dy": 7.91,
-    "size": 9.0,
-    "text": "University fee (VTU)"
-   },
-   {
-    "abs_pt": 7.91,
-    "dy": 7.91,
-    "size": 9.0,
-    "text": "6,120.00"
-   },
-   {
-    "abs_pt": 7.16,
-    "dy": 7.16,
-    "size": 9.0,
-    "text": "Laboratory and library fee"
-   },
-   {
-    "abs_pt": 7.16,
-    "dy": 7.16,
-    "size": 9.0,
-    "text": "8,400.00"
-   },
-   {
-    "abs_pt": 6.41,
-    "dy": 6.41,
-    "size": 9.0,
-    "text": "Sports and cultural fee"
-   },
-   {
-    "abs_pt": 6.41,
-    "dy": 6.41,
-    "size": 9.0,
-    "text": "1,500.00"
-   },
-   {
-    "abs_pt": 6.41,
-    "dy": 6.41,
-    "size": 9.0,
-    "text": "Refundable caution deposit"
-   },
-   {
-    "abs_pt": 6.41,
-    "dy": 6.41,
-    "size": 9.0,
-    "text": "5,000.00"
-   },
-   {
-    "abs_pt": 4.54,
-    "dy": 4.54,
-    "size": 8.5,
-    "text": "Sri Vinayaka Institute of Technology, Ke"
-   },
-   {
-    "abs_pt": 4.33,
-    "dy": 4.33,
-    "size": 9.5,
-    "text": "Total payable at the time of admission: "
-   },
-   {
-    "abs_pt": 4.3,
-    "dy": 4.3,
-    "size": 9.5,
-    "text": "Last date for payment of fee: 18 Septemb"
-   },
-   {
-    "abs_pt": 4.19,
-    "dy": 4.19,
-    "size": 10.0,
-    "text": "Registrar"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 16,
-    "page": 1,
-    "runs": 38,
-    "worst_over_tolerance": 3.3,
-    "worst_pt": 10.41
-   }
-  ],
-  "runs_matched": 38,
-  "worst_dy": 10.4
- },
- "docxml": "73cd45e5789839aa21000ebabcc6ea8eca3098a64e039aedf35640163c4d0408",
- "engine": "76ea28c21e01ef34",
+ "name": "30_mixed_font_sizes_one_baseline_txtpos",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:06:57",
+ "passed": 40,
+ "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "name": "30_mixed_font_sizes_one_baseline_txtpos",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 5.8,
+  "worst_dy": 13.5,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 23,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 13.49,
+    "worst_over_tolerance": 4.28
+   }
+  ],
+  "n_out": 23,
+  "out_runs": [
+   {
+    "abs_pt": 13.49,
+    "dy": 13.49,
+    "size": 9.0,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 13.49,
+    "dy": 13.49,
+    "size": 9.0,
+    "text": "Amount (Rs.)"
+   },
+   {
+    "abs_pt": 11.74,
+    "dy": 11.74,
+    "size": 9.0,
+    "text": "Tuition fee \u2014 first year"
+   },
+   {
+    "abs_pt": 11.74,
+    "dy": 11.74,
+    "size": 9.0,
+    "text": "58,750.00"
+   },
+   {
+    "abs_pt": 10.99,
+    "dy": 10.99,
+    "size": 9.0,
+    "text": "University fee (VTU)"
+   },
+   {
+    "abs_pt": 10.99,
+    "dy": 10.99,
+    "size": 9.0,
+    "text": "6,120.00"
+   },
+   {
+    "abs_pt": 10.24,
+    "dy": 10.24,
+    "size": 9.0,
+    "text": "Laboratory and library fee"
+   },
+   {
+    "abs_pt": 10.24,
+    "dy": 10.24,
+    "size": 9.0,
+    "text": "8,400.00"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "Refundable caution deposit"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "5,000.00"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "Sports and cultural fee"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "1,500.00"
+   },
+   {
+    "abs_pt": 7.62,
+    "dy": 7.62,
+    "size": 8.5,
+    "text": "Sri Vinayaka Institute of Technology, Ke"
+   },
+   {
+    "abs_pt": 7.41,
+    "dy": 7.41,
+    "size": 9.5,
+    "text": "Total payable at the time of admission: "
+   },
+   {
+    "abs_pt": 7.38,
+    "dy": 7.38,
+    "size": 9.5,
+    "text": "Last date for payment of fee: 18 Septemb"
+   },
+   {
+    "abs_pt": 7.27,
+    "dy": 7.27,
+    "size": 10.0,
+    "text": "Registrar"
+   },
+   {
+    "abs_pt": 5.84,
+    "dy": 5.84,
+    "size": 9.5,
+    "text": "Allotment through CET and COMEDK ranks o"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": 5.81,
+    "size": 9.5,
+    "text": "SSLC and PUC marks cards, CET or COMEDK "
+   },
+   {
+    "abs_pt": 5.79,
+    "dy": 5.79,
+    "size": 9.5,
+    "text": "migration certificate (for non-Karnataka"
+   },
+   {
+    "abs_pt": 5.76,
+    "dy": 5.76,
+    "size": 9.5,
+    "text": "Aadhaar card, four passport size photogr"
+   },
+   {
+    "abs_pt": 5.12,
+    "dy": 5.12,
+    "size": 7.5,
+    "text": "Kengeri Campus, Bengaluru 560 060"
+   },
+   {
+    "abs_pt": 5.12,
+    "dy": 5.12,
+    "size": 7.5,
+    "text": "Application No. SVIT/ADM/2025/"
+   },
+   {
+    "abs_pt": 3.63,
+    "dy": 3.63,
+    "size": 9.0,
+    "text": "B.E. / B.Tech. \u2014 First Year"
+   }
+  ]
+ },
+ "docxml": "2ade5e42147e54633cfdde413b0fe23d9e9458e17c31e128d899c9a6ff8d7cb9",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

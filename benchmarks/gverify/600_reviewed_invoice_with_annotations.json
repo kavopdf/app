@@ -1,12 +1,39 @@
 {
- "at": "2026-12-19T04:56:28",
- "checks": "410325-1797655943",
+ "name": "600_reviewed_invoice_with_annotations",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:09:02",
+ "passed": 38,
+ "total": 44,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "47_margins",
+  "50_annotation_text",
+  "60_text_column_right_edge",
+  "62_table_columns"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 97.8,
+  "worst_dy": 168.1,
+  "med_dx": 0.0,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.0,
-  "med_dy": 97.8,
+  "runs_matched": 54,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 54,
+    "n_out": 54,
+    "budget": 3,
+    "every_run_out": true,
+    "worst_pt": 168.12,
+    "worst_over_tolerance": 52.33
+   }
+  ],
   "n_out": 54,
   "out_runs": [
    {
@@ -249,39 +276,9 @@
     "size": 8.0,
     "text": "12"
    }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": true,
-    "n_out": 54,
-    "page": 1,
-    "runs": 54,
-    "worst_over_tolerance": 52.33,
-    "worst_pt": 168.12
-   }
-  ],
-  "runs_matched": 54,
-  "worst_dy": 168.1
+  ]
  },
- "docxml": "0ec7de2401fe79903ca765a5a1cd5eb9ea169290f0c314636916f3e9ecf8796c",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "47_margins",
-  "50_annotation_text",
-  "60_text_column_right_edge",
-  "62_table_columns"
- ],
- "name": "600_reviewed_invoice_with_annotations",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "76ea28c21e01ef34",
- "page_sha": "66103f13bb09b12f9e36b99ef07ee746828d21b21c3fdbc705c388fcf32ef5eb",
- "pages": 1,
- "passed": 38,
- "rc": 1,
- "status": "ok",
- "total": 44,
- "want": 1
+ "docxml": "9b2893d1b5d7be937560f574f17d1a7aae9ffbcc69cdb2c395c7325cb7b1e245",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

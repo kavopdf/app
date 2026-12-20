@@ -1,286 +1,280 @@
 {
- "at": "2026-12-18T09:04:04",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 7.3,
-  "n_out": 90,
-  "out_runs": [
-   {
-    "abs_pt": 15.66,
-    "dy": 15.66,
-    "size": 6.8,
-    "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
-   },
-   {
-    "abs_pt": 15.66,
-    "dy": 15.66,
-    "size": 6.8,
-    "text": "V. Ranganathan, Chairman  \u00b7  S. Meenaksh"
-   },
-   {
-    "abs_pt": 10.08,
-    "dy": 10.08,
-    "size": 7.4,
-    "text": "For R. Subramanian & Co."
-   },
-   {
-    "abs_pt": 10.08,
-    "dy": 10.08,
-    "size": 7.4,
-    "text": "For and on behalf of the Board"
-   },
-   {
-    "abs_pt": 7.9,
-    "dy": 7.9,
-    "size": 7.8,
-    "text": "Current assets"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Inventories"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "342.16"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "301.44"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Loans and other financial assets"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "38.10"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "41.66"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Other current assets"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "47.20"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "42.15"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Assets held for sale"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "33.00"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "66.28"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "Total assets"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "1,755.13"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "1,677.68"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Trade receivables"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "268.40"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "251.06"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "    Cash and cash equivalents"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "92.55"
-   },
-   {
-    "abs_pt": 7.71,
-    "dy": 7.71,
-    "size": 7.8,
-    "text": "74.28"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "Current liabilities"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "    Intangible assets"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "6.12"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "7.44"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "    Financial assets"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "54.90"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "48.20"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "    Other non-current assets"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "19.32"
-   },
-   {
-    "abs_pt": 7.5,
-    "dy": 7.5,
-    "size": 7.8,
-    "text": "16.85"
-   },
-   {
-    "abs_pt": 7.31,
-    "dy": 7.31,
-    "size": 7.8,
-    "text": "    Short-term borrowings"
-   },
-   {
-    "abs_pt": 7.31,
-    "dy": 7.31,
-    "size": 7.8,
-    "text": "148.00"
-   },
-   {
-    "abs_pt": 7.31,
-    "dy": 7.31,
-    "size": 7.8,
-    "text": "176.50"
-   },
-   {
-    "abs_pt": 7.31,
-    "dy": 7.31,
-    "size": 7.8,
-    "text": "    Trade payables"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 90,
-    "page": 1,
-    "runs": 94,
-    "worst_over_tolerance": 6.58,
-    "worst_pt": 15.66
-   }
-  ],
-  "runs_matched": 94,
-  "worst_dy": 15.7
- },
- "docxml": "e7c96be0ed7dedfeb09c8dc9eba80a5c4dc0bdee3f12cb41fdd90bec789cf9f0",
- "engine": "76ea28c21e01ef34",
+ "name": "balance-sheet-two-columns-of-figures",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:09:16",
+ "passed": 40,
+ "total": 42,
  "failed": [
   "18_displacement",
   "60_text_column_right_edge"
  ],
- "name": "balance-sheet-two-columns-of-figures",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 13.0,
+  "worst_dy": 21.4,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 94,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 94,
+    "n_out": 91,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 21.4,
+    "worst_over_tolerance": 8.99
+   }
+  ],
+  "n_out": 91,
+  "out_runs": [
+   {
+    "abs_pt": 21.4,
+    "dy": 21.4,
+    "size": 6.8,
+    "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+   },
+   {
+    "abs_pt": 21.4,
+    "dy": 21.4,
+    "size": 6.8,
+    "text": "V. Ranganathan, Chairman  \u00b7  S. Meenaksh"
+   },
+   {
+    "abs_pt": 15.82,
+    "dy": 15.82,
+    "size": 7.4,
+    "text": "For R. Subramanian & Co."
+   },
+   {
+    "abs_pt": 15.82,
+    "dy": 15.82,
+    "size": 7.4,
+    "text": "For and on behalf of the Board"
+   },
+   {
+    "abs_pt": 13.64,
+    "dy": 13.64,
+    "size": 7.8,
+    "text": "Current assets"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Assets held for sale"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "33.00"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "66.28"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Inventories"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "342.16"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "301.44"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Trade receivables"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "268.40"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "251.06"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Cash and cash equivalents"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "92.55"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "74.28"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Loans and other financial assets"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "38.10"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "41.66"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "    Other current assets"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "47.20"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "42.15"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "Total assets"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "1,755.13"
+   },
+   {
+    "abs_pt": 13.44,
+    "dy": 13.44,
+    "size": 7.8,
+    "text": "1,677.68"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "Current liabilities"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "    Financial assets"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "54.90"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "48.20"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "    Other non-current assets"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "19.32"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "16.85"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "    Intangible assets"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "6.12"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 7.8,
+    "text": "7.44"
+   },
+   {
+    "abs_pt": 13.04,
+    "dy": 13.04,
+    "size": 7.8,
+    "text": "    Trade payables"
+   },
+   {
+    "abs_pt": 13.04,
+    "dy": 13.04,
+    "size": 7.8,
+    "text": "236.88"
+   },
+   {
+    "abs_pt": 13.04,
+    "dy": 13.04,
+    "size": 7.8,
+    "text": "209.34"
+   },
+   {
+    "abs_pt": 13.04,
+    "dy": 13.04,
+    "size": 7.8,
+    "text": "Total equity and liabilities"
+   }
+  ]
+ },
+ "docxml": "d336cb2ad37a067509f69441f4557eb5299f850daa96052eb8535c61d1054272",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

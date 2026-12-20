@@ -1,285 +1,279 @@
 {
- "at": "2026-12-18T08:55:39",
- "checks": "410325-1797582387",
+ "name": "16_right_aligned_amounts_txtpos",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:06:45",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 12.1,
+  "worst_dy": 36.3,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": 8.9,
-  "n_out": 53,
+  "runs_matched": 64,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 64,
+    "n_out": 57,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 36.3,
+    "worst_over_tolerance": 11.52
+   }
+  ],
+  "n_out": 57,
   "out_runs": [
    {
-    "abs_pt": 33.01,
-    "dy": 33.01,
+    "abs_pt": 36.3,
+    "dy": 36.3,
     "size": 9.0,
     "text": "1,47,264.95"
    },
    {
-    "abs_pt": 14.01,
-    "dy": 14.01,
+    "abs_pt": 17.3,
+    "dy": 17.3,
     "size": 9.0,
     "text": "30-06-2025"
    },
    {
-    "abs_pt": 14.01,
-    "dy": 14.01,
+    "abs_pt": 17.3,
+    "dy": 17.3,
     "size": 9.0,
     "text": "Closing balance c/f"
    },
    {
-    "abs_pt": 13.16,
-    "dy": 13.16,
+    "abs_pt": 16.45,
+    "dy": 16.45,
     "size": 9.0,
     "text": "24-06-2025"
    },
    {
-    "abs_pt": 13.16,
-    "dy": 13.16,
+    "abs_pt": 16.45,
+    "dy": 16.45,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1290 \u2014 finishing"
    },
    {
-    "abs_pt": 13.16,
-    "dy": 13.16,
+    "abs_pt": 16.45,
+    "dy": 16.45,
     "size": 9.0,
     "text": "26,870.00"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "15-06-2025"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "Debit note DN/2025/044 \u2014 shade rejection"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "8,460.00"
    },
    {
-    "abs_pt": 12.31,
-    "dy": 12.31,
+    "abs_pt": 15.61,
+    "dy": 15.61,
     "size": 9.0,
     "text": "1,20,394.95"
    },
    {
-    "abs_pt": 11.47,
-    "dy": 11.47,
+    "abs_pt": 14.76,
+    "dy": 14.76,
     "size": 9.0,
     "text": "07-06-2025"
    },
    {
-    "abs_pt": 11.47,
-    "dy": 11.47,
+    "abs_pt": 14.76,
+    "dy": 14.76,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1251 \u2014 dyeing charges"
    },
    {
-    "abs_pt": 11.47,
-    "dy": 11.47,
+    "abs_pt": 14.76,
+    "dy": 14.76,
     "size": 9.0,
     "text": "73,450.00"
    },
    {
-    "abs_pt": 11.47,
-    "dy": 11.47,
+    "abs_pt": 14.76,
+    "dy": 14.76,
     "size": 9.0,
     "text": "1,28,854.95"
    },
    {
-    "abs_pt": 10.87,
-    "dy": 10.87,
+    "abs_pt": 14.16,
+    "dy": 14.16,
     "size": 9.0,
     "text": "21-05-2025"
    },
    {
-    "abs_pt": 10.87,
-    "dy": 10.87,
+    "abs_pt": 14.16,
+    "dy": 14.16,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1214 \u2014 packing"
    },
    {
-    "abs_pt": 10.87,
-    "dy": 10.87,
+    "abs_pt": 14.16,
+    "dy": 14.16,
     "size": 9.0,
     "text": "42,600.00"
    },
    {
-    "abs_pt": 10.87,
-    "dy": 10.87,
+    "abs_pt": 14.16,
+    "dy": 14.16,
     "size": 9.0,
     "text": "1,45,404.95"
    },
    {
-    "abs_pt": 10.5,
-    "dy": 10.5,
+    "abs_pt": 13.79,
+    "dy": 13.79,
     "size": 8.5,
     "text": "Closing balance as on 30-06-2025: Rs. 1,"
    },
    {
-    "abs_pt": 10.02,
-    "dy": 10.02,
+    "abs_pt": 13.31,
+    "dy": 13.31,
     "size": 9.0,
     "text": "11-05-2025"
    },
    {
-    "abs_pt": 10.02,
-    "dy": 10.02,
+    "abs_pt": 13.31,
+    "dy": 13.31,
     "size": 9.0,
     "text": "TDS credit 194C (Q4 FY 2024-25)"
    },
    {
-    "abs_pt": 10.02,
-    "dy": 10.02,
+    "abs_pt": 13.31,
+    "dy": 13.31,
     "size": 9.0,
     "text": "1,285.60"
    },
    {
-    "abs_pt": 10.02,
-    "dy": 10.02,
+    "abs_pt": 13.31,
+    "dy": 13.31,
     "size": 9.0,
     "text": "1,02,804.95"
    },
    {
-    "abs_pt": 9.17,
-    "dy": 9.17,
+    "abs_pt": 12.46,
+    "dy": 12.46,
     "size": 9.0,
     "text": "03-05-2025"
    },
    {
-    "abs_pt": 9.17,
-    "dy": 9.17,
+    "abs_pt": 12.46,
+    "dy": 12.46,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1188 \u2014 calendering"
    },
    {
-    "abs_pt": 9.17,
-    "dy": 9.17,
+    "abs_pt": 12.46,
+    "dy": 12.46,
     "size": 9.0,
     "text": "18,760.00"
    },
    {
-    "abs_pt": 9.17,
-    "dy": 9.17,
+    "abs_pt": 12.46,
+    "dy": 12.46,
     "size": 9.0,
     "text": "1,04,090.55"
    },
    {
-    "abs_pt": 8.92,
-    "dy": 8.92,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.0,
     "text": "29-05-2025"
    },
    {
-    "abs_pt": 8.92,
-    "dy": 8.92,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.0,
     "text": "RTGS received"
    },
    {
-    "abs_pt": 8.92,
-    "dy": 8.92,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.0,
     "text": "90,000.00"
    },
    {
-    "abs_pt": 8.92,
-    "dy": 8.92,
+    "abs_pt": 12.21,
+    "dy": 12.21,
     "size": 9.0,
     "text": "55,404.95"
    },
    {
-    "abs_pt": 8.86,
-    "dy": 8.86,
+    "abs_pt": 12.15,
+    "dy": 12.15,
     "size": 8.5,
     "text": "Prepared by: Accounts Section"
    },
    {
-    "abs_pt": 8.86,
-    "dy": 8.86,
+    "abs_pt": 12.15,
+    "dy": 12.15,
     "size": 8.5,
     "text": "Verified: R. Sundaram"
    },
    {
-    "abs_pt": 8.57,
-    "dy": 8.57,
+    "abs_pt": 11.86,
+    "dy": 11.86,
     "size": 9.0,
     "text": "19-04-2025"
    },
    {
-    "abs_pt": 8.57,
-    "dy": 8.57,
+    "abs_pt": 11.86,
+    "dy": 11.86,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1147 \u2014 stentering"
    },
    {
-    "abs_pt": 8.57,
-    "dy": 8.57,
+    "abs_pt": 11.86,
+    "dy": 11.86,
     "size": 9.0,
     "text": "21,840.00"
    },
    {
-    "abs_pt": 8.57,
-    "dy": 8.57,
+    "abs_pt": 11.86,
+    "dy": 11.86,
     "size": 9.0,
     "text": "1,20,330.55"
    },
    {
-    "abs_pt": 7.97,
-    "dy": 7.97,
+    "abs_pt": 11.26,
+    "dy": 11.26,
     "size": 9.0,
     "text": "04-04-2025"
    },
    {
-    "abs_pt": 7.97,
-    "dy": 7.97,
+    "abs_pt": 11.26,
+    "dy": 11.26,
     "size": 9.0,
     "text": "Invoice KT/JW/2025/1120 \u2014 dyeing charges"
    },
    {
-    "abs_pt": 7.97,
-    "dy": 7.97,
+    "abs_pt": 11.26,
+    "dy": 11.26,
     "size": 9.0,
     "text": "64,280.00"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 53,
-    "page": 1,
-    "runs": 64,
-    "worst_over_tolerance": 10.48,
-    "worst_pt": 33.01
-   }
-  ],
-  "runs_matched": 64,
-  "worst_dy": 33.0
+  ]
  },
- "docxml": "8e4acb04b8fd6802077fb5fb60fceddbd4320f9d6abb615b22f454466cafa557",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement"
- ],
- "name": "16_right_aligned_amounts_txtpos",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "d5711bd5ea657f9384cc945b12508d20b09d6699ca8ebe5d9c5ea03ffa394dfe",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

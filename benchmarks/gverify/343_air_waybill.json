@@ -1,38 +1,38 @@
 {
- "at": "2026-12-18T08:58:05",
- "checks": "410325-1797582387",
+ "name": "343_air_waybill",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:07:17",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 35.2,
+  "worst_dy": 56.3,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.4,
-  "med_dy": 35.2,
-  "n_out": 35,
+  "runs_matched": 39,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 39,
+    "n_out": 36,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 56.34,
+    "worst_over_tolerance": 25.13
+   }
+  ],
+  "n_out": 36,
   "out_runs": [
-   {
-    "abs_pt": 60.47,
-    "dy": 60.47,
-    "size": 7.5,
-    "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
-   },
-   {
-    "abs_pt": 60.16,
-    "dy": 60.16,
-    "size": 6.2,
-    "text": "It is agreed that the goods described he"
-   },
-   {
-    "abs_pt": 59.94,
-    "dy": 59.94,
-    "size": 6.2,
-    "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
-   },
-   {
-    "abs_pt": 59.09,
-    "dy": 59.09,
-    "size": 6.5,
-    "text": "Executed at BOM on 18-03-2024"
-   },
    {
     "abs_pt": 56.34,
     "dy": 56.34,
@@ -79,6 +79,12 @@
     "abs_pt": 56.34,
     "dy": 56.34,
     "size": 7.5,
+    "text": "1,144.0"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
     "text": "C"
    },
    {
@@ -98,6 +104,30 @@
     "dy": 56.34,
     "size": 7.5,
     "text": "2,08,780.00"
+   },
+   {
+    "abs_pt": 54.84,
+    "dy": 54.84,
+    "size": 7.5,
+    "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
+   },
+   {
+    "abs_pt": 54.53,
+    "dy": 54.53,
+    "size": 6.2,
+    "text": "It is agreed that the goods described he"
+   },
+   {
+    "abs_pt": 54.31,
+    "dy": 54.31,
+    "size": 6.2,
+    "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
+   },
+   {
+    "abs_pt": 53.46,
+    "dy": 53.46,
+    "size": 6.5,
+    "text": "Executed at BOM on 18-03-2024"
    },
    {
     "abs_pt": 35.61,
@@ -219,40 +249,9 @@
     "size": 6.0,
     "text": "Air Waybill No."
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 35,
-    "page": 1,
-    "runs": 38,
-    "worst_over_tolerance": 27.72,
-    "worst_pt": 60.47
-   }
-  ],
-  "runs_matched": 38,
-  "worst_dy": 60.5
+  ]
  },
- "docxml": "98f095adc1e27197b99840b69c4fc5d50883dcc6b7af0e6dd6a031a261dca4c4",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
- ],
- "name": "343_air_waybill",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "c644ad61e9731df72a04c18e706bfa33661f3af5aa13bd47da03023202177c99",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

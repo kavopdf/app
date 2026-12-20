@@ -1,171 +1,172 @@
 {
- "at": "2026-12-18T09:00:52",
- "checks": "410325-1797582387",
+ "name": "403_crossword_puzzle",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:08:46",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 24.4,
+  "worst_dy": 44.2,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": -0.0,
-  "n_out": 21,
+  "runs_matched": 28,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 28,
+    "n_out": 22,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 44.2,
+    "worst_over_tolerance": 17.91
+   }
+  ],
+  "n_out": 22,
   "out_runs": [
    {
-    "abs_pt": 46.24,
-    "dy": 46.24,
-    "size": 7.0,
-    "text": "11. Loading bay (4)"
-   },
-   {
-    "abs_pt": 46.24,
-    "dy": 46.24,
-    "size": 7.0,
-    "text": "10. Vehicle (3)"
-   },
-   {
-    "abs_pt": 45.99,
-    "dy": 45.99,
-    "size": 7.0,
-    "text": "9. Not in stock (3,2,5)"
-   },
-   {
-    "abs_pt": 45.99,
-    "dy": 45.99,
-    "size": 7.0,
-    "text": "7. Shelf (4)"
-   },
-   {
-    "abs_pt": 45.73,
-    "dy": 45.73,
-    "size": 7.0,
-    "text": "8. Storage charge (4)"
-   },
-   {
-    "abs_pt": 45.73,
-    "dy": 45.73,
-    "size": 7.0,
-    "text": "5. Consignment (8)"
-   },
-   {
-    "abs_pt": 45.47,
-    "dy": 45.47,
-    "size": 7.0,
-    "text": "6. Despatch document (7)"
-   },
-   {
-    "abs_pt": 45.47,
-    "dy": 45.47,
-    "size": 7.0,
-    "text": "3. Stock count (9)"
-   },
-   {
-    "abs_pt": 45.21,
-    "dy": 45.21,
-    "size": 7.0,
-    "text": "4. Pallet measure, briefly (4)"
-   },
-   {
-    "abs_pt": 45.21,
-    "dy": 45.21,
-    "size": 7.0,
-    "text": "2. Freight charge (6)"
-   },
-   {
-    "abs_pt": 38.05,
-    "dy": 38.05,
+    "abs_pt": 44.2,
+    "dy": 44.2,
     "size": 7.5,
     "text": "ACROSS"
    },
    {
-    "abs_pt": 38.05,
-    "dy": 38.05,
+    "abs_pt": 44.2,
+    "dy": 44.2,
     "size": 7.5,
     "text": "DOWN"
    },
    {
-    "abs_pt": 36.45,
-    "dy": 36.45,
+    "abs_pt": 43.89,
+    "dy": 43.89,
+    "size": 7.0,
+    "text": "11. Loading bay (4)"
+   },
+   {
+    "abs_pt": 43.89,
+    "dy": 43.89,
+    "size": 7.0,
+    "text": "10. Vehicle (3)"
+   },
+   {
+    "abs_pt": 43.63,
+    "dy": 43.63,
+    "size": 7.0,
+    "text": "9. Not in stock (3,2,5)"
+   },
+   {
+    "abs_pt": 43.63,
+    "dy": 43.63,
+    "size": 7.0,
+    "text": "7. Shelf (4)"
+   },
+   {
+    "abs_pt": 43.37,
+    "dy": 43.37,
+    "size": 7.0,
+    "text": "8. Storage charge (4)"
+   },
+   {
+    "abs_pt": 43.37,
+    "dy": 43.37,
+    "size": 7.0,
+    "text": "5. Consignment (8)"
+   },
+   {
+    "abs_pt": 43.11,
+    "dy": 43.11,
+    "size": 7.0,
+    "text": "6. Despatch document (7)"
+   },
+   {
+    "abs_pt": 43.11,
+    "dy": 43.11,
+    "size": 7.0,
+    "text": "3. Stock count (9)"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 7.0,
+    "text": "4. Pallet measure, briefly (4)"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 7.0,
+    "text": "2. Freight charge (6)"
+   },
+   {
+    "abs_pt": 42.6,
+    "dy": 42.6,
     "size": 7.0,
     "text": "1. Warehouse worker's complaint (8)"
    },
    {
-    "abs_pt": 7.43,
-    "dy": -7.43,
-    "size": 5.0,
-    "text": "12"
+    "abs_pt": 42.6,
+    "dy": 42.6,
+    "size": 7.0,
+    "text": "1. Temperature-controlled (7)"
    },
    {
-    "abs_pt": 6.6,
-    "dy": -6.6,
+    "abs_pt": 6.13,
+    "dy": 6.13,
     "size": 5.0,
-    "text": "11"
+    "text": "3"
    },
    {
-    "abs_pt": 5.78,
-    "dy": -5.78,
+    "abs_pt": 5.31,
+    "dy": 5.31,
     "size": 5.0,
-    "text": "10"
+    "text": "4"
    },
    {
-    "abs_pt": 4.96,
-    "dy": -4.96,
+    "abs_pt": 5.26,
+    "dy": 5.26,
     "size": 5.0,
-    "text": "9"
+    "text": "1"
    },
    {
-    "abs_pt": 4.13,
-    "dy": -4.13,
+    "abs_pt": 5.26,
+    "dy": 5.26,
     "size": 5.0,
-    "text": "8"
+    "text": "2"
+   },
+   {
+    "abs_pt": 4.49,
+    "dy": 4.49,
+    "size": 5.0,
+    "text": "5"
    },
    {
     "abs_pt": 3.66,
-    "dy": -3.66,
-    "size": 9.0,
-    "text": "THE DAILY LEDGER - CRYPTIC CROSSWORD No."
+    "dy": 3.66,
+    "size": 5.0,
+    "text": "6"
    },
    {
-    "abs_pt": 3.31,
-    "dy": -3.31,
+    "abs_pt": 2.84,
+    "dy": 2.84,
     "size": 5.0,
     "text": "7"
    },
    {
-    "abs_pt": 2.49,
-    "dy": -2.49,
+    "abs_pt": 2.02,
+    "dy": 2.02,
     "size": 5.0,
-    "text": "6"
+    "text": "8"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 21,
-    "page": 1,
-    "runs": 27,
-    "worst_over_tolerance": 18.87,
-    "worst_pt": 46.24
-   }
-  ],
-  "runs_matched": 27,
-  "worst_dy": 46.2
+  ]
  },
- "docxml": "d0a5d5f2e3375ef03ca616bce3b5d1ca5078963226a0a15d6354d6be0a3c62c9",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement"
- ],
- "name": "403_crossword_puzzle",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "141b851a16f56a7694dd827d7cc977dc4ec6203acd40a14063c98238d0aea9a5",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

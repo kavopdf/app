@@ -1,12 +1,36 @@
 {
- "at": "2026-12-18T08:59:25",
- "checks": "410325-1797582387",
+ "name": "365_recipe_card",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:07:35",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 0.4,
+  "worst_dy": 4.0,
+  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.6,
-  "med_dy": 0.4,
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 6,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 4.03,
+    "worst_over_tolerance": 1.35
+   }
+  ],
   "n_out": 6,
   "out_runs": [
    {
@@ -45,39 +69,9 @@
     "size": 8.0,
     "text": "METHOD"
    }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 6,
-    "page": 1,
-    "runs": 45,
-    "worst_over_tolerance": 1.35,
-    "worst_pt": 4.03
-   }
-  ],
-  "runs_matched": 45,
-  "worst_dy": 4.0
+  ]
  },
- "docxml": "0140ff772a07627847fd22cad946207d0c774f4f77b095b0e97155833a1afe8f",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "name": "365_recipe_card",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

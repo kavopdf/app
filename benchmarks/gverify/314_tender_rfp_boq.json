@@ -1,288 +1,281 @@
 {
- "at": "2026-12-18T08:56:50",
- "checks": "410325-1797582387",
+ "name": "314_tender_rfp_boq",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:07:03",
+ "passed": 44,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "42_justification_edges",
+  "63_table_rows"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 12.6,
+  "worst_dy": 44.6,
+  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.6,
-  "med_dy": 19.4,
-  "n_out": 70,
+  "runs_matched": 79,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 79,
+    "n_out": 69,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 44.55,
+    "worst_over_tolerance": 16.97
+   }
+  ],
+  "n_out": 69,
   "out_runs": [
    {
-    "abs_pt": 52.13,
-    "dy": 52.13,
+    "abs_pt": 44.55,
+    "dy": 44.55,
     "size": 7.5,
     "text": "cum"
    },
    {
-    "abs_pt": 35.63,
-    "dy": 35.63,
+    "abs_pt": 28.05,
+    "dy": 28.05,
     "size": 7.5,
     "text": "sqm"
    },
    {
-    "abs_pt": 34.13,
-    "dy": 34.13,
+    "abs_pt": 26.55,
+    "dy": 26.55,
     "size": 7.5,
     "text": "lot"
    },
    {
-    "abs_pt": 34.13,
-    "dy": 34.13,
+    "abs_pt": 26.55,
+    "dy": 26.55,
     "size": 7.5,
     "text": "1"
    },
    {
-    "abs_pt": 23.63,
-    "dy": 23.63,
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Sl."
+   },
+   {
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Description of work"
+   },
+   {
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Unit"
+   },
+   {
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Rate (INR)"
+   },
+   {
+    "abs_pt": 16.8,
+    "dy": 16.8,
+    "size": 7.5,
+    "text": "Amount (INR)"
+   },
+   {
+    "abs_pt": 16.05,
+    "dy": 16.05,
     "size": 7.5,
     "text": "1"
    },
    {
-    "abs_pt": 23.63,
-    "dy": 23.63,
+    "abs_pt": 16.05,
+    "dy": 16.05,
     "size": 7.5,
     "text": "Earthwork in excavation in ordinary soil"
    },
    {
-    "abs_pt": 23.63,
-    "dy": 23.63,
+    "abs_pt": 16.05,
+    "dy": 16.05,
     "size": 7.5,
     "text": "12,400"
    },
    {
-    "abs_pt": 23.63,
-    "dy": 23.63,
+    "abs_pt": 16.05,
+    "dy": 16.05,
     "size": 7.5,
     "text": "285.00"
    },
    {
-    "abs_pt": 23.63,
-    "dy": 23.63,
+    "abs_pt": 16.05,
+    "dy": 16.05,
     "size": 7.5,
     "text": "35,34,000"
    },
    {
-    "abs_pt": 22.88,
-    "dy": 22.88,
+    "abs_pt": 15.3,
+    "dy": 15.3,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 22.88,
-    "dy": 22.88,
+    "abs_pt": 15.3,
+    "dy": 15.3,
     "size": 7.5,
     "text": "PCC 1:4:8 below foundations"
    },
    {
-    "abs_pt": 22.88,
-    "dy": 22.88,
+    "abs_pt": 15.3,
+    "dy": 15.3,
     "size": 7.5,
     "text": "1,180"
    },
    {
-    "abs_pt": 22.88,
-    "dy": 22.88,
+    "abs_pt": 15.3,
+    "dy": 15.3,
     "size": 7.5,
     "text": "5,420.00"
    },
    {
-    "abs_pt": 22.88,
-    "dy": 22.88,
+    "abs_pt": 15.3,
+    "dy": 15.3,
     "size": 7.5,
     "text": "63,95,600"
    },
    {
-    "abs_pt": 22.13,
-    "dy": 22.13,
+    "abs_pt": 14.55,
+    "dy": 14.55,
     "size": 7.5,
     "text": "3"
    },
    {
-    "abs_pt": 22.13,
-    "dy": 22.13,
+    "abs_pt": 14.55,
+    "dy": 14.55,
     "size": 7.5,
     "text": "RCC M25 in foundations and columns"
    },
    {
-    "abs_pt": 22.13,
-    "dy": 22.13,
+    "abs_pt": 14.55,
+    "dy": 14.55,
     "size": 7.5,
     "text": "2,240"
    },
    {
-    "abs_pt": 22.13,
-    "dy": 22.13,
+    "abs_pt": 14.55,
+    "dy": 14.55,
     "size": 7.5,
     "text": "7,850.00"
    },
    {
-    "abs_pt": 22.13,
-    "dy": 22.13,
+    "abs_pt": 14.55,
+    "dy": 14.55,
     "size": 7.5,
     "text": "1,75,84,000"
    },
    {
-    "abs_pt": 21.38,
-    "dy": 21.38,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 7.5,
     "text": "4"
    },
    {
-    "abs_pt": 21.38,
-    "dy": 21.38,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 7.5,
     "text": "PEB structure including sheeting"
    },
    {
-    "abs_pt": 21.38,
-    "dy": 21.38,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 7.5,
     "text": "9,600"
    },
    {
-    "abs_pt": 21.38,
-    "dy": 21.38,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 7.5,
     "text": "2,140.00"
    },
    {
-    "abs_pt": 21.38,
-    "dy": 21.38,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 7.5,
     "text": "2,05,44,000"
    },
    {
-    "abs_pt": 21.13,
-    "dy": 21.13,
+    "abs_pt": 13.54,
+    "dy": 13.54,
     "size": 7.5,
     "text": "Sub-total"
    },
    {
-    "abs_pt": 21.13,
-    "dy": 21.13,
+    "abs_pt": 13.54,
+    "dy": 13.54,
     "size": 7.5,
     "text": "8,39,69,600"
    },
    {
-    "abs_pt": 20.63,
-    "dy": 20.63,
+    "abs_pt": 13.05,
+    "dy": 13.05,
     "size": 7.5,
     "text": "5"
    },
    {
-    "abs_pt": 20.63,
-    "dy": 20.63,
+    "abs_pt": 13.05,
+    "dy": 13.05,
     "size": 7.5,
     "text": "Trimix flooring 150 mm with hardener"
    },
    {
-    "abs_pt": 20.63,
-    "dy": 20.63,
+    "abs_pt": 13.05,
+    "dy": 13.05,
     "size": 7.5,
     "text": "8,400"
    },
    {
-    "abs_pt": 20.63,
-    "dy": 20.63,
+    "abs_pt": 13.05,
+    "dy": 13.05,
     "size": 7.5,
     "text": "1,180.00"
    },
    {
-    "abs_pt": 20.63,
-    "dy": 20.63,
+    "abs_pt": 13.05,
+    "dy": 13.05,
     "size": 7.5,
     "text": "99,12,000"
    },
    {
-    "abs_pt": 20.38,
-    "dy": 20.38,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 7.5,
     "text": "GST @ 18%"
    },
    {
-    "abs_pt": 20.38,
-    "dy": 20.38,
+    "abs_pt": 12.79,
+    "dy": 12.79,
     "size": 7.5,
     "text": "1,51,14,528"
    },
    {
-    "abs_pt": 19.88,
-    "dy": 19.88,
-    "size": 7.5,
-    "text": "6"
-   },
-   {
-    "abs_pt": 19.88,
-    "dy": 19.88,
-    "size": 7.5,
-    "text": "Firefighting: hydrant, sprinkler, pump r"
-   },
-   {
-    "abs_pt": 19.88,
-    "dy": 19.88,
-    "size": 7.5,
-    "text": "1,42,00,000"
-   },
-   {
-    "abs_pt": 19.88,
-    "dy": 19.88,
-    "size": 7.5,
-    "text": "1,42,00,000"
-   },
-   {
-    "abs_pt": 19.63,
-    "dy": 19.63,
-    "size": 7.5,
-    "text": "Grand total"
-   },
-   {
-    "abs_pt": 19.63,
-    "dy": 19.63,
-    "size": 7.5,
-    "text": "9,90,84,128"
-   },
-   {
-    "abs_pt": 19.13,
-    "dy": 19.13,
-    "size": 7.5,
-    "text": "7"
+    "abs_pt": 12.61,
+    "dy": 12.61,
+    "size": 8.0,
+    "text": "Experience"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 70,
-    "page": 1,
-    "runs": 78,
-    "worst_over_tolerance": 19.86,
-    "worst_pt": 52.13
-   }
-  ],
-  "runs_matched": 78,
-  "worst_dy": 52.1
+  ]
  },
- "docxml": "f4d5df54ebf371842332f8cf8357599f4d3390c739cdf7d73b61653991dd7475",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "42_justification_edges",
-  "60_text_column_right_edge",
-  "63_table_rows"
- ],
- "name": "314_tender_rfp_boq",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 43,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 47,
- "want": 1
+ "docxml": "4994a6fb8c0cfb708b3ac3ac1b92f530833573c81b1be51d1404661bca169a5e",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

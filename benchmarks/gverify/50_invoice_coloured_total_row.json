@@ -1,286 +1,280 @@
 {
- "at": "2026-12-18T09:01:53",
- "checks": "410325-1797582387",
+ "name": "50_invoice_coloured_total_row",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:08:55",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 9.1,
+  "worst_dy": 28.2,
+  "med_dx": -0.8,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.8,
-  "med_dy": 7.0,
+  "runs_matched": 53,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 53,
+    "n_out": 46,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 28.21,
+    "worst_over_tolerance": 8.96
+   }
+  ],
   "n_out": 46,
   "out_runs": [
    {
-    "abs_pt": 26.07,
-    "dy": 26.07,
+    "abs_pt": 28.21,
+    "dy": 28.21,
     "size": 9.0,
     "text": "8,316.90"
    },
    {
-    "abs_pt": 11.67,
-    "dy": 11.67,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "Taxable value"
    },
    {
-    "abs_pt": 11.67,
-    "dy": 11.67,
+    "abs_pt": 13.81,
+    "dy": 13.81,
     "size": 9.0,
     "text": "92,410.00"
    },
    {
-    "abs_pt": 10.73,
-    "dy": 10.73,
+    "abs_pt": 12.88,
+    "dy": 12.88,
     "size": 9.5,
     "text": "TOTAL PAYABLE"
    },
    {
-    "abs_pt": 10.73,
-    "dy": 10.73,
+    "abs_pt": 12.88,
+    "dy": 12.88,
     "size": 10.0,
     "text": "1,09,043.80"
+   },
+   {
+    "abs_pt": 12.46,
+    "dy": 12.46,
+    "size": 9.0,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 12.21,
+    "dy": 12.21,
+    "size": 9.0,
+    "text": "SGST @ 9%"
+   },
+   {
+    "abs_pt": 11.42,
+    "dy": 11.42,
+    "size": 9.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 11.42,
+    "dy": 11.42,
+    "size": 9.0,
+    "text": "Cartridge for laser printer, black"
+   },
+   {
+    "abs_pt": 11.42,
+    "dy": 11.42,
+    "size": 9.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 11.42,
+    "dy": 11.42,
+    "size": 9.0,
+    "text": "1,840.00"
+   },
+   {
+    "abs_pt": 11.42,
+    "dy": 11.42,
+    "size": 9.0,
+    "text": "11,040.00"
+   },
+   {
+    "abs_pt": 10.57,
+    "dy": 10.57,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 10.44,
+    "dy": 10.44,
+    "size": 9.0,
+    "text": "For DECCAN OFFICE SUPPLIES"
+   },
+   {
+    "abs_pt": 10.4,
+    "dy": 10.4,
+    "size": 8.5,
+    "text": "Amount in words: Rupees One Lakh Nine Th"
    },
    {
     "abs_pt": 10.32,
     "dy": 10.32,
     "size": 9.0,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 10.07,
-    "dy": 10.07,
-    "size": 9.0,
-    "text": "SGST @ 9%"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": 9.28,
-    "size": 9.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": 9.28,
-    "size": 9.0,
-    "text": "Cartridge for laser printer, black"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": 9.28,
-    "size": 9.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": 9.28,
-    "size": 9.0,
-    "text": "1,840.00"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": 9.28,
-    "size": 9.0,
-    "text": "11,040.00"
-   },
-   {
-    "abs_pt": 8.43,
-    "dy": 8.43,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 8.3,
-    "dy": 8.3,
-    "size": 9.0,
-    "text": "For DECCAN OFFICE SUPPLIES"
-   },
-   {
-    "abs_pt": 8.25,
-    "dy": 8.25,
-    "size": 8.5,
-    "text": "Amount in words: Rupees One Lakh Nine Th"
-   },
-   {
-    "abs_pt": 8.18,
-    "dy": 8.18,
-    "size": 9.0,
     "text": "5"
    },
    {
-    "abs_pt": 8.18,
-    "dy": 8.18,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 9.0,
     "text": "Certificate folder, leatherette"
    },
    {
-    "abs_pt": 8.18,
-    "dy": 8.18,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 9.0,
     "text": "300"
    },
    {
-    "abs_pt": 8.18,
-    "dy": 8.18,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 9.0,
     "text": "96.00"
    },
    {
-    "abs_pt": 8.18,
-    "dy": 8.18,
+    "abs_pt": 10.32,
+    "dy": 10.32,
     "size": 9.0,
     "text": "28,800.00"
    },
    {
-    "abs_pt": 7.33,
-    "dy": 7.33,
+    "abs_pt": 9.47,
+    "dy": 9.47,
     "size": 9.0,
     "text": "2"
    },
    {
-    "abs_pt": 7.33,
-    "dy": 7.33,
+    "abs_pt": 9.47,
+    "dy": 9.47,
     "size": 9.0,
     "text": "Box file, lever arch, laminated"
    },
    {
-    "abs_pt": 7.33,
-    "dy": 7.33,
+    "abs_pt": 9.47,
+    "dy": 9.47,
     "size": 9.0,
     "text": "120"
    },
    {
-    "abs_pt": 7.33,
-    "dy": 7.33,
+    "abs_pt": 9.47,
+    "dy": 9.47,
     "size": 9.0,
     "text": "124.50"
    },
    {
-    "abs_pt": 7.33,
-    "dy": 7.33,
+    "abs_pt": 9.47,
+    "dy": 9.47,
     "size": 9.0,
     "text": "14,940.00"
    },
    {
-    "abs_pt": 6.98,
-    "dy": 6.98,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 9.0,
     "text": "1"
    },
    {
-    "abs_pt": 6.98,
-    "dy": 6.98,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 9.0,
     "text": "A4 copier paper, 75 GSM, ream of 500 she"
    },
    {
-    "abs_pt": 6.98,
-    "dy": 6.98,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 9.0,
     "text": "80"
    },
    {
-    "abs_pt": 6.98,
-    "dy": 6.98,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 9.0,
     "text": "289.50"
    },
    {
-    "abs_pt": 6.98,
-    "dy": 6.98,
+    "abs_pt": 9.12,
+    "dy": 9.12,
     "size": 9.0,
     "text": "23,160.00"
    },
    {
-    "abs_pt": 5.68,
-    "dy": -5.68,
-    "size": 9.0,
-    "text": "8,316.90"
-   },
-   {
-    "abs_pt": 5.43,
-    "dy": 5.43,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
     "text": "4"
    },
    {
-    "abs_pt": 5.43,
-    "dy": 5.43,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
     "text": "White board marker, pack of four"
    },
    {
-    "abs_pt": 5.43,
-    "dy": 5.43,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
     "text": "40"
    },
    {
-    "abs_pt": 5.43,
-    "dy": 5.43,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
     "text": "148.00"
    },
    {
-    "abs_pt": 5.43,
-    "dy": 5.43,
+    "abs_pt": 7.57,
+    "dy": 7.57,
     "size": 9.0,
     "text": "5,920.00"
    },
    {
-    "abs_pt": 5.18,
-    "dy": 5.18,
+    "abs_pt": 7.32,
+    "dy": 7.32,
     "size": 9.0,
     "text": "3"
    },
    {
-    "abs_pt": 5.18,
-    "dy": 5.18,
+    "abs_pt": 7.32,
+    "dy": 7.32,
     "size": 9.0,
     "text": "Ball point pen, blue, pack of ten"
    },
    {
-    "abs_pt": 5.18,
-    "dy": 5.18,
+    "abs_pt": 7.32,
+    "dy": 7.32,
     "size": 9.0,
     "text": "90"
    },
    {
-    "abs_pt": 5.18,
-    "dy": 5.18,
+    "abs_pt": 7.32,
+    "dy": 7.32,
     "size": 9.0,
     "text": "95.00"
-   }
-  ],
-  "pages": [
+   },
    {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 46,
-    "page": 1,
-    "runs": 53,
-    "worst_over_tolerance": 8.28,
-    "worst_pt": 26.07
+    "abs_pt": 7.32,
+    "dy": 7.32,
+    "size": 9.0,
+    "text": "8,550.00"
    }
-  ],
-  "runs_matched": 53,
-  "worst_dy": 26.1
+  ]
  },
- "docxml": "6b76ee24f62acdb7e1408a68e355f3d69755a2a3eced5a640aed96d84b808cad",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
- "name": "50_invoice_coloured_total_row",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "2afeb8043afba971fc7eb759c626f7df77982fb2befd42a5cbfc67e92eda1d25",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

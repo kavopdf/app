@@ -1,12 +1,38 @@
 {
- "at": "2026-12-18T09:10:19",
- "checks": "410325-1797582387",
+ "name": "06_rect_paid_stamp_red_transparent",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:06:37",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "35_rotation",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 10.6,
+  "worst_dy": 159.9,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.4,
-  "med_dy": 10.6,
+  "runs_matched": 108,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 108,
+    "n_out": 101,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 159.86,
+    "worst_over_tolerance": 57.09
+   }
+  ],
   "n_out": 101,
   "out_runs": [
    {
@@ -249,41 +275,9 @@
     "size": 8.0,
     "text": "Inj. Human Insulin 100 IU/mL (Vial)"
    }
-  ],
-  "pages": [
-   {
-    "budget": 6,
-    "every_run_out": false,
-    "n_out": 101,
-    "page": 1,
-    "runs": 108,
-    "worst_over_tolerance": 57.09,
-    "worst_pt": 159.86
-   }
-  ],
-  "runs_matched": 108,
-  "worst_dy": 159.9
+  ]
  },
- "docxml": "10600f9752cb1fe4df11d8ac88ee00ddb788e0c4c5a63b78eceb30d3c920d9d2",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "35_rotation",
-  "59_shape_anchor"
- ],
- "name": "06_rect_paid_stamp_red_transparent",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 37,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "ab4e929585f376dedc4547f1989292d4d5cd1d3ca026a771e56a5eb1ed1c85d3",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

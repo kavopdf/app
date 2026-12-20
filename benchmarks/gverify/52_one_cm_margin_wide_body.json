@@ -1,202 +1,196 @@
 {
- "at": "2026-12-18T09:02:23",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 5.9,
-  "n_out": 26,
-  "out_runs": [
-   {
-    "abs_pt": 8.19,
-    "dy": 8.19,
-    "size": 9.0,
-    "text": "President"
-   },
-   {
-    "abs_pt": 8.19,
-    "dy": 8.19,
-    "size": 9.0,
-    "text": "Chief Executive Officer"
-   },
-   {
-    "abs_pt": 8.19,
-    "dy": 8.19,
-    "size": 9.0,
-    "text": "Auditor"
-   },
-   {
-    "abs_pt": 8.15,
-    "dy": 8.15,
-    "size": 8.5,
-    "text": "Total turnover (Rs. lakh)"
-   },
-   {
-    "abs_pt": 8.15,
-    "dy": 8.15,
-    "size": 8.5,
-    "text": "1,668.4"
-   },
-   {
-    "abs_pt": 8.15,
-    "dy": 8.15,
-    "size": 8.5,
-    "text": "1,981.0"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": 7.47,
-    "size": 8.5,
-    "text": "Dividend declared on member shares"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": 7.47,
-    "size": 8.5,
-    "text": "12%"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": 7.47,
-    "size": 8.5,
-    "text": "14%"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": 6.47,
-    "size": 8.5,
-    "text": "Net profit (Rs. lakh)"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": 6.47,
-    "size": 8.5,
-    "text": "42.6"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": 6.47,
-    "size": 8.5,
-    "text": "58.4"
-   },
-   {
-    "abs_pt": 6.38,
-    "dy": 6.38,
-    "size": 8.5,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 6.38,
-    "dy": 6.38,
-    "size": 8.5,
-    "text": "2023-24"
-   },
-   {
-    "abs_pt": 6.38,
-    "dy": 6.38,
-    "size": 8.5,
-    "text": "2024-25"
-   },
-   {
-    "abs_pt": 6.13,
-    "dy": 6.13,
-    "size": 8.0,
-    "text": "Margins on this page are 1.0 cm (28.3 pt"
-   },
-   {
-    "abs_pt": 5.91,
-    "dy": 5.91,
-    "size": 9.0,
-    "text": "For the managing committee"
-   },
-   {
-    "abs_pt": 5.89,
-    "dy": 5.89,
-    "size": 9.5,
-    "text": "The general body is requested to adopt t"
-   },
-   {
-    "abs_pt": 5.86,
-    "dy": 5.86,
-    "size": 9.5,
-    "text": "committee, being fourteen per cent divid"
-   },
-   {
-    "abs_pt": 5.85,
-    "dy": 5.85,
-    "size": 9.5,
-    "text": "welfare fund."
-   },
-   {
-    "abs_pt": 4.95,
-    "dy": 4.95,
-    "size": 8.5,
-    "text": "Average realisation per litre (Rs.)"
-   },
-   {
-    "abs_pt": 4.95,
-    "dy": 4.95,
-    "size": 8.5,
-    "text": "38.42"
-   },
-   {
-    "abs_pt": 4.95,
-    "dy": 4.95,
-    "size": 8.5,
-    "text": "41.10"
-   },
-   {
-    "abs_pt": 4.7,
-    "dy": 4.7,
-    "size": 8.5,
-    "text": "Milk procured (lakh litres)"
-   },
-   {
-    "abs_pt": 4.7,
-    "dy": 4.7,
-    "size": 8.5,
-    "text": "434.2"
-   },
-   {
-    "abs_pt": 4.7,
-    "dy": 4.7,
-    "size": 8.5,
-    "text": "482.0"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 26,
-    "page": 1,
-    "runs": 38,
-    "worst_over_tolerance": 2.74,
-    "worst_pt": 8.19
-   }
-  ],
-  "runs_matched": 38,
-  "worst_dy": 8.2
- },
- "docxml": "fc8a09d1952b8badc11aeff9f5087fb6ba25ce2ace3a37152b3d446065b2a20c",
- "engine": "76ea28c21e01ef34",
+ "name": "52_one_cm_margin_wide_body",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:08:56",
+ "passed": 40,
+ "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "name": "52_one_cm_margin_wide_body",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 8.0,
+  "worst_dy": 10.3,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 10.33,
+    "worst_over_tolerance": 3.46
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 10.33,
+    "dy": 10.33,
+    "size": 9.0,
+    "text": "President"
+   },
+   {
+    "abs_pt": 10.33,
+    "dy": 10.33,
+    "size": 9.0,
+    "text": "Chief Executive Officer"
+   },
+   {
+    "abs_pt": 10.33,
+    "dy": 10.33,
+    "size": 9.0,
+    "text": "Auditor"
+   },
+   {
+    "abs_pt": 10.29,
+    "dy": 10.29,
+    "size": 8.5,
+    "text": "Total turnover (Rs. lakh)"
+   },
+   {
+    "abs_pt": 10.29,
+    "dy": 10.29,
+    "size": 8.5,
+    "text": "1,668.4"
+   },
+   {
+    "abs_pt": 10.29,
+    "dy": 10.29,
+    "size": 8.5,
+    "text": "1,981.0"
+   },
+   {
+    "abs_pt": 9.62,
+    "dy": 9.62,
+    "size": 8.5,
+    "text": "Dividend declared on member shares"
+   },
+   {
+    "abs_pt": 9.62,
+    "dy": 9.62,
+    "size": 8.5,
+    "text": "12%"
+   },
+   {
+    "abs_pt": 9.62,
+    "dy": 9.62,
+    "size": 8.5,
+    "text": "14%"
+   },
+   {
+    "abs_pt": 8.62,
+    "dy": 8.62,
+    "size": 8.5,
+    "text": "Net profit (Rs. lakh)"
+   },
+   {
+    "abs_pt": 8.62,
+    "dy": 8.62,
+    "size": 8.5,
+    "text": "42.6"
+   },
+   {
+    "abs_pt": 8.62,
+    "dy": 8.62,
+    "size": 8.5,
+    "text": "58.4"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "2023-24"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "2024-25"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 8.0,
+    "text": "Margins on this page are 1.0 cm (28.3 pt"
+   },
+   {
+    "abs_pt": 8.05,
+    "dy": 8.05,
+    "size": 9.0,
+    "text": "For the managing committee"
+   },
+   {
+    "abs_pt": 8.03,
+    "dy": 8.03,
+    "size": 9.5,
+    "text": "The general body is requested to adopt t"
+   },
+   {
+    "abs_pt": 8.0,
+    "dy": 8.0,
+    "size": 9.5,
+    "text": "committee, being fourteen per cent divid"
+   },
+   {
+    "abs_pt": 7.99,
+    "dy": 7.99,
+    "size": 9.5,
+    "text": "welfare fund."
+   },
+   {
+    "abs_pt": 7.09,
+    "dy": 7.09,
+    "size": 8.5,
+    "text": "Average realisation per litre (Rs.)"
+   },
+   {
+    "abs_pt": 7.09,
+    "dy": 7.09,
+    "size": 8.5,
+    "text": "38.42"
+   },
+   {
+    "abs_pt": 7.09,
+    "dy": 7.09,
+    "size": 8.5,
+    "text": "41.10"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": 6.84,
+    "size": 8.5,
+    "text": "Milk procured (lakh litres)"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": 6.84,
+    "size": 8.5,
+    "text": "434.2"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": 6.84,
+    "size": 8.5,
+    "text": "482.0"
+   }
+  ]
+ },
+ "docxml": "003c0a25545d17c43bcef803ebf4c0769ba1357a6cbd43f8ecaf073e97e14265",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

@@ -1,12 +1,38 @@
 {
- "at": "2026-12-18T09:10:05",
- "checks": "410325-1797582387",
+ "name": "02_stamp_rotated_15deg_upleft",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:06:31",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "35_rotation",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 27.9,
+  "worst_dy": 183.6,
+  "med_dx": -0.9,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.9,
-  "med_dy": 27.9,
+  "runs_matched": 86,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 86,
+    "n_out": 75,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 183.63,
+    "worst_over_tolerance": 61.72
+   }
+  ],
   "n_out": 75,
   "out_runs": [
    {
@@ -249,41 +275,9 @@
     "size": 8.5,
     "text": "2"
    }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 75,
-    "page": 1,
-    "runs": 86,
-    "worst_over_tolerance": 61.72,
-    "worst_pt": 183.63
-   }
-  ],
-  "runs_matched": 86,
-  "worst_dy": 183.6
+  ]
  },
- "docxml": "00a63d8eb1c872804460b633f40980bae22200da7487192687c6eb14c3b710fb",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "35_rotation",
-  "59_shape_anchor"
- ],
- "name": "02_stamp_rotated_15deg_upleft",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 37,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "676fbcc48ed7e0c5868aabdf5f3ff9aa2f32c9f708c30ea1ce6b92f319e28da9",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

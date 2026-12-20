@@ -1,286 +1,280 @@
 {
- "at": "2026-12-18T08:56:13",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 72.6,
-  "n_out": 45,
-  "out_runs": [
-   {
-    "abs_pt": 109.57,
-    "dy": 109.57,
-    "size": 8.0,
-    "text": "5 days"
-   },
-   {
-    "abs_pt": 77.7,
-    "dy": 77.7,
-    "size": 8.0,
-    "text": "\u2022 Review after 5 days or earlier if feve"
-   },
-   {
-    "abs_pt": 77.18,
-    "dy": 77.18,
-    "size": 8.0,
-    "text": "\u2022 Plenty of oral fluids; avoid cold beve"
-   },
-   {
-    "abs_pt": 76.65,
-    "dy": 76.65,
-    "size": 8.0,
-    "text": "\u2022 Warm saline gargle thrice a day."
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.0,
-    "text": "Cap. Pantoprazole"
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.0,
-    "text": "40 mg"
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.0,
-    "text": "1-0-0 before breakfast"
-   },
-   {
-    "abs_pt": 76.57,
-    "dy": 76.57,
-    "size": 8.0,
-    "text": "10 days"
-   },
-   {
-    "abs_pt": 76.03,
-    "dy": 76.03,
-    "size": 8.5,
-    "text": "Advice:"
-   },
-   {
-    "abs_pt": 75.57,
-    "dy": 75.57,
-    "size": 8.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 75.57,
-    "dy": 75.57,
-    "size": 8.0,
-    "text": "Syp. Ascoril LS"
-   },
-   {
-    "abs_pt": 75.57,
-    "dy": 75.57,
-    "size": 8.0,
-    "text": "5 ml"
-   },
-   {
-    "abs_pt": 75.57,
-    "dy": 75.57,
-    "size": 8.0,
-    "text": "1-1-1"
-   },
-   {
-    "abs_pt": 74.57,
-    "dy": 74.57,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 74.57,
-    "dy": 74.57,
-    "size": 8.0,
-    "text": "Tab. Paracetamol"
-   },
-   {
-    "abs_pt": 74.57,
-    "dy": 74.57,
-    "size": 8.0,
-    "text": "650 mg"
-   },
-   {
-    "abs_pt": 74.57,
-    "dy": 74.57,
-    "size": 8.0,
-    "text": "SOS max 3/day"
-   },
-   {
-    "abs_pt": 74.57,
-    "dy": 74.57,
-    "size": 8.0,
-    "text": "3 days"
-   },
-   {
-    "abs_pt": 73.57,
-    "dy": 73.57,
-    "size": 8.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 73.57,
-    "dy": 73.57,
-    "size": 8.0,
-    "text": "Tab. Augmentin 625"
-   },
-   {
-    "abs_pt": 73.57,
-    "dy": 73.57,
-    "size": 8.0,
-    "text": "625 mg"
-   },
-   {
-    "abs_pt": 73.57,
-    "dy": 73.57,
-    "size": 8.0,
-    "text": "1-0-1 after food"
-   },
-   {
-    "abs_pt": 72.57,
-    "dy": 72.57,
-    "size": 8.0,
-    "text": "#"
-   },
-   {
-    "abs_pt": 72.57,
-    "dy": 72.57,
-    "size": 8.0,
-    "text": "Medicine"
-   },
-   {
-    "abs_pt": 72.57,
-    "dy": 72.57,
-    "size": 8.0,
-    "text": "Strength"
-   },
-   {
-    "abs_pt": 72.57,
-    "dy": 72.57,
-    "size": 8.0,
-    "text": "Dosage"
-   },
-   {
-    "abs_pt": 72.57,
-    "dy": 72.57,
-    "size": 8.0,
-    "text": "Duration"
-   },
-   {
-    "abs_pt": 39.57,
-    "dy": 39.57,
-    "size": 8.0,
-    "text": "5 days"
-   },
-   {
-    "abs_pt": 27.47,
-    "dy": 27.47,
-    "size": 26.0,
-    "text": "Rx"
-   },
-   {
-    "abs_pt": 25.94,
-    "dy": 25.94,
-    "size": 7.5,
-    "text": "Flat 402, Palm Meadows, Whitefield, Beng"
-   },
-   {
-    "abs_pt": 25.94,
-    "dy": 25.94,
-    "size": 7.5,
-    "text": "62 kg"
-   },
-   {
-    "abs_pt": 19.02,
-    "dy": 19.02,
-    "size": 6.0,
-    "text": "ADDRESS"
-   },
-   {
-    "abs_pt": 19.02,
-    "dy": 19.02,
-    "size": 6.0,
-    "text": "WEIGHT"
-   },
-   {
-    "abs_pt": 11.96,
-    "dy": 11.96,
-    "size": 6.5,
-    "text": "pharmacy along with a photo ID. Medicine"
-   },
-   {
-    "abs_pt": 11.51,
-    "dy": 11.51,
-    "size": 6.5,
-    "text": "Not valid for medico-legal purposes. Ple"
-   },
-   {
-    "abs_pt": 11.47,
-    "dy": 11.47,
-    "size": 8.5,
-    "text": "ANANYA RAO"
-   },
-   {
-    "abs_pt": 11.47,
-    "dy": 11.47,
-    "size": 8.5,
-    "text": "34 / F"
-   },
-   {
-    "abs_pt": 11.47,
-    "dy": 11.47,
-    "size": 8.5,
-    "text": "18-03-2024"
-   },
-   {
-    "abs_pt": 11.06,
-    "dy": 11.06,
-    "size": 6.5,
-    "text": "MBBS, MD - Reg. KMC/44821/2009"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 45,
-    "page": 1,
-    "runs": 49,
-    "worst_over_tolerance": 39.13,
-    "worst_pt": 109.57
-   }
-  ],
-  "runs_matched": 49,
-  "worst_dy": 109.6
- },
- "docxml": "261823fb6024de424bc5c1bc4fec07fad4da1ddad133335d63394aaf88b3e48a",
- "engine": "76ea28c21e01ef34",
+ "name": "300_prescription_rx",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:06:52",
+ "passed": 45,
+ "total": 47,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "name": "300_prescription_rx",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 47,
- "want": 1
+ "displacement": {
+  "med_dy": 66.0,
+  "worst_dy": 103.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 50,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 50,
+    "n_out": 49,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 102.98,
+    "worst_over_tolerance": 36.78
+   }
+  ],
+  "n_out": 49,
+  "out_runs": [
+   {
+    "abs_pt": 102.98,
+    "dy": 102.98,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 71.1,
+    "dy": 71.1,
+    "size": 8.0,
+    "text": "\u2022 Review after 5 days or earlier if feve"
+   },
+   {
+    "abs_pt": 70.58,
+    "dy": 70.58,
+    "size": 8.0,
+    "text": "\u2022 Plenty of oral fluids; avoid cold beve"
+   },
+   {
+    "abs_pt": 70.06,
+    "dy": 70.06,
+    "size": 8.0,
+    "text": "\u2022 Warm saline gargle thrice a day."
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": 69.98,
+    "size": 8.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": 69.98,
+    "size": 8.0,
+    "text": "Cap. Pantoprazole"
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": 69.98,
+    "size": 8.0,
+    "text": "40 mg"
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": 69.98,
+    "size": 8.0,
+    "text": "1-0-0 before breakfast"
+   },
+   {
+    "abs_pt": 69.98,
+    "dy": 69.98,
+    "size": 8.0,
+    "text": "10 days"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 8.5,
+    "text": "Advice:"
+   },
+   {
+    "abs_pt": 68.98,
+    "dy": 68.98,
+    "size": 8.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 68.98,
+    "dy": 68.98,
+    "size": 8.0,
+    "text": "Syp. Ascoril LS"
+   },
+   {
+    "abs_pt": 68.98,
+    "dy": 68.98,
+    "size": 8.0,
+    "text": "5 ml"
+   },
+   {
+    "abs_pt": 68.98,
+    "dy": 68.98,
+    "size": 8.0,
+    "text": "1-1-1"
+   },
+   {
+    "abs_pt": 67.98,
+    "dy": 67.98,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 67.98,
+    "dy": 67.98,
+    "size": 8.0,
+    "text": "Tab. Paracetamol"
+   },
+   {
+    "abs_pt": 67.98,
+    "dy": 67.98,
+    "size": 8.0,
+    "text": "650 mg"
+   },
+   {
+    "abs_pt": 67.98,
+    "dy": 67.98,
+    "size": 8.0,
+    "text": "SOS max 3/day"
+   },
+   {
+    "abs_pt": 67.98,
+    "dy": 67.98,
+    "size": 8.0,
+    "text": "3 days"
+   },
+   {
+    "abs_pt": 66.98,
+    "dy": 66.98,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 66.98,
+    "dy": 66.98,
+    "size": 8.0,
+    "text": "Tab. Augmentin 625"
+   },
+   {
+    "abs_pt": 66.98,
+    "dy": 66.98,
+    "size": 8.0,
+    "text": "625 mg"
+   },
+   {
+    "abs_pt": 66.98,
+    "dy": 66.98,
+    "size": 8.0,
+    "text": "1-0-1 after food"
+   },
+   {
+    "abs_pt": 65.98,
+    "dy": 65.98,
+    "size": 8.0,
+    "text": "#"
+   },
+   {
+    "abs_pt": 65.98,
+    "dy": 65.98,
+    "size": 8.0,
+    "text": "Medicine"
+   },
+   {
+    "abs_pt": 65.98,
+    "dy": 65.98,
+    "size": 8.0,
+    "text": "Strength"
+   },
+   {
+    "abs_pt": 65.98,
+    "dy": 65.98,
+    "size": 8.0,
+    "text": "Dosage"
+   },
+   {
+    "abs_pt": 65.98,
+    "dy": 65.98,
+    "size": 8.0,
+    "text": "Duration"
+   },
+   {
+    "abs_pt": 32.98,
+    "dy": 32.98,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 20.87,
+    "dy": 20.87,
+    "size": 26.0,
+    "text": "Rx"
+   },
+   {
+    "abs_pt": 19.34,
+    "dy": 19.34,
+    "size": 7.5,
+    "text": "Flat 402, Palm Meadows, Whitefield, Beng"
+   },
+   {
+    "abs_pt": 19.34,
+    "dy": 19.34,
+    "size": 7.5,
+    "text": "62 kg"
+   },
+   {
+    "abs_pt": 15.21,
+    "dy": 15.21,
+    "size": 8.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 15.21,
+    "dy": 15.21,
+    "size": 8.5,
+    "text": "34 / F"
+   },
+   {
+    "abs_pt": 15.21,
+    "dy": 15.21,
+    "size": 8.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 15.21,
+    "dy": 15.21,
+    "size": 8.5,
+    "text": "MRN-2024-008871"
+   },
+   {
+    "abs_pt": 13.74,
+    "dy": 13.74,
+    "size": 7.0,
+    "text": "NAME"
+   },
+   {
+    "abs_pt": 13.74,
+    "dy": 13.74,
+    "size": 7.0,
+    "text": "AGE / SEX"
+   },
+   {
+    "abs_pt": 13.74,
+    "dy": 13.74,
+    "size": 7.0,
+    "text": "DATE"
+   },
+   {
+    "abs_pt": 13.74,
+    "dy": 13.74,
+    "size": 7.0,
+    "text": "UHID"
+   }
+  ]
+ },
+ "docxml": "c83fd0d12408df8a74b33feb4137e075d5b96c276bd21c4f7ab58d52ca1ef34a",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

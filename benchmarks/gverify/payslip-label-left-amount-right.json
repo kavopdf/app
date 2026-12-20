@@ -1,12 +1,37 @@
 {
- "at": "2026-12-18T09:07:46",
- "checks": "410325-1797582387",
+ "name": "payslip-label-left-amount-right",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-20T05:09:27",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "17_matched_runs",
+  "18_displacement",
+  "47_margins",
+  "53_embedded_faces"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 6.5,
+  "worst_dy": 84.1,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.7,
-  "med_dy": 6.5,
+  "runs_matched": 87,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 87,
+    "n_out": 82,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 84.06,
+    "worst_over_tolerance": 35.32
+   }
+  ],
   "n_out": 82,
   "out_runs": [
    {
@@ -249,40 +274,9 @@
     "size": 8.0,
     "text": "ESI (employee)"
    }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 82,
-    "page": 1,
-    "runs": 87,
-    "worst_over_tolerance": 35.32,
-    "worst_pt": 84.06
-   }
-  ],
-  "runs_matched": 87,
-  "worst_dy": 84.1
+  ]
  },
- "docxml": "a136ce339e914240102fbc23b5dfe8bb0a251283a37359b5bfd995c6ca5936ef",
- "engine": "76ea28c21e01ef34",
- "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "47_margins",
-  "53_embedded_faces"
- ],
- "name": "payslip-label-left-amount-right",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-19T02:17Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 4c4ab5349244b4f2 and 76ea28c21e01ef34, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "4c4ab5349244b4f2",
- "status": "ok",
- "total": 42,
- "want": 1
+ "docxml": "99aae52394ae63dcf2ca4d32d50b924b3eddebe75a65a59f820421c482ca78ae",
+ "engine": "a252139c6eb989ca",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

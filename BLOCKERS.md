@@ -1,3 +1,36 @@
+# BLOCKER - 20 Dec, gverify slot 10:28 IST
+
+**Re-measuring two documents on the current engine costs each one Google check. The fixer owns this.**
+
+The Google half of the corpus was completed this run: 244 of 244 documents now carry a Google result,
+and the LibreOffice half was brought onto the same engine, so both halves read 244 of 244 pairs on
+`a252139c6eb989ca`.
+
+Re-measuring the last batch surfaced two documents that fail one check MORE in Google than their
+committed result did:
+
+    403_crossword_puzzle                 1 -> 2 failing   (+59_shape_anchor)
+    74_balance_sheet_indented_subitems   1 -> 2 failing   (+23_line_pitch)
+
+**This run did not change engine code and did not cause these.** Both were last measured on
+`76ea28c21e01ef34` with no `checks_stamp`, so their committed row is an older engine against an older
+check set; the new row is the current engine against the current set. The `.docx` bytes differ
+(`docxml` changed for both), so the engine does emit different XML for them - it is not purely an
+instrument change.
+
+Across the whole re-measured batch the corpus is a net improvement in Google (five fewer failures than
+the committed rows, the two above being the only documents that moved the other way), so the commit
+lands under the gate's own bounded opt-in, `P2W_ACCEPT_WORSE`, which prints both rows rather than
+swallowing them. **Nothing was loosened and no snapshot row was added.**
+
+**What the fixer should do:** treat `59_shape_anchor` and `23_line_pitch` on these two documents as a
+coupled cost of whatever engine change landed between `76ea28c21e01ef34` and `a252139c6eb989ca`, and
+either fix them or name them explicitly. The gate cannot distinguish a measurement that REVEALS a
+pre-existing regression from a change that CREATES one - that is the same structural gap the 05:55
+entry above records, and it is the second time in one day it has cost a run.
+
+---
+
 # BLOCKER - 20 Dec, fixer slot 05:55 IST
 
 **A complete scoring pass cannot be persisted, and that is why Stage B cannot advance.**
