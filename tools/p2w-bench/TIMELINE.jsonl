@@ -33686,3 +33686,4 @@
 {"t": 1797788935.1377833, "ist": "23:18:55", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
 {"t": 1797790742.8626332, "ist": "23:49:02", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797790753.0812447, "ist": "23:49:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797790763.1001112, "ist": "23:49:23", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
