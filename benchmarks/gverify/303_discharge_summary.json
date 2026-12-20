@@ -2,7 +2,7 @@
  "name": "303_discharge_summary",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-20T07:01:05",
+ "at": "2026-12-20T07:39:51",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -273,7 +273,7 @@
    }
   ]
  },
- "docxml": "360168702507db15c3d37aaf2f53053c935ab118a9ae0c9c4d870a7ddacd5f88",
+ "docxml": "6e22cf518bb61904d78b76dbdf337e1799bab77ad64c5ed04d77c93d17370300",
  "engine": "a252139c6eb989ca",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

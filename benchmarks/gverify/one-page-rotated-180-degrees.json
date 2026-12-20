@@ -2,7 +2,7 @@
  "name": "one-page-rotated-180-degrees",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-20T07:01:29",
+ "at": "2026-12-20T07:41:02",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -15,8 +15,8 @@
  "want": 2,
  "pages": 2,
  "displacement": {
-  "med_dy": -1.9,
-  "worst_dy": 212.2,
+  "med_dy": 5.5,
+  "worst_dy": 90.1,
   "med_dx": -0.5,
   "bad_pages": [
    0,
@@ -30,224 +30,50 @@
     "n_out": 58,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 93.32,
-    "worst_over_tolerance": 39.52
+    "worst_pt": 86.57,
+    "worst_over_tolerance": 36.5
    },
    {
     "page": 2,
     "runs": 61,
-    "n_out": 61,
+    "n_out": 54,
     "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 212.24,
-    "worst_over_tolerance": 81.95
+    "every_run_out": false,
+    "worst_pt": 90.13,
+    "worst_over_tolerance": 34.8
    }
   ],
-  "n_out": 119,
+  "n_out": 112,
   "out_runs": [
    {
-    "abs_pt": 212.24,
-    "dy": -212.24,
+    "abs_pt": 90.13,
+    "dy": -90.13,
     "size": 7.4,
     "text": "Compliant"
    },
    {
-    "abs_pt": 212.24,
-    "dy": -212.24,
+    "abs_pt": 90.13,
+    "dy": -90.13,
     "size": 7.4,
     "text": "OK"
    },
    {
-    "abs_pt": 100.53,
-    "dy": -100.53,
-    "size": 7.4,
-    "text": "Minor"
-   },
-   {
-    "abs_pt": 93.32,
-    "dy": -93.32,
+    "abs_pt": 86.57,
+    "dy": -86.57,
     "size": 7.0,
     "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
    },
    {
-    "abs_pt": 88.52,
-    "dy": -88.52,
+    "abs_pt": 81.77,
+    "dy": -81.77,
     "size": 6.4,
     "text": "IA/2026/07  \u00b7  page 1 of 2"
    },
    {
-    "abs_pt": 88.52,
-    "dy": -88.52,
+    "abs_pt": 81.77,
+    "dy": -81.77,
     "size": 6.4,
     "text": "Page 1 of 2"
-   },
-   {
-    "abs_pt": 65.04,
-    "dy": -65.04,
-    "size": 7.4,
-    "text": "11"
-   },
-   {
-    "abs_pt": 65.04,
-    "dy": -65.04,
-    "size": 7.4,
-    "text": "Production plan released weekly"
-   },
-   {
-    "abs_pt": 65.04,
-    "dy": -65.04,
-    "size": 7.4,
-    "text": "SOP-11.1"
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": -63.69,
-    "size": 7.4,
-    "text": "Sl."
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": -63.69,
-    "size": 7.4,
-    "text": "Check point"
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": -63.69,
-    "size": 7.4,
-    "text": "Reference"
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": -63.69,
-    "size": 7.4,
-    "text": "Observation"
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": -63.69,
-    "size": 7.4,
-    "text": "Status"
-   },
-   {
-    "abs_pt": 60.53,
-    "dy": -60.53,
-    "size": 7.0,
-    "text": "This page was scanned upside down. Rotat"
-   },
-   {
-    "abs_pt": 60.11,
-    "dy": -60.11,
-    "size": 7.4,
-    "text": "12"
-   },
-   {
-    "abs_pt": 60.11,
-    "dy": -60.11,
-    "size": 7.4,
-    "text": "Machine capacity loaded within 90 per ce"
-   },
-   {
-    "abs_pt": 60.11,
-    "dy": -60.11,
-    "size": 7.4,
-    "text": "SOP-11.3"
-   },
-   {
-    "abs_pt": 60.11,
-    "dy": -60.11,
-    "size": 7.4,
-    "text": "Loaded at 97 per cent in week 34"
-   },
-   {
-    "abs_pt": 60.11,
-    "dy": -60.11,
-    "size": 7.4,
-    "text": "Major"
-   },
-   {
-    "abs_pt": 55.43,
-    "dy": -55.43,
-    "size": 6.4,
-    "text": "IA/2026/07  \u00b7  page 2 of 2"
-   },
-   {
-    "abs_pt": 55.43,
-    "dy": -55.43,
-    "size": 6.4,
-    "text": "Page 2 of 2"
-   },
-   {
-    "abs_pt": 55.18,
-    "dy": -55.18,
-    "size": 7.4,
-    "text": "13"
-   },
-   {
-    "abs_pt": 55.18,
-    "dy": -55.18,
-    "size": 7.4,
-    "text": "Material availability confirmed before r"
-   },
-   {
-    "abs_pt": 55.18,
-    "dy": -55.18,
-    "size": 7.4,
-    "text": "SOP-11.5"
-   },
-   {
-    "abs_pt": 55.18,
-    "dy": -55.18,
-    "size": 7.4,
-    "text": "Compliant"
-   },
-   {
-    "abs_pt": 55.18,
-    "dy": -55.18,
-    "size": 7.4,
-    "text": "OK"
-   },
-   {
-    "abs_pt": 50.25,
-    "dy": -50.25,
-    "size": 7.4,
-    "text": "14"
-   },
-   {
-    "abs_pt": 50.25,
-    "dy": -50.25,
-    "size": 7.4,
-    "text": "Changeover time recorded for each batch"
-   },
-   {
-    "abs_pt": 50.25,
-    "dy": -50.25,
-    "size": 7.4,
-    "text": "SOP-12.2"
-   },
-   {
-    "abs_pt": 45.33,
-    "dy": -45.33,
-    "size": 7.4,
-    "text": "15"
-   },
-   {
-    "abs_pt": 45.33,
-    "dy": -45.33,
-    "size": 7.4,
-    "text": "Downtime reasons captured in the log"
-   },
-   {
-    "abs_pt": 45.33,
-    "dy": -45.33,
-    "size": 7.4,
-    "text": "SOP-12.4"
-   },
-   {
-    "abs_pt": 45.33,
-    "dy": -45.33,
-    "size": 7.4,
-    "text": "Partly filled"
    },
    {
     "abs_pt": 44.8,
@@ -268,26 +94,200 @@
     "text": "Audit no. IA/2026/07  \u00b7  page 2 of 2"
    },
    {
-    "abs_pt": 40.4,
-    "dy": -40.4,
+    "abs_pt": 39.86,
+    "dy": -39.86,
     "size": 7.4,
-    "text": "16"
+    "text": "Sl."
    },
    {
-    "abs_pt": 40.4,
-    "dy": -40.4,
+    "abs_pt": 39.86,
+    "dy": -39.86,
     "size": 7.4,
-    "text": "Daily production meeting held"
+    "text": "Check point"
    },
    {
-    "abs_pt": 40.4,
-    "dy": -40.4,
+    "abs_pt": 39.86,
+    "dy": -39.86,
     "size": 7.4,
-    "text": "SOP-12.6"
+    "text": "Reference"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Observation"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Status"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "Production plan released weekly"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "SOP-11.1"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Machine capacity loaded within 90 per ce"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "SOP-11.3"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Loaded at 97 per cent in week 34"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Major"
+   },
+   {
+    "abs_pt": 27.82,
+    "dy": -27.82,
+    "size": 7.0,
+    "text": "This page was scanned upside down. Rotat"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "13"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "Material availability confirmed before r"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "SOP-11.5"
+   },
+   {
+    "abs_pt": 23.07,
+    "dy": -23.07,
+    "size": 6.4,
+    "text": "IA/2026/07  \u00b7  page 2 of 2"
+   },
+   {
+    "abs_pt": 23.07,
+    "dy": -23.07,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "14"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "Changeover time recorded for each batch"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "SOP-12.2"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "15"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Downtime reasons captured in the log"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "SOP-12.4"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Partly filled"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Minor"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
+    "size": 7.4,
+    "text": "10"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
+    "size": 7.4,
+    "text": "Housekeeping and aisle clearance"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
+    "size": 7.4,
+    "text": "SOP-09.3"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
+    "size": 7.4,
+    "text": "Compliant"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
+    "size": 7.4,
+    "text": "OK"
    }
   ]
  },
- "docxml": "0373b365a3ffcd3c6074b20648c32765904f2e1f0bdcf6e3aacfc6d3ffc720c7",
+ "docxml": "ca2f5240fcc207877764fcbebaacf508b20763fd0e51aff53aaa88933bbca41b",
  "engine": "a252139c6eb989ca",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

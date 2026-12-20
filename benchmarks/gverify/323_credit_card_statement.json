@@ -2,7 +2,7 @@
  "name": "323_credit_card_statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-20T07:01:08",
+ "at": "2026-12-20T07:40:01",
  "passed": 36,
  "total": 47,
  "failed": [
@@ -21,8 +21,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 102.0,
-  "worst_dy": 278.5,
+  "med_dy": 94.8,
+  "worst_dy": 266.1,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -35,255 +35,255 @@
     "n_out": 71,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 278.49,
-    "worst_over_tolerance": 106.09
+    "worst_pt": 266.14,
+    "worst_over_tolerance": 101.39
    }
   ],
   "n_out": 71,
   "out_runs": [
    {
-    "abs_pt": 278.49,
-    "dy": 278.49,
+    "abs_pt": 266.14,
+    "dy": 266.14,
     "size": 7.5,
     "text": "Food"
    },
    {
-    "abs_pt": 229.89,
-    "dy": 229.89,
+    "abs_pt": 177.26,
+    "dy": 177.26,
     "size": 7.5,
     "text": "Closing points"
    },
    {
-    "abs_pt": 229.89,
-    "dy": 229.89,
+    "abs_pt": 177.26,
+    "dy": 177.26,
     "size": 7.5,
     "text": "1,158"
    },
    {
-    "abs_pt": 225.18,
-    "dy": 225.18,
+    "abs_pt": 172.54,
+    "dy": 172.54,
     "size": 7.5,
     "text": "Redeemed"
    },
    {
-    "abs_pt": 225.18,
-    "dy": 225.18,
+    "abs_pt": 172.54,
+    "dy": 172.54,
     "size": 7.5,
     "text": "(500)"
    },
    {
-    "abs_pt": 220.46,
-    "dy": 220.46,
+    "abs_pt": 167.83,
+    "dy": 167.83,
     "size": 7.5,
     "text": "Earned this cycle"
    },
    {
-    "abs_pt": 220.46,
-    "dy": 220.46,
+    "abs_pt": 167.83,
+    "dy": 167.83,
     "size": 7.5,
     "text": "418"
    },
    {
-    "abs_pt": 213.75,
-    "dy": 213.75,
+    "abs_pt": 161.11,
+    "dy": 161.11,
     "size": 7.5,
     "text": "Opening points"
    },
    {
-    "abs_pt": 213.75,
-    "dy": 213.75,
+    "abs_pt": 161.11,
+    "dy": 161.11,
     "size": 7.5,
     "text": "1,240"
    },
    {
-    "abs_pt": 146.79,
-    "dy": 146.79,
+    "abs_pt": 134.44,
+    "dy": 134.44,
     "size": 8.0,
     "text": "REWARDS SUMMARY"
    },
    {
-    "abs_pt": 146.79,
-    "dy": 146.79,
+    "abs_pt": 134.44,
+    "dy": 134.44,
     "size": 8.0,
     "text": "SPEND BY CATEGORY"
    },
    {
-    "abs_pt": 138.49,
-    "dy": 138.49,
+    "abs_pt": 126.14,
+    "dy": 126.14,
     "size": 7.5,
     "text": "16-03"
    },
    {
-    "abs_pt": 138.49,
-    "dy": 138.49,
+    "abs_pt": 126.14,
+    "dy": 126.14,
     "size": 7.5,
     "text": "ZOMATO ORDER"
    },
    {
-    "abs_pt": 138.49,
-    "dy": 138.49,
+    "abs_pt": 126.14,
+    "dy": 126.14,
     "size": 7.5,
     "text": "542.00"
    },
    {
-    "abs_pt": 133.27,
-    "dy": 133.27,
+    "abs_pt": 120.92,
+    "dy": 120.92,
     "size": 7.5,
     "text": "14-03"
    },
    {
-    "abs_pt": 133.27,
-    "dy": 133.27,
+    "abs_pt": 120.92,
+    "dy": 120.92,
     "size": 7.5,
     "text": "PAYMENT RECEIVED - THANK YOU"
    },
    {
-    "abs_pt": 133.27,
-    "dy": 133.27,
+    "abs_pt": 120.92,
+    "dy": 120.92,
     "size": 7.5,
     "text": "Payment"
    },
    {
-    "abs_pt": 133.27,
-    "dy": 133.27,
+    "abs_pt": 120.92,
+    "dy": 120.92,
     "size": 7.5,
     "text": "(2,000.00)"
    },
    {
-    "abs_pt": 128.06,
-    "dy": 128.06,
+    "abs_pt": 115.71,
+    "dy": 115.71,
     "size": 7.5,
     "text": "12-03"
    },
    {
-    "abs_pt": 128.06,
-    "dy": 128.06,
+    "abs_pt": 115.71,
+    "dy": 115.71,
     "size": 7.5,
     "text": "CROMA ELECTRONICS"
    },
    {
-    "abs_pt": 128.06,
-    "dy": 128.06,
+    "abs_pt": 115.71,
+    "dy": 115.71,
     "size": 7.5,
     "text": "6,412.00"
    },
    {
-    "abs_pt": 122.84,
-    "dy": 122.84,
+    "abs_pt": 110.49,
+    "dy": 110.49,
     "size": 7.5,
     "text": "09-03"
    },
    {
-    "abs_pt": 122.84,
-    "dy": 122.84,
+    "abs_pt": 110.49,
+    "dy": 110.49,
     "size": 7.5,
     "text": "AIRTEL POSTPAID"
    },
    {
-    "abs_pt": 122.84,
-    "dy": 122.84,
+    "abs_pt": 110.49,
+    "dy": 110.49,
     "size": 7.5,
     "text": "Utilities"
    },
    {
-    "abs_pt": 122.84,
-    "dy": 122.84,
+    "abs_pt": 110.49,
+    "dy": 110.49,
     "size": 7.5,
     "text": "999.00"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 105.28,
+    "dy": 105.28,
     "size": 7.5,
     "text": "05-03"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 105.28,
+    "dy": 105.28,
     "size": 7.5,
     "text": "MAKEMYTRIP"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 105.28,
+    "dy": 105.28,
     "size": 7.5,
     "text": "18,420.00"
    },
    {
-    "abs_pt": 112.41,
-    "dy": 112.41,
+    "abs_pt": 100.06,
+    "dy": 100.06,
     "size": 7.5,
     "text": "03-03"
    },
    {
-    "abs_pt": 112.41,
-    "dy": 112.41,
+    "abs_pt": 100.06,
+    "dy": 100.06,
     "size": 7.5,
     "text": "APOLLO PHARMACY"
    },
    {
-    "abs_pt": 112.41,
-    "dy": 112.41,
+    "abs_pt": 100.06,
+    "dy": 100.06,
+    "size": 7.5,
+    "text": "Health"
+   },
+   {
+    "abs_pt": 100.06,
+    "dy": 100.06,
     "size": 7.5,
     "text": "1,284.00"
    },
    {
-    "abs_pt": 107.2,
-    "dy": 107.2,
+    "abs_pt": 94.85,
+    "dy": 94.85,
     "size": 7.5,
     "text": "01-03"
    },
    {
-    "abs_pt": 107.2,
-    "dy": 107.2,
+    "abs_pt": 94.85,
+    "dy": 94.85,
     "size": 7.5,
     "text": "UBER INDIA"
    },
    {
-    "abs_pt": 107.2,
-    "dy": 107.2,
+    "abs_pt": 94.85,
+    "dy": 94.85,
     "size": 7.5,
     "text": "Transport"
    },
    {
-    "abs_pt": 107.2,
-    "dy": 107.2,
+    "abs_pt": 94.85,
+    "dy": 94.85,
     "size": 7.5,
     "text": "412.00"
    },
    {
-    "abs_pt": 101.98,
-    "dy": 101.98,
+    "abs_pt": 89.63,
+    "dy": 89.63,
     "size": 7.5,
     "text": "27-02"
    },
    {
-    "abs_pt": 101.98,
-    "dy": 101.98,
+    "abs_pt": 89.63,
+    "dy": 89.63,
     "size": 7.5,
     "text": "BIGBASKET GROCERY"
    },
    {
-    "abs_pt": 101.98,
-    "dy": 101.98,
+    "abs_pt": 89.63,
+    "dy": 89.63,
     "size": 7.5,
     "text": "Groceries"
    },
    {
-    "abs_pt": 101.98,
-    "dy": 101.98,
+    "abs_pt": 89.63,
+    "dy": 89.63,
     "size": 7.5,
     "text": "2,418.90"
-   },
-   {
-    "abs_pt": 96.77,
-    "dy": 96.77,
-    "size": 7.5,
-    "text": "25-02"
    }
   ]
  },
- "docxml": "a22dad03f927e7dbc266c157ba381b5a84455fc36b301b3aa69278a46e8a308f",
+ "docxml": "88be2a662e4af937034cf45ca7960051df39041bd0af1e44768009e54d79940b",
  "engine": "a252139c6eb989ca",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

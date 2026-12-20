@@ -2,7 +2,7 @@
  "name": "delivery-challan",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-20T07:01:31",
+ "at": "2026-12-20T07:40:10",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -275,7 +275,7 @@
    }
   ]
  },
- "docxml": "df210fb56f05b49137dcee12f3339d07f26083040edb407442bebba54e68fb68",
+ "docxml": "ac6f0ab7ae4576bf8292cea1fb12851067ecff11d566ad01f4b358c84bc58000",
  "engine": "a252139c6eb989ca",
  "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }
