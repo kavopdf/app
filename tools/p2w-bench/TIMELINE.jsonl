@@ -32609,3 +32609,4 @@
 {"t": 1797729829.2087035, "ist": "06:53:49", "ev": "beat", "d": "score-slice: slice 1 starting, 187 to go"}
 {"t": 1797729877.6642945, "ist": "06:54:37", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (2 in this pass)"}
 {"t": 1797729889.4787066, "ist": "06:54:49", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (4 in this pass)"}
+{"t": 1797729901.203262, "ist": "06:55:01", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (6 in this pass)"}
