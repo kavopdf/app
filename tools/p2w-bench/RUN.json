@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "regrA-02",
+  "regrB-01"
+ ],
  "attempts": 2,
  "class": "regression:14_stamp_chars_positioned_td",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "04:35",
+ "ended_ts": 1797807910.2874284,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

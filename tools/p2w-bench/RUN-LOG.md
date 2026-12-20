@@ -1,5 +1,3 @@
-| 18 Dec 03:51 | fixer | slot FORCED released - no reason given |
-| 18 Dec 04:07 | baseline | slot claimed - baseline running |
 | 18 Dec 05:50 | fixer | slot FORCED released - no reason given |
 | 18 Dec 06:16 | fixer | slot FORCED released - no reason given |
 | 18 Dec 06:16 | fixer | slot claimed - fixer running |
@@ -198,3 +196,6 @@
 | 21 Dec 03:11 | fixer | attempt open:very-long-single-column-table -> reverted (0/? moved) |
 | 21 Dec 04:04 | fixer | slot claimed - fixer running |
 | 21 Dec 04:04 | fixer | slot claimed - fixer running |
+| 21 Dec 04:11 | fixer | attempt regression:14_stamp_chars_positioned_td -> lead |
+| 21 Dec 04:26 | fixer | attempt regression:14_stamp_chars_positioned_td -> reverted |
+| 21 Dec 04:35 | fixer | slot FORCED released - no reason given |

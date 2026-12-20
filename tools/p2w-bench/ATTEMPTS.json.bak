@@ -2367,7 +2367,7 @@
   "status": "OPEN"
  },
  "open:very-long-single-column-table": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2393,21 +2393,38 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md",
     "total": null
+   },
+   {
+    "at": "2026-12-21 03:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 of 3: -Dp2w.autoEm=1.12, a smaller step than the refuted 1.10, measured in Google on the 3 documents 1.10 newly refused plus the 3 head rows. 12_stamp_across_page_break 3 -> 2 (SAVED), bank-statement-horizontal-rules-only 2 -> 1 (SAVED), Prakashan_Print_Fidelity_Handbook 11 -> 11 (STILL REFUSED, source 10); all three head rows hold at source. So the arm costs ONE new refusal at 1.12, not three, and the one left is the ten-sheet source autoScope=single exists to exclude. Not landed: one new refusal is still a Stage A regression. Next probe: autoEm=1.12 + autoScope=single, page-counted on the 185.",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "6179d975b",
   "outcomes": [
    "kept",
+   "reverted",
    "reverted"
   ],
-  "reason": "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md",
+  "reason": "ATTEMPT 3 of 3: -Dp2w.autoEm=1.12, a smaller step than the refuted 1.10, measured in Google on the 3 documents 1.10 newly refused plus the 3 head rows. 12_stamp_across_page_break 3 -> 2 (SAVED), bank-statement-horizontal-rules-only 2 -> 1 (SAVED), Prakashan_Print_Fidelity_Handbook 11 -> 11 (STILL REFUSED, source 10); all three head rows hold at source. So the arm costs ONE new refusal at 1.12, not three, and the one left is the ten-sheet source autoScope=single exists to exclude. Not landed: one new refusal is still a Stage A regression. Next probe: autoEm=1.12 + autoScope=single, page-counted on the 185.",
   "reasons": [
    "page-fit is gated on its own measurement: the pass is undone where it makes the document's share5 worse. very-long 41.32->2.36, table-across 32.40->0.54, one-page-rotated 67.85->43.32, the two documents the pass is FOR unchanged at 99.02, Google page count re-measured on all five (3/3/2/9/9, source 3/3/2/9/9), 0 refused",
-   "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md"
+   "ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refusals is a Stage A regression, so it cannot land as a default. -Dp2w.autoScope=single does not narrow it: the same 185 change, because autoEm sets the box at DocxWriter.java:371 outside autoScopeOk(). See FINDINGS/21DEC-THE-AUTOEM-ARM-IS-REFUTED-3-NEW-GOOGLE-REFUSALS-ON-185-MEASURED-21DEC-relay.md",
+   "ATTEMPT 3 of 3: -Dp2w.autoEm=1.12, a smaller step than the refuted 1.10, measured in Google on the 3 documents 1.10 newly refused plus the 3 head rows. 12_stamp_across_page_break 3 -> 2 (SAVED), bank-statement-horizontal-rules-only 2 -> 1 (SAVED), Prakashan_Print_Fidelity_Handbook 11 -> 11 (STILL REFUSED, source 10); all three head rows hold at source. So the arm costs ONE new refusal at 1.12, not three, and the one left is the ten-sheet source autoScope=single exists to exclude. Not landed: one new refusal is still a Stage A regression. Next probe: autoEm=1.12 + autoScope=single, page-counted on the 185."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "21 Dec 03:11",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "page-count-lo:78_mixed_english_devanagari_line": {
   "attempts": 3,
@@ -4887,6 +4904,35 @@
   ],
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:14_stamp_chars_positioned_td": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-21 04:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls.",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "6179d975b",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls.",
+  "reasons": [
+   "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "regression:33_sans_nondefault_body": {
   "attempts": 5,

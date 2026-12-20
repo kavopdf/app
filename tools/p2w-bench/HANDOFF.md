@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:04 |
-| ended | still running |
-| how it ended | - |
+| ended | 04:35 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 186 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 187 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regrB-01 | regression:mutual-fund-statement | B | how do the 194 pending rows break down and are the debt justifications | 04:38 | 04:22 | running |  |
-| regrA-03 | regression:payslip-label-left-amount-right | A | independent audit of this run's arithmetic on the foot band - killed t | 05:33 | 05:55 | landed | FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md |
 | regrB-02 | regression:payslip-label-left-amount-right | B | charge model vs source anchor - named the anchor arm and the one probe | 05:33 | 05:56 | landed | FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md |
 | regrA-04 | regression:payslip-label-left-amount-right | A | audit the metric arithmetic: grey ink, the 2.40 pt tolerance, and whet | 08:34 | 09:10 | running |  |
 | regrB-03 | regression:payslip-label-left-amount-right | B | audit the two-renderer geometry decomposition and name the w:before ea | 08:34 | 09:10 | running |  |
@@ -57,21 +55,17 @@ unfinished work, not as a result.
 | regrB-05 | regression | B | history of the top five regression rows: what each attempt proved and  | 22:44 | 22:05 | running |  |
 | writB-01 | writer | B | which sites a face-dependent line box would touch - found -Dp2w.autoEm | 22:44 | 22:30 | running |  |
 | regrA-01 | regression:80_gstin_pan_cin_ifsc_table | A | independently re-measure the fill dose curve on a fresh clone and buil | 00:51 | 00:35 | running |  |
-| regrB-06 | regression:14_stamp_chars_positioned_td | B | which construct makes LibreOffice render a rotated text box rotated | 00:51 | 01:20 | running |  |
+| regrB-06 | regression:14_stamp_chars_positioned_td | B | which construct makes LibreOffice render a rotated text box rotated | 00:51 | 01:20 | landed | FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md |
 | --ag-01 | --agent |  |  | 03:06 |  | running |  |
 | --ag-02 | --agent |  |  | 03:06 |  | running |  |
+| regrA-02 | regression:14_stamp_chars_positioned_td | A | measure whether a floating table (w:tblpPr) keeps its text and its pos | 04:35 | 04:30 | landed | FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md |
+| regrB-01 | regression:14_stamp_chars_positioned_td | B | independently recompute the per-band pixel breakdown of the row-1 docu | 04:35 | 04:33 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:51` attempt 26 on 18_displacement -> reverted
-- `11:51` attempt 27 on 18_displacement -> reverted
-- `11:51` attempt 28 on 18_displacement -> reverted
-- `12:58` agent deployed: general-purpose / A - 18_displacement: partition the 217 into clusters by the spacing construct each o
-- `12:58` agent landed: general-purpose / A -> FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md
-- `15:07` attempt 1 on regression:table-across-page-break-repeated-header -> reverted (0/1 moved)
 - `15:21` agent deployed: regression:table-across-page-break-repeated-header / A - bisect 6179d975b on the four scans that refuse the table - two builds, four docu
 - `16:24` agent deployed: diagnosis / A - locate and explain the 59_shape_anchor failure on the un-fitted bytes of table-a
 - `16:36` agent deployed: risk-bound / B - render 18 documents in LibreOffice before and after the cellbox repair and count
@@ -91,6 +85,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:06` agent deployed: --agent /  - 
 - `03:06` agent deployed: --agent /  - 
 - `03:11` attempt 3 on open:very-long-single-column-table -> reverted
+- `04:11` attempt 1 on regression:14_stamp_chars_positioned_td -> lead
+- `04:26` attempt 2 on regression:14_stamp_chars_positioned_td -> reverted
+- `04:35` agent deployed: regression:14_stamp_chars_positioned_td / A - measure whether a floating table (w:tblpPr) keeps its text and its position in G
+- `04:35` agent deployed: regression:14_stamp_chars_positioned_td / B - independently recompute the per-band pixel breakdown of the row-1 document and t
+- `04:35` agent landed: regression:14_stamp_chars_positioned_td / A -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
+- `04:35` agent landed: regression:14_stamp_chars_positioned_td / B -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
 
 ## Where the rest of the state lives
 
