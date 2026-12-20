@@ -1,13 +1,16 @@
 {
- "started_ts": 1797762802.1974277,
- "started": "16:03",
- "ended_ts": null,
- "ended": null,
+ "agents": [
+  "diagA-01",
+  "riskB-01"
+ ],
+ "attempts": 1,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "16:03",
+ "started_ts": 1797762802.1974277
 }
