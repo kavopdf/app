@@ -6,11 +6,14 @@
  "attempts": 4,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "(never)",
+ "ended_ts": 1797764944.7134068,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "16:03",
- "started_ts": 1797762802.1974277
+ "started_ts": 1797762802.1974277,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 35.7
 }
