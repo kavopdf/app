@@ -160,6 +160,25 @@ unregistered runs, worst page median dx 7.0 against 0.4 in the source) and the t
 section 3 unchanged - including the one that fixed the footer - which is the evidence that they are
 a separate defect and not a side effect of the band.
 
+## 6a. The anchor arm is NOT safe corpus-wide, and the repo already measured why
+
+This has to be written down next to the recommendation, because the recommendation is dangerous on
+its own. `FINDINGS/ROW1-MUTUAL-FUND-...-20DEC-agent.md` section 3 records a byte arm on
+`mutual-fund-statement` that restored the foot band's gap to the value the previous engine wrote -
+`w:before="5677"`, which places the band at **817.8 pt against a source at 811.4**. Google rendered
+that document at **3 pages**.
+
+So on `mutual-fund-statement` the band's source position is within **6.4 pt** of a configuration that
+is measured to refuse, while on `payslip-label-left-amount-right` the same kind of arm is measured
+safe at one page. The engine cannot tell the two apart: the difference is how much taller the
+renderer draws the table above the band, which is exactly the quantity the engine does not have.
+
+**Which means the anchor arm cannot be proven safe from inside the model**, and this run does not
+recommend landing it blind. The honest form of it is: place the band at its source y **only** where a
+measurement says the page still renders at its source page count - i.e. a per-document verdict, not
+an engine rule. That is a real design, but it is a different one from "write `sourceY - flowY`",
+and the next run must not read section 6 as licence to write the latter.
+
 ## 6b. The single cheapest measurement that decides the anchor arm
 
 Take the tree's `.docx` for this document and set the band's `w:before` to the value the anchor rule
