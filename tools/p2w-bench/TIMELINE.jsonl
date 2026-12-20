@@ -33822,3 +33822,4 @@
 {"t": 1797795690.1438825, "ist": "01:11:30", "ev": "beat", "d": "corpus-slice: 40 of 45 converted"}
 {"t": 1797795697.528541, "ist": "01:11:37", "ev": "beat", "d": "corpus-slice: 45 of 45 converted"}
 {"t": 1797795845.3246903, "ist": "01:14:05", "ev": "beat", "d": "attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp"}
+{"t": 1797795992.8885174, "ist": "01:16:32", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
