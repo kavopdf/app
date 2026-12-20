@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797799655.3791647
   },
-  "fixer_doing": "probe: autoEm=1.12 + autoScope=single, the scope that excludes the last breaker",
-  "fixer_doing_since": 1797802940.6392715,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797802940.6392717,
-  "fixer_started": 1797799655.3791647,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
