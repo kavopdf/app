@@ -32683,3 +32683,4 @@
 {"t": 1797730855.0545812, "ist": "07:10:55", "ev": "beat", "d": "p2w.py: scoring property-tax-receipt (2 in this pass)"}
 {"t": 1797730861.7672727, "ist": "07:11:01", "ev": "beat", "d": "p2w.py: scoring question-paper-marks-right-m (4 in this pass)"}
 {"t": 1797730868.6759129, "ist": "07:11:08", "ev": "beat", "d": "p2w.py: scoring salary-slip-corporate (6 in this pass)"}
+{"t": 1797730875.5008922, "ist": "07:11:15", "ev": "beat", "d": "p2w.py: scoring scan-form-clean-05 (8 in this pass)"}
