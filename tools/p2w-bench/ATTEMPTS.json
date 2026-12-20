@@ -5193,18 +5193,39 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:80_gstin_pan_cin_ifsc_table": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-20 16:41",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 - REFUTED AS THE SAME LEVER. This row fails 23_line_pitch, 18_displacement and 17_matched_runs together on a table, which is the family row 1's repair addresses. Built the shipped bytes with"
+   },
+   {
+    "at": "2026-12-21 00:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each",
+    "total": 6
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-20T11:11Z",
-  "reason": "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced.",
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 6,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each with p2w.measure_doc (the harness reproduces RANKING.csv exactly on all six: 5.41 / 77.77 / 8.83 / 24.33 / 9.27 / 13.32). share5 at HEAD(48) -> T=40 -> T=32 -> T=28 -> T=0: 80_gstin 5.41 -> 4.36 -> 4.36 -> 2.05 -> 2.01; itr 77.77 -> 76.62 -> 76.62 -> 76.62 -> 75.53; salary-slip 8.83 -> 8.48 -> 8.48 -> 8.48 -> 8.48; marksheet 24.33 -> 24.33 -> 24.33 -> 24.33 -> 25.52; payslip 9.27 -> 16.07 -> 16.07 -> 16.07 -> 16.07; gst-invoice 13.32 -> 13.32 -> 14.05 -> 14.05 -> 14.13. Every threshold that improves this row makes payslip worse by 6.80, and the only threshold that leaves payslip at HEAD (48) is the one we have. THE DISCRIMINATOR IS PROVEN IMPOSSIBLE ON THE DECLARATION: salary-slip's firing row is H252 before193 box11 deficit48 (48 rows, fill HURTS: 8.83 -> 8.48 when retired) and payslip's firing row is H252 before193 box11 deficit48 (20 rows, fill HELPS: 9.27 -> 16.07 when retired) - the same row to the twip, opposite verdicts. marksheet's firing row H280 before112 box140 deficit28 (4 rows, fill helps 24.33 -> 25.52) is the same row to the twip as 80_gstin's dominant group H280 before112 box140 deficit28 (40 rows, fill hurts 5.41 -> 2.01). No rule keyed on row height, before, box, deficit, share of row, or cellPlaced can separate them - all six documents' firing rows are cellPlaced=true. What would separate them is the SOURCE page's ink at the row foot, which the writer does not model. ALSO MEASURED: the guard the code documents at DocxWriter.java:10332 ('where cellPlaced is true ... not a shortfall the writer may spend') IS NOT IN THE CONDITION at :10371 - the fill fires on placed cells almost exclusively (80_gstin 50/50, salary 48/48, payslip 82/82, gst 36/36, itr 66/70), so the block spends the page's own slack, which is exactly the harm the comment says it avoids. Engine reverted to 52aee07e3fb0f26f, tree clean.",
   "reasons": [
-   "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced."
+   "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced.",
+   "ATTEMPT 3 of 5 - the fill bound is a TRADE AT EVERY DOSE, and the row's own geometry cannot decide it. MAX_FILL_TW made a property and swept over the six documents the retirement touches, scoring each with p2w.measure_doc (the harness reproduces RANKING.csv exactly on all six: 5.41 / 77.77 / 8.83 / 24.33 / 9.27 / 13.32). share5 at HEAD(48) -> T=40 -> T=32 -> T=28 -> T=0: 80_gstin 5.41 -> 4.36 -> 4.36 -> 2.05 -> 2.01; itr 77.77 -> 76.62 -> 76.62 -> 76.62 -> 75.53; salary-slip 8.83 -> 8.48 -> 8.48 -> 8.48 -> 8.48; marksheet 24.33 -> 24.33 -> 24.33 -> 24.33 -> 25.52; payslip 9.27 -> 16.07 -> 16.07 -> 16.07 -> 16.07; gst-invoice 13.32 -> 13.32 -> 14.05 -> 14.05 -> 14.13. Every threshold that improves this row makes payslip worse by 6.80, and the only threshold that leaves payslip at HEAD (48) is the one we have. THE DISCRIMINATOR IS PROVEN IMPOSSIBLE ON THE DECLARATION: salary-slip's firing row is H252 before193 box11 deficit48 (48 rows, fill HURTS: 8.83 -> 8.48 when retired) and payslip's firing row is H252 before193 box11 deficit48 (20 rows, fill HELPS: 9.27 -> 16.07 when retired) - the same row to the twip, opposite verdicts. marksheet's firing row H280 before112 box140 deficit28 (4 rows, fill helps 24.33 -> 25.52) is the same row to the twip as 80_gstin's dominant group H280 before112 box140 deficit28 (40 rows, fill hurts 5.41 -> 2.01). No rule keyed on row height, before, box, deficit, share of row, or cellPlaced can separate them - all six documents' firing rows are cellPlaced=true. What would separate them is the SOURCE page's ink at the row foot, which the writer does not model. ALSO MEASURED: the guard the code documents at DocxWriter.java:10332 ('where cellPlaced is true ... not a shortfall the writer may spend') IS NOT IN THE CONDITION at :10371 - the fill fires on placed cells almost exclusively (80_gstin 50/50, salary 48/48, payslip 82/82, gst 36/36, itr 66/70), so the block spends the page's own slack, which is exactly the harm the comment says it avoids. Engine reverted to 52aee07e3fb0f26f, tree clean."
   ],
   "state": "open"
  },
