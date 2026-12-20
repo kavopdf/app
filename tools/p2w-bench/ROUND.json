@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797809375.412983
   },
-  "fixer_doing": "p2w.py: scoring 360_restaurant_menu (12 in this pass)",
-  "fixer_doing_since": 1797811145.907433,
+  "fixer_doing": "p2w.py: scoring 362_price_list_dense (2 in this pass)",
+  "fixer_doing_since": 1797811166.334138,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797811145.9074335,
+  "fixer_last_beat": 1797811166.3341384,
   "fixer_started": 1797809375.412983,
   "history": [
     {
