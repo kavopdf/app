@@ -7510,3 +7510,63 @@ left `LAST-MESSAGE.md` holding the 03:05 relay's report (`02ccc057a`), which is 
 and `lastmessage.py` should then require the message to say the duration is not recorded rather than
 require a window. That is a validator change, and it is not this relay's to make: STEP 0 says take
 nothing while the beat is fresh, and this relay's beat was 13.9 min against a 45-min window.
+
+## 2026-12-20 12:10 IST (watchdog) - nothing stopped, all three beats fresh, and the refusal that explained the flat .txt row has gone
+
+**Stages, from `health.py` and `health.py --stalled` (exit 0, "nothing is stopped").** measure-google
+`unreadable` 57 of 244 at 1.3 h, matrix `done` 244 of 244 (234 on the engine in the tree) at 1.3 h,
+classify `waiting` at 1.2 h, fix `moving` 6 attempt(s) in 3 h at 0.3 h, txt `moving` 233 clean, 11
+failing at 0.7 h. `round.py --phase` prints `fix`, round 1 of 3, 243 of 244 documents scored, 146 open
+classes. Nothing is stopped, so there is nothing to unpause and nothing to release.
+
+**The unreadable row is this pod, and it is unchanged.** `gverify.py --report` prints "NOT BUILT HERE:
+244 of 244 verdict(s) carry a word/document.xml hash whose .docx is not on this pod". Recorded four
+passes running; not re-derived here.
+
+**STEP 4 C was run and refused.** `round.py --reopen` answers "refused: the phase is fix, not done -
+there is nothing to reopen", which is the correct answer: the phase is `fix`, not `done`.
+
+**STEP 4 D was not run, because no run holds the slot.** `status.py` prints verdict IDLE with "no fixer
+claim - the slot is free", `ROUND.json` carries `fixer.agents` empty, and the fixer's own release
+commit 00e765cb0 ("release: fixer frees the slot") is at 06:22Z. `--release-fixer --force` would close
+nothing and would risk the failure mode the 18 Dec entry named.
+
+**The three crons that write beats are all live, which is a change from the 09:03 entry.** `ROUND.json`
+reads baseline_last_beat 11:15 IST (0.8 h ago), classifier_last_beat 10:56 IST (1.1 h ago),
+fixer_last_beat 11:51 IST (0.2 h ago). The 09:03 entry recorded the baseline beat 107.6 h dead; it is
+beating again and that note is closed, not repeated. The git log agrees: attempts, a revert, a fixer
+report and a release all landed between 06:06Z and 06:23Z.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation in its tool
+list, so a paused or zombie cron cannot be moved by automation from this run: no cron state was read,
+nothing was paused, resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is
+untouched, and no cron was left paused. The calls it would have made, in the brief's order:
+cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, ids read from
+HEALTH-BRIEF's table and never from memory, because the id changed twice; then cron(action="pause",
+cron_id=<id>) followed by cron(action="resume", cron_id=<id>) once per stalled stage for a stale
+next_fire_at; and cron(action="delete", cron_id=<id>) then cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>) only for a zombie run whose newest run is running with ended_at null and
+a free slot. Consequence: whether the :50 fixer and the :10 relay are enabled and firing is unverified
+by this pass - the only evidence of a live fixer is the claim, the beacon and the commits in the
+repository, which is repository evidence, not platform evidence.
+
+**STEP 5 - the flat rows, decided again on this pass's evidence, and the reason recorded for the .txt
+row has expired.** `progress.py` appended nothing (today already has a row) and prints against 19 Dec:
+.docx open 161 -> 161, .txt failing 11 -> 11, google 244 -> 244, google clean 13 -> 13. Flat on all four
+columns, with 6 fixer attempt(s) in 3 h beside it and 0 kept (`status.py`: 4 attempts this run, 0 kept,
+0 partial).
+
+The recorded explanation for the flat .txt row was the 10 Dec order in OWNERSHIP.md section 4 that
+confined the fixer to 00_page_count while any Google refusal stood. **That premise is gone.**
+`gverify.py --report` now prints "refused (page count), both gates: google 0 of 57, libreoffice 0 of 244"
+and "refusals are zero on both renderers - the pending list is the work", and `pending.py` reads
+"0 blocked on a Google measurement (page_count_refused - no check to pass)" out of 153 pending rows, 35
+of them closeable by a patch. So nothing is queued behind a refusal any more, and the queue in front of
+the .txt row is pending.py's own list.
+
+Decision: no park and no reopen. `classpick.py --exhaust` is not run - the class is not unwinnable, the
+fixer is taking attempts at 4.8/hour and the .txt instrument is current, re-scored at 12:05 against the
+new docx ranking (7451aad43f6bda44) and reading the same 233 clean, 11 failing, so the instrument is not
+lying. What would overturn this: `pending.py` printing no closeable row while .txt failing stays 11; an
+arm that is kept and moves .docx open without moving .txt failing; or the .txt failing set changing
+identity without the count moving, which would make this a ranking defect rather than a queue.
