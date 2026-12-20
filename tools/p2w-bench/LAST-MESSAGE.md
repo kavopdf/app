@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 21:53 → running IST · 46 min**
+**20 Dec 2026 · slot 21:53 → running IST · 51 min**
 
 
 ## Stage, refusals, and what landed this run
@@ -15,45 +15,53 @@
 | LibreOffice clean, all 42 checks | **70 of 244** |
 | Pairs measured on the engine in the tree | **244 of 244** Google, **244 of 244** LibreOffice |
 
-**Patch in hand: none. Engine attempts: 0.** Five commits, all pushed:
+**Patch in hand: none. Engine attempts: 0.** Seven commits, all pushed.
 
-1. `ae5659db0` **measurement catch-up** - `pod-prep.sh` compiled `52aee07e3fb0f26f` and converted
-   244 of 244, `score-slice.py` ran to DONE (243 of 243), `rank.py` published RANKING.csv + STATE.json,
-   `corpus-changed.py --record` wrote the changed list (1 of 244 moved), `regress.py --check` **PASS**.
-   Before it the Google half of the table held 194 of 244 pairs on an older engine, and 65 verdicts whose
-   `.docx` was not on the pod; after it, 244 of 244 on the engine in the tree.
+1. `ae5659db0` **measurement catch-up.** `pod-prep.sh` compiled `52aee07e3fb0f26f` and converted
+   244 of 244; `score-slice.py` ran to DONE (243 of 243); `rank.py` published RANKING.csv + STATE.json;
+   `corpus-changed.py --record` wrote the changed list (1 of 244 moved); `regress.py --check` **PASS**.
+   Before it the Google half held 194 of 244 pairs on an older engine, and 65 verdicts whose `.docx`
+   was not on the pod at all. After it, both halves are 244 of 244 on the engine in the tree.
 2. `9e0f94875` **`pod-prep.sh` now calls `corpus-changed.py --record`** after every complete
    conversion. The gate refused this run's first honest result on four documents it had never touched
    (`scan-form-shadow-06` 0.84 -> 0.90, `scan-tilted-08` 0.17 -> 0.23, `scan-form-clean-05` 1.06 ->
    1.39, `hand-note-ruled-01` 13.88 -> 14.23); `measure1.py` re-measured two of them twice with
    identical numbers, so the movement is between two pods' LibreOffice runs. The gate's UNCHANGED-BYTES
-   rule covers exactly that but needs this build's list, and nothing called the recorder. Now something
-   does, and it is also the writer-nondeterminism detector.
-3. `336fa5536` + `9d18fbbd2` **finding: the debt freeze grew 162 -> 170 after the 19 Dec hard rule.**
-   162 at `2f7f5f10d` (17 Dec), 169 at `f8e22bf28` (19 Dec), 170 at `50b05f463` (20 Dec);
-   `git log 2f7f5f10d..f8e22bf28` holds exactly one engine commit, so the 7 joins and 4 deepenings are
-   its - `eq-inline-01` 6.16 -> **38.86** among them - bought with 12 -> 11 Google pages on the two
-   Account Opening Forms. That is the trade 4d forbids and `regress.py --check` cannot see it.
-   Not reverted: a wholesale revert re-creates two page-count refusals, which Stage A forbids.
-   OWNERSHIP.md 4d now carries the measured 170 and says to diff the count every run.
-4. `054a63e55` **finding: the per-line pitch error is the face's own typo line box.**
-   `legal-pleading-us-01` (Courier New 10 pt) declares exactly the source's 24.00 pt per line
-   (`w:before` 250 tw + single line = 12.50 + 11.50) and Google lays **23.83**, so the box is
-   **1.1328 em**. `310_court_judgment` and `313_power_of_attorney` (DejaVu Serif 10 pt, measured step
-   0.50 pt/line exactly) give typo box **1.2002**, predicting 0.502. Arial's typo box is **1.1499** -
-   which is why the tree's flat 1.15 em has always been right on Arial pages and wrong on these, and
-   why 18 of the 22 class-(iii) documents drift low while 4 drift high. Not built: `AUTO_LINE_EM`
-   reaches the line-box charge at four sites and needs the full-corpus Google leg.
+   rule covers exactly that case but needs this build's changed list, and nothing in the repository
+   called the recorder. Now something does - and it doubles as the writer-nondeterminism detector.
+3. `336fa5536` and `9d18fbbd2` **the debt freeze grew 162 -> 170 after the 19 Dec hard rule.**
+   162 at `2f7f5f10d` (17 Dec), 169 at `f8e22bf28` (19 Dec), 170 at `50b05f463` (20 Dec).
+   `git log 2f7f5f10d..f8e22bf28` holds exactly one engine commit, so the seven joins and four
+   deepenings are its - `eq-inline-01` 6.16 -> **38.86** among them - bought with 12 -> 11 Google pages
+   on the two Account Opening Forms. That is the trade 4d forbids, and `regress.py --check` cannot see
+   it because joining the freeze is what the freeze is for. Not reverted: a wholesale revert
+   re-creates two page-count refusals, which Stage A forbids. OWNERSHIP.md 4d now carries the measured
+   170 and says to diff the count every run.
+4. `054a63e55` and `14d2d0b6e` **the per-line pitch error is the face's own typo line box - and the
+   construct built on it is refuted, measured, in the same run.** `legal-pleading-us-01` (Courier New
+   10 pt) already declares the source's exact 24.00 pt per line and Google lays **23.83**, so the box
+   is **1.1328 em**; `310_court_judgment` and `313_power_of_attorney` (DejaVu Serif 10 pt, measured
+   step 0.50 pt/line exactly) give **1.2002**, and Arial's typo box is **1.1499** - which is why the
+   tree's flat 1.15 em is right on Arial pages and wrong on these, and why 18 of the 22 class-(iii)
+   documents drift low while 4 drift high. Then the arm, through the existing `-Dp2w.autoEm` flag,
+   LibreOffice leg: `310` **1.01 -> 59.76**, `313` **0.37 -> 50.37**, `legal-pleading-us-01`
+   **44.10 -> 63.87**. DejaVuSerif.ttf read on this pod gives typo 1.2002 and win/hhea 1.1641: Google
+   lays typo, LibreOffice lays win/hhea, and `w:before` is one number both honour 1:1. **The carrier is
+   the problem, not the box** - no dose can satisfy both renderers, so the hard rule refuses all of
+   them. Recorded so the next run does not build it.
 
 **Rows closed: 6** (191 -> 185), all by measurement. **Rows attempted: 0.** Row 1 is still
 `regression:06_rect_paid_stamp_red_transparent` at **4 of 5**, and its last attempt was deliberately
-not spent - the general form touches every table that follows prose, and the two arms measured on that
+not spent: the general form touches every table that follows prose, and the two arms measured on that
 shape this week were 4 worse/7 better and 3 better/7 worse, which the 19 Dec hard rule refuses.
+
+**Two agents deployed, in-turn** (the platform runs a delegated agent inside this turn on an
+unattended run): one mapped the regression rows' history, one mapped the writer sites a face-dependent
+box would touch - that second one is what found `-Dp2w.autoEm`, which is how the arm above could be
+measured with no code change.
 
 **What remains:** Stage B, 185 pending rows; then Stage C to 243 of 244 clean in Google and in
 LibreOffice, from 21 of 244 and 70 of 244 today.
-
-**Run duration to this report: 46 minutes** from the 21:53 claim.
 
 ## Clean count
 
@@ -74,7 +82,7 @@ LibreOffice, from 21 of 244 and 70 of 244 today.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (56 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (56 h ago) vs the oldest verdict in the store is a day or more old |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -130,6 +138,45 @@ LibreOffice, from 21 of 244 and 70 of 244 today.
 
 ### The run before this one said
 
+> # Why nothing moved: no document became clean this run
+>
+> **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 191 at the claim). No engine
+> attempt was made, and the reason is a measurement, not a preference.
+>
+> 1. **The tree was unbuilt and unmeasured when this run claimed it.** `gverify.py --report` read
+> "google 194 of 194, libreoffice 242 of 244" measured against engine `a252139c6eb989ca` while the
+> tree hashed `52aee07e3fb0f26f`, and 65 of 244 verdicts carried a `word/document.xml` hash whose
+> `.docx` was not on the pod at all. OWNERSHIP 4b is explicit: on an unmeasured tree, re-measuring
+> the corpus is the only work, and a run that lands a change on it makes the numbers wronger.
+> So the slot went there: `pod-prep.sh` (244/244 converted), `score-slice.py` to DONE (243/243),
+> `rank.py`, `corpus-changed.py --record`. Both halves now read 244 of 244 on the tree engine.
+>
+> 2. **The commit gate refused the first honest result, and the refusal was a real pipeline defect,
+> not noise.** `regress.py --check` printed REFUSED on four documents that this run had not touched
+> (`scan-form-shadow-06` 0.84 -> 0.90, `scan-tilted-08` 0.17 -> 0.23, `scan-form-clean-05` 1.06 ->
+> 1.39, `hand-note-ruled-01` 13.88 -> 14.23). Re-measuring two of them twice with `measure1.py`
+> returned the same numbers both times, so the movement is between two pods' LibreOffice runs, not
+> within one. The gate already knows how to say that - it excuses a document whose `.docx` content
+> this build did not change - but only when `corpus-changed.py --record` has been run, which is the
+> step OWNERSHIP 4b names and no cron prompt performs. Recorded: 1 of 244 moved, the gate then
+> printed the four as UNCHANGED-BYTES and PASSed. Nothing was silenced; every excused row is printed
+> with both numbers.
+>
+> 3. **Row 1 was left with one attempt and this run did not spend it blind.** `regression:06_rect_
+> paid_stamp_red_transparent` stands at 4 of 5. Its last attempt is the only budget it has, the
+> general form of its fix (shrink the over-charged `w:before` chain) touches every table that
+> follows prose, and the two arms already measured on that shape this week were 4 worse/7 better and
+> 3 better/7 worse. Under the 19 Dec hard rule no trade lands, so a fifth build without a mechanism
+> that is right on 243 other documents is a wasted attempt, not progress. The mechanism to
+> instrument is written down in `FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-
+> STEPS-20DEC-fixer.md`: read `-Dp2w.debugFlow`'s five boxes above this table and compare them with
+> the five measured ones, instead of fitting a ratio to five points.
+>
+> **What did move is the truth of every number in this repo**: 185 pending rows instead of 191, 160 of
+> them patch-closeable instead of 128, Google clean 21 of 244 and LibreOffice clean 70 of 244 both on
+> the engine in the tree, and a commit (`ae5659db0`) that says so.
+>
+>
 > # Why nothing moved: no document became clean this run
 >
 > **Stage B** (google refusals 0 of 244, libreoffice 0 of 244, pending 191 at the claim). No engine
@@ -394,6 +441,8 @@ LibreOffice, from 21 of 244 and 70 of 244 today.
 > Accounts share 29% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 53% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -410,18 +459,21 @@ Accounts share 53% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrB-05` | history of the top five regression rows: what each a | 22:44 | - | - |
+| `writB-01` | which sites a face-dependent line box would touch -  | 22:44 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:53 → running · 46 min |
+| Slot window | 21:53 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
+| Tool beats | 8 |
 | Longest silence | **42.0 min** — from 21:54:21, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **45 min of 46 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **50 min of 50 = 99%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

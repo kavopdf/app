@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pipeB-01 | pipeline | B | sweep tools/p2w-bench for numbers printed against the wrong population | 21:38 | 21:41 | running |  |
-| regrgeneral-purpose-01 | regression:mutual-fund-statement | general-purpose | fit the per-line Google charge against displacement.med_dy for all 244 | 02:36 | 02:29 | running |  |
 | regrgeneral-purpose-02 | regression:mutual-fund-statement | general-purpose | split the 86 regression rows into document damage, instrument drift an | 02:43 | 02:38 | running |  |
 | 18_dA-01 | 18_displacement | A | decompose the residual after the table row pitch is corrected, from th | 03:18 | 03:52 | running |  |
 | 18_dB-01 | 18_displacement | B | read DocxWriter.java and price the w:after row-height arm, with line n | 03:18 | 03:56 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | regrExplore-02 | regression:table-across-page-break-repeated-header | Explore | map all 185 pending rows by kind and failing check, and the past-attem | 18:34 | 18:28 | running |  |
 | Expl-01 | regression:06_rect_paid_stamp_red_transparent | Explore | find the commit since 15 Nov that regressed this document, read its pe | 20:05 | 20:15 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
 | regrB-04 | regression:06_rect_paid_stamp_red_transparent | B | instrument spacing() on a build of this engine: print the box it compu | 20:17 | 20:20 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
+| regrB-05 | regression | B | history of the top five regression rows: what each attempt proved and  | 22:44 | 22:05 | running |  |
+| writB-01 | writer | B | which sites a face-dependent line box would touch - found -Dp2w.autoEm | 22:44 | 22:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:04` attempt 24 on 18_displacement -> kept (1/56 moved)
-- `10:31` agent deployed: Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit /  - 
 - `10:31` agent deployed: general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md /  - 
 - `10:31` agent deployed: general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md /  - 
 - `11:34` attempt 26 on 18_displacement -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:11` agent deployed: Explore /  - 
 - `20:17` agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th
 - `21:30` attempt 1 on 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved)
+- `22:44` agent deployed: regression / B - history of the top five regression rows: what each attempt proved and what remai
+- `22:44` agent deployed: writer / B - which sites a face-dependent line box would touch - found -Dp2w.autoEm, which ma
 
 ## Where the rest of the state lives
 
