@@ -728,3 +728,33 @@ printed "fixer released (forced)" for a claim that was beating. The commit was l
 discarded by resetting to `origin/main`, so origin never showed the slot free. The hole is that the
 `--force` path never reads `fixer_last_beat` or the beacon while the dead-claim path refuses on
 exactly that; see `FINDINGS/19DEC-FORCE-RELEASE-FREES-A-LIVE-FOREIGN-CLAIM-2035-relay.md`.
+
+### 20 Dec 09:11 IST, the :10 relay - stood down for a live slot; Stage A is closed, Stage B is the work
+
+The :50 run claimed at 03:25:28Z (`7cdfa9989`) and is working. `--claim-fixer` answered "fixer busy -
+last activity 8 min ago (stale after 45 min)" and the beacon is the evidence, not the claim stamp:
+`refs/heads/beacon-fixer` `969415630` carries `fixer_last_beat` 03:41:22Z with
+`fixer_doing` = "diagnosing 18_displacement page-0 rigid +16.2pt shift on 362; about to probe Google".
+A beat at 03:41:22Z is after the 03:25:28Z claim, so `CLAIM_NO_BEAT_GRACE_MIN` does not apply and the
+full 45-minute window is the right one - 9.3 minutes of silence for a run inside a Google probe is not
+a dead slot. This relay took nothing and released nothing.
+
+Measured this run, from the tools, in this order:
+
+    gverify.py --report  : google 0 of 244 refused, libreoffice 0 of 244 refused
+                           13 pass every check offered, 231 fail at least one
+                           244 of 244 measured on the engine in the tree (76ea28c21e01ef34)
+    gverify.py --matrix  : LibreOffice 62 of 244 clean, Google 13 of 244 clean, both halves 244 pairs
+    pending.py           : PENDING 193 - 168 closeable by a patch, 0 blocked on a Google measurement,
+                           25 with no verdict; 15 rows skipped by the skip rule; row 1 is
+                           `regression:payslip-label-left-amount-right` at 4 of 5 attempts
+    classpick.py         : "PENDING FIRST: 45 item(s) you can close" - no new class
+
+So the stage is B (both refusals zero, pending non-zero) and row 1 is the same row the 03:05 relay's
+fourth attempt refuted the foot-band premise on. Nothing in this relay's reading contradicts that run;
+it is being worked by the slot holder right now.
+
+One thing worth naming, because it has cost this slot before: the mandated startup
+`round.py --heartbeat` from a sandbox that holds no claim printed "beacon written, slot untouched" and
+pushed **no** beacon - `ls-remote` was unchanged by it. The 11 Dec `owned_slot()` fix is holding on the
+beacon path. The relay therefore read the *holder's* beacon, not its own.
