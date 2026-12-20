@@ -1,10 +1,10 @@
 # P2W Fixer - Run Report
 
-**20 Dec 2026 · slot 05:23 → running IST · 12 min**
+**20 Dec 2026 · slot 05:23 → running IST · 13 min**
 
 **The run clock on the line above is wrong and this run did not fix it.** It reads minutes from the
-round.py beat window; the claim was taken at 05:23 IST and this report was written at 07:12 IST, so
-the run took **109 min**. That is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
+round.py beat window; the claim was taken at 05:23 IST and this report was written at 07:20 IST, so
+the run took **117 min**. That is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
 still open.
 
 ## Stage, and the two numbers that decide it
@@ -39,7 +39,7 @@ still open.
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it; restamped rows: 211 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-18T08:55:19 (39 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.57%** — mean 6.71 → 14.94 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -67,7 +67,7 @@ still open.
 | **Landed** | **1 pipeline tool fix**: `pending.py` now deepens a shallow clone before it reads the rung history (`PENDING (243)` -> `PENDING (194)` on the same tree). `regress.py --check` PASS |
 | **Engine changes landed** | **0** |
 | **Rows closed** | **0** |
-| **Attempts** | **3 in ATTEMPTS.json this run**, all on row 1 `regression:payslip-label-left-amount-right`, which is now at **4 of 5** - `autoEm=1.10`, `pinnedrewrite=0`, `autoBox=advance`, every one measured on **both** renderers. The Progress row above reads 4 because it counts the timeline, not the file |
+| **Attempts** | **3 in ATTEMPTS.json this run**, all on row 1 `regression:payslip-label-left-amount-right`, now at **4 of 5** - `autoEm=1.10`, `pinnedrewrite=0`, `autoBox=advance`, every one measured on **both** renderers. The Progress row above reads 4 because it counts the timeline, not the file |
 | **Byte arms** | **3 more**, same document, each a real Google render with no tree change: the foot band's gap at 600, 1000 and 1640 twips |
 
 ## Why nothing moved, in this run's own words
@@ -127,12 +127,12 @@ still open.
 
 | | |
 |:--|:--|
-| Slot window | 05:23 → running · 12 min |
+| Slot window | 05:23 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
+| Tool beats | 54 |
 | Longest silence | **2.1 min** — from 05:26:22, after `row 1 attempt 2: gating the pinned-only auto rewrite behind a property` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **4 min of 12 = 34%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **4 min of 13 = 32%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,7 +140,7 @@ still open.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#########` |
 | fix - diagnose and change the engine | **2 min** | `####` |
 | record - attempt, handoff, class rows | **3 min** | `#######` |
 | other - not attributed to a tool | **1 min** | `###` |
@@ -154,28 +154,29 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 ### What the timing table cannot see
 
-Its phases restart with the beat window. The real 109 min went roughly: 20 min reading the
-slot, the briefs and the tree; 45 min building and rendering nine arms in Google (`probe-docx.sh` at
-14-16 s a render) and rebuilding the engine three times; 15 min on the two independent checks and the
-correction they forced; 25 min on the finding, the tool fix, the gate and this report.
+Its phases restart with the beat window. The real 117 min went roughly: 20 min reading the slot, the
+briefs and the tree; 50 min building and rendering nine arms in Google (`probe-docx.sh` at 14-16 s a
+render) and rebuilding the engine three times; 15 min on the two independent checks and the
+correction they forced; 30 min on the finding, the tool fix, the gate and this report.
 
 ## Next run
 
 **Live stage: B.** Google refused 0, LibreOffice refused 0 of 244, pending 194, Google clean 13,
-LibreOffice clean 62. Row 1 is `regression:payslip-label-left-amount-right` at 4 of 5 attempts - one
-left before `pending.py` skips it.
+LibreOffice clean 62. Row 1 is `regression:payslip-label-left-amount-right` at 4 of 5 attempts.
 
-DO NOT build a charge on that row. This run measured that the foot band needs **1640 twips (82 pt)**
-and the engine charges **3153 twips (157.65 pt)**, and that the 82 pt is the model's own flow error,
-not the renderer's growth - the renderer's growth at that point is about **2 pt**. Build the **source
-anchor** instead: `before' = sourceY - flowY` for the page's last flow paragraph, refusing rather
-than clamping when that would exceed the sheet. The converter already holds the source y for every
-text run. The single probe that decides it is section 6b of
-`FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md`:
-put the anchor's computed gap into the tree's `.docx` and render it in **both** renderers, recording
-each residual beside each renderer's `(rendered table bottom - flow y)`. If those two differ by the
-same ~23 pt the two table bottoms do, the disagreement is renderer table height and no charge
-function can ever close it.
+**Do not build a charge on that row, and do not build the source anchor either.** This run measured
+that the foot band needs **1640 twips (82 pt)** where the engine charges **3153 (157.65 pt)**, and
+that the 82 pt is the model's own flow error, not the renderer's growth (which is about **2 pt** at
+that point). It then found the reason the anchor cannot simply be written: on
+`mutual-fund-statement` the band's own source y is **6.4 pt** from a configuration measured to render
+**3 pages**, while on the payslip the same arm is measured safe at one page. The engine cannot tell
+those two apart, because the difference is how tall the renderer draws the table above the band.
+
+So the honest next arm is a **per-document** verdict, not an engine rule: place the band at its
+source y only where a Google render says the page still lands at its source page count. The probe
+that starts it is section 6b of
+`FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md`, and
+section 6a there is the warning that must be read with it.
 
 **Three questions this run closed, so no later run reopens them.** `-Dp2w.autoEm=1.10` is a **Google
 no-op** (38/42 unchanged, same four failures, med_dy 6.5 -> 7.1) against a large LibreOffice win
