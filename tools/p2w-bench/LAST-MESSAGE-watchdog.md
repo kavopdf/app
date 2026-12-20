@@ -1,33 +1,57 @@
 # P2W Watchdog - Run Report
 
-**18 Dec 2026 · 09:07 IST**
+**20 Dec 2026 · 15:15 IST**
 
-> **Nothing is stopped.** Every stage reads done, moving or waiting, and `health.py --stalled` exits 0. measure-google cannot be read on this pod and cannot be made readable here - the corpus is not built and there is no JVM to build it with.
+> **1 stage(s) stopped: fix**
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 5 of 244 | 5.4 h |
-| matrix | done | 244 of 244 (45 on the engine in the tree) | 4.6 h |
-| classify | waiting |  | 4.3 h |
-| fix | moving | 9 attempt(s) in 3 h | 0.6 h |
-| txt | moving | 233 clean, 11 failing | 4.6 h |
+| measure-google | unreadable | 8 of 244 | 1.2 h |
+| matrix | done | 244 of 244 (234 on the engine in the tree) | 1.2 h |
+| classify | waiting |  | 0.3 h |
+| fix | **stopped** | 0 attempt(s) in 3 h | 1.2 h |
+| txt | moving | 233 clean, 11 failing | 0.2 h |
 
 ## Trend
 
-| | 2026-12-17 | 2026-12-18 | |
+| | 2026-12-19 | 2026-12-20 | |
 |:--|--:|--:|:--|
-| Google clean | 13 | **13** | no change |
-| Google measured | 239 | **240** | +1 |
-| .docx open | 157 | **157** | no change |
+| Google clean | 13 | **21** | +8 |
+| Google measured | 244 | **244** | no change |
+| .docx open | 161 | **161** | no change |
 | .txt failing | 11 | **11** | no change |
 
-## What this pass did
+## What this pass read
 
-* Read health.py, health.py --stalled, progress.py, round.py --phase, round.py --status, status.py and corpus-convert.py --status.
-* Nothing stopped, so nothing was released, reopened or recreated: no `--reopen` and no `--release-fixer --force`.
-* The fixer slot is live, not a dead slot - a claim with a beacon behind it and attempts recorded inside it, so a forced release would only cut into running work.
-* **No cron tool exists in this run.** The calls it would have made, in the brief's order: `cron(action="list")`; then `cron(action="runs", cron_id=<id>)` for both fixer crons, ids read from HEALTH-BRIEF's table and never from memory; then `cron(action="pause", cron_id=<id>)` followed by `cron(action="resume", cron_id=<id>)` once per stalled stage for a stale next_fire_at; and `cron(action="delete", cron_id=<id>)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only for a zombie run whose newest run is running with ended_at null. No cron state was read and nothing was paused, resumed, deleted or recreated. Whether the fixer cron and the relay cron are enabled and firing is unverified by this pass; the only evidence of a live fixer is the claim and the beacon in the repository.
-* **measure-google is blind from here and stays blind.** `corpus-convert.py --status` reports no corpus PDFs on the pod and there is no JVM, so `--ensure` cannot build one. The substitute instrument is the Google count in the trend, and it moved.
-* Both flat rows - .docx open and .txt failing - are in BLOCKERS.md with the fixer's attempt count beside them, and the STEP 5 decision recorded there is unchanged: not parked, because the Google refusal gate is still moving.
+* health.py, health.py --stalled, progress.py, round.py --phase, status.py and corpus-convert.py --status.
+* Nothing was measured, classified, fixed or shipped by this pass.
+
+## What this pass decided
+
+**The fix stage was not moving, and the claim is what said it was.** When this pass opened, health.py
+read fix as moving with 0 attempt(s) in 3 h, because a claim was held. That claim had no beat of its
+own: its slot's last beat belonged to the previous run, and it produced no attempt and no commit while
+it held the slot. Past the threshold the December sweep derived from the claim history, that is a dead
+claim, so round.py --release-fixer --force was run. It released the slot and committed ed9fdad10.
+status.py then read IDLE, no fixer claim, the slot free, and health.py read fix stopped. Both fixer
+crons were left in place: the pair sharing one slot is the mechanism for surviving exactly this, and
+deleting either would put the silent-dead failure back.
+
+**Today's trend row was amended, not appended.** It disagreed with the live tables, and the tool
+rewrote today's row only, naming what it used to say. No past row was touched. Google clean moved 13
+to 21, up 8, from the engine commit this morning. The two outcome counters the brief names are still
+flat: .docx open 161 and .txt failing 11, unchanged, with 0 fixer attempts in 3 hours beside them.
+The .txt table re-scored after that engine commit reads 233 clean and 11 failing, so the 8 Google
+documents did not move the text renderer at all.
+
+**No cron tool is in this pass's tool list.** No cron state was read, nothing was paused, resumed,
+deleted or recreated, and no cron was left paused. Whether the two fixer crons are enabled and firing
+is unverified here, so the only evidence of a live fixer is the claim, the beacon and the commits,
+which is repository evidence and not platform evidence. This is a missing tool, not a decision
+waiting for a person, and it is written into BLOCKERS.md with the calls that would have been made.
+
+**The measure-google row is unreadable on this pod and is not new.** corpus-convert.py --status reads
+no corpus PDFs and no cached .docx, so the verdicts cannot be compared against the engine in the tree.
+That is a corpus not built here, not a stage that stopped, and this pass did not rebuild it.
