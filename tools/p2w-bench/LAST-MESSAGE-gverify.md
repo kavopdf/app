@@ -1,42 +1,24 @@
-# Google verification — 21 Dec 2026
+**gverify - the Google measurement is complete. Stage has moved to `fix`, which is not this cron's stage.**
 
-**The Google measurement is complete: 244 of 244 documents measured, 0 refused on page count.**
-**Stage is now `fix`, which is not this cron's stage — this cron stops here.**
+The last document, `table-across-page-break-repeated-header`, is measured through Google this run. Both halves now stand at 244 of 244 on the engine in the tree. Results are committed and pushed.
 
-This run measured the last two documents, `305_vaccination_certificate` and `311_fir_police_form`,
-through Google, and `--collect` wrote the LibreOffice partner for each in the same pass. Both halves
-now stand on the engine in the tree (`52aee07e3fb0f26f`): Google 244 of 244, LibreOffice 244 of 244.
-
-## Where the corpus stands
-
-| measure | value |
+| | documents |
 |---|---:|
-| documents in the corpus | 244 |
-| measured through Google | 244 |
+| verified through Google | 244 |
+| pass every check | 21 |
+| fail at least one | 223 |
 | refused on page count | 0 |
-| pass every check offered | 21 |
-| fail at least one check | 223 |
 
-## The capability table
+**Capability table, 244 documents:** LibreOffice 70 of 244 pass every check offered; Google Docs 21 of 244.
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the completed pair:
+**The five checks that cost the most documents:**
 
-    LibreOffice : 70 of 244 pass every check offered
-    Google Docs : 21 of 244 pass every check offered
-
-## Top five failing checks — fix the class, not the document
-
-| check | documents failing |
+| check | documents |
 |---|---:|
 | 18\_displacement | 217 |
-| 59\_shape\_anchor | 78 |
+| 59\_shape\_anchor | 77 |
 | 04\_chars\_missing | 61 |
 | 23\_line\_pitch | 60 |
 | 60\_text\_column\_right\_edge | 56 |
 
-## Next
-
-`stage.py` says `fix`. The fixer owns the next move: pick the class with `classpick.py`, change one
-construct, measure before and after. This cron does not touch engine code.
-
-Committed: `benchmarks/gverify/`, `benchmarks/gverify-lo/`, `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
+**Stage:** `fix`. Next is the fixer's: one class at a time, with 223 documents still failing a check. No LibreOffice backlog is outstanding - both renderers are on the tree engine for every pair, so nothing is routed back to this cron.
