@@ -4,14 +4,27 @@
   "classifier_last_beat": 1797751510.0890994,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "21:46",
+        "claim": 1797780504.8683481,
+        "result": "80_gstin_pan_cin_ifsc_table is REAL damage: document.xml moved at the single-line-cell rung; Google 35/42, 18_displacement med_dy +31.3; MAX_FILL_TW 48->0 restores 2.01 but costs six documents; proposed arm is the ctx.autoPage conjunct at DocxWriter.java:10417",
+        "role": "general-purpose",
+        "title": "Row 2 diagnosis"
+      },
+      {
+        "at": "21:46",
+        "claim": 1797780504.8683481,
+        "result": "10 DAMAGE / 46 INSTRUMENT / 30 UNDECIDABLE survives re-derivation; all ten DAMAGE rows' document.xml moved at the 18 Dec 18:45 rebuild a22c9afe3 (no app/src in it), so the fix is a rebuild on a committed engine, not a revert; 0 of 10 have a counterfactual; work gst-invoice-horizontal-rules-only first",
+        "role": "general-purpose",
+        "title": "Regression damage list"
+      }
+    ],
     "agents_for_claim": 1797780504.8683481
   },
-  "fixer_doing": "arm refuted (9 worse, 11 refused), reverted, writing finding",
-  "fixer_doing_since": 1797782402.5686448,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797782438.3600218,
-  "fixer_started": 1797780504.8683481,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
