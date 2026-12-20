@@ -1,29 +1,29 @@
-**not my stage - fix**
+# P2W Google Verify - Run Report
 
-The Google measurement is complete, so this slot has nothing to measure. `stage.py` reports stage `fix`, `244` documents in the corpus, `244` measured through Google (`244` scored, `0` refused), `223` still failing a check, and next: *fix one class at a time*.
+**20 Dec 2026 · stage moved from measure-google to fix**
 
-The documents outstanding at the start of this run were not missing measurements - they were missing the built `.docx` their stored records are stamped against. `gverify.py --plan` built them; the records then matched the bytes this tree emits, and the Google side closed to `244 of 244`.
+The Google half is complete: 244 of 244 documents measured, 0 refused on page count. This run measured the last 17 documents in the corpus, and re-measured the 50 LibreOffice halves that were still on an older engine, so all 244 pairs now sit on the engine in the tree.
 
-Where the two renderers stand, both halves measured on the bytes this tree builds:
+| | count |
+|---|---:|
+| scored in Google | 244 |
+| refused on page count | 0 |
+| fail at least one check | 223 |
+| clean in Google | 21 |
+| clean in LibreOffice | 70 |
 
-| | pass every check | documents |
-|---|---:|---:|
-| LibreOffice | 70 | 244 |
-| Google Docs | 21 | 244 |
+## The checks where the two renderers disagree
 
-The checks where Google is stricter, from `gverify.py --matrix`:
+| check | Google | LibreOffice |
+|---|---:|--:|
+| `18\_displacement` | 217 | 146 |
+| `59\_shape\_anchor` | 78 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `23\_line\_pitch` | 60 | 16 |
+| `60\_text\_column\_right\_edge` | 56 | 35 |
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18_displacement` | 147 | 217 |
-| `59_shape_anchor` | 50 | 77 |
-| `04_chars_missing` | 9 | 61 |
-| `23_line_pitch` | 17 | 60 |
-| `60_text_column_right_edge` | 36 | 56 |
-| `17_matched_runs` | 18 | 53 |
-| `47_margins` | 40 | 46 |
-| `45_char_accuracy` | 2 | 45 |
-| `13_text_colours` | 1 | 33 |
-| `43_within_10pt_x` | 25 | 32 |
+`18\_displacement` is the class to take first: 217 documents in Google against 146 in LibreOffice, so it is the largest gap the pair names.
 
-No engine code touched, nothing measured this slot, and no new result to commit - the store already carries `244` records for the tree's engine.
+## Next
+
+`stage.py` now reads **fix** - not this cron's stage. The measurement is done; the fixer takes one class at a time from here.
