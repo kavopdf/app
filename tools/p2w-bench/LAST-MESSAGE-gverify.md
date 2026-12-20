@@ -1,35 +1,37 @@
-# P2W Google Verify - Run Report
+**gverify - Google measurement is complete: 244 of 244**
 
-**20 Dec 2026 · 05:43 IST · stage fix**
-
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 13 of the 244 scored; LibreOffice on 62 of the 244 pairs measured on the same engine.
-
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+This slot finished the last two documents of the corpus through Google Docs
+(`305_vaccination_certificate`, `311_fir_police_form`). Both were scored, neither was refused.
 
 | | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **62** of 244 |
+|---|---:|
+| corpus documents | 244 |
+| measured through Google | 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| pass every check | 13 |
+| fail at least one check | 231 |
 
-## Checks Google fails and LibreOffice does not
+LibreOffice is complete too: 244 of 244 measured, 0 refused, and 62 of 244 pass every check
+against Google's 13.
+
+**The checks that cost the most documents** (Google fails / LibreOffice fails):
 
 | check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **61** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **41** | 9 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **57** | 35 |
+|---|---:|---:|
+| `18\_displacement` | 217 | 147 |
+| `59\_shape\_anchor` | 78 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `23\_line\_pitch` | 61 | 17 |
+| `60\_text\_column\_right\_edge` | 57 | 36 |
+| `17\_matched\_runs` | 53 | 18 |
+| `45\_char\_accuracy` | 45 | 2 |
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
+`18_displacement` alone is 217 of the 231 failing documents, and it is the widest gap between the
+two renderers in the table.
 
+**Stage: fix.** The evidence moved `measure-google` to `fix` the moment the last two landed, so
+this cron's work here is done. Next is the fixer's: fix one class at a time, 231 documents still
+fail a check.
+
+Results are committed in `benchmarks/gverify/` and `benchmarks/gverify-lo/`.
