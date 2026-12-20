@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-21 01:01
+# Fixer report - 2026-12-21 02:17
 
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 01:01 → running IST · 1h 17m**
+**21 Dec 2026 · slot 02:17 → running IST · 46 min**
 
 
 ## Clean count
@@ -13,38 +13,37 @@
 | **Documents clean in Google** | **21** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **3** documents - one class fix finishes each outright |
-| 2 checks from clean | 3 documents |
-| 3 or more | 12 documents |
+| 2 checks from clean | 2 documents |
+| 3 or more | 13 documents |
 
 ## Progress
 
-| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (60 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (61 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (322 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `open:very-long-single-column-table` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:25 | **reverted** | None/None | ATTEMPT 4 of 5 - the autoPage conjunct is NOT this row's lever: REFUTED BY BYTES, not by reasoning. 1. READ: DocxWriter.java:10417 declares a single-line cell's box as Google's 1.18em box and takes the difference out of w:before, scoped by 'ctx.autoPage && rowParts <= 1 && cellSz > 0f && cellBoxTw > |
 | 02:17 | **reverted** | None/None | ATTEMPT 5 of 5 - THE BOUND IS rowParts <= 1, AND DROPPING IT TRADES. 1. READ+INSTRUMENTED: every bound of the arm at DocxWriter.java:10417 was made to print on a build kept out of tree. Two writer passes; the second (autoPage=true) is the one whose values reach word/document.xml. Of 75 cells, 35 fai |
+| 03:02 | **reverted** | 0/None | ATTEMPT 2 of 3: -Dp2w.autoEm=1.10 (the 20 Dec handoff) measured in Google on all 185 documents whose word/document.xml it changes. Page count held on 182, BROKE on 3 - 12_stamp_across_page_break 2->3, Prakashan_Print_Fidelity_Handbook 10->11, bank-statement-horizontal-rules-only 1->2. Three new refu |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 > See "This run" below: the row was measured, not moved, and the reason is named with four renders.
 >
 >
@@ -151,7 +152,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-21 01:28** |
+| Measured | **2026-12-21 02:35** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -160,21 +161,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `658XTC26HR8RPVS94QAWB8E2ZQ` |  | - | - | not recorded |
-| `0ZKNKNXS7R9PASRMXZS4CK9NP8` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 1h 17m |
+| Slot window | 02:17 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
-| Longest silence | **49.1 min** — from 01:27:57, after `heartbeat from a run that does not hold fixer: gverify: measuring 1 re` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **66 min of 76 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 22 |
+| Longest silence | **24.4 min** — from 02:34:34, after `heartbeat from a run that does not hold fixer: measuring final 2 docum` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **43 min of 45 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -182,15 +180,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **13 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **53 min** | `###############` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `###################` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp`
-- `heartbeat from a run that does not hold fixer: gverify: measuring 1 remaining doc (table-across-page-break-rep`
+- `heartbeat from a run that does not hold fixer: measuring final 2 documents through Google`
+- `heartbeat from a run that does not hold fixer: re-measuring the 9 rows not current against the tree engine, in`
+- `fixer: dead claim cleared by a new claim - ran 22 min, last heartbeat`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
