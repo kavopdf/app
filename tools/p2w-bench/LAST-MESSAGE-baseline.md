@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**20 Dec 2026 · 19:09 IST**
+**21 Dec 2026 · 00:10 IST**
 
-> 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 123.5% FURTHER from the 15 Nov baseline than it started.
+> 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
 
-This run measured nothing and fixed nothing, because it is not the baseline's turn: the phase came back `fix`, so the corpus belongs to the fixer. The one thing a stand-down run still owes is a current `.txt` table, and `health.py` reports it current against the engine in the tree, so there was nothing to refresh and no conversion loop or LibreOffice re-measurement was run. The regression-debt pass was not run either, since it needs a corpus this pod does not build. The conversion loop and any soffice render write no beacon, so their absence here is the honest reading, not a skipped step.
+This run did not measure. The phase is `fix`, not `measure`, so the corpus slot belongs to the fixer, and the brief's stand-down check came back `current` - the .txt table was committed after the engine, `verify_txt.py` and `restamp_txt.py` last moved, so there was no .txt half to refresh either. Nothing was converted, nothing was scored, and nothing was claimed. The state this report reads is the committed one, and it shows the corpus further from the 15 Nov baseline rather than closer; that is real work waiting in the fix slot, not something this slot may touch.
 
 ## Corpus
 
@@ -22,9 +22,9 @@ This run measured nothing and fixed nothing, because it is not the baseline's tu
 
 | | baseline | now | change |
 |:--|--:|--:|--:|
-| mean share@5 | 6.71 | **15.01** | +123.49% |
-| documents improved at all (any fall) | | **40** | |
-| documents worse than the 15 Nov baseline (frozen debt) | | **155** | LOOK |
+| mean share@5 | 6.71 | **14.88** | +121.68% |
+| documents improved at all (any fall) | | **37** | |
+| documents worse than the 15 Nov baseline (frozen debt) | | **154** | LOOK |
 | of those, new since the last measurement (what the gate refuses) | | **0** | none |
 
 Regressions are a defect, not a result:
@@ -40,7 +40,3 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
-
-## 20 Dec 19:09 IST - stood down: phase is fix. Nothing measured this run; the .txt table came back current, so there was nothing to refresh.
-
-## 20 Dec 22:12 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current (health.py stages.txt.current=True), so there was nothing to refresh.
