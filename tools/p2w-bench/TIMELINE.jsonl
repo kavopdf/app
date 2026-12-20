@@ -32603,3 +32603,7 @@
 {"t": 1797729545.8544424, "ist": "06:49:05", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (10 in this pass)"}
 {"t": 1797729557.4509451, "ist": "06:49:17", "ev": "beat", "d": "p2w.py: scoring 332_bom_on_drawing (12 in this pass)"}
 {"t": 1797729672.9017024, "ist": "06:51:12", "ev": "beat", "d": "wrote report at checkpoint; scoring 56/243"}
+{"t": 1797729743.2941732, "ist": "06:52:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797729758.470132, "ist": "06:52:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797729763.792927, "ist": "06:52:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797729829.2087035, "ist": "06:53:49", "ev": "beat", "d": "score-slice: slice 1 starting, 187 to go"}
