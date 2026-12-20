@@ -1,19 +1,23 @@
 {
- "agents": [],
- "attempts": 3,
+ "agents": [
+  "Rese-01",
+  "gene-01",
+  "gene-02"
+ ],
+ "attempts": 2,
  "class": "18_displacement",
- "docs_improved": 1,
- "ended": null,
- "ended_ts": null,
- "kept": 1,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "08:55",
- "started_ts": 1797737128.4395707,
  "counted": [
   [
    "18_displacement",
    1
   ]
- ]
+ ],
+ "docs_improved": 1,
+ "ended": "10:32",
+ "ended_ts": 1797742942.5670388,
+ "kept": 1,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "08:55",
+ "started_ts": 1797737128.4395707
 }
