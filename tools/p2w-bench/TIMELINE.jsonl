@@ -33191,3 +33191,4 @@
 {"t": 1797751510.089056, "ist": "12:55:10", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1797752563.8920157, "ist": "13:12:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797752594.3078094, "ist": "13:13:14", "ev": "beat", "d": "measured the 18 stale Google rows: 244/244 now on tree bytes"}
+{"t": 1797753550.1020713, "ist": "13:29:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measuring the last document (very-long-single-column-table) through Google"}
