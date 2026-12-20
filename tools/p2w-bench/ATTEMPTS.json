@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 216,
+  "attempts": 217,
   "first_seen": null,
   "history": [
    {
@@ -288,9 +288,19 @@
     "outcome": "landed",
     "reason": "Google page count was UNMEASURED for 244 of 244 rows, so 'refused 0' was a zero read off a missing field. Fixed at the cause: (1) gverify.py now records want/pages on a PASS, not only on a refusal; (2) gpagecarry.py carried the 17 Dec measured page count onto 211 rows whose .docx entry content is byte-identical (content_sha256 proof), changing no verdict; (3) gpage-record.py, the missing consumer for a gpage-all leg, recorded a fresh Google measurement for the other 33 on release p2w-19dec-fixer-pc33. Result, from gverify.py --report: 244 of 244 carry both numbers, google 0 of 244 refused, libreoffice 0 of 244 refused. The 7 documents refused on 17 Dec are all clean on this engine - the refusals were fixed between 17 and 19 Dec and were never recorded as fixed because no tool wrote a Google page count into the store.",
     "total": 244
+   },
+   {
+    "at": "2026-12-20 13:46",
+    "best_drop": 31.86,
+    "completed": 0,
+    "google": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "PAGE-FIT GATE, the one exception retired on a measurement. page-fit-restore-cost.json kept table-across-page-break-repeated-header FITTED because undoing the fit was recorded as costing 59_shape_anchor in Google (45/47 -> 44/47, measured 19 Dec). Re-measured on the engine in the tree 52aee07e3fb0f26f through Drive, both byte states: un-fitted 13042 bytes word/document.xml d677f6a8 -> GOOGLE 44/47 failing 18_displacement,44_header_footer,59_shape_anchor, LIBREOFFICE 45/47, share5 2.01; fitted 12990 bytes -> GOOGLE 44/47 the SAME three, LIBREOFFICE 45/47, share5 32.40. 59_shape_anchor fails on both, so the fit buys no check and costs 31.86 share5. Entry removed on that measurement and kept in the file _history with the numbers. Converted after: convert_shard emits 13042 / share5 2.01. regress.py --check PASS full corpus, txt gate PASS 244 of 244. No check worse on either renderer; pixel score 32.40 -> 2.01. Google clean count unchanged.",
+    "total": 47
    }
   ],
-  "last": "2026-12-17 20:50",
+  "last": "2026-12-20 13:46",
   "last_attempt": "2026-12-19T07:28Z",
   "last_engine": "f8e22bf28",
   "last_moved": 0,
@@ -461,12 +471,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ARM: the col3 grid fix plus 160 tw off each of the 15 short rows. Measured in Google: 11 pages. Page 7 ends at 815.5 pt of an 820 pt body with the Verification row on it, so 4.5 pt remain and the 41.35 pt page-number row does not fit; the second 60 tw of shave moved nothing because those rows are content-bound at 13 pt by column 2's 10 pt text at 12 pt pitch.",
+  "reason": "PAGE-FIT GATE, the one exception retired on a measurement. page-fit-restore-cost.json kept table-across-page-break-repeated-header FITTED because undoing the fit was recorded as costing 59_shape_anchor in Google (45/47 -> 44/47, measured 19 Dec). Re-measured on the engine in the tree 52aee07e3fb0f26f through Drive, both byte states: un-fitted 13042 bytes word/document.xml d677f6a8 -> GOOGLE 44/47 failing 18_displacement,44_header_footer,59_shape_anchor, LIBREOFFICE 45/47, share5 2.01; fitted 12990 bytes -> GOOGLE 44/47 the SAME three, LIBREOFFICE 45/47, share5 32.40. 59_shape_anchor fails on both, so the fit buys no check and costs 31.86 share5. Entry removed on that measurement and kept in the file _history with the numbers. Converted after: convert_shard emits 13042 / share5 2.01. regress.py --check PASS full corpus, txt gate PASS 244 of 244. No check worse on either renderer; pixel score 32.40 -> 2.01. Google clean count unchanged.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",

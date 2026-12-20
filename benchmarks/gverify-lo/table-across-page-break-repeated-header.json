@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-10_jvx5b/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-2d4g1wl9/table-across-page-break-repeated-header.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -555,5 +555,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-10_jvx5b/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-2d4g1wl9/table-across-page-break-repeated-header.pdf"
 }

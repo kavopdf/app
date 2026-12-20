@@ -1700,3 +1700,42 @@ What the next run should do, in order:
    FINDINGS/THE-FOOTER-GAP-IS-THE-PAGE-FIT-SUBJECT-AND-THE-POST-PASS-PUTS-IT-BACK-20DEC-fixer.md §7.
 3. Do not re-take `regression:table-across-page-break-repeated-header`; its budget is spent and
    `skip.py` will not list it.
+
+## 2026-12-20 20:30 · fixer (:50) · one measured change landed; one gate defect recorded
+
+**Landed.** `page-fit-restore-cost.json`'s single entry retired on a measurement, not to move a
+figure. `table-across-page-break-repeated-header` was kept FITTED because undoing the fit was
+recorded (19 Dec) as costing `59_shape_anchor` in Google. Re-measured on the engine in the tree
+`52aee07e3fb0f26f`, both byte states through Drive: un-fitted 13042 bytes -> GOOGLE 44/47
+(18_displacement, 44_header_footer, **59_shape_anchor**), LIBREOFFICE 45/47, share5 2.01; fitted
+12990 bytes -> GOOGLE 44/47, the same three, LIBREOFFICE 45/47, share5 32.40. `59_shape_anchor`
+fails on both, so the fit buys no check and costs 31.86 share5. Entry removed, its numbers kept in the
+file's `_history`. `regress.py --check` PASS, `txt-gate/regress-txt-gate.sh` PASS 244 of 244.
+Finding: `FINDINGS/20DEC-THE-FIT-BUYS-NOTHING-AND-A-STALE-GOOGLE-ROW-CANNOT-BE-CORRECTED-20DEC-fixer.md`.
+
+**Blocker - the Google leg refuses the truth about a stale row.** Writing the re-measured verdict into
+`benchmarks/gverify/` was refused:
+
+    docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
+      table-across-page-break-repeated-header  2 -> 3 failing
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+`g_before` for that row is the **committed** value, 45/47 on engine `a252139c6eb989ca` - a
+document.xml this build does not emit. The true number on the tree engine is 44/47. So a stale row is
+compared against its own stale value, the honest re-measurement reads as a regression, and the gate
+**cannot be satisfied by the truth for that row**. In the same run the docx leg prints the opposite
+about the same document: "HEAD verdict is on engine a252139c6eb989ca / document.xml 20c50434, which
+this build does not emit - the new number is the first true one, not a regression". One of the two is
+wrong and it is the Google leg. The store row is left exactly as it was; the true number is in the
+finding. **Deciding whether a row whose committed record is on a different engine may ever be called
+a regression is the next run's decision, and it is a decision, not a measurement.**
+
+**Blocker - `out/` did not hold what the corpus path emits.** At 13:31 `pod-prep.sh` left
+`out/table-across-page-break-repeated-header.docx` at 13042 bytes (un-fitted); re-running
+`convert_shard` on the same document with the same tree produced 12990 (fitted). The path is
+deterministic, so the two do not agree and every verdict taken before this run on those bytes
+described a document the pipeline would not produce again. Re-converted through `convert_shard`; the
+bytes in `out/` are now the bytes that path emits.
+
+**Not reached.** `regression:06_rect_paid_stamp_red_transparent` (the 18:44 handoff's item 2). Its
+diagnosis stands unchanged as attempt 3's start.

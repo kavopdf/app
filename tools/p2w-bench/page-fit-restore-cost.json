@@ -1,17 +1,16 @@
 {
-  "_what": "Documents where undoing the page-fit pass was MEASURED to cost a Google check, so the pass is kept even though it costs the pixel score. Written by the 19 Dec relay run. One entry per document, with the measurement that put it here.",
+  "_what": "Documents where undoing the page-fit pass was MEASURED to cost a Google check, so the pass is kept even though it costs the pixel score. One entry per document, with the measurement that put it here.",
   "_rule": "A document is here only if both numbers exist: the pixel cost of the fit, and the Google check the undo loses. A document without both measurements does not belong here.",
   "_how_to_leave": "Repair the Google check on the un-fitted bytes - then this entry comes out and the restore is taken like any other. Never remove an entry to make a figure move.",
-  "documents": {
-    "table-across-page-break-repeated-header": {
-      "pixel_with_fit": 32.4,
-      "pixel_without_fit": 0.54,
-      "pixel_cost_of_fit": 31.86,
-      "google_with_fit": "45/47, failing 18_displacement, 44_header_footer",
-      "google_without_fit": "44/47, failing 18_displacement, 44_header_footer, 59_shape_anchor",
-      "google_check_lost_by_undo": "59_shape_anchor",
-      "measured": "2026-12-19, gcheck.py on release pagefit-gate-19dec (un-fitted bytes) against the committed record (fitted bytes); pixel by benchmarks/p2w.py::measure_doc",
-      "why_kept": "OWNERSHIP 4d accepts no worsening on either renderer. The fit costs 31.86 on the LibreOffice pixel score and buys one Google check; undoing it costs the check and buys the pixel score. Neither direction is a fix, so the document keeps the state HEAD already has and the trade is recorded here."
+  "documents": {},
+  "_history": [
+    {
+      "document": "table-across-page-break-repeated-header",
+      "added": "2026-12-19 by the 19 Dec relay run: pixel_with_fit 32.4, pixel_without_fit 0.54, google_with_fit 45/47, google_without_fit 44/47, the check named as lost by the undo 59_shape_anchor.",
+      "removed": "2026-12-20 by the :50 fixer run, ON A MEASUREMENT, not to move a figure.",
+      "measurement": "Both byte states rendered through Drive on the engine in the tree 52aee07e3fb0f26f, four Drive calls each, gverify.py --collect writing the record. UN-FITTED bytes (word/document.xml d677f6a8, 13042 bytes): GOOGLE 44/47 failing 18_displacement, 44_header_footer, 59_shape_anchor; LIBREOFFICE 45/47 failing 18_displacement, 44_header_footer. FITTED bytes (word/document.xml of the 12990-byte file convert_shard emits, a further 328 tw shaved): GOOGLE 44/47, the SAME three checks; LIBREOFFICE 45/47. Deterministic - the un-fitted measurement was taken twice and returned the identical line.",
+      "why_it_comes_out": "The entry's premise is that undoing the fit costs 59_shape_anchor. Measured today it does not: 59_shape_anchor fails on BOTH byte states, so the fit buys no Google check and costs 31.86 on the pixel score. The fit is therefore a cost with no benefit on this document, and the restore is taken like any other. The engine did not change between 19 Dec and now in a way that would explain it by itself - what changed is that this document's Google row was the one row in the store not current on the tree engine, so the 19 Dec figure was never re-tested until this run.",
+      "what_it_does_not_claim": "It does not claim the document is fixed. It is 44/47 in Google either way, and it has lost 59_shape_anchor since the last committed verdict (engine a252139c, 45/47). That loss is a separate finding: FINDINGS/20DEC-THE-FIT-BUYS-NOTHING-AND-A-STALE-GOOGLE-ROW-CANNOT-BE-CORRECTED-20DEC-fixer.md."
     }
-  }
+  ]
 }
