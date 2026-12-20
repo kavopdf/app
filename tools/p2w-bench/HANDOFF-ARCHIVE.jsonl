@@ -1768,3 +1768,5 @@
 {"_list": "notes", "_entry": {"at": "19:22", "text": "agent deployed: fresh-pod table mismatch: not a pod artifact - the three documents are the page-fit post-pass, and the committed table's numbers for them are 15 Nov bytes /  - "}}
 {"_list": "agents", "_entry": {"id": "18_dA-01", "class": "18_displacement", "angle": "A", "question": "decompose the residual after the table row pitch is corrected, from the committed Google store and the three PDFs", "expected": "03:52", "deployed": "03:18", "status": "running", "finding": "", "deployed_at": "2026-12-20T03:18"}}
 {"_list": "notes", "_entry": {"at": "19:25", "text": "attempt 1 on regression:gst-invoice-multipage-item-table -> reverted"}}
+{"_list": "notes", "_entry": {"at": "20:24", "text": "agent deployed: explore / AUDIT - is a byte-proof carry of the 17dec Google page count onto this engine sound? - v"}}
+{"_list": "agents", "_entry": {"id": "18_dB-01", "class": "18_displacement", "angle": "B", "question": "read DocxWriter.java and price the w:after row-height arm, with line numbers", "expected": "03:56", "deployed": "03:18", "status": "running", "finding": "", "deployed_at": "2026-12-20T03:18"}}
