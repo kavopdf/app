@@ -1,14 +1,10 @@
 # P2W Baseline - Run Report
 
-**20 Dec 2026 · 13:17 IST**
+**20 Dec 2026 · 19:09 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 123.5% FURTHER from the 15 Nov baseline than it started.
 
-This run stood down: the phase is `fix`, so the corpus belongs to the fixer, and the `.txt` table
-came back `current` against the engine in the tree, so there was nothing to refresh. No document was
-converted or re-scored this run, no LibreOffice re-measurement was run, and no regression row was
-cleared - the conversion loop and any soffice render write no beacon, so absence of that work here is
-the honest reading of this report, not a missing step.
+This run measured nothing and fixed nothing, because it is not the baseline's turn: the phase came back `fix`, so the corpus belongs to the fixer. The one thing a stand-down run still owes is a current `.txt` table, and `health.py` reports it current against the engine in the tree, so there was nothing to refresh and no conversion loop or LibreOffice re-measurement was run. The regression-debt pass was not run either, since it needs a corpus this pod does not build. The conversion loop and any soffice render write no beacon, so their absence here is the honest reading, not a skipped step.
 
 ## Corpus
 
@@ -20,7 +16,7 @@ the honest reading of this report, not a missing step.
 | .txt clean | **233** |
 | .txt failing | **11** |
 | Google measured | **244** of 244 |
-| Google clean | **13** |
+| Google clean | **21** |
 
 ## Against the 15 Nov baseline
 
@@ -45,4 +41,4 @@ Regressions are a defect, not a result:
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
 
-## 20 Dec 13:17 IST - stood down: phase is fix. Nothing measured this run; the .txt table was already current.
+## 20 Dec 19:09 IST - stood down: phase is fix. Nothing measured this run; the .txt table came back current, so there was nothing to refresh.
