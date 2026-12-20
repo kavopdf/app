@@ -32633,3 +32633,4 @@
 {"t": 1797730280.302756, "ist": "07:01:20", "ev": "beat", "d": "p2w.py: scoring 403_crossword_puzzle (10 in this pass)"}
 {"t": 1797730287.156745, "ist": "07:01:27", "ev": "beat", "d": "p2w.py: scoring 405_sheet_music_lyrics (12 in this pass)"}
 {"t": 1797730293.9726212, "ist": "07:01:33", "ev": "beat", "d": "p2w.py: scoring 407_id_card_front_back (2 in this pass)"}
+{"t": 1797730300.6610796, "ist": "07:01:40", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (4 in this pass)"}
