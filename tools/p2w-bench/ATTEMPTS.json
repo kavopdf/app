@@ -2235,6 +2235,18 @@
   "state": "skipped",
   "why": "reached 6 attempts without closing"
  },
+ "ocr-vanish-hidden": {
+  "at": "2026-12-20T08:20:00",
+  "attempts": 1,
+  "change": "w:vanish on the OCR transcript of a page with no text layer (PdfToWord.Para.hidden + DocxWriter.runXml/flowParagraph)",
+  "class": "ocr-text-layer",
+  "engine": "52aee07e3fb0f26f",
+  "finding": "FINDINGS/20DEC-THE-SCANS-OCR-TRANSCRIPT-WAS-DRAWN-ON-TOP-OF-THE-SCAN-EIGHT-DOCUMENTS-CLEAN-20DEC-fixer.md",
+  "kind": "construct",
+  "measured_after": "8 documents 41/41 in Google and 41/41 in LibreOffice; Google clean 13 -> 21 of 244, LO 62 -> 70 of 244, refusals 0 both",
+  "measured_before": "8 documents 38/41 in Google and 38/41 in LibreOffice, failing 05_chars_extra (source 0 chars, render 569), 13_text_colours, 28_clipped_at_edge",
+  "status": "LANDED"
+ },
  "open:364_event_ticket": {
   "attempts": 1,
   "history": [],
@@ -5462,6 +5474,38 @@
   "last_attempt": "2026-12-08T02:11Z",
   "state": "open"
  },
+ "regression:table-across-page-break-repeated-header": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-20 15:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40 share5 and 45/47 Google, the un-fitted bytes at 0.54 and 44/47, so undoing it buys 31.86 share5 and costs 59_shape_anchor in Google. OWNERSHIP 4d forbids either direction. Verified on the tree engine this run: raw engine bytes measure share5 2.01 (measure1.py), the corpus bytes that ship measure 32.40 (a full 243-document pass), and gverify.py --lo reproduces 45/47 failing 18_displacement,44_header_footer. The row cannot be closed by a patch until 59_shape_anchor is repaired on the un-fitted bytes, which is what that file's _how_to_leave says.",
+  "reasons": [
+   "REFUTED AS FIXER WORK, NOT AS A DEFECT. The share5 9.41 -> 32.40 rise is the page-fit post-pass, and the pass is deliberately kept on this document: page-fit-restore-cost.json records the fit at 32.40 share5 and 45/47 Google, the un-fitted bytes at 0.54 and 44/47, so undoing it buys 31.86 share5 and costs 59_shape_anchor in Google. OWNERSHIP 4d forbids either direction. Verified on the tree engine this run: raw engine bytes measure share5 2.01 (measure1.py), the corpus bytes that ship measure 32.40 (a full 243-document pass), and gverify.py --lo reproduces 45/47 failing 18_displacement,44_header_footer. The row cannot be closed by a patch until 59_shape_anchor is repaired on the un-fitted bytes, which is what that file's _how_to_leave says."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "regression:table-with-no-header-row": {
   "attempts": 1,
   "history": [],
@@ -5641,17 +5685,5 @@
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
- },
- "ocr-vanish-hidden": {
-  "kind": "construct",
-  "class": "ocr-text-layer",
-  "attempts": 1,
-  "status": "LANDED",
-  "change": "w:vanish on the OCR transcript of a page with no text layer (PdfToWord.Para.hidden + DocxWriter.runXml/flowParagraph)",
-  "measured_before": "8 documents 38/41 in Google and 38/41 in LibreOffice, failing 05_chars_extra (source 0 chars, render 569), 13_text_colours, 28_clipped_at_edge",
-  "measured_after": "8 documents 41/41 in Google and 41/41 in LibreOffice; Google clean 13 -> 21 of 244, LO 62 -> 70 of 244, refusals 0 both",
-  "engine": "52aee07e3fb0f26f",
-  "at": "2026-12-20T08:20:00",
-  "finding": "FINDINGS/20DEC-THE-SCANS-OCR-TRANSCRIPT-WAS-DRAWN-ON-TOP-OF-THE-SCAN-EIGHT-DOCUMENTS-CLEAN-20DEC-fixer.md"
  }
 }

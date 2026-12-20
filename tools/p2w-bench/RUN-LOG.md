@@ -1,6 +1,3 @@
-| 17 Dec 14:27 | fixer | attempt 00_page_count -> lead (0/? moved) |
-| 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 15:18 | fixer | slot FORCED released - no reason given |
 | 17 Dec 15:18 | fixer | slot claimed - fixer running |
@@ -197,5 +194,7 @@
 | 20 Dec 11:52 | fixer | slot FORCED released - no reason given |
 | 20 Dec 12:18 | fixer | slot claimed - fixer running |
 | 20 Dec 13:03 | fixer | slot claimed - fixer running |
-| 20 Dec 14:49 | classifier | slot claimed - classifier running |
-| 20 Dec 15:05 | fixer | slot FORCED released - no reason given |
+| 20 Dec 14:25 | fixer | slot FORCED released - no reason given |
+| 20 Dec 14:25 | fixer | slot claimed - fixer running |
+| 20 Dec 15:07 | fixer | attempt regression:table-across-page-break-repeated-header -> reverted (0/1 moved) |
+| 20 Dec 15:20 | fixer | slot FORCED released - no reason given |
