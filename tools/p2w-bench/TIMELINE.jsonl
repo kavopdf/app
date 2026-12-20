@@ -33896,3 +33896,12 @@
 {"t": 1797802560.7626197, "ist": "03:06:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797802574.7067618, "ist": "03:06:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797802574.733646, "ist": "03:06:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802653.4890754, "ist": "03:07:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802657.9875495, "ist": "03:07:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802663.085498, "ist": "03:07:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802667.6132262, "ist": "03:07:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802672.174127, "ist": "03:07:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797802711.1532977, "ist": "03:08:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797802716.7437737, "ist": "03:08:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797802716.7784705, "ist": "03:08:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797802722.3246496, "ist": "03:08:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

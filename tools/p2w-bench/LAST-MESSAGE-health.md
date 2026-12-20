@@ -1,21 +1,18 @@
 # P2W Watchdog - Run Report
 
-**21 Dec 2026 · 00:07 IST**
+**21 Dec 2026 · 03:14 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
-
-Nothing needed moving this pass. No stage was stopped, the fixer slot was free rather than held, and the run that last held it freed it itself minutes before this pass after measuring an arm and reverting it, so neither a reopen nor a force-release applied. The two outcome counters are flat against yesterday's row while the attempt log keeps growing, and that flat row with the fixer count beside it is written into the blockers file. What this pass could not do at all is look at the cron platform: the cron tool is not in this run's tool list, so whether the fixer pair is enabled and firing is unverified here, and the blocker carries the exact calls it would have made.
+> Nothing is stopped. The fixer holds the slot and is beating; the Google counter moved, the other two did not.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 26 of 244 | 0.5 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.5 h |
-| classify | waiting |  | 2.2 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 233 clean, 11 failing | 1.5 h |
+| measure-google | unreadable | 26 of 244 | 0.1 h |
+| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.1 h |
+| classify | waiting |  | 2.6 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 233 clean, 11 failing | 0.5 h |
 
 ## Trend
 
@@ -28,6 +25,21 @@ Nothing needed moving this pass. No stage was stopped, the fixer slot was free r
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
+* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase, round.py --status and status.py.
+* **No stage is stopped.** health.py --stalled prints "nothing is stopped".
+* **progress.py appended nothing.** The row for 2026-12-20 was already written, so there was nothing to commit for it, and no past row was touched.
+* **STEP 4 D not applied.** status.py reads the fixer WORKING on a beacon a few minutes old and health.py puts fix at 0.1 h, so the slot is held by a run that is working, not by a dead one. round.py --release-fixer --force was not run.
+* **STEP 4 C not applied.** round.py --phase prints fix, so no phase is done and there is nothing to reopen.
+* **measure-google is unreadable on this pod, not stopped.** 26 of 244 can be read because the rest carry a hash whose .docx is not on this pod. The Google store itself is complete at 244 and reads 21 clean - that is where this pass's +8 came from.
 
+## The flat row, with the attempt count beside it
+
+docx open 161 to 161 and txt failing 11 to 11, unchanged for another pass, with 4 attempt(s) in 3 h beside it. The .txt counter has read 11 on every row since 10 Dec and the .docx counter has not gone below 161 since 11 Dec. Attempts are being recorded and kept - 3 kept in the last day - so the fixer is running; the two outcome counters are not moving with it. Written into BLOCKERS.md.
+
+## STEP 5 - decided on the evidence, not deferred
+
+Both outcome counters are flat past a day, so this is a decision and not a coordination problem. I did not park a class with classpick.py --exhaust: pending.py lists rows closeable by a patch, so the work list is not empty of winnable items, and classpick.py refuses while that list is non-zero. I did not call the instrument wrong: the .txt ranking names 11 distinct documents, each with its own failing check ids. What the attempt log does show is a rotation problem - the last several attempts are regression rows reverted with no movement - while the kept work lands elsewhere. The fixer is the only cron allowed in the engine, so nothing here substitutes for it. What would overturn this: two consecutive passes recording no attempt at all, or a full day with no kept attempt.
+
+## Not done, because the tool does not exist here
+
+This watchdog has no cron tool, so STEP 3 and STEP 4 A and B could not run: no cron was listed, paused, resumed, deleted or recreated, no cron id changed, HEALTH-BRIEF's table is untouched, and no cron was left paused. The exact calls it would have made are written into BLOCKERS.md. Whether the fixer pair is enabled, paused or firing is unverified by this pass; the evidence that the work is live is repository evidence - the claim, the beacon and the attempt log - not platform evidence.

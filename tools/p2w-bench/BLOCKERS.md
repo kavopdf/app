@@ -7767,3 +7767,74 @@ paragraph instead of an absolutely-positioned text box, so `footPart` can place 
 `word/footer1.xml`) changes every document carrying foot-band text boxes and must be built,
 converted and regressed on the full corpus, which this run's window did not allow. `regress.py
 --check` PASS at the tree, debt ratchet 170, nothing joined or deepened.
+
+## 21 Dec 03:14 IST (watchdog) - nothing stopped, the fixer is alive and beating, and no cron state was readable from this run
+
+**No stage is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". Corpus 244.
+measure-google `unreadable` 26 of 244 at 0.1 h, matrix `done` 244 of 244 (234 on the engine in the tree)
+at 0.1 h, classify `waiting` at 2.6 h, fix `moving` 4 attempt(s) in 3 h at 0.1 h, txt `moving` 233 clean
+and 11 failing at 0.5 h. `round.py --phase` prints `fix`, round 1 of 3, so STEP 4 C does not apply -
+there is nothing to reopen. `status.py` reads the fixer WORKING on a beacon five minutes old, so STEP 4 D
+does not apply either: the slot is held by a live run, not by a dead one, and
+`round.py --release-fixer --force` was not run.
+
+**The slot is genuinely live, and I checked the thing the brief warns about.** `ROUND.json` reads
+`fixer_started` 20:47Z, `fixer_last_beat` 21:32Z against a pass clock of 21:38Z - a beat inside the
+`CLAIM_STALE_MIN["fixer"]` = 45 window, so no release is due. `status.py` agrees: verdict WORKING,
+claim 5 min old, doing "writing the finding and the report", 2 attempt(s) this run, 0 kept, 2.4
+attempts/hour. I did not delete or recreate either fixer cron, and I did not touch the other one of the
+pair - the :50 and the :10 share one slot by design and nothing here suggests either is a duplicate to
+be removed.
+
+**The trend row is flat on both outcome counters for another pass, with the attempt count beside it.**
+`progress.py` found the 2026-12-20 row already written and appended nothing, so nothing was committed for
+it and no past row was edited. Against 19 Dec: docx open 161 -> 161 no change, txt failing 11 -> 11 no
+change, google 244 -> 244 no change, google clean 13 -> 21, up 8. This pass's fixer count is 4
+attempt(s) in 3 h. The .txt counter has read 11 on every row since 10 Dec and the .docx counter has not
+gone below 161 since 11 Dec. That is the flat-row signal the brief describes and it is written here as
+the brief requires.
+
+**STEP 5 - decided, and the decision is that the previous pass's decision still holds, with the evidence
+that now supports it.** The two outcome counters are flat past a day, so this is a decision and not a
+coordination problem, and I took it on the numbers rather than deferring it. I did **not** park a class
+with `classpick.py --exhaust`: `pending.py` lists 194 pending items, of which 16 are closeable by a patch,
+so the work list is not empty of winnable work, and `classpick.py` refuses outright with "PENDING FIRST:
+44 item(s) you can close ... nothing new starts until that list prints zero". I did **not** call the
+instrument wrong: `tools/p2w-bench/txt/RANKING-TXT.csv` names 11 distinct documents each with its failing
+check ids (`t01_word_accuracy` on five script and equation documents, `t09_page_furniture` on both
+Account Opening Forms, `t12_word_invention` on eq-matrix-05 and script-telugu-03), so the counter is
+counting real, separate failures. I did **not** claim the approach is wrong, because the attempt log does
+not support "nothing moved": 216 attempt rows since 14 Dec, 9 kept, and 42 attempts in the last day of
+which 3 were kept and 5 moved at least one document, across 14 distinct classes. The pipeline is moving;
+the two headline counters are not the counters that moved.
+
+**What the attempt log does show, and the next pass should read it as the pattern rather than as health.**
+The last several attempts are all `regression:` rows reverted with no movement -
+`regression:table-across-page-break-repeated-header`, `regression:06_rect_paid_stamp_red_transparent` and
+`regression:80_gstin_pan_cin_ifsc_table` between 15:07Z and 02:17Z, then `open:very-long-single-column-table`
+at 03:02Z reverted 0. A rotation that spends its window on the same reverted regression rows is a fixer-side
+rotation problem, and the fixer is the only cron allowed in the engine - so nothing in this pass's remit
+substitutes for it, and I did not substitute for it. **What would overturn this on a later pass:** two
+consecutive passes recording no attempt at all, or a full day in which no attempt is kept.
+
+**No cron tool - a missing tool, not a decision.** This watchdog's declared tool list carries no `cron`
+operation, and a `tool_search` for cron list/create/delete/runs returned no cron tool at all. So STEP 3
+and STEP 4 A and B could not run: no cron state was read, nothing was paused, resumed, deleted or
+recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched and no cron was left paused. The
+calls it would have made, in the brief's order: `cron(action="list")`; then `cron(action="runs",
+cron_id=<id>)` for both fixer crons - `01M7Y5WNJ9E0N78KRHX2TRJGQ6` at :50 and its relay
+`01M7Y6DSBB2KBYAREFVMHYAB4D` at :10 - with the ids read from HEALTH-BRIEF's table and never from memory;
+then `cron(action="pause")` followed by `cron(action="resume")` once per stalled stage for a stale
+`next_fire_at`; and `cron(action="delete")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)` only for a zombie run whose newest run is running with `ended_at` null and a free slot.
+Consequence: whether the :50 fixer and the :10 relay are enabled, paused or firing is unverified by this
+pass, and a paused cron would still look healthy to this tool. The evidence that the work is live here is
+repository evidence - the claim, the beacon and the attempt log - not platform evidence.
+
+**Two instrument readings this pass could not take, recorded so the next pass does not read them as
+health.** measure-google answers over 26 of 244 because 218 verdicts carry a word/document.xml hash whose
+.docx is not on this pod: this pod never had the corpus, so the row cannot be compared to the engine in
+the tree. That is a cold pod, not a stopped stage, and it is why `stage.py` prints measure-google while
+`ROUND.json` prints phase `fix` - the two disagree by design until the measurement is complete. Separately
+`health.py` reports the documents table STALE and asks for `docs-rank.py`; it was not rebuilt here because
+it is not a watchdog step and rebuilding it on a pod with no corpus would write a table from nothing.
