@@ -198,3 +198,4 @@
 | 20 Dec 05:29 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 05:35 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 05:37 | fixer | slot FORCED released - row 1 worked to 4 of 5 attempts with three engine arms and three byte arms, all measured on both renderers, none landed; the remaining defect cannot be fixed by an engine rule safe for the corpus (mut |
+| 20 Dec 05:55 | fixer | slot claimed - fixer running |
