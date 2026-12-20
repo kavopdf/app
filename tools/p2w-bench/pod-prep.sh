@@ -276,6 +276,34 @@ if [ -f "$HERE/corpus-slice.py" ]; then
 
   say corpus "converting the corpus so the commit gate has something to compare"
   python3 "$HERE/corpus-slice.py" || say corpus "slice did not finish - the gate will report what it can"
+
+  # ---- RECORD WHICH .DOCX THIS BUILD MOVED. THE STEP NOBODY CALLED. -------------------
+  # Measured 20 Dec (fixer, slot 21:53). A fresh pod was built to completion (244 of 244) and
+  # re-scored (243 of 243) with NO engine change, and `regress.py --check` refused the result:
+  # four documents had risen against HEAD - scan-form-shadow-06 0.84 -> 0.90, scan-tilted-08
+  # 0.17 -> 0.23, scan-form-clean-05 1.06 -> 1.39, hand-note-ruled-01 13.88 -> 14.23.
+  # `measure1.py` re-measured two of them twice and returned the same numbers both times, so the
+  # movement is between two pods' LibreOffice runs and not within one - which is exactly the case
+  # regress.py's UNCHANGED-BYTES rule exists for. That rule needs DOCX-CHANGED.json to have been
+  # written by THIS build; `corpus-changed.py --record` is the only thing that writes it, and
+  # nothing here called it. Once it ran (1 of 244 moved) the gate printed all four as
+  # UNCHANGED-BYTES with both numbers and PASSed.
+  #
+  # Only when the corpus is COMPLETE: --record rotates the manifest forward, so recording a
+  # half-built corpus would drop the hashes of the documents that are not built yet and make them
+  # look changed on the next build. The completeness test is a COUNT OF FILES, not a parse of
+  # `corpus-slice.py --status`: the first draft grepped that output for "to go : 0" and it answered
+  # "not complete" on a pod holding 244 .docx for 244 PDFs, so the step silently never ran - the
+  # same class of defect as the step existing and nobody calling it.
+  OUT="${P2W_OUT:-/scratch/work/p2w/out}"
+  HAVE_PDF=$(ls "$CORPUS"/*.pdf 2>/dev/null | wc -l)
+  HAVE_DOCX=$(ls "$OUT"/*.docx 2>/dev/null | wc -l)
+  if [ "$HAVE_PDF" -gt 0 ] && [ "$HAVE_DOCX" -ge "$HAVE_PDF" ]; then
+    say corpus "recording which .docx this build moved (corpus-changed.py --record)"
+    python3 "$HERE/corpus-changed.py" --record || say corpus "record did not finish - the gate will judge every rise as a regression"
+  else
+    say corpus "corpus is not complete ($HAVE_DOCX of $HAVE_PDF), so the changed list is NOT recorded (a partial record would rotate the manifest forward and lose the unbuilt documents)"
+  fi
 fi
 
 # ---- SCORING IS THE SECOND HALF, AND IT HAS NO DRIVER IN THIS SCRIPT --------------
