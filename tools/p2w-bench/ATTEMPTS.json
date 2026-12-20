@@ -5357,7 +5357,7 @@
   "status": "OPEN"
  },
  "regression:payslip-label-left-amount-right": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -5376,10 +5376,15 @@
     "at": "2026-12-20 05:47",
     "outcome": "reverted",
     "reason": "ATTEMPT 2 (20 Dec, fixer :50): dropped the roomTw clamp in the Google-box arm (DocxWriter.java:10359) so w:before keeps the baseline (before = cellBeforeTw - shift) instead of clamping to rowHeight - "
+   },
+   {
+    "at": "2026-12-20 05:51",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 (20 Dec): arm-off guard - where the roomTw clamp would bind, leave the row untouched (roomFits test added to the arm's condition at DocxWriter.java:10355). Built, measured payslip with measu"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-20T00:17Z",
+  "last_attempt": "2026-12-20T00:21Z",
   "last_engine": "f8e22bf28",
   "last_moved": 0,
   "last_moved_from": "proxy",

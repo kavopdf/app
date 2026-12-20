@@ -115,3 +115,36 @@ PASS - nothing got worse in both formats, and the table matches this engine.
 The corpus cache and the published `RANKING.csv` were never published from the patched engine:
 `rank.py` was not run, `benchmarks/RANKING.csv` is unchanged, and the patched corpus was restored
 from a byte copy taken before the patch.
+
+---
+
+# ATTEMPT 3 — the arm-off guard, measured on one document
+
+The arm-off variant (where the `roomTw` clamp would bind, leave the row untouched) was built and
+measured on `payslip-label-left-amount-right` with `measure1.py`, the same tool on both engines:
+
+| engine | share5 | share10 | median pt | max pt | recall |
+|---|---:|---:|---:|---:|---:|
+| HEAD `76ea28c2` | **9.27** | 0.00 | 1.44 | 4.32 | 100.00 |
+| arm-off guard | **8.28** | 0.00 | 1.44 | 4.32 | 100.00 |
+
+`9.27` is exactly `benchmarks/RANKING.csv`'s row for this document, so the instrument and the table
+agree, and the `0.99` gained is entirely in the `>5 px` tail: median and max are unchanged.
+
+**It still cannot land.** The guard puts the cell's box back to the hairline (0.069 em), and that is
+precisely what `23_line_pitch` detects — so it buys `47_margins` with `23_line_pitch` on the Google
+leg. That is one check worse on the same document, which the 19 Dec hard rule forbids, so it was not
+carried to the full corpus and the tree was reverted.
+
+## The structural obstacle for attempt 4, written down so nobody rediscovers it
+
+The only fix that satisfies both checks is: keep Google's box (pitch correct), keep the baseline
+(`before = before0 - shift`), and declare the row TALLER by the overflow so the engine's own page
+model stays true — the model charges a table by `w:trHeight` alone (`spacingTw()`,
+`DocxWriter.java:654-662`), which is why attempt 2 moved everything below the table.
+
+That is not a three-line change today: `w:trHeight` is emitted at `DocxWriter.java:9894`, inside
+`<w:trPr>`, **before** the cell loop that computes `cellSz`, `cellBoxTw`, `cellBeforeTw` and
+therefore the overflow, at `10352-10361`. The arm has to be hoisted into the row pre-pass (or the
+row height deferred until after the cells are laid) before it can pay for itself. Any run that tries
+this must then measure the page count on the full corpus, because a taller row is page height.
