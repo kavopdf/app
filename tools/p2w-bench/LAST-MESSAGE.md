@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 01:01 → running IST · 27 min**
+**21 Dec 2026 · slot 01:01 → running IST · 32 min**
 
 
 ## Clean count
@@ -10,26 +10,27 @@
 | **Documents clean in Google** | **21** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **3** documents - one class fix finishes each outright |
-| 2 checks from clean | 2 documents |
-| 3 or more | 13 documents |
+| 2 checks from clean | 3 documents |
+| 3 or more | 12 documents |
 
 ## Progress
 
-| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9696** of 10543 (92.0%) on 242 documents |
+| Check-instances still failing | **847** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (59 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (320 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 2 row(s) that are not this tree's document vs 242 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (59 h ago) vs the oldest verdict in the store is a day or more old |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **242** re-measured on this engine - **2** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -43,10 +44,12 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+See "This run" below: the row was measured, not moved, and the reason is named with four renders.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -141,7 +144,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-20 22:36** |
+| Measured | **2026-12-21 01:28** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -156,12 +159,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 27 min |
+| Slot window | 01:01 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
+| Tool beats | 37 |
 | Longest silence | **5.6 min** — from 01:05:33, after `corpus-slice: 40 of 180 converted` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **17 min of 26 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 26 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -174,9 +177,10 @@
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | other - not attributed to a tool | **2 min** | `##` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `attempt 4 on row 1: autoPage conjunct removed, 18 docs moved, 4 better 2 worse - narrowing the clamp`
+- `heartbeat from a run that does not hold fixer: gverify: measuring 1 remaining doc (table-across-page-break-rep`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -186,6 +190,56 @@ The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 | `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+
+## This run (the relay that claimed at 01:25 IST)
+
+**Stage B.** `gverify.py --report` printed `243 verified | 21 pass every check offered | 222 fail at
+least one | 0 refused (page count)`; `gverify.py --matrix` printed `LibreOffice : 70 of 244` against
+`Google Docs : 21 of 244`, one engine (`52aee07e3fb0f26f`), 243 of 244 pairs current by their bytes.
+Google is primary and is quoted first. `pending.py` printed PENDING (185) and `classpick.py` printed
+`PENDING FIRST: 44 item(s) you can close`, so no new class was taken.
+
+The slot was taken by force: origin's `ROUND.json` read `fixer_last_beat` **55.9 min** old against a
+45-minute window. **That release was wrong in a way the next run must know about** - the run that held
+it was still working and pushed at 19:55-19:59 UTC, after my release, with its own row-1 attempt 4.
+Its beats were not reaching origin while it worked. When I found that, I stopped touching shared state
+files, cherry-picked my work onto its head and left the slot record alone rather than yank a live claim
+twice.
+
+### Row 1 measured on the Google leg for the first time
+
+`regression:80_gstin_pan_cin_ifsc_table` - attempts 1-3 all worked the LibreOffice pixel metric
+(`MAX_FILL_TW`). Nobody had asked Google what its seven failing checks are. Four controlled renders of
+this document's own bytes through Drive (`gmeasure.py --drive`; source word multiset vs the exported
+PDF):
+
+| build | pages | words | missing |
+|---|---:|---:|---:|
+| source | 1 | 168 | - |
+| **HEAD, the tree's own bytes** | 1 | 155 | **13** |
+| anchors moved into the previous paragraph | 1 | 155 | 13 |
+| one box moved to y=300, mid-page | 1 | 155 | 13 |
+| `wrapNone`->`wrapSquare`, `behindDoc` 1->0 | 1 | 155 | 13 |
+| **the same three texts as body paragraphs** | 1 | **168** | **0** |
+
+Google drops three floating text boxes - `Commercial Taxes - Batch 4471 - ID integrity layout`,
+`Page 1`, and one `Status: VERIFIED`. Not the final paragraph, not the position on the sheet, not
+`wrap`, not `behindDoc`: the identical strings as ordinary paragraphs all survive at the same page
+count. That is a construct Google does not honour, and it names the Google half of this row's failures
+for the first time.
+
+**No engine change was landed.** The fix that follows - emit a foot-band line as a paragraph instead of
+an absolutely-positioned text box, so `footPart` can place it in `word/footer1.xml` - touches every
+document carrying foot-band text boxes and must be built, converted and regressed on the full corpus.
+Landing it on the strength of one document is the trade the hard rule forbids. What landed is the
+finding and the release record (commit `425fdcdaa`).
+
+- patches in hand: **0** · rows closed: **0** · engine attempts: **0** (the row stands at 3 of 5: a
+  variant sweep on one document's bytes is a measurement, not an attempt, and is not recorded as one)
+- `regress.py --check`: **PASS** - nothing worse in either format, debt ratchet **170**, nothing joined
+  or deepened, google-safe clear.
+- Run window: claimed 01:25 IST, report 02:10 IST - **45 minutes**.
 
 ## Next run
 
@@ -197,117 +251,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
----
-
-# Fixer run — 21 Dec 2026, slot claimed 01:01 IST
-
-## Stage
-
-**STAGE B — PENDING ZERO.** Both refusal counts are 0, so Stage A is closed and the pending list is
-the work.
-
-| | Google (primary) | LibreOffice (secondary) |
-|---|---|---|
-| refused (page count) | **0 of 244** | **0 of 244** |
-| pass every check offered | **21 of 244** | **70 of 244** |
-
-`gverify.py --report`: `244 verified | 21 pass every check offered | 223 fail at least one | 0 refused`.
-`gverify.py --matrix`: `LibreOffice : 70 of 244`, `Google Docs : 21 of 244`.
-`pending.py`: **PENDING (185)**.
-
-Both numbers are quoted because either alone is a false picture: LibreOffice calls 70 clean where
-Google calls 21.
-
-## Patches in hand, and which landed
-
-| patch | built | measured | landed |
-|---|---|---|---|
-| remove `ctx.autoPage` from the single-line-cell Google-box arm (`DocxWriter.java:10417`) | yes, corpus reconverted 244/244 | 80_gstin's bytes unchanged and 5.41 both ways; 18 other documents moved | **no — dropped** |
-| narrow that arm to the exact shift (`newBefore` in `[0, roomTw]`) | yes | LibreOffice equal to HEAD on every document checked | **no — dropped** |
-| raise the attempt-reason cap from 200 to 4000 chars (`skip.py`, `attempt.py`) | n/a | the cap had cut three recorded attempts mid-sentence | **yes** |
-| retraction of this run's own RANKING finding + the `measure1.py` finding | n/a | see below | **yes** |
-
-The engine change is **not** landed. It moves 18 documents' bytes for no measured LibreOffice gain,
-and its Google leg is unmeasured — which is not landable. The tree is at HEAD and `regress.py --check`
-prints PASS on the full corpus, both legs. The patch is kept on a stash, not thrown away.
-
-## Rows closed, attempts
-
-One row attempted, none closed.
-
-* **`regression:80_gstin_pan_cin_ifsc_table` — attempt 4 of 5.** The lever the 20 Dec diagnosis
-  proposed (delete `ctx.autoPage &&`) was built and measured. `word/document.xml` for this document
-  is `14f2a3b99c28c8cb` at HEAD **and after the change**, and it scores **5.41 both ways** — the arm
-  does not fire on this document at all, so that conjunct is not the row's defect and the 20 Dec
-  proposal is refuted for this row.
-
-## The error this run made, and the measurement that caught it
-
-I first reported that `RANKING.csv` was stale for 4 of 8 documents checked (322 at 7.04 vs 0.00,
-600 at 38.53 vs 8.22). **That was wrong and is retracted.** Scoring the pipeline's own cached
-`.docx` with `p2w.measure_doc` gives **7.04, 38.53 and 5.41 — exactly `RANKING.csv`**. The table is
-correct; `pending.py` is not handing out clean documents.
-
-What the disproof found instead: **`measure1.py` emits a different document than the pipeline
-converts.** For `322_mutual_fund_factsheet` on one engine there are three different
-`word/document.xml` hashes — the pipeline's and the committed manifest's `9cff75fa`, and
-`measure1.py`'s `b8552d3b` and `65580dff`. That difference is worth the entire 7.04. `measure1.py` is
-the tool the pipeline bisects the engine with, so every bisect conclusion drawn with it on a
-conversion-sensitive document is suspect — including part of the 20 Dec diagnosis this run started
-from. Why the two paths differ is **not** established here; the three candidate causes and the
-one-command test that separates them are named in the finding. Both env flag variables are unset, so
-flags are not it.
-
-The wrong finding is committed with a retraction banner rather than deleted, so the next run can see
-that the reasoning was tried and failed.
-
-## What remains
-
-* **185 pending rows**, unstarted beyond row 1.
-* **The `measure1.py` defect**, which is the real blocker found this run: until a bisect tool
-  reproduces the pipeline's document, an attempt's before/after cannot be trusted on any document
-  whose conversion is sensitive.
-* Row 1 still open at 4 of 5 attempts, and its real lever is still unidentified. What is now ruled
-  out by measurement: the `MAX_FILL_TW` fill (attempts 1 and 3) and the `ctx.autoPage` conjunct
-  (attempt 4).
-
-## Duration
-
-Claimed 01:01 IST, released 02:41 IST — **1 h 40 m** by the clock.
-
-`report.py` prints **27 min** for this slot, and that number is wrong for the reason
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` already records: `round.py`
-restamps the start when it inherits a dead record, so the window is measured from the last beacon
-rather than from the claim. Both numbers are given rather than the tool's alone.
-
-## Timing
-
-| | |
-|:--|:--|
-| Slot window | 01:01 → running · 27 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
-| Longest silence | **5.6 min** — from 01:05:33, after `corpus-slice: 40 of 180 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **17 min of 26 = 67%** - every minute outside a tool call; a run that is working calls tools |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| build - compiling the engine | **13 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
-| other - not attributed to a tool | **2 min** | `##` |
-
-## Honest summary
-
-No document became clean and no refusal moved — both were already 0. This run's product is a
-refutation with bytes behind it, one recorder defect fixed, and a retraction of its own false claim.
-The most useful thing it hands over is that `measure1.py` does not convert what the pipeline
-converts, which is why several recent before/after numbers in this repo may describe a document the
-engine never emitted.
