@@ -1,25 +1,29 @@
-**gverify — Google measurement complete, stage has moved to fix**
+**not my stage - fix**
 
-244 of 244 documents now carry a Google result (244 scored, 0 refused). This run added the last one, `very-long-single-column-table`, which scores Google 45/47 and LibreOffice 45/47, failing `18_displacement` and `44_header_footer` on both.
+The Google measurement is complete, so this slot has nothing to measure. `stage.py` reports stage `fix`, `244` documents in the corpus, `244` measured through Google (`244` scored, `0` refused), `223` still failing a check, and next: *fix one class at a time*.
 
-Both halves are on the engine in the tree, a252139c6eb989ca: Google 244 of 244 pairs, LibreOffice 244 of 244 pairs. The LibreOffice backlog is empty (0 of 0 stale). Committed and pushed as 86cc66b9f.
+The documents outstanding at the start of this run were not missing measurements - they were missing the built `.docx` their stored records are stamped against. `gverify.py --plan` built them; the records then matched the bytes this tree emits, and the Google side closed to `244 of 244`.
 
-| | documents |
-|---|---:|
-| measured through Google | 244 |
-| pass every check offered (Google) | 13 |
-| fail at least one (Google) | 231 |
-| pass every check offered (LibreOffice) | 62 |
-| refused on page count | 0 |
+Where the two renderers stand, both halves measured on the bytes this tree builds:
 
-Top five failing checks, Google side:
+| | pass every check | documents |
+|---|---:|---:|
+| LibreOffice | 70 | 244 |
+| Google Docs | 21 | 244 |
 
-| check | docs |
-|---|---:|
-| `18\_displacement` | 217 |
-| `59\_shape\_anchor` | 77 |
-| `04\_chars\_missing` | 61 |
-| `23\_line\_pitch` | 60 |
-| `60\_text\_column\_right\_edge` | 56 |
+The checks where Google is stricter, from `gverify.py --matrix`:
 
-Stage is now **fix**, not mine — `not my stage - fix`. Nothing further measured this slot.
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 147 | 217 |
+| `59_shape_anchor` | 50 | 77 |
+| `04_chars_missing` | 9 | 61 |
+| `23_line_pitch` | 17 | 60 |
+| `60_text_column_right_edge` | 36 | 56 |
+| `17_matched_runs` | 18 | 53 |
+| `47_margins` | 40 | 46 |
+| `45_char_accuracy` | 2 | 45 |
+| `13_text_colours` | 1 | 33 |
+| `43_within_10pt_x` | 25 | 32 |
+
+No engine code touched, nothing measured this slot, and no new result to commit - the store already carries `244` records for the tree's engine.
