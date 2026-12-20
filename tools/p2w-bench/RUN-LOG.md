@@ -1,4 +1,3 @@
-| 17 Dec 07:26 | fixer | attempt 00_page_count -> reverted (2/7 moved) |
 | 17 Dec 07:26 | fixer | attempt 00_page_count -> reverted (0/7 moved) |
 | 17 Dec 07:27 | fixer | attempt 00_page_count -> reverted (1/7 moved) |
 | 17 Dec 08:23 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +197,4 @@
 | 20 Dec 05:28 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 05:29 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
 | 20 Dec 05:35 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
+| 20 Dec 05:37 | fixer | slot FORCED released - row 1 worked to 4 of 5 attempts with three engine arms and three byte arms, all measured on both renderers, none landed; the remaining defect cannot be fixed by an engine rule safe for the corpus (mut |
