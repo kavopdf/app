@@ -42,3 +42,5 @@ Regressions are a defect, not a result:
 
 
 ## 20 Dec 19:09 IST - stood down: phase is fix. Nothing measured this run; the .txt table came back current, so there was nothing to refresh.
+
+## 20 Dec 22:12 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current (health.py stages.txt.current=True), so there was nothing to refresh.
