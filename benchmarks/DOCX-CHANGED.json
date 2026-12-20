@@ -1,46 +1,12 @@
 {
 "changed": [
-"306_clinical_protocol_synopsis",
-"311_fir_police_form",
-"322_mutual_fund_factsheet",
-"323_credit_card_statement",
-"324_loan_amortisation_schedule",
-"335_msds_safety_data_sheet",
-"364_event_ticket",
-"372_timesheet_grid",
-"383_api_docs_page",
-"393_spectrum_peak_table",
-"401_trifold_brochure",
-"404_sudoku_grid",
-"600_reviewed_invoice_with_annotations",
-"76_devanagari_table",
-"Prakashan_Print_Fidelity_Handbook",
-"legal-lineno-table-04",
-"script-gujarati-04",
-"very-long-single-column-table"
+"table-across-page-break-repeated-header"
 ],
 "unmeasured": [],
 "todo": [
-"306_clinical_protocol_synopsis",
-"311_fir_police_form",
-"322_mutual_fund_factsheet",
-"323_credit_card_statement",
-"324_loan_amortisation_schedule",
-"335_msds_safety_data_sheet",
-"364_event_ticket",
-"372_timesheet_grid",
-"383_api_docs_page",
-"393_spectrum_peak_table",
-"401_trifold_brochure",
-"404_sudoku_grid",
-"600_reviewed_invoice_with_annotations",
-"76_devanagari_table",
-"Prakashan_Print_Fidelity_Handbook",
-"legal-lineno-table-04",
-"script-gujarati-04",
-"very-long-single-column-table"
+"table-across-page-break-repeated-header"
 ],
 "of": 244,
-"at": "2026-12-20T19:41:48",
-"engine": "252ba4ee000ff6ee"
+"at": "2026-12-20T17:31:59",
+"engine": "52aee07e3fb0f26f"
 }

@@ -1,3 +1,22 @@
+# RETRACTED 21 DEC, SAME RUN - DO NOT USE THE NUMBERS BELOW
+
+**The claim in this file is false and was disproved by the run that wrote it.** `RANKING.csv`
+reproduces **exactly** from the pipeline's own cached `.docx`, scored with `p2w.measure_doc`:
+`322_mutual_fund_factsheet` 7.04, `600_reviewed_invoice_with_annotations` 38.53,
+`80_gstin_pan_cin_ifsc_table` 5.41 - all three identical to the table.
+
+The error was comparing the table against `measure1.py`, which emits a **different
+`word/document.xml`** than the pipeline converts (three distinct hashes for one document on one
+engine). The whole difference, including the 7.04, is that tool's document, not a stale table.
+
+The real defect this run found is in `measure1.py`. Read
+`FINDINGS/21DEC-MEASURE1-CONVERTS-A-DIFFERENT-DOCUMENT-THAN-THE-PIPELINE-fixer.md`.
+
+The file is kept, not deleted, because the next run must be able to see that this reasoning was
+tried and failed, and why. Everything below the line is the retracted text, unchanged.
+
+---
+
 # RANKING.csv does not reproduce on the engine in the tree, for four of eight documents checked
 
 **Date.** 2026-12-21
