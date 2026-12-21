@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "row1 patch A: measured - LO 28/47 (+1), Google 24/47 (equal), pages 9/9/9; stamping",
-  "fixer_doing_since": 1797850170.8811154,
+  "fixer_doing": "corpus-slice: 10 of 190 converted",
+  "fixer_doing_since": 1797850196.658571,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797850170.881116,
+  "fixer_last_beat": 1797850196.6585715,
   "fixer_started": 1797847478.441492,
   "history": [
     {
