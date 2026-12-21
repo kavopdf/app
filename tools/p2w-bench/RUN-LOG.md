@@ -1,4 +1,3 @@
-| 18 Dec 08:54 | fixer | slot claimed - fixer running |
 | 18 Dec 09:51 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 09:13 | fixer | slot FORCED released - no reason given |
 | 18 Dec 09:13 | fixer | slot claimed - fixer running |
@@ -198,3 +197,5 @@
 | 21 Dec 09:36 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
 | 21 Dec 10:00 | fixer | slot claimed - fixer running |
 | 21 Dec 10:36 | fixer | attempt 18_displacement -> reverted (0/47 moved) |
+| 21 Dec 11:23 | fixer | slot FORCED released - no reason given |
+| 21 Dec 11:23 | fixer | slot claimed - fixer running |
