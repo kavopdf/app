@@ -35303,3 +35303,4 @@
 {"t": 1797871737.5574927, "ist": "22:18:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797871750.1033392, "ist": "22:19:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797871770.1901143, "ist": "22:19:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797872622.8906877, "ist": "22:33:42", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measuring the last document: very-long-single-column-table"}

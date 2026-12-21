@@ -1916,3 +1916,39 @@ refusal.
 document whose baseline row describes bytes no build emits, which is what its sibling clause already
 does; or a re-render of this document on the engine that emits `20c50434` showing `n_out` at or below
 451, which would mean the rise was this build and not the stale row.
+
+## 2026-12-21 22:27 IST gverify - the last document is measured on two byte states and the gate can carry neither
+
+**Stage on arrival `measure-google`, 243 of 244; on departure the same.** The one document left,
+`very-long-single-column-table`, was measured twice through Drive on two different byte states, and
+neither can be written into `benchmarks/gverify/`.
+
+The 10 Dec committed stage copy (257157 bytes, `word/document.xml` `2dde22b3`) re-measured today:
+GOOGLE 45/47, fails `18_displacement` and `44_header_footer`, `n_out 500`, worst 630.40 pt - it
+reproduces the committed row exactly. Today's build in `out/` (257092 bytes, `1ac641e8`): GOOGLE 45/47,
+the same two checks, `n_out 510`, worst 632.30 pt. Writing the second one is refused:
+
+    docx: 1 document(s) lose Google fidelity without gaining a check: more runs outside the 4-run
+          displacement budget than the committed results had
+      very-long-single-column-table  runs out 500 -> 510, worst 630.40 -> 632.30 pt
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+`displacement_worse()` does not gate on `HEAD_STALE`, deliberately - its own docstring names this as a
+false refusal it errs toward. Both numbers are named, so nothing is hidden. The document fails
+`18_displacement` in both byte states, 45/47 either way, so the rise buys no check and costs none.
+
+**Second defect, for the fixer.** `docxml` in a store row is read from `/scratch/work/p2w/out/`, not
+from the file that was measured: collecting a render of the 10 Dec copy while `out/` held today's build
+wrote `docxml 1ac641e8` beside the numbers `500 / 630.40`, which belong to `2dde22b3`. A row can
+therefore name bytes it did not measure. Both rows were reverted to `HEAD` rather than committed in
+either state; no store row, no gate and no engine code was edited by hand.
+
+**Not in doubt.** `word/document.xml` in `out/` matches the committed `docxml` for 244 of 244 documents,
+so the corpus build is otherwise current and only this document's emitted bytes moved. Both byte states
+carry the same engine stamp `bd92cc904b0c3beb` - an output that changes while its stamp does not is the
+fixer's question.
+
+**The decision this leaves, and it is a decision.** Whether a row whose committed record was measured on
+different bytes of the same engine may be written as a regression. Until it is made, `stage.py` reads
+`measure-google`, 243 of 244, and every planning run re-measures this one document and hits the same
+refusal. Numbers and the full table: `FINDINGS/21DEC-THE-LAST-GOOGLE-ROW-MEASURES-510-AND-THE-GATE-CANNOT-CARRY-IT-agent.md`.
