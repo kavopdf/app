@@ -198,3 +198,5 @@
 | 21 Dec 23:02 | fixer | slot FORCED released - no reason given |
 | 21 Dec 23:10 | fixer | slot claimed - fixer running |
 | 21 Dec 23:37 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (1/? moved) |
+| 22 Dec 01:02 | fixer | slot claimed - fixer running |
+| 22 Dec 01:14 | fixer | attempt 18_displacement -> reverted (0/? moved) |

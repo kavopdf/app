@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:40` agent deployed: 18_displacement / Explore - where the residual displacement sits on three of the 47 after the rowgap arm, an
 - `13:40` agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c
 - `13:43` attempt 32 on 18_displacement -> reverted (0/47 moved)
 - `13:43` attempt 33 on 18_displacement -> lead (0/47 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:33` attempt 4 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
 - `23:02` agent deployed: pending-list leverage analysis / Explore - ranked the 177 pending rows by failing check and named the rows that fail only 1
 - `23:37` attempt 1 on regression:041122-Account_Opening_Form -> reverted
+- `01:14` attempt 37 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

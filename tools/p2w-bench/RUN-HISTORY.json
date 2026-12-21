@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1797139545.0341847,
-  "started": "10:55",
-  "ended_ts": 1797139776.1122901,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 3.9
- },
- {
   "agents": [
    "Band-gap branch brief",
    "Refusal inventory"
@@ -1106,5 +1090,19 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 39.1
+ },
+ {
+  "started_ts": 1797881071.360642,
+  "started": "00:54",
+  "window_for_claim": 1797881071.360642,
+  "ended_ts": 1797881517.0623178,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 7.4
  }
 ]

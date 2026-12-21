@@ -387,10 +387,6 @@
  "notes": [
   {
    "at": "22:44",
-   "text": "agent deployed: regression / B - history of the top five regression rows: what each attempt proved and what remai"
-  },
-  {
-   "at": "22:44",
    "text": "agent deployed: writer / B - which sites a face-dependent line box would touch - found -Dp2w.autoEm, which ma"
   },
   {
@@ -624,6 +620,10 @@
   {
    "at": "23:37",
    "text": "attempt 1 on regression:041122-Account_Opening_Form -> reverted"
+  },
+  {
+   "at": "01:14",
+   "text": "attempt 37 on 18_displacement -> reverted"
   }
  ],
  "plan": "",
