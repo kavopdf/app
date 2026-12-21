@@ -35131,3 +35131,9 @@
 {"t": 1797861643.6189716, "ist": "19:30:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797861643.6449099, "ist": "19:30:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797861653.4713306, "ist": "19:30:53", "ev": "beat", "d": "relay 19:10: slot recovered from a dead 18:18 claim, corpus rebuild + pending row work"}
+{"t": 1797862223.2577395, "ist": "19:40:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797863217.2839575, "ist": "19:56:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797863246.028548, "ist": "19:57:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797863246.0617101, "ist": "19:57:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797863250.4768069, "ist": "19:57:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797863258.1416667, "ist": "19:57:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
