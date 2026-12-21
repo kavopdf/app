@@ -4902,7 +4902,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:05_round_company_seal_curved_text": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -4916,19 +4916,33 @@
     "outcome": "reverted",
     "reason": "EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86) vs upright 35/42 - the ring text is STILL absent from Google's export (20 matched runs, 0 shape anchors, 86 chars) and 35_rotation 57->0 is added. REFUTED: the angle is not what loses the text; Google does not export the text of a wps:txbx drawing at all, rotated or not. Reverted, engine back at HEAD.",
     "total": 42
+   },
+   {
+    "at": "2026-12-21 21:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2: the ringW box-width lever. The code comment records 05 at 41/43 with length+0.6 em and 71/83 matched runs at length+1.5 em, so the width was the one parameter that had ever moved whether Google keeps the ring text. Emitted the same 69 boxes at length+1.5 em (ringW 0.6 -> 1.5) and measured through Drive: 36/42, IDENTICAL - 17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86, unchanged to the digit. REFUTED: the box width does not restore the text either; Google rasterises the box whatever its width. No document worse, nothing moved. Reverted, engine back at HEAD.",
+    "total": 42
    }
   ],
-  "last": "21 Dec 21:16",
+  "last": "21 Dec 21:21",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 42,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86) vs upright 35/42 - the ring text is STILL absent from Google's export (20 matched runs, 0 shape anchors, 86 chars) and 35_rotation 57->0 is added. REFUTED: the angle is not what loses the text; Google does not export the text of a wps:txbx drawing at all, rotated or not. Reverted, engine back at HEAD.",
+  "reason": "ATTEMPT 2: the ringW box-width lever. The code comment records 05 at 41/43 with length+0.6 em and 71/83 matched runs at length+1.5 em, so the width was the one parameter that had ever moved whether Google keeps the ring text. Emitted the same 69 boxes at length+1.5 em (ringW 0.6 -> 1.5) and measured through Drive: 36/42, IDENTICAL - 17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86, unchanged to the digit. REFUTED: the box width does not restore the text either; Google rasterises the box whatever its width. No document worse, nothing moved. Reverted, engine back at HEAD.",
   "reasons": [
-   "EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86) vs upright 35/42 - the ring text is STILL absent from Google's export (20 matched runs, 0 shape anchors, 86 chars) and 35_rotation 57->0 is added. REFUTED: the angle is not what loses the text; Google does not export the text of a wps:txbx drawing at all, rotated or not. Reverted, engine back at HEAD."
+   "EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86) vs upright 35/42 - the ring text is STILL absent from Google's export (20 matched runs, 0 shape anchors, 86 chars) and 35_rotation 57->0 is added. REFUTED: the angle is not what loses the text; Google does not export the text of a wps:txbx drawing at all, rotated or not. Reverted, engine back at HEAD.",
+   "ATTEMPT 2: the ringW box-width lever. The code comment records 05 at 41/43 with length+0.6 em and 71/83 matched runs at length+1.5 em, so the width was the one parameter that had ever moved whether Google keeps the ring text. Emitted the same 69 boxes at length+1.5 em (ringW 0.6 -> 1.5) and measured through Drive: 36/42, IDENTICAL - 17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86, unchanged to the digit. REFUTED: the box width does not restore the text either; Google rasterises the box whatever its width. No document worse, nothing moved. Reverted, engine back at HEAD."
   ],
   "requeues": 0,
   "status": "OPEN"
