@@ -1205,10 +1205,11 @@
    "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv."
   ],
   "requeues": 0,
+  "reset_at": "2026-12-21T05:03Z",
   "skipped_at": "05 Dec 20:28",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T05:03Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
