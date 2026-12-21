@@ -186,7 +186,7 @@ and **the LibreOffice leg is neutral on every panel document at trim 0**.
 | | |
 |---|---|
 | Rows closed | **0** |
-| Attempts recorded | **1** — `18_displacement`, attempt 31, outcome **lead**, `--force` |
+| Attempts recorded | **3** — `18_displacement` attempts 31, 32, 33, all `--force`: the arm (**lead**), the trim (**reverted** on the LibreOffice leg), the hairline guard (**lead**) |
 | Documents moved | **0** on the pipeline's own score (the arm is dormant) |
 
 **The `--force` is a deviation and it is reported as one.** `attempt.py` refused the record with
@@ -195,7 +195,7 @@ right: its row 1 is `regression:Account_Opening_Form_Fillable_filled`, not a cla
 arm the 21 Dec finding named as "the next run's first move" instead of row 1, and it says so rather
 than recording an attempt against a row it did not close. `skip.py` parked the class at SKIPPED on the
 way past — which would have said the corpus's largest open class, 217 documents, was abandoned — so
-it was reset. The tally stays at 31; only the skip state was lifted.
+it was reset. The tally went 31 to 33 across the three approaches; only the skip state was lifted each time, so the class is still handed out.
 ## What remains
 
 1. **`22_invoice_four_columns_txtpos`'s hairline constant** — the guard skips it; measuring the ~26 tw
