@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797881509.9236875
   },
-  "fixer_doing": "reading the ruled-row 0.75pt mechanism; hunting the tblBorders emit site",
-  "fixer_doing_since": 1797882044.465763,
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797882577.6243508,
-  "fixer_started": 1797881509.9236875,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
