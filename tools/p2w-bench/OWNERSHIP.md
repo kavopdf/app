@@ -234,3 +234,45 @@ So before calling any drop a regression, prove the population:
 If more than one engine appears, the count is a mix and the only honest statement is "N measured on
 this engine, M not measured". A mixed number reported as a fall is the same disease as every other
 number in this file that did not describe the thing it was printed against.
+
+## 4f. A DISAGREEMENT IN YOUR OWN REPORT IS A DEFECT YOU FIX, NOT A LINE YOU PRINT
+
+The user, 21 Dec: "khud ke reports me jo disagreement hota hai usko hamesha verify karke fix kare".
+
+`report.py` already prints a disagreement row when two files say different things about the same
+number, and `round.py` prints its own self-check. **Printing it is not the instruction. The
+instruction is that the run which sees a disagreement resolves it in that run.**
+
+Order, and it is not optional:
+
+1. **Verify which side is right, from the file, not from the other number.** Open both sources the
+   row names. One of them is wrong and the report cannot tell you which.
+2. **Fix the wrong side.** If a store is stale, re-measure or restamp it. If a counter is wrong, fix
+   the counter. If a report line quotes a number nothing produced, delete the line rather than
+   adjusting it to look right.
+3. **Say what you fixed, in one line, with the before and after numbers.**
+4. **If you cannot fix it in this run, say exactly why and what would fix it** - not "disagreement
+   noted". A disagreement that survives two runs unchanged is a defect that has been promoted to
+   furniture.
+
+Measured 19-21 Dec: the report printed disagreements about engine mix and stale stores for three
+days running, and no run resolved any of them. That is the failure this rule exists to end.
+
+## 4g. TWO CLEAN COUNTS, ALWAYS BOTH, NEVER ONE
+
+The user, 21 Dec: "Google and LO render par kitne documents clean hai isko 2 type se bataye - ek
+kitne sabse latest engine par clean hai aur kitne sabhi engine ka milakar".
+
+Every report that states a clean count states **both**, labelled, and never one without the other:
+
+    on the engine in the tree    N of 244     <- the only number that can be acted on
+    across all engines           M of 244     <- the honest total, including rows not yet re-measured
+
+**Why both.** Measured 21 Dec: Google read "clean 8" on 26 scored rows with 218 stale, and LO read
+"clean 70" over a store carrying two engines. Neither number alone says whether the corpus is
+getting better: 8 of 26 is not 8 of 244, and 70 across two engines is not 70 on this one.
+
+**The second number is never a substitute for the first.** If the tree-engine count is small because
+most rows are stale, say the stale count in the same breath. A clean figure printed without its
+engine basis is the disease every other rule in this file is about - a number that does not describe
+the thing it is printed against.
