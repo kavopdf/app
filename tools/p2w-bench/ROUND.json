@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797783861.386199,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "agent": "Explore",
-        "id": "5K31VNPH1E8YQABYT4G67E1NHY",
-        "result": "completed",
-        "returned": "p2w-fix-plan.md (28 KB) - named the rowgap arm as the one live 18_displacement lead and the coincident-duplicate false positive in 04_chars_missing",
-        "what": "pending-list diagnosis: top rows, check sites, engine sites, prior attempts in FINDINGS"
-      },
-      {
-        "agent": "general-purpose",
-        "id": "4MFD8XG2QS8DCR7KZZ3CRG14CG",
-        "result": "completed",
-        "returned": "slot-release.patch (5.9 KB) - release() has eight return-1 refusals above the write at round.py:2072 and none of them writes a record",
-        "what": "root cause of the slot-release defect: why commit 8d1eb6ebc said 'state: slot released' with ROUND.json untouched"
-      }
-    ],
-    "agents_for_claim": 1797861641.0574086
+    "agents": [],
+    "agents_for_claim": 1797864152.9696755
   },
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797863579.9226909,
-  "fixer_started": 0,
+  "fixer_started": 1797864152.9696755,
   "history": [
     {
       "at": "2026-12-04 22:08",
