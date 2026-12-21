@@ -827,6 +827,11 @@ def refused_fails():
 # this build emits. A row in here is not a baseline - see the note where g_before is consumed.
 HEAD_STALE = {}
 
+# FILLED BY google_failed_committed() / google_failed_now(): {document: (runs out of tolerance,
+# worst displacement in pt)}. Two numbers no check count can carry - see displacement_worse().
+HEAD_DISP = {}
+NOW_DISP = {}
+
 
 def google_failed_committed():
     """{document: how many of the 42 checks GOOGLE fails}, from the committed gverify results.
@@ -869,6 +874,11 @@ def google_failed_committed():
             out[os.path.basename(rel)[:-5]] = refused_fails()
             continue
         out[os.path.basename(rel)[:-5]] = len(d.get("failed") or [])
+        # THE DISPLACEMENT, WHICH NO CHECK COUNT CAN SEE. See displacement_worse().
+        _dp = d.get("displacement") or {}
+        if isinstance(_dp, dict) and _dp.get("n_out") is not None:
+            HEAD_DISP[os.path.basename(rel)[:-5]] = (int(_dp.get("n_out") or 0),
+                                                     float(_dp.get("worst_dy") or 0.0))
         if not _verdict_on_this_build(os.path.basename(rel)[:-5], d):
             HEAD_STALE[os.path.basename(rel)[:-5]] = (d.get("engine") or "?",
                                                       (d.get("docxml") or "")[:8])
@@ -893,8 +903,61 @@ def google_failed_now():
             out[f[:-5]] = refused_fails()
             continue
         out[f[:-5]] = len(j.get("failed") or [])
+        _dp = j.get("displacement") or {}
+        if isinstance(_dp, dict) and _dp.get("n_out") is not None:
+            NOW_DISP[f[:-5]] = (int(_dp.get("n_out") or 0),
+                                float(_dp.get("worst_dy") or 0.0))
     return out
 
+
+
+def displacement_worse(g_before, g_after, accept=()):
+    """Documents whose Google displacement got worse and whose checks did not get better.
+
+    WHY A CHECK COUNT IS NOT ENOUGH TO JUDGE AN ARM. `18_displacement` is ONE check that passes
+    only when EVERY matched run is within the 4-run budget, so a document already failing it can
+    lose a great deal of fidelity and its check count does not move. Measured 21 Dec 2026: the
+    cell-growth arm (the invented per-row cell line-excess charge removed where the cell already
+    declares a full line box) was measured on six documents in Google and reported as "not one
+    check lost or gained" - 44/47 before and after, five times. The records' own displacement
+    field says otherwise: each of the five gains exactly one run outside the budget, and on
+    326_itr_computation three runs move from 25.62 pt to 38.07 pt (the signature block) while
+    `e-Filed under the Digital Signature of t` joins at 39.87 pt. The arm was 70 pt better on
+    `351_omr_answer_sheet` and worse on five documents, and a check-count comparison could not
+    see it in either direction.
+
+    THE RULE, AND WHY IT IS THIS SHAPE. A rise in `n_out` is refused unless the document's Google
+    failing-check count FELL in the same change - i.e. a measured fidelity cost is allowed when
+    it buys a check, which is the trade every coupled fix in this pipeline makes, and refused
+    when it buys nothing.
+
+    AND IT MUST NOT USE HEAD_STALE AS A GATE, WHICH IS THE OPPOSITE OF THE CHECK-COUNT CLAUSE.
+    HEAD_STALE holds the committed rows whose `word/document.xml` this build does not emit - and
+    that set is EXACTLY the documents the change altered, because altering them is what changed
+    their bytes. Gated on it, this guard can only ever approve the documents a change touches:
+    measured 21 Dec, the arm's 33 changed documents all fell into HEAD_STALE and the guard found
+    nothing while five of them were measurably worse. Displacement can only move when the bytes
+    move, so a document whose bytes this change altered is the one case a before/after comparison
+    is FOR. The cost is that a committed row measured on bytes no build ever emitted is compared
+    too, and a rise there would be a false refusal - visible, named with both numbers, and
+    investigable, which is the direction a gate must err in.
+
+    NOT A LOOSENING OF ANYTHING. Nothing that passed before fails now; this is a new refusal for
+    a movement that was invisible, which is the same shape as the Google check-count clause above
+    it and the debt ratchet beside it.
+    """
+    bad = []
+    for _d in sorted(NOW_DISP):
+        if _d not in HEAD_DISP or _d in accept:
+            continue
+        _b, _a = HEAD_DISP[_d], NOW_DISP[_d]
+        if _a[0] <= _b[0]:
+            continue
+        _cf, _ca = g_before.get(_d), g_after.get(_d)
+        if _cf is not None and _ca is not None and _ca < _cf:
+            continue   # bought a check: the trade every coupled fix makes
+        bad.append((_d, _b, _a))
+    return bad
 
 
 _DEBT_N = 0
@@ -1418,6 +1481,18 @@ def docx_regressions(gbase=None):
         for _d, _b, _a in _gbad[:10]:
             _lines.append('  %s  %d -> %d failing' % (_d, _b, _a))
         _lines.append('Google is the renderer the user opens. LibreOffice agreeing is not a defence.')
+        return _kept, chr(10).join(_lines)
+    # THE DISPLACEMENT MOVEMENT NO CHECK COUNT CAN SEE - see displacement_worse().
+    _dbad = displacement_worse(g_before, g_after, accept=_accept)
+    if _dbad:
+        _lines = ['%d document(s) lose Google fidelity without gaining a check: more runs outside'
+                  ' the 4-run displacement budget than the committed results had' % len(_dbad)]
+        for _d, _b, _a in _dbad[:10]:
+            _lines.append('  %s  runs out %d -> %d, worst %.2f -> %.2f pt'
+                          % (_d, _b[0], _a[0], _b[1], _a[1]))
+        _lines.append('18_displacement passes only when EVERY run is inside the budget, so a'
+                      ' document already failing it can lose a great deal and keep its count.')
+        _lines.append('A fidelity cost that buys a check is allowed; one that buys nothing is not.')
         return _kept, chr(10).join(_lines)
     worse = _kept
     return worse, ""

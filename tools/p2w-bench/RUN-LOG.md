@@ -1,5 +1,3 @@
-| 18 Dec 14:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 18 Dec 15:08 | fixer | slot FORCED released - no reason given |
 | 18 Dec 15:21 | fixer | slot claimed - fixer running |
 | 18 Dec 16:00 | fixer | attempt 00_page_count -> reverted |
 | 18 Dec 16:00 | fixer | attempt 00_page_count -> reverted |
@@ -198,3 +196,5 @@
 | 21 Dec 16:27 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved) |
 | 21 Dec 16:54 | fixer | slot FORCED released - relay 21 Dec: one patch landed (ec8a8f768) and two attempts spent on row 1; 180 pending rows remain, which no single run closes. Releasing to write the checked report and the two findings |
 | 21 Dec 17:02 | fixer | slot claimed - fixer running |
+| 21 Dec 18:18 | fixer | slot claimed - fixer running |
+| 21 Dec 18:36 | fixer | attempt regression:351_omr_answer_sheet -> reverted (0/6 moved) |

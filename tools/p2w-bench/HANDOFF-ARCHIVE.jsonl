@@ -1821,3 +1821,4 @@
 {"_list": "agents", "_entry": {"id": "riskB-01", "class": "risk-bound", "angle": "B", "question": "render 18 documents in LibreOffice before and after the cellbox repair and count pages", "expected": "16:44", "deployed": "16:36", "status": "running", "finding": "", "deployed_at": "2026-12-20T16:36"}}
 {"_list": "notes", "_entry": {"at": "11:51", "text": "attempt 28 on 18_displacement -> reverted"}}
 {"_list": "agents", "_entry": {"id": "regrExplore-01", "class": "regression:table-across-page-break-repeated-header", "angle": "Explore", "question": "is 18_displacement mispairing repeated text across pages, or is the drift real", "expected": "18:30", "deployed": "18:34", "status": "running", "finding": "", "deployed_at": "2026-12-20T18:34"}}
+{"_list": "notes", "_entry": {"at": "12:58", "text": "agent deployed: general-purpose / A - 18_displacement: partition the 217 into clusters by the spacing construct each o"}}

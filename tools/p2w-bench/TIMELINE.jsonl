@@ -35058,3 +35058,7 @@
 {"t": 1797858390.3980699, "ist": "18:36:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797858394.8291469, "ist": "18:36:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797858399.2719839, "ist": "18:36:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797858409.642794, "ist": "18:36:49", "ev": "attempt", "d": "regression:351_omr_answer_sheet -> reverted"}
+{"t": 1797858409.6627684, "ist": "18:36:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797858409.6834085, "ist": "18:36:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797858414.0551803, "ist": "18:36:54", "ev": "beat", "d": "classrow.py: refreshing the class file"}
