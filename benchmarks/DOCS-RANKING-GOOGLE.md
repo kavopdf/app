@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     205
+    failing at least one     201
     not scored (page count)  0
-    on another engine        26   <- their verdict is not this engine's
+    on another engine        30   <- their verdict is not this engine's
     of which clean           8   <- no failing check on their own engine
         hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, hand-note-stamp-04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08
     engine                   a252139c6eb989ca
@@ -20,20 +20,18 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 44 |
-| 2 | 47 |
+| 2 | 46 |
 | 3 | 43 |
 | 4 | 17 |
 | 5 | 14 |
 | 6 | 8 |
 | 7 | 11 |
 | 8 | 3 |
-| 9 | 7 |
+| 9 | 6 |
 | 10 | 2 |
 | 11 | 4 |
 | 12 | 2 |
 | 19 | 1 |
-| 21 | 1 |
-| 23 | 1 |
 
 ## Every failing document, cheapest first
 
@@ -121,7 +119,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `74_balance_sheet_indented_subitems` | **2** | `18_displacement`, `23_line_pitch` |
 | `79_inr_indian_digit_grouping_table` | **2** | `18_displacement`, `59_shape_anchor` |
 | `balance-sheet-and-profit-loss` | **2** | `18_displacement`, `44_header_footer` |
-| `balance-sheet-two-columns-of-figures` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `boq-tender-bill-of-quantities` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `checkbox-acroform-08` | **2** | `18_displacement`, `51_field_values` |
 | `checkbox-ticked-06` | **2** | `18_displacement`, `59_shape_anchor` |
@@ -231,7 +228,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `65_two_col_full_width_figure_caption` | **9** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `academic-paper-ieee-2col-abstract` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
-| `gst-invoice-horizontal-rules-only` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `magazine-2col-pullquote-spanning` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `eq-inline-01` | **10** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `policy-2col-spanning-section-heading` | **10** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
@@ -242,8 +238,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `322_mutual_fund_factsheet` | **12** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-integral-04` | **12** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `Prakashan_Print_Fidelity_Handbook` | **19** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `25_invisible_text`, `26_text_overlap`, `32_stroke_lines`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `52_outline`, `53_embedded_faces`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `041122-Account_Opening_Form` | **21** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `65_table_span_down`, `66_table_cell_width` |
-| `Account_Opening_Form_Fillable_filled` | **23** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `51_field_values`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows`, `65_table_span_down`, `66_table_cell_width` |
 
 ## Clean
 
@@ -267,8 +261,12 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
+| `041122-Account_Opening_Form` | `bd92cc904b0c3beb` |
 | `305_vaccination_certificate` | `52aee07e3fb0f26f` |
 | `311_fir_police_form` | `52aee07e3fb0f26f` |
+| `Account_Opening_Form_Fillable_filled` | `bd92cc904b0c3beb` |
+| `balance-sheet-two-columns-of-figures` | `52aee07e3fb0f26f` |
+| `gst-invoice-horizontal-rules-only` | `52aee07e3fb0f26f` |
 | `hand-note-mixed-03` | `52aee07e3fb0f26f` |
 | `hand-note-plain-02` | `52aee07e3fb0f26f` |
 | `hand-note-ruled-01` | `52aee07e3fb0f26f` |
