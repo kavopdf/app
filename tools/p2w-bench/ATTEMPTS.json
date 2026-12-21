@@ -5400,15 +5400,44 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:balance-sheet-two-columns-of-figures": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-21 08:41",
     "outcome": "reverted",
     "reason": "attempt 1: the same pre-table-spacer arm as row 2 (release arm-spacerline21, w:line -> 1 twip on the 313 pre-table spacers in 138 of 244 docx), measured on this document in Google through Drive. This document's bytes changed and its checks did not: 40/42 before, 40/42 after, still 18_displacement and 60_text_column_right_edge, med_dy unchanged. So the spacer above its table is not what displaces it - the residual is the two-column figure alignment (60_text_column_right_edge), which is a different construct. Reverted under 4d with the rest of the arm."
+   },
+   {
+    "at": "2026-12-21 12:20",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-21 12:20",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
+    "total": 42
    }
   ],
-  "last_attempt": "2026-12-21T03:11Z",
+  "last": null,
+  "last_attempt": "2026-12-21T06:50Z",
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
+  "reasons": [
+   "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands"
+  ],
   "state": "open"
  },
  "regression:eq-display-02": {
