@@ -35841,3 +35841,8 @@
 {"t": 1797895023.091469, "ist": "04:47:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797895027.4919105, "ist": "04:47:07", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797895034.4665556, "ist": "04:47:14", "ev": "beat", "d": "relay: row 1 closed by measurement, taking row 2"}
+{"t": 1797895041.747506, "ist": "04:47:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895143.9801855, "ist": "04:49:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797895144.0300965, "ist": "04:49:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895148.436993, "ist": "04:49:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895152.8913877, "ist": "04:49:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
