@@ -34684,3 +34684,18 @@
 {"t": 1797840953.3173926, "ist": "13:45:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797840982.9986925, "ist": "13:46:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797840993.4745095, "ist": "13:46:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797841850.556822, "ist": "14:00:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797841869.5966098, "ist": "14:01:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797841882.6275895, "ist": "14:01:22", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797841882.6594427, "ist": "14:01:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797841882.680863, "ist": "14:01:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841891.0196626, "ist": "14:01:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841895.5271513, "ist": "14:01:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841899.922158, "ist": "14:01:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841904.6706057, "ist": "14:01:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841909.1403003, "ist": "14:01:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841914.8920014, "ist": "14:01:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841970.145302, "ist": "14:02:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841975.772498, "ist": "14:02:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797841981.8445332, "ist": "14:03:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797842530.2021372, "ist": "14:12:10", "ev": "beat", "d": "engine fix built: text-matrix scale now counted in font size; converting corpus"}
