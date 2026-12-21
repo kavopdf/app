@@ -35310,3 +35310,7 @@
 {"t": 1797873314.462905, "ist": "22:45:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797873325.1291342, "ist": "22:45:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797873345.5989013, "ist": "22:45:45", "ev": "beat", "d": "report: writing the full report from report.py"}
+{"t": 1797873372.2490923, "ist": "22:46:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797873382.9098816, "ist": "22:46:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797873385.3785193, "ist": "22:46:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797873396.003052, "ist": "22:46:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
