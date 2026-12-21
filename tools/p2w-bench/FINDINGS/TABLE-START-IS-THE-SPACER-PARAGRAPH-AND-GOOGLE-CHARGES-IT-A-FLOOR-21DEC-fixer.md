@@ -221,3 +221,34 @@ push the last line off the sheet. `mobile-bill` and `electricity-bill` gain a ch
 transform and `316_contract_with_schedules` loses one, and those three are exactly the documents the
 27 Nov `SPACER_SPEND_FRAC = 0.70` measurement was fitted to — so the two arms are not independent and
 must be measured together, not one after the other.
+
+## 11. The discriminator, measured by a second angle: the tree's own displacement
+
+A second agent took the 6 documents the transform cleans and the 16 it breaks, swept every
+`.docx`/PDF property, and found that **none of them separates the groups**. The property that does is
+the untransformed render's own displacement:
+
+| group | median per-run `dy` of the tree render (LibreOffice, `dy.py`) |
+|---|---|
+| 6 better | **2.08 – 7.20 pt** |
+| 16 broken | **0.03 – 1.22 pt** |
+
+**6 of 6 better are ≥ 2.08 pt out; 0 of 16 broken are more than 1.22 pt out.** In the instrument's
+own words, `59_shape_anchor` fails in the tree render for all 6 better and passes for all 16 broken.
+
+**The rule: the transform is safe only where the tree already displaces the page — only where the
+untransformed .docx scores `59_shape_anchor` FAIL (equivalently |median dy| ≥ 2 pt). On a document the
+tree already places within 1.2 pt, moving the gap into row 0 always breaks `18_displacement`.**
+
+Two refutations came with it, both worth a build each:
+
+* **`--only-unruled` is not enough**: it prevents 14 of the 16 breakages and keeps only 2 of the 6
+  gains.
+* **"measure the right delta per document" is dead**: at the height-neutral delta (`gap + headroom`,
+  net 0) the four named breakages are *unchanged* (23/318/335/372 all 45/47), so the loss is not the
+  flow shift — and the gains vanish.
+
+It is necessary, not sufficient: 6 of the 39 worse documents satisfy the predicate and get worse
+anyway, and 45 of the 86 unchanged satisfy it and are untouched. Full numbers:
+`FINDINGS/TABLEGAP-SAFETY-DISCRIMINATOR-21DEC-agent.md`, `21DEC-TABLEGAP-SAFETY-22-MEASURED.csv`.
+The Google leg of the 6 gains is still unmeasured — a sub-agent has no upload tool.
