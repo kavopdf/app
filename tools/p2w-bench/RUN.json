@@ -1,17 +1,13 @@
 {
- "_attempts_note": "21 Dec 07:35: one attempt was recorded twice in this run (skip.py --attempt and attempt.py both write one), which made this field read 3 for one attempt measured in two builds. Set to 1: the attempt count, not the build count.",
- "agents": [
-  "regr-01",
-  "regr-02"
- ],
- "attempts": 2,
- "class": "18_displacement",
- "docs_improved": 0,
- "ended": "07:40",
- "ended_ts": 1797819010.8541267,
+ "started_ts": 1797820029.038479,
+ "started": "07:57",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "07:02",
- "started_ts": 1797816749.349579
+ "needs_human": 0
 }
