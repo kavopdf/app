@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "regrB-01",
-   "class": "regression:14_stamp_chars_positioned_td",
-   "angle": "B",
-   "question": "independently recompute the per-band pixel breakdown of the row-1 document and try to refute it",
-   "expected": "04:33",
-   "deployed": "04:35",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T04:35"
-  },
-  {
-   "id": "regr-01",
-   "class": "regrA-02: Google Drive probe of a wide single-cell floating table (w:tblpPr) - LibreOffice leg measured on 18 probe files: any width >= the label's natural width stops the wrap (0.5x wraps to 3 lines, 0.9x to 2), 1.5x keeps the float, 3x kills the float and renders inline 48pt off; Google leg NOT measured (Drive upload refused: the s3key must be minted in the sub-agent's own session)",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "07:34",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T07:34"
-  },
-  {
    "id": "regr-02",
    "class": "regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt",
    "angle": "",
@@ -268,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-22T04:13"
+  },
+  {
+   "id": "regrbisect which commit moved the score, read-only-01",
+   "class": "regression:041122-Account_Opening_Form",
+   "angle": "bisect which commit moved the score, read-only",
+   "question": "git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c44c with the diff and the mechanism",
+   "expected": "23:05",
+   "deployed": "04:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T04:52"
+  },
+  {
+   "id": "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01",
+   "class": "regression:22_invoice_four_columns_txtpos",
+   "angle": "audit DEBT-JUSTIFIED.json for expired grounds, read-only",
+   "question": "found 151 entries are free text with no ground field; 50 lean on a Google page-count refusal and 0 of 244 are refused",
+   "expected": "23:44",
+   "deployed": "04:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T04:52"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -381,17 +381,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 178 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 177 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
  "next_class": "payslip-label-left-amount-right",
  "notes": [
-  {
-   "at": "04:35",
-   "text": "agent landed: regression:14_stamp_chars_positioned_td / A -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md"
-  },
-  {
-   "at": "04:35",
-   "text": "agent landed: regression:14_stamp_chars_positioned_td / B -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md"
-  },
   {
    "at": "07:32",
    "text": "attempt 5 on regression:14_stamp_chars_positioned_td -> reverted (13/21 moved)"
@@ -623,6 +615,14 @@
   {
    "at": "04:49",
    "text": "attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)"
+  },
+  {
+   "at": "04:52",
+   "text": "agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4"
+  },
+  {
+   "at": "04:52",
+   "text": "agent deployed: regression:22_invoice_four_columns_txtpos / audit DEBT-JUSTIFIED.json for expired grounds, read-only - found 151 entries are free text with no ground field; 50 lean on a Google page-c"
   }
  ],
  "plan": "",
