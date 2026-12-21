@@ -38,3 +38,5 @@ This run found the pipeline already in the fix phase, so it classified nothing n
 
 The top class is `18\_displacement` at 217 documents. Take one class at a time and let the gate decide.
 
+
+## 21 Dec 16:57 IST - stood down: phase is fix. Nothing classified this run; the Google capability table was stale and has been regenerated before standing down.
