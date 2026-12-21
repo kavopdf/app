@@ -46,7 +46,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:37 | **reverted** | None/None | --outcome |
+| 02:37 | **refuted** | None/None | ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 157 |
 
 ## Why nothing moved, in this run's own words
 
@@ -83,73 +83,6 @@
 > (the size fix on 230 of 244, until the `|tmScale-1| > 1e-4` gate brings it to 4), and neither improved
 > Google. So the run's product is the two findings, the working Google measurement path, and a corrected
 > charter line — not a patch.
-
-### The run before this one said
-
->
->
->
->
->
->
->
->
-> The row was `regression:041122-Account_Opening_Form` and the defect is one construct, found and
-> proved: `PdfToWord.buildTables` joins the page's border stroke to the form's row rules because the
-> grouping test is `overlap >= shorter * 0.6` and the border is only 22.7 pt wider on each side than
-> the table. The engine's model for page 7 was one table covering the whole page — `rows=24 cols=3
-> L=0.00 R=595.53 T=0.00 B=842.02 colX=[22.80 40.94 572.72 595.53]` — with the third column being the
-> page's right margin (456 twips, empty in all 24 rows) and rows 0 and 23 being the page's own
-> margins. The source has 2 columns and 19 row bands.
->
-> The patch that removes it works: filtering full-page-width horizontals and page-edge verticals gave
-> `rows=22 cols=2 colX=[22.80 40.94 572.72]` on the same page, and `grid [363, 10636] rows 22` in the
-> emitted .docx. It moved `word/document.xml` on 50 of 244 documents.
->
-> It is not in the tree because `regress.py --check` refused it twice over. First, 49 documents carry
-> no verdict on the bytes it emits, and a `score-slice.py` pass is 43 minutes this run did not have.
-> Second, and this is the one that decided it, `google-safe` caught a construct spreading:
-> `62_two_col_newsletter_pull_quote` went `w:drawing 6 -> 19`, `wp:anchor 6 -> 19`, and
-> `bank-statement-5-pages` went `w:before-any 674 -> 714`. Freeing a page's lines from a false table
-> and then letting them be placed as anchored drawings is content becoming a text box, and Google does
-> not export text box text at all. Google is primary, so a change that trades a phantom column for
-> lost text in Google is not a fix, whatever the LibreOffice leg says.
->
-> So nothing became clean because the one construct that is provably wrong on this row cannot be
-> removed without moving 50 documents, and the gate will not accept 50 documents without a verdict.
-> The narrowing to try next is in the finding: apply the frame rule only when a page frame exists in
-> both dimensions, and measure `62_two_col_newsletter_pull_quote` and `bank-statement-5-pages` before
-> the corpus pass rather than after it.
->
->
->
->
-> Both refusal counts read zero on both renderers before this slot opened, so the stage was B and the
-> work was `pending.py`'s list. The list's own first thing pointed at `18_displacement`: 157 documents
-> fail it, 47 fail nothing else, and clearing it alone is 21 -> 68 clean. The two arms already in the
-> tree for that class move a table (`rowgap.py`, closed at corpus scale) or a row height (`w:trHeight`,
-> refuted), so this run looked for a construct that moves neither.
->
-> It found one, and proved it in Google: the emitter writes each text line as an exact line box whose
-> height is a residual, LibreOffice honours it to the twip, and **Google charges the box a floor of
-> 1.15 x the font size**. One live Google render per arm on `415_inline_images`: `18_displacement`
-> +11.68/+23.69 pt -> -0.32/-0.31 pt, `verify_google.py --docx` 41/42 FAIL -> 42/42 PASS.
->
-> It could not be landed. On the whole corpus, both forms of the arm move 76-78 of the 134 documents
-> they change, by up to 98 points: `371_experience_certificate` 0.00 -> 79.90, `413_tagged_pdf_actualtext`
-> 0.38 -> 98.63, `script-devanagari-heavy-08` 1.69 -> 93.04. The transform's premise - that the baseline
-> sits at the box's bottom edge, so growing the box and shrinking the gap is neutral - holds in Google
-> and does not hold in LibreOffice. Tier 2 (the top-margin debt) is the whole certificate damage; tier 1
-> alone is worse on the scripts and the tagged-PDF forms.
->
-> So nothing became clean because the construct that carries the mechanism was measured and refuted on
-> the renderer that was already correct. The mechanism is kept, dormant, with both renderers' numbers in
-> the finding; the next move it names is `w:position`, the only paragraph property that moves a run
-> inside an unchanged box.
->
-> Accounts share 10% of their significant words - a different account (the cut is 50%).
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
