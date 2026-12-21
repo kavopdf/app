@@ -3924,3 +3924,21 @@ never the same attempt again, and never the slot handed back with one record in 
 **Resources are not free and the user said so: "resources waste na ho".** A killed claim, a
 single-attempt slot and a repeated record are the three ways this pipeline burns a day and reports it
 as activity.
+
+## 4i. THERE IS A LOOKUP. ASK IT, DO NOT READ THE DIRECTORY.
+
+210 python files, 7 briefs, 767 findings. The information exists and nobody finds it, so a run
+re-invents a tool that already exists or never runs one it needs. An index document would not fix
+that: a run that reads the index spends its context on the index and has nothing left for the work.
+
+So the index is a LOOKUP, not a document:
+
+    python3 tools/p2w-bench/toolfind.py "page count"     # one question, at most five lines back
+    python3 tools/p2w-bench/toolfind.py --check          # is the index complete and honest?
+
+**Never load it whole.** `--all` exists for a human at a terminal, not for a run: it prints every
+entry and would eat the slot. Ask a question, get one line, go and do the work.
+
+The index is built from the files every time, so it cannot claim something the repo does not say.
+Measured 21 Dec: 212 tools and 75 briefs indexed, 0 unreadable, and a nonsense query answers with
+"nothing matches" rather than the whole library - which is what it did before the scoring was fixed.
