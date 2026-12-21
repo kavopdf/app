@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797838539.4793553
   },
-  "fixer_doing": "rowgap arm committed and pushed; measuring its blast radius to try to disprove it",
-  "fixer_doing_since": 1797839698.7151859,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797840813.6527834,
-  "fixer_started": 1797838539.4793553,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
