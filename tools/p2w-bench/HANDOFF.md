@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regrB-01 | regression:14_stamp_chars_positioned_td | B | independently recompute the per-band pixel breakdown of the row-1 docu | 04:35 | 04:33 | running |  |
-| regr-01 | regrA-02: Google Drive probe of a wide single-cell floating table (w:tblpPr) - LibreOffice leg measured on 18 probe files: any width >= the label's natural width stops the wrap (0.5x wraps to 3 lines, 0.9x to 2), 1.5x keeps the float, 3x kills the float and renders inline 48pt off; Google leg NOT measured (Drive upload refused: the s3key must be minted in the sub-agent's own session) |  |  | 07:34 |  | running |  |
 | regr-02 | regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt |  |  | 07:38 |  | running |  |
 | debtA-01 | debt | A | read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25 | 08:31 | 09:02 | running |  |
 | 18_dB-01 | 18_dis | B | asked for the construct gate the reverted spacer arm needs: is there a | 08:40 | 10:30 | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | regrA-01 | regression:041122-Account_Opening_Form | A | diagnose the +83 line wrap and the 1 pt body, and propose a patch | 03:38 | 03:36 | running |  |
 | regrA-03 | regr | A | what each regression row already tried, and whether the 15 Nov baselin | 04:13 | 04:05 | landed | FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md |
 | 18diB-01 | 18di | B | is the 18_displacement population instrument-artefact or real damage,  | 04:13 | 04:08 | running |  |
+| regrbisect which commit moved the score, read-only-01 | regression:041122-Account_Opening_Form | bisect which commit moved the score, read-only | git archaeology over 105 RANKING revisions and 149 engine commits; nam | 04:52 | 23:05 | running |  |
+| regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01 | regression:22_invoice_four_columns_txtpos | audit DEBT-JUSTIFIED.json for expired grounds, read-only | found 151 entries are free text with no ground field; 50 lean on a Goo | 04:52 | 23:44 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:57` attempt 34 on 18_displacement -> reverted (8/61 moved)
-- `20:02` attempt 35 on 18_displacement -> reverted (0/5 moved)
-- `20:02` attempt 36 on 18_displacement -> reverted (0/61 moved)
 - `21:06` agent deployed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 - the source row pitch for the 47 one-check documents, measured
 - `21:06` agent deployed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 - every reader that takes a document name from a JSON field
 - `21:06` agent landed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 -> FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:13` agent landed: regr / A -> FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md
 - `04:47` attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)
 - `04:49` attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
+- `04:52` agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4
+- `04:52` agent deployed: regression:22_invoice_four_columns_txtpos / audit DEBT-JUSTIFIED.json for expired grounds, read-only - found 151 entries are free text with no ground field; 50 lean on a Google page-c
+- `04:53` attempt 3 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 

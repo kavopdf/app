@@ -5311,15 +5311,39 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:22_invoice_four_columns_txtpos": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-21 08:41",
     "outcome": "reverted",
     "reason": "attempt 1: the same pre-table-spacer arm as row 2, measured on this document in Google through Drive. This one MOVED and did not clear: med_dy 15.40 -> 13.50, worst 42.5 -> 35.9, checks 41/42 -> 41/42 (18_displacement still out). It has three pre-table spacers (before/line 92/41, 0/1, 150/65) and removing the line share takes 5.2 pt out of the top of the table, which is the direction the rigid offset needed - but the offset is 14.83 pt at the first data row, so the remaining 9.6 pt is somewhere else. That residual is the next measurement on this row."
+   },
+   {
+    "at": "2026-12-22 04:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word-by-word alignment of source vs render shows the drift begins at the table header (dy 4.39 at srcY 162), jumps to 12.33 at the first item row, grows ~0.65 pt/row to 26.9 at the tax rows, then RESETS to -2.29 at the page footer - so it is inside the table, not above or below it. LibreOffice lays the same docx at median 1.44 / max 3.36, so this is a Google-specific row-height excess. PROBE: shaving 45 tw (2.25 pt) off the w:before of every in-cell paragraph moved med_dy 15.4 -> 8.3 and n_out 63 -> 63; shaving every spacing element including non-cell ones overshot to med_dy -7.2. So the in-cell before-gap is 1:1 in Google and carries about 7.1 pt of the 15.4 pt, and the remaining ~8 pt is the row height itself (w:trHeight 380 tw atLeast against before 190 + line 190 exact). Not landed: the before-gap lever alone cannot clear the check, and the row-height half needs its own arm. Reverted; tree is at HEAD. Next lead: the header row is ~8 pt too tall on its own - it is the single largest step in the drift.",
+    "total": 1
    }
   ],
+  "last": "22 Dec 04:49",
   "last_attempt": "2026-12-21T03:11Z",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word-by-word alignment of source vs render shows the drift begins at the table header (dy 4.39 at srcY 162), jumps to 12.33 at the first item row, grows ~0.65 pt/row to 26.9 at the tax rows, then RESETS to -2.29 at the page footer - so it is inside the table, not above or below it. LibreOffice lays the same docx at median 1.44 / max 3.36, so this is a Google-specific row-height excess. PROBE: shaving 45 tw (2.25 pt) off the w:before of every in-cell paragraph moved med_dy 15.4 -> 8.3 and n_out 63 -> 63; shaving every spacing element including non-cell ones overshot to med_dy -7.2. So the in-cell before-gap is 1:1 in Google and carries about 7.1 pt of the 15.4 pt, and the remaining ~8 pt is the row height itself (w:trHeight 380 tw atLeast against before 190 + line 190 exact). Not landed: the before-gap lever alone cannot clear the check, and the row-height half needs its own arm. Reverted; tree is at HEAD. Next lead: the header row is ~8 pt too tall on its own - it is the single largest step in the drift.",
+  "reasons": [
+   "Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word-by-word alignment of source vs render shows the drift begins at the table header (dy 4.39 at srcY 162), jumps to 12.33 at the first item row, grows ~0.65 pt/row to 26.9 at the tax rows, then RESETS to -2.29 at the page footer - so it is inside the table, not above or below it. LibreOffice lays the same docx at median 1.44 / max 3.36, so this is a Google-specific row-height excess. PROBE: shaving 45 tw (2.25 pt) off the w:before of every in-cell paragraph moved med_dy 15.4 -> 8.3 and n_out 63 -> 63; shaving every spacing element including non-cell ones overshot to med_dy -7.2. So the in-cell before-gap is 1:1 in Google and carries about 7.1 pt of the 15.4 pt, and the remaining ~8 pt is the row height itself (w:trHeight 380 tw atLeast against before 190 + line 190 exact). Not landed: the before-gap lever alone cannot clear the check, and the row-height half needs its own arm. Reverted; tree is at HEAD. Next lead: the header row is ~8 pt too tall on its own - it is the single largest step in the drift."
+  ],
   "state": "open"
  },
  "regression:33_sans_nondefault_body": {

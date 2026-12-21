@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 04:26 → running IST · 25 min**
+**22 Dec 2026 · slot 04:26 → running IST · 27 min**
 
 
 ## Clean count
@@ -27,10 +27,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrbisect which, regraudit DEBT-J - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,6 +48,7 @@
 |--:|:--|--:|:--|
 | 04:46 | **reverted** | 0/1 | Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account |
 | 04:49 | **reverted** | 0/1 | Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word- |
+| 04:53 | **reverted** | 0/1 | Attempt 3 of 5. Per-row decomposition, then the two-part shave, both measured in Google. The drift is a 0.85 pt creep PER ROW plus a 7.95 pt step at the table top plus a 4.39 pt creep above the table. Source rows are exactly 19.00 pt apart and the render steps +0.85 pt on every one of the 12 item ro |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +56,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 
 ## The txt
@@ -70,18 +73,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrbisect which commit moved the score, read-only-01` | git archaeology over 105 RANKING revisions and 149 e | 04:52 | - | - |
+| `regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01` | found 151 entries are free text with no ground field | 04:52 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:26 → running · 25 min |
+| Slot window | 04:26 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
+| Tool beats | 45 |
 | Longest silence | **14.4 min** — from 04:32:01, after `heartbeat from a run that does not hold fixer: gverify: measuring fina` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **19 min of 23 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,8 +95,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| fix - diagnose and change the engine | **12 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| fix - diagnose and change the engine | **12 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **2 min** | `##` |

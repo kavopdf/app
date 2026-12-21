@@ -109,3 +109,51 @@ The Google loop costs one `upload` + one `GOOGLEDRIVE_CREATE_FILE` + one export 
 and it can be driven on a **post-processed docx with no Java build at all**. That makes dose-response
 on the primary renderer cheap, and it is how both arms above were measured. Use it before writing
 engine code.
+
+---
+
+# Addendum — attempt 3: the decomposition, and why the before-gap cannot reach it
+
+Measured on the HEAD render, one representative word per source line, source rows 19.00 pt apart:
+
+| source Y | dy | step |
+|---|---|---|
+| 162.31 `Description` (header line, **above** the table) | **4.39** | — |
+| 183.98 `A4` (first item row) | **12.33** | **+7.95** across a 21.67 pt gap |
+| 202.98 `Legal` | 13.18 | +0.85 |
+| 221.98 `Spiral` | 14.03 | +0.85 |
+| 240.98 `Ball` | 14.88 | +0.85 |
+| 278.98 `Box` | 15.48 | +0.85 |
+| 354.98 `Cartridge` | 18.87 | +0.85 |
+| 392.98 `Certificate` | 20.22 | +0.85 |
+
+So the 15.4 pt median is three separate things, not one:
+
+1. **+0.85 pt on every one of the 12 item rows.** The source lays them exactly 19.00 pt apart; the
+   render lays each one 0.85 pt taller.
+2. **+7.95 pt at the table top**, across a 21.67 pt gap between the header line and the first row.
+3. **+4.39 pt of creep above the table**, accumulated over the paragraphs from the letterhead down.
+
+**The tolerance is 3.3 pt.** `_tol(size) = min(max(0.35 * size, 1.5), 4.5)` at `verify_google.py:6366`
+is 3.325 pt at the 9.5 pt size these runs carry. So all three terms have to go, not just the big one.
+
+## The probe that settles it
+
+Shaved 176 tw off the first row of each table and 17 tw (the 0.85 pt dose) off every other row:
+
+| arm | `med_dy` | `worst_dy` | `n_out` |
+|---|---|---|---|
+| HEAD | +15.4 | 42.5 | 63 |
+| two-part row shave | **+10.9** | 32.0 | 62 |
+
+It barely moved, and **that is the finding**: `w:trHeight` is `380` with `hRule="atLeast"`, and the
+content (`w:before` 190 + `w:line` 190 `exact`) is already **at** 380. Taking 17 tw out of the
+before-gap leaves 363 tw of content, the `atLeast` floor holds the row at 380, and Google lays
+380 + ~17 tw anyway. **The per-row excess is outside the before-gap lever's reach.**
+
+## The arm the next run should build
+
+Lower `w:trHeight` by the measured 0.85 pt per row **and** take the content down with it, so the
+`atLeast` floor sits where the render actually lands. Then the 7.95 pt table-top step, then the
+4.39 pt creep above the table. Three levers, all needed, because the tolerance is 3.3 pt — and the
+first of them cannot be reached by the gap at all.

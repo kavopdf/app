@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 04:26 → running IST · 24 min**
+**22 Dec 2026 · slot 04:26 → running IST · 27 min**
 
 
 ## Clean count
@@ -24,10 +24,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrbisect which, regraudit DEBT-J - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -45,6 +45,7 @@
 |--:|:--|--:|:--|
 | 04:46 | **reverted** | 0/1 | Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account |
 | 04:49 | **reverted** | 0/1 | Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word- |
+| 04:53 | **reverted** | 0/1 | Attempt 3 of 5. Per-row decomposition, then the two-part shave, both measured in Google. The drift is a 0.85 pt creep PER ROW plus a 7.95 pt step at the table top plus a 4.39 pt creep above the table. Source rows are exactly 19.00 pt apart and the render steps +0.85 pt on every one of the 12 item ro |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 
 ## The txt
@@ -67,18 +70,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrbisect which commit moved the score, read-only-01` | git archaeology over 105 RANKING revisions and 149 e | 04:52 | - | - |
+| `regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01` | found 151 entries are free text with no ground field | 04:52 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:26 → running · 24 min |
+| Slot window | 04:26 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
+| Tool beats | 45 |
 | Longest silence | **14.4 min** — from 04:32:01, after `heartbeat from a run that does not hold fixer: gverify: measuring fina` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **19 min of 23 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -86,8 +92,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| fix - diagnose and change the engine | **12 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| fix - diagnose and change the engine | **12 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **2 min** | `##` |
@@ -136,16 +142,14 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 Google is primary and reads 21; LibreOffice reads 70. The 49-document gap between them is the
 standing shape of this corpus.
 
-## The two rows this run worked
+## The two rows this run worked, three attempts
 
 **1. `regression:041122-Account_Opening_Form` — attempt 5 of 5, reverted. Row closed at its budget.**
 
-The row claimed `share5 98.65 -> 99.02`. Parsing this document's row out of all 105 committed
-revisions of `benchmarks/RANKING.csv` gives one culprit: `88337c44c` (15 Dec) added
-`clampWrapInset` (`DocxWriter.java:11066`, called at `:10165`), which reduces an in-cell
-`w:ind w:left` — the indent that states where the cell's text starts — by as much as 472 pt.
-
-Added `p2w.wrapcap`, built it, and measured five arms with one LibreOffice render each:
+Parsing this document's row out of all 105 committed revisions of `benchmarks/RANKING.csv` gives one
+culprit: `88337c44c` (15 Dec) added `clampWrapInset` (`DocxWriter.java:11066`, called at `:10165`),
+which reduces an in-cell `w:ind w:left` — the indent that states where the cell's text starts — by as
+much as 472 pt. Added `p2w.wrapcap`, built it, and measured five arms, one LibreOffice render each:
 
 | arm | share5 | LO pages (source 9) |
 |---|---|---|
@@ -155,54 +159,55 @@ Added `p2w.wrapcap`, built it, and measured five arms with one LibreOffice rende
 | cap 100 pt | 99.02 | 9 |
 | clamp off | 98.65 | 10 — refused |
 
-The page needs 100 pt of ink travel; `share@5px` tolerates 5 pt. There is no cap between them.
+The page needs 100 pt of ink travel; `share@5px` tolerates 5 pt. No cap sits between them.
 `88337c44c`'s clamp is load-bearing — it is what admits the document to measurement at all — so
-reverting it is not available, and the +0.37 is its unavoidable price. The row cannot be closed by
-any change to this lever.
+reverting it is not available, and the +0.37 is its unavoidable price.
 
-**2. `regression:22_invoice_four_columns_txtpos` — attempt 2 of 5, reverted. 41 of 42 checks pass.**
+**2. `regression:22_invoice_four_columns_txtpos` — attempts 2 and 3 of 5, both reverted. 41 of 42.**
 
-Re-rendered through Google on the engine in the tree (upload → Google Doc → export →
-`verify_google.py`): **41/42, `18_displacement` fails, `med_dy` 15.4, worst 42.5, 63 of 71 runs out**
-— identical to the stored record, so the defect is real and not stale. `med_dx` is −0.4: vertical only.
+Re-rendered through Google on the engine in the tree: **41/42, `18_displacement` fails, `med_dy`
+15.4, worst 42.5, 63 of 71 runs out** — identical to the stored record, so the defect is real and not
+stale. `med_dx` is −0.4: vertical only.
 
-Aligning every word of the source against its render shows the drift is **entirely inside the
-table** — 4.39 pt at the header row, 12.33 at the first item row, ~0.65 pt per row after, and −2.29
-at the page footer. LibreOffice lays the same docx at median 1.44 / max 3.36, so it is a
-Google-specific row-height excess.
+Attempt 2 probed the in-cell `w:before` gap: −45 tw on the 56 in-row paragraphs moved `med_dy`
+15.4 → 8.3 with `n_out` unchanged; on every spacing element it overshot to −7.2.
 
-Probed on a post-processed docx with no Java build, one Google render per arm: shaving 45 tw off the
-`w:before` of the 56 in-row paragraphs moves `med_dy` 15.4 → **8.3** and `n_out` 63 → 63; shaving
-every spacing element overshoots to −7.2. The in-cell gap is 1:1 in Google and carries 7.1 of the
-15.4 pt; the rest is the row height itself. Not landed — it does not clear the check.
+Attempt 3 decomposed it. Source rows are exactly 19.00 pt apart and the render steps **+0.85 pt on
+every one of the 12 item rows**; the header line sits at 4.39 and the first item row at 12.33, a
+**+7.95 pt** step at the table top; and 4.39 pt of creep accumulates above the table. Shaving 176 tw
+off each table's first row and 17 tw off the rest moved `med_dy` only 15.4 → **10.9**, `n_out`
+63 → 62.
+
+That is the finding: `w:trHeight` is `380` `hRule="atLeast"` and the content is already at 380, so
+the floor holds the row where it is and the before-gap cannot reach the per-row excess. The tolerance
+is 3.3 pt (`_tol(size)`, `verify_google.py:6366`), so all three terms must go, and the first one
+needs the declared row height lowered, not the gap.
 
 ## Patches in hand
 
-**None landed.** Both attempts were built, measured and reverted. `DocxWriter.java` is at HEAD and
-`regress.py --check` reads PASS, with the debt ratchet at 170 documents frozen and no document
+**None landed.** All three attempts were built, measured and reverted. `DocxWriter.java` is at HEAD
+and `regress.py --check` reads PASS, with the debt ratchet at 170 documents frozen and nothing
 joining or deepening it.
 
-What did land is the record: two FINDINGS files and two attempt entries in `ATTEMPTS.json`,
-committed and pushed as `7908f8bd2`.
+What landed is the record: two FINDINGS files and three attempt entries, committed and pushed.
 
 * `FINDINGS/THE-WRAP-CLAMP-IS-LOAD-BEARING-AND-THE-037-IS-ITS-PRICE-22DEC-relay.md`
 * `FINDINGS/22-INVOICE-THE-DRIFT-IS-IN-THE-TABLE-AND-IT-IS-VERTICAL-ONLY-22DEC-relay.md`
 
 ## What remains
 
-Pending stays at **178**. The row that closed at its budget was replaced by the next row in the
-queue, so the count did not fall this run. That is the honest number, not a rounding.
+Pending stays at **178**. The row that closed at its budget was replaced by the next in the queue,
+so the count did not fall this run. That is the honest number.
 
-**The lead worth taking first: the table header row on `22_invoice` is ~8 pt too tall on its own and
-is the largest single step in its drift.** It is written by a different path from the item rows
-(`table-with-no-header-row` is a named rung). If the header is the whole 8 pt, the item rows need
-only ~0.65 pt each and that document is one arm from 42/42.
+**Next arm for `22_invoice`:** lower `w:trHeight` by the measured 0.85 pt per row and take the
+content down with it, then the 7.95 pt table-top step, then the 4.39 pt creep above the table. Three
+levers, all needed against a 3.3 pt tolerance.
 
-**The second lead is structural: `DEBT-JUSTIFIED.json` holds 151 free-text justifications with no
-machine-readable ground condition. 50 of them lean on a Google page-count refusal, and 0 of 244
-documents are refused today.** Nothing in the pipeline can notice when a justification expires —
-this run found one expired entry by hand. That file needs a ground field, not more prose.
+**The structural lead:** `DEBT-JUSTIFIED.json` holds 151 free-text justifications with no
+machine-readable ground condition. **50 lean on a Google page-count refusal and 0 of 244 documents
+are refused today.** Nothing in the pipeline can notice an expired justification — this run found
+one by hand. That file needs a ground field, not more prose.
 
 ## Run length
 
-Claimed 04:26 IST. Roughly 90 minutes of slot.
+Claimed 04:26 IST; about 100 minutes of slot.
