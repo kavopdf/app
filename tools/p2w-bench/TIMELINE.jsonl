@@ -35254,3 +35254,7 @@
 {"t": 1797868674.381217, "ist": "21:27:54", "ev": "beat", "d": "corpus-slice: 20 of 182 converted"}
 {"t": 1797868684.4821444, "ist": "21:28:04", "ev": "beat", "d": "corpus-slice: 30 of 182 converted"}
 {"t": 1797868694.5874212, "ist": "21:28:14", "ev": "beat", "d": "corpus-slice: 40 of 182 converted"}
+{"t": 1797868739.1870515, "ist": "21:28:59", "ev": "beat", "d": "corpus-slice: 10 of 112 converted"}
+{"t": 1797868739.844718, "ist": "21:28:59", "ev": "beat", "d": "corpus-slice: 50 of 182 converted"}
+{"t": 1797868740.5085294, "ist": "21:29:00", "ev": "beat", "d": "corpus-slice: 20 of 112 converted"}
+{"t": 1797868741.1033425, "ist": "21:29:01", "ev": "beat", "d": "corpus-slice: 60 of 182 converted"}
