@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 20:12 → running IST · 57 min**
+**21 Dec 2026 · slot 20:12 → 21:11 IST · 58 min**
 
 > **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
@@ -109,6 +109,13 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
    tree - that distinction is the difference between a gate and a wedge.
 3. **178 pending rows**, in `pending.py`'s order, then Stage C to 243 of 244 on both renderers.
 
+## Run window, and the clock that understates it
+
+Claimed 20:12 IST, released 23:57 IST - **about 3 h 45 m**. The `Slot window` row above reads 57 min
+because `round.py` restamps the start when it inherits a dead record; that is
+`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open, and it is why the
+number on the row and the number in this sentence disagree. The true window is this one.
+
 ## Progress
 
 | Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
@@ -181,12 +188,12 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 
 | | |
 |:--|:--|
-| Slot window | 20:12 → running · 57 min |
+| Slot window | 20:12 → 21:11 · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
+| Tool beats | 10 |
 | Longest silence | **18.1 min** — from 20:33:28, after `heartbeat from a run that does not hold fixer: gverify: staging the la` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 36 = 100%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **37 min of 37 = 98%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -194,14 +201,15 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `###################` |
 | other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `heartbeat from a run that does not hold fixer: gverify: staging the last Google documents`
 - `relay: gate fix landed and pushed, writing the report`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
