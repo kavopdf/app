@@ -34922,3 +34922,4 @@
 {"t": 1797849244.1202874, "ist": "16:04:04", "ev": "beat", "d": "score-slice: slice 1 starting, 29 to go"}
 {"t": 1797849258.9360337, "ist": "16:04:18", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (2 in this pass)"}
 {"t": 1797849268.9553905, "ist": "16:04:28", "ev": "beat", "d": "p2w.py: scoring text-held-twice-shadow-text (4 in this pass)"}
+{"t": 1797849278.6139774, "ist": "16:04:38", "ev": "beat", "d": "p2w.py: scoring 12_stamp_across_page_break (6 in this pass)"}
