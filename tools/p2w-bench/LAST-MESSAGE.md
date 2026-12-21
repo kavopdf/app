@@ -224,12 +224,29 @@ rendered live in Google too. **The median displacement falls on all three and no
 The control column is an earlier recorded measurement, not a same-run control. The point stands
 either way: **the spacer is not the whole of this family's displacement.**
 
+## The two closest documents, measured on the live renderer
+
+After the ranking, both were converted, rendered in Google through Drive and scored. **Neither is
+closed and neither needed an engine change from this run** — but the exact out-runs are now on record
+for the first time, and they change which document the next run should take.
+
+**`63_three_column_brochure`** — 4 runs out, and they are **two blocks moving in opposite directions**:
+the title `MALNAD ESTATES` is **4.54 pt too high** (tolerance 4.50 — out by 0.04 pt) and the footer line
+**4.89 pt too low**, with 41 runs between them sitting at +1.4. One gap cannot fix both ends: adding
+4.54 pt above the title takes 41 passing runs out. The ranking called this the cheap pass; measured, it
+is not.
+
+**`31_times_body_arial_headings`** — 10 runs out, **every one in the closing block**: the numbered item
+`4.` at +3.88 and the seven paragraphs under it at +4.4…+4.8, while everything above sits at +1.1. One
+boundary, one step, one page, both renderers otherwise clean. **That is the cheaper document in
+practice and the next run should take it first.**
+
 ## What the next run should take first, from the two agents this slot deployed
 
 Both landed a file. The ranking of all 47 by distance from passing
 (`FINDINGS/21DEC-THE-CLOSEST-FIVE-OF-THE-47-...-21DEC-agent.md`, plus
-`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass in the corpus is
-**`63_three_column_brochure`**: `n_out` 4 against a budget of 3, so **exactly one run** has to come
+`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass by its arithmetic is
+**`63_three_column_brochure`** (superseded by the measurement below): `n_out` 4 against a budget of 3, so **exactly one run** has to come
 inside tolerance, the four out-runs sit at 4.5/4.5/4.9/4.9 pt, and it is **42/42 in LibreOffice** so a
 Google-only fix carries no LO trade. Then `31_times_body_arial_headings` (4 of 29 out, all inside a
 0.27 pt band, ratio 1.26, LO 42/42) and `27_two_column_left_short_txtpos` (**0.07 pt** over its
