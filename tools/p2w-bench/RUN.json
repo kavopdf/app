@@ -1,6 +1,21 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  {
+   "agent": "Explore",
+   "id": "5K31VNPH1E8YQABYT4G67E1NHY",
+   "result": "completed",
+   "returned": "p2w-fix-plan.md (28 KB) - named the rowgap arm as the one live 18_displacement lead and the coincident-duplicate false positive in 04_chars_missing",
+   "what": "pending-list diagnosis: top rows, check sites, engine sites, prior attempts in FINDINGS"
+  },
+  {
+   "agent": "general-purpose",
+   "id": "4MFD8XG2QS8DCR7KZZ3CRG14CG",
+   "result": "completed",
+   "returned": "slot-release.patch (5.9 KB) - release() has eight return-1 refusals above the write at round.py:2072 and none of them writes a record",
+   "what": "root cause of the slot-release defect: why commit 8d1eb6ebc said 'state: slot released' with ROUND.json untouched"
+  }
+ ],
+ "attempts": 2,
  "class": "18_displacement",
  "docs_improved": 0,
  "ended": null,

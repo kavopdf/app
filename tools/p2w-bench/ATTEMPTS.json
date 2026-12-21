@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 34,
+  "attempts": 35,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-07 02:23",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a ticked checkbox the page DREW is a run at its own column (391 +8, 318 +1, 0 regr"
-    },
-    "completed": 243,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "whole-row-charge below-baseline patch measured on all 243 documents: 40 improved, 6 worse (share5), 27 to share5<1 - but Google 05 Dec says net zero clean with 362_price_list_dense PASS->FAIL. Refuted",
-    "total": 243
-   },
    {
     "at": "2026-12-07 08:24",
     "changed": {
@@ -1129,13 +1117,25 @@
     "outcome": "reverted",
     "reason": "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
     "total": 61
+   },
+   {
+    "at": "2026-12-21 20:02",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
+    "total": 5
    }
   ],
-  "last": "21 Dec 19:57",
+  "last": "21 Dec 20:02",
   "last_engine": "ec8a8f768",
-  "last_moved": 8,
+  "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 61,
+  "last_total": 5,
   "outcomes": [
    "lead",
    "error",
@@ -1171,13 +1171,14 @@
    "lead",
    "reverted",
    "lead",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
+  "reason": "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1212,7 +1213,8 @@
    "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md",
    "ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 PASS (med_dy +1.2/+0.8/+0.2/-0.5/-1.2), a linear 0.048 pt per twip crossing zero near 25 tw. REFUTED ON THE OTHER LEG: LibreOffice honours w:before 1:1, so a trim moves the table there, and on the 14-document panel trim 20 made every covered document worse (22_invoice 0.32->3.34, gst-invoice 13.32->23.98, eway-bill 0.19->0.62, 16_right_aligned 0.03->0.53). So the trim is NOT landed; only the property exists so the next run can take a per-document value without a build. Why it failed: a single trim cannot be right for both renderers, because the gap it removes is delivered at ~1:1 by one and at ~0.3 by the other.",
    "ATTEMPT 3 OF THIS RUN, A THIRD APPROACH: attribute the one non-neutral document and scope it out. 22_invoice_four_columns_txtpos was the only panel document the pass moved at trim 0 (+0.80). Attributed one table at a time with a new P2W_ROWGAP_ONLY selector: table 1 +0.00, table 2 +0.80. Table 2's spacer sits behind another spacer with w:line=1 exact; the render shows the table body's median dy is +2.82 pt in BOTH renders - the table did not move - while the elements under it went 1.30 pt further down, so the row grew ~26 tw more than the gap removed. LANDED as a scope, not as a fix: the pass now skips a spacer preceded by a hairline spacer rather than guessing its constant. MEASURED after: 22_invoice 0.32->0.32, 362 0.07->0.07, 16_right_aligned 0.03->0.01, eway-bill 0.19->0.19, gst-invoice 13.32->13.32 - LibreOffice neutral on every panel document at trim 0 - and the blast radius falls from 64 documents/90 tables to 61/81. Committed c773bb3ce. No document moved, so this is a lead, not a kept.",
-   "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding."
+   "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
+   "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked."
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T08:13Z",
