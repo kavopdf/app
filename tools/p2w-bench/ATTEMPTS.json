@@ -1690,7 +1690,7 @@
   "first_seen": "2026-12-21 15:11",
   "history": [
    {
-    "at": "2026-12-21 15:11",
+    "at": "2026-12-21 20:41",
     "changed": {
      "files": [
       "tools/p2w-bench/regress.py"
@@ -1703,7 +1703,7 @@
     "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. regress.py --check printed PASS on a commit that moved 62 documents' word/document.xml and was not measured on them; every clause compares two stored numbers and for those documents both numbers are the same number. The docx leg now refuses: a built .docx whose word/document.xml no verdict of its own names is a document the gate has no number for. Measured on the same build, same pod: HEAD's regress.py PASS; this one REFUSED naming 62 (rowgap post-pass on). Clean tree still PASS in 2.7 s."
    }
   ],
-  "last_attempt": "2026-12-21T15:11Z",
+  "last_attempt": "2026-12-21T15:39Z",
   "state": "open"
  },
  "INSTRUMENT_lo_clean_count_read_an_empty_name_field": {
@@ -1711,7 +1711,7 @@
   "first_seen": "2026-12-21 15:38",
   "history": [
    {
-    "at": "2026-12-21 15:38",
+    "at": "2026-12-21 21:08",
     "changed": {
      "files": [
       "tools/p2w-bench/report.py"
@@ -1724,7 +1724,7 @@
     "reason": "INSTRUMENT FIX, not a class attempt. report.py read a document's name from the row's `name` field to run the byte test on the LibreOffice store; all 244 rows in benchmarks/gverify-lo/ carry `name: \"\"` (the writer stamps `document` instead), so the byte test never ran, the code fell back to the engine stamp, and the report printed 63 documents clean on the engine in the tree while gverify.py --matrix printed 70 of 244 on that same engine. Fixed by reading the name from the filename, which is how every other reader in the pipeline finds it. Measured before/after on the same store: 63 -> 70, agreeing with gverify --matrix. Root cause named by an agent: verify_google.py:7077 stamps res[\"document\"] and never res[\"name\"]."
    }
   ],
-  "last_attempt": "2026-12-21T15:38Z",
+  "last_attempt": "2026-12-21T15:39Z",
   "state": "open"
  },
  "INSTRUMENT_lo_store_row_carried_no_name": {
@@ -1732,7 +1732,7 @@
   "first_seen": "2026-12-21 15:39",
   "history": [
    {
-    "at": "2026-12-21 15:39",
+    "at": "2026-12-21 21:09",
     "changed": {
      "files": [
       "tools/p2w-bench/verify_google.py"
@@ -2416,7 +2416,7 @@
   "status": "OPEN"
  },
  "open:table-across-page-break-repeated-header": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2430,9 +2430,22 @@
     "outcome": "kept",
     "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the",
     "total": null
+   },
+   {
+    "at": "2026-12-21 21:10",
+    "changed": {
+     "files": [
+      "benchmarks/gverify-lo/table-across-page-break-repeated-header.json"
+     ]
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "reason": "The one document on a clean tree whose stored verdict names bytes no build emits (Google row docxml 20c50434; HEAD's manifest and this build both say d677f6a8). Re-measured the LibreOffice leg on the current bytes: 45/47 before and after, failing 18_displacement and 44_header_footer - the verdict is unchanged, so this document was never mis-scored, its row was merely written by a build that no longer exists. The row now carries its own name (the writer fix in this run) so the byte test can find it. The GOOGLE row is still stale and needs a real Google render, which is the :20 gverify cron's job, not a slot's."
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-21T15:40Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "kept"

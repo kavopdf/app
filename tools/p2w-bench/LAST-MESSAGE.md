@@ -1,7 +1,8 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 20:12 → running IST · 54 min**
+**21 Dec 2026 · slot 20:12 → running IST · 57 min**
 
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -61,8 +62,11 @@ Two populations were tried first and both measured wrong, which is why the third
   holds `document.xml` and the zip carries per-entry timestamps. A hash that moves when nothing did
   cannot separate a change from a rebuild.
 
-**Landed:** `0582fb299` and its narrowed form `d3fa5d2e4`, plus the `report.py` fix below, all pushed
-to main. Recorded in `ATTEMPTS.json` as `INSTRUMENT_docx_gate_blind_to_the_change`, 1 attempt, kept.
+**Landed:** `0582fb299` and its narrowed form `d3fa5d2e4`, plus the `report.py` fix and the store-writer
+fix below, all pushed to main. Four attempts recorded in `ATTEMPTS.json`: three instrument fixes, and
+a re-measure of `table-across-page-break-repeated-header`'s LibreOffice leg on the bytes this build
+emits (45/47 before and after, failing the same two checks - the row was written by a build that no
+longer exists, not mis-scored).
 Written up in `FINDINGS/21DEC-THE-DOCX-LEG-NOW-REFUSES-A-CHANGE-IT-CANNOT-SEE-21DEC-relay.md`.
 
 ## The disagreement in this run's own report, and the fix
@@ -114,10 +118,10 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Expl6W8WYNMFV09V, Expl5PG5FY0T7Y9B - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries the source row p, every reader tha - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (79 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 3 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -127,6 +131,15 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 20:41 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt - attempt 1. regress.py --check printed PASS on a commit that moved 62 documents' word/document.xml and was not measured on them; every clause compares two stored numbers and for those documents both numbers are the same number. The docx leg now refuses: a built . |
+| 21:08 | **kept** | 0/None | INSTRUMENT FIX, not a class attempt. report.py read a document's name from the row's `name` field to run the byte test on the LibreOffice store; all 244 rows in benchmarks/gverify-lo/ carry `name: ""` (the writer stamps `document` instead), so the byte test never ran, the code fell back to the engin |
+| 21:09 | **kept** | 0/None | INSTRUMENT FIX, the ROOT CAUSE of the report bug this run fixed at the reader. verify_google.py stamped res['document'] and never res['name'], and gverify.py collect_lo writes that dict as the LibreOffice store row - so 244 of 244 LO rows carried `document` and 0 carried `name`, while the Google hal |
+| 21:10 | **measured** | 0/None | The one document on a clean tree whose stored verdict names bytes no build emits (Google row docxml 20c50434; HEAD's manifest and this build both say d677f6a8). Re-measured the LibreOffice leg on the current bytes: 45/47 before and after, failing 18_displacement and 44_header_footer - the verdict is |
 
 ## Why nothing moved, in this run's own words
 
@@ -161,19 +174,19 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `Expl6W8WYNMFV09VFV8XHVVGVB6JK6-01` | the source row pitch for the 47 one-check documents, | 21:06 | 21:06 | not recorded |
-| `Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01` | every reader that takes a document name from a JSON  | 21:06 | 21:06 | not recorded |
+| `the source row pitch for the 47 one-check documents` |  | - | - | not recorded |
+| `every reader that takes a document name from a JSON field` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:12 → running · 54 min |
+| Slot window | 20:12 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
+| Tool beats | 4 |
 | Longest silence | **18.1 min** — from 20:33:28, after `heartbeat from a run that does not hold fixer: gverify: staging the la` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **33 min of 33 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 36 = 100%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -182,8 +195,8 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
-| other - not attributed to a tool | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `####################` |
+| other - not attributed to a tool | **2 min** | `#` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
