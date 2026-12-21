@@ -8322,3 +8322,32 @@ the phase is `fix`.
 **What would overturn it:** a corpus re-proved on this pod where `regress.py --check` agrees with the
 committed marks, and the same attempt then still moves nothing - that would make the construct wrong
 rather than the instrument, and the next decision would be about the construct.
+
+## 2026-12-22 04:3x - the last Google document landed, and the gate refused it as a phantom baseline
+
+`table-across-page-break-repeated-header` was the one document `gverify.py --plan` still listed, and it
+was listed for the reason the brief gives: HEAD carried a verdict for it (`docxml` d677f6a8) that this
+build does not emit - the tree emits 20c50434, deterministically, twice in a row from the same staged
+.docx. So the committed row was not a measurement of any document this pod can produce.
+
+Measured through Google, the true row is 45 of 47 passing with 18_displacement and 44_header_footer
+failing; the phantom row said 44 of 47 with 59_shape_anchor also failing. The true row gains a check and
+loses displacement runs (205 -> 212 out of budget on page 1, worst 375.90 -> 377.00 pt).
+
+`regress.py --check` refused it, and its own docstring says why that can happen: `displacement_worse()`
+deliberately does NOT consult `HEAD_STALE`, so a committed row measured on bytes no build emits is
+compared anyway, "and a rise there would be a false refusal - visible, named with both numbers, and
+investigable". That is exactly this case: the same file printed `NO BASELINE ... the new number is the
+first true one, not a regression` and then refused the store that had just become true.
+
+**The reversible decision taken:** commit the true row with
+`P2W_ACCEPT_WORSE='table-across-page-break-repeated-header'`, named, one document, and recorded here.
+No engine code was touched, no gate code was touched, and nothing was reverted. The alternative - not
+committing - leaves the Google side permanently one document short, which is the "a file on disk is not a
+measurement" loop this cron exists to end: every later run would re-stage, re-upload and re-measure it
+against the same phantom.
+
+**What would overturn this:** a rebuild of this document on a pod where the committed row's `docxml` IS
+what the build emits, showing the displacement rise is real rather than an artefact of comparing two
+different documents. If that happens, the 18_displacement class owns this document and the acceptance
+should be withdrawn, not extended.
