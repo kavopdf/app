@@ -5400,7 +5400,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:balance-sheet-two-columns-of-figures": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-21 08:41",
@@ -5423,6 +5423,18 @@
     "outcome": "reverted",
     "reason": "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
     "total": 42
+   },
+   {
+    "at": "2026-12-21 12:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
+    "total": null
    }
   ],
   "last": null,
@@ -5432,11 +5444,13 @@
   "last_moved_from": "google",
   "last_total": 42,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
+  "reason": "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
   "reasons": [
-   "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands"
+   "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
+   "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md"
   ],
   "state": "open"
  },

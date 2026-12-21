@@ -835,3 +835,4 @@
 {"at": "2026-12-21 11:30", "attempt": 5, "class": "regression:07_stamp_over_table", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-21 12:20", "attempt": 3, "class": "regression:balance-sheet-two-columns-of-figures", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-21 12:32", "attempt": 4, "class": "regression:balance-sheet-two-columns-of-figures", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-21 12:51", "attempt": 5, "class": "regression:balance-sheet-two-columns-of-figures", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

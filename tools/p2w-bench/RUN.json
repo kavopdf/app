@@ -1,16 +1,13 @@
 {
- "agents": [
-  "corpA-01",
-  "60_cB-01"
- ],
- "attempts": 3,
- "class": "regression:balance-sheet-two-columns-of-figures",
+ "agents": [],
+ "attempts": 4,
+ "class": "",
  "docs_improved": 0,
- "ended": "12:34",
- "ended_ts": 1797836652.0144324,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "11:53",
- "started_ts": 1797834209.31977
+ "started": "12:17",
+ "started_ts": 1797835675.2876608
 }
