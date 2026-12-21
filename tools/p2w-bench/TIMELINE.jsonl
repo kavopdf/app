@@ -35887,3 +35887,8 @@
 {"t": 1797895450.8094008, "ist": "04:54:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797895455.5678444, "ist": "04:54:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797895461.5717247, "ist": "04:54:21", "ev": "beat", "d": "relay: row 2 decomposed, taking the next pending row"}
+{"t": 1797895466.5414224, "ist": "04:54:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895529.3716009, "ist": "04:55:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797895529.4180148, "ist": "04:55:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895533.8446326, "ist": "04:55:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895538.2709184, "ist": "04:55:38", "ev": "beat", "d": "pending.py: reading the pending gate"}

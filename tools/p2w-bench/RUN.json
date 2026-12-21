@@ -3,7 +3,7 @@
   "regrbisect which commit moved the score, read-only-01",
   "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01"
  ],
- "attempts": 3,
+ "attempts": 4,
  "class": "regression:22_invoice_four_columns_txtpos",
  "docs_improved": 0,
  "ended": null,
