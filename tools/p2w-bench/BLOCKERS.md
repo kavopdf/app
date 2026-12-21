@@ -8265,3 +8265,60 @@ that path does not increment the counter the release gate reads. This is the sam
 the delegation returns a `delegation_id`, `status` and `duration_seconds`, and a counter keyed on that
 would be right. Until then every run on this platform either releases with `--force` and records why,
 or holds a slot it has finished with. This run released with `--force` and this row is the record.
+
+---
+
+## 2026-12-22 03:1x - the watchdog. Nothing is stopped, and this watchdog has no `cron` tool.
+
+**STEP 1, health.py.** Five rows, no stage stopped. measure-google reads `unreadable`, 28 of 244, age
+0.5 h - 216 verdicts carry a word/document.xml hash whose .docx is not on this pod, which is a corpus
+that is not built here and not a stage that stopped. matrix `done`, 244 of 244, 234 of them on the
+engine in the tree. classify `waiting`, 2.2 h. fix `moving`, 6 attempts in 3 h, age 0.4 h. txt
+`moving`, 233 clean and 11 failing, age 0.4 h. `health.py --stalled` prints "nothing is stopped".
+
+**STEP 2, progress.py.** Today's row already existed (2026-12-21), so nothing was appended and there is
+nothing to commit from this step. Against the 2026-12-20 row every tracked column is flat: docx open
+161, txt failing 11, google measured 244, google clean 21.
+
+**round.py --phase:** `fix`. Round 1 of 3, 243 of 244 scored, 145 open classes. The phase is not
+`done`, so STEP 4 C (`--reopen`) does not apply and was not run - the tool refuses when nothing is
+failing, and there is plenty failing.
+
+**STEP 4 D does not apply.** `status.py` says the fixer is WORKING on a beacon minutes old, with a live
+claim. The slot is held by a run that is alive, not by a dead one, so `--release-fixer --force` was
+NOT run: releasing a live run's slot would corrupt the attempt in flight.
+
+**THIS WATCHDOG HAS NO `cron` TOOL, so a paused or zombie cron cannot be moved by automation here.**
+That is a missing tool, not a decision a person has to make. STEP 3 and STEP 4 A/B cannot run. The
+exact calls, with the ids read from HEALTH-BRIEF's table rather than from memory, are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<the stopped stage's id>")
+    # zombie: newest run running, ended_at null, started over an hour ago, slot free
+    cron(action="delete", cron_id="<id>")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+    # stale next_fire_at
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")
+
+None was needed on this pass's evidence - nothing is stopped and the slot is live - and none could have
+been made. If a stage does stop, no run of this cron will be able to restart it, and the two-fixer
+design (:50 and :10 relay sharing one slot) is the only thing left that can.
+
+**Instrument repaired.** health.py reported the documents table STALE; `docs-rank.py` rebuilt it, and
+the rebuilt file is committed with this row. That is an instrument repair, not a measurement.
+
+**STEP 5 decision - unchanged, and the evidence for it has not moved.** The four tracked columns are
+flat against the previous row, and .txt failing has stood at 11 for eleven days. The decision recorded
+in the 2026-12-21 09:10 row stands and this pass adds no new reason to overturn it: the .txt failures
+are 11 documents carrying 1 to 4 failed checks each across Indic script, equation, pleading and form
+documents, not one parkable class, so `classpick.py --exhaust` would be guessing at a class that does
+not exist; and the two documents the fixer keeps re-attempting are measured against committed marks
+from an engine the tree does not build.
+
+The pipeline itself is not stalled even though the columns are: the 02:1x relay row records Stage A
+closed today with Google refusals at 0 and the run now in Stage B, and `round.py --phase` agrees that
+the phase is `fix`.
+
+**What would overturn it:** a corpus re-proved on this pod where `regress.py --check` agrees with the
+committed marks, and the same attempt then still moves nothing - that would make the construct wrong
+rather than the instrument, and the next decision would be about the construct.
