@@ -117,3 +117,38 @@ by building one document whose ring is VML rather than `wps:wsp`. If VML text su
 the construct is the answer for all 41 documents in the class; if it does not, the class is closed by
 the renderer and the only route left is an inline text layer, which then has to be measured against
 `05_chars_extra` before it can be kept.
+
+## THE CONSTRUCT THAT SURVIVES — VML, not DrawingML (measured this run)
+
+The title of this file is wrong for one construct and the correction is the useful part.
+
+A probe was built from the same `05` .docx with **one** extra paragraph appended: a `w:pict` /
+`v:shape` / `v:textbox` / `w:txbxContent` box carrying the literal string `VMLPROBEMARKER`, nothing
+else changed. Built, published, converted in Drive, exported to PDF, and the export read:
+
+    'VMLPROBEMARKER' in the exported page text:  TRUE
+    images on the page:                          70   (the ring's 70 boxes, still rasterised)
+
+So:
+
+* **A `wps:wsp` (DrawingML) text box's text is NOT in the export.** 70 boxes, 70 images, no text.
+  This is what attempt 1 and attempt 2 both measured, and neither the angle nor the width changes it.
+* **A `v:shape` (VML) text box's text IS in the export**, on the same page, in the same document,
+  through the same Drive conversion.
+
+That is the difference between a character the reader can search, select and have matched by
+`04_chars_missing` / `17_matched_runs` / `45_char_accuracy`, and one that is a picture of a character.
+
+`04_chars_missing` on the probe also moved 86 → 72, the first time anything in this run moved a
+number on this row.
+
+### What that makes the next attempt
+
+Write the ring's 69 characters as VML `v:shape` boxes with `style="...;rotation:<deg>"` instead of
+`wps:wsp` with `<a:xfrm rot>`. The open question is whether Google *honours* VML `rotation` in
+placement — if it does, `05` becomes closeable; if it ignores the rotation the way it ignores
+`w:framePr`, the characters arrive as text at the wrong angle, which is a worse picture but a
+different trade and has to be measured on `share5` and `35_rotation` before anything is kept.
+
+Not built this run: the writer has no VML path (`anchorShape` emits DrawingML only), and a new
+construct is not something to land in the last minutes of a slot without both legs measured.
