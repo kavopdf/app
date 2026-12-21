@@ -4939,7 +4939,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:041122-Account_Opening_Form": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -4965,9 +4965,15 @@
     "outcome": "reverted",
     "reason": "buildTables joined the page border stroke rect [0.12,0.12,595.40,842.02] to the form's 20 row rules (x 22.80..572.72): one table rows=24 cols=3 colX=[22.80 40.94 572.72 595.53], the 456-twip third column being the page right margin, empty in all 24 rows. Filtering full-page-width horizontals and page-edge verticals gave rows=22 cols=2 colX=[22.80 40.94 572.72] on 041122, but word/document.xml moved on 50 of 244 documents and regress.py --check REFUSED: 49 unmeasured on the new engine, and google-safe caught a construct spreading - 62_two_col_newsletter_pull_quote w:drawing 19 (mark 6) wp:anchor 19 (mark 6), bank-statement-5-pages w:before-any 714 (mark 674). Reverted, engine rebuilt at HEAD, corpus reconverted, regress.py --check PASS.",
     "total": null
+   },
+   {
+    "at": "2026-12-22 02:37",
+    "outcome": "reverted",
+    "reason": "--outcome"
    }
   ],
   "last": "22 Dec 00:32",
+  "last_attempt": "2026-12-21T21:07Z",
   "last_engine": "ec8a8f768",
   "outcomes": [
    "reverted",
@@ -4979,6 +4985,7 @@
    "buildTables joined the page border stroke rect [0.12,0.12,595.40,842.02] to the form's 20 row rules (x 22.80..572.72): one table rows=24 cols=3 colX=[22.80 40.94 572.72 595.53], the 456-twip third column being the page right margin, empty in all 24 rows. Filtering full-page-width horizontals and page-edge verticals gave rows=22 cols=2 colX=[22.80 40.94 572.72] on 041122, but word/document.xml moved on 50 of 244 documents and regress.py --check REFUSED: 49 unmeasured on the new engine, and google-safe caught a construct spreading - 62_two_col_newsletter_pull_quote w:drawing 19 (mark 6) wp:anchor 19 (mark 6), bank-statement-5-pages w:before-any 714 (mark 674). Reverted, engine rebuilt at HEAD, corpus reconverted, regress.py --check PASS."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:05_round_company_seal_curved_text": {
