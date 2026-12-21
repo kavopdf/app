@@ -4915,7 +4915,7 @@
  },
  "regression:14_stamp_chars_positioned_td": {
   "_correction": "21 Dec 07:32: the same attempt was recorded twice in this run - once by skip.py --attempt and once by attempt.py - which pushed the row to 5/5 and skipped it on bookkeeping rather than on work. The duplicate entry was removed and the count returned to 4. The one attempt this run made is the 4th entry.",
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4951,10 +4951,15 @@
     "at": "2026-12-21 07:31",
     "outcome": "reverted",
     "reason": "attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 22.64 -> 34.45 and 71_invoice 11.19 -> 23.02 block it under 4d. Engine reverted to 52aee07e3fb0f26f, corpus rebuilt, regress.py --check PASS, debt 170."
+   },
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 5: the pre-table-spacer arm (release arm-spacerline21, w:line -> 1 twip), measured on this document in Google through Drive. 36/42 before and 36/42 after - no check moved, so the spacer is not what displaces this row. Its stamp is a wps:txbx carrying rot=420000 and Google's export of this document carries no stamp text at all (the previous run measured that); 04_chars_missing and 45_char_accuracy are that stamp, and 18_displacement is not the spacer. The row stays OPEN at 5 of 5 attempts with the four rung forms and this one all refuted on measurement."
    }
   ],
   "last": "2026-12-21 07:31",
-  "last_attempt": "2026-12-21T02:01Z",
+  "last_attempt": "2026-12-21T03:11Z",
   "last_engine": "6179d975b",
   "last_moved": 13,
   "last_moved_from": "proxy",
@@ -4970,8 +4975,21 @@
    "border-aware rung law: WORSE 19/BETTER 20/SAME 7 wide, WORSE 5/BETTER 13/SAME 3 narrowed; row 6.84->4.21 but 5 documents worse; reverted under 4d"
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
+ },
+ "regression:22_invoice_four_columns_txtpos": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 1: the same pre-table-spacer arm as row 2, measured on this document in Google through Drive. This one MOVED and did not clear: med_dy 15.40 -> 13.50, worst 42.5 -> 35.9, checks 41/42 -> 41/42 (18_displacement still out). It has three pre-table spacers (before/line 92/41, 0/1, 150/65) and removing the line share takes 5.2 pt out of the top of the table, which is the direction the rigid offset needed - but the offset is 14.83 pt at the first data row, so the remaining 9.6 pt is somewhere else. That residual is the next measurement on this row."
+   }
+  ],
+  "last_attempt": "2026-12-21T03:11Z",
+  "state": "open"
  },
  "regression:33_sans_nondefault_body": {
   "attempts": 5,
@@ -5338,6 +5356,18 @@
   ],
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:balance-sheet-two-columns-of-figures": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 1: the same pre-table-spacer arm as row 2 (release arm-spacerline21, w:line -> 1 twip on the 313 pre-table spacers in 138 of 244 docx), measured on this document in Google through Drive. This document's bytes changed and its checks did not: 40/42 before, 40/42 after, still 18_displacement and 60_text_column_right_edge, med_dy unchanged. So the spacer above its table is not what displaces it - the residual is the two-column figure alignment (60_text_column_right_edge), which is a different construct. Reverted under 4d with the rest of the arm."
+   }
+  ],
+  "last_attempt": "2026-12-21T03:11Z",
+  "state": "open"
  },
  "regression:eq-display-02": {
   "attempts": 5,
