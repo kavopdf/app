@@ -34626,3 +34626,9 @@
 {"t": 1797838593.3306057, "ist": "13:06:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797838956.0614128, "ist": "13:12:36", "ev": "beat", "d": "stage B: verifying the 3 vertical-slack commits before touching them"}
 {"t": 1797839465.151072, "ist": "13:21:05", "ev": "beat", "d": "rowgap arm: 362 42/42 in Google, now panel-testing the trim"}
+{"t": 1797839648.731982, "ist": "13:24:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797839651.5192358, "ist": "13:24:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797839651.5682843, "ist": "13:24:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797839655.898592, "ist": "13:24:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797839663.1230469, "ist": "13:24:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797839672.982619, "ist": "13:24:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
