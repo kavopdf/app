@@ -7918,3 +7918,49 @@ this image), so the warm-up is possible in principle - but it is the gverify sta
 watchdog step, and it must not run while a fixer holds the slot and is editing the engine. Until some
 run builds the corpus here, the Google reading the trend uses is the committed store: google 244
 measured, google clean 21. This row is not a stopped stage and was not treated as one.
+
+---
+
+## 21 Dec, relay run: the next fixer's first move on the Account forms is named, and it is not the size
+
+Both refusal counts read **0** this run (google 0 of 243, libreoffice 0 of 244), so the pending list is
+the work. Pending row 1 is `regression:Account_Opening_Form_Fillable_filled` and row 4 is
+`regression:041122-Account_Opening_Form`. Two runs worked them the same day; both reverted, both wrote a
+finding. Read, in this order:
+
+    FINDINGS/font-size-missing-text-matrix-BLOCKED-BY-PHANTOM-TABLE-COLUMN-21DEC-fixer.md   <- the root cause
+    FINDINGS/21DEC-THE-DRAWN-SIZE-IS-THE-TEXT-MATRIX-SCALE-PROVEN-AND-THE-LAYOUT-BOXES-ARE-THE-SECOND-LEG-fixer.md
+
+**The size theory is settled. Do not re-test it.** `tp.getTextMatrix().getScalingFactorY()` is the drawn
+size exactly - verified against PyMuPDF on four documents this run - and it is inert on 240 of 244
+documents because their text matrix does not scale (`SweepTm.java`, already on `main`).
+
+**The blocker is one page, and it has a number.** `Annexure-1` / `FORM NO.60` is written as a
+three-column table, grid `[363, 10636, 456]` twips at `tblInd 456`, so the two outer columns are 18.15 pt
+and 22.80 pt slivers sitting outside the paper's own table borders (x 40.95 and x 572.75). Row 1 of that
+table carries the same 271-character heading in cell 1 **and** cell 2 - I verified both cells in the
+committed `benchmarks/gv-auto/Account_Opening_Form_Fillable_filled.docx`. At the 1 pt the engine emits
+today that duplicate costs about two pages; at the correct 6.5 pt it costs twelve, which is the whole of
+9 -> 23.
+
+**Order of work, and it is two commits, not one:**
+
+1. Kill the duplicate on its own: a column that carries no box whose own start x lies inside it is not a
+   column, and a row's text belongs to one cell. That is a page-count win independent of the size, and
+   it must be measured on `Account_Opening_Form_Fillable_filled` and `041122-Account_Opening_Form` with
+   `gverify.py --lo` **before** anything else changes.
+2. Only then re-apply leg 1 on top and re-measure. If the page count holds at 9, the pair goes from
+   27/47 and 29/47 to well above that and two of the top four pending rows close together.
+
+**A measurement trap that cost this run a number.** `gverify.py --lo <name>` renders
+`/scratch/work/p2w/out/<name>.docx` (gverify.py:58), which is shared between runs, not the tree's build
+and not `benchmarks/gv-auto`. Run `corpus-convert.py --ensure` (or a `-j 1` convert of the documents you
+touched) before any `--lo`, or you will measure another run's bytes and stamp them with your engine.
+
+**Two runs held the fixer slot at once today.** This run claimed at 14:21 because `ROUND.json` showed a
+claim at 08:31:15Z with `fixer_last_beat` at 08:13:33Z - a beat older than the claim - which
+`CLAIM_NO_BEAT_GRACE_MIN` is written to reap. The run that held it was alive and pushed a finding while
+this one was measuring. The reap is not wrong on its own terms (a claim that never beats is exactly what
+it is for), but it cannot tell "claimed and died" from "claimed, has not beaten yet, is working". Any run
+that reaps a slot this way should re-check `git log origin/main` for commits newer than the claim before
+it starts, and stand down if the slot's owner is visibly producing.

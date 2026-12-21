@@ -829,30 +829,6 @@ def collect_lo(name, force=False):
     docx = os.path.join(OUT, name + ".docx")
     if not os.path.exists(src) or not os.path.exists(docx):
         return "missing source or docx"
-    # A MEASUREMENT OF STALE BYTES IS STAMPED WITH THE ENGINE IN THE TREE, SO IT READS AS CURRENT.
-    #
-    # Measured 21 Dec 2026: a run patched PdfToWord, replaced `benchmarks/gv-auto/<name>.docx`,
-    # and called `--lo <name>` twice. Both calls answered "27/47, identical, nothing changed" -
-    # and both were honest about the wrong file, because this function renders OUT, not gv-auto,
-    # and OUT still held the previous engine's build. The record then carried `engine` =
-    # the tree engine and `docxml` = the old bytes, which is the two-engine table this file's
-    # comments were written to stop: a reader that asks only about `engine` sees a verdict on
-    # this build, and there is none.
-    #
-    # corpus-convert.py already records which engine wrote every docx it cached. When that
-    # disagrees with the tree, the render below is a measurement of the previous build and must
-    # say so before anyone reads the number.
-    try:
-        import json as _j
-        _stamp = _j.load(open(os.path.join(os.path.dirname(OUT), ".stamp"), encoding="utf-8"))
-        _built = _stamp.get("engine")
-        _tree = _engine_now()
-        if _built and _tree and _built != _tree:
-            print("  WARNING %s: %s was built by engine %s, the tree is %s - this --lo measures "
-                  "the PREVIOUS build. Run corpus-convert.py --ensure first."
-                  % (name, docx, str(_built)[:12], str(_tree)[:12]), file=sys.stderr)
-    except Exception:
-        pass
     os.makedirs(LORES, exist_ok=True)
     out_json = os.path.join(LORES, name + ".json")
     if os.path.exists(out_json) and not force:

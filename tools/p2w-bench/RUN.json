@@ -1,8 +1,5 @@
 {
- "agents": [
-  "regrA-03",
-  "18_dB-02"
- ],
+ "agents": [],
  "attempts": 3,
  "class": "regression:Account_Opening_Form_Fillable_filled",
  "docs_improved": 0,
@@ -11,6 +8,6 @@
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "14:01",
- "started_ts": 1797841875.5128245
+ "started": "14:21",
+ "started_ts": 1797843092.1333673
 }

@@ -839,4 +839,5 @@
 {"at": "2026-12-21 13:24", "attempt": 31, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-21 13:43", "attempt": 32, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-21 13:43", "attempt": 33, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
-{"at": "2026-12-21 14:29", "attempt": 2, "class": "regression:Account_Opening_Form_Fillable_filled", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-21 14:41", "attempt": 1, "class": "regression:Account_Opening_Form_Fillable_filled", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-21 14:44", "attempt": 2, "class": "regression:Account_Opening_Form_Fillable_filled", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

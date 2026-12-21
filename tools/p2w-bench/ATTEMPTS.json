@@ -4821,18 +4821,6 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
- "regression:041122-Account_Opening_Form": {
-  "attempts": 1,
-  "history": [
-   {
-    "at": "2026-12-21 14:28",
-    "outcome": "reverted",
-    "reason": ""
-   }
-  ],
-  "last_attempt": "2026-12-21T08:58Z",
-  "state": "open"
- },
  "regression:06_rect_paid_stamp_red_transparent": {
   "attempts": 5,
   "first_seen": null,
@@ -5419,39 +5407,49 @@
  },
  "regression:Account_Opening_Form_Fillable_filled": {
   "attempts": 2,
+  "first_seen": null,
   "history": [
    {
-    "at": "2026-12-21 14:28",
-    "outcome": "reverted",
-    "reason": ""
-   },
-   {
-    "at": "2026-12-21 14:29",
+    "at": "2026-12-21 14:41",
     "changed": {
      "files": [],
      "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
     },
-    "completed": 0,
-    "moved": 0,
+    "completed": null,
+    "moved": 2,
     "outcome": "reverted",
-    "reason": "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING.",
+    "reason": "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 on share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model (DocxWriter:1834-1890), which emits w:line of 1-8 twips for 6.5pt text.",
+    "total": 2
+   },
+   {
+    "at": "2026-12-21 14:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
     "total": 2
    }
   ],
-  "last": "21 Dec 14:29",
-  "last_attempt": "2026-12-21T08:58Z",
+  "last": "21 Dec 14:44",
   "last_engine": "6179d975b",
-  "last_moved": 0,
+  "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 2,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING.",
+  "reason": "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
   "reasons": [
-   "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING."
+   "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 on share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model (DocxWriter:1834-1890), which emits w:line of 1-8 twips for 6.5pt text.",
+   "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text."
   ],
-  "state": "open"
+  "requeues": 0,
+  "status": "OPEN"
  },
  "regression:balance-sheet-two-columns-of-figures": {
   "attempts": 5,
