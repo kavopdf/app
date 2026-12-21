@@ -75,3 +75,22 @@ source does not have (`05_chars_extra`). That is attempt 2's job and it is not m
 If a build is found whose Google export contains the ring characters as text spans, this finding
 is wrong and the construct in that build is the answer. The check is one command: export, then
 `page.get_text("dict")` for spans of size < 9 below y = 520.
+
+## How big the class is (measured, this run)
+
+A scan of the Google store (`benchmarks/gverify/*.json`, the `failed` list of every record):
+
+    documents failing at least 3 of {04_chars_missing, 17_matched_runs, 45_char_accuracy, 59_shape_anchor}
+        **41 of 244**
+    the four checks across the corpus
+        59_shape_anchor   78 documents
+        04_chars_missing  61
+        17_matched_runs   53
+        45_char_accuracy  45
+
+`59_shape_anchor` is the second-largest failing check in the corpus after `18_displacement` (217), and
+the 41 documents above include the stamps, the seals, the forms, the equations and the trifold.
+
+**This is not a claim that all 41 have the same cause.** The mechanism is proved for `05` only: its
+ring is 69 characters the export does not carry, and the angle is not why. The other 40 need their
+own export read before anyone says they are the same defect.

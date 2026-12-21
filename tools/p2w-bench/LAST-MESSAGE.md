@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 21:13 → running IST · 5 min**
+**21 Dec 2026 · slot 21:13 → running IST · 6 min**
 
 
 ## Clean count
@@ -76,26 +76,6 @@
 > have - and it is not measured yet. Recording it as a win would have been the lie; recording it as
 > a refutation with both builds' numbers is what the next run needs to not rebuild it.
 
-### The run before this one said
-
-> Nothing moved in the clean count because nothing this run touched a document, and that was the
-> decision, not an accident. Both refusal counts read 0 on both renderers, so the stage was B and the
-> work was the pending list - and the first item the previous run left was not a pending row at all: the
-> docx leg of the commit gate could not see an engine change, so every attempt this pipeline makes was
-> unlandable whatever it did.
->
-> Measured on one tree, one build, one pod: with the rowgap post-pass on, 61 of 244 documents moved and
-> the pre-fix gate printed PASS. With this run's gate on the same tree it refuses and names 61. That is
-> the whole delivery. It buys no document today and it is worth a slot because the next attempt on
-> 18_displacement will now be refused if it lands unmeasured documents instead of passing on a table
-> that compared the store with itself.
->
-> The class itself was not attempted, on purpose: 18_displacement's two live routes are both closed by
-> measurement, not by opinion - the rung is a per-renderer trade, and the rowgap arm makes 25 of the 61
-> it moves worse. Re-running either would have burned the slot and produced the same table.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -115,7 +95,7 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 21:13 → running · 5 min |
+| Slot window | 21:13 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 14 |
 | Longest silence | **2.9 min** — from 21:13:23, after `slot claimed, taking pending row 1 (regression:05_round_company_seal_c` |
