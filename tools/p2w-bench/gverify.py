@@ -1055,6 +1055,7 @@ def matrix():
     names = [f[:-5] for f in sorted(os.listdir(RES)) if f.endswith(".json")]
     gf, lf = Counter(), Counter()
     both = gpass = lpass = 0
+    gpass_on = lpass_on = 0
     g_on = l_on = 0
     rows = []
     for n in names:
@@ -1073,9 +1074,11 @@ def matrix():
         # never re-measured, so it keeps the stamp of the engine that first converted that document
         # while the Google half is re-measured on every engine move. A reader who took a row as a
         # statement about HEAD was reading two engines as one.
-        if _record_current(n, g):
+        g_cur = _record_current(n, g)
+        l_cur = _record_current(n, l)
+        if g_cur:
             g_on += 1
-        if _record_current(n, l):
+        if l_cur:
             l_on += 1
         gg = set(g.get("failed") or [])
         ll = {k for k, v in (l.get("checks") or {}).items() if v.get("ok") is False}
@@ -1083,13 +1086,35 @@ def matrix():
         for c in ll: lf[c] += 1
         if not gg: gpass += 1
         if not ll: lpass += 1
+        # THE CLEAN COUNT ON THE ENGINE IN THE TREE, COUNTED AS THE PASS IS COUNTED.
+        #
+        # The two headline lines below counted every pair in the store, including rows whose
+        # bytes this build does not emit, while `--report` counted only the current rows. Measured
+        # 21 Dec: `--report` printed "235 verified | 13 pass every check offered" and `--matrix`
+        # printed "Google Docs : 21 of 244" in the same run, and the 8 documents between the two
+        # numbers were all rows on an older engine - 4 hand-note and 4 scan documents on
+        # 52aee07e3fb0f26f whose verdicts describe bytes this tree does not write. A number that
+        # mixes engines is not a clean count, and printing it unlabelled next to the LO number is
+        # the disagreement OWNERSHIP 4f says the run that sees it must resolve.
+        if g_cur and not gg: gpass_on += 1
+        if l_cur and not ll: lpass_on += 1
     if not both:
         print("no document has both renders yet")
         return 2
     print("# Google Docs vs LibreOffice - the 42 checks, %d documents\n" % both)
     print("Same source PDF, same instrument. Only the renderer differs.\n")
-    print("    LibreOffice : %d of %d pass every check offered" % (lpass, both))
-    print("    Google Docs : %d of %d pass every check offered\n" % (gpass, both))
+    # BOTH CLEAN COUNTS, BOTH LABELLED, NEVER ONE (OWNERSHIP 4g).
+    print("    on the engine in the tree        <- the only number that can be acted on")
+    print("      LibreOffice : %d of %d current pairs pass every check offered" % (lpass_on, l_on))
+    print("      Google Docs : %d of %d current pairs pass every check offered" % (gpass_on, g_on))
+    print("    across all engines               <- the honest total, including rows not re-measured")
+    print("      LibreOffice : %d of %d pairs pass every check offered" % (lpass, both))
+    print("      Google Docs : %d of %d pairs pass every check offered\n" % (gpass, both))
+    _gstale = both - g_on
+    _lstale = both - l_on
+    if _gstale or _lstale:
+        print("    %d Google and %d LibreOffice pair(s) are on an older engine and are counted only"
+              " in the across-all row above.\n" % (_gstale, _lstale))
     print("## Which engine each half was measured on\n")
     # THE ENGINE LINE MUST NAME THE ENGINE THE RECORDS CARRY, NOT THE ONE IN THE TREE TODAY.
     #
@@ -1148,8 +1173,9 @@ def matrix():
                   % (now or "unknown"))
         else:
             print("    tree now           : %s  <- %d of %d pair(s) not on this engine; the other "
-                  "%d are current by their bytes, so this table is not stale"
-                  % (now or "unknown", _short, both, both - _short))
+                  "%d are current by their bytes. The clean counts above are printed both ways "
+                  "because of the %d that are not"
+                  % (now or "unknown", _short, both, both - _short, _short))
     print("    Google on the tree engine      : %d of %d pairs" % (g_on, both))
     print("    LibreOffice on the tree engine : %d of %d pairs" % (l_on, both))
     print()
