@@ -1120,6 +1120,107 @@ def unchanged_bytes_set():
     return changed, "engine %s, %d of %d moved" % (was, len(changed), of)
 
 
+# WHAT THE CONVERSION READS. A change to any of these can move a `.docx`; nothing else in the tree
+# can. The list is explicit and not a directory on purpose: `tools/p2w-bench/` also holds the state
+# files every run rewrites (RUN.json, ATTEMPTS.json, TIMELINE.jsonl), and a clause that fired on a
+# heartbeat would refuse every commit in the pipeline.
+BUILD_INPUTS = (
+    "app/src/main/java",
+    "benchmarks/p2w.py",
+    "tools/p2w-bench/corpus-convert.py",
+    "tools/p2w-bench/rowgap.py",
+    "tools/p2w-bench/page-fit.py",
+    "tools/p2w-bench/merge-anchor-carriers.py",
+    "tools/p2w-bench/merge-baseline-paragraphs.py",
+    "tools/p2w-bench/ocr-sidecar.py",
+)
+
+
+def build_inputs_moved():
+    """Did THIS working tree change something that can move a `.docx`?
+
+    THE QUESTION THE GATE COULD NOT ASK. Measured 21 Dec, in the run that wrote
+    FINDINGS/21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS-AND-THE-GATE-PASSED-IT-21DEC-relay.md: the
+    rowgap post-pass was switched on (`rowgap.py enabled()` 0 -> 1), the corpus was rebuilt, 61 of
+    244 documents' `word/document.xml` moved, 25 of them got worse - and `regress.py --check`
+    printed PASS, naming not one of the 25. The reason is structural, not a bug in a comparison:
+    `docx_regressions()` compares RANKING.csv against HEAD's RANKING.csv, and RANKING.csv is not
+    rewritten by a build. So the table compared the store against itself, and "did the store get
+    worse" has the answer no. The Google leg already refuses to be silent in this situation (see
+    the guard beginning "A GOOGLE LEG THAT CANNOT SEE THE CHANGE MUST SAY SO, NOT PASS"); the docx
+    leg had no equivalent.
+
+    A rebuild of an unchanged tree is NOT this question. On a pod that has just cloned and built
+    `HEAD`, one or two documents can come back with bytes that differ from the committed manifest
+    for reasons that belong to the pod (a font, an OCR sidecar, a zip the build wrote differently),
+    and those documents are already named by the NO BASELINE lines. Refusing every commit on a
+    fresh pod would be a gate that cannot be obeyed, which is its own defect. What this function
+    separates is: did a COMMIT'S change move bytes, or did the pod merely rebuild?
+    """
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "HEAD", "--"]
+                           + list(BUILD_INPUTS), capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return False
+        return bool((r.stdout or "").strip())
+    except Exception:
+        return False
+
+
+def moved_unmeasured():
+    """The documents whose built `.docx` no Google verdict of theirs describes.
+
+    A VERDICT IS A FACT ABOUT BYTES, AND THE STORE NAMES THE BYTES. Every row in
+    `benchmarks/gverify/` carries the `word/document.xml` hash it was taken on (244 of 244 today),
+    and the built `.docx` carries the hash this build emits. When the two differ, there is no
+    measurement of the document as it now is - so the gate has no number for it and may not print
+    "no document got worse" about it. This returns exactly those documents.
+
+    WHY THE POPULATION IS A SCAN AND NOT A LIST. The first form of this clause read
+    `benchmarks/DOCX-CHANGED.json`'s todo list. Measured 21 Dec, with the rowgap post-pass switched
+    on and the corpus rebuilt: 62 documents' `word/document.xml` had moved, and
+    `corpus-changed.py --record` REFUSED to write the list ("score them first"), so the file still
+    named the previous build's 1 document - and the clause refused on a population of 1 while the
+    change had moved 62. The second form hashed the whole `.docx` against HEAD's manifest and got
+    244 of 244 on a plain rebuild, because the zip carries a per-entry timestamp (the same reason
+    `grestamp.py` compares entry CONTENT and not the file). A gate whose population comes from a
+    file, or from a hash that moves when nothing did, is the same disease as a number that does not
+    describe the thing it is printed against. `word/document.xml` is stable across builds of the
+    same sources and moves exactly when the document does, so it is the test.
+
+    NOT A REFUSAL OF THE OLD BEHAVIOUR. A row with no `docxml` still falls back to the engine stamp
+    (`_verdict_on_this_build`), which is the convention this store has carried since it was
+    written; a document that is not built on this pod has no current hash to compare, so it says
+    nothing. Only a row that NAMES a `word/document.xml` and names one this build does not emit is
+    counted - a mismatch that is a fact, not an inference.
+    """
+    out = []
+    try:
+        names = sorted(f[:-5] for f in os.listdir(DOCX_OUT) if f.endswith(".docx"))
+    except Exception:
+        return out
+    for name in names:
+        now = _docxml_sha(name)
+        if not now:
+            continue                      # not built here: nothing to compare against
+        p = os.path.join(ROOT, "benchmarks", "gverify", name + ".json")
+        if not os.path.exists(p):
+            out.append((name, "no Google verdict at all"))
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            out.append((name, "unreadable Google verdict"))
+            continue
+        was = d.get("docxml")
+        if not was:
+            continue                      # old row: the engine stamp is its evidence
+        if was != now:
+            out.append((name, "its verdict is on document.xml %s, this build emits %s"
+                        % (was[:8], now[:8])))
+    return out
+
+
 def docx_regressions(gbase=None):
     global _DEBT_N
     cur, base = read_rank(RANK), read_rank(RANK_BASE)
@@ -1494,6 +1595,43 @@ def docx_regressions(gbase=None):
                       ' document already failing it can lose a great deal and keep its count.')
         _lines.append('A fidelity cost that buys a check is allowed; one that buys nothing is not.')
         return _kept, chr(10).join(_lines)
+    # A DOCUMENT THIS COMMIT MOVED AND NOBODY RE-MEASURED IS NOT A PASS, IT IS A BLIND SPOT.
+    #
+    # Measured 21 Dec (FINDINGS/21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS-AND-THE-GATE-PASSED-IT-21DEC-relay.md):
+    # the rowgap post-pass was switched on, 61 of 244 documents moved, 25 got worse on the
+    # LibreOffice leg - and this gate printed PASS. Every clause above is a comparison of two
+    # numbers, and for a document whose bytes moved and was not re-measured both numbers are the
+    # SAME number, so every clause is silent by construction. The gate was not lying; it was
+    # answering a narrower question than the verdict it printed.
+    #
+    # The fix is not to re-measure here - that costs 90 s a document and this gate runs in a
+    # pre-commit hook - it is to stop printing a verdict the gate has not earned. A document whose
+    # `word/document.xml` this build moved, and whose stored verdict names a different
+    # `word/document.xml`, has no measurement. The commit is refused, and the documents are named,
+    # so the run measures them (or reverts the change) instead of reading PASS.
+    #
+    # WHY THIS IS NOT A LOOSENING AND NOT A WEDGE. It fires only when the working tree differs from
+    # HEAD in something the conversion READS (see BUILD_INPUTS) - i.e. only for a commit that could
+    # have moved the bytes. A pod that has just cloned HEAD and built it has not changed a build
+    # input, so a rebuild that leaves one document with different bytes (measured today:
+    # Prakashan_Print_Fidelity_Handbook) is named by the NO BASELINE line above and does not stop
+    # the commit; that row's staleness predates this tree.
+    if build_inputs_moved():
+        _blind = moved_unmeasured()
+        if _blind:
+            _lines = ['%d document(s) have NO measurement of the bytes this change produces:'
+                      % len(_blind)]
+            for _d, _why in _blind[:12]:
+                _lines.append('  %s  %s' % (_d, _why))
+            if len(_blind) > 12:
+                _lines.append('  ... and %d more' % (len(_blind) - 12))
+            _lines.append('The LibreOffice table clauses above compare RANKING.csv with HEAD\'s'
+                          ' RANKING.csv, and a build does not rewrite RANKING.csv, so for these'
+                          ' documents they compared the store with itself. Measure them'
+                          ' (`gverify.py --lo <name>` for the LibreOffice leg, a Google render for'
+                          ' the primary one) or revert the change. Do not read this as a'
+                          ' regression: it is the gate saying it has no number.')
+            return _kept, chr(10).join(_lines)
     worse = _kept
     return worse, ""
 

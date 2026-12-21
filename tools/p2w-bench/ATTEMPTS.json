@@ -1685,6 +1685,27 @@
   "last_attempt": "2026-12-07T14:25Z",
   "state": "open"
  },
+ "INSTRUMENT_docx_gate_blind_to_the_change": {
+  "attempts": 1,
+  "first_seen": "2026-12-21 15:11",
+  "history": [
+   {
+    "at": "2026-12-21 15:11",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/regress.py"
+     ],
+     "last_engine_commit": "21688bec0"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. regress.py --check printed PASS on a commit that moved 62 documents' word/document.xml and was not measured on them; every clause compares two stored numbers and for those documents both numbers are the same number. The docx leg now refuses: a built .docx whose word/document.xml no verdict of its own names is a document the gate has no number for. Measured on the same build, same pod: HEAD's regress.py PASS; this one REFUSED naming 62 (rowgap post-pass on). Clean tree still PASS in 2.7 s."
+   }
+  ],
+  "last_attempt": "2026-12-21T15:11Z",
+  "state": "open"
+ },
  "INSTRUMENT_score_starvation": {
   "attempts": 1,
   "first_seen": "2026-12-20 01:10",
