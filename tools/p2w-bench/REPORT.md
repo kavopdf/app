@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-22 03:05
+# Fixer report - 2026-12-22 03:59
 
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 03:05 → running IST · 44 min**
+**22 Dec 2026 · slot 03:59 → running IST · 13 min**
 
 
 ## Clean count
@@ -16,12 +16,12 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 127 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -29,65 +29,27 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (85 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:36 | **reverted** | None/None | the text-matrix size arm (g.size from tp.getYScale()) fixes the 1 pt body and 8 checks on the form, but renders 11 pages against the source's 9 - a NEW page-count refusal on the very document the row is about. Refuted. Full-corpus control: 17 of 244 document.xml changed, 227 byte-identical; of the 1 |
+| 04:10 | **reverted** | 0/243 | spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer |
 
 ## Why nothing moved, in this run's own words
 
-> No patch could be committed, and this is the reason in this run's own words.
->
-> The run went to pending row 1, `regression:041122-Account_Opening_Form`, and it found a real
-> defect that no earlier attempt had named: the document's entire body is emitted at 1 pt. Measured
-> on the committed corpus build, 1174 of 1174 text runs carry `w:sz="2"`. Corpus-wide it is exactly
-> 2 documents of 244 - the two Account Opening Forms - and every other document's dominant size is
-> 6.5 to 11 pt. It is not a corpus-wide catastrophe; it is these two forms.
->
-> The cause is measured, not reasoned. A debug print in `PdfToWord.java:2257` on the real PDF:
->
->     fs=1.0 inPt=6.0 trmY=6.0 sizePt=6.0 size=1.0
->
-> The page sets `Tf 1.0` and carries the drawn size in the text matrix. `getFontSize()` returns the
-> raw Tf operand, 1.0. `getFontSizeInPt()` and `getYScale()` return 6.0. The emitted `w:sz` comes
-> from `g.size` (`Line.size = g.size`, then `new Run(..., size, ...)`), so the run is written at 1 pt
-> while the layout model is already at 6 pt.
->
-> So the arm was: `g.size` from `tp.getYScale()`. It fixes the body. On LibreOffice, same instrument
-> both legs, the form goes 26 to 27 and clears `10_font_sizes`, `23_line_pitch`, `25_invisible_text`,
-> `34a_span_size_match` and `42_justification_edges`. And it renders 11 pages against a source of 9.
->
-> That is the refutation, and it is the useful part. HEAD renders this document at exactly 9 pages
-> because 1 pt glyphs fit inside a 6 pt layout model. Draw them at the size the page names and the
-> document runs two pages long. Fixing the size without re-fitting the line box adds a page-count
-> refusal on the primary renderer, on the document the row exists for - which Stage A forbids and
-> which `regress.py` refuses by name. The narrow version that skips the `Tf=1.0` case is no better:
-> of the 17 documents whose `word/document.xml` the change moves, 5 get better, 5 get worse and 7 are
-> unchanged, and two of the worse lose a check each. A trade is not a fix.
->
-> Two things came out of it that the next run can use. `getYScale()` is the correct size expression
-> and it is free on 227 of 244 documents, so it belongs in whatever the real fix is. And
-> `Prakashan_Print_Fidelity_Handbook` moves 24 to 37 on the same term, its largest single-document
-> move in months, blocked only by `61_blank_not_filled` - that document is worth an arm of its own.
->
-> The instrument lesson is the third result. Diffing this run's renders against the committed
-> `benchmarks/gverify-lo` rows produced 46 phantom regressions, almost all `54_image_dpi` and
-> `35_rotation`, on documents whose bytes never changed. The store was rendered by a different
-> `soffice` invocation. Any before/after has to be same-instrument, and where 227 documents are
-> byte-identical, that argument is stronger than re-rendering them.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
@@ -102,20 +64,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrA-01` | diagnose the +83 line wrap and the 1 pt body, and pr | 03:38 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:05 → running · 44 min |
+| Slot window | 03:59 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
-| Longest silence | **25.2 min** — from 03:11:33, after `relay: writing the report` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **28 min of 33 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 28 |
+| Longest silence | **10.2 min** — from 03:59:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **10 min of 12 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,10 +83,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| build - compiling the engine | **4 min** | `###` |
-| fix - diagnose and change the engine | **6 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| fix - diagnose and change the engine | **10 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

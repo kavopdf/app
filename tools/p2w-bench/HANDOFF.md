@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:05 |
+| started | 03:59 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
 - `15:35` attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead
 - `16:27` attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)
 - `16:53` agent deployed: Account_Opening_Form_Fillable_filled / page-fit - can the drawn size come from the text matrix's scaleY while the line pitch and p
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:44` agent deployed: 041122 page count / A - does a page-count-neutral variant of the tmScale size fix exist - reproduced 9->
 - `02:44` agent deployed: 18_displacement residual / B - shape of the 217-document residual from the committed store - 31 flat offsets, 0
 - `03:38` agent deployed: regression:041122-Account_Opening_Form / A - diagnose the +83 line wrap and the 1 pt body, and propose a patch
+- `04:10` attempt 39 on 18_displacement -> reverted (0/243 moved)
 
 ## Where the rest of the state lives
 

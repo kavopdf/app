@@ -66,6 +66,20 @@ LIMITS = {
     # nothing is left out (user, 07 Dec: "kuch bhi bachna nhi chahiye"), but the work is to VERIFY the
     # refutation, not to re-open the question. One attempt is the whole job.
     'defect-group-closed': 1,
+    # A CHECK CLASS THAT IS THE SOLE BLOCKER ON 47 DOCUMENTS IS NOT A THREE-ATTEMPT CLASS.
+    #
+    # LIMITS is keyed by the pending row's `kind`, and a class key like `18_displacement` has no
+    # colon and no entry, so `limit_for` fell through to MAX_ATTEMPTS = 3 - while the class was
+    # parked at 38 recorded attempts. Measured 21 Dec on the 243 byte-current Google records: of
+    # the 47 documents that fail EXACTLY ONE check, all 47 fail `18_displacement` and nothing else,
+    # and no other check has a single solo document. Google clean is 21 of 243; the 47 are the only
+    # documents one check away from clean, so the class is worth 21 -> 68 on its own.
+    #
+    # A parked class is invisible work: pending.py:263 keeps those rows only as `blocked_by_skip`,
+    # so the queue shows 178 rows while the highest-leverage one is not among them. The user's rule
+    # of 07 Dec applies at least as strongly here - a big construct that has survived several angles
+    # gets more tries, not three. Ten, the same as `defect-group-big`.
+    '18_displacement': 10,
     # A MEASUREMENT ROW IS NOT AN ATTEMPT ROW.
     #
     # Measured 07 Dec: regression-proxy carried no entry here, so limit_for() fell through to

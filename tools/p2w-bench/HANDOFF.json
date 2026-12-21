@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "03:06",
-   "text": "agent deployed: --agent /  - "
-  },
-  {
    "at": "03:11",
    "text": "attempt 3 on open:very-long-single-column-table -> reverted"
   },
@@ -623,6 +619,10 @@
   {
    "at": "03:38",
    "text": "agent deployed: regression:041122-Account_Opening_Form / A - diagnose the +83 line wrap and the 1 pt body, and propose a patch"
+  },
+  {
+   "at": "04:10",
+   "text": "attempt 39 on 18_displacement -> reverted (0/243 moved)"
   }
  ],
  "plan": "",

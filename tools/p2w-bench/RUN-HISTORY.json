@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "Band-gap branch brief",
-   "Refusal inventory"
-  ],
-  "attempts": 4,
-  "class": "page-count:Account_Opening_Form_Fillable_filled",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797146841.9814172,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "12:18",
-  "started_ts": 1797144483.4557104,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 39.3
- },
- {
-  "agents": [
    "lineA-01",
    "plusA-01"
   ],
@@ -1104,5 +1085,23 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 7.4
+ },
+ {
+  "agents": [
+   "regrA-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797890939.3621972,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "03:05",
+  "started_ts": 1797888938.7661161,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 33.3
  }
 ]

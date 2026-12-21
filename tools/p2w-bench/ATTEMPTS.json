@@ -1225,9 +1225,9 @@
   "requeues": 0,
   "reset_at": "2026-12-21T22:40Z",
   "skipped_at": "22 Dec 04:10",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T22:40Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

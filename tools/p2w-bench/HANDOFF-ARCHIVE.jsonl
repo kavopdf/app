@@ -1843,3 +1843,4 @@
 {"_list": "agents", "_entry": {"id": "regrB-06", "class": "regression:14_stamp_chars_positioned_td", "angle": "B", "question": "which construct makes LibreOffice render a rotated text box rotated", "expected": "01:20", "deployed": "00:51", "status": "landed", "finding": "FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md", "deployed_at": "2026-12-21T00:51", "landed_at": "2026-12-21T04:35"}}
 {"_list": "notes", "_entry": {"at": "03:06", "text": "agent deployed: --agent /  - "}}
 {"_list": "agents", "_entry": {"id": "--ag-01", "class": "--agent", "angle": "", "question": "", "expected": "", "deployed": "03:06", "status": "running", "finding": "", "deployed_at": "2026-12-21T03:06"}}
+{"_list": "notes", "_entry": {"at": "03:06", "text": "agent deployed: --agent /  - "}}

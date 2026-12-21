@@ -1221,11 +1221,11 @@
    "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-21T08:13Z",
+  "reset_at": "2026-12-21T22:40Z",
   "skipped_at": "21 Dec 19:57",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T22:40Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
@@ -4967,36 +4967,31 @@
     "total": null
    },
    {
-    "at": "2026-12-22 03:10",
-    "outcome": "reverted",
-    "reason": ""
-   },
-   {
-    "at": "2026-12-22 03:11",
+    "at": "2026-12-22 02:37",
     "changed": {
      "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+     "last_engine_commit": null
     },
-    "completed": 0,
-    "moved": 0,
+    "outcome": "refuted",
+    "reason": "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-22 03:36",
     "outcome": "reverted",
-    "reason": "the whole document is written at 1pt because runsOf passes the Tf operand (1) instead of the drawn size (6); fixing it makes the text right and the document render at 11 pages against its 9 in LibreOffice, which is a new refusal - see FINDINGS/22DEC-ROW1-041122-IS-WRITTEN-AT-ONE-POINT-BECAUSE-Tf-IS-NOT-THE-DRAWN-SIZE-22DEC-relay.md",
-    "total": null
+    "reason": "the text-matrix size arm (g.size from tp.getYScale()) fixes the 1 pt body and 8 checks on the form, but renders 11 pages against the source's 9 - a NEW page-count refusal on the very document the row is about. Refuted. Full-corpus control: 17 of 244 document.xml changed, 227 byte-identical; of the 17, same-instrument LO 5 better / 5 worse / 7 unchanged. Numbers in FINDINGS/22DEC-THE-TEXT-MATRIX-SIZE-ARM-FIXES-THE-1PT-BODY-AND-BREAKS-THE-PAGE-COUNT-22DEC-fixer.md"
    }
   ],
-  "last": "22 Dec 03:11",
-  "last_attempt": "2026-12-21T21:40Z",
+  "last": "22 Dec 02:37",
+  "last_attempt": "2026-12-21T22:06Z",
   "last_engine": "ec8a8f768",
   "outcomes": [
    "reverted",
-   "reverted",
-   "reverted"
+   "refuted"
   ],
-  "reason": "the whole document is written at 1pt because runsOf passes the Tf operand (1) instead of the drawn size (6); fixing it makes the text right and the document render at 11 pages against its 9 in LibreOffice, which is a new refusal - see FINDINGS/22DEC-ROW1-041122-IS-WRITTEN-AT-ONE-POINT-BECAUSE-Tf-IS-NOT-THE-DRAWN-SIZE-22DEC-relay.md",
+  "reason": "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md",
   "reasons": [
    "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md",
-   "buildTables joined the page border stroke rect [0.12,0.12,595.40,842.02] to the form's 20 row rules (x 22.80..572.72): one table rows=24 cols=3 colX=[22.80 40.94 572.72 595.53], the 456-twip third column being the page right margin, empty in all 24 rows. Filtering full-page-width horizontals and page-edge verticals gave rows=22 cols=2 colX=[22.80 40.94 572.72] on 041122, but word/document.xml moved on 50 of 244 documents and regress.py --check REFUSED: 49 unmeasured on the new engine, and google-safe caught a construct spreading - 62_two_col_newsletter_pull_quote w:drawing 19 (mark 6) wp:anchor 19 (mark 6), bank-statement-5-pages w:before-any 714 (mark 674). Reverted, engine rebuilt at HEAD, corpus reconverted, regress.py --check PASS.",
-   "the whole document is written at 1pt because runsOf passes the Tf operand (1) instead of the drawn size (6); fixing it makes the text right and the document render at 11 pages against its 9 in LibreOffice, which is a new refusal - see FINDINGS/22DEC-ROW1-041122-IS-WRITTEN-AT-ONE-POINT-BECAUSE-Tf-IS-NOT-THE-DRAWN-SIZE-22DEC-relay.md"
+   "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md"
   ],
   "requeues": 0,
   "state": "open",
