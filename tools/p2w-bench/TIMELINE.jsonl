@@ -35204,3 +35204,8 @@
 {"t": 1797867585.093248, "ist": "21:09:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797867585.1289446, "ist": "21:09:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797867592.269588, "ist": "21:09:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797867796.0853631, "ist": "21:13:16", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797867796.0954554, "ist": "21:13:16", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 39 min, last heartbeat"}
+{"t": 1797867796.1252728, "ist": "21:13:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797867796.1479688, "ist": "21:13:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797867803.8995054, "ist": "21:13:23", "ev": "beat", "d": "slot claimed, taking pending row 1 (regression:05_round_company_seal_curved_text)"}

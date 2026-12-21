@@ -1,14 +1,13 @@
 {
- "started_ts": 1797864152.9696755,
- "started": "20:12",
- "window_for_claim": 1797864152.9696755,
+ "started_ts": 1797867788.5880842,
+ "started": "21:13",
  "ended_ts": null,
  "ended": null,
- "attempts": 3,
- "kept": 3,
- "agents": [
-  "the source row pitch for the 47 one-check documents",
-  "every reader that takes a document name from a JSON field"
- ],
- "docs_improved": 0
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
