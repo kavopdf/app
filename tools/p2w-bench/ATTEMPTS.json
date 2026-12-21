@@ -5406,7 +5406,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:Account_Opening_Form_Fillable_filled": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -5432,21 +5432,35 @@
     "outcome": "reverted",
     "reason": "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
     "total": 2
+   },
+   {
+    "at": "2026-12-21 15:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column",
+    "total": null
    }
   ],
-  "last": "21 Dec 14:44",
+  "last": "21 Dec 15:35",
   "last_engine": "6179d975b",
   "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 2,
   "outcomes": [
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
+  "reason": "patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column",
   "reasons": [
    "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 on share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model (DocxWriter:1834-1890), which emits w:line of 1-8 twips for 6.5pt text.",
-   "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text."
+   "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
+   "patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column"
   ],
   "requeues": 0,
   "status": "OPEN"

@@ -34786,3 +34786,8 @@
 {"t": 1797847486.261337, "ist": "15:34:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797847486.284242, "ist": "15:34:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797847492.6204317, "ist": "15:34:52", "ev": "beat", "d": "row1: measuring the Account forms before patch A"}
+{"t": 1797847519.645788, "ist": "15:35:19", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797847521.3733375, "ist": "15:35:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797847521.4271214, "ist": "15:35:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847525.8909147, "ist": "15:35:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847530.3465219, "ist": "15:35:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
