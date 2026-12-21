@@ -951,7 +951,16 @@ def add(args):
             print("warning: could not clear the carry-over - %s: %s"
                   % (type(exc).__name__, exc))
     row.setdefault("outcomes", []).append(outcome)
-    row["last"] = row.get("last")
+    # A LINE THAT READ AND WROTE THE SAME VALUE NEVER ADVANCED THE CLOCK.
+    #
+    # This was `row["last"] = row.get("last")` - a no-op. So `last` kept whatever an earlier writer
+    # had left there and every consumer that asks "when was this class last attempted" read a stale
+    # date. Measured 21 Dec 2026: `18_displacement` carried `last: 2026-12-06 07:40` after attempt 31
+    # was recorded at 13:24 on 21 Dec, and `round.py --release-fixer` refused the release with
+    # "Nothing recorded means the slot produced nothing" - the run had recorded a measured attempt
+    # and the ledger could not see it. That is the same shape as the STAGE.json zero in 91a52fa5d:
+    # a field that exists, is read by a gate, and never says what it is asked.
+    row["last"] = ist()
     if args.moved is not None and args.total:
         row["last_moved"] = args.moved
         # A MOVED COUNT WITHOUT ITS SOURCE IS A NUMBER THAT CANNOT BE CHECKED.
