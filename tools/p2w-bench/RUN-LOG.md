@@ -198,3 +198,4 @@
 | 21 Dec 11:53 | fixer | slot claimed - fixer running |
 | 21 Dec 12:20 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> reverted (0/42 moved) |
 | 21 Dec 12:32 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> lead |
+| 21 Dec 12:34 | fixer | slot FORCED released - no reason given |
