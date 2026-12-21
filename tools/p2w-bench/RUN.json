@@ -1,7 +1,5 @@
 {
- "agents": [
-  "regrA-01"
- ],
+ "agents": [],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
@@ -10,6 +8,6 @@
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "03:05",
- "started_ts": 1797888938.7661161
+ "started": "03:59",
+ "started_ts": 1797892149.199521
 }
