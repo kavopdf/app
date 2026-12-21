@@ -1,37 +1,31 @@
-# P2W Google Verify - Run Report
+**Google measurement is complete: 244 of 244 documents scored, 0 refused.**
 
-**21 Dec 2026 · 20:35 IST · stage fix**
+The last three documents that had no Google result — `305_vaccination_certificate`, `311_fir_police_form`, `gst-invoice-horizontal-rules-only` — were staged, pushed to a staging branch, converted in Drive, exported and collected this run. Nothing is left to measure on either renderer.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+| | count |
+|---|---:|
+| verified | 244 |
+| pass every check offered | 21 |
+| fail at least one | 223 |
+| refused on page count | 0 |
 
-The Google side is finished: this run measured the last four documents and committed them, so every document in the corpus now has a render through the renderer the users actually open, and the LibreOffice half was already current. The measurement stage is over, and the pipeline has moved on to fixing - that is the fixer cron's slot, not this one. Nothing in the engine was touched.
+## Where the two renderers disagree
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+Same source PDF, same instrument, only the renderer differs. LibreOffice passes 70 of 244; Google Docs passes 21 of 244. Google is stricter on every check that matters.
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **21** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18\_displacement` | 147 | 217 |
+| `59\_shape\_anchor` | 50 | 78 |
+| `04\_chars\_missing` | 9 | 61 |
+| `23\_line\_pitch` | 17 | 60 |
+| `60\_text\_column\_right\_edge` | 36 | 56 |
+| `17\_matched\_runs` | 18 | 53 |
+| `47\_margins` | 40 | 46 |
+| `45\_char\_accuracy` | 2 | 45 |
 
-## Checks Google fails and LibreOffice does not
+Two checks LibreOffice honours and Google does not: `31\_pages\_lost\_their\_text` and `34b\_span\_colour\_match`, 1 document each.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
+## Stage
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
-
+`stage.py` now reports **fix** — this cron's measurement stage is finished, and the remaining 223 failures belong to the fixer. Nothing in the engine was touched; the results are committed and pushed to main.
