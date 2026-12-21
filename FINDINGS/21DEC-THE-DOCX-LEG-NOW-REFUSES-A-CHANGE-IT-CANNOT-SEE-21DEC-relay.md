@@ -17,14 +17,30 @@ rewrite `RANKING.csv` — so for a document whose bytes this commit moved and no
 every clause compared the store with itself, and "did the store get worse" has the answer no.
 
 Measured this run, not quoted: with the rowgap post-pass switched on (`rowgap.py enabled()`
-0 → 1) and the corpus rebuilt, 62 of 244 documents' `word/document.xml` moved. On that tree:
+0 → 1) and the corpus rebuilt, 61 of 244 documents' `word/document.xml` moved. On that tree:
 
 | gate | verdict |
 |---|---|
 | `HEAD`'s `regress.py --check` (`git show HEAD:…`) | **PASS** — "nothing got worse in both formats, and the table matches this engine" |
-| this run's `regress.py --check` | **REFUSED**, exit 1, naming **62** documents |
+| this run's `regress.py --check` | **REFUSED**, exit 1, naming **61** documents |
 
 Same pod, same build, same corpus, same second. The only difference is the clause.
+
+
+## Both legs, re-measured against the store as it stands
+
+The first before/after was taken while HEAD was `21688bec0`. The `:20 gverify` cron then re-measured
+Google and landed `ff22407d1`, so the pair was re-measured on the store that exists now, with the
+corpus built with rowgap on and nothing else changed:
+
+| gate | on the rowgap tree |
+|---|---|
+| `ff22407d1`'s `regress.py` (the pre-fix code, `git show ff22407d1:…`) | **PASS** — "docx: no document got worse, and no new one joined the debt" |
+| this run's `regress.py` | **REFUSED**, naming **61** |
+
+And the third leg, which is the one that keeps this from being a wedge: with rowgap reverted and the
+corpus rebuilt, `moved_vs_head()` returns **0 of 244**, `moved_unmeasured()` returns **0**, and
+`--check` prints **PASS** in 2.7 s.
 
 ## The clause
 
@@ -33,7 +49,7 @@ A verdict is a fact about BYTES, and the store names the bytes: all 244 rows in
 `word/document.xml` no verdict of its own names is a document the gate has **no number for**, and a
 gate with no number may not print "no document got worse" about it.
 
-    docx: 62 document(s) have NO measurement of the bytes this change produces:
+    docx: 61 document(s) have NO measurement of the bytes this change produces:
       03_stamp_vertical_90deg  its verdict is on document.xml a7cc3773, this build emits f214f783
       ...
     The LibreOffice table clauses above compare RANKING.csv with HEAD's RANKING.csv, and a build
@@ -58,7 +74,7 @@ Both were measured, both were wrong, and the second one is the reason the clause
 
 | population | what it did | why it is wrong |
 |---|---|---|
-| `benchmarks/DOCX-CHANGED.json`'s todo list | refused on a population of **1** while the change had moved **62** | `corpus-changed.py --record` REFUSED to write the list ("score them first"), so the file still named the previous build's 1 document. A gate whose population comes from a file a run can forget to write is a number that does not describe the thing it is printed against. |
+| `benchmarks/DOCX-CHANGED.json`'s todo list | refused on a population of **1** while the change had moved **61** | `corpus-changed.py --record` REFUSED to write the list ("score them first"), so the file still named the previous build's 1 document. A gate whose population comes from a file a run can forget to write is a number that does not describe the thing it is printed against. |
 | whole-file sha256 vs HEAD's `DOCX-HASHES.json` | **244 of 244** moved on a plain rebuild | the zip carries a per-entry timestamp — the same reason `grestamp.py` compares entry CONTENT. A hash that moves when nothing did cannot separate a change from a rebuild. |
 
 `word/document.xml` is stable across builds of the same sources and moves exactly when the document
@@ -93,5 +109,5 @@ re-measure". Both were named and both were fixed by the build, not by a restamp:
 | refusals 0 of 242 Google, 0 of 244 LO | `gverify.py --report` |
 | 242 of 242 Google rows current, 244 of 244 LO | `gverify.py --report` |
 | 244 PDFs, 244 .docx, engine `bd92cc904b0c3beb` | `corpus-fetch.sh`, `corpus-convert.py --status` |
-| 62 documents moved with rowgap on | `corpus-convert.py --force` then the clause's own scan |
+| 61 documents moved with rowgap on | `corpus-convert.py --force` then the clause's own scan |
 | PASS / REFUSED on the same tree | `regress.py --check`, HEAD's copy and this one |

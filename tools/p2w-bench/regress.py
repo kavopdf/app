@@ -1167,42 +1167,72 @@ def build_inputs_moved():
         return False
 
 
-def moved_unmeasured():
-    """The documents whose built `.docx` no Google verdict of theirs describes.
+def moved_vs_head():
+    """The documents whose `word/document.xml` differs from HEAD's committed manifest.
 
-    A VERDICT IS A FACT ABOUT BYTES, AND THE STORE NAMES THE BYTES. Every row in
-    `benchmarks/gverify/` carries the `word/document.xml` hash it was taken on (244 of 244 today),
-    and the built `.docx` carries the hash this build emits. When the two differ, there is no
-    measurement of the document as it now is - so the gate has no number for it and may not print
-    "no document got worse" about it. This returns exactly those documents.
+    HEAD's `benchmarks/DOCX-HASHES.json` is the manifest of the last landed build, and it holds the
+    sha256 of `word/document.xml` - NOT of the .docx file, because a .docx is not deterministic as a
+    file: two conversions of one PDF by one engine differ only in zip local-header timestamps
+    (corpus-changed.py's `_sha` measured that on 24 Nov). `word/document.xml` is the part the engine
+    writes, it is stable across builds of the same sources, and it moves exactly when the document
+    moves. That is the test, and it is the same quantity `gverify.py` stamps on every row.
 
-    WHY THE POPULATION IS A SCAN AND NOT A LIST. The first form of this clause read
-    `benchmarks/DOCX-CHANGED.json`'s todo list. Measured 21 Dec, with the rowgap post-pass switched
-    on and the corpus rebuilt: 62 documents' `word/document.xml` had moved, and
-    `corpus-changed.py --record` REFUSED to write the list ("score them first"), so the file still
-    named the previous build's 1 document - and the clause refused on a population of 1 while the
-    change had moved 62. The second form hashed the whole `.docx` against HEAD's manifest and got
-    244 of 244 on a plain rebuild, because the zip carries a per-entry timestamp (the same reason
-    `grestamp.py` compares entry CONTENT and not the file). A gate whose population comes from a
-    file, or from a hash that moves when nothing did, is the same disease as a number that does not
-    describe the thing it is printed against. `word/document.xml` is stable across builds of the
-    same sources and moves exactly when the document does, so it is the test.
-
-    NOT A REFUSAL OF THE OLD BEHAVIOUR. A row with no `docxml` still falls back to the engine stamp
-    (`_verdict_on_this_build`), which is the convention this store has carried since it was
-    written; a document that is not built on this pod has no current hash to compare, so it says
-    nothing. Only a row that NAMES a `word/document.xml` and names one this build does not emit is
-    counted - a mismatch that is a fact, not an inference.
+    MEASURED THIS RUN, both directions: on a clean rebuild of HEAD this returns **0 of 244**, and
+    the rowgap post-pass on the same tree returns **62** - the same 62 `corpus-changed.py` reports.
     """
-    out = []
     try:
-        names = sorted(f[:-5] for f in os.listdir(DOCX_OUT) if f.endswith(".docx"))
+        r = subprocess.run(["git", "-C", ROOT, "show", "HEAD:benchmarks/DOCX-HASHES.json"],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return None
+        was = json.loads(r.stdout).get("docx") or {}
     except Exception:
-        return out
-    for name in names:
+        return None
+    if not isinstance(was, dict) or not was:
+        return None
+    moved = []
+    for name, old in was.items():
         now = _docxml_sha(name)
         if not now:
-            continue                      # not built here: nothing to compare against
+            continue                      # not built on this pod: nothing to say about it
+        if now != old:
+            moved.append(name)
+    return moved
+
+
+def moved_unmeasured(moved=None):
+    """The documents this build MOVED whose stored Google verdict describes OTHER bytes.
+
+    A verdict is a fact about bytes, and the store names the bytes: every row in
+    `benchmarks/gverify/` carries the `word/document.xml` hash it was taken on. A document whose
+    bytes this build moved, whose verdict names different bytes, has NO measurement - so the gate
+    has no number for it and may not print "no document got worse" about it.
+
+    TWO NUMBERS ARE REQUIRED AND BOTH ARE EXACT, WHICH IS WHAT KEEPS THIS FROM MISFIRING:
+
+      * it must have MOVED in this build (`moved_vs_head()`, against HEAD's committed manifest) -
+        so a document whose stored verdict is merely old, on bytes no build ever emitted
+        (`table-across-page-break-repeated-header`, verdict on 20c50434 while HEAD's manifest and
+        this build both say d677f6a8), is NOT counted: that row's staleness predates this tree and
+        it is already named by the NO BASELINE line;
+      * and its verdict must not name the bytes this build emits.
+
+    MEASURED 21 DEC, and this is why the second form was rejected: the first form read
+    `benchmarks/DOCX-CHANGED.json`'s todo list and refused on a population of 1 while the change had
+    moved 62, because `corpus-changed.py --record` had REFUSED to rewrite the list ("score them
+    first"). A gate whose population comes from a file a run can forget to write is the same disease
+    as a number that does not describe the thing it is printed against. The second form hashed the
+    whole `.docx` against the manifest and got 244 of 244 on a plain rebuild, because the manifest
+    holds `document.xml` and not the file - a hash that moves when nothing did cannot separate a
+    change from a rebuild.
+    """
+    if moved is None:
+        moved = moved_vs_head()
+    out = []
+    for name in sorted(moved or ()):
+        now = _docxml_sha(name)
+        if not now:
+            continue
         p = os.path.join(ROOT, "benchmarks", "gverify", name + ".json")
         if not os.path.exists(p):
             out.append((name, "no Google verdict at all"))
@@ -1617,7 +1647,8 @@ def docx_regressions(gbase=None):
     # Prakashan_Print_Fidelity_Handbook) is named by the NO BASELINE line above and does not stop
     # the commit; that row's staleness predates this tree.
     if build_inputs_moved():
-        _blind = moved_unmeasured()
+        _mv = moved_vs_head()
+        _blind = moved_unmeasured(_mv) if _mv else []
         if _blind:
             _lines = ['%d document(s) have NO measurement of the bytes this change produces:'
                       % len(_blind)]
