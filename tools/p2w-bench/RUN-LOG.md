@@ -199,3 +199,7 @@
 | 22 Dec 03:11 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 22 Dec 03:37 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 22 Dec 03:37 | fixer | slot FORCED released - no reason given |
+| 22 Dec 01:59 | fixer | slot claimed - fixer running |
+| 22 Dec 02:44 | fixer | slot FORCED released - no reason given |
+| 22 Dec 02:46 | fixer | slot FORCED released - no reason given |
+| 22 Dec 03:05 | fixer | slot claimed - fixer running |

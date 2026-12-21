@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     195
+    failing at least one     194
     not scored (page count)  0
-    on another engine        36   <- their verdict is not this engine's
+    on another engine        37   <- their verdict is not this engine's
     of which clean           8   <- no failing check on their own engine
         hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, hand-note-stamp-04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08
     engine                   a252139c6eb989ca
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 43 |
+| 1 | 42 |
 | 2 | 43 |
 | 3 | 41 |
 | 4 | 17 |
@@ -74,7 +74,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `insurance-policy-schedule` | **1** | `18_displacement` |
 | `invoice-line-items-qty-rate-amount` | **1** | `18_displacement` |
 | `landscape-page-inside-portrait-document` | **1** | `18_displacement` |
-| `legal-pleading-us-01` | **1** | `18_displacement` |
 | `marksheet-subject-left-marks-right` | **1** | `18_displacement` |
 | `marksheet-university-consolidated` | **1** | `18_displacement` |
 | `mobile-bill` | **1** | `18_displacement` |
@@ -271,6 +270,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `hand-note-plain-02` | `52aee07e3fb0f26f` |
 | `hand-note-ruled-01` | `52aee07e3fb0f26f` |
 | `hand-note-stamp-04` | `52aee07e3fb0f26f` |
+| `legal-pleading-us-01` | `bd92cc904b0c3beb` |
 | `scan-form-clean-05` | `52aee07e3fb0f26f` |
 | `scan-form-shadow-06` | `52aee07e3fb0f26f` |
 | `scan-receipt-07` | `52aee07e3fb0f26f` |
