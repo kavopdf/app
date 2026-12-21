@@ -386,10 +386,6 @@
  "notes": [
   {
    "at": "04:35",
-   "text": "agent deployed: regression:14_stamp_chars_positioned_td / B - independently recompute the per-band pixel breakdown of the row-1 document and t"
-  },
-  {
-   "at": "04:35",
    "text": "agent landed: regression:14_stamp_chars_positioned_td / A -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md"
   },
   {
@@ -623,6 +619,10 @@
   {
    "at": "04:47",
    "text": "attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)"
+  },
+  {
+   "at": "04:49",
+   "text": "attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)"
   }
  ],
  "plan": "",

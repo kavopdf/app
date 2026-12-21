@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 38,
+  "attempts": 39,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-07 14:51",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: a prose right column passes the modal-edge test at 0.5, not 0.8 - magazine-2col now p"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first",
-    "total": 1
-   },
    {
     "at": "2026-12-07 21:10",
     "changed": {
@@ -1127,13 +1115,25 @@
     "outcome": "reverted",
     "reason": "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
     "total": null
+   },
+   {
+    "at": "2026-12-22 04:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
+    "total": 243
    }
   ],
-  "last": "22 Dec 01:19",
+  "last": "22 Dec 04:10",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
-  "last_moved_from": "proxy",
-  "last_total": 61,
+  "last_moved_from": "google",
+  "last_total": 243,
   "outcomes": [
    "lead",
    "error",
@@ -1173,13 +1173,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
+  "reason": "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1218,11 +1219,12 @@
    "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
    "third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no separation at all. The two groups are the same population by table count, so no construct gate can be written on this evidence, and the 8 that improve cannot be selected without a rule for specific documents, which OWNERSHIP 5 forbids. Arm closed on three measured approaches: the corpus measurement (25 worse), the trim sweep (4 of 5 deepen), and this feature probe (no discriminator).",
    "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
-   "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move"
+   "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
+   "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md"
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T22:40Z",
-  "skipped_at": "21 Dec 19:57",
+  "skipped_at": "22 Dec 04:10",
   "state": "open",
   "status": "PARKED",
   "why": "re-opened 2026-12-21T22:40Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
@@ -4939,7 +4941,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:041122-Account_Opening_Form": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4979,23 +4981,42 @@
     "at": "2026-12-22 03:36",
     "outcome": "reverted",
     "reason": "the text-matrix size arm (g.size from tp.getYScale()) fixes the 1 pt body and 8 checks on the form, but renders 11 pages against the source's 9 - a NEW page-count refusal on the very document the row is about. Refuted. Full-corpus control: 17 of 244 document.xml changed, 227 byte-identical; of the 17, same-instrument LO 5 better / 5 worse / 7 unchanged. Numbers in FINDINGS/22DEC-THE-TEXT-MATRIX-SIZE-ARM-FIXES-THE-1PT-BODY-AND-BREAKS-THE-PAGE-COUNT-22DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-22 04:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD.",
+    "total": 1
    }
   ],
-  "last": "22 Dec 02:37",
+  "last": "22 Dec 04:46",
   "last_attempt": "2026-12-21T22:06Z",
   "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
   "outcomes": [
    "reverted",
-   "refuted"
+   "refuted",
+   "reverted"
   ],
-  "reason": "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md",
+  "reason": "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD.",
   "reasons": [
    "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md",
-   "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md"
+   "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md",
+   "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "22 Dec 04:46",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:05_round_company_seal_curved_text": {
   "attempts": 5,
