@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-21 04:59
+# Fixer report - 2026-12-21 07:02
 
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 04:59 → running IST · 44 min**
+**21 Dec 2026 · slot 07:02 → running IST · 31 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (63 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (65 h ago) vs the oldest verdict in the store is a day or more old |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -37,54 +37,17 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:14_stamp_chars_positioned_td` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:41 | **reverted** | None/None | attempt 3: built the floating-table construct (w:tblpPr) for upright anchored text - the only construct Google keeps as real text (5 probes: text kept, delta 0.2/0.3 pt; rotation ignored; 2nd table per page stacks). Engine b39e93d11eba7402, 26 of 244 .docx moved, 25 carry tblpPr. LibreOffice instrum |
+| 07:31 | **reverted** | None/None | attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 2 |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> The row was diagnosed and the diagnosis was measured twice, and the fix it points at was built and
-> then withdrawn because it made 26 documents worse.
->
-> 1. THE REGRESSION IS THE ROW RUNG, AND GOOGLE SAYS SO. Row 1's document
-> (`14_stamp_chars_positioned_td`) lost `18_displacement` and `59_shape_anchor` after `8fb4f5035`
-> landed the rung (pre-rung 26 Nov: 38/42; now 36/42). Measured today, in Google, same tool, both
-> legs: declared 350 (rung on) lays 17.25 pt per row; declared 360 (rung withheld) lays 18.00 pt —
-> the page's own pitch. LibreOffice share5 6.84 -> 4.21. So the rung is costing this document
-> 0.75 pt per row in the renderer the user opens.
->
-> 2. THE LAW THE RUNG IS GATED ON IS WRONG. A ten-table probe (five unruled, five ruled, cell content
-> 10 pt so the declaration binds) put in Google once: 340->345, 345->345, 350->345, 355->360,
-> 360->360 unruled and 280->285, 285->285, 290->285, 295->300, 300->300 ruled. Ten of ten land on
-> `round(d/15)*15`; ten of ten miss `(round(d/15)+1)*15`. The bucket the code adds does not exist.
->
-> 3. AND THE LAW CANNOT BE CORRECTED ALONE. Built it, rebuilt the corpus, measured all 72 documents
-> whose bytes moved: WORSE 26, BETTER 30, SAME 15. `payslip-label-left-amount-right` 9.27 -> 31.07,
-> `74_balance_sheet_indented_subitems` 0.23 -> 18.15, `36_embedded_subset_font` 0.01 -> 11.47,
-> `80_gstin_pan_cin_ifsc_table` 5.41 -> 15.95. On those rows the engine's declaration sits about
-> half a point above the page's own pitch and the ten twips are absorbing that half point: the rung
-> is a general −0.5 pt row correction, not only a bucket repair. Withdrawn, because no document may
-> get worse on any renderer, and reverted cleanly (engine 52aee07e3fb0f26f, corpus 0 changed,
-> `regress.py --check` PASS, debt 170).
->
-> The missing quantity is the same one the previous run found missing for the cell fill: what the
-> source page drew between the row's text and the row's foot. Both constructs need that row test
-> before either can be landed, and neither can be landed without it.
->
-> 4. WHAT IS LEFT ON THIS DOCUMENT IS NOT THE RUNG. Google's export of it contains no stamp text at
-> all — `SUNRISE FASTENERS` and `QUALITY ASSURED` are absent from both builds' exports while
-> LibreOffice keeps all 32 characters. That is its `04_chars_missing`, and no row height can reach
-> it. The arm to measure is a construct Google reads for positioned text (`w:tblpPr`, a floating
-> table: every cell of this document's own table survives the export), not another rotation form —
-> the rotation in the .docx is already correct and `35_rotation` passes.
 
 ## The txt
 
@@ -105,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 44 min |
+| Slot window | 07:02 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
-| Longest silence | **9.9 min** — from 05:00:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 43 = 60%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **16.9 min** — from 07:14:22, after `corpus-slice: 20 of 177 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 29 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,16 +81,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##############` |
-| other - not attributed to a tool | **3 min** | `##` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `heartbeat from a run that does not hold fixer: cloned, about to claim`
-- `read txbx writer, two agents returned: floating table keeps text in Google (delta 0.2/0.3pt), rotation ignored`
-- `heartbeat from a run that does not hold fixer: gverify: measuring final 2 documents through Google`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

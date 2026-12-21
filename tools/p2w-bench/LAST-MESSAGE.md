@@ -1,29 +1,17 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 04:59 → running IST · 43 min**
+**21 Dec 2026 · slot 07:02 → running IST · 31 min**
 
-## Stage
-
-**Stage B — the pending list.** The two numbers that decide it, read from the tools this run:
-
-| | |
-|---|---:|
-| Google refused (page count) | **0 of 243** |
-| LibreOffice refused (page count) | **0 of 244** |
-| Pending rows | **183** |
-
-Refusals are zero on both renderers, so Stage A is closed and nothing new may start until the pending
-list prints zero. Row 1 is `regression:14_stamp_chars_positioned_td`; this run took its text arm, the
-one the last run named as the arm to build.
 
 ## Clean count
 
 | | |
 |---|---:|
 | **Documents clean in Google** | **21** |
-| Documents clean in LibreOffice | **70** |
-| Why the two are side by side | a document clean in LibreOffice and broken in Google is broken — Google is the renderer the user opens |
-| Corpus | 244, one exempt (`416_many_tiny_pages`) |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **3** documents - one class fix finishes each outright |
+| 2 checks from clean | 3 documents |
+| 3 or more | 12 documents |
 
 ## Progress
 
@@ -34,7 +22,7 @@ one the last run named as the arm to build.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (63 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (65 h ago) vs the oldest verdict in the store is a day or more old |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -46,52 +34,89 @@ one the last run named as the arm to build.
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose the text arm of row 1 by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:14_stamp_chars_positioned_td` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:41 | **reverted** | None/None | attempt 3: built the floating-table construct (w:tblpPr) for upright anchored text — the only construct Google keeps as real text (5 probes: text kept, delta 0.2/0.3 pt; rotation ignored; 2nd table per page stacks). Engine `b39e93d11eba7402`, 26 of 244 .docx moved, 25 carry tblpPr. LibreOffice instrument on all 26: **WORSE 7, BETTER 1, SAME 18** — `Prakashan` 68.08 → 98.71 and 10 → 11 pages, `admit-card` 31.93 → 37.64, `20_numbered_list` 0.02 → 3.75, `69_two_col` 17.71 → 20.16, `353_admit_card` 1.22 → 1.62, `330` 13.18 → 13.38, `eq-matrix-05` 32.78 → 32.85. Reverted under 4d: engine back to `52aee07e3fb0f26f`, corpus restored, `regress.py --check` PASS, debt 170. |
+| 07:31 | **reverted** | None/None | attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 2 |
 
-## What this run found, in its own words
+## Why nothing landed, in this run's own words
 
-**The `04_chars_missing` class is one construct, and this run measured its size.** A `wps:txbx`
-inside a `wp:anchor` comes back from Drive as pixels with no text layer, so every character in a
-positioned box is missing from Google's export while LibreOffice keeps all of them. Over the store:
-**51 of 243** documents carry the construct, **50 of them fail `04_chars_missing`**, and the whole
-store has **61** `04` failures — so this one construct is **82 % of the class**. That is why it was
-worth a slot.
+**The row rung is a per-renderer trade, and that is a measurement, not a suspicion.**
 
-**The replacement was measured in Google before anything was built.** Five probe documents, one
-Drive round trip each (upload → convert to a Google Doc → export PDF → extract text): a floating
-table keeps its text as real selectable text in all five, lands within **0.2 pt in x and 0.3 pt in
-y** of the requested offset, and keeps colour exactly. Three limits came out of the same five
-probes and every one of them was written into the engine as a refusal: Google **ignores**
-`w:textDirection` (a rotated cell comes out upright) and LibreOffice 7.4 drops that content
-entirely; a **second** floating table on a page has its absolute offset ignored and stacks under the
-first (350 pt of x lost); and a floating table that is the last block in the body is **dropped whole
-by LibreOffice** unless a paragraph follows it.
+The rung exists because Google lays a declared `w:trHeight` one 15-twip bucket ABOVE the
+declaration, so the writer declares 10 tw less and Google lands on the page's pitch. LibreOffice
+lays the declaration exactly, so on every document whose LO layout is already right the rung is a
+0.5 pt-per-row cost paid to Google. Attempt 2 (`laidTw → round(d/15)*15`) moved 72 documents and
+read WORSE 26 / BETTER 30 / SAME 15; it was reverted and nobody established why.
 
-**The change was built, and then the renderer the user does not open refuted it.** 26 documents
-moved; all 26 measured with the gate's own instrument: **WORSE 7, BETTER 1, SAME 18**. On 18
-documents the construct lands the text exactly where the text box had it (18 × 0.00), and on
-`newspaper-2col-fullwidth-headline` it is better by 7.72. But `Prakashan` — 352 boxes, 11 pages —
-**gains a page**, and a page is the one thing a reader cannot edit around. Under OWNERSHIP 4d that
-is not a trade, it is a revert, and it came out in the same run: engine back to
-`52aee07e3fb0f26f`, corpus restored from the HEAD build, `regress.py --check` **PASS**, debt **170**
-unchanged.
+Attempt 1's three data points say why, and the arithmetic is exact: the bucket above is the row's
+own RULE. `laid(d) = round((d + borderTw)/15)*15`, `borderTw` = 15 ruled, 0 unruled — and for a
+ruled row that is algebraically HEAD's law. Attempt 2 applied the unruled form to ruled rows too,
+lowering every ruled row by one bucket. Built with `t.ruled` threaded to all three `rungRepairs()`
+call sites, the law moved **46 of 244** (attempt 2 moved 72) and the row landed on **4.21**,
+exactly attempt 1's prediction from Google's own export. **The law is real.** It is also not
+landable: the eight unruled documents it broke are identical to the hundredth to the eight
+attempt 2 broke (payslip 9.27 → 31.07, 74_balance_sheet 0.23 → 18.15, 71_invoice 11.19 → 23.02,
+36_embedded 0.01 → 11.47, 80_gstin 5.41 → 15.95, 52_one_cm 0.01 → 7.68, 42_table_coloured
+0.00 → 7.15, 79_inr 2.12 → 8.87). **The border term diagnoses attempt 2 and does not rescue it.**
 
-**The Google leg was deliberately not spent on it.** A change already worse on LibreOffice cannot
-land however good Google is, and Drive calls are the scarce thing here. The construct is not
-refuted in Google — it is refuted as a wholesale swap.
+Narrowed to the one case where withholding the rung is not a trade — an unruled row declared
+exactly at the page's pitch, which both renderers lay at the pitch — it moved **21 of 244** and
+still read **WORSE 5 / BETTER 13 / SAME 3**. `03_stamp_vertical_90deg` (22.64 → **34.45**) and
+`71_invoice_space_aligned_no_rules` (11.19 → **23.02**) block it. The informative one is
+`03_stamp_vertical_90deg`: it is worse under the *narrowed* law than under the *wide* one, so the
+predicate "declared exactly at the page's pitch" is true on rows that did have an overshoot after
+all. The only quantity that decides it is `pitchTwHere`, and it is an estimate read off the page.
 
-**What the next run should try, in this order.** (1) Widen the cell so a long label cannot wrap: the
-box is written `wrap="none"` and a table cell wraps at its own width, which is exactly the drift
-`20_numbered_list` (0.02 → 3.75) and `69_two_col` (+2.45) show, and the table's borders are `nil` so
-widening it costs nothing visually. (2) Convert only where the page has room below the box — the same
-"what the page drew between the row's text and the row's foot" test the rung has now needed for two
-runs. Neither could have landed this run: the page regression blocks the change on its own.
+**Conclusion for the next run: do not rebuild either form.** What would land is a gate on the
+page's pitch being MEASURED rather than estimated.
+
+**And do not expect the rung to close this row even if it lands.** At 4.21 the row is still above
+its 3.89 baseline and still fails `04_chars_missing`, `13_text_colours`, `18_displacement`,
+`45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` in Google. Its stamp is a
+`wps:txbx` at 7 degrees and Google's export of this document contains **no stamp text at all** on
+either build — measured on both exports this run.
+
+## What this run changed in the pipeline itself
+
+* **`tools/p2w-bench/docx-moved.py` (new).** `corpus-changed.py --record` answers "what moved" by
+  REWRITING `benchmarks/DOCX-HASHES.json`, which destroys the baseline for the build before it.
+  This run hit that trap: it took a filesystem snapshot as its "HEAD" baseline after the candidate
+  had already been converted into it, compared candidate against candidate, and read **7 documents
+  moved where the truth was 46**. `docx-moved.py` writes nothing, hashes `word/document.xml`
+  against the committed manifest and prints the difference. It reads **0 of 244** on the restored
+  tree, which is also the proof the revert is complete.
+* **A bookkeeping error, found and corrected.** The same attempt was recorded twice — once by
+  `skip.py --attempt` and once by `attempt.py` — which pushed row 1 to 5 of 5 and SKIPPED it on
+  bookkeeping rather than on work. The duplicate entry was removed, the count returned to 4 of 5
+  OPEN, and `ATTEMPTS.json` carries a `_correction` field saying so.
+* **One finding**, `FINDINGS/21DEC-THE-RUNG-IS-A-PER-RENDERER-TRADE-AND-NO-FORM-OF-IT-LANDS-21DEC-fixer.md`,
+  with both builds' full verdict tables.
+
+## The number this run found that is bigger than the row it was given
+
+Read from `benchmarks/gverify/*.json`, 244 verdicts, not from memory:
+
+| | |
+|---|---:|
+| documents failing **exactly one** Google check, and it is `18_displacement` | **47** |
+| documents failing `18_displacement` at all | **157** |
+| documents clean in Google today | 21 |
+| **so `18_displacement` alone is the whole of 21 → 68** | |
+
+**46 of those 47 are in `pending.py`'s own list**, so the queue does reach them — but as 46 separate
+document rows, each needing the same check fixed. `18_displacement` itself is **SKIPPED**
+(`skip.py --status`: "reached 3 attempts without closing (skip.py limit)"; its `ATTEMPTS.json`
+record holds 28 attempts, parked 06 Dec on "no progress in the last 12 attempts"). `report.py`'s
+own rotation row says `18_displacement` and records that this run took a row by hand instead.
+
+This is stated as a measurement, not as a change of order. Stage B's order is `pending.py`'s order
+and this run did not deviate from it. But no other single check is worth 47 documents, and a run
+that closes 46 document rows one at a time without the class will spend 46 attempts to learn what
+one class attempt learns.
 
 ## The txt
 
@@ -106,64 +131,57 @@ runs. Neither could have landed this run: the page regression blocks the change 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Took |
-|:--|:--|--:|--:|
-| `regrA-02` | how many documents carry the anchored text box, and how they score in Google | 04:56 | 62 s |
-| `regrB-01` | does a floating table keep its text in Google — five variants, five Drive round trips | 04:57 | 490 s |
-
-Both returned before the engine change was written, and the first one is what made the construct
-worth building: 51 carriers, 50 failing `04`, 82 % of the class.
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 43 min |
+| Slot window | 07:02 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
-| Longest silence | **9.9 min** — from 05:00:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 43 = 60%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **16.9 min** — from 07:14:22, after `corpus-slice: 20 of 177 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 29 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-**The slot window row above is the tool's, and it understates the run.** Claim at 04:59, this report
-at 07:2x: about **2 h 25 m** of wall clock. That is the defect
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` describes — `round.py` restamps
-the start when it inherits a record — and it is why every report this pipeline writes claims a
-shorter run than the one that happened. It is named here, not fixed here.
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##############` |
-| other - not attributed to a tool | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+## Best results this round
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `heartbeat from a run that does not hold fixer: cloned, about to claim`
-- `read txbx writer, two agents returned: floating table keeps text in Google (delta 0.2/0.3pt), rotation ignored`
-- `heartbeat from a run that does not hold fixer: gverify: measuring final 2 documents through Google`
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
 ## Next run
 
-**Live stage now: B — the pending list.** Google refused **0 of 243**, LibreOffice refused **0 of
-244**, pending **183**. Read from the store by this report, not from HANDOFF.
+**Live stage: B — the pending list.** Google refused **0 of 243**, LibreOffice refused **0 of
+244**, pending **183**. Both read from the tools this run.
 
-READ FIRST: `FINDINGS/21DEC-THE-FLOATING-TABLE-KEEPS-THE-TEXT-AND-MOVES-SEVEN-DOCUMENTS-21DEC-fixer.md`
-— it carries the five Google probes, the three limits, the 26-document measurement and the two arms
-that remain. Do not rebuild the wholesale swap.
+READ FIRST: `FINDINGS/21DEC-THE-RUNG-IS-A-PER-RENDERER-TRADE-AND-NO-FORM-OF-IT-LANDS-21DEC-fixer.md`.
+It carries both verdict tables and the conclusion: **the row rung is a per-renderer trade and no
+unconditional form of it can satisfy OWNERSHIP 4d.** Do not rebuild `round(d/15)*15` and do not
+rebuild the border-aware form.
 
-NEW TOOL: `tools/p2w-bench/measure-moved.py --from-json <list>` measures only the documents whose
-`.docx` bytes moved, with the old `RANKING.csv` row beside the new number and a WORSE/BETTER/SAME
-verdict each. `p2w.py` has no subset option and the full corpus is ~28 minutes for a 26-document
-change; `grestamp.py --prove` already covers the other 218 by byte proof.
+ROW 1 `regression:14_stamp_chars_positioned_td` is at **4 of 5, OPEN**. One attempt left, and it
+must be a different approach from all four already tried: the flat law, the border-aware law, the
+narrowed border law, and the floating table (`w:tblpPr`, which this run's predecessor measured
+WORSE 7 / BETTER 1 / SAME 18 and reverted). What is left on that row is not the rung — it is the
+stamp: a `wps:txbx` at 7 degrees that Google exports with no text layer at all.
 
-ROW 1 is still `regression:14_stamp_chars_positioned_td` at **3 of 5 attempts**. Its stamp is two
-lines at **7 degrees** in a `wps:txbx` inside a `wp:anchor` — Google's export carries that shape as a
-raster with no text layer, so `04_chars_missing` and `13_text_colours` cannot be reached by any
-construct that preserves the angle. The rung is a separate defect on the same document and the last
-run falsified its law (`round(d/15)*15`, ten of ten) and measured that the rung is a general −0.5 pt
-row correction 26 documents rest on, so it cannot be corrected alone.
+Then `pending.py` row 2, `regression:07_stamp_over_table` at 1 of 5 — and this run measured that
+the narrowed border law takes it **4.05 → 2.80**, so its rung is the same defect.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

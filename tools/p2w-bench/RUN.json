@@ -1,6 +1,6 @@
 {
  "agents": [],
- "attempts": 3,
+ "attempts": 1,
  "class": "regression:14_stamp_chars_positioned_td",
  "docs_improved": 0,
  "ended": null,
@@ -9,5 +9,6 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "07:02",
- "started_ts": 1797816749.349579
+ "started_ts": 1797816749.349579,
+ "_attempts_note": "21 Dec 07:35: one attempt was recorded twice in this run (skip.py --attempt and attempt.py both write one), which made this field read 3 for one attempt measured in two builds. Set to 1: the attempt count, not the build count."
 }
