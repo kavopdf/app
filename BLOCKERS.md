@@ -1,3 +1,52 @@
+# WATCHDOG - 21 Dec, 06:09 IST - nothing is stopped, and two things cannot be checked from here
+
+**No stage is stopped.** measure-google reads unreadable, matrix done, classify waiting, fix moving,
+txt moving; every age is under an hour. The fixer slot is held by a run that started 04:59 and is 28
+minutes into writing its report, so nothing was released and nothing was reopened.
+
+**This watchdog has no `cron` tool.** STEP 3 and STEP 4 A/B cannot run here and did not run. A paused
+cron, a zombie run, or a `next_fire_at` stuck in the past cannot be moved by automation from this pod.
+The calls that would have been made, had the tool existed:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # fixer relay :10
+    cron(action="pause",  cron_id="<id>"); cron(action="resume", cron_id="<id>")
+
+The evidence that would trigger them is not present this run - the newest fixer claim is live, not dead,
+and no stage is stopped - but that is luck, not coverage. A watchdog that cannot read the cron platform
+cannot see the quietest way this pipeline dies.
+
+**Trend, and what it says.** Today's row against yesterday's: docx open 161 to 161, txt failing 11 to
+11, google 244 to 244, google clean 21 to 21. docx open has now been 161 for three consecutive rows
+(19, 20, 21 Dec) and txt failing has been 11 for every row in December. Beside that: the fixer made 4
+attempts in 3 hours and the live run has 1 attempt, 0 kept. The last six recorded attempts -
+06_rect_paid_stamp_red_transparent, 80_gstin_pan_cin_ifsc_table, very-long-single-column-table twice,
+14_stamp_chars_positioned_td twice - were all reverted. So attempts are being made and none of them is
+landing. The one number that did move inside 24 hours is google clean, 13 to 21 on 20 Dec, which is why
+this is recorded as a flat score rather than a 24-hour stall and why no class was parked under a live
+fixer run.
+
+**measure-google cannot be read from this pod, and that is structural.** 218 of 244 verdicts carry a
+word/document.xml hash whose .docx is not in the clone. Checked, not assumed: corpus-convert.py
+--status reports 0 corpus PDFs, 0 cached .docx, stamp none, state COLD. The clone holds no corpus
+sources, so the row cannot answer over all 244 here and corpus-convert.py --ensure cannot build one.
+The cross-time read of the Google leg therefore rests on the PROGRESS.md google columns alone, which
+read 244 measured and 21 clean today.
+
+**The live fixer claim was not released.** round.py reads claim 28 minutes old, last beacon 28 minutes
+ago, doing "report: floating-table arm measured and reverted, writing the final message", 1 attempt,
+0 kept, 0.8 attempts per hour. A run silent while writing its message is not a dead run, and
+round.py --release-fixer --force would put a second run into the engine beside one that may still be
+writing. What would change that: the same claim still held with no beacon and no commit after the
+stale window, at which point the release is the correct call.
+
+**Observation, not acted on: past PROGRESS.md rows carry amendment notes.** Ten rows from 10 to 20 Dec
+read "amended: was google 11/13, docx ..., txt ...". A row that can be rewritten after the fact is a
+row that cannot be trusted as a baseline, and this file's own rules forbid editing a past row. Not
+edited by this run, and not re-amended - recorded so the next run knows the trend's early columns were
+restated once and the reason is not in this file.
+
 # BLOCKER - 20 Dec, gverify slot 10:28 IST
 
 **Re-measuring two documents on the current engine costs each one Google check. The fixer owns this.**
