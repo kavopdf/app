@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| --ag-01 | --agent |  |  | 03:06 |  | running |  |
 | --ag-02 | --agent |  |  | 03:06 |  | running |  |
 | regrA-02 | regression:14_stamp_chars_positioned_td | A | measure whether a floating table (w:tblpPr) keeps its text and its pos | 04:35 | 04:30 | landed | FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md |
 | regrB-01 | regression:14_stamp_chars_positioned_td | B | independently recompute the per-band pixel breakdown of the row-1 docu | 04:35 | 04:33 | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | measB-01 | measurement | B | the exact copy-pasteable measure loop: pod-prep, build-engine, corpus- | 01:22 | 01:10 | running |  |
 | 0411A-01 | 041122 page count | A | does a page-count-neutral variant of the tmScale size fix exist - repr | 02:44 | 21:10 | running |  |
 | 18_dB-02 | 18_displacement residual | B | shape of the 217-document residual from the committed store - 31 flat  | 02:44 | 21:40 | running |  |
+| regrA-01 | regression:041122-Account_Opening_Form | A | diagnose the +83 line wrap and the 1 pt body, and propose a patch | 03:38 | 03:36 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:50` agent deployed: account-form-size /  - 
 - `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
 - `15:35` attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead
 - `16:27` attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:22` agent deployed: measurement / B - the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, g
 - `02:44` agent deployed: 041122 page count / A - does a page-count-neutral variant of the tmScale size fix exist - reproduced 9->
 - `02:44` agent deployed: 18_displacement residual / B - shape of the 217-document residual from the committed store - 31 flat offsets, 0
+- `03:38` agent deployed: regression:041122-Account_Opening_Form / A - diagnose the +83 line wrap and the 1 pt body, and propose a patch
 
 ## Where the rest of the state lives
 
