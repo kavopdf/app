@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "regression:07_stamp_over_table",
- "docs_improved": 0,
- "ended": "11:32",
- "ended_ts": 1797832945.250807,
+ "started_ts": 1797834209.31977,
+ "started": "11:53",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "11:23",
- "started_ts": 1797832407.4556262
+ "needs_human": 0
 }

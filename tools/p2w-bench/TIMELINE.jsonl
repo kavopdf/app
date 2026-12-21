@@ -34467,3 +34467,9 @@
 {"t": 1797835104.0030034, "ist": "12:08:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797835104.040863, "ist": "12:08:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797835110.8096335, "ist": "12:08:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797834211.2212956, "ist": "11:53:31", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797834211.2604418, "ist": "11:53:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797834211.2815888, "ist": "11:53:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797834220.632008, "ist": "11:53:40", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797834225.7032247, "ist": "11:53:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797834951.1829333, "ist": "12:05:51", "ev": "beat", "d": "corpus-fetch + engine build + corpus convert (tree was NOT BUILT)"}
