@@ -2086,11 +2086,30 @@ def main(argv):
                 # of the 244 records carried it - so all 54 counted documents were measured on code the tree
                 # no longer contains, and "one class fix finishes each outright" described documents nothing
                 # had measured on this engine.
-                _now_h = engine_now()
-                _e_h = str(_r_h.get("engine") or "")
-                if _now_h and _e_h and _e_h != _now_h and not (
-                        _now_h.startswith(_e_h) or _e_h.startswith(_now_h)):
-                    continue
+                # AND "ON THE ENGINE IN THE TREE" IS NOT THE SAME TEST AS "THE ENGINE STAMP
+                # MATCHES". This block re-implemented the currency rule as an engine-string
+                # comparison, and gverify.py has answered that question properly since 19 Dec:
+                # `_record_current()` accepts a record whose `engine` is the tree's OR whose
+                # `word/document.xml` is the hash this build emits. Measured 21 Dec 2026, this
+                # run: `gverify.py --report` printed "244 of 244 current against the engine in
+                # the tree (52aee07e3fb0f26f)" while this line printed "1 check from clean: 3"
+                # and "3 or more: 13" - because only 26 of 244 records carry the engine stamp
+                # itself and the other 218 are current on the byte proof. The 47 documents that
+                # fail exactly one check (`18_displacement`) were therefore invisible in the
+                # report, which is the number a run reads to decide what to work on: the class
+                # split that names those 47 had to be measured outside this file.
+                #
+                # One store, one rule. The predicate is imported, not copied.
+                try:
+                    import gverify as _gv_h
+                    if not _gv_h._record_current(_fn_h[:-5], _r_h):
+                        continue
+                except Exception:
+                    _now_h = engine_now()
+                    _e_h = str(_r_h.get("engine") or "")
+                    if _now_h and _e_h and _e_h != _now_h and not (
+                            _now_h.startswith(_e_h) or _e_h.startswith(_now_h)):
+                        continue
                 _nf = len(_r_h.get("failed") or [])
                 if _nf:
                     _dist[_nf] = _dist.get(_nf, 0) + 1

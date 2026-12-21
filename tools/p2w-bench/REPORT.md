@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-21 07:02
+# Fixer report - 2026-12-21 07:57
 
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 07:02 → 07:40 IST · 37 min**
+**21 Dec 2026 · slot 07:57 → running IST · 33 min**
 
 
 ## Clean count
@@ -12,38 +12,37 @@
 |---|---:|
 | **Documents clean in Google** | **21** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **3** documents - one class fix finishes each outright |
-| 2 checks from clean | 2 documents |
-| 3 or more | 13 documents |
+| **1 check from clean** | **47** documents - one class fix finishes each outright |
+| 2 checks from clean | 49 documents |
+| 3 or more | 127 documents |
 
 ## Progress
 
-| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **850** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (65 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (327 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:31 | **reverted** | None/None | attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 2 |
-| 07:39 | **lead** | 0/47 | CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy |
+| 08:30 | **reverted** | None/None | attempt 2: went at 18_displacement from ABOVE the table, not from the row height. Google's own verdict on 16_right_aligned shows the first data row already out by a rigid +11.26 pt and only +0.46/row after - a line above the table, not a row. The pre-table spacer (DocxWriter.java:9184-9200, before+l |
 
 ## Why nothing moved, in this run's own words
 
@@ -100,21 +99,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regr-01` | regrA-02: Google Drive probe of a wide single-cell f | 07:34 | - | - |
-| `regr-02` | regrC-01: asked to split the 47 one-check 18_displac | 07:38 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:02 → 07:40 · 37 min |
+| Slot window | 07:57 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 75 |
-| Longest silence | **14.3 min** — from 07:14:22, after `corpus-slice: 20 of 177 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 37 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **24.5 min** — from 08:05:24, after `measuring the 18_displacement rigid offset above tables; testing the o` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **31 min of 32 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,9 +119,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **8 min** | `######` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `##############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| fix - diagnose and change the engine | **24 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -34266,3 +34266,8 @@
 {"t": 1797820370.324228, "ist": "08:02:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797820374.6402836, "ist": "08:02:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797820524.947769, "ist": "08:05:24", "ev": "beat", "d": "measuring the 18_displacement rigid offset above tables; testing the one-document Google route"}
+{"t": 1797821994.0834432, "ist": "08:29:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797822007.683132, "ist": "08:30:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797822007.709572, "ist": "08:30:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797822012.1809597, "ist": "08:30:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797822023.7304213, "ist": "08:30:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
