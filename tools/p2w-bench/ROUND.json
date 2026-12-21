@@ -22,11 +22,9 @@
     ],
     "agents_for_claim": 1797885997.7650988
   },
-  "fixer_doing": "relay: writing the report",
-  "fixer_doing_since": 1797889293.4064734,
   "fixer_engine_at_claim": "9901de850",
-  "fixer_last_beat": 1797889293.4064736,
-  "fixer_started": 1797885997.7650988,
+  "fixer_last_beat": 1797890822.2261362,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
