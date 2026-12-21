@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 03:05 → running IST · 33 min**
+**22 Dec 2026 · slot 03:05 → running IST · 44 min**
 
 **STAGE B. Refusals are zero on both renderers, so the work is the pending list, and the run took its
 first row.** Google refused **0 of 244**, LibreOffice refused **0 of 244**. Pending is **178** rows.
@@ -59,30 +59,37 @@ runs are written at 1 pt while the layout model is already at 6 pt.
 
 The arm was `g.size` from `tp.getYScale()`. It fixes the body — the form goes 26 to 27 on LibreOffice
 and clears `10_font_sizes`, `23_line_pitch`, `25_invisible_text`, `34a_span_size_match`,
-`42_justification_edges` — and it **renders 11 pages against a source of 9**.
+`42_justification_edges` — and it **renders 11 pages against a source of 9**. HEAD renders 9, the
+source is 9. That single number decides it.
 
 That is why it cannot land. HEAD renders this document at exactly 9 pages *because* 1 pt glyphs fit
 inside a 6 pt layout model; draw them at the size the page names and the document runs two pages long.
 A new page-count refusal on the primary renderer, on the document the row exists for. Stage A forbids
 it and `regress.py` refuses it by name. The narrow version that skips the `Tf=1.0` case is no better:
-of the **17** documents whose `word/document.xml` the change moves, **5 get better, 5 get worse, 7 are
-unchanged**, and two of the worse lose a check each.
+of the **17** documents whose `word/document.xml` the change moves, **11 are verdict-identical, 0 get
+better and 6 get worse**. Nothing improved.
 
 Full corpus, not a sample: 17 of 244 changed, **227 byte-identical** and therefore unable to move
-under any renderer. The 17 were rendered on LibreOffice through one instrument for both legs.
+under any renderer.
+
+**And a correction worth more than the arm.** The first pass reported 5 documents better — including
+`Prakashan_Print_Fidelity_Handbook` at 24 to 37 — because the HEAD leg and the arm leg were rendered by
+two different `soffice` invocations. Re-rendering both legs through one identical invocation erased
+every one of those wins. They are withdrawn in the finding. The page-count refutation is unaffected and
+reproduces on the clean instrument.
 
 ## What the next run should take
 
 1. **The size term is solved; the line box is not.** `getYScale()` is the correct size expression and
    it is free on 227 of 244. The fix has to move the size *and* the line geometry in one change —
    `Line.bottom = g.py + g.size` and the row pitch — and it has to be judged on the page count first.
-2. **`Prakashan_Print_Fidelity_Handbook` moves 24 to 37** on that same term, the largest
-   single-document move this run saw, blocked only by `61_blank_not_filled`. Worth an arm of its own.
-3. **`38_faux_bold_italic_synthesised` goes 38 to 42** — clean on LibreOffice — on the same term.
-4. **Instrument discipline.** Diffing against the committed `benchmarks/gverify-lo` rows invented 46
+2. **`Prakashan_Print_Fidelity_Handbook` is not an arm.** The 24 to 37 was the instrument; on one
+   instrument it is 24 to 25 with three new failing checks. Withdrawn, so nobody spends a run on it.
+3. **Instrument discipline.** Diffing against the committed `benchmarks/gverify-lo` rows invented 46
    regressions, almost all `54_image_dpi` and `35_rotation`, on documents whose bytes never changed:
    that store was rendered by a different `soffice` invocation. Any before/after must be
-   same-instrument.
+   same-instrument — and the two legs of one arm must share one invocation, which is the mistake this
+   run made and then caught.
 
 What remains: **178 pending rows**, of which 151 are closeable by a patch. The tree is back on
 `bd92cc904b0c3beb` with the corpus and the store measured on it, so every number above describes the
@@ -103,12 +110,12 @@ engine that is actually in the tree. Committed: the finding and the attempt reco
 
 | | |
 |:--|:--|
-| Slot window | 03:05 → running · 33 min |
+| Slot window | 03:05 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 11 |
-| Longest silence | **30.9 min** — from 03:05:57, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **30 min of 33 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 49 |
+| Longest silence | **25.2 min** — from 03:11:33, after `relay: writing the report` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **28 min of 33 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,5 +123,7 @@ engine that is actually in the tree. Committed: the finding and the attempt reco
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **4 min** | `###` |
+| fix - diagnose and change the engine | **6 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
