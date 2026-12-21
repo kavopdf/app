@@ -15,7 +15,7 @@
    "what": "root cause of the slot-release defect: why commit 8d1eb6ebc said 'state: slot released' with ROUND.json untouched"
   }
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "18_displacement",
  "docs_improved": 0,
  "ended": null,

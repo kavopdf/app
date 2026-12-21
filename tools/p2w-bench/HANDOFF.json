@@ -384,10 +384,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "15:07",
-   "text": "attempt 1 on regression:table-across-page-break-repeated-header -> reverted (0/1 moved)"
-  },
-  {
    "at": "15:21",
    "text": "agent deployed: regression:table-across-page-break-repeated-header / A - bisect 6179d975b on the four scans that refuse the table - two builds, four docu"
   },
@@ -622,6 +618,10 @@
   {
    "at": "19:57",
    "text": "attempt 34 on 18_displacement -> reverted (8/61 moved)"
+  },
+  {
+   "at": "20:02",
+   "text": "attempt 35 on 18_displacement -> reverted (0/5 moved)"
   }
  ],
  "plan": "",
