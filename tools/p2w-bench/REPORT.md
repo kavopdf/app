@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 04:26 → running IST · 27 min**
+**22 Dec 2026 · slot 04:26 → running IST · 29 min**
 
 
 ## Clean count
@@ -29,8 +29,8 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrbisect which, regraudit DEBT-J - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (87 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,6 +49,7 @@
 | 04:46 | **reverted** | 0/1 | Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account |
 | 04:49 | **reverted** | 0/1 | Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word- |
 | 04:53 | **reverted** | 0/1 | Attempt 3 of 5. Per-row decomposition, then the two-part shave, both measured in Google. The drift is a 0.85 pt creep PER ROW plus a 7.95 pt step at the table top plus a 4.39 pt creep above the table. Source rows are exactly 19.00 pt apart and the render steps +0.85 pt on every one of the 12 item ro |
+| 04:55 | **reverted** | 0/1 | Attempt 4 of 5. THE BEST ARM SO FAR, and it does not clear the check: n_out 63 -> 22 against a budget of 4. Three levers applied together to a post-processed docx, one Google render each: (a) every declared w:line -17 tw, (b) every in-table w:before -17 tw, (c) every in-table w:trHeight -17 tw. Resu |
 
 ## Why nothing moved, in this run's own words
 
@@ -56,6 +57,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -82,12 +85,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:26 → running · 27 min |
+| Slot window | 04:26 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 45 |
+| Tool beats | 57 |
 | Longest silence | **14.4 min** — from 04:32:01, after `heartbeat from a run that does not hold fixer: gverify: measuring fina` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **19 min of 26 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **19 min of 29 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -95,13 +98,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
 | fix - diagnose and change the engine | **12 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `####` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **2 min** | `##` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 11 min, last heartbeat`
 - `heartbeat from a run that does not hold fixer: gverify: measuring final Google document + LO backlog check`

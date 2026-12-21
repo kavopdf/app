@@ -157,3 +157,42 @@ Lower `w:trHeight` by the measured 0.85 pt per row **and** take the content down
 `atLeast` floor sits where the render actually lands. Then the 7.95 pt table-top step, then the
 4.39 pt creep above the table. Three levers, all needed, because the tolerance is 3.3 pt — and the
 first of them cannot be reached by the gap at all.
+
+---
+
+# Addendum 2 — attempt 4: the three-lever arm, and how far it gets
+
+Five arms, each one Google render, all on a post-processed docx with no Java build:
+
+| arm | `med_dy` | `worst_dy` | `n_out` (budget 4) | verdict |
+|---|---|---|---|---|
+| HEAD | +15.4 | 42.5 | 63 | 41/42 |
+| −45 tw `w:before`, in-row only (attempt 2) | +8.3 | 28.4 | 63 | 41/42 |
+| −176 tw first row, −17 tw the rest (attempt 3) | +10.9 | 32.0 | 62 | 41/42 |
+| −17 tw `w:line` everywhere, nothing else | +7.6 | 32.7 | 59 | 41/42 |
+| −17 tw `w:line` **and** −17 tw `w:trHeight`, before untouched | +7.0 | 30.5 | 59 | 41/42 |
+| **−17 tw `w:line` + −17 tw `w:before` + −17 tw `w:trHeight`, in-table** | **+2.6** | **7.8** | **22** | 41/42 |
+
+**The three together are the arm.** Dropping the before-gap is worse (7.0 against 2.6), so it is
+load-bearing; taking only the before-gap is worse still (10.9). The `0.85 pt` excess appears twice —
+once per line and once per row — and they are the same renderer excess seen from two directions.
+
+## The residual, which is what the next run needs
+
+Two scoping questions, no new mechanism:
+
+* **Table 1 (the totals table) under-corrects.** Its rows sit at **+6.27** and **+3.79**. Its
+  `w:before` is already 144 and 109 tw, not 190 — a flat −17 tw is the wrong dose for a row whose
+  content was never at its declaration to begin with.
+* **The footer band overshoots to −7.78.** `Authorised Signatory` took the global `w:line` reduction
+  and did not need it. The footer is a separately positioned band; it must be out of scope.
+
+## The arm to build
+
+Per row, rather than a flat shave: `line' = line − 17`, `trHeight' = trHeight − 17`,
+`before' = trHeight' − line'`. That normalises every row to *content equals declaration* instead of
+subtracting a constant, and it is a formula rather than a per-document fit — which matters, because
+hand-tuning one document's gaps is exactly what the corpus rules forbid. Then scope the `w:line`
+reduction to the body and the tables, not the footer band.
+
+`n_out` 22 → under 4 is the gap to close, and both remaining terms are scoping.
