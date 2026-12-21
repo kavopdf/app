@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 20:12 → running IST · 40 min**
+**21 Dec 2026 · slot 20:12 → running IST · 54 min**
 
 
 ## Clean count
@@ -9,7 +9,7 @@
 |---|---:|
 | **Documents clean in Google** | **21** |
 | Clean across **all** engines | **21** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **63** on the engine in the tree, **70** across all engines, 0 refused |
+| **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
@@ -61,9 +61,30 @@ Two populations were tried first and both measured wrong, which is why the third
   holds `document.xml` and the zip carries per-entry timestamps. A hash that moves when nothing did
   cannot separate a change from a rebuild.
 
-**Landed:** `0582fb299` and its narrowed form `d3fa5d2e4`, pushed to main. Recorded in `ATTEMPTS.json`
-as `INSTRUMENT_docx_gate_blind_to_the_change`, 1 attempt, kept. Written up in
-`FINDINGS/21DEC-THE-DOCX-LEG-NOW-REFUSES-A-CHANGE-IT-CANNOT-SEE-21DEC-relay.md`.
+**Landed:** `0582fb299` and its narrowed form `d3fa5d2e4`, plus the `report.py` fix below, all pushed
+to main. Recorded in `ATTEMPTS.json` as `INSTRUMENT_docx_gate_blind_to_the_change`, 1 attempt, kept.
+Written up in `FINDINGS/21DEC-THE-DOCX-LEG-NOW-REFUSES-A-CHANGE-IT-CANNOT-SEE-21DEC-relay.md`.
+
+## The disagreement in this run's own report, and the fix
+
+The user, 21 Dec: "khud ke reports me jo disagreement hota hai usko hamesha verify karke fix kare".
+This run's report printed **63** documents clean in LibreOffice on the engine in the tree while
+`gverify.py --matrix` printed **70 of 244** and said every pair was measured on that engine. Two files,
+one number, seven apart.
+
+Checked from the file, not from the other number: all **244** rows in `benchmarks/gverify-lo/` carry
+`name: ""`, and `report.py` passed that empty string to the byte test, which then could not find the
+built `.docx`, fell back to the engine stamp, and counted seven clean rows stamped
+`7cef7b3b4a2da27c` as "on another engine" - though their `word/document.xml` is exactly what this build
+emits. Fixed by reading the document's name from the FILENAME, which is how every other reader in this
+pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `gverify.py --matrix`.
+
+## Two agents, and both came back with an answer that changes the next run
+
+| angle | answer |
+|---|---|
+| the source row pitch for the 47 one-check documents, measured from the PDFs | **The declared `w:trHeight` never overshoots the source pitch.** 0 overshoot, 26 undershoot by 0.4-0.9 pt, 9 exact. What overshoots is the WRITER's own `laidTw(d) = (round(d/15)+1)*15`, which lands 24 of the 35 tables at or above the pitch - but that does **not** explain the class: Pearson r = -0.21 against `med_dy`, five documents predict zero drift and still fail, five predict negative drift and are +11 to +31 pt, and 31 of the 47 also fail `18_displacement` in LibreOffice where no staircase exists. `FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md` |
+| every reader that takes a document's name from a JSON field | **The root cause of this run's own report bug, in one line:** `verify_google.py:7077` stamps `res["document"]` and never `res["name"]`, and `gverify.py`'s `collect_lo` writes that record as the LibreOffice store row - so 244 of 244 LO rows carry `document` and 0 carry `name`, while the Google half escapes because `gverify.py:776` re-wraps it with a `name`. 14 sites read a name from a field; 13 already fall back to the filename, and `report.py:2198` was the one that did not. `FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md` |
 
 ## Pending, and what remains
 
@@ -93,9 +114,9 @@ as `INSTRUMENT_docx_gate_blind_to_the_change`, 1 attempt, kept. Written up in
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Expl6W8WYNMFV09V, Expl5PG5FY0T7Y9B - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (78 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (79 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -125,38 +146,6 @@ as `INSTRUMENT_docx_gate_blind_to_the_change`, 1 attempt, kept. Written up in
 > measurement, not by opinion - the rung is a per-renderer trade, and the rowgap arm makes 25 of the 61
 > it moves worse. Re-running either would have burned the slot and produced the same table.
 
-### The run before this one said
-
-> Nothing moved in the clean count because the one change this run built and measured made 25
-> documents worse, and the hard rule in OWNERSHIP 4d does not trade one document against another.
->
-> The change was the pipeline's own live lead. `18_displacement` fails 217 of 244 documents and 47 fail
-> nothing else, so it is worth more than every other class combined; `rowgap.py` was committed dormant
-> with a measured win on `362_price_list_dense` and a sentence saying the only thing between it and a
-> landing was a full-corpus measurement. This run did that measurement. On the LibreOffice leg, same
-> build, flag off versus on, 61 documents moved: 8 better, 28 identical, 25 worse, and the worst are
-> not marginal - `50_invoice_coloured_total_row` max 3.36 -> 119.52 pt. The arm's neutrality claim came
-> from a 14-document panel that happened to hold the eight documents it helps.
->
-> That is a real answer to a question the pipeline has carried for weeks, and it closes a route rather
-> than a document. It is recorded as attempt 34 of `18_displacement` and the class is now SKIPPED.
->
-> The second reason nothing moved is larger than the first and is the reason this run did not try a
-> second engine change. With the arm switched on in the tree, `regress.py --check` printed PASS and
-> named not one of the 25 documents the measurement proves got worse. The gate compares the stored
-> verdicts against HEAD's copy of the same stores and never re-measures the tree, so a change that has
-> not been written into the stores is compared against itself. The Google leg already refuses in this
-> situation - the file records the 30 Nov run that PASSed while 30 new failing check-instances arrived
-> - but the docx leg has no such clause.
->
-> So every engine attempt this pipeline makes lands or falls on a gate that cannot see it. Landing a
-> sixth engine change on top of that would have made the numbers wronger, not the documents better.
-> The fix is written up, narrow and unapplied, in
-> FINDINGS/21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS-AND-THE-GATE-PASSED-IT-21DEC-relay.md, and it is
-> the first thing the next run should do.
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -170,18 +159,21 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Expl6W8WYNMFV09VFV8XHVVGVB6JK6-01` | the source row pitch for the 47 one-check documents, | 21:06 | 21:06 | not recorded |
+| `Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01` | every reader that takes a document name from a JSON  | 21:06 | 21:06 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:12 → running · 40 min |
+| Slot window | 20:12 → running · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
+| Tool beats | 12 |
 | Longest silence | **18.1 min** — from 20:33:28, after `heartbeat from a run that does not hold fixer: gverify: staging the la` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **18 min of 18 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **33 min of 33 = 99%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -190,8 +182,8 @@ Accounts share 21% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `##################` |
-| other - not attributed to a tool | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
+| other - not attributed to a tool | **2 min** | `##` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -209,13 +201,11 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 178. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 177. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 178 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 177 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

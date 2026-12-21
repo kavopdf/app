@@ -2195,7 +2195,27 @@ def main(argv):
                     continue
                 if not (_d.get("failed") or []):
                     _lo_all += 1
-                    if _record_current(str(_d.get("name") or ""), _d):
+                    # THE DOCUMENT'S NAME IS THE FILENAME WHEN THE ROW DOES NOT CARRY ONE.
+                    #
+                    # Measured 21 Dec, by this run, on its own report: the row printed "63 on the
+                    # engine in the tree, 70 across all engines" while `gverify.py --matrix` printed
+                    # "LibreOffice : 70 of 244" and "LibreOffice on the tree engine : 244 of 244
+                    # pairs". Two files, one number, and they disagreed by seven.
+                    #
+                    # The cause: all 244 rows in `benchmarks/gverify-lo/` carry `name: ""`. This loop
+                    # passed that empty string to `_record_current`, which then could not find the
+                    # built .docx, could not run the byte test, and fell back to the engine STAMP -
+                    # and seven clean rows are stamped `7cef7b3b4a2da27c` while their
+                    # `word/document.xml` is exactly what this build emits, which is the strongest
+                    # possible statement that the verdict is true of this engine. They were counted
+                    # as "on another engine" and the report understated its own clean count by seven.
+                    #
+                    # The filename IS the document's name - that is how every other reader in this
+                    # pipeline finds a row's document (gverify.py, regress.py, grestamp.py). A field
+                    # that is empty in every row is not evidence, and a report must not read it as if
+                    # it were.
+                    _nm = str(_d.get("name") or "").strip() or os.path.basename(_p)[:-5]
+                    if _record_current(_nm, _d):
                         _lo_tree += 1
             L.append("| **Documents clean in LibreOffice** | **%d** on the engine in the tree, "
                      "**%d** across all engines, %d refused |" % (_lo_tree, _lo_all, _lo_ref))
