@@ -34362,3 +34362,4 @@
 {"t": 1797828906.1799932, "ist": "10:25:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797828938.3319097, "ist": "10:25:38", "ev": "beat", "d": "pod prep: corpus + jdk"}
 {"t": 1797829369.5793936, "ist": "10:32:49", "ev": "beat", "d": "proved a table-start mechanism on 362 in Google and LO (42/42 both); writing it up"}
+{"t": 1797829501.5654423, "ist": "10:35:01", "ev": "beat", "d": "writing the run report"}
