@@ -165,3 +165,42 @@ So the honest conclusion is not "the arm works, turn it on". It is:
 
 The dormancy is a measurement result, not caution. The three things that would let it be turned on
 are named in section 6, and the first one is a single document.
+
+---
+
+## 9. The one document that was not neutral, attributed and then guarded out
+
+`22_invoice_four_columns_txtpos` was the single panel document the pass moved at trim 0 (+0.80).
+It carries two rewritten tables, so the cost was attributed one table at a time
+(`P2W_ROWGAP_ONLY=1|2`, same source, same build, LibreOffice leg only):
+
+| variant | share5 | delta |
+|---|---:|---:|
+| the tree | 0.32 | - |
+| table 1 only | 0.32 | **+0.00** |
+| table 2 only | 1.12 | **+0.80** |
+
+Table 2's spacer is `before 150, line 65` (gap 215 tw) and it is immediately preceded by **another
+spacer paragraph** with `w:line="1" w:lineRule="exact"`. The render says what that does: the table
+body's median `dy` is **+2.82 pt in both renders** - the table did not move at all - while the
+elements under it moved 1.30 pt further down (worst run `Authorised Signatory`, -7.42 -> -8.72). The
+row grew about **26 tw more than the gap removed**. The hairline paragraph, exposed directly against
+the table, is charged a box its declared 1 tw does not describe.
+
+That is a different construct with a different constant, and the finding this arm comes from says in
+as many words that a constant measured on one document must not be assumed on another. So the arm
+does not guess it: **a spacer that is itself preceded by a hairline spacer is skipped** (guard in
+`rowgap.py`, `HAIRLINE_RE`). Measured after the guard:
+
+    22_invoice_four_columns_txtpos    0.32 -> 0.32   (+0.00, 1 table rewritten, was 2)
+    362_price_list_dense              0.07 -> 0.07   (+0.00, 1 table rewritten)
+    16_right_aligned_amounts_txtpos   0.03 -> 0.01   (-0.02)
+    eway-bill                         0.19 -> 0.19   (+0.00)
+    gst-invoice-3line-items          13.32 -> 13.32  (+0.00)
+
+**The LibreOffice leg is now neutral on every document in the panel at trim 0.** The blast radius
+falls from 64 documents / 90 tables to **61 documents / 81 tables**.
+
+What this does NOT change: the arm still does not clear `362` in Google at trim 0 (41/42, tail 2.12),
+the trim is still not landed, and 61 documents would move if the flag were turned on - which is the
+number the next run has to justify, not this one.

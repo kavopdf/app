@@ -57,6 +57,23 @@ SPACER_RE = re.compile(
     r'w:before="(?P<before>\d+)" w:after="0" w:line="(?P<line>\d+)" w:lineRule="exact"/>'
     r'<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>(?=<w:tbl>)')
 
+# A SPACER THAT IS ITSELF PRECEDED BY A HAIRLINE SPACER IS NOT THE TABLE'S START GAP.
+#
+# MEASURED 21 DEC 2026 on 22_invoice_four_columns_txtpos, which carries two rewritten tables:
+# table 1 is LibreOffice-neutral (share5 0.32 -> 0.32, delta 0.00) and table 2 costs +0.80. One
+# table at a time, same source, same build, LO leg only. Table 2's spacer (before 150, line 65,
+# gap 215 tw) is immediately preceded by ANOTHER spacer paragraph with `w:line="1" lineRule="exact"`,
+# and the render says why that matters: the table body's median dy is +2.82 in BOTH renders - the
+# table did not move - while the elements under it moved 1.30 pt further down (worst run
+# 'Authorised Signatory' -7.42 -> -8.72), i.e. the row grew about 26 tw MORE than the gap removed.
+# The hairline paragraph, exposed directly against the table, is charged a box the declared 1 tw
+# does not describe. So this arm does not touch that shape: it is a different construct with a
+# different constant, and guessing the constant is what the finding warns against.
+HAIRLINE_RE = re.compile(
+    r'<w:p><w:pPr><w:snapToGrid w:val="0"/>'
+    r'<w:spacing w:beforeAutospacing="0" w:afterAutospacing="0" w:before="0" w:after="0" '
+    r'w:line="(?:0|1|2)" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>$')
+
 BORDERS_RE = re.compile(r'<w:tblBorders>(.*?)</w:tblBorders>', re.S)
 SIDE_VAL_RE = re.compile(r'<w:(?:top|left|bottom|right|insideH|insideV)\s+w:val="([^"]+)"')
 BEFORE_RE = re.compile(r'<w:spacing\b[^>]*?w:before="(\d+)"')
@@ -157,6 +174,16 @@ def transform(xml):
     `carried_tw` the total twips of gap that moved from a spacer paragraph into row 0.
     """
     _TRIM = trim_tw()
+    # AN INSTRUMENT, NOT A BEHAVIOUR: rewrite only the Nth table this pass meets (1-based).
+    # Added to find which of 22_invoice_four_columns_txtpos's two tables costs its 0.80 pt of
+    # share5 at trim 0 - a pass that is LO-neutral on every document is a pass that can be enabled,
+    # and one table at a time is the only way to attribute the cost. Unset, every table is rewritten.
+    _only = 0
+    try:
+        _only = int(os.environ.get("P2W_ROWGAP_ONLY", "0"))
+    except ValueError:
+        _only = 0
+    _seen = 0
     out = []
     pos = 0
     moved = 0
@@ -166,6 +193,11 @@ def transform(xml):
         if not m:
             out.append(xml[pos:])
             break
+        # The hairline guard, above: skip rather than guess its constant.
+        if HAIRLINE_RE.search(xml[max(0, m.start() - 220):m.start()]):
+            out.append(xml[pos:m.end()])
+            pos = m.end()
+            continue
         gap = int(m.group("before")) + int(m.group("line")) - _TRIM
         if gap <= 0:
             out.append(xml[pos:m.end()])
@@ -180,6 +212,11 @@ def transform(xml):
             continue
         bm = BORDERS_RE.search(xml, tbl_start, tblpr_end)
         if not _unruled(bm.group(1) if bm else None):
+            out.append(xml[pos:m.end()])
+            pos = m.end()
+            continue
+        _seen += 1
+        if _only and _seen != _only:
             out.append(xml[pos:m.end()])
             pos = m.end()
             continue
