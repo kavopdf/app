@@ -170,3 +170,24 @@ Nothing is landed by this run: the first two are byte-level fixes on one documen
 no owner yet. A landing run must do all three on one build, because two of three still fails the
 document (n_out 4 but `worst` 211), and the corpus-wide page-count risk of the border change has to
 be paid once, not twice.
+
+## Addendum: the body-emitted footer is not one document's accident
+
+A second document was rendered to check whether the footer term generalises.
+`07_stamp_over_table`: source footer at **805.9**, package carries **no footer part**, text is in the
+body — and Google lays its two halves **20.7 pt and 240.4 pt apart from the page's line**:
+
+| run | source y | Google y | delta |
+|---|---:|---:|---:|
+| `Kaveri Textiles · Invoice KT/JW/2025/2211 · GSTIN …` | 805.9 | **785.2** | -20.7 |
+| `Page 1` | 805.9 | **565.6** | **-240.4** |
+
+Two documents, two different footer failures: `table-with-no-header-row` moves the whole foot line up
+211 pt, `07_stamp_over_table` splits the line — the left text stays near the band and the tab-aligned
+page number is thrown 240 pt up. Both packages have `[]` for `[n for n in z.namelist() if 'footer'
+in n]`.
+
+The population, screened not proved: **151 of 244** packages carry no footer part, and **70** of those
+have text inside the source page's bottom 8 % band. The screen cannot tell a footer from a footnote or
+a legal line, so 70 is an upper bound — but two of two measured are real, and the term is worth more
+of `18_displacement` on those documents than the table was.
