@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797881153.8083186,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "03:36",
+        "claim": 1797885997.7650988,
+        "result": "Delivered MECHANISM-SYNTHESIS.md. Top-5 ranking by pending-row leverage; flagged that pending.py's open branch truncates _fails[:4] and that classpick.py gates on a 7 Dec snapshot (36 items) while 178 are pending.",
+        "role": "Explore",
+        "title": "Mechanism synthesis: 47_margins is the top lever and two of its cited findings do not exist"
+      },
+      {
+        "at": "03:36",
+        "claim": 1797885997.7650988,
+        "result": "Independently hashed word/document.xml for all 244 at HEAD and with the gate: exactly 2 differ. The five Indic-script documents are byte-identical and score identically on both renderers, 0 checks gained or lost. Gated 041122 scores 25/47 in Google with 01_page_count 9 vs 10.",
+        "role": "general-purpose",
+        "title": "Indic gate measurement: the font-size gate moves 2 of 244 documents, not 7"
+      }
+    ],
     "agents_for_claim": 1797885997.7650988
   },
   "fixer_doing": "relay: writing the report",

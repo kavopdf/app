@@ -35574,3 +35574,11 @@
 {"t": 1797889272.3514829, "ist": "03:11:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797889276.8126316, "ist": "03:11:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797889293.4064157, "ist": "03:11:33", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1797889308.8763015, "ist": "03:11:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797889319.3933778, "ist": "03:11:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797889321.2019558, "ist": "03:12:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797889331.7832232, "ist": "03:12:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797890802.860924, "ist": "03:36:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797890802.9173036, "ist": "03:36:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797890807.3465862, "ist": "03:36:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797890811.7312899, "ist": "03:36:51", "ev": "beat", "d": "pending.py: reading the pending gate"}

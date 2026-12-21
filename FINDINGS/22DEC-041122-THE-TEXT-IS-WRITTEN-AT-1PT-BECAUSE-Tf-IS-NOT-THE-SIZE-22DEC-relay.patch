@@ -1,0 +1,99 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 342a3169a..c181de507 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -2256,6 +2256,13 @@ public final class PdfToWord {
+             // the page did not name.
+             g.sizePt = tp.getFontSizeInPt() > 0 ? tp.getFontSizeInPt() : tp.getFontSize();
+             g.size = tp.getFontSize() > 0 ? tp.getFontSize() : tp.getFontSizeInPt();
++            // THE DRAWN SIZE, NOT THE OPERAND - see drawnPt(). This has to happen here and not
++            // only at emission: Line.size and Box.size are averages of this field and they set
++            // the line box, so a document whose runs were written at 6 pt inside line boxes
++            // built for 1 pt overflowed by two pages. Measured on 041122 with the emission
++            // fixed and this line missing: LibreOffice 11 pages against the page's 9, and
++            // 01_page_count refused. The gate is the same 2x ratio and the same measurement.
++            if (g.size > 0f && g.sizePt >= 2f * g.size) g.size = g.sizePt;
+             // The CTM the page drew this glyph under. 1.0 for every glyph not inside a scaled
+             // Form XObject, which is 212 of the 213 corpus documents - see ctmScale().
+             double ctmScale = ctmScale();
+@@ -6053,6 +6060,46 @@ public final class PdfToWord {
+         return out;
+     }
+ 
++    /**
++     * THE SIZE A RUN IS WRITTEN AT: THE SIZE THE PAGE DREW THE GLYPH, NOT THE {@code Tf} OPERAND.
++     *
++     * <p>{@link Glyph#size} carries {@code TextPosition.getFontSize()} - the operand the page set
++     * in {@code Tf}. {@link Glyph#sizePt} carries {@code getFontSizeInPt()}, the same number
++     * multiplied by the text matrix's own scale: the size the glyph occupies on the page, in
++     * points, which is what {@code w:sz} means and what every measurement compares against.
++     *
++     * <p>MEASURED, with a PDFBox probe over all 244 corpus PDFs, on every document's first glyphs:
++     * a page that means "sixteen point" writes {@code /F1 16 Tf} and reports 16.000 twice, and
++     * {@code 01_stamp_rotated_15deg_upright} and {@code 16_right_aligned_amounts_txtpos} do
++     * exactly that. Two documents do not: {@code 041122-Account_Opening_Form} and
++     * {@code Account_Opening_Form_Fillable_filled} set {@code Tf 1} and scale the text matrix by
++     * 10, reporting 1.000 against 6.000 on all 47,477 glyphs of each.
++     *
++     * <p>Because {@code runsOf} passed {@code size} into the {@code Run}'s point size, those two
++     * documents were written at {@code w:sz="2"} - one point. Measured on the .docx HEAD builds:
++     * all 1408 {@code w:sz} elements are "2", LibreOffice draws 3316 characters at 1.0 pt where
++     * the page draws them at 6.0, and Google scores the document 26 of 47.
++     *
++     * <p>THE GATE IS 2x AND IT IS THE MEASUREMENT. {@code sizePt} is rounded to a whole point by
++     * PDFBox, so the two numbers differ by up to 15 % on ordinary documents that set 5.8 or 6.5 pt
++     * - measured, that is the whole of the 0.86-0.95 ratios across the corpus, and {@code size} is
++     * the better number there (which is why the code reads the exact {@code Tf} and not the
++     * rounded {@code sizePt} - see {@link Glyph#sizePt}). A page whose matrix moves the size by a
++     * factor of two or more is a different thing: there the {@code Tf} operand is not a size at
++     * all.
++     *
++     * <p>AND IT RETURNS {@code size} VERBATIM WHEN THE GATE DOES NOT FIRE, INCLUDING ZERO. A glyph
++     * whose page named no size carries {@code size == 0} and {@code runXml} writes no {@code w:sz}
++     * for it. A build that substituted a fallback for that zero moved 236 of 244 documents' bytes
++     * against the committed manifest - measured, and the HEAD engine reproduces 243 of 244 of that
++     * manifest, so the manifest is a valid control. A fallback that changes what the document SAYS
++     * is not a fallback, so there is none.
++     */
++    private static float drawnPt(Glyph g) {
++        if (g.size > 0f && g.sizePt >= 2f * g.size) return g.sizePt;
++        return g.size;
++    }
++
+     /**
+      * Splits one drawn line into runs by bold / italic / size / typeface / colour, putting
+      * back the spaces the line's own gaps imply - the same rule {@link #textOf} uses.
+@@ -6069,13 +6116,13 @@ public final class PdfToWord {
+         Glyph first = null, prev = null;
+         char lastOut = 0;
+         for (Glyph g : line.glyphs) {
+-            String key = g.bold + "|" + g.italic + "|" + Math.round(g.size * 4f) + "|"
++            String key = g.bold + "|" + g.italic + "|" + Math.round(drawnPt(g) * 4f) + "|"
+                     + g.font + "|" + g.color;
+             if (curKey == null) {
+                 curKey = key;
+                 first = g;
+             } else if (!key.equals(curKey)) {
+-                out.add(new Run(cur.toString(), first.bold, first.italic, first.size,
++                out.add(new Run(cur.toString(), first.bold, first.italic, drawnPt(first),
+                         first.font, first.color));
+                 cur.setLength(0);
+                 curKey = key;
+@@ -6094,7 +6141,7 @@ public final class PdfToWord {
+             prev = g;
+         }
+         if (first != null) {
+-            out.add(new Run(cur.toString(), first.bold, first.italic, first.size,
++            out.add(new Run(cur.toString(), first.bold, first.italic, drawnPt(first),
+                     first.font, first.color));
+         }
+         StringBuilder all = new StringBuilder();
+@@ -6105,7 +6152,7 @@ public final class PdfToWord {
+             one.add(new Run(line.text,
+                     lead != null && lead.bold,
+                     lead != null && lead.italic,
+-                    line.size,
++                    lead == null ? line.size : drawnPt(lead),
+                     lead == null ? "" : lead.font,
+                     lead == null ? -1 : lead.color));
+             return one;
