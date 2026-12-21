@@ -1129,6 +1129,7 @@ BUILD_INPUTS = (
     "benchmarks/p2w.py",
     "tools/p2w-bench/corpus-convert.py",
     "tools/p2w-bench/rowgap.py",
+    "tools/p2w-bench/linebox.py",
     "tools/p2w-bench/page-fit.py",
     "tools/p2w-bench/merge-anchor-carriers.py",
     "tools/p2w-bench/merge-baseline-paragraphs.py",

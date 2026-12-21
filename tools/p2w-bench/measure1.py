@@ -101,6 +101,11 @@ def convert(pdf, outdir):
         _moved = _cc._rowgap(dx)
         if _moved:
             print("ROWGAP %d table(s) rewritten" % _moved)
+        # THE FIFTH PASS, DORMANT UNLESS P2W_LINEBOX=1. Same reason as the fourth: a bisect must
+        # measure the document the pipeline makes, not the engine's raw output.
+        _nbox = _cc._linebox(dx, pdf)
+        if _nbox:
+            print("LINEBOX %d paragraph(s) rewritten" % _nbox)
     except Exception as e:
         # A SILENT CATCH HERE WOULD HIDE THE VERY BUG THIS FIXES - say so and fail loudly, because
         # a document without its post-passes is a different document and the score is not this

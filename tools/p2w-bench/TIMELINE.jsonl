@@ -35297,3 +35297,9 @@
 {"t": 1797870653.572672, "ist": "22:00:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797871117.1357126, "ist": "22:08:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797871302.2456868, "ist": "22:11:42", "ev": "beat", "d": "18_displacement line-box floor: proven 41/42->42/42 on 415 in Google, checking LO neutrality"}
+{"t": 1797871729.8626137, "ist": "22:18:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797871733.1107454, "ist": "22:18:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797871733.1556785, "ist": "22:18:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797871737.5574927, "ist": "22:18:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797871750.1033392, "ist": "22:19:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797871770.1901143, "ist": "22:19:30", "ev": "beat", "d": "pending.py: reading the pending gate"}

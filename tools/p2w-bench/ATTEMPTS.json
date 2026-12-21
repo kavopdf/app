@@ -4902,7 +4902,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:05_round_company_seal_curved_text": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4954,9 +4954,15 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 4: upright VML ring boxes (v:shape with rotation:0), the one combination attempt 3 left open after the marker probe showed a v:shape textbox's text IS in Google's export. Measured through Drive: 34/42 against HEAD 36/42 - WORSE. The 60 ring boxes are not even rasterised this time: the export carries 10 images (down from 70) and one drawing, no ring text (17_matched_runs still 83->20), plus 35_rotation 57->0 and 18_displacement 0->1. REFUTED: the marker probe was not representative - an absolutely positioned v:shape with page-relative margins is DROPPED by Google's import, so neither DrawingML nor VML carries the ring. Reverted, engine at HEAD.",
     "total": 42
+   },
+   {
+    "at": "2026-12-21 22:19",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "21 Dec 21:32",
+  "last_attempt": "2026-12-21T16:49Z",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -4977,7 +4983,9 @@
    "ATTEMPT 4: upright VML ring boxes (v:shape with rotation:0), the one combination attempt 3 left open after the marker probe showed a v:shape textbox's text IS in Google's export. Measured through Drive: 34/42 against HEAD 36/42 - WORSE. The 60 ring boxes are not even rasterised this time: the export carries 10 images (down from 70) and one drawing, no ring text (17_matched_runs still 83->20), plus 35_rotation 57->0 and 18_displacement 0->1. REFUTED: the marker probe was not representative - an absolutely positioned v:shape with page-relative margins is DROPPED by Google's import, so neither DrawingML nor VML carries the ring. Reverted, engine at HEAD."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "regression:06_rect_paid_stamp_red_transparent": {
   "attempts": 5,

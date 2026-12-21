@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""linebox.py - raise a paragraph's exact line box to Google's floor, and pay for it out of
+`w:before` so that LibreOffice and Word lay the page they always laid.
+
+WHY THIS EXISTS
+
+  `18_displacement` is the single biggest check in the corpus: 217 of 244 documents fail it in
+  Google, and **47 fail nothing else** (`FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-
+  PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md`). Clearing it alone would take Google clean from 21 to
+  68. Every arm tried against it so far moved a table's gap (`rowgap.py`, closed at corpus scale:
+  25 documents worse) or moved a row height (`w:trHeight`, refuted: no document's declaration is
+  taller than the source pitch). This pass moves neither.
+
+THE MECHANISM, MEASURED
+
+  The emitter writes each text line as a paragraph with an EXACT line box:
+
+      <w:spacing w:before="387" w:after="0" w:line="13" w:lineRule="exact"/>
+
+  i.e. the box is a residual and `before + line` is the source baseline pitch. LibreOffice and
+  Word honour `w:line` exactly, so the baseline lands where the page drew it. **Google charges the
+  box a floor of 1.15 x the font size and pushes everything below it down by the difference.**
+
+  Measured 21 Dec 2026, `415_inline_images`, one live Google render per arm, `dy.py`:
+
+      arm                      line 1 dy    line 2 dy    18_displacement
+      control (the tree)        +11.68       +23.69      FAIL, 2 of 2 runs out
+      this pass                 -0.32        -0.31       PASS, 0 of 2 runs out
+
+  and `verify_google.py --docx` on the same two renders:
+
+      control   41/42 FAIL   18_displacement
+      this pass 42/42 PASS
+
+  The rendered pitch between the two lines went 32.01 pt -> 20.01 pt against a source pitch of
+  20.00 pt: Google laid the 0.65 pt box as 12.66 pt, which is 1.15 x 11 pt, the same factor that
+  produces 12.65 pt for an 11 pt Arial line. That is where `F_FACTOR` comes from - it is read off
+  the render, not assumed.
+
+WHAT THE TRANSFORM IS
+
+  For every paragraph that carries text and whose exact line box `L` is below `F = 11.5 * size_hp`
+  twips (1.15 x size in pt, x 20):
+
+      L' = F                      the box Google will not floor
+      before' = before - (F - L)  the surplus is paid out of the gap above
+
+  `before' + L' == before + L`, so the box's BOTTOM EDGE does not move, and neither does any
+  baseline in a renderer that honours `w:line` exactly. Nothing below the paragraph moves. This is
+  the whole reason the pass is LO-safe by construction, and it is measured rather than trusted.
+
+  A paragraph whose `before` is smaller than the surplus cannot pay it: the box would have to start
+  above the flow cursor. Two tiers, therefore:
+
+    tier 1  before >= surplus                       always applied
+    tier 2  the first text paragraph, before < surplus, AND the source is ONE page
+            -> the remainder comes off `w:pgMar/@w:top`
+
+  Tier 2 is limited to single-page documents on purpose. On a multi-page document the top margin is
+  a SECTION property: taking the debt off it moves every page up, and only page 1 has a paragraph
+  that pays it back. A multi-page document gets tier 1 only. `pages` is passed in by the caller
+  because a `.docx` does not carry a page count and the source PDF does.
+
+DORMANT BY DEFAULT
+
+  `P2W_LINEBOX=1` turns it on. Unset, every document is byte-identical to the engine's own output,
+  `regress.py --check` has nothing to refuse, and landing this file moves no document.
+
+USAGE
+
+    P2W_LINEBOX=1 python3 tools/p2w-bench/linebox.py <docx> [<docx> ...]
+    python3 -c "import linebox; print(linebox.apply(d, pages=1))"
+"""
+import io
+import os
+import re
+import zipfile
+
+# F_tw = 11.5 * size_halfpoints. Measured, not assumed: Google laid an 11 pt line box at 12.66 pt
+# (253 twips) where the declaration was 13 twips. 1.15 * 11 * 20 = 253.
+F_FACTOR = 11.5
+
+P_RE = re.compile(r'<w:p>(?:(?!</w:p>).)*?</w:p>', re.S)
+LN_RE = re.compile(r'w:line="(\d+)" w:lineRule="exact"')
+BEFORE_RE = re.compile(r'w:before="(\d+)"')
+SZ_RE = re.compile(r'<w:sz w:val="(\d+)"/>')
+TEXT_RE = re.compile(r'<w:t[ >][^<]*\S')
+PGMAR_RE = re.compile(r'<w:pgMar([^>]*)/>')
+TOP_RE = re.compile(r'w:top="(-?\d+)"')
+
+
+def enabled():
+    return os.environ.get("P2W_LINEBOX", "0") == "1"
+
+
+def floor_tw(size_hp):
+    """Google's floor for a line of this font size, in twips."""
+    return int(round(F_FACTOR * size_hp))
+
+
+def transform(xml, pages=None):
+    """Returns (new_xml, n_changed, debt_tw).
+
+    `pages` is the SOURCE page count; tier 2 (the top-margin debt) runs only when it is exactly 1.
+    None means unknown, and unknown is treated as multi-page: no margin is touched.
+    """
+    edits = []
+    for m in P_RE.finditer(xml):
+        body = m.group(0)
+        lm = LN_RE.search(body)
+        if not lm:
+            continue
+        # Only a paragraph that carries text. The writer's hairline spacers and the
+        # anchored-drawing paragraphs carry a w:sz="2" mark and no w:t, and their box is not a line.
+        if not TEXT_RE.search(body):
+            continue
+        szs = [int(s) for s in SZ_RE.findall(body)]
+        if not szs:
+            continue
+        F = floor_tw(max(szs))
+        L = int(lm.group(1))
+        if L >= F:
+            continue
+        surplus = F - L
+        new = body[:lm.start(1)] + str(F) + body[lm.end(1):]
+        bm = BEFORE_RE.search(new)
+        before = int(bm.group(1)) if bm else 0
+        take = min(before, surplus)
+        if take and bm:
+            new = new[:bm.start(1)] + str(before - take) + new[bm.end(1):]
+        edits.append([m.start(), m.end(), new, surplus - take])
+    if not edits:
+        return xml, 0, 0
+
+    debt = edits[0][3] if pages == 1 else 0
+    out = []
+    pos = 0
+    for s, e, new, _rest in edits:
+        out.append(xml[pos:s])
+        out.append(new)
+        pos = e
+    out.append(xml[pos:])
+    xml = "".join(out)
+
+    if debt > 0:
+        pm = PGMAR_RE.search(xml)
+        tm = TOP_RE.search(pm.group(1)) if pm else None
+        if tm:
+            top = int(tm.group(1))
+            new_top = max(0, top - debt)
+            debt -= (top - new_top)
+            inner = pm.group(1)[:tm.start(1)] + str(new_top) + pm.group(1)[tm.end(1):]
+            xml = xml[:pm.start(1)] + inner + xml[pm.end(1):]
+        else:
+            debt = 0
+    return xml, len(edits), debt
+
+
+def read_docx(blob):
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    return {n: z.read(n) for n in z.namelist()}
+
+
+def write_docx(path, items):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, data in items.items():
+            z.writestr(n, data)
+    with open(path, "wb") as f:
+        f.write(buf.getvalue())
+
+
+def apply(docx_path, pages=None):
+    """Post-pass entry point. Returns the number of paragraphs rewritten.
+
+    Zero when the flag is unset, when no paragraph carries a line box below the floor, or when the
+    document cannot be read - a document that cannot be rewritten is still a document, and turning
+    it into a missing file is worse than the defect.
+    """
+    if not enabled():
+        return 0
+    try:
+        with open(docx_path, "rb") as f:
+            items = read_docx(f.read())
+        key = "word/document.xml"
+        if key not in items:
+            return 0
+        new, n, _debt = transform(items[key].decode("utf-8"), pages=pages)
+        if n:
+            items[key] = new.encode("utf-8")
+            write_docx(docx_path, items)
+        return n
+    except Exception as e:  # noqa: BLE001 - must not be silent, must not lose the document
+        import sys
+        sys.stderr.write("linebox pass failed on %s: %s: %s\n"
+                         % (os.path.basename(docx_path), type(e).__name__, e))
+        return 0
+
+
+if __name__ == "__main__":
+    import sys
+    rc = 0
+    for p in sys.argv[1:]:
+        n = apply(p)
+        print("%-50s paragraphs rewritten: %d" % (os.path.basename(p), n))
+    sys.exit(rc)

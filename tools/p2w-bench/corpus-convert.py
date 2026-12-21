@@ -486,6 +486,7 @@ def convert_one(args):
         _merge_baselines(_docx)
         _page_fit(_docx)
         _rowgap(_docx)
+        _linebox(_docx, src)
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
@@ -692,6 +693,57 @@ def _rowgap(docx):
     except Exception as _e:
         import sys as _sys
         _sys.stderr.write("rowgap pass failed on %s: %s: %s\n"
+                          % (os.path.basename(docx), type(_e).__name__, _e))
+        return 0
+
+
+def _linebox(docx, pdf=None):
+    """Raise a paragraph's exact line box to Google's floor, paid out of `w:before`. Returns count.
+
+    THE FIFTH POST-PASS, AND THE ONE THAT TARGETS THE CHECK WITH 47 DOCUMENTS ONE FIX FROM CLEAN.
+
+    `tools/p2w-bench/linebox.py` holds the mechanism and the measurement it comes from: the emitter
+    writes each text line as an exact line box whose height is a residual (`w:line="13"` for an 11 pt
+    line), LibreOffice and Word honour it to the twip, and Google charges the box a floor of 1.15 x
+    the font size and pushes the rest of the page down by the difference. Measured 21 Dec on
+    `415_inline_images`, one live Google render per arm: `18_displacement` +11.68/+23.69 pt ->
+    -0.32/-0.31 pt, `verify_google.py --docx` 41/42 FAIL -> 42/42 PASS.
+
+    LO-SAFE BY CONSTRUCTION AND BY MEASUREMENT: `before' + line'` is carried to the twip, so the
+    box's bottom edge does not move and no baseline in a renderer that honours `w:line` exactly
+    moves with it.
+
+    `pdf` is passed so the pass knows the SOURCE page count. The one place it has to take space off
+    `w:pgMar/@w:top` - the first text paragraph of a page, whose `before` cannot pay the surplus -
+    is limited to single-page documents, because the top margin is a SECTION property and taking the
+    debt off it on a multi-page document would move every page up while only page 1 pays it back.
+
+    DORMANT BY DEFAULT: `P2W_LINEBOX=1`. Unset, every document is byte-identical to the engine's own
+    output and regress.py has nothing to refuse.
+    """
+    try:
+        _lb = globals().get("_LB")
+        if _lb is None:
+            import importlib.util as _ilu
+            _sp = _ilu.spec_from_file_location("linebox", os.path.join(HERE, "linebox.py"))
+            _lb = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_lb)
+            globals()["_LB"] = _lb
+        pages = None
+        if pdf:
+            try:
+                import pymupdf
+                pages = len(pymupdf.open(pdf))
+            except Exception:
+                try:
+                    import fitz
+                    pages = len(fitz.open(pdf))
+                except Exception:
+                    pages = None
+        return _lb.apply(docx, pages=pages)
+    except Exception as _e:
+        import sys as _sys
+        _sys.stderr.write("linebox pass failed on %s: %s: %s\n"
                           % (os.path.basename(docx), type(_e).__name__, _e))
         return 0
 
@@ -1030,6 +1082,7 @@ def convert_shard(args):
                 _merge_baselines(docx)
                 _page_fit(docx)
                 _rowgap(docx)
+                _linebox(docx, src)
             good = _docx_ok(docx)
             if good:
                 write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
@@ -1223,6 +1276,7 @@ def verify_sample(n=3, quiet=False):
             _merge_baselines(fresh)
             _page_fit(fresh)
             _rowgap(fresh)
+            _linebox(fresh, pdf)
         cached = os.path.join(CACHE, pdf[:-4] + ".docx")
         if not os.path.exists(fresh):
             return None
