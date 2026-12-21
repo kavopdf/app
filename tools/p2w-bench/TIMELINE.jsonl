@@ -34940,3 +34940,4 @@
 {"t": 1797849562.413322, "ist": "16:09:22", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (4 in this pass)"}
 {"t": 1797849602.5968633, "ist": "16:10:02", "ev": "beat", "d": "score-slice: scoring, 73 s in"}
 {"t": 1797849656.0655432, "ist": "16:10:56", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797849676.6291723, "ist": "16:11:16", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
