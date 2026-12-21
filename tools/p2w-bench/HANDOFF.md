@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:11` attempt 1 on regression:14_stamp_chars_positioned_td -> lead
 - `04:26` attempt 2 on regression:14_stamp_chars_positioned_td -> reverted
 - `04:35` agent deployed: regression:14_stamp_chars_positioned_td / A - measure whether a floating table (w:tblpPr) keeps its text and its position in G
 - `04:35` agent deployed: regression:14_stamp_chars_positioned_td / B - independently recompute the per-band pixel breakdown of the row-1 document and t
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:32` agent landed: 60_colright / B -> FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md
 - `12:32` attempt 4 on regression:balance-sheet-two-columns-of-figures -> lead
 - `12:51` attempt 5 on regression:balance-sheet-two-columns-of-figures -> reverted
+- `13:24` attempt 31 on 18_displacement -> lead (0/47 moved)
 
 ## Where the rest of the state lives
 

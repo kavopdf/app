@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "08:34",
-   "text": "agent landed: regression:payslip-label-left-amount-right / B -> FINDINGS/20DEC-ROW1-THE-FOOT-BAND-IS-GREY-AND-INVISIBLE-TO-THE-METRIC-20DEC-relay.md"
-  },
-  {
    "at": "10:04",
    "text": "attempt 24 on 18_displacement -> kept (1/56 moved)"
   },
@@ -623,6 +619,10 @@
   {
    "at": "12:51",
    "text": "attempt 5 on regression:balance-sheet-two-columns-of-figures -> reverted"
+  },
+  {
+   "at": "13:24",
+   "text": "attempt 31 on 18_displacement -> lead (0/47 moved)"
   }
  ],
  "plan": "",

@@ -34632,3 +34632,8 @@
 {"t": 1797839655.898592, "ist": "13:24:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797839663.1230469, "ist": "13:24:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797839672.982619, "ist": "13:24:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797839681.0872865, "ist": "13:24:41", "ev": "attempt", "d": "18_displacement -> lead"}
+{"t": 1797839681.112898, "ist": "13:24:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797839681.1339595, "ist": "13:24:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797839685.6072474, "ist": "13:24:45", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797839698.7151256, "ist": "13:24:58", "ev": "beat", "d": "rowgap arm committed and pushed; measuring its blast radius to try to disprove it"}
