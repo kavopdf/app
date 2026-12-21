@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 03:59 → running IST · 13 min**
+**22 Dec 2026 · slot 03:59 → running IST · 14 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrA-03, 18diB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -51,6 +51,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -64,18 +67,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-03` | what each regression row already tried, and whether  | 04:13 | 04:13 | not recorded |
+| `18diB-01` | is the 18_displacement population instrument-artefac | 04:13 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 13 min |
+| Slot window | 03:59 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
+| Tool beats | 34 |
 | Longest silence | **10.2 min** — from 03:59:43, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 12 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 14 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -83,8 +89,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
-| fix - diagnose and change the engine | **10 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| fix - diagnose and change the engine | **10 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

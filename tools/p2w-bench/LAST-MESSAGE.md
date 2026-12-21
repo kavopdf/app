@@ -1,102 +1,6 @@
-# Fixer run, 22 Dec 2026 · slot 03:59 -> running IST · 12 min
-
-**STAGE B — one attempt recorded, nothing landed.**
-
-## Which stage, and the two numbers that decide it
-
-**STAGE B.** Both refusal counts are zero, so the pending list is the work.
-
-| gate | refused (page count) | pass every check offered |
-|---|---:|---:|
-| **Google (primary)** | **0** of 243 | **21** of 243 |
-| **LibreOffice (secondary)** | **0** of 244 | **70** of 244 |
-
-`pending.py`: **178** rows — 150 closeable by a patch, 0 blocked on a Google measurement, 28 with no
-verdict. `classpick.py`: `PENDING FIRST: 35 item(s) you can close` — no new class starts.
-
-## The one number that decided where the attempt went
-
-Measured on the **243 byte-current** Google records (current = the record's `docxml` equals the
-sha256 of `word/document.xml` in the .docx this build emits, `gverify.py:291`):
-
-| failing checks | documents |
-|---:|---:|
-| 0 (clean) | 21 |
-| 1 | **47** |
-| 2 | 49 |
-| 3 | 44 |
-| 4 or more | 82 |
-
-**All 47 of the one-check documents fail `18_displacement` and nothing else.** No other check has a
-single solo document. So `18_displacement` is the only check in this corpus that can take a document
-to clean on its own — the whole 47 — and it was `PARKED` in `ATTEMPTS.json` after 38 attempts, with
-its rows carried in the queue only as `blocked_by_skip` (`pending.py:263`). That is why row 2 of the
-list reads *"no attempt here can land until one of them is unskipped"*.
-
-## The attempt — one document, three arms, one render each
-
-28 of the 47 carry a spacer paragraph immediately before their first table, written
-`w:lineRule="exact"` with `w:line > 1`, all at `SPACER_SPEND_FRAC = 0.70f` (`DocxWriter.java:160`).
-`73_marksheet_subject_marks_grade` lays its table body at **dy = 0.00 pt in LibreOffice on every data
-row**, so LibreOffice is the control and only Google is in dispute.
-
-Three .docx differing only in the spacer's `w:before`/`w:line` (sum 334 twips in all three, so
-LibreOffice is byte-identical in all three — verified: first five span baselines `57.4 74.4 107.9
-124.2 160.9` in every arm). Instrument: `gverify.py`'s own matcher through `dy.py`, on the real Drive
-export (`gmeasure.py --drive`). Tolerance 3.15 pt; budget 4 of 64 runs.
-
-| arm | `w:before` | `w:line` | LO table dy | Google table dy |
-|---|---:|---:|---:|---:|
-| HEAD (70 % spend) | 233 | 101 | 0.00 | **+7.89** |
-| 100 % spend | 333 | 1 | 0.00 | **+4.08** |
-| wrong direction | 74 | 260 | 0.00 | **+17.88** |
-
-Solving each arm for Google's charge on that paragraph gives a **fixed ~4.1 pt** plus a slope of
-**~0.088 pt/twip**, against LibreOffice's 0.05 — Google charges **2.4x** what LibreOffice does, not
-the **21.6 %** `DocxWriter.java:9164` states (`2.5873 * max(L/240, 0.06)`, slope 0.0108). The code's
-law is off by an order of magnitude and in the opposite direction. That is also why
-`SPACER_SPEND 1.00` measured *3 better / 7 worse* on 131 documents: the dose was chosen against the
-wrong law.
-
-The best arm still leaves **+4.08 pt against 3.15 pt**, 56 of 64 runs out. **No document became
-clean. No engine change was landed.**
-
-## Patches in hand, and which one landed
-
-| patch | status |
-|---|---|
-| spacer 70 % → 100 % spend | **not landed** — −3.81 pt in Google on the measured document and a strict no-op in LibreOffice (sum preserved), but it closes no row and was already measured net-negative corpus-wide. Recorded, not committed. |
-| `skip.py`: `18_displacement` gets 10 attempts instead of falling through to `MAX_ATTEMPTS` 3 | **landed** — the class is un-parked; 0 rows now carry `blocked_by_skip`. |
-| `FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md` | **landed** — the measurement above with its refutations. |
-
-`regress.py --check`: **PASS — nothing got worse in both formats, and the table matches this engine.**
-
-## Rows closed
-
-**0.** One attempt recorded on `18_displacement`, its 39th. It is a FINDING, not a success: the
-construct it tested improves Google by 3.81 pt and closes nothing.
-
-## What remains
-
-1. **Find the ~4.1 pt fixed charge** on the spacer paragraph — independent of `w:line`, and 28 of the
-   47 one-check documents carry that paragraph. Isolate it with a spacer written `w:before=0
-   w:line=1` on a document whose table the page draws at the very top.
-2. **Do not tune `SPACER_SPEND_FRAC` again** until (1) is answered.
-3. `18_displacement` is now open with 7 attempts of budget left; it is the whole distance between the
-   47 one-check documents and clean.
-4. The 34 ramp-shaped documents are the per-line pitch class, whose carrier (`w:before`) was refuted
-   in the LibreOffice leg on 20 Dec and is not re-opened here.
-
-## How long the run took
-
-The slot clock is report.py's own, in the Timing table above. This run claimed at 03:59 and wrote
-this report inside the same slot, across 2 background analyses and 2 Drive renders.
-
----
-
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 03:59 → running IST · 12 min**
+**22 Dec 2026 · slot 03:59 → running IST · 14 min**
 
 
 ## Clean count
@@ -120,7 +24,7 @@ this report inside the same slot, across 2 background analyses and 2 Drive rende
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrA-03, 18diB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -144,6 +48,9 @@ this report inside the same slot, across 2 background analyses and 2 Drive rende
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -157,18 +64,21 @@ this report inside the same slot, across 2 background analyses and 2 Drive rende
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-03` | what each regression row already tried, and whether  | 04:13 | 04:13 | not recorded |
+| `18diB-01` | is the 18_displacement population instrument-artefac | 04:13 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 12 min |
+| Slot window | 03:59 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
+| Tool beats | 34 |
 | Longest silence | **10.2 min** — from 03:59:43, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 12 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 14 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,8 +86,8 @@ this report inside the same slot, across 2 background analyses and 2 Drive rende
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
-| fix - diagnose and change the engine | **10 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| fix - diagnose and change the engine | **10 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
