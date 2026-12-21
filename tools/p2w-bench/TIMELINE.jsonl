@@ -34102,3 +34102,10 @@
 {"t": 1797811308.8823566, "ist": "05:31:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797811309.0200408, "ist": "05:31:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797811955.1966343, "ist": "05:42:35", "ev": "beat", "d": "report: floating-table arm measured and reverted, writing the final message"}
+{"t": 1797811961.626762, "ist": "05:42:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797811998.6192002, "ist": "05:43:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797812004.320129, "ist": "05:43:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797812013.2422414, "ist": "05:43:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797812018.8309197, "ist": "05:43:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797812023.2746937, "ist": "05:43:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797812028.9404814, "ist": "05:43:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
