@@ -34316,3 +34316,17 @@
 {"t": 1797824588.3503914, "ist": "09:13:08", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797824588.3831644, "ist": "09:13:08", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797824594.7663853, "ist": "09:13:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797824968.9683442, "ist": "09:19:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797824973.5879595, "ist": "09:19:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797824977.906301, "ist": "09:19:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797824982.8927743, "ist": "09:19:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797824987.397151, "ist": "09:19:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797825008.0034256, "ist": "09:20:08", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797825008.0460691, "ist": "09:20:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797825008.068672, "ist": "09:20:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797825537.775636, "ist": "09:28:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797825951.1340563, "ist": "09:35:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797825953.6055772, "ist": "09:35:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797825953.6498477, "ist": "09:35:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797825958.051005, "ist": "09:35:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797825962.3666859, "ist": "09:36:02", "ev": "beat", "d": "pending.py: reading the pending gate"}

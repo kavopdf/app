@@ -1,19 +1,13 @@
 {
- "agents": [
-  "debtA-01",
-  "18_dB-01"
- ],
+ "agents": [],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": "(never)",
- "ended_ts": 1797820524.948086,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "07:57",
- "started_ts": 1797820029.038479,
- "ended_source": "last heartbeat",
- "ended_how": "killed - cleared by a force release",
- "duration_min": 8.3
+ "started": "09:20",
+ "started_ts": 1797825005.6882854
 }
