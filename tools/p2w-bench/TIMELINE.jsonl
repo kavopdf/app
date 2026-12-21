@@ -35337,3 +35337,9 @@
 {"t": 1797874826.9159355, "ist": "23:10:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797874826.9380841, "ist": "23:10:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797874854.8931577, "ist": "23:10:54", "ev": "beat", "d": "relay: claimed, reading live numbers"}
+{"t": 1797874928.8299868, "ist": "23:12:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797874933.6714644, "ist": "23:12:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797874938.170483, "ist": "23:12:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797874943.3505447, "ist": "23:12:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797874947.9879322, "ist": "23:12:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797875280.7421033, "ist": "23:18:00", "ev": "beat", "d": "corpus-slice: 10 of 238 converted"}
