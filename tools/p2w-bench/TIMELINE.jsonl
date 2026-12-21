@@ -34363,3 +34363,15 @@
 {"t": 1797828938.3319097, "ist": "10:25:38", "ev": "beat", "d": "pod prep: corpus + jdk"}
 {"t": 1797829369.5793936, "ist": "10:32:49", "ev": "beat", "d": "proved a table-start mechanism on 362 in Google and LO (42/42 both); writing it up"}
 {"t": 1797829501.5654423, "ist": "10:35:01", "ev": "beat", "d": "writing the run report"}
+{"t": 1797829507.4970202, "ist": "10:35:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797829521.9113755, "ist": "10:35:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797829532.04724, "ist": "10:35:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797829533.7773354, "ist": "10:35:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797829543.7953537, "ist": "10:35:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797829573.7863479, "ist": "10:36:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797829573.812731, "ist": "10:36:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797829578.2212532, "ist": "10:36:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797829584.7599955, "ist": "10:36:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797829584.7858028, "ist": "10:36:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797829589.1206195, "ist": "10:36:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797829597.3009417, "ist": "10:36:37", "ev": "beat", "d": "attempt.py: recording an attempt"}

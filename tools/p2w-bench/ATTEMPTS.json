@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 29,
+  "attempts": 30,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-06 13:45",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
-    },
-    "completed": 235,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "whole-row-charge patch: corpus pass 235 of 243 on engine a2d2f9e3 - 42 improved, 6 worse; marksheet 10.71->17.93 refutes it; engine reverted",
-    "total": 235
-   },
    {
     "at": "2026-12-06 14:53",
     "changed": {
@@ -1129,6 +1117,18 @@
     "outcome": "lead",
     "reason": "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
     "total": 47
+   },
+   {
+    "at": "2026-12-21 10:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/line=92 -> body dy +6.55; before=0/line=304 -> +20.22; before=304/line=1 -> +3.37. Solved exactly: dy = 15.66 - 0.99*before_pt + 0.30*line_pt - w:before arrives at 99%, w:line exact at 30%, and the intercept is the defect, so no SPACER_SPEND_FRAC can place this table. Carrying the same gap in every paragraph of row 0 instead of an empty spacer paragraph gives body dy +0.63 and 42/42 in Google AND 42/42 in LibreOffice at +294 tw. Negative result kept: trHeight 260->250 on 341_shipping_manifest moved Google dy by 0.00 pt. Not landed: the engine arm needs a full-corpus measurement on both renderers first. See FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md",
+    "total": 47
    }
   ],
   "last": "2026-12-06 07:40",
@@ -1166,13 +1166,14 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
+  "reason": "FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/line=92 -> body dy +6.55; before=0/line=304 -> +20.22; before=304/line=1 -> +3.37. Solved exactly: dy = 15.66 - 0.99*before_pt + 0.30*line_pt - w:before arrives at 99%, w:line exact at 30%, and the intercept is the defect, so no SPACER_SPEND_FRAC can place this table. Carrying the same gap in every paragraph of row 0 instead of an empty spacer paragraph gives body dy +0.63 and 42/42 in Google AND 42/42 in LibreOffice at +294 tw. Negative result kept: trHeight 260->250 on 341_shipping_manifest moved Google dy by 0.00 pt. Not landed: the engine arm needs a full-corpus measurement on both renderers first. See FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1202,14 +1203,15 @@
    "spacer hairline 20tw (1pt) with dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - a floor on an exact line box is REFUTED as the cause",
    "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppressed at a page top is REFUTED as the cause",
    "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own",
-   "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv."
+   "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
+   "FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/line=92 -> body dy +6.55; before=0/line=304 -> +20.22; before=304/line=1 -> +3.37. Solved exactly: dy = 15.66 - 0.99*before_pt + 0.30*line_pt - w:before arrives at 99%, w:line exact at 30%, and the intercept is the defect, so no SPACER_SPEND_FRAC can place this table. Carrying the same gap in every paragraph of row 0 instead of an empty spacer paragraph gives body dy +0.63 and 42/42 in Google AND 42/42 in LibreOffice at +294 tw. Negative result kept: trHeight 260->250 on 341_shipping_manifest moved Google dy by 0.00 pt. Not landed: the engine arm needs a full-corpus measurement on both renderers first. See FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md"
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T05:03Z",
-  "skipped_at": "05 Dec 20:28",
-  "state": "open",
+  "skipped_at": "21 Dec 10:36",
+  "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-21T05:03Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
