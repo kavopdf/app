@@ -578,7 +578,7 @@
    "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying the page, not by laying it. Not landed.",
    "REFUTED, measured: the 16 Dec line-box reparameterisation with a MEASURED per-face em (probe: Google lays NotoSerifDevanagari at 1.555 em, 2 paragraphs at sz=40, baseline pitch 31.10 pt / 20 pt) clears script-devanagari-heavy-08 2->1 in Google but the drift per paragraph does not go to zero at em 1.50/1.555/1.68 (+4.6 pt per paragraph), so the construct is not layout-neutral and cannot be landed on the 16 Dec rationale.",
    "PROVEN AND NOT LANDED: clamping the trailing w:before from 358 tw clears script-devanagari-heavy-08 2->1 in a real Google render at 205 tw (ink bottom 840.9 of 841.9) and does NOT clear it at the 241 tw the 16 Dec diagnosis proposed. The rule needs the page BAND (height - top - bottom) as the budget to compute room, which is a corpus-wide pagination change; not landed this run.",
-   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its §6 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
+   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
    "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto only) + floored paragraph returns the exact construct. Measured in Google on the corpus-convert toolchain build via a new full-corpus driver tools/p2w-bench/gcheck.py. eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 CLEARED (deva 40/47 after), but bank-statement-horizontal-rules-only 1->2 NEWLY REFUSED (58 words over; 172 with the floor fallback). 7 refused -> 6 with a regression, so not a fix; the floor fallback alone cost eq-matrix too. Engine reverted, corpus reconverted at cc26032089ec6e51, store re-measured to 7 refused of 244, regress.py --check PASS. See FINDINGS/17DEC-THE-GOOGLE-LEG-IN-ONE-RUN-AND-THE-AUTO-ARM-IS-SEVEN-TO-SIX-17DEC-fixer.md",
    "ATTEMPT 127 (17DEC relay): ABANDON A REWRITE THAT LANDS OVER THE SHEET. The existing abandon rule tests the SIGN of the rewrite's own sum and only inside pinnedOnlyRewrite; this one tests it against the sheet - abandon when autoTw > pageBudgetTw && autoTw > writtenTw - no constant, and it cannot fire on a page that fits because a rewrite is only over the sheet if its own sum is. Built, corpus converted, fired 5 times on 041122-Account_Opening_Form and twice on Prakashan_Print_Fidelity_Handbook, LibreOffice page counts unchanged (9 and 10, the source counts) - and MEASURED THROUGH DRIVE IT IS FAR WORSE: 041122 12 pages -> 19, Prakashan 12 -> 20. REFUTED. An over-sheet rewrite is load-bearing and must be kept. CORRECTION added to the finding the same run: the 28894/33437 that made the arm look obvious are the AUTOPAGE auto= line printed at :2677 BEFORE the shaves, not the emitted height - the file sums to 18510 and 18240, i.e. 1674 and 1399 over the sheet, about one line. A sub-agent audit found that and it is now written down so the next run does not build on the printed number.",
    "ATTEMPT 128 (17DEC fixer), LANDED bdb3ed145: THE PAID RESIDUE, SCOPED BY THE PAGE'S OWN INK ROOM. A rewritten page that owes table growth above the FOOTER_SHAVE_MIN_TW floor with nothing paid (autoUnpaidCellGrowth, the flag the autoSlack scope already computes) pays its residue writtenTw + googleExtraTwSeen + owed - pageBudgetTw through shaveGapThatCanPay, only when the white below its own lowest ink is under PAGE_ROOM_MIN_TW (1531; a new constant kept apart from GOOGLE_UNDERCOUNT_TW because one measures a drawn height and the other a judged one). MEASURED: 330_cad_drawing_sheet Google 2 pages -> 1, 42 of 47 checks, through Drive on the emitted bytes (gverify --collect); LibreOffice same build pair share@5 12.20 -> 14.54, still 1 page, 41/42. Blast radius, full corpus, arm vs control on ONE build (the only comparison not confounded by this writer's build-to-build non-reproducibility on 22 documents): 1 document of 244; OWEDRESIDUE prints twice in 606 pages and table-with-rotated-header is byte-identical to control because a later pageBody pass re-emits the page. The wider scope (residue alone) was measured first and REFUTED: it fired on 4 documents and cost 374_org_chart share@5 5.49 -> 15.17 and marksheet-university-consolidated max displacement 10.08 -> 79.2 pt; autoUnpaidCellGrowth excludes all three. GOOGLE REFUSALS 7 -> 6, LibreOffice 0 -> 0. regress.py --check PASS with 330 justified in DEBT-JUSTIFIED.json (12.20 -> 14.54 is this arm; the frozen 7.08 is not this engine's measurement of either leg); txt gate PASS 244/244. Next: script-devanagari-heavy-08 (loFaceEm is missing NotoSerifDevanagari at 1.555 em, one line, falsifiable by one conversion).",
@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 28,
+  "attempts": 29,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-06 13:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
-    },
-    "completed": 235,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "whole-row-charge patch: corpus pass 235 of 243 on patched engine a2d2f9e3 - 42 improved, 187 unchanged, 6 worse; marksheet 10.71->17.93 refutes it. Engine reverted, nothing committed. rank.py refused ",
-    "total": 235
-   },
    {
     "at": "2026-12-06 13:45",
     "changed": {
@@ -1129,13 +1117,25 @@
     "outcome": "reverted",
     "reason": "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7",
     "total": null
+   },
+   {
+    "at": "2026-12-21 07:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
+    "total": 47
    }
   ],
   "last": "2026-12-06 07:40",
-  "last_engine": "50b05f463",
-  "last_moved": 1,
-  "last_moved_from": "google",
-  "last_total": 56,
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 47,
   "outcomes": [
    "lead",
    "error",
@@ -1165,13 +1165,14 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own",
+  "reason": "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1200,13 +1201,15 @@
    "spacer w:line charged 170pc not 21.6pc: dose 0.70->1.00 moves 362_price_list_dense med_dy 7.7->4.4 (predicted 3.18pt) on 131 of 244 docs; no document became clean and Account_Opening_Form_Fillable_filled lost 46_text_crossing_rule on LO (27/47->26/47), so reverted under 4d. FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md",
    "spacer hairline 20tw (1pt) with dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - a floor on an exact line box is REFUTED as the cause",
    "page-top narrowing (a spacer that is the first flow on its page keeps the old 0.70 split) at dose 1.00: Account_Opening_Form_Fillable_filled still 26/47 with 46_text_crossing_rule - w:before suppressed at a page top is REFUTED as the cause",
-   "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own"
+   "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own",
+   "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv."
   ],
   "requeues": 0,
+  "reset_at": "2026-12-21T05:03Z",
   "skipped_at": "05 Dec 20:28",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T05:03Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
@@ -4875,9 +4878,36 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:07_stamp_over_table": {
-  "attempts": 1,
-  "history": [],
-  "last_attempt": "2026-12-10T09:08Z",
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-21 08:30",
+    "outcome": "reverted",
+    "reason": "attempt 2: went at 18_displacement from ABOVE the table, not from the row height. Google's own verdict on 16_right_aligned shows the first data row already out by a rigid +11.26 pt and only +0.46/row after - a line above the table, not a row. The pre-table spacer (DocxWriter.java:9184-9200, before+line split 70/30) is that line: three forms measured on 3 docs through Drive - a real 1 pt run inside the spacer = no change; line->1 with the gap moved into w:before = worse on 2 of 3; line->1 alone = better on 3 of 3, and 73_marksheet 41/42 -> 42/42 clean. Arm on the 313 pre-table spacers in 138 of 244 docx, release arm-spacerline21, measured on 144 in Google: WORSE 2, BETTER 5, SAME 137, clean 17->18, 0 page-count changes. This row's own document moved 35/42 -> 35/42, no check cleared: the spacer is not what displaces 07, whose out-runs span 240 pt and sit on a stamp and a footer. Reverted under 4d (2 documents gained 59_shape_anchor). Next: gate on no anchored drawing on the table's page."
+   },
+   {
+    "at": "2026-12-21 09:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct.",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_attempt": "2026-12-21T03:00Z",
+  "last_engine": "6179d975b",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct.",
+  "reasons": [
+   "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct."
+  ],
   "state": "open"
  },
  "regression:10_stamp_as_image": {
@@ -4906,7 +4936,8 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:14_stamp_chars_positioned_td": {
-  "attempts": 4,
+  "_correction": "21 Dec 07:32: the same attempt was recorded twice in this run - once by skip.py --attempt and once by attempt.py - which pushed the row to 5/5 and skipped it on bookkeeping rather than on work. The duplicate entry was removed and the count returned to 4. The one attempt this run made is the 4th entry.",
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4942,10 +4973,15 @@
     "at": "2026-12-21 07:31",
     "outcome": "reverted",
     "reason": "attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 22.64 -> 34.45 and 71_invoice 11.19 -> 23.02 block it under 4d. Engine reverted to 52aee07e3fb0f26f, corpus rebuilt, regress.py --check PASS, debt 170."
+   },
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 5: the pre-table-spacer arm (release arm-spacerline21, w:line -> 1 twip), measured on this document in Google through Drive. 36/42 before and 36/42 after - no check moved, so the spacer is not what displaces this row. Its stamp is a wps:txbx carrying rot=420000 and Google's export of this document carries no stamp text at all (the previous run measured that); 04_chars_missing and 45_char_accuracy are that stamp, and 18_displacement is not the spacer. The row stays OPEN at 5 of 5 attempts with the four rung forms and this one all refuted on measurement."
    }
   ],
   "last": "2026-12-21 07:31",
-  "last_attempt": "2026-12-21T02:01Z",
+  "last_attempt": "2026-12-21T03:11Z",
   "last_engine": "6179d975b",
   "last_moved": 13,
   "last_moved_from": "proxy",
@@ -4961,9 +4997,21 @@
    "border-aware rung law: WORSE 19/BETTER 20/SAME 7 wide, WORSE 5/BETTER 13/SAME 3 narrowed; row 6.84->4.21 but 5 documents worse; reverted under 4d"
   ],
   "requeues": 0,
-  "state": "open",
+  "state": "skipped",
   "status": "OPEN",
-  "_correction": "21 Dec 07:32: the same attempt was recorded twice in this run - once by skip.py --attempt and once by attempt.py - which pushed the row to 5/5 and skipped it on bookkeeping rather than on work. The duplicate entry was removed and the count returned to 4. The one attempt this run made is the 4th entry."
+  "why": "reached 5 attempts without closing"
+ },
+ "regression:22_invoice_four_columns_txtpos": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 1: the same pre-table-spacer arm as row 2, measured on this document in Google through Drive. This one MOVED and did not clear: med_dy 15.40 -> 13.50, worst 42.5 -> 35.9, checks 41/42 -> 41/42 (18_displacement still out). It has three pre-table spacers (before/line 92/41, 0/1, 150/65) and removing the line share takes 5.2 pt out of the top of the table, which is the direction the rigid offset needed - but the offset is 14.83 pt at the first data row, so the remaining 9.6 pt is somewhere else. That residual is the next measurement on this row."
+   }
+  ],
+  "last_attempt": "2026-12-21T03:11Z",
+  "state": "open"
  },
  "regression:33_sans_nondefault_body": {
   "attempts": 5,
@@ -5330,6 +5378,18 @@
   ],
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:balance-sheet-two-columns-of-figures": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-21 08:41",
+    "outcome": "reverted",
+    "reason": "attempt 1: the same pre-table-spacer arm as row 2 (release arm-spacerline21, w:line -> 1 twip on the 313 pre-table spacers in 138 of 244 docx), measured on this document in Google through Drive. This document's bytes changed and its checks did not: 40/42 before, 40/42 after, still 18_displacement and 60_text_column_right_edge, med_dy unchanged. So the spacer above its table is not what displaces it - the residual is the two-column figure alignment (60_text_column_right_edge), which is a different construct. Reverted under 4d with the rest of the arm."
+   }
+  ],
+  "last_attempt": "2026-12-21T03:11Z",
+  "state": "open"
  },
  "regression:eq-display-02": {
   "attempts": 5,

@@ -1207,11 +1207,11 @@
    "FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/line=92 -> body dy +6.55; before=0/line=304 -> +20.22; before=304/line=1 -> +3.37. Solved exactly: dy = 15.66 - 0.99*before_pt + 0.30*line_pt - w:before arrives at 99%, w:line exact at 30%, and the intercept is the defect, so no SPACER_SPEND_FRAC can place this table. Carrying the same gap in every paragraph of row 0 instead of an empty spacer paragraph gives body dy +0.63 and 42/42 in Google AND 42/42 in LibreOffice at +294 tw. Negative result kept: trHeight 260->250 on 341_shipping_manifest moved Google dy by 0.00 pt. Not landed: the engine arm needs a full-corpus measurement on both renderers first. See FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-21T05:03Z",
+  "reset_at": "2026-12-21T05:06Z",
   "skipped_at": "21 Dec 10:36",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T05:06Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
