@@ -86,29 +86,43 @@ documents whose word/document.xml changed: 17
 
 **227 of 244 are byte-identical**, so they cannot move under any renderer. Only the 17 need measuring.
 
-## 5. The 17, measured on LibreOffice through ONE instrument
+## 5. The 17, measured on LibreOffice through ONE instrument — CORRECTED
 
-Both legs rendered with the same `soffice` on this pod (`--headless`, own profile) and scored with
-`verify_google.py` (42 checks). Comparing the patched leg against a store built on a *different*
-`soffice` invocation is not valid — that comparison produced 46 phantom "regressions", almost all
-`54_image_dpi` and `35_rotation`, which no font-size change can cause. The control below is
-same-instrument, HEAD vs arm.
+**This section was wrong in the first draft of this finding and the correction is the point.** The
+first measurement rendered the HEAD leg with a direct `soffice --convert-to pdf` and the arm leg with
+`corpus-convert.py`'s own `soffice` (which uses retries and its own profile). That is two instruments,
+and it invented six improvements that do not exist. Both legs were then re-rendered through **one
+identical invocation** (`soffice --headless --norestore -env:UserInstallation=… --convert-to pdf`) and
+re-scored. That is the result below.
 
-| document | HEAD | arm | fixed | new failure |
+| | count |
+|---|---:|
+| verdict identical | **11** |
+| better (a check fixed, none added) | **0** |
+| worse (a check newly failing) | **6** |
+
+| document | HEAD | arm | newly failing | fixed |
 |---|---|---|---|---|
-| `38_faux_bold_italic_synthesised` | 38 | **42** | 04, 18, 59, 60 | — |
-| `05_round_company_seal_curved_text` | 40 | **41** | 60 | — |
-| `08_two_overlapping_stamps` | 40 | **41** | 18 | — |
-| `14_stamp_chars_positioned_td` | 40 | **41** | 18 | — |
-| `60_page_border` | 40 | **41** | 60 | — |
-| `Prakashan_Print_Fidelity_Handbook` | 24 | **37** | 14 checks | 61_blank_not_filled |
-| `041122-Account_Opening_Form` | 26 | 27 | 10, 23, 25, 34a, 42 | **01_page_count**, 14, 32, 55 |
-| `Account_Opening_Form_Fillable_filled` | 26 | 26 | 10, 23, 34a, 42 | **01_page_count**, 14, 32, 55 |
-| `352_certificate_ornate_border` | 39 | 38 | — | 26_text_overlap |
-| `411_nested_xobject_transforms` | 38 | 37 | — | 34a_span_size_match |
-| 7 others | — | — | — | — (verdict identical) |
+| `041122-Account_Opening_Form` | 26 | 27 | 01_page_count, 14, 32, 55 | 10, 23, 25, 34a, 42 |
+| `Account_Opening_Form_Fillable_filled` | 26 | 26 | 01_page_count, 14, 32, 55 | 10, 23, 34a, 42 |
+| `Prakashan_Print_Fidelity_Handbook` | 24 | 25 | 17, 26, 42 | 23, 34a |
+| `352_certificate_ornate_border` | 39 | 38 | — | 26 |
+| `411_nested_xobject_transforms` | 38 | 37 | — | 34a |
+| `05_round_company_seal_curved_text` | 40 | 39 | — | 59 |
+| 11 others | — | — | — | — (identical) |
 
-**5 better / 5 worse / 7 unchanged.**
+**What the first draft claimed and what is actually true.** It reported `38_faux_bold_italic_synthesised`
+38 → 42, `Prakashan` 24 → 37, and four documents at +1. On one instrument **none of those reproduce**:
+`38_faux_bold_italic_synthesised` is verdict-identical, and `Prakashan` is 24 → 25 with three new
+failing checks. The +13 was the instrument, not the engine. A second, independent check agrees: a
+sub-agent that rebuilt the arm through `ConvertOne`/`ConvertAll` measured `Prakashan` at 24 → 26 with
+`61_blank_not_filled` **passing in both legs**, and could not reproduce the blank regression at all.
+So the "Prakashan is a separate arm worth taking" line is withdrawn — there is no +13 to capture.
+
+Two rows in the table above still read as one check fixed and one lost at the same time (352, 411, 05).
+That means the check set itself is not identical between the legs for those documents, which the totals
+alone cannot explain. **UNRESOLVED**; it does not change the verdict, because the arm is refuted on the
+page count alone and on the two documents the row exists for.
 
 ## 6. Why it is refuted — the page count, and it is the row's own document
 
@@ -124,9 +138,9 @@ without overflowing. Draw the glyphs at the size the page actually names and the
 for. `regress.py` refuses a change that makes a document refused that was not refused before
 (29179b1d2), and Stage A forbids adding a refusal. This arm adds two.
 
-It also makes two documents lose one check each (`352_certificate_ornate_border`,
-`411_nested_xobject_transforms`), so even the narrowed "skip the Tf=1.0 case" version — which would
-leave the account forms at 1 pt — is still a trade, not a fix.
+Nothing improved on the clean instrument, and three documents lose a check, so even the narrowed
+"skip the Tf=1.0 case" version — which would leave the account forms at 1 pt — is still a trade, not a
+fix.
 
 ## 7. What this establishes for the next run
 
@@ -139,9 +153,8 @@ leave the account forms at 1 pt — is still a trade, not a fix.
    decides it.
 3. **`getYScale()` is the correct size expression** and it is free on 227 documents. Whatever is
    tried on those 2 forms, this is the size term to use, not `getFontSize()`.
-4. **`Prakashan_Print_Fidelity_Handbook` 24 → 37** is the largest single-document move found in this
-   run, and it is blocked only by `61_blank_not_filled`. That document is worth an arm of its own:
-   the same size term, and find what fills a blank that is now empty.
+4. **`Prakashan_Print_Fidelity_Handbook` is NOT an arm.** The 24 → 37 in the first draft was the
+   instrument; on one instrument it is 24 → 25 with three new failing checks. Withdrawn.
 5. **Instrument discipline.** The committed `benchmarks/gverify-lo` rows were rendered by a different
    `soffice` invocation than a plain `--headless --convert-to pdf` on this pod; diffing against them
    invents `54_image_dpi` and `35_rotation` failures on documents whose bytes never changed. Any
