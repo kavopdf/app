@@ -35209,3 +35209,8 @@
 {"t": 1797867796.1252728, "ist": "21:13:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797867796.1479688, "ist": "21:13:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797867803.8995054, "ist": "21:13:23", "ev": "beat", "d": "slot claimed, taking pending row 1 (regression:05_round_company_seal_curved_text)"}
+{"t": 1797867980.469198, "ist": "21:16:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797867983.4758487, "ist": "21:16:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797867983.521851, "ist": "21:16:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797867993.9105835, "ist": "21:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797867998.3977036, "ist": "21:16:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
