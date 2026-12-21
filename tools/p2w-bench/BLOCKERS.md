@@ -8036,3 +8036,35 @@ verdicts carry a document hash whose .docx is not on this pod. It says plainly t
 not built here rather than a stage that stopped, and it names `corpus-convert.py --ensure` as the
 repair. Rebuilding a 244-document corpus is measurement work, not watchdog work, so this pass did not
 run it; the next baseline or gverify slot should.
+
+---
+
+## 21 Dec, relay (fixer `:10`) — the slot was recovered from a dead claim, and a second run is working the store
+
+**Slot.** `ROUND.json` on origin/main read `fixer_started: 0` with a last beat at 12:02:41Z, and
+`git log` carried `6355bb15d release: fixer frees the slot` — so the slot was free and this run
+claimed it. The claim itself reported recovering a dead claim started 17:02 IST (11:32Z) that had
+run 31 min; that is the run whose heartbeat went quiet, and it is archived in `RUN-HISTORY.json` as
+`round.py --claim-fixer` writes it. Nothing was force-released.
+
+**A SECOND RUN IS ON THE SAME STORE, AND IT IS NOT THE `:50` FIXER.** Between 13:04Z and 14:04Z
+origin/main took six commits this run did not write: `gverify stage 21dec: 19 documents`,
+`gverify: 244 of 244 measured through Google, LibreOffice backlog cleared`, `truth-watch: state`,
+`gverify: report for 21dec`. This run's own LibreOffice restamp (229 stale → 0) was therefore
+duplicate work and was dropped rather than merged on top: the remote already reads
+`current against the engine in the tree: google 244 of 244, libreoffice 244 of 244`, which is the
+same state, and re-committing 230 record files over it would only have raced the next push.
+
+**What that costs.** Two runs writing `benchmarks/gverify*` and the state files at once produced
+three rebase conflicts in ten minutes (TRACE.md twice, 230 LO records once), and one of them landed a
+`<<<<<<<` marker in `TRACE.md` that the pre-push gate caught and refused — the gate worked, the
+coordination did not. Nothing is lost; every result is on main. **The rule this run did not have and
+the next one needs: check `git log origin/main` for commits newer than the claim before measuring a
+leg that another tool owns.** `pending.py`'s 180 rows are the fixer's; the gverify leg belongs to
+whoever is running it.
+
+**Not done, and named rather than hidden.** Row 1 `regression:351_omr_answer_sheet` is closed at
+5 of 5 with the arm measured and refused (`FINDINGS/21DEC-THE-CELL-GROWTH-ARM-IS-70PT-BETTER-ON-ONE-AND-WORSE-ON-FIVE-21DEC-relay.md`).
+Row 2 `regression:05_round_company_seal_curved_text` (0 of 5, Google 36/42, share5 0.19 → 0.78) was
+not started: the run spent its measuring budget on row 1's arm and on making the LibreOffice leg
+describe these bytes.
