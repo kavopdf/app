@@ -1,5 +1,3 @@
-| 18 Dec 12:00 | fixer | slot FORCED released - relay 18dec: STAGE A, google 4 refused / lo 0; no engine change of mine; two agents measured, correction recorded (the :50 sandbox was alive) |
-| 18 Dec 12:05 | fixer | attempt page-count:eq-matrix-05 -> reverted (0/244 moved) |
 | 18 Dec 12:18 | fixer | attempt page-count:eq-matrix-05 -> reverted (0/244 moved) |
 | 18 Dec 12:22 | fixer | slot claimed - fixer running |
 | 18 Dec 12:22 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 21 Dec 12:51 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> reverted (0/? moved) |
 | 21 Dec 12:53 | fixer | slot claimed - fixer running |
 | 21 Dec 12:54 | fixer | slot FORCED released - no reason given |
+| 21 Dec 13:05 | fixer | slot claimed - fixer running |
