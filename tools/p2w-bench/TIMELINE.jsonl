@@ -34490,3 +34490,10 @@
 {"t": 1797835851.933759, "ist": "12:20:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797835856.2241104, "ist": "12:20:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797836097.112861, "ist": "12:24:57", "ev": "beat", "d": "corpus built; row 1 attempt recorded; report.py 4f/4g fixes committed"}
+{"t": 1797836101.0045834, "ist": "12:25:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836120.4634783, "ist": "12:25:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797836130.6363459, "ist": "12:25:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797836132.6113968, "ist": "12:25:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797836142.7472885, "ist": "12:25:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797836177.9464881, "ist": "12:26:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797836188.0941873, "ist": "12:26:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

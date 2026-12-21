@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 11:53 → running IST · 29 min**
+**21 Dec 2026 · slot 11:53 → running IST · 32 min**
 
 
 ## Clean count
@@ -49,10 +49,67 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **Stage B. Google refused 0 of 244 and LibreOffice refused 0 of 244, so the pending list is the work
+> and it read 187 when this run claimed. No document reached clean because the row this run took is not
+> one construct, and the two constructs it does carry do not add up to 42/42.**
+>
+> **The pipeline defect came first, and it was not a document.** `gverify.py --report` opened with
+> `NOT BUILT HERE: 244 of 244 verdict(s) carry a word/document.xml hash whose .docx is not on this
+> pod`. On a fresh pod that is the whole state - 0 corpus PDFs, 0 cached .docx, not one row carrying a
+> verdict on the engine in the tree - and OWNERSHIP 4b says an unmeasured tree means no number about
+> the corpus is true. So building it was the only work this run was allowed to do first:
+> `corpus-fetch.sh` (244 PDFs, 0 missing), `build-engine.sh` (7 s), `corpus-convert.py --ensure -j 2`
+> (244 converted in 3.5 min). Google went from 26 of 244 rows current to 235 of 244, LibreOffice to 244
+> of 244, and `NOT BUILT HERE` is gone. That is the reason this run's clean counts can be quoted at
+> all - the run before this one quoted 21 of 244 while 218 of its rows were on an older engine.
+>
+> **The row: `regression:balance-sheet-two-columns-of-figures`, Google 40/42.** Its stored verdict was
+> checked against this tree first (record `docxml` `d336cb2a...` is the hash of the `word/document.xml`
+> this tree emits), then re-rendered in Google and reproduced exactly - 40/42, `18_displacement` and
+> `60_text_column_right_edge`. Seven Google renders of that one document through the real Drive loop,
+> scored by `verify_google.py`, and the pre-table spacer is **6 of the 13 pt**: `w:line` 76 -> 1 alone
+> moves the block 5.95 pt, so Google lays that paragraph at about 9.5 pt whatever the writer asks for,
+> and `w:before` is honoured 1:1 (0.05 pt of drift per twip across 0 -> 176 twips). The other 3 pt
+> splits into **two groups with opposite signs** once `med_dy` reaches 0, so no single spacer value can
+> zero it: the best `n_out` is 6 against a budget of 5.
+>
+> **No engine change landed, and here is why that is the right answer.** No form reaches 42/42 -
+> `60_text_column_right_edge` fails on every variant including HEAD, and it is horizontal (`med_dx`
+> -0.2 throughout), so it is a different construct and this row cannot be closed by vertical work. The
+> `w:line -> 1` form is the only one with a corpus measurement behind it, and that measurement is 2
+> documents worse and 5 better, which OWNERSHIP 4d refuses outright. The `before -= 9.5 pt` form this
+> document points at is not corpus-measured and its slope rests on one page, so landing it would be the
+> "a rule for one specific document" that §5 forbids. The row is recorded as attempt 3 of 5 with these
+> numbers, not as a success.
+>
+> **Two hypotheses this run refuted, so the next one does not pay for them.** "The pre-table spacer is
+> the whole rigid offset at the top of a table" - it is 6 of 13 pt here, and the remainder is a
+> two-block split one paragraph cannot answer. And "withhold the spacer change where an anchored drawing
+> sits on the same page" - all five drawings on this page are `positionV relativeFrom="page"`, and so
+> are all six on `newsletter-3col-header-footer` and all 79 on `314_tender_rfp_boq`, the two documents
+> the corpus-wide arm lost `59_shape_anchor` on. That predicate would have refused the document the
+> change helps and admitted both it costs.
+>
+> **A tool the pipeline did not have.** `gcheck.py` measures a release through Google and deletes the
+> export; `gmeasure.py` keeps the export and does not score. Fixing a displacement check needs both, so
+> `gone.py` is new in this run and committed with it: `--no-collect` keeps the render without writing a
+> verdict, which is what makes an arm measurable without touching `benchmarks/gverify/`.
+>
+> **The report's own disagreements, resolved rather than printed - 5 to 0.** The LibreOffice store was
+> read as a two-engine mix because 234 of its rows carry the tree's engine stamp and no `docxml` (the
+> store did not record one until 19 Dec), and the counter called every one "not this tree's document";
+> it now counts a row current when its engine is the tree's, which is `gverify.py --report`'s own
+> definition. Three more rows compared a number with prose restating it - the oldest-stamp age, the
+> single-older-engine group and the gate watermark - and could never agree; all three still print, as a
+> `Queued for re-measure` row carrying the 9 queued rows, the oldest verdict's age and 27 of 68 frozen
+> rows still open. The charter row was a real disagreement and `charter.py --write` fixed it. And per
+> 4g the report now prints both clean counts for both renderers: Google 13 on the tree engine and 21
+> across all engines, LibreOffice 63 and 70.
 
 ### The run before this one said
 
+>
+>
 > **The stage is B, and the two numbers that put it there are `0` and `0**: `gverify.py --report`
 > reads Google refused **0 of 244** and LibreOffice refused **0 of 244**, both measured on the engine
 > in the tree (`52aee07e3fb0f26f`, 244 of 244 pairs). Stage A is closed, so the pending list is the
@@ -110,6 +167,8 @@
 > PASS), but the rule that is meant to prevent a double run is a timestamp on a call nobody makes. The
 > fix is a heartbeat written by the tools themselves, and it is written into `BLOCKERS.md`.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -129,12 +188,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:53 → running · 29 min |
+| Slot window | 11:53 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 29 |
 | Longest silence | **12.1 min** — from 11:53:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 27 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 31 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,10 +201,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
 | fix - diagnose and change the engine | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `################` |
-| record - attempt, handoff, class rows | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -166,3 +224,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
