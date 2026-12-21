@@ -4941,7 +4941,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:041122-Account_Opening_Form": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4981,23 +4981,42 @@
     "at": "2026-12-22 03:36",
     "outcome": "reverted",
     "reason": "the text-matrix size arm (g.size from tp.getYScale()) fixes the 1 pt body and 8 checks on the form, but renders 11 pages against the source's 9 - a NEW page-count refusal on the very document the row is about. Refuted. Full-corpus control: 17 of 244 document.xml changed, 227 byte-identical; of the 17, same-instrument LO 5 better / 5 worse / 7 unchanged. Numbers in FINDINGS/22DEC-THE-TEXT-MATRIX-SIZE-ARM-FIXES-THE-1PT-BODY-AND-BREAKS-THE-PAGE-COUNT-22DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-22 04:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD.",
+    "total": 1
    }
   ],
-  "last": "22 Dec 02:37",
+  "last": "22 Dec 04:46",
   "last_attempt": "2026-12-21T22:06Z",
   "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
   "outcomes": [
    "reverted",
-   "refuted"
+   "refuted",
+   "reverted"
   ],
-  "reason": "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md",
+  "reason": "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD.",
   "reasons": [
    "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md",
-   "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md"
+   "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md",
+   "Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account_Opening_Form with measure1.py: HEAD share5 99.02 LO 9/9 pages; wrapcap=100 (5pt) 98.65 LO 10 pages REFUSED; wrapcap=1000 (50pt) 98.65 LO 10 pages REFUSED; wrapcap=2000 (100pt) 99.02 LO 9 pages; wrapcap=4000 (200pt) 99.02 LO 9 pages; clamp disabled (p2w.wrapgate=1e6) 98.65 LO 10 pages REFUSED. The page needs 100pt of ink travel; share@5px tolerance is 5pt. So 88337c44c's clampWrapInset is load-bearing for this document's page count - it is what admits the document to measurement at all - and the 98.65 -> 99.02 rise is its unavoidable cost. Reverting 88337c44c trades 0.37 of score for a LibreOffice page-count refusal, which is worse. The row cannot be closed by any change to this lever. Reverted; tree is at HEAD."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "22 Dec 04:46",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:05_round_company_seal_curved_text": {
   "attempts": 5,

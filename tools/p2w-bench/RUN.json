@@ -1,16 +1,13 @@
 {
- "agents": [
-  "regrA-03",
-  "18diB-01"
- ],
+ "agents": [],
  "attempts": 1,
- "class": "18_displacement",
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "03:59",
- "started_ts": 1797892149.199521
+ "started": "04:26",
+ "started_ts": 1797893789.499894
 }
