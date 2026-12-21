@@ -1,285 +1,279 @@
 {
- "at": "2026-12-18T08:57:18",
- "checks": "410325-1797582387",
+ "name": "325_demat_holdings_statement",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-21T12:17:38",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 17.7,
+  "worst_dy": 56.7,
+  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.1,
-  "med_dy": 14.0,
-  "n_out": 81,
+  "runs_matched": 84,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 84,
+    "n_out": 80,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 56.65,
+    "worst_over_tolerance": 22.48
+   }
+  ],
+  "n_out": 80,
   "out_runs": [
    {
-    "abs_pt": 52.92,
-    "dy": 52.92,
+    "abs_pt": 56.65,
+    "dy": 56.65,
     "size": 7.2,
     "text": "BUY"
    },
    {
-    "abs_pt": 52.92,
-    "dy": 52.92,
+    "abs_pt": 56.65,
+    "dy": 56.65,
     "size": 7.2,
     "text": "Settlement T+1"
    },
    {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.2,
-    "text": "15-03-2024"
-   },
-   {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.2,
-    "text": "INE009A01021"
-   },
-   {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.2,
-    "text": "50"
-   },
-   {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.2,
-    "text": "1,498.00"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "28-02-2024"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "INE669E01016"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "SELL"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "800"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "14.10"
-   },
-   {
-    "abs_pt": 23.92,
-    "dy": 23.92,
-    "size": 7.2,
-    "text": "Settlement T+1"
-   },
-   {
-    "abs_pt": 22.92,
-    "dy": 22.92,
-    "size": 7.2,
-    "text": "12-01-2024"
-   },
-   {
-    "abs_pt": 22.92,
-    "dy": 22.92,
-    "size": 7.2,
-    "text": "INE040A01034"
-   },
-   {
-    "abs_pt": 22.92,
-    "dy": 22.92,
-    "size": 7.2,
-    "text": "40"
-   },
-   {
-    "abs_pt": 22.92,
-    "dy": 22.92,
-    "size": 7.2,
-    "text": "1,412.00"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "Date"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "ISIN"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "Type"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "Qty"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "Rate"
-   },
-   {
-    "abs_pt": 21.92,
-    "dy": 21.92,
-    "size": 7.2,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 16.26,
-    "dy": 16.26,
-    "size": 8.0,
-    "text": "TRANSACTIONS DURING THE PERIOD"
-   },
-   {
-    "abs_pt": 14.66,
-    "dy": 14.66,
-    "size": 9.0,
-    "text": "Total portfolio value"
-   },
-   {
-    "abs_pt": 14.66,
-    "dy": 14.66,
-    "size": 9.0,
-    "text": "11,60,285.00"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "INE018A01030"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "Larsen & Toubro"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "60"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "2.00"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "3,618.90"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "2,17,134.00"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "INE154A01025"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "ITC Ltd"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
-    "size": 7.2,
-    "text": "300"
-   },
-   {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 47.71,
+    "dy": 47.71,
     "size": 7.2,
     "text": "1.00"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 28.65,
+    "dy": 28.65,
     "size": 7.2,
-    "text": "428.60"
+    "text": "15-03-2024"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 28.65,
+    "dy": 28.65,
     "size": 7.2,
-    "text": "1,28,580.00"
+    "text": "INE009A01021"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 28.65,
+    "dy": 28.65,
+    "size": 7.2,
+    "text": "50"
+   },
+   {
+    "abs_pt": 28.65,
+    "dy": 28.65,
+    "size": 7.2,
+    "text": "1,498.00"
+   },
+   {
+    "abs_pt": 27.65,
+    "dy": 27.65,
+    "size": 7.2,
+    "text": "28-02-2024"
+   },
+   {
+    "abs_pt": 27.65,
+    "dy": 27.65,
     "size": 7.2,
     "text": "INE669E01016"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 27.65,
+    "dy": 27.65,
+    "size": 7.2,
+    "text": "SELL"
+   },
+   {
+    "abs_pt": 27.65,
+    "dy": 27.65,
+    "size": 7.2,
+    "text": "800"
+   },
+   {
+    "abs_pt": 27.65,
+    "dy": 27.65,
+    "size": 7.2,
+    "text": "14.10"
+   },
+   {
+    "abs_pt": 27.65,
+    "dy": 27.65,
+    "size": 7.2,
+    "text": "Settlement T+1"
+   },
+   {
+    "abs_pt": 26.65,
+    "dy": 26.65,
+    "size": 7.2,
+    "text": "12-01-2024"
+   },
+   {
+    "abs_pt": 26.65,
+    "dy": 26.65,
+    "size": 7.2,
+    "text": "INE040A01034"
+   },
+   {
+    "abs_pt": 26.65,
+    "dy": 26.65,
+    "size": 7.2,
+    "text": "40"
+   },
+   {
+    "abs_pt": 26.65,
+    "dy": 26.65,
+    "size": 7.2,
+    "text": "1,412.00"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "ISIN"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "Type"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 25.65,
+    "dy": 25.65,
+    "size": 7.2,
+    "text": "Remarks"
+   },
+   {
+    "abs_pt": 19.99,
+    "dy": 19.99,
+    "size": 8.0,
+    "text": "TRANSACTIONS DURING THE PERIOD"
+   },
+   {
+    "abs_pt": 18.4,
+    "dy": 18.4,
+    "size": 9.0,
+    "text": "Total portfolio value"
+   },
+   {
+    "abs_pt": 18.4,
+    "dy": 18.4,
+    "size": 9.0,
+    "text": "11,60,285.00"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "INE018A01030"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "Larsen & Toubro"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "60"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "2.00"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "3,618.90"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "2,17,134.00"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "INE154A01025"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "ITC Ltd"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "300"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "428.60"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "1,28,580.00"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
+    "size": 7.2,
+    "text": "INE669E01016"
+   },
+   {
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 7.2,
     "text": "Vodafone Idea"
    },
    {
-    "abs_pt": 13.97,
-    "dy": 13.97,
+    "abs_pt": 17.71,
+    "dy": 17.71,
     "size": 7.2,
     "text": "1,200"
    }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 81,
-    "page": 1,
-    "runs": 84,
-    "worst_over_tolerance": 21.0,
-    "worst_pt": 52.92
-   }
-  ],
-  "runs_matched": 84,
-  "worst_dy": 52.9
+  ]
  },
  "docxml": "d5742dabd7c4fb4d5be7a9ea0527e8a4e4f517fbe172b5890cc87c087e09bff5",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement"
- ],
- "name": "325_demat_holdings_statement",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "bd92cc904b0c3beb",
+ "checks_stamp": "sha1:5b05aab2fe0b34a9"
 }

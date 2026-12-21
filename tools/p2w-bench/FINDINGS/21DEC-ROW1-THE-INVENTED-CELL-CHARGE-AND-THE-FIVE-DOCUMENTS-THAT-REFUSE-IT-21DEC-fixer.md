@@ -112,3 +112,55 @@ If a renderer ever lays a cell line box taller than the box its paragraph declar
 fits inside it, then the charge is real and the bound is wrong. Both renderers were measured here and
 neither does: LibreOffice puts the digits at 277.3 pt against the source's 277.8, Google at 286.1,
 on 14 pt rows that match the declared `w:trHeight 280`.
+
+---
+
+# Addendum, same run: both halves measured in Google
+
+The section above named one measurement as the next step. It was taken in this run, so the decision
+to keep the arm out of the tree is now measured rather than assumed.
+
+## The row's own document, with the arm, through Drive
+
+Release `fix21dec-351-arm`, engine `618accc0`, `gcheck --suffix arm351`:
+
+| | HEAD | arm | source |
+|---|---:|---:|---:|
+| Google verdict | 40/42 | **40/42** | — |
+| worst `dy` | 85.4 pt | **15.1 pt** | — |
+| "Signature of candidate" | 85.4 pt high | **13.3 pt low** | 767.3 |
+| digit grid | 9.56 pt low | 9.56 pt low | 277.8 |
+| runs out of tolerance | 65 of 66 | 65 of 66 | — |
+
+**The charge is real and removing it takes 70 of the 85 pt off.** What is left is not this term: the
+digits sit 9.56 pt low in Google on both builds, which is Google laying a taller line box over a
+5.5 pt run than the engine models — the one-argument `googleLineExcessTw` question, not the
+declared-box one. **No check flips**, so the row stays open.
+
+## The five documents that made the gate refuse, through Drive
+
+Releases `fix21dec-five-base` (engine `bd92cc90`) and `fix21dec-five-arm` (engine `618accc0`), ten
+Drive measurements, same instrument both sides:
+
+| document | HEAD | arm | lost | gained |
+|---|---:|---:|---|---|
+| `314_tender_rfp_boq` | 44/47 | 44/47 | — | — |
+| `325_demat_holdings_statement` | 46/47 | 46/47 | — | — |
+| `326_itr_computation` | 44/47 | 44/47 | — | — |
+| `333_datasheet_spec_tables` | 45/47 | 45/47 | — | — |
+| `381_incident_report_timeline` | 45/47 | 45/47 | — | — |
+
+**Not one check lost or gained, on any of the five, in the renderer the user opens.** The
+`w:before-any` rise is exactly what `google_safe.py` says it is in its own docstring: *"ANY
+paragraph or cell before-gap - not a defect on its own (Google honours it 1:1 except at a page
+top)"*. The gate's refusal was therefore not a fidelity regression, but it was also not worth
+arguing around: **the arm buys 70 pt of displacement on one document and no check anywhere**, so it
+does not earn the mark it would need. Kept in `PATCHES/`, reverted from the tree.
+
+## The next step is now one term, not one document
+
+`googleLineExcessTw(size)` — the one-argument form — is what charges Google's line growth over the
+floor for these 5.5 pt runs, and it is the term that is left. It is used at four sites that feed the
+page flow, not just the cell charge, so it is a page-wide change and needs its own before/after on
+the full corpus. `351_omr_answer_sheet` is the proof document: it needs the digits to stop sitting
+9.56 pt low in Google, and that is what this term decides.
