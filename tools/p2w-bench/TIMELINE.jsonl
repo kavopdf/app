@@ -34637,3 +34637,10 @@
 {"t": 1797839681.1339595, "ist": "13:24:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797839685.6072474, "ist": "13:24:45", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797839698.7151256, "ist": "13:24:58", "ev": "beat", "d": "rowgap arm committed and pushed; measuring its blast radius to try to disprove it"}
+{"t": 1797839806.578238, "ist": "13:26:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797839844.8129706, "ist": "13:27:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797839855.3467693, "ist": "13:27:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797839873.3436403, "ist": "13:27:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797839883.955946, "ist": "13:28:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797839895.545022, "ist": "13:28:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797839906.2304325, "ist": "13:28:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
