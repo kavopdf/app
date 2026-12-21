@@ -34539,3 +34539,25 @@
 {"t": 1797836658.1345146, "ist": "12:34:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797836682.073995, "ist": "12:34:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797836692.2863238, "ist": "12:34:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797835657.6965747, "ist": "12:17:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835662.4133012, "ist": "12:17:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835668.885919, "ist": "12:17:48", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797835668.912558, "ist": "12:17:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797835668.932982, "ist": "12:17:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835677.183823, "ist": "12:17:57", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797835677.221021, "ist": "12:17:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797835677.2426255, "ist": "12:17:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835683.960074, "ist": "12:18:03", "ev": "beat", "d": "relay: slot claimed, reading ownership + live numbers"}
+{"t": 1797835748.220418, "ist": "12:19:08", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797835768.2433913, "ist": "12:19:28", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797835778.3974457, "ist": "12:19:38", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797835788.2436252, "ist": "12:19:48", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797835821.4965205, "ist": "12:20:21", "ev": "beat", "d": "corpus-slice: 10 of 156 converted"}
+{"t": 1797835831.8987305, "ist": "12:20:31", "ev": "beat", "d": "corpus-slice: 20 of 156 converted"}
+{"t": 1797835994.9328735, "ist": "12:23:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835999.3649483, "ist": "12:23:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836003.6417656, "ist": "12:23:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836008.239076, "ist": "12:23:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836012.488328, "ist": "12:23:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836019.7078972, "ist": "12:23:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836802.595056, "ist": "12:36:42", "ev": "beat", "d": "relay: fixed report.py false-zero self-check (6->4 disagreements), completing corpus build"}
