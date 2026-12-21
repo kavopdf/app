@@ -7843,3 +7843,11 @@ the tree. That is a cold pod, not a stopped stage, and it is why `stage.py` prin
 `ROUND.json` prints phase `fix` - the two disagree by design until the measurement is complete. Separately
 `health.py` reports the documents table STALE and asks for `docs-rank.py`; it was not rebuilt here because
 it is not a watchdog step and rebuilding it on a pod with no corpus would write a table from nothing.
+
+## 21 Dec 11:52 IST - the :50 slot was dead, force-released by the relay
+
+The :50 fixer claimed at 04:30:30Z, last beat 05:06:45Z ("writing the run report"), last commit
+7550c8721 at 05:18:33Z, and never released. At 05:52:45Z the beat was 46.0 min old, past
+CLAIM_STALE_MIN["fixer"]=45, with refs/heads/beacon-fixer unchanged at 2b74b34a7 (the 05:05:01Z
+beat). The relay waited out the window rather than stealing a live slot - it did not touch the
+claim at 05:42 when the beat was 35.2 min old - then force-released and claimed.
