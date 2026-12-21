@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:39` attempt 29 on 18_displacement -> lead (0/47 moved)
 - `08:31` agent deployed: debt / A - read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 mo
 - `08:40` agent deployed: 18_dis / B - asked for the construct gate the reverted spacer arm needs: is there a general p
 - `09:36` attempt 3 on regression:07_stamp_over_table -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` Explore subagent proved the drawn size is Tm scaleY vs PyMuPDF on 4 docs; engine reverted on a page-count refusal
 - `14:50` agent deployed: account-form-size /  - 
 - `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
+- `15:35` attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead
 
 ## Where the rest of the state lives
 

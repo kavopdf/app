@@ -34791,3 +34791,8 @@
 {"t": 1797847521.4271214, "ist": "15:35:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797847525.8909147, "ist": "15:35:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797847530.3465219, "ist": "15:35:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847542.3808932, "ist": "15:35:42", "ev": "attempt", "d": "regression:Account_Opening_Form_Fillable_filled -> lead"}
+{"t": 1797847542.404727, "ist": "15:35:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797847542.4338238, "ist": "15:35:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847546.8442073, "ist": "15:35:46", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797847812.9929714, "ist": "15:40:12", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
