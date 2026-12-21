@@ -8134,3 +8134,5 @@ engine in the tree. `health.py` says plainly this is a corpus not built here rat
 that stopped, and names `corpus-convert.py --ensure` as the repair. Rebuilding a 244-document corpus
 is measurement work, not watchdog work; the 20 Dec pass decided the same and this pass does not
 overturn it. The gverify slot at :20 is what feeds this row.
+
+| 2026-12-21 23:55 | the release gate wants the pending list empty and 176 rows are left | Stage B, 176 pending, Google 21 of 244 clean. Both live routes to the largest class are closed by measurement TODAY: the rung is a per-renderer trade (21DEC-THE-RUNG-IS-A-PER-RENDERER-TRADE) and the rowgap arm makes 25 of the 61 it moves worse (21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS), and the agent that measured the source pitch for the 47 one-check documents found the declared row height never overshoots, so the row-height route as stated is refuted too. What is left is a new mechanism, not another pass at a closed one. | unresolved: yes - the slot is released with --force so the next run starts on a measured state rather than a wedged one |
