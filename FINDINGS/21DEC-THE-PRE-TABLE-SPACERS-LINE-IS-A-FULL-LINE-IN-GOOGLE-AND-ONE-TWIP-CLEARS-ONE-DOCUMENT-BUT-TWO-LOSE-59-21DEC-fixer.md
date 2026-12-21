@@ -119,3 +119,33 @@ it in the "queued for re-measure" list for no reason. **A writer that is not det
 | Pending | 184 |
 | Engine in the tree | `52aee07e3fb0f26f` |
 | Row / class | `18_displacement`, attempt 30 |
+
+---
+
+## Appendix, measured after the arm was reverted: where the residual actually sits
+
+The arm's own Google exports are still on the pod (`/scratch/work/p2w/gverify/gd/`), so the
+displacement could be read per run down the page instead of as a median. Matching every run in the
+export to its source baseline by text, on the arm's build:
+
+| document | body above the table | the table's **header row** | first **data** row | growth per data row |
+|:--|--:|--:|--:|--:|
+| `22_invoice_four_columns_txtpos` | **+2.32** | **+5.35** | **+10.95** | **+0.85** |
+| `16_right_aligned_amounts_txtpos` | **+2.32** | **+5.35** | +11.26 | +0.46 |
+| `73_marksheet_subject_marks_grade` | **+1.15** | **+3.65** | — | — |
+
+Three terms, and they are three different constructs:
+
+1. **+2.3 pt accumulated above the table**, in the paragraphs. Small, and the spacer arm took it from
+   2.32 to what the arm's medians show - this is the term the arm addressed.
+2. **+3.0 pt added at the table's own top** (5.35 - 2.32, and 3.65 - 1.15 on `73`). The first row is
+   already displaced before any row height can act on it.
+3. **+5.6 pt between the header row and the first data row** on `22_invoice`, then **+0.85 per data
+   row**. The header row declares 350 tw (17.5 pt) where the page drew 19.0 pt and the data rows
+   declare 380 tw (19.0 pt) - so the header row is declared *short* and the table still moves *down*.
+   That is the wrapped-cell mechanism the 20 Dec finding measured on `362_price_list_dense`, not the
+   row rung.
+
+**So `18_displacement` on these documents is at least three constructs, and the row rung - which took
+four attempts and two findings - is the smallest of them.** The next run should measure term 2 and
+term 3 before touching any row height again.
