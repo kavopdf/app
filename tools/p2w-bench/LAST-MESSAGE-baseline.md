@@ -1,10 +1,11 @@
 # P2W Baseline - Run Report
 
-**21 Dec 2026 · 00:10 IST**
+**22 Dec 2026 · 02:09 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
 
-This run did not measure. The phase is `fix`, not `measure`, so the corpus slot belongs to the fixer, and the brief's stand-down check came back `current` - the .txt table was committed after the engine, `verify_txt.py` and `restamp_txt.py` last moved, so there was no .txt half to refresh either. Nothing was converted, nothing was scored, and nothing was claimed. The state this report reads is the committed one, and it shows the corpus further from the 15 Nov baseline rather than closer; that is real work waiting in the fix slot, not something this slot may touch.
+This run did not measure. The phase is `fix`, so the corpus slot belongs to the fixer, and the brief's stand-down check came back `current` - the .txt table was committed after the engine, `verify_txt.py` and `restamp_txt.py` last moved, so there was no .txt half to refresh either. Nothing was converted, nothing was scored, nothing was claimed, and no slot was taken. The numbers below are the committed state as it stands, and they say the corpus is further from the 15 Nov baseline than it started: that is real work waiting in the fix slot, not something this slot may touch.
+
 
 ## Corpus
 
@@ -40,5 +41,4 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
-## 21 Dec 12:14 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current.
-## 21 Dec 18:10 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current.
+## 22 Dec 02:03 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current.
