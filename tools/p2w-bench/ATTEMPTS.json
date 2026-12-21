@@ -4939,7 +4939,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:041122-Account_Opening_Form": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -4974,10 +4974,15 @@
     },
     "outcome": "refuted",
     "reason": "ATTEMPT 3 of 5, measured on Google AND LibreOffice. The 9->13 page count under attempt 1's tmScale size fix REPRODUCES IN LIBREOFFICE, which honours 1pt - so Google's sub-2.25pt font floor is NOT the cause. Declared vertical grows +2672.1pt of the 3367pt four extra sheets cost: Sum(w:line exact) 1570.8->5500.9pt, Sum(w:before) 4758.8->3500.8pt, paragraphs 1243->1516. The largest single term is the LINE COUNT - the fix lays 669 lines where the source drew 586 (+14%, +83 lines) because at true size the substituted face wraps more. Spacing decides where a line sits, not how many there are, so no before/line construct recovers the page count. Two further arms built and refuted on that geometry: whole pitch into w:line with w:before=0 (-Dp2w.pitchinline=1) is a NO-OP at 13 pages / 30-47 because before+line is the same sum; dropping w:before reaches 11 pages at 26-47, four checks BELOW HEAD (23_line_pitch, 25_invisible_text, 26_text_overlap, 27_text_off_page). Blast-radius bug found and gated: the old line rounds via getFontSizeInPt(), so the unconditional form moved 230 of 244 documents; gating on |tmScale-1|>1e-4 makes it inert on the 240 of 244 the SweepTm sweep names. See FINDINGS/0411A-01-041122-ACCOUNT-OPENING-FORM-ATTEMPT-3-REFUTED-...-22DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-22 03:36",
+    "outcome": "reverted",
+    "reason": "the text-matrix size arm (g.size from tp.getYScale()) fixes the 1 pt body and 8 checks on the form, but renders 11 pages against the source's 9 - a NEW page-count refusal on the very document the row is about. Refuted. Full-corpus control: 17 of 244 document.xml changed, 227 byte-identical; of the 17, same-instrument LO 5 better / 5 worse / 7 unchanged. Numbers in FINDINGS/22DEC-THE-TEXT-MATRIX-SIZE-ARM-FIXES-THE-1PT-BODY-AND-BREAKS-THE-PAGE-COUNT-22DEC-fixer.md"
    }
   ],
   "last": "22 Dec 02:37",
-  "last_attempt": "2026-12-21T21:07Z",
+  "last_attempt": "2026-12-21T22:06Z",
   "last_engine": "ec8a8f768",
   "outcomes": [
    "reverted",
