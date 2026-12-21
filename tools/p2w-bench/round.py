@@ -503,6 +503,100 @@ def _remote_json():
         return {}
 
 
+SLOTS = ("fixer", "baseline", "classifier")
+
+
+def _other_slots_merge(s, name):
+    """Take every OTHER slot's fields from origin into this working copy before it is written.
+
+    THE WHOLE FILE IS WRITTEN BY EVERY SLOT, SO ONE SLOT ERASES ANOTHER. save() dumps this
+    sandbox's whole ROUND.json, and a run only ever pulled origin's copy once - at its claim. A
+    release made by another slot afterwards is invisible in this tree, and the next save() here
+    writes the pre-release value back over it.
+
+    Measured 21 Dec 2026, on origin, in the history of ROUND.json:
+      60bd52d15 11:24:36Z  fixer_started = 0            (the fixer released - its own commit)
+      aed9c6c13 11:26:53Z  fixer_started = 1797847478.4 (10:04:38Z - resurrected)
+      70915de32 11:27:36Z  fixer_started = 1797847478.4 (still there)
+    The 11:26 commit is `claim: classifier takes the slot`. The classifier's tree still carried the
+    fixer's pre-release copy, its claim wrote the whole file, and a released slot became busy
+    again. --claim-fixer then answered "fixer busy - last activity 32 min ago" and --release-dead-
+    fixer refused with "still beating - OWNERSHIP.md §5", so the slot could not be taken OR freed
+    by anybody until the stale window aged out.
+
+    claim() already does this for the slot it is claiming. This does it for the slots it is not,
+    which is the half that was missing.
+    """
+    remote = _remote_json()
+    if not remote:
+        return []
+    moved = []
+    for other in SLOTS:
+        if other == name:
+            continue
+        for suffix in ("_started", "_last_beat", "_doing_since", "_doing", "_engine_at_claim"):
+            k = other + suffix
+            if k in remote:
+                if s.get(k) != remote[k]:
+                    s[k] = remote[k]
+                    moved.append(k)
+            elif suffix == "_started" and k in s:
+                # origin has no claim on that slot at all: a claim here is a fossil.
+                s.pop(k, None)
+                moved.append(k)
+    if moved:
+        print("state: took %s from origin so this write cannot clobber another slot" % ", ".join(moved))
+    return moved
+
+
+def _phantom_claim(name, started, max_commits=25):
+    """True when origin's history proves this claim was released AFTER it was stamped.
+
+    A CLAIM STAMPED BEFORE A RELEASE CANNOT BE THE CLAIM OF A RUN THAT SURVIVED IT. time.time()
+    only moves forward, so a live re-claim after a release always stamps a number LARGER than the
+    release's own time. A claim whose stamp is SMALLER than a release commit that came after it is
+    therefore not a claim at all - it is a stale value some other slot's save() wrote back over
+    the release (see _other_slots_merge).
+
+    It matters because a phantom claim is unkillable by every other route: its age only grows, but
+    the beacon it left behind keeps the window refreshed, --release-dead-fixer refuses it as
+    "still beating" (correctly - the record says so), and the fixer slot is dead until 45 minutes
+    pass. Measured 21 Dec 2026: released at 11:24:36Z, phantom by 11:26:53Z, and this run's claim
+    was refused at 11:30 against a slot that had been free for six minutes.
+
+    Only consulted when the claim already looks LIVE, so the common free-slot path pays nothing.
+    """
+    key = "%s_started" % name
+    if not started:
+        return False
+    r = sh("git log --format='%H %ct' -- tools/p2w-bench/ROUND.json", timeout=120)
+    if r[0] != 0:
+        return False
+    pairs = []
+    for line in (r[1] or "").splitlines():
+        bits = line.split()
+        if len(bits) == 2 and bits[1].isdigit():
+            ct = int(bits[1])
+            if ct > started:
+                pairs.append((bits[0], ct))
+    pairs = pairs[:max_commits]
+    release_ts = 0
+    newer_claim = 0
+    for sha, ct in pairs:
+        rr = sh("git show %s:tools/p2w-bench/ROUND.json 2>/dev/null" % sha, timeout=60)
+        if rr[0] != 0:
+            continue
+        try:
+            v = json.loads(rr[1] or "{}").get(key) or 0
+        except Exception:
+            continue
+        if not v:
+            release_ts = max(release_ts, ct)
+        else:
+            newer_claim = max(newer_claim, float(v))
+    return bool(release_ts and started < release_ts and newer_claim <= release_ts)
+
+
 def claim_age_min(started):
     """Minutes since a claim, or None when there is no claim.
 
@@ -848,6 +942,9 @@ def claim(name):
         for _k in (key, "%s_last_beat" % name, "%s_doing_since" % name):
             if _k in _remote:
                 s[_k] = _remote[_k]
+    # THE SLOTS THIS RUN IS NOT CLAIMING ARE ORIGIN'S TO DECIDE, NOT THIS TREE'S - see
+    # _other_slots_merge. Without this, claiming one slot erases a release made on another.
+    _other_slots_merge(s, name)
     # IDENTICAL VALUE MEANS IT IS OUR OWN CLAIM, NOT A RIVAL'S. A run that re-enters the claim -
     # a retry inside the same slot, or a second call after its own push landed - reads its own
     # stamp back out of origin. time.time() floats do not collide, so an exact match is the same
@@ -990,6 +1087,18 @@ def claim(name):
                 if _b >= _claim_ts:
                     _no_beat_since_claim = False
                     limit = _limit_full
+    if age_min < limit and _phantom_claim(name, float(s.get(key) or 0)):
+        # The record says a run is beating here; origin's history says the claim was released
+        # after this stamp was written, so the beating record is a value written back over the
+        # release. Say it out loud and take the slot - a phantom holds it until it ages out.
+        print("%s: the claim on origin is a PHANTOM - released after it was stamped, then written"
+              " back over the release. Taking the slot." % name)
+        print("  claim stamp %s, and origin's history releases this slot later than that."
+              % ist_at(float(s.get(key) or 0)))
+        s[key] = 0
+        for _o in ("%s_last_beat" % name, "%s_doing_since" % name, "%s_doing" % name):
+            s.pop(_o, None)
+        age_min = 1e9
     if age_min < limit:
         print("%s busy - last activity %d min ago (stale after %d min)"
               % (name, age_min, limit))
@@ -1976,6 +2085,9 @@ def release(name, force=False, reason="", dead=False):
     # describe, so it says nothing.
     s.pop("%s_doing" % name, None)
     s.pop("%s_doing_since" % name, None)
+    # The same clobber, in the other direction: this release writes the whole file, and a claim
+    # made on ANOTHER slot after this tree last read origin would be erased by it.
+    _other_slots_merge(s, name)
     save(s)
     # PUSH THE RELEASE, OR THE SLOT IS NOT ACTUALLY FREE.
     #

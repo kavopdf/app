@@ -1,22 +1,13 @@
 {
- "agents": [
-  "Accopage-fit-01",
-  "Accosliver-01"
- ],
- "attempts": 3,
- "class": "regression:Account_Opening_Form_Fillable_filled",
- "counted": [
-  [
-   "regression:Account_Opening_Form_Fillable_filled",
-   1
-  ]
- ],
- "docs_improved": 1,
- "ended": "16:54",
- "ended_ts": 1797852291.1291156,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1797852723.0947568,
+ "started": "17:02",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "15:34",
- "started_ts": 1797847478.441492
+ "needs_human": 0
 }
