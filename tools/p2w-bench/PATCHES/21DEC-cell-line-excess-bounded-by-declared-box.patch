@@ -1,0 +1,73 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c2307e5d5..08ba7d8ad 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2760,6 +2760,9 @@ public final class DocxWriter {
+                 // growth gives that growth up. A page that fits today is not touched by a byte.
+                 int cellGrowTw = ctx.cellGrowTw;
+                 int gaveTw = 0;
++                // AN ARM, so the foot-gap move can be measured with and without its effect.
++                // Default ON: every page that is not being measured keeps its bytes.
++                boolean footGapMove = !"0".equals(System.getProperty("p2w.footgap"));
+                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
+                     // THE BAND'S OWN PLACEMENT GAP PAYS FIRST, AND ONLY WHERE THE PAGE'S MODEL
+                     // ALREADY FITS. A page the writer believes overflows is a page the squeeze
+@@ -2803,7 +2806,13 @@ public final class DocxWriter {
+                         // source's 798.8.
+                         gaveTw += shaveFootRow(pg, cellGrowTw - gaveTw);
+                     }
+-                    autoTw -= gaveTw;
++                    // THE ARM: the shave is COMPUTED and NOT SUBTRACTED, so the page takes the
++                    // same path as HEAD and only this one number differs. Suppressing the whole
++                    // block instead (the first form of this arm) changes which branch the page
++                    // enters, and then the bytes cannot be compared with HEAD's at all.
++                    if (footGapMove) {
++                        autoTw -= gaveTw;
++                    }
+                     if (System.getProperty("p2w.debugFlow") != null) {
+                         System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
+                                 + " auto=" + autoTw + " budget=" + pageBudgetTw);
+@@ -6647,6 +6656,29 @@ public final class DocxWriter {
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
++    /**
++     * The growth a renderer adds to a CELL line: its box less the box the paragraph declares.
++     *
++     * <p>The one-argument form measures the excess over Google's hairline floor, which is the
++     * right question for a page's flow - a line laid at the floor is shorter than the page drew
++     * and the flow owes the difference. It is the WRONG question for a table cell, whose row
++     * height is declared and whose content sits inside it: the box a renderer lays there is
++     * bounded by the declared line box, so a run smaller than that box adds nothing however far
++     * above the floor it is. Measured 21 Dec 2026 on 351_omr_answer_sheet: the one-argument form
++     * charged 1830 twips over 15 rows of 5.5 pt digits in 12 pt boxes, both renderers laid the
++     * rows at the declared pitch, and the footer landed 91.5 pt high in both.
++     *
++     * <p>Never more than the one-argument form: this can only take charge away, so no page is
++     * made taller than the model already believes it.
++     */
++    private static int googleLineExcessTw(float size, float declaredPt) {
++        int over = googleLineExcessTw(size);
++        if (declaredPt <= 0f) return over;
++        float real = Math.max(4f, size * GOOGLE_LINE_EM);
++        int bounded = (int) Math.max(0L, Math.round((real - declaredPt) * TWIPS_PER_PT));
++        return Math.min(over, bounded);
++    }
++
+     private static float hairlinePt(float size) {
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+@@ -10647,7 +10679,12 @@ public final class DocxWriter {
+                             cellBeforeTw + lines * cellBoxTw);
+                 }
+                 int cellLines = Math.max(1, cell.split("\n", -1).length);
+-                int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
++                // THE DECLARED BOX BOUNDS THIS, exactly as it does on the paragraph-per-cell
++                // path above - see the two-argument googleLineExcessTw. This is the path the
++                // 5.5 pt digit grid of 351_omr_answer_sheet takes: 15 rows, 12 pt boxes, a
++                // 6.11 pt charge a row that neither renderer lays.
++                int cellExcessTw = cellLines
++                        * googleLineExcessTw(cellSz, cellLines == 1 ? cellBoxTw / (float) TWIPS_PER_PT : 0f);
+                 rowGrowTw = Math.max(rowGrowTw, cellExcessTw);
+                 rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellBoxTw);
+                 rowPinnedExcessTw = Math.max(rowPinnedExcessTw, cellExcessTw);
