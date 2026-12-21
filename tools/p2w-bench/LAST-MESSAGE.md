@@ -1,7 +1,127 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 07:57 → running IST · 33 min**
+**21 Dec 2026 · slot 07:57 → running IST · 34 min**
 
+## Stage, and the two numbers that decide it
+
+| | |
+|---|---:|
+| **Stage** | **B - pending.** Both refusal counts are 0, so the pending list is the work |
+| **Google refused (page count)** | **0 of 244** |
+| **LibreOffice refused (page count)** | **0 of 244** |
+| Pending | **184** (`pending.py`: 157 closeable by a patch, 0 blocked on a Google measurement, 27 with no verdict) |
+
+## Clean count, both renderers, Google first
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **21 of 244** |
+| **Documents clean in LibreOffice** | **70 of 244** |
+| 1 check from clean | **47** documents, and all 47 fail the same check, `18_displacement` |
+| 2 checks from clean | 49 documents |
+| 3 or more | 127 documents |
+| Check-instances passing | **9785 of 10637** (92.0%) on 244 documents |
+
+## Patches in hand, and what landed
+
+| | |
+|---|---|
+| **Landed** | `c892f1ca9` - `report.py`'s distance-to-clean now imports `gverify._record_current()` instead of re-implementing half of it |
+| Attempted, **reverted** | the pre-table spacer arm (attempt 30 on `18_displacement`), 2 documents worse |
+| Engine changes | **0** - the tree's engine is still `52aee07e3fb0f26f` |
+| Rows closed | 0. `regression:07_stamp_over_table` went 1 attempt → 2 of 5 |
+| Attempts recorded | 1 (`regression:07_stamp_over_table`), plus the class attempt written into the finding |
+
+### The patch that landed, and the number it fixes
+
+`gverify.py --report` printed **"244 of 244 current against the engine in the tree
+(52aee07e3fb0f26f)"**. `report.py` printed **"1 check from clean: 3 · 2 checks: 2 · 3 or more: 13"**
+in the same minute, off the same store. `report.py` compared each record's `engine` string to the
+tree's; only 26 of 244 records carry that stamp and 218 are current on the byte proof
+(`word/document.xml` is the hash this build emits) that `gverify._record_current()` accepts. So the
+47 documents that are one check from clean were **invisible in the one number a run reads to choose
+its work**. It now reads **47 / 49 / 127**, and 47 + 49 + 127 = 223 failing + 21 clean = 244.
+
+`regress.py --check`: **PASS**. Debt **170**, unchanged - no document joined or deepened it.
+
+## What was tried, and what it measured
+
+**The measurement that opened the attempt.** Google's own verdicts, not a reading of the code: on
+`16_right_aligned_amounts_txtpos` the first data row is already out by a rigid **+11.26 pt** and the
+growth after that is only **+0.46 pt per row**; on `22_invoice_four_columns_txtpos`, **+14.83** at the
+top and **+20.17** at the bottom. A rigid offset at the top of a table is a line above the table, not
+a row height. `11.26 pt` is one line of 9 pt text, and the only construct above those tables that the
+page did not draw is the pre-table spacer paragraph (`DocxWriter.java:9184-9200`, gap split 70/30
+between `w:before` and `w:line`).
+
+**Three forms, measured in Google through the real Drive loop, on three documents first:**
+
+| form | 16_right | 22_invoice | 73_marksheet |
+|:--|--:|--:|--:|
+| HEAD | 12.10 | 15.40 | 5.80 |
+| a real 1 pt run inside the spacer | 12.10 | 15.40 | 7.90 |
+| **`w:line` → 1, `w:before` untouched** | **11.60** | **13.50** | **-0.70, 42/42 CLEAN** |
+| `w:line` → 1, the share moved into `w:before` | 13.00 | 15.50 | 4.10 |
+
+The first refutes the paragraph-mark-size hypothesis (no change on two, worse on one). The last
+refutes "Google drops the line box" - preserving the gap in the property this writer's own comment
+says Google honours 1:1 is worse than doing nothing. The third improves all three.
+
+**The arm, on the whole corpus.** 313 pre-table spacers in **138 of 244** documents, applied as a
+`.docx` transform, published as release `arm-spacerline21`, measured on all 244 in Google:
+
+| | |
+|---|---:|
+| documents carrying a fresh Google verdict from this arm | 144 |
+| **WORSE** | **2** |
+| **BETTER** | **5** |
+| SAME | 137 |
+| clean, over the 144 | 17 → **18** |
+| page-count changes | **0** |
+
+`73_marksheet_subject_marks_grade` 41/42 → **42/42** (a document clean). `payslip-label-left-amount-right`
+38 → 40. `80_gstin_pan_cin_ifsc_table` 35 → 36. `salary-slip-corporate` 44 → 45.
+`gst-invoice-multipage-item-table` 43 → 44. **Worse: `newsletter-3col-header-footer` 40 → 39 and
+`314_tender_rfp_boq` 44 → 43, both gaining `59_shape_anchor`.**
+
+**Reverted under OWNERSHIP 4d.** Two documents worse is two too many, and both losses are the same
+check, which is the whole narrowing target for the next run: withhold the change where an anchored
+drawing sits on the same page as the table. The Google and LibreOffice stores were restored from the
+byte-identical backup taken before the arm; the tree carries no engine change and no arm record.
+
+## What remains, and the honest limits
+
+* **184 pending rows.** 47 of them are the documents that fail only `18_displacement`, and the arm
+  above is the closest any attempt has come to them: one clean, five better, two worse.
+* **The LibreOffice leg was NOT measured for the arm.** `gcheck.py` drives `collect()`, not
+  `collect_lo()`, so the 144 LO records are the verdicts they already had - unchanged, not re-measured.
+  The honest statement is "LO not measured for this arm".
+* **`very-long-single-column-table` is now the third document whose `word/document.xml` differs
+  across two builds of the SAME engine** (`2dde22b3…` at 20 Dec 22:56, `1ac641e8…` at 21 Dec 02:32),
+  alongside `330` and `itr`. Every rebuild retires its verdict for no reason.
+* **One sub-agent** ran this slot, and it is in `HANDOFF.json` as `debtA-01`: the debt-attribution
+  read, which found the eleven debt rows were *published* at `f8e22bf28`, not caused by it - the
+  corpus was rebuilt at `a22c9afe3` and only 2 documents moved into it. The rest of the run is this
+  run's own measurement.
+
+## Numbers this report is written against
+
+| | |
+|---|---:|
+| Google clean / LibreOffice clean | 21 / 70 of 244 |
+| Google refused / LibreOffice refused | 0 / 0 of 244 |
+| Pending | 184 |
+| Debt frozen | 170 |
+| Engine in the tree | `52aee07e3fb0f26f` |
+| Commits this run | 1 (`c892f1ca9`) |
+| `regress.py --check` | PASS |
+
+---
+
+## The tool's own report, verbatim
+
+`python3 tools/p2w-bench/report.py`, run after the commit above. Every row this run's table
+quotes is in here.
 
 ## Clean count
 
@@ -22,7 +142,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (327 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (327 h ago) vs the gate is answering with a snapshot older than two days |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -47,6 +167,8 @@
 
 ### The run before this one said
 
+>
+>
 > **The row rung is a per-renderer trade, and that is a measurement, not a suspicion.**
 >
 > The rung exists because Google lays a declared `w:trHeight` one 15-twip bucket ABOVE the
@@ -96,18 +218,20 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `debtA-01` | read the 20DEC debt finding and bisect which of a0fb | 08:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:57 → running · 33 min |
+| Slot window | 07:57 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 20 |
 | Longest silence | **24.5 min** — from 08:05:24, after `measuring the 18_displacement rigid offset above tables; testing the o` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 32 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **31 min of 34 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,7 +239,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
 | fix - diagnose and change the engine | **24 min** | `################` |
 ## Best results this round
 
@@ -137,3 +261,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
