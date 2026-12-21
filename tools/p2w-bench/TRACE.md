@@ -6,10 +6,6 @@
 | 20 Dec 14:42 | fixer | build-engine | engine unchanged, compile skipped |
 | 20 Dec 14:43 | fixer | build-engine | started |
 | 20 Dec 14:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 21 Dec 12:11 | fixer | build-engine | started |
-| 21 Dec 12:11 | fixer | build-engine | engine unchanged, compile skipped |
-| 21 Dec 12:14 | fixer | build-engine | started |
-| 21 Dec 12:14 | fixer | build-engine | engine unchanged, compile skipped |
 | 21 Dec 12:20 | fixer | attempt | regression:balance-sheet-two-columns-of-figures -> reverted (0/42 moved) |
 | 21 Dec 12:22 | fixer | build-engine | started |
 | 21 Dec 12:22 | fixer | build-engine | engine unchanged, compile skipped |
@@ -394,6 +390,10 @@
 | 21 Dec 15:47 | fixer | build-engine | engine unchanged, compile skipped |
 | 21 Dec 15:47 | fixer | build-engine | started |
 | 21 Dec 15:47 | fixer | build-engine | engine unchanged, compile skipped |
+| 21 Dec 15:48 | fixer | build-engine | started |
+| 21 Dec 15:48 | fixer | build-engine | engine unchanged, compile skipped |
+| 21 Dec 15:48 | fixer | build-engine | started |
+| 21 Dec 15:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 21 Dec 15:48 | fixer | build-engine | started |
 | 21 Dec 15:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 21 Dec 15:48 | fixer | build-engine | started |
