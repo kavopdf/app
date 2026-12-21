@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "10:31",
-   "text": "agent deployed: general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md /  - "
-  },
-  {
-   "at": "10:31",
    "text": "agent deployed: general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md /  - "
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "13:40",
    "text": "agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c"
+  },
+  {
+   "at": "13:43",
+   "text": "attempt 32 on 18_displacement -> reverted (0/47 moved)"
   }
  ],
  "plan": "",
