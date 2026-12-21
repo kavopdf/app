@@ -5,13 +5,10 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797847478.441492
+    "agents_for_claim": 1797852723.0947568
   },
-  "fixer_doing": "row1 patch A: committed ec8a8f768, writing the finding",
-  "fixer_doing_since": 1797850680.8432932,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797850680.8432937,
-  "fixer_started": 1797847478.441492,
+  "fixer_started": 1797852723.0947568,
   "history": [
     {
       "at": "2026-12-04 22:08",
