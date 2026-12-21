@@ -34134,3 +34134,18 @@
 {"t": 1797816734.4722703, "ist": "07:02:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797816781.8541312, "ist": "07:03:01", "ev": "beat", "d": "corpus-slice: 10 of 10 converted"}
 {"t": 1797816793.1098654, "ist": "07:03:13", "ev": "beat", "d": "corpus-slice: 4 of 4 converted"}
+{"t": 1797816801.3788295, "ist": "07:03:21", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797816801.3991446, "ist": "07:03:21", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat"}
+{"t": 1797816801.422297, "ist": "07:03:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797816801.4429677, "ist": "07:03:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816811.8296535, "ist": "07:03:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816816.1765351, "ist": "07:03:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816820.4905803, "ist": "07:03:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816825.157778, "ist": "07:03:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816829.554112, "ist": "07:03:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797816836.8559885, "ist": "07:03:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797817242.0907888, "ist": "07:10:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797817246.7738197, "ist": "07:10:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797817251.4141233, "ist": "07:10:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797817268.6428475, "ist": "07:11:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797817345.6603763, "ist": "07:12:25", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
