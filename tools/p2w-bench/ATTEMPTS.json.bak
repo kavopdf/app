@@ -4880,7 +4880,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:07_stamp_over_table": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-21 08:30",
@@ -4898,17 +4898,31 @@
     "outcome": "reverted",
     "reason": "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct.",
     "total": null
+   },
+   {
+    "at": "2026-12-21 11:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Right-tab arm on a cell field that overflows its cell: honoured by LibreOffice (04_chars_missing 30 -> 0, max body dy +43.81 -> -6.09) and IGNORED by Google (35/42 -> 35/42, every check identical: 04_chars_missing 29, 43 95, 47 4, 59 1 on both byte sets). Google is primary, so the arm cannot land. Row stays OPEN.",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-21T03:00Z",
   "last_engine": "6179d975b",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct.",
+  "reason": "Right-tab arm on a cell field that overflows its cell: honoured by LibreOffice (04_chars_missing 30 -> 0, max body dy +43.81 -> -6.09) and IGNORED by Google (35/42 -> 35/42, every check identical: 04_chars_missing 29, 43 95, 47 4, 59 1 on both byte sets). Google is primary, so the arm cannot land. Row stays OPEN.",
   "reasons": [
-   "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct."
+   "attempt 3: bisected the regression to two commits by rebuilding and re-scoring the document at 14 engine commits: 338630864 (27 Nov, single-line cell written at its row height) 1.82 -> 2.75 and e3d0ac784 (09 Dec, re-land the auto line box) 2.70 -> 4.05, recall 100.00 -> 97.08. Then tested the 15 Dec autoPage CELL arm (DocxWriter.java:10417) as the cause with a p2w.cellauto=0 guard: measured 4.05 / 97.08 with the arm on AND off - identical, so the cell arm is NOT what rewrites this page. Google's own 20 Dec record for the document shows the mechanism instead: every table row is out by +12.19, +11.44, +10.69, +9.94 pt - a 0.75 pt step per row, which is Google bucketing each declared row height UP to the next 0.75 pt - and the ramp puts Grand Total +78.45 and 3,14,854.40 +90.11 pt down while the folio Page 1 moves -240.31 pt; the LibreOffice render loses exactly 'Grand' and '3,14,854.40'. Next: declare w:trHeight on Google's 0.75 pt grid, not the auto construct.",
+   "Right-tab arm on a cell field that overflows its cell: honoured by LibreOffice (04_chars_missing 30 -> 0, max body dy +43.81 -> -6.09) and IGNORED by Google (35/42 -> 35/42, every check identical: 04_chars_missing 29, 43 95, 47 4, 59 1 on both byte sets). Google is primary, so the arm cannot land. Row stays OPEN."
   ],
   "state": "open"
  },

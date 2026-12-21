@@ -4900,18 +4900,6 @@
     "total": null
    },
    {
-    "at": "2026-12-21 11:28",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Right-tab arm on a cell field that overflows its cell: honoured by LibreOffice (04_chars_missing 30 -> 0, max body dy +43.81 -> -6.09) and IGNORED by Google (35/42 -> 35/42, every check identical: 04_chars_missing 29, 43 95, 47 4, 59 1 on both byte sets). Google is primary, so the arm cannot land. Row stays OPEN.",
-    "total": null
-   },
-   {
     "at": "2026-12-21 11:30",
     "changed": {
      "files": [],
