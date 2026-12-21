@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 21:55 → running IST · 50 min**
+**21 Dec 2026 · slot 21:55 → running IST · 1h 05m**
 
 
 ## Clean count
@@ -29,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (80 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (81 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -91,7 +91,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:55 → running · 50 min |
+| Slot window | 21:55 → running · 1h 05m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 21 |
 | Longest silence | **14.2 min** — from 22:19:30, after `pending.py: reading the pending gate` |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 21:55 → running IST · 50 min**
+**21 Dec 2026 · slot 21:55 -> running IST · 65 min**
 
 
 ## Clean count
@@ -75,6 +75,27 @@ bottom edge, so `before' + L' == before + L` is neutral - holds in Google, which
 is clean, and does not hold in LibreOffice, which is why 76 of the 134 documents measured move.
 
 Finding: `FINDINGS/21DEC-THE-LINE-BOX-FLOOR-IS-1-15X-THE-FONT-SIZE-AND-THE-ARM-IS-NOT-LO-NEUTRAL-21DEC-fixer.md`.
+
+### The narrowing, measured after the first report was written
+
+The first LO result had a **code defect** behind part of it: the pass raised the box unconditionally
+and clamped the payment at whatever `before` held, so a paragraph with `before="0"` kept the bigger
+box and pushed everything below it down. A third form was built and measured on the whole corpus -
+raise the box only where `before` can pay the whole surplus, and leave every other paragraph alone:
+
+| form | changed | measured | BETTER | WORSE | IDENTICAL | worst loss |
+|---|---:|---:|---:|---:|---:|---|
+| tier 1 + tier 2 | 135 | 134 | 25 | 78 | 31 | 0.00 -> 79.90 |
+| tier 1 only, clamped | 135 | 134 | 21 | 76 | 37 | 0.38 -> 98.63 |
+| **payable only** | 112 | 111 | 21 | **53** | 37 | 19.50 -> 34.17 |
+
+The catastrophic losses are gone and 21 documents still improve, but it is still not landable. The
+residual is now one measured constant: two LibreOffice renders of `415_inline_images` show that
+LibreOffice advanced a declared 253-twip line box by **205 twips**, i.e. **LibreOffice clamps an exact
+line box to about 0.93 x the font size while Google floors it at 1.15 x**. The two renderers disagree
+about the same property in opposite directions, and one number cannot satisfy both. Pinning LO's clamp
+per size is a single-document measurement and it is what the next run should do first.
+
 
 ## Rows closed, and the attempts on them
 
