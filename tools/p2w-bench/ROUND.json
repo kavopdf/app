@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797893789.499894
   },
+  "fixer_doing": "relay: row 1 closed by measurement, taking row 2",
+  "fixer_doing_since": 1797895034.466603,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797892830.665408,
+  "fixer_last_beat": 1797895034.4666033,
   "fixer_started": 1797893789.499894,
   "history": [
     {

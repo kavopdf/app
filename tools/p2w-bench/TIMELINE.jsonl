@@ -35836,3 +35836,8 @@
 {"t": 1797895004.0633376, "ist": "04:46:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797895008.520757, "ist": "04:46:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797895012.898119, "ist": "04:46:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895023.0522048, "ist": "04:47:03", "ev": "attempt", "d": "regression:041122-Account_Opening_Form -> reverted"}
+{"t": 1797895023.0717864, "ist": "04:47:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797895023.091469, "ist": "04:47:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797895027.4919105, "ist": "04:47:07", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797895034.4665556, "ist": "04:47:14", "ev": "beat", "d": "relay: row 1 closed by measurement, taking row 2"}

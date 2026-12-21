@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:59 |
+| started | 04:26 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:53` agent deployed: Account_Opening_Form_Fillable_filled / sliver - why is the table heading emitted twice, one copy into a 456-twip column at 1 pt
 - `18:36` attempt 5 on regression:351_omr_answer_sheet -> reverted (0/6 moved)
 - `19:57` attempt 34 on 18_displacement -> reverted (8/61 moved)
 - `20:02` attempt 35 on 18_displacement -> reverted (0/5 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:13` agent deployed: regr / A - what each regression row already tried, and whether the 15 Nov baseline crossing
 - `04:13` agent deployed: 18di / B - is the 18_displacement population instrument-artefact or real damage, per row, w
 - `04:13` agent landed: regr / A -> FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md
+- `04:47` attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 
