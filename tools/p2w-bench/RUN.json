@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "Accopage-fit-01",
+  "Accosliver-01"
+ ],
  "attempts": 3,
  "class": "regression:Account_Opening_Form_Fillable_filled",
  "counted": [
@@ -9,8 +12,8 @@
   ]
  ],
  "docs_improved": 1,
- "ended": null,
- "ended_ts": null,
+ "ended": "16:54",
+ "ended_ts": 1797852291.1291156,
  "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,

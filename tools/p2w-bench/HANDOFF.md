@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 15:34 |
-| ended | still running |
-| how it ended | - |
+| ended | 16:54 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 180 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 181 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| riskB-01 | risk-bound | B | render 18 documents in LibreOffice before and after the cellbox repair | 16:36 | 16:44 | running |  |
-| regrExplore-01 | regression:table-across-page-break-repeated-header | Explore | is 18_displacement mispairing repeated text across pages, or is the dr | 18:34 | 18:30 | running |  |
 | regrExplore-02 | regression:table-across-page-break-repeated-header | Explore | map all 185 pending rows by kind and failing check, and the past-attem | 18:34 | 18:28 | running |  |
 | Expl-01 | regression:06_rect_paid_stamp_red_transparent | Explore | find the commit since 15 Nov that regressed this document, read its pe | 20:05 | 20:15 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
 | regrB-04 | regression:06_rect_paid_stamp_red_transparent | B | instrument spacing() on a build of this engine: print the box it compu | 20:17 | 20:20 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18_dExplore-01 | 18_displacement | Explore | where the residual displacement sits on three of the 47 after the rowg | 13:40 | 13:20 | running |  |
 | 18_dExplore-02 | 18_displacement | Explore | rank all 47 by how far each is from passing 18_displacement, and name  | 13:40 | 13:25 | running |  |
 | acco-01 | account-form-size |  |  | 14:50 |  | running |  |
+| Accopage-fit-01 | Account_Opening_Form_Fillable_filled | page-fit | can the drawn size come from the text matrix's scaleY while the line p | 16:53 | a unified diff that writes w:sz only, with the measurement that proves the page count holds | running |  |
+| Accosliver-01 | Account_Opening_Form_Fillable_filled | sliver | why is the table heading emitted twice, one copy into a 456-twip colum | 16:53 | the code path that writes one page object's text into two cells | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:40` agent deployed: 18_dis / B - asked for the construct gate the reverted spacer arm needs: is there a general p
-- `09:36` attempt 3 on regression:07_stamp_over_table -> reverted
 - `09:43` agent deployed: 075pt ramp survey (Explore): 9 of 244 documents show a constant 0.75 pt row step, 31 show sub-point row drift, so a grid-snapped trHeight can help at most those 9 /  - 
 - `09:43` agent deployed: OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 /  - 
 - `10:36` attempt 30 on 18_displacement -> reverted (0/47 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
 - `15:35` attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead
 - `16:27` attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)
+- `16:53` agent deployed: Account_Opening_Form_Fillable_filled / page-fit - can the drawn size come from the text matrix's scaleY while the line pitch and p
+- `16:53` agent deployed: Account_Opening_Form_Fillable_filled / sliver - why is the table heading emitted twice, one copy into a 456-twip column at 1 pt
 
 ## Where the rest of the state lives
 
