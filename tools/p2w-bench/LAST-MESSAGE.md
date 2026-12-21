@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 10:00 → running IST · 1h 24m**
+**21 Dec 2026 · slot 11:23 → running IST · 8 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (69 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: 28 of 68 frozen row(s) still open (taken 2026-12-07 17:06) vs the watermark is what blocks a new class, and it is not clear |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (69 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: 27 of 68 frozen row(s) still open (taken 2026-12-07 17:06) vs the watermark is what blocks a new class, and it is not clear |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -33,99 +33,72 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `regression:07_stamp_over_table` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:36 | **reverted** | 0/47 | FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/l |
+| 11:30 | **reverted** | 0/None | Right-tab arm on a cell field that overflows its cell: honoured by LibreOffice (04_chars_missing 30 -> 0, max body dy +43.81 -> -6.09) and IGNORED by Google (35/42 -> 35/42, every check identical: 04_chars_missing 29, 43 95, 47 4, 59 1 on both byte sets). Google is primary, so the arm cannot land. R |
 
 ## Why nothing moved, in this run's own words
 
-> Nothing moved on the corpus because the patch that moves it cannot be landed unmeasured, and I
-> chose to prove it rather than ship it half-checked.
+> **The stage is B, and the two numbers that put it there are `0` and `0**: `gverify.py --report`
+> reads Google refused **0 of 244** and LibreOffice refused **0 of 244**, both measured on the engine
+> in the tree (`52aee07e3fb0f26f`, 244 of 244 pairs). Stage A is closed, so the pending list is the
+> work and `pending.py` printed **183** when this run claimed.
 >
-> The work was one question: where does a table start in Google. `362_price_list_dense` is the
-> cleanest specimen of the family that matters — 47 of the 244 documents fail `18_displacement` and
-> nothing else, and `classpick.py --leverage` puts that check at 99.1 clean documents. This document
-> is one page, a ruleless price grid, and it fails only that check in Google while passing all 42 in
-> LibreOffice from the same bytes.
+> **Clean counts, side by side, on both bases.** Google **21 of 244** and LibreOffice **70 of 244**;
+> and because 244 of 244 rows carry a verdict on the engine in the tree, the across-all-engines figures
+> are the same two numbers, not a mix of two engines. Google first, always.
 >
-> Measured, six real Google exports through Drive:
+> **One row taken, row 1 of the pending list: `[regression] 07_stamp_over_table`**, 3 of 5 attempts,
+> share5 1.82 on 15 Nov -> 4.05, Google 35/42. It is a one-page job-work invoice, and the defect is in
+> the emitted XML: the summary row writes each label/amount pair into the **middle** cell of a
+> 3-column row (2747 tw = 137.35 pt) as one paragraph split by a tab stop, with the stop written at
+> **2747** for "Total job work charges", **2889** for CGST and SGST (past the cell's own width) and
+> **2562** for Grand Total. A left stop at the cell's edge leaves no room behind it, so every amount
+> wraps to a second line, and the row is `trHeight 1806 hRule="exact"`, so the extra lines are not paid
+> for — they are **clipped**. 30 characters are gone in LibreOffice, 29 in Google, and the whole
+> "Grand Total 3,14,854.40" line with them. The row's third cell is an empty paragraph with `w:line 1`.
 >
-> * the tree: body `dy` **+6.55** pt (257 of 258 runs out, tolerance 2.03) — Google only, LibreOffice
->   is at +0.61;
-> * spacer `before 212 → 0`, `line 92 → 304`: **+20.22**;
-> * spacer `before 212 → 304`, `line 92 → 1`: **+3.37**.
+> **The arm**: inside a cell, when `stop + field width > cell text width`, emit `w:tab w:val="right"`
+> at the field's own right edge instead of `w:val="left"`. 25 lines, guarded by `ctx.inColumn`.
 >
-> Those three points solve exactly: `dy = 15.66 − 0.99·before_pt + 0.30·line_pt`. `w:before` arrives
-> at 99 %, `w:line` exact at 30 % — and the **intercept is the defect**. With no spacer at all the
-> table would sit 15.66 pt low, and spending the whole gap in the one property Google honours 1:1 still
-> leaves +3.37 pt. That is why tuning `SPACER_SPEND_FRAC` has never closed this family: the fraction
-> moves 1.29 pt of `dy` per point of gap and the residual is out of its reach.
+> | | HEAD | arm |
+> |---|---:|---:|
+> | **Google** (two real Drive round trips, both byte sets, same folder, same hour) | **35/42** | **35/42** |
+> | 04_chars_missing | 29 | 29 |
+> | 43_within_10pt_x | 95 | 95 |
+> | 47_margins | 4 | 4 |
+> | 59_shape_anchor | 1 | 1 |
+> | **LibreOffice** | **37/42** | **37/42** |
+> | 04_chars_missing | 30 | **0 — PASS** |
+> | 43_within_10pt_x | 97 | 95 (newly fails) |
+> | 47_margins | 2 | 4 |
+> | max body `dy` (18_displacement) | +43.81 | **-6.09** |
 >
-> What does reach it: the gap is carried by an **empty spacer paragraph**, and Google charges that
-> paragraph a floor of its own. Delete the paragraph and carry the same gap in the `w:before` of every
-> paragraph of the table's **row 0**: body `dy` **+6.55 → +0.63**, which is LibreOffice's own +0.61,
-> and at `+294` tw rather than `+304` the document is **42/42 in Google and 42/42 in LibreOffice**.
+> **LibreOffice honours the construct and Google does not.** Every one of Google's seven failing
+> checks reads the identical value on both byte sets, to the character, while LO recovers the 30
+> characters and collapses the vertical cascade the wraps caused from +43.81 pt to -6.09 pt. A
+> construct Google ignores is not a fix whatever LO says, so the arm is **reverted**: engine rebuilt,
+> `document.xml` byte-identical to HEAD's, the LO verdict re-measured back to 37/42 with its original
+> fail set, `regress.py --check` **PASS**, debt **170 -> 170**.
 >
-> It is not in the engine. An engine change must be followed by a full-corpus measurement on both
-> renderers before the commit gate will accept it — `score-slice.py` alone is "repeat until it says
-> DONE (~43 min)", plus 244 Drive round trips for the Google leg — and this run could not do that
-> honestly. So the mechanism is committed as a finding with the exact reproduction, the arm is scoped
-> in the next run's first move (`!t.ruled` behind `-Dp2w.rowgap=1`, because a ruled table's top rule
-> would be left one gap too high), and the row-0 correction term is flagged as a number to re-measure
-> rather than a constant to assume.
+> **What it proves, so the next run does not pay for it twice.** The wrap in Google is not caused by
+> the tab stop at all. The faithful fix is the table-inference one: the source draws those amounts
+> ending at page x 552 pt, inside the **third** column (494..595 pt), not the second, and the third
+> cell is emitted empty. Assigning the amount to the third cell is the only arm on this document that
+> can fix `43_within_10pt_x` as well as `04_chars_missing`.
 >
-> One more thing was cleared that was not a document: `18_displacement` was **SKIPPED at 3 attempts**
-> while 47 documents fail it and nothing else, and seven pending rows said in their own text that no
-> attempt could land until it was unskipped. A 3-attempt limit on a check 217 of 244 documents fail is
-> not a proof it cannot close — it is the biggest lever in the pipeline switched off. Reset to open,
-> with the measurement behind it. That is why pending reads 184 and not 185.
->
-> A negative result worth the next run's build: `w:trHeight` is not the row-pitch lever.
-> `341_shipping_manifest` runs 0.5 pt tall per row in Google (13.5 against the page's 13.0) and
-> `trHeight 260 → 250` on all 25 rows moved `dy` by **0.00 pt**. That row is content-driven; the excess
-> has to come out of the cell's own box.
->
-> **And the obvious generalisation is refuted, measured, so the next run does not spend a build on
-> it.** `tools/p2w-bench/tablegap.py` was written to make the transform executable rather than a hand
-> edit, and it reproduces the clean result: `--delta 294` on `362` is **42/42 in Google**, `n_out` 0,
-> `worst_over_tolerance` 1.92 against the tail clause's 2.0. Applied to **all 131 corpus documents that
-> have a spacer directly above a table** (276 spacers) with each spacer's own `before + line`, and
-> scored on the LibreOffice leg with `--docx` so the denominators are the stored ones:
->
-> | | |
-> |---|---:|
-> | LibreOffice clean **before** | **25** |
-> | LibreOffice clean **after** | **10** |
-> | better / unchanged / **worse** | 6 / 86 / **39** |
-> | **clean before, not clean after** | **16** |
->
-> `23_timetable_grid_txtpos` 47 → 45, `311_fir_police_form` 47 → 45, `330_cad_drawing_sheet` 46 → 43,
-> `07_stamp_over_table` 37 → 36; the only document it cleans is `35_four_typefaces_one_page` 40 → 42.
-> So the mechanism is real and the broad arm is wrong: it costs 15 LibreOffice-clean documents to gain
-> 1, which `regress.py --check` would and should refuse. The next question is what separates `362`
-> from `23_timetable_grid_txtpos`, and the two spacer arms must be measured together with
-> `SPACER_SPEND_FRAC`, not one after the other — the documents that gain and the documents that lose
-> are the same three the 70 % fraction was fitted to on 27 Nov.
->
-> **And the two scoping rules I would have handed over are both refuted by the same run's own second
-> and third angles, which is why the hand-over is a Google panel and not an arm.** A screen built on
-> the discriminator (`tablegap-screen.py`) measures `362_price_list_dense` at **LibreOffice `med_dy`
-> +0.60**, so a LibreOffice-only "|dy| ≥ 2 pt" predicate calls the one proven document *unsafe* while
-> Google puts it at 42/42. `59_shape_anchor` is not equivalent to it either (31 of 47). And on the 47
-> documents that fail `18_displacement` and nothing else: **20 pass the predicate, 13 have a spacer to
-> move, and the transform makes 0 of them LibreOffice-clean** — 2 better, 1 worse, 10 unchanged, every
-> one still failing `18_displacement` afterwards and usually further from zero. Also worth knowing
-> before anyone reads that census again: its `med_dy` column is the **Google** displacement, not the
-> LibreOffice one (`313_power_of_attorney` carries 5.6 there and measures 0.48 in LibreOffice).
->
-> So the state of the mechanism is: the construct is real and measured on `362` in both renderers; the
-> broad arm is refuted (LibreOffice clean 25 → 10 over 131 documents); both scoping rules are refuted;
-> and the Google-leg cost/benefit over the 47 is **still unmeasured**. The next run's first job is that
-> Google panel — 13 documents, one `gmeasure.py --drive` each, nothing else — because every rule
-> invented so far has died to a measurement.
+> **Two things about the slot, and neither is a document.** The :50 run that held it died mid-report
+> (last beat 05:06:45Z, last commit 05:18:33Z) and this relay waited out the full 45-minute window
+> rather than steal a live slot, then force-released it with the reason in `BLOCKERS.md`. And a second
+> run was then alive and committing without ever beating — 48 minutes of real work, zero heartbeats —
+> so two runs wrote to one tree for three minutes before it released the claim. Nothing was corrupted
+> (the engine arm was already reverted, and the histories were integrated by rebase with the gate
+> PASS), but the rule that is meant to prevent a double run is a timestamp on a call nobody makes. The
+> fix is a heartbeat written by the tools themselves, and it is written into `BLOCKERS.md`.
 
 ## The txt
 
@@ -146,12 +119,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 10:00 → running · 1h 24m |
+| Slot window | 11:23 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
-| Longest silence | **23.4 min** — from 10:01:20, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **32 min of 36 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Longest silence | **4.0 min** — from 11:23:47, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **4 min of 7 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,15 +132,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###################` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 40 min, found dead, no beat`
-- `pod prep: corpus + jdk`
-- `proved a table-start mechanism on 362 in Google and LO (42/42 both); writing it up`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##########` |
+| fix - diagnose and change the engine | **2 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -180,11 +147,13 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 183. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 182. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 183 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 182 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
