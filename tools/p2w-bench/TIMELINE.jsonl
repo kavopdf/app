@@ -34886,3 +34886,4 @@
 {"t": 1797848861.1628616, "ist": "15:57:41", "ev": "beat", "d": "p2w.py: scoring brochure-3col-with-sidebar-b (4 in this pass)"}
 {"t": 1797848863.79927, "ist": "15:57:43", "ev": "beat", "d": "score-slice: slice 1 starting, 87 to go"}
 {"t": 1797848878.1601615, "ist": "15:57:58", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (2 in this pass)"}
+{"t": 1797848887.2628818, "ist": "15:58:07", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (4 in this pass)"}

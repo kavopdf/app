@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "p2w.py: scoring bus-timetable-station-left-t (2 in this pass)",
-  "fixer_doing_since": 1797848878.1602144,
+  "fixer_doing": "p2w.py: scoring checkbox-blank-05 (4 in this pass)",
+  "fixer_doing_since": 1797848887.262973,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797848878.1602151,
+  "fixer_last_beat": 1797848887.2629738,
   "fixer_started": 1797847478.441492,
   "history": [
     {
