@@ -169,6 +169,22 @@ time — table 1 is +0.00, table 2 is +0.80 — and table 2's spacer sits behind
 renders, so the table did not move, while the elements under it went 1.30 pt further down — the row
 grew ~26 tw more than the gap removed. The arm now skips that shape rather than guessing its constant,
 and **the LibreOffice leg is neutral on every panel document at trim 0**.
+## Three more documents, measured after the report was first written
+
+`16_right_aligned_amounts_txtpos`, `eway-bill` and `gst-invoice-3line-items` were built at trim 0 and
+rendered live in Google too. **The median displacement falls on all three and none of them clears:**
+
+| document | control med_dy | arm med_dy | arm worst_over_tolerance |
+|---|---:|---:|---:|
+| `16_right_aligned_amounts_txtpos` | 12.1 | 8.8 | 10.47 |
+| `eway-bill` | 33.1 | 25.6 | 70.99 |
+| `gst-invoice-3line-items` | 31.3 | 28.1 | 44.45 |
+
+The control column is an earlier recorded measurement, not a same-run control, so the deltas are
+indicative. The point stands either way: **the spacer is not the whole of this family's displacement.**
+It takes 7.5 pt off `eway-bill`'s 33.1 and leaves 71 tolerances of tail, so the rest lives elsewhere
+and needs its own bisect.
+
 ## Rows closed, attempts, and what was refused
 
 | | |

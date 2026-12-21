@@ -204,3 +204,26 @@ falls from 64 documents / 90 tables to **61 documents / 81 tables**.
 What this does NOT change: the arm still does not clear `362` in Google at trim 0 (41/42, tail 2.12),
 the trim is still not landed, and 61 documents would move if the flag were turned on - which is the
 number the next run has to justify, not this one.
+
+---
+
+## 10. The arm measured on three more documents at trim 0 - it helps all three and clears none
+
+Three more of the 47 were built at trim 0 and rendered live through Drive, one round trip, scored by
+`verify_google.py`. The control column is the recorded `18_displacement` detail in
+`18DEC-18dis-one-check-47.csv` - an EARLIER measurement, not a same-run control, so the deltas are
+indicative and the absolute numbers are not.
+
+| document | control med_dy | arm med_dy | control n_out / runs | arm n_out | arm worst_over_tolerance | 42 checks |
+|---|---:|---:|---|---:|---:|---|
+| `362_price_list_dense` | 7.7 | **+0.63** | 255 / 258 | **3** | 2.12 | 41/42 |
+| `16_right_aligned_amounts_txtpos` | 12.1 | 8.8 | 57 / 64 | 58 | 10.47 | 41/42 |
+| `eway-bill` | 33.1 | 25.6 | 127 / 129 | 126 | 70.99 | 41/42 |
+| `gst-invoice-3line-items` | 31.3 | 28.1 | 101 / 106 | 101 | 44.45 | 41/42 |
+
+**The median displacement falls on all four** (-7.1, -3.3, -7.5, -3.2 pt) and only one of them gets
+near clean. That is the useful negative result: **the spacer paragraph is not the whole of this
+family's displacement.** On `eway-bill` the arm takes 7.5 pt off a 33.1 pt offset and leaves 70.99
+tolerances of tail - so the rest of `eway-bill`'s, `gst-invoice`'s and `16_right_aligned`'s offset
+lives somewhere else and needs its own bisect. A run that read the `362` result as "the family is the
+spacer" would have been wrong, and this is the measurement that says so.
