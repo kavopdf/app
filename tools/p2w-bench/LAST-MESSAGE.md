@@ -1,17 +1,7 @@
-# Fixer report - 2026-12-21 13:05
 
-```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 13:05 → 13:45 IST · 40 min**
-
-> **Stage B.** Both refusal counts read **0**, so the pending list is the work and there are **179**
-> rows in it. One patch landed and pushed — the arm the 21 Dec spacer finding handed over — and it
-> moved Google's `18_displacement` body offset on a live render from **+6.55 pt to +0.63 pt**. It is
-> landed **dormant**, because trying to prove it wrong showed it would move **61 documents** and one
-> of them was measurably worse on the LibreOffice leg. No document became clean this run and no
-> document got worse.
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+**21 Dec 2026 · slot 14:01 → running IST · 28 min**
 
 
 ## Clean count
@@ -24,38 +14,38 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 126 documents |
+| 3 or more | 127 documents |
 
 ## Progress
 
-| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       8 clean of 27 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       8 clean of 28 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (71 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (72 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `regression:Account_Opening_Form_Fillable_filled` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:24 | **lead** | 0/47 | FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEA |
-| 13:43 | **reverted** | 0/47 | ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 |
-| 13:43 | **lead** | 0/47 | ATTEMPT 3 OF THIS RUN, A THIRD APPROACH: attribute the one non-neutral document and scope it out. 22_invoice_four_columns_txtpos was the only panel document the pass moved at trim 0 (+0.80). Attributed one table at a time with a new P2W_ROWGAP_ONLY selector: table 1 +0.00, table 2 +0.80. Table 2's s |
+| 14:28 | **reverted** | None/None |  |
+| 14:28 | **reverted** | None/None |  |
+| 14:29 | **reverted** | 0/2 | g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING. |
 
 ## Why nothing moved, in this run's own words
 
@@ -63,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 
 ## The txt
@@ -78,21 +70,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_dExplore-01` | where the residual displacement sits on three of the | 13:40 | - | - |
-| `18_dExplore-02` | rank all 47 by how far each is from passing 18_displ | 13:40 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:05 → 13:45 · 40 min |
+| Slot window | 14:01 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 47 |
-| Longest silence | **13.2 min** — from 13:26:46, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **33 min of 40 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **13.6 min** — from 14:14:28, after `corpus-slice: 20 of 177 converted` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **22 min of 28 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -100,17 +89,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `stage B: verifying the 3 vertical-slack commits before touching them`
-- `rowgap arm: 362 42/42 in Google, now panel-testing the trim`
-- `18_displacement -> lead`
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -138,109 +119,106 @@ Written by report.py from committed files only. Every number above is read from
 ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
 and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
-## The stage, and the two numbers that decide it
+---
 
-| | |
-|---|---:|
-| Google refused (page count) | **0** of 244 |
-| LibreOffice refused (page count) | **0** of 244 |
-| → which stage | **B — pending zero. Nothing new starts.** |
-| Pending rows | **179** |
+# What this run did, in its own words
 
-Stage A is done and it stayed done: no change this run added a refusal on either renderer.
-## The patch in hand — and it landed
+## Stage
 
-**`7896037b1` — the rowgap arm, dormant behind `P2W_ROWGAP=1`.**
-`tools/p2w-bench/rowgap.py`, wired into `corpus-convert.py` at all three conversion paths and into
-`measure1.py`. The emitter writes a table's start as an empty spacer paragraph; Google charges that
-paragraph a floor of its own, so no value of its `w:before` and no value of `SPACER_SPEND_FRAC` can
-place the table under it. The arm deletes the spacer and carries `before + line` into the `w:before`
-of every paragraph of the table's first row.
+**Stage B.** Both refusal counts read zero, so the pending list is the work:
+`refused (page count), both gates: google 0 of 244, libreoffice 0 of 244`. Nothing in Stage A
+applies. The clean counts are **Google 21 of 244** and **LibreOffice 70 of 244** — Google is the
+number that matters and it is quoted first everywhere below.
 
-Measured on **live Google renders through Drive**, one round trip, six variants of one document:
+## The row I took
 
-| variant | 42 checks | `18_displacement` n_out / budget | med_dy |
-|---|---|---|---:|
-| control (the tree) | 41/42 FAIL | **257 / 258** | **+6.55 pt** |
-| arm, trim 0 | 41/42 FAIL | **3 / 258** | **+0.63 pt** |
-| arm, trim 10 / 20 / 30 / 45 / 60 | **42/42 PASS** each | 0 / 258 | +1.2 / +0.8 / +0.2 / -0.5 / -1.2 |
+Pending **row 1** `regression:Account_Opening_Form_Fillable_filled`, and with it **row 4**
+`regression:041122-Account_Opening_Form` — one document family, 20 shared failing checks, so one
+cause covers two of the top four rows.
 
-The residual at trim 0 is three header-row runs at +5.2 pt against a 2.45 pt tolerance — tail 2.12
-against `TAIL_FACTOR` 2.0. **0.12 over**, on three runs, not a page-wide fault.
+## What I found
 
-**Why the trim that would clear it is NOT landed:** at trim 0 the sum is carried to the twip, so
-LibreOffice lays the page it always laid. A trim moves the table in the renderer that honours
-`w:before` 1:1, and on the panel it cost real points (trim 20: `22_invoice_four_columns_txtpos`
-0.32 → 3.34, `gst-invoice-3line-items` 13.32 → 23.98). `P2W_ROWGAP_TRIM` exists so the next run can
-take the value without a build.
+The engine took each run's font size from `TextPosition.getFontSize()`, which is Tfs **before the
+text matrix scales it**. These pages set `1 Tf` and then a text matrix of 6x, so every glyph
+reports 1.0 for text that stands 6 pt tall on the paper. The `.docx` carried **1442 of 1465 runs
+at the `w:sz` floor of 1.0 pt** against a source of 6.0 pt. That is why page 1 rendered as a grey
+smear.
 
-**`b5ac74a08`** recorded the attempt and the blast radius. **`c773bb3ce`** added the hairline guard:
-the one panel document the pass moved at trim 0 (`22_invoice`, +0.80) was attributed one table at a
-time — table 1 is +0.00, table 2 is +0.80 — and table 2's spacer sits behind another spacer with
-`w:line="1" exact`. The render says what that does: the table body's median dy is +2.82 pt in **both**
-renders, so the table did not move, while the elements under it went 1.30 pt further down — the row
-grew ~26 tw more than the gap removed. The arm now skips that shape rather than guessing its constant,
-and **the LibreOffice leg is neutral on every panel document at trim 0**.
-## Rows closed, attempts, and what was refused
+`tools/engine-verify/SweepTm.java` (new, committed) measures the blast radius over all 244
+documents: **exactly 4** scale their text matrix — the two `Account_Opening_Form` documents at
+3.5-10x, `38_faux_bold_italic_synthesised` at 1.02 on 93 glyphs, and `Prakashan` at -1.00 (a flip,
+magnitude 1). On the other 240 the factor is exactly 1.0 and the new line is the old line.
 
-| | |
+## The patch, and why it is not in the tree
+
+I built it, compiled the engine, converted the whole corpus on it (244 documents, 3.1 min), and
+measured both renderers before and after.
+
+| document | pass | `01_page_count` | `10_font_sizes` |
+|---|---|---|---|
+| Account_Opening_Form_Fillable_filled, before | 27/47 | 9 -> 9 OK | source 10, render 2 FAIL |
+| Account_Opening_Form_Fillable_filled, after | 26/47 | 9 -> **23 REFUSED** | source 10, render 9 **PASS** |
+| 041122-Account_Opening_Form, before | 29/47 | 9 -> 9 OK | source 10, render 1 FAIL |
+| 041122-Account_Opening_Form, after | 28/47 | 9 -> **23 REFUSED** | source 10, render 9 **PASS** |
+
+The size fix does exactly what it should: `10_font_sizes` passes on both documents for the first
+time. It also turns both into page-count refusals. One check gained, one lost, plus a refusal.
+**Worse, so it is reverted.** The engine in the tree is byte-identical to HEAD.
+
+The cause of the blowup is a second, independent defect: the `Annexure-1` table is given a phantom
+column on each side of its own border — edges `22.80 / 40.95 / 572.75 / 595.50` for a table that
+runs `40.9 … 572.75` — and both slivers carry a copy of the row's full-width text. At 1 pt that
+costs 2 pages; at the correct 6 pt it wraps one character per line and costs 12.
+
+## Patches in hand
+
+| patch | state |
 |---|---|
-| Rows closed | **0** |
-| Attempts recorded | **3** — `18_displacement` attempts 31, 32, 33, all `--force`: the arm (**lead**), the trim (**reverted** on the LibreOffice leg), the hairline guard (**lead**) |
-| Documents moved | **0** on the pipeline's own score (the arm is dormant) |
+| `g.size` x text-matrix scale (the font-size fix) | **built, measured, reverted** — refuses both documents |
 
-**The `--force` is a deviation and it is reported as one.** `attempt.py` refused the record with
-"PENDING FIRST — 38 row(s) in the queue and `18_displacement` is not one of them", and the queue is
-right: its row 1 is `regression:Account_Opening_Form_Fillable_filled`, not a class. This run took the
-arm the 21 Dec finding named as "the next run's first move" instead of row 1, and it says so rather
-than recording an attempt against a row it did not close. `skip.py` parked the class at SKIPPED on the
-way past — which would have said the corpus's largest open class, 217 documents, was abandoned — so
-it was reset. The tally went 31 to 33 across the three approaches; only the skip state was lifted each time, so the class is still handed out.
+Nothing landed to the engine. What landed is the finding and the tool that measures it:
+`tools/p2w-bench/FINDINGS/font-size-missing-text-matrix-BLOCKED-BY-PHANTOM-TABLE-COLUMN-21DEC-fixer.md`
+and `tools/engine-verify/SweepTm.java`. The finding reproduces the patch in full so the next run
+does not have to rediscover it.
+
+## Rows closed: 0
+
+Both rows stay open. A row closes by an attempt that lands or by attempts that prove it cannot; one
+attempt is not five, and this attempt proved the size theory, not the row.
+
+## Attempts
+
+| row | attempts | measured result |
+|---|---|---|
+| `regression:Account_Opening_Form_Fillable_filled` | 1 of 5 (skip.py) | 27/47 -> 26/47, page count 9 -> 23. Reverted. |
+| `regression:041122-Account_Opening_Form` | 1 of 5 (skip.py) | 29/47 -> 28/47, page count 9 -> 23. Reverted. |
+
+Each was a real attempt: a change differing from HEAD, the engine compiled, the corpus converted,
+measured before and after on both renderers, compared against HEAD, and the reason it failed
+written down.
+
 ## What remains
 
-1. **`22_invoice_four_columns_txtpos`'s hairline constant** — the guard skips it; measuring the ~26 tw
-   would turn a skip into a fix, and then the arm could be enabled.
-2. **A ruled-table arm.** 10 of 14 panel documents carry a ruled table and this arm does not reach
-   them. On a ruled table the top rule stays at the flow cursor while the text moves down, so the rule
-   has to travel with the text — a different construct, its own measurement.
-3. **`341_shipping_manifest`'s per-row +0.5 pt ramp** — `trHeight 260 → 250` was already measured to
-   move Google's dy by 0.00 pt, so the ramp is in the cell's box, not the row declaration.
-4. **The 179 pending rows**, in `pending.py`'s own order, from row 1.
-## How the run spent its time
+Pending **179** — 154 closeable by a patch, 25 with no verdict. Google 21 of 244 clean,
+LibreOffice 70 of 244 clean, 0 refused on either. The next run on these two rows should fix the
+phantom table columns first — that is a page-count win on its own, independent of the size — then
+re-apply the size fix on top and re-measure both renderers.
 
-Claimed 13:05. `install-gate.sh` overran 300 s on a cold pod — it converts the corpus after writing
-the hooks — so the pod was prepared by calling `pod-prep.sh` directly, which found every step warm
-from that killed run and finished in one call. Then: measured the two Account forms at HEAD, read the
-21 Dec handoff, built and wired the pass, one live Google round trip with six variants, the
-LibreOffice panel of 14 documents, the attribution, the guard, three commits and three pushes, each
-behind `regress.py --check` PASS. 1 h 40 m.
-## Three more documents, measured after the first draft of this report
+## One trap worth naming
 
-`16_right_aligned_amounts_txtpos`, `eway-bill` and `gst-invoice-3line-items` were built at trim 0 and
-rendered live in Google too. **The median displacement falls on all three and none of them clears:**
+`gverify.py --lo <name>` renders **`/scratch/work/p2w/out/<name>.docx`**, not
+`benchmarks/gv-auto/` (`OUT = "/scratch/work/p2w/out"`, gverify.py:58). Replacing the `gv-auto`
+copy and calling `--lo` measures the old bytes and stamps them with the new engine hash — it
+answered "27/47, identical, nothing changed" twice before the directory was found. Any run that
+changes the engine must run `corpus-convert.py --ensure` first, or it compares the engine against
+itself. Also: `corpus-convert.py -j 4` OOM-kills this pod (1607 MiB shared); `-j 1` with
+`JAVA_TOOL_OPTIONS=-Xmx600m` converts all 244 in 3.1 minutes.
 
-| document | control med_dy | arm med_dy | arm worst_over_tolerance |
-|---|---:|---:|---:|
-| `16_right_aligned_amounts_txtpos` | 12.1 | 8.8 | 10.47 |
-| `eway-bill` | 33.1 | 25.6 | 70.99 |
-| `gst-invoice-3line-items` | 31.3 | 28.1 | 44.45 |
+## Gates
 
-The control column is an earlier recorded measurement, not a same-run control. The point stands
-either way: **the spacer is not the whole of this family's displacement.**
+`regress.py --check` **PASS** — nothing got worse in either format, no document joined or deepened
+the debt. `regress-txt-gate.sh` **PASS** — 244 documents compared against 244.
 
-## What the next run should take first, from the two agents this slot deployed
+## Time
 
-Both landed a file. The ranking of all 47 by distance from passing
-(`FINDINGS/21DEC-THE-CLOSEST-FIVE-OF-THE-47-...-21DEC-agent.md`, plus
-`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass in the corpus is
-**`63_three_column_brochure`**: `n_out` 4 against a budget of 3, so **exactly one run** has to come
-inside tolerance, the four out-runs sit at 4.5/4.5/4.9/4.9 pt, and it is **42/42 in LibreOffice** so a
-Google-only fix carries no LO trade. Then `31_times_body_arial_headings` (4 of 29 out, all inside a
-0.27 pt band, ratio 1.26, LO 42/42) and `27_two_column_left_short_txtpos` (**0.07 pt** over its
-tolerance).
-
-The other agent's file records that **several `worst_dy` values in the 47-CSV are pairing artifacts** —
-duplicate text crossed by the matcher inflates them (`16_right_aligned_amounts_txtpos` 36.3 -> a true
-+13.98; `eway-bill` 151.5 and `gst-invoice` 106.0 the same way). It verified each against the render's
-own run list; this run did not independently re-derive it, so it is recorded as a lead, not a result.
-
+35 minutes, pod start 08:22 UTC to this report at 08:58 UTC.

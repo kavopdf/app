@@ -34713,3 +34713,9 @@
 {"t": 1797843564.405784, "ist": "14:29:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797843567.2485762, "ist": "14:29:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797843567.3005285, "ist": "14:29:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843580.2838066, "ist": "14:29:40", "ev": "attempt", "d": "regression:Account_Opening_Form_Fillable_filled -> reverted"}
+{"t": 1797843580.308403, "ist": "14:29:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797843580.329172, "ist": "14:29:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843584.7388396, "ist": "14:29:44", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797843610.9417086, "ist": "14:30:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797843621.4444113, "ist": "14:30:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

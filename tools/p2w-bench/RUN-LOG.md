@@ -1,4 +1,3 @@
-| 18 Dec 12:54 | fixer | slot claimed - fixer running |
 | 18 Dec 13:13 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 13:31 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 18 Dec 13:37 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +197,4 @@
 | 21 Dec 13:43 | fixer | attempt 18_displacement -> lead (0/47 moved) |
 | 21 Dec 13:45 | fixer | slot FORCED released - no reason given |
 | 21 Dec 14:01 | fixer | slot claimed - fixer running |
+| 21 Dec 14:29 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
