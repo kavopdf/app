@@ -34894,3 +34894,4 @@
 {"t": 1797848945.2225242, "ist": "15:59:05", "ev": "beat", "d": "p2w.py: scoring eq-mixed-06 (2 in this pass)"}
 {"t": 1797848954.5401237, "ist": "15:59:14", "ev": "beat", "d": "p2w.py: scoring gst-invoice-3line-items (4 in this pass)"}
 {"t": 1797848957.3713815, "ist": "15:59:17", "ev": "beat", "d": "row1 patch A: full-corpus LO re-score 168 of 243"}
+{"t": 1797848965.4595547, "ist": "15:59:25", "ev": "beat", "d": "score-slice: slice 1 starting, 72 to go"}

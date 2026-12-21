@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "row1 patch A: full-corpus LO re-score 168 of 243",
-  "fixer_doing_since": 1797848957.3714905,
+  "fixer_doing": "score-slice: slice 1 starting, 72 to go",
+  "fixer_doing_since": 1797848965.459604,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797848957.371491,
+  "fixer_last_beat": 1797848965.4596045,
   "fixer_started": 1797847478.441492,
   "history": [
     {
