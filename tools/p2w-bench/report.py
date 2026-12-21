@@ -243,6 +243,22 @@ _RESTAMP_NOTE = ""
 # Filled by self_check(); printed under the self-check row so the fact is reported, not hidden.
 _QUEUE_NOTE = []
 
+# A STORE THAT IS NOT CURRENT IS NOT A STORE THAT DISAGREES WITH ITSELF - AND AN ABSENT BUILD
+# ARTIFACT IS NOT A STORE THAT MOVED.
+#
+# Two defects met here on 21 Dec 2026 and this run closed the second one. (1) This branch printed
+# "1 engine over the 9 row(s) that are not this tree's document" as a disagreement on every run,
+# which no run could ever resolve - fixed above by moving it to `_QUEUE_NOTE`. (2) The block read
+# `/scratch/work/p2w/.stamp` for the tree's `word/document.xml` hashes and treated an ABSENT FILE as
+# "no row in the store is the tree's document": on a pod whose corpus build was killed before it
+# wrote the stamp, the self-check printed "0 row(s) are the tree's document" and "158 of 158
+# restamped row(s) do NOT carry the tree's document bytes ... inherited for a DIFFERENT document"
+# while `gverify.py --report` printed "google 198 of 198 current against the engine in the tree".
+# 158 verdicts were accused of being about another document on the evidence of a missing file. The
+# predicate is now imported from gverify (`_record_current` + `_docxml_sha`) instead of copied, and
+# when a document is not built here the row is counted on the engine stamp and LABELLED as the weaker
+# evidence it is. Nothing is loosened: a row whose built bytes differ still fails and still fires.
+
 
 def self_check():
     """Every number this report prints that TWO files also describe, compared. Disagreements are listed.
@@ -509,11 +525,53 @@ def self_check():
         _QUEUE_NOTE = []
         _rs = 0
         _rs_ok = 0
+        _rs_engine = 0
+        _rs_nobuild = 0
         _rs_bad = []
+        # ONE STORE, ONE RULE - THE PREDICATE IS IMPORTED, NOT COPIED. (Same lesson as the check
+        # histogram at the bottom of this file; that one was fixed and this one was not.)
+        #
+        # This block read `/scratch/work/p2w/.stamp` for the tree's `word/document.xml` hashes and
+        # treated an ABSENT FILE as "no row in the store is the tree's document". Measured 21 Dec
+        # 2026, this run: the pod held a build (186 of 244 `.docx` in /scratch/work/p2w/out) and no
+        # `.stamp`, because the corpus build that writes it was killed by the 300 s call limit before
+        # it got there. The self-check then printed
+        #     "0 row(s) are the tree's document"
+        # and
+        #     "158 of 158 restamped row(s) do NOT carry the tree's document bytes ... inherited for a
+        #      DIFFERENT document"
+        # while `gverify.py --report` on the same stores printed "google 198 of 198 current against
+        # the engine in the tree". Both cannot be true, and 158 verdicts were accused of being about
+        # another document on the evidence of a missing file - the exact disease OWNERSHIP.md 4f is
+        # about, and the reason a run could not tell a stale store from an unbuilt pod.
+        #
+        # gverify already separates those two facts: `_record_current` falls back to the engine rule
+        # when `_docxml_sha` is None, because "cannot run" is not "the bytes moved". So ask the build
+        # itself through the same function, and when the document is not built say so instead of
+        # accusing it. Nothing is loosened: a row whose built bytes differ still fails the byte proof
+        # and still fires, and a row on another engine with no build here is still counted stale.
         try:
-            _TREE_BODIES = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")) or {}).get("bodies") or {}
+            import gverify as _gv_sc
         except Exception:
-            _TREE_BODIES = {}
+            _gv_sc = None
+
+        def _sc_tree_doc(_nm, _d):
+            """(is this the tree's document, which proof decided it). 'bytes' outranks 'engine'.
+
+            The BOOLEAN is gverify._record_current itself, imported rather than copied - the same
+            rule that says a record with no `docxml` field is current only on its engine stamp, and
+            that a document which is not built here cannot fail the byte proof. Only the LABEL is
+            decided here, so the report can say which evidence it used.
+            """
+            if _gv_sc is None:
+                return None, None
+            _ok = bool(_gv_sc._record_current(_nm, _d))
+            _w = _gv_sc._docxml_sha(_nm)
+            _was = str(_d.get("docxml") or "")
+            if _w and _was:
+                return _ok, "bytes"
+            return _ok, "engine"
+
         _old = None
         for _leg in ("gverify", "gverify-lo"):
             _c = {}
@@ -529,11 +587,17 @@ def self_check():
                 if _leg == "gverify":
                     if _d.get("restamp_at"):
                         _rs += 1
-                        _w = (_TREE_BODIES or {}).get(str(_d.get("name") or ""))
-                        if _w and str(_d.get("docxml") or "") == str(_w):
+                        _ok_r, _proof_r = _sc_tree_doc(str(_d.get("name") or ""), _d)
+                        if _ok_r and _proof_r == "bytes":
                             _rs_ok += 1
-                        else:
+                        elif _ok_r:
+                            # Not built here, so the byte proof cannot run; current on the engine
+                            # stamp, which is weaker evidence and is labelled as such.
+                            _rs_engine += 1
+                        elif _proof_r == "bytes":
                             _rs_bad.append(str(_d.get("name") or "?"))
+                        else:
+                            _rs_nobuild += 1
                     _at = str(_d.get("at") or "")
                     if _at and (_old is None or _at < _old):
                         _old = _at
@@ -552,16 +616,8 @@ def self_check():
             # loosened: a row whose body differs still counts against the engine that wrote it, and
             # a store that genuinely mixes builds still fires.
             _cur = 0
+            _cur_bytes = 0
             _stale = {}
-            try:
-                _bodies = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")) or {}).get("bodies") or {}
-            except Exception:
-                _bodies = {}
-            try:
-                import gverify as _gv_eng
-                _tree_eng = _gv_eng._engine_now()
-            except Exception:
-                _tree_eng = None
             for _p in glob.glob(os.path.join(ROOT, "benchmarks", _leg, "*.json")):
                 try:
                     _d = json.load(open(_p, encoding="utf-8"))
@@ -570,20 +626,11 @@ def self_check():
                 _nm = str(_d.get("name") or _d.get("document") or "")
                 if _nm.startswith("."):
                     continue
-                _want = _bodies.get(_nm)
-                _have = str(_d.get("docxml") or "")
-                if _want and _have == str(_want):
+                _ok_t, _proof_t = _sc_tree_doc(_nm, _d)
+                if _ok_t:
                     _cur += 1
-                elif not _have and _tree_eng and str(_d.get("engine") or "") == str(_tree_eng):
-                    # A ROW WITH NO BODY HASH THAT CARRIES THIS TREE'S ENGINE STAMP IS CURRENT.
-                    # The LibreOffice store did not record `docxml` until 19 Dec, so 234 of its 244
-                    # rows have no hash at all - and this counter read every one of them as "not
-                    # this tree's document", which made the LO half print a permanent two-engine
-                    # mix that did not exist. Measured 21 Dec: gverify.py --report on the same store
-                    # reads "carrying the engine stamp itself: libreoffice 234 of 244", which is the
-                    # same fact stated the other way round. This is the definition gverify.py uses,
-                    # written once here so the two tools cannot disagree about one store.
-                    _cur += 1
+                    if _proof_t == "bytes":
+                        _cur_bytes += 1
                 else:
                     _e2 = _d.get("engine")
                     _stale[_e2] = _stale.get(_e2, 0) + 1
@@ -593,30 +640,35 @@ def self_check():
                             "%d engines over the %d row(s) that are not this tree's document: %s"
                             % (len(_stale), sum(_stale.values()),
                                ", ".join("%s=%d" % (k, v) for k, v in _top)),
-                            "those rows are a sum across builds; %d row(s) are the tree's document" % _cur))
+                            "those rows are a sum across builds; %d row(s) are the tree's document "
+                            "(%d by the byte proof, the rest on the engine stamp because the "
+                            "document is not built on this pod)" % (_cur, _cur_bytes)))
             elif _stale:
-                # ONE OLDER ENGINE IS A RE-MEASURE QUEUE, NOT A DISAGREEMENT.
-                #
-                # This branch printed "1 engine over the 9 row(s) that are not this tree's document"
-                # against "235 row(s) are the tree's document" as a DISAGREEMENT on every run - two
-                # statements that are both true and about different rows, which no run can ever
-                # resolve and which made the self-check permanently non-zero. Measured 21 Dec: the
-                # report carried 5 disagreements for three days running and no run cleared any of
-                # them, because none of them was a contradiction. The fact itself is not silenced:
-                # gverify.py --report owns it and prints "N record(s) in the store are on an older
-                # engine and are queued for re-measure", and the report's own clean-count row says
-                # how many of the 244 are still on an older engine.
-                _QUEUE_NOTE.append("%s: %d row(s) on an older engine, queued for re-measure (%d current)"
-                                   % (_leg, sum(_stale.values()), _cur))
+                # ONE OLDER ENGINE IS A RE-MEASURE QUEUE, NOT A DISAGREEMENT - and the count is
+                # still printed, in the Queued-for-re-measure row, with which proof decided it.
+                # (The paragraph above is the HEAD version of this same finding; this run reached
+                # it from the other end, through a missing `.stamp`, and the two are one defect.)
+                _QUEUE_NOTE.append("%s: %d row(s) on an older engine, queued for re-measure (%d current: "
+                                   "%d by the byte proof, the rest on the engine stamp because the "
+                                   "document is not built on this pod)"
+                                   % (_leg, sum(_stale.values()), _cur, _cur_bytes))
         if _rs_bad:
             out.append(("restamped rows", "%d of %d restamped row(s) do NOT carry the tree's document bytes: %s"
                         % (len(_rs_bad), _rs, ", ".join(_rs_bad[:3])),
                         "those verdicts are inherited for a DIFFERENT document and are not true of this "
                         "engine - re-measure them"))
         elif _rs:
-            _RESTAMP_NOTE = ("%d restamped row(s), and %d of them carry the word/document.xml this tree "
-                             "builds, so each verdict is true of this engine by the byte proof "
-                             "OWNERSHIP.md 4b allows" % (_rs, _rs_ok))
+            _RESTAMP_NOTE = ("%d restamped row(s): %d carry the word/document.xml this tree builds, so "
+                             "each verdict is true of this engine by the byte proof OWNERSHIP.md 4b "
+                             "allows" % (_rs, _rs_ok))
+            if _rs_engine:
+                _RESTAMP_NOTE += ("; %d more are current on the engine stamp alone because the "
+                                  "document is not built on this pod - weaker than a byte proof, "
+                                  "not a disagreement" % _rs_engine)
+            if _rs_nobuild:
+                _RESTAMP_NOTE += ("; %d are on another engine with no build here to compare against, "
+                                  "so the byte proof cannot run on this pod and they are counted "
+                                  "stale on the engine rule" % _rs_nobuild)
         if _old:
             try:
                 _h = (time.time() - time.mktime(time.strptime(_old[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600.0
