@@ -828,3 +828,4 @@
 {"at": "2026-12-21 03:11", "attempt": 3, "class": "open:very-long-single-column-table", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-21 04:11", "attempt": 1, "class": "regression:14_stamp_chars_positioned_td", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-21 04:26", "attempt": 2, "class": "regression:14_stamp_chars_positioned_td", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-21 07:31", "attempt": 5, "class": "regression:14_stamp_chars_positioned_td", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

@@ -4906,7 +4906,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:14_stamp_chars_positioned_td": {
-  "attempts": 1,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -4920,18 +4920,44 @@
     "outcome": "lead",
     "reason": "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls.",
     "total": null
+   },
+   {
+    "at": "2026-12-21 04:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "attempt 2: laidTw() changed to round(d/15)*15 on the ten-point probe law (Google lays 345/345/345/360/360 unruled at 340/345/350/355/360 and 285/285/285/300/300 ruled at 280..300, ten of ten; the +1 bucket misses ten of ten). Corpus rebuilt on 25f9d1860e6adc07, 72 of 244 .docx moved, 71 measured in LO: WORSE 26, BETTER 30, SAME 15. payslip-label-left-amount-right 9.27 -> 31.07, 74_balance_sheet 0.23 -> 18.15, 36_embedded_subset_font 0.01 -> 11.47, 80_gstin 5.41 -> 15.95. The rung is a general -0.5 pt row correction in LO, not only a bucket repair, so the law cannot be changed alone. Reverted: engine back to 52aee07e3fb0f26f, corpus 0 changed, doc back at 6.84, regress PASS, debt 170.",
+    "total": null
+   },
+   {
+    "at": "2026-12-21 05:41",
+    "outcome": "reverted",
+    "reason": "attempt 3: built the floating-table construct (w:tblpPr) for upright anchored text - the only construct Google keeps as real text (5 probes: text kept, delta 0.2/0.3 pt; rotation ignored; 2nd table per page stacks). Engine b39e93d11eba7402, 26 of 244 .docx moved, 25 carry tblpPr. LibreOffice instrument on all 26: WORSE 7, BETTER 1, SAME 18 - Prakashan 68.08->98.71 and 10->11 pages, 20_numbered_list 0.02->3.75, admit-card 31.93->37.64, 69_two_col 17.71->20.16, 353_admit_card 1.22->1.62, 330 13.18->13.38, eq-matrix-05 32.78->32.85. Reverted under 4d: engine back to 52aee07e3fb0f26f, corpus restored, regress PASS, debt 170."
+   },
+   {
+    "at": "2026-12-21 07:31",
+    "outcome": "reverted",
+    "reason": "attempt 4: the border-aware rung law (laid(d)=round((d+borderTw)/15)*15) built as a law moves 46 docs WORSE 19 / BETTER 20 / SAME 7 in LO; narrowed to unruled rows declared exactly at the page pitch moves 21 docs WORSE 5 / BETTER 13 / SAME 3. Row 6.84 -> 4.21 both legs, but 03_stamp_vertical_90deg 22.64 -> 34.45 and 71_invoice 11.19 -> 23.02 block it under 4d. Engine reverted to 52aee07e3fb0f26f, corpus rebuilt, regress.py --check PASS, debt 170."
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-21T02:01Z",
   "last_engine": "6179d975b",
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls.",
+  "reason": "attempt 2: laidTw() changed to round(d/15)*15 on the ten-point probe law (Google lays 345/345/345/360/360 unruled at 340/345/350/355/360 and 285/285/285/300/300 ruled at 280..300, ten of ten; the +1 bucket misses ten of ten). Corpus rebuilt on 25f9d1860e6adc07, 72 of 244 .docx moved, 71 measured in LO: WORSE 26, BETTER 30, SAME 15. payslip-label-left-amount-right 9.27 -> 31.07, 74_balance_sheet 0.23 -> 18.15, 36_embedded_subset_font 0.01 -> 11.47, 80_gstin 5.41 -> 15.95. The rung is a general -0.5 pt row correction in LO, not only a bucket repair, so the law cannot be changed alone. Reverted: engine back to 52aee07e3fb0f26f, corpus 0 changed, doc back at 6.84, regress PASS, debt 170.",
   "reasons": [
-   "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls."
+   "measured the 15 Nov regression: it is the ROW RUNG. Google, same tool, same doc, today: declared 350 (rung on) lays 17.25 pt/row; declared 360 (rung off) lays 18.00 pt/row = the page's own pitch. LO share5 6.84 -> 4.21 with the rung off. laidTw()'s +1 bucket is falsified by that measurement; 303_discharge_summary (ruled, declared 290) still lays 15.00, so the law is round((d + border)/15)*15, not round(d/15)*15. Not landed: an engine change needs the corpus re-measured in Google and this run could not spend 235 Drive calls.",
+   "attempt 2: laidTw() changed to round(d/15)*15 on the ten-point probe law (Google lays 345/345/345/360/360 unruled at 340/345/350/355/360 and 285/285/285/300/300 ruled at 280..300, ten of ten; the +1 bucket misses ten of ten). Corpus rebuilt on 25f9d1860e6adc07, 72 of 244 .docx moved, 71 measured in LO: WORSE 26, BETTER 30, SAME 15. payslip-label-left-amount-right 9.27 -> 31.07, 74_balance_sheet 0.23 -> 18.15, 36_embedded_subset_font 0.01 -> 11.47, 80_gstin 5.41 -> 15.95. The rung is a general -0.5 pt row correction in LO, not only a bucket repair, so the law cannot be changed alone. Reverted: engine back to 52aee07e3fb0f26f, corpus 0 changed, doc back at 6.84, regress PASS, debt 170."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:33_sans_nondefault_body": {
