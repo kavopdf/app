@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 01:01 → running IST · 18 min**
+**22 Dec 2026 · slot 01:01 → 01:23 IST · 21 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries measB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (83 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -56,6 +56,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > The row was `regression:041122-Account_Opening_Form` and the defect is one construct, found and
@@ -126,18 +128,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | root cause of 18_displacement: 217/244 fail, 47 fail | 01:22 | - | - |
+| `measB-01` | the exact copy-pasteable measure loop: pod-prep, bui | 01:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 18 min |
+| Slot window | 01:01 → 01:23 · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
+| Tool beats | 44 |
 | Longest silence | **4.8 min** — from 01:14:44, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **15 min of 17 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **15 min of 21 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -145,7 +150,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `##################` |
 | record - attempt, handoff, class rows | **3 min** | `####` |
 ## Best results this round
 

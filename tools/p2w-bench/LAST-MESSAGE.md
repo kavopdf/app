@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 01:01 → running IST · 18 min**
+**22 Dec 2026 · slot 01:01 → 01:23 IST · 21 min**
 
 ## Stage, and the numbers that decide it
 
@@ -13,24 +13,31 @@ is the work.
 | LibreOffice (secondary) | **0** of 244 |
 | pending | **179** rows (151 closeable by a patch, 28 with no verdict) |
 
-**Patches in hand: 2 measured, 0 landed.** Both are byte-level fixes proved on a live Google render of
-`table-with-no-header-row`, and together they take that document from **196 out-runs to 4 of a budget
-of 11** (`med_dy` 11.1 -> -1.2):
+**Patches in hand: 2 measured, 0 landed.** Both are byte-level fixes proved on live Google renders,
+and both are held back by the same thing: on the two documents measured they improve the geometry
+sharply and still clear nothing, and on one of them they cost a check.
 
-1. `insideH` -> `w:pBdr/w:bottom` - the 0.75 pt/row table charge is `insideH` alone; relocating the
+| document | HEAD | arm | documents cleared | checks lost |
+|---|---|---|---|---|
+| `table-with-no-header-row` | med_dy 11.1, n_out 196 | med_dy -1.2, **n_out 4** of budget 11 | 0 | 0 |
+| `370_offer_letter` | med_dy 12.3, n_out 25 | med_dy 2.2, **n_out 10** | 0 | **1** (`60_text_column_right_edge`) |
+
+The two fixes, both measured:
+
+1. `insideH` -> `w:pBdr/w:bottom` - the 0.75 pt/row table charge is **`insideH` alone**; relocating the
    row separators to paragraph borders lays the source's 18.40 pt pitch and still draws all 26 rules.
 2. spacer `w:before` 172 -> 55 - Google ignores the 3.75 pt `exact` line on the empty spacer above a
    table and lays its own ~11.3 pt box, which is the +5.91 pt the table top carries.
 
-They are not landed because the document still fails, on a **third** term neither can move: its page
-footer is emitted as the last **body** paragraph (the package has no `word/footer1.xml`), so it lands
-at y=605 where the source draws it at 816 - a 211 pt run, `worst/tol = 94`, which is what fails the
-check once `n_out` is down to 4. 151 of 244 packages carry no footer part at all, and 70 of those have
-text in the source's bottom band, so the next run has a population to measure - not a proved defect.
+Neither is landed because a third term dominates both documents and no table arm can move it: the
+**page footer is emitted as the last body paragraph** (no `word/footer1.xml` in the package), so it
+lands where the flow has reached - y=605 against the source's 816 on the first document (a 211 pt
+run), and split 20.7 / 240.4 pt on the second. 151 of 244 packages carry no footer part at all and 70
+of those have text in the source's bottom band, so the next run has a population to measure.
 
 **Rows closed: 0. Attempts: 2** - class `18_displacement`, attempts 37 and 38, both `reverted`, on
-eleven live Google renders (a HEAD control that reproduced the committed record to the digit, and ten
-byte-edited variants).
+thirteen live Google renders (a HEAD control that reproduced the committed record to the digit, and
+twelve byte-edited variants across three documents).
 
 
 ## Clean count
@@ -54,10 +61,10 @@ byte-edited variants).
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries measB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (83 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -83,6 +90,8 @@ byte-edited variants).
 
 ### The run before this one said
 
+>
+>
 >
 >
 > The row was `regression:041122-Account_Opening_Form` and the defect is one construct, found and
@@ -153,18 +162,21 @@ byte-edited variants).
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | root cause of 18_displacement: 217/244 fail, 47 fail | 01:22 | - | - |
+| `measB-01` | the exact copy-pasteable measure loop: pod-prep, bui | 01:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 18 min |
+| Slot window | 01:01 → 01:23 · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
+| Tool beats | 44 |
 | Longest silence | **4.8 min** — from 01:14:44, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **15 min of 17 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **15 min of 21 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -172,7 +184,7 @@ byte-edited variants).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `##################` |
 | record - attempt, handoff, class rows | **3 min** | `####` |
 ## Best results this round
 
