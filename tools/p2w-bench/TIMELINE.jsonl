@@ -34155,3 +34155,12 @@
 {"t": 1797817452.2236857, "ist": "07:14:12", "ev": "beat", "d": "corpus-slice: 10 of 177 converted"}
 {"t": 1797817462.115328, "ist": "07:14:22", "ev": "beat", "d": "corpus-slice: 20 of 177 converted"}
 {"t": 1797818478.562415, "ist": "07:31:18", "ev": "beat", "d": "attempt 4 on row 1 built and measured on both legs, reverted, writing the finding"}
+{"t": 1797818485.5074368, "ist": "07:31:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797818485.5569334, "ist": "07:31:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797818489.883614, "ist": "07:31:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797818495.2720869, "ist": "07:31:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797818497.4422143, "ist": "07:31:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797818501.755224, "ist": "07:31:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797818501.7839768, "ist": "07:31:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797818506.0709105, "ist": "07:31:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797818510.3104389, "ist": "07:31:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
