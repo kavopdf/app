@@ -384,10 +384,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "15:21",
-   "text": "agent deployed: regression:table-across-page-break-repeated-header / A - bisect 6179d975b on the four scans that refuse the table - two builds, four docu"
-  },
-  {
    "at": "16:24",
    "text": "agent deployed: diagnosis / A - locate and explain the 59_shape_anchor failure on the un-fitted bytes of table-a"
   },
@@ -622,6 +618,10 @@
   {
    "at": "20:02",
    "text": "attempt 35 on 18_displacement -> reverted (0/5 moved)"
+  },
+  {
+   "at": "20:02",
+   "text": "attempt 36 on 18_displacement -> reverted (0/61 moved)"
   }
  ],
  "plan": "",

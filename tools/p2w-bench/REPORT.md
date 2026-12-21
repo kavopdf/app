@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 19:30 → running IST · 29 min**
+**21 Dec 2026 · slot 19:30 → running IST · 33 min**
 
 
 ## Clean count
@@ -28,10 +28,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - gverify engines: 2 engines over the 9 row(s) that are not this tree's document: 52aee07e3fb0f26f=8, bd92cc904b0c3beb=1 vs those rows are a sum across builds; 235 row(s) are the tree's document (235 by the byte proof, the rest on the engine stamp because the document is not built on this pod) |
+| **Self-check** | **2 disagreement(s)** - gverify engines: 2 engines over the 9 row(s) that are not this tree's document: 52aee07e3fb0f26f=8, bd92cc904b0c3beb=1 vs those rows are a sum across builds; 235 row(s) are the tree's document (235 by the byte proof, the rest on the engine stamp because the document is not built on this pod); subagents: 2 deployed vs no FINDINGS filename carries 5K31VNPH1E8YQABY, 4MFD8XG2QS8DCR7K - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (78 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,6 +47,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 19:57 | **reverted** | 8/61 | rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_co |
+| 20:02 | **reverted** | 0/5 | second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48 |
+| 20:02 | **reverted** | 0/61 | third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no sepa |
 
 ## Why nothing moved, in this run's own words
 
@@ -78,178 +80,6 @@
 > FINDINGS/21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS-AND-THE-GATE-PASSED-IT-21DEC-relay.md, and it is
 > the first thing the next run should do.
 
-### The run before this one said
-
-> **Stage B, and both refusal counts are zero: Google 0 of 244 refused, LibreOffice 0 of 244 refused.**
-> So the pending list is the work. This run took row 1 and measured it to a decision.
->
-> **Row 1 `regression:351_omr_answer_sheet`, attempt 5 of 5 - recorded `reverted`.** The cell-growth arm
-> (`PATCHES/19DEC-CELL-GROWTH-OVER-THE-DECLARED-LINE`) was rebuilt on `bd92cc904`, the corpus converted
-> on it, and six documents measured in Google through Drive (`gcheck.py`, release
-> `fix21dec-cellgrowth-armb`, suffix `armb21dec`). It takes the invented 1830 twips of cell line-excess
-> charge out of a table both renderers lay at the declared pitch, and it does what it claims:
-> `351_omr_answer_sheet` worst displacement **85.4 -> 15.1 pt** and LibreOffice **41/42 -> 42/42**.
-> It also makes five documents worse - `314` 69->70, `325` 80->81, `326` 72->73, `333` 112->113,
-> `381` 63->64 runs outside the 4-run budget, and on `326` three runs move 25.62 -> 38.07 pt. Nothing
-> becomes clean in Google. **No document gets worse** is the rule, so the engine is reverted, the corpus
-> reconverted at `bd92cc904`, and the row is closed at 5 of 5 with the measurement in
-> `FINDINGS/21DEC-THE-CELL-GROWTH-ARM-IS-70PT-BETTER-ON-ONE-AND-WORSE-ON-FIVE-21DEC-relay.md`.
->
-> **Why the previous run thought it was free, and what changed.** The last report said of those five
-> documents *"not one check lost or gained"*. That was true and blind: `18_displacement` passes only when
-> **every** run is inside the budget, so a document already failing it keeps its count however much
-> fidelity it loses - and the same blindness hid the arm's 70 pt gain on the other side. `regress.py` now
-> reads the two numbers the records already carry. New clause `displacement_worse()`: a document whose
-> Google `n_out` rose is refused unless its failing-check count fell in the same change. Tested both
-> ways in this run - **REFUSED** on the arm, naming all five with both numbers; **PASS** at HEAD, no
-> false refusal. Landed as `b3dd09c7f`.
->
-> **The LibreOffice half is now honest.** The matrix read *"measured on a252139c6eb989ca, tree now
-> bd92cc904b0c3beb - 229 of 244 pairs not on this engine"* under a table that claims one instrument. Both
-> halves now read 244 of 244 pairs on the tree engine. This run restamped the 229 itself (25 + 80 + 124,
-> 0 failed) and dropped its own commit when it found a concurrent run had already landed the same state -
-> the record is on main either way, and `BLOCKERS.md` carries the coordination rule the next run needs.
->
->
-> Row 1 did not close, and every step of the way is measured rather than argued. `18_displacement` on
-> `351_omr_answer_sheet` is caused by 1830 twips of invented cell growth that the engine charges for a
-> table both renderers lay at the declared pitch. Bounding that charge by the declared box moves the
-> signature block from 100.5 pt high to 1.8 pt from the source in LibreOffice, and in Google takes the
-> worst displacement from 85.4 pt to 15.1 pt - but it flips no check, and it costs five documents one
-> `w:before-any` each. Those five were measured in Google before and after: 44/47, 46/47, 44/47, 45/47,
-> 45/47, identical both sides, not one check lost or gained. So the rise is bookkeeping, exactly as
-> `google_safe.py`'s docstring says - and the arm still does not earn a mark, because nothing becomes
-> clean. A fourth arm, `p2w.pitchinline=1`, was refuted on the bytes: the digits move from 0.5 pt out to
-> 1.7 pt out and the footer does not move at all. The next run has the patch, the five names, both
-> Google measurements, and the one term that is left.
->
->
-> Row 1 did not close because the fix it needs cannot land yet, and that is measured rather than
-> argued. `18_displacement` on `351_omr_answer_sheet` is caused by 1830 twips of invented cell growth
-> that the engine charges for a table both renderers lay at the declared pitch; bounding that charge by
-> the declared box moves the signature block from 100.5 pt high to 1.8 pt from the source in
-> LibreOffice, and Google agrees on the direction. The arm was built, measured on both renderers and
-> refused by the gate: five documents each gain one `w:before-any`. That rise was checked against a
-> stale mark by rebuilding the corpus at HEAD and re-scanning, and it is the change's own, so the
-> no-regression rule is right to refuse it. The next run has the patch, the five document names, and
-> the one measurement that decides whether the rise is bookkeeping or a real loss.
->
->
-> **This pass is the relay, and it found the slot alive.** It took nothing, released nothing and changed
-> nothing, because STEP 0 of its brief says a slot whose heartbeat is inside `CLAIM_STALE_MIN` belongs to
-> the run that holds it. Read from origin, not remembered: `fixer_started` 17:02 IST, `fixer_last_beat`
-> 17:04 IST, and the holder's own commit on `main` at 17:16 IST - ten minutes before this pass looked. The
-> beacon `refs/heads/beacon-fixer` carries the holder's `fixer_doing`: "phantom-claim fix landed
-> (3d7d07f87); row 1 = 351_omr_answer_sheet, diagnosing the new 18_displacement". Twenty-two minutes of
-> beat against a forty-five minute window is a working run, and two owners on one slot is the failure this
-> relay exists to prevent.
->
-> **The stage is B, and both refusal counts are zero.** Google refused 0 of 243 and LibreOffice refused 0
-> of 244, so Stage A is clear - the user's first order, refusals to zero on both renderers, is met on the
-> corpus as measured. Pending is 181, so the work is Stage B and Stage C is not reachable until that list
-> empties. Of the 181: 152 are closeable by a patch, 29 have no verdict, and 0 are blocked on a Google
-> page-count measurement.
->
-> **Clean counts, Google first because Google is primary.** Google 21 of 244 pass every check offered;
-> LibreOffice 70 of 244. The gap is the reason the LO number is never quoted alone.
->
-> **No attempt, so nothing to diagnose in the engine.** A run that records an attempt it did not measure
-> is the waste this pipeline keeps paying for, and a relay that fabricates one to look busy is worse. The
-> next move on row 1 belongs to the run holding the slot, and its brief already names the probe: section
-> 6b of `FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md`,
-> the source anchor measured in both renderers rather than a charge function fitted to one.
->
->
-> Row 1 is still open because the two defects on these pages trade against each other, and one of them
-> is a page-count refusal in disguise.
->
-> The duplicate is fixed and that is a real, if small, move: `Annexure-1` is written once instead of
-> twice, the sliver cell no longer carries six 1 pt paragraphs of the text column, and
-> `25_invisible_text` stops failing on the fillable form. It did not close the class because the
-> column the text was duplicated INTO is still there - 456 twips of band between the form's right
-> border (572.723) and the page frame (595.526) - and `62_table_columns`, `63_table_rows`,
-> `66_table_cell_width` and `60_text_column_right_edge` are all judgements about that grid, not about
-> the duplicate. Removing the column means clamping the table region to the form's own borders, which
-> leaves a one-column grid that `buildTables` drops outright at `:9641 if (keep.size() < 2) continue;`
-> - page 7 would become prose. That is a different change with a 24-document reach, and it was not
-> measured today, so it was not made.
->
-> The size defect is the other half: these pages write `1 Tf` with a `6.5 0 0 6.5 Tm`, so the type is
-> drawn at 6.5 pt and reported as 1 pt, and `10_font_sizes` and `34a_span_size_match` fail on it.
-> Attempt 5 measured the decoupling and it is a genuine improvement in the checks - 041122 goes 29 to
-> 30 of 47 with both of those flipping to passing - and it is still not landable, because the
-> LibreOffice page count goes 9 to 11. The geometry was held: `sizePt` fed the line box, the pitch,
-> the row height, the page budget and the squeeze exactly as before, and only `w:sz` was written from
-> the drawn size. The page count moved anyway. That is the finding worth having: the renderer takes
-> the line box from `w:sz` and not from the `w:line` the writer emits, so where `spacing()` emits no
-> line rule the line height is derived from the font size, and 6.5 pt of type in a 1 pt line is a
-> taller line. Until the paragraph's line rule is pinned to the geometry size wherever `drawn != size`,
-> every attempt on this class will buy two checks with a page-count refusal, and a page-count refusal
-> is forbidden.
->
-> So: one defect closed, one defect measured to its boundary, and the class stays open at 28 of 47 in
-> LibreOffice and 24 of 47 in Google. The next attempt should pin the line rule first and measure
-> `01_page_count` on `041122` before anything else - that check decides whether the attempt may exist.
->
->
->
->
-> The change was right and it could not land, and both halves of that are measured.
->
-> Row 1, `regression:Account_Opening_Form_Fillable_filled`, and its sibling `041122`. The engine
-> takes a run's size from the `Tf` operand, which is the drawn size only when the text matrix does not
-> scale it. A page writing `1 Tf` with a `6.5 0 0 6.5 Tm` draws 6.5 pt and reports 1.0, which is why
-> both forms emitted 1442 runs at 1 pt. The drawn size is the text matrix's own vertical scale, checked
-> against PyMuPDF on four documents: scaleY matched the span size exactly in every case, including the
-> 6.565 that PyMuPDF calls 6.53 and the 16 on `411_nested_xobject_transforms` that `Tf` misses.
->
-> It measured: both forms 99.02 -> 92.33 share@5, the emitted `w:sz` set became the source's own, and
-> `10_font_sizes` and `34a_span_size_match` were fixed. `392`, `360` and `411` measured identical - the
-> gate is the geometry, not a guess about documents, so the change is inert wherever the text matrix
-> does not scale, which is 240 of 244.
->
-> It could not land because it turns both documents into page-count refusals: 9 pages becomes 22-23
-> against the source's 9, and the pair goes 27/47 -> 25/47. A refusal is the state Stage A forbids and
-> this run opened with both counts at zero.
->
-> The second leg is one page, not a model. `Annexure-1` / `FORM NO.60` is written as a three-column
-> table, grid `[363, 10636, 456]` twips at `tblInd 456`, so the outer columns are 18.15 pt and 22.80 pt
-> slivers outside the paper's own borders at x 40.95 and x 572.75 - and the row's heading is written
-> into the right sliver as well as the wide column. Verified in the committed
-> `benchmarks/gv-auto/Account_Opening_Form_Fillable_filled.docx`: row 1 carries the same 271-character
-> heading in cell 1 and cell 2. At 1 pt that duplicate costs two pages; at the drawn 6.5 pt it costs
-> twelve. That is the whole of 9 -> 23.
->
-> So the next move is to kill the duplicate on its own, measure the page count on the pair, and only
-> then re-apply the size. Two commits, not one.
->
-> Two more things this run has to say about itself, because both are its own defects:
->
-> * The attempt was recorded twice, at 14:41 and 14:44. The first `attempt.py` call was OOM-killed by
-> the pod's 1607 MiB limit *after* it had written its row; the retry wrote it again. They are one
-> attempt on one change, not two, and nothing here should be read as two.
-> * `gverify.py --lo` renders the shared `/scratch/work/p2w/out`, which a second run on these same rows
-> had rebuilt on its own engine. My "22 pages" is a reading of a directory I did not write; that
-> run's 23 is the number measured on a corpus it built. The conclusion is the same either way, but
-> the number in this run's attempt row is not mine to stand behind and the finding says so.
->
->
->
->
->
->
-> Accounts share 4% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 20% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 8% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 11% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 14% of their significant words - a different account (the cut is 50%).
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -263,18 +93,21 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `5K31VNPH1E8YQABYT4G67E1NHY` |  | - | - | not recorded |
+| `4MFD8XG2QS8DCR7KZZ3CRG14CG` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:30 → running · 29 min |
+| Slot window | 19:30 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
+| Tool beats | 53 |
 | Longest silence | **9.5 min** — from 19:30:53, after `relay 19:10: slot recovered from a dead 18:18 claim, corpus rebuild + ` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **22 min of 28 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **26 min of 32 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -282,8 +115,9 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `###########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **2 min** | `##` |
 

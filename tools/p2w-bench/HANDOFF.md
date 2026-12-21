@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:36` attempt 30 on 18_displacement -> reverted (0/47 moved)
-- `11:28` attempt 4 on regression:07_stamp_over_table -> reverted
 - `11:30` attempt 5 on regression:07_stamp_over_table -> reverted
 - `12:20` attempt 3 on regression:balance-sheet-two-columns-of-figures -> reverted (0/42 moved)
 - `12:27` agent deployed: corpus-build / A - how to build the converted corpus on a fresh pod: fetch, engine, convert, and th
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:53` agent deployed: Account_Opening_Form_Fillable_filled / sliver - why is the table heading emitted twice, one copy into a 456-twip column at 1 pt
 - `18:36` attempt 5 on regression:351_omr_answer_sheet -> reverted (0/6 moved)
 - `19:57` attempt 34 on 18_displacement -> reverted (8/61 moved)
+- `20:02` attempt 35 on 18_displacement -> reverted (0/5 moved)
+- `20:02` attempt 36 on 18_displacement -> reverted (0/61 moved)
 
 ## Where the rest of the state lives
 
