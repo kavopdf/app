@@ -34869,3 +34869,4 @@
 {"t": 1797848679.739028, "ist": "15:54:39", "ev": "beat", "d": "score-slice: slice 1 starting, 117 to go"}
 {"t": 1797848694.1320343, "ist": "15:54:54", "ev": "beat", "d": "p2w.py: scoring 601_fillable_admission_form (2 in this pass)"}
 {"t": 1797848703.4457927, "ist": "15:55:03", "ev": "beat", "d": "p2w.py: scoring 61_two_col_abstract_spanning (4 in this pass)"}
+{"t": 1797848712.7299201, "ist": "15:55:12", "ev": "beat", "d": "p2w.py: scoring 63_three_column_brochure (6 in this pass)"}
