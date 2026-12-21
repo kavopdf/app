@@ -35019,3 +35019,4 @@
 {"t": 1797852762.1674237, "ist": "17:02:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797852766.5468376, "ist": "17:02:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797852878.2915406, "ist": "17:04:38", "ev": "beat", "d": "phantom-claim fix landed (3d7d07f87); row 1 = 351_omr_answer_sheet, diagnosing the new 18_displacement"}
+{"t": 1797854561.5039961, "ist": "17:32:41", "ev": "beat", "d": "row 1: 351_omr_answer_sheet - cell line-excess charge bounded by the declared box, rebuilding the corpus to measure it"}
