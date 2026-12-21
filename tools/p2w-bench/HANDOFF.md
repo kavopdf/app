@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| geneA-01 | general-purpose | A | 18_displacement: partition the 217 into clusters by the spacing constr | 12:58 | 12:26 | landed | FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md |
-| regrA-05 | regression:table-across-page-break-repeated-header | A | bisect 6179d975b on the four scans that refuse the table - two builds, | 15:21 | 15:05 | running |  |
 | diagA-01 | diagnosis | A | locate and explain the 59_shape_anchor failure on the un-fitted bytes  | 16:24 | 16:10 | running |  |
 | riskB-01 | risk-bound | B | render 18 documents in LibreOffice before and after the cellbox repair | 16:36 | 16:44 | running |  |
 | regrExplore-01 | regression:table-across-page-break-repeated-header | Explore | is 18_displacement mispairing repeated text across pages, or is the dr | 18:34 | 18:30 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | OCR -01 | OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 |  |  | 09:43 |  | running |  |
 | corpA-01 | corpus-build | A | how to build the converted corpus on a fresh pod: fetch, engine, conve | 12:27 | 11:55 | landed | FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md |
 | 60_cB-01 | 60_colright | B | measure why the Google render's left text column is 13.8 pt narrower t | 12:31 | 12:20 | landed | FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md |
+| 18_dExplore-01 | 18_displacement | Explore | where the residual displacement sits on three of the 47 after the rowg | 13:40 | 13:20 | running |  |
+| 18_dExplore-02 | 18_displacement | Explore | rank all 47 by how far each is from passing 18_displacement, and name  | 13:40 | 13:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:26` attempt 2 on regression:14_stamp_chars_positioned_td -> reverted
-- `04:35` agent deployed: regression:14_stamp_chars_positioned_td / A - measure whether a floating table (w:tblpPr) keeps its text and its position in G
 - `04:35` agent deployed: regression:14_stamp_chars_positioned_td / B - independently recompute the per-band pixel breakdown of the row-1 document and t
 - `04:35` agent landed: regression:14_stamp_chars_positioned_td / A -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
 - `04:35` agent landed: regression:14_stamp_chars_positioned_td / B -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:32` attempt 4 on regression:balance-sheet-two-columns-of-figures -> lead
 - `12:51` attempt 5 on regression:balance-sheet-two-columns-of-figures -> reverted
 - `13:24` attempt 31 on 18_displacement -> lead (0/47 moved)
+- `13:40` agent deployed: 18_displacement / Explore - where the residual displacement sits on three of the 47 after the rowgap arm, an
+- `13:40` agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c
 
 ## Where the rest of the state lives
 

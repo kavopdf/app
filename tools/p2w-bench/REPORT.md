@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 13:05 → running IST · 22 min**
+**21 Dec 2026 · slot 13:05 → running IST · 35 min**
 
 
 ## Clean count
@@ -50,6 +50,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -63,18 +66,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dExplore-01` | where the residual displacement sits on three of the | 13:40 | - | - |
+| `18_dExplore-02` | rank all 47 by how far each is from passing 18_displ | 13:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:05 → running · 22 min |
+| Slot window | 13:05 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **8.5 min** — from 13:12:36, after `stage B: verifying the 3 vertical-slack commits before touching them` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **17 min of 21 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **13.2 min** — from 13:26:46, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **30 min of 34 = 89%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -82,7 +88,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | fix - diagnose and change the engine | **3 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **14 min** | `###############` |
 | other - not attributed to a tool | **1 min** | `##` |

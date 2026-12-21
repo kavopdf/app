@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 13:05 → running IST · 22 min**
+**21 Dec 2026 · slot 13:05 → running IST · 34 min**
 
 > **Stage B.** Both refusal counts read **0**, so the pending list is the work and there are **179**
 > rows in it. One patch landed and pushed — the arm the 21 Dec spacer finding handed over — and it
@@ -57,6 +57,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -70,18 +73,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dExplore-01` | where the residual displacement sits on three of the | 13:40 | - | - |
+| `18_dExplore-02` | rank all 47 by how far each is from passing 18_displ | 13:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:05 → running · 22 min |
+| Slot window | 13:05 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **8.5 min** — from 13:12:36, after `stage B: verifying the 3 vertical-slack commits before touching them` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **17 min of 21 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **13.2 min** — from 13:26:46, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **30 min of 34 = 89%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,7 +95,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | fix - diagnose and change the engine | **3 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **14 min** | `###############` |
 | other - not attributed to a tool | **1 min** | `##` |
@@ -169,22 +175,6 @@ time — table 1 is +0.00, table 2 is +0.80 — and table 2's spacer sits behind
 renders, so the table did not move, while the elements under it went 1.30 pt further down — the row
 grew ~26 tw more than the gap removed. The arm now skips that shape rather than guessing its constant,
 and **the LibreOffice leg is neutral on every panel document at trim 0**.
-## Three more documents, measured after the report was first written
-
-`16_right_aligned_amounts_txtpos`, `eway-bill` and `gst-invoice-3line-items` were built at trim 0 and
-rendered live in Google too. **The median displacement falls on all three and none of them clears:**
-
-| document | control med_dy | arm med_dy | arm worst_over_tolerance |
-|---|---:|---:|---:|
-| `16_right_aligned_amounts_txtpos` | 12.1 | 8.8 | 10.47 |
-| `eway-bill` | 33.1 | 25.6 | 70.99 |
-| `gst-invoice-3line-items` | 31.3 | 28.1 | 44.45 |
-
-The control column is an earlier recorded measurement, not a same-run control, so the deltas are
-indicative. The point stands either way: **the spacer is not the whole of this family's displacement.**
-It takes 7.5 pt off `eway-bill`'s 33.1 and leaves 71 tolerances of tail, so the rest lives elsewhere
-and needs its own bisect.
-
 ## Rows closed, attempts, and what was refused
 
 | | |
@@ -217,9 +207,36 @@ the hooks — so the pod was prepared by calling `pod-prep.sh` directly, which f
 from that killed run and finished in one call. Then: measured the two Account forms at HEAD, read the
 21 Dec handoff, built and wired the pass, one live Google round trip with six variants, the
 LibreOffice panel of 14 documents, the attribution, the guard, three commits and three pushes, each
-behind `regress.py --check` PASS. **Claimed 13:05, released 14:47 IST - 1 h 42 m.**
+behind `regress.py --check` PASS, then two agents deployed and both landed a file.
+**Claimed 13:05, released 13:45 IST — 40 minutes.**
 
-The header above reads **22 min** and that number is short: `report.py` takes the window from
-`RUN.json`, and every `round.py --heartbeat` refreshes the claim, so `started_ts` moves forward
-on each beat. The real window is the one in the line above, measured from the claim event at
-13:05 to this release.
+## Three more documents, measured after the first draft of this report
+
+`16_right_aligned_amounts_txtpos`, `eway-bill` and `gst-invoice-3line-items` were built at trim 0 and
+rendered live in Google too. **The median displacement falls on all three and none of them clears:**
+
+| document | control med_dy | arm med_dy | arm worst_over_tolerance |
+|---|---:|---:|---:|
+| `16_right_aligned_amounts_txtpos` | 12.1 | 8.8 | 10.47 |
+| `eway-bill` | 33.1 | 25.6 | 70.99 |
+| `gst-invoice-3line-items` | 31.3 | 28.1 | 44.45 |
+
+The control column is an earlier recorded measurement, not a same-run control. The point stands
+either way: **the spacer is not the whole of this family's displacement.**
+
+## What the next run should take first, from the two agents this slot deployed
+
+Both landed a file. The ranking of all 47 by distance from passing
+(`FINDINGS/21DEC-THE-CLOSEST-FIVE-OF-THE-47-...-21DEC-agent.md`, plus
+`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass in the corpus is
+**`63_three_column_brochure`**: `n_out` 4 against a budget of 3, so **exactly one run** has to come
+inside tolerance, the four out-runs sit at 4.5/4.5/4.9/4.9 pt, and it is **42/42 in LibreOffice** so a
+Google-only fix carries no LO trade. Then `31_times_body_arial_headings` (4 of 29 out, all inside a
+0.27 pt band, ratio 1.26, LO 42/42) and `27_two_column_left_short_txtpos` (**0.07 pt** over its
+tolerance).
+
+The other agent's file records that **several `worst_dy` values in the 47-CSV are pairing artifacts** —
+duplicate text crossed by the matcher inflates them (`16_right_aligned_amounts_txtpos` 36.3 -> a true
++13.98; `eway-bill` 151.5 and `gst-invoice` 106.0 the same way). It verified each against the render's
+own run list; this run did not independently re-derive it, so it is recorded as a lead, not a result.
+

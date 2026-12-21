@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "geneA-01",
-   "class": "general-purpose",
-   "angle": "A",
-   "question": "18_displacement: partition the 217 into clusters by the spacing construct each out-run's paragraph carries, and name the narrowest change for the largest",
-   "expected": "12:26",
-   "deployed": "12:58",
-   "status": "landed",
-   "finding": "FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md",
-   "deployed_at": "2026-12-20T12:58",
-   "landed_at": "2026-12-20T12:58"
-  },
-  {
-   "id": "regrA-05",
-   "class": "regression:table-across-page-break-repeated-header",
-   "angle": "A",
-   "question": "bisect 6179d975b on the four scans that refuse the table - two builds, four documents, verdict: the commit is responsible",
-   "expected": "15:05",
-   "deployed": "15:21",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-20T15:21"
-  },
-  {
    "id": "diagA-01",
    "class": "diagnosis",
    "angle": "A",
@@ -268,6 +245,28 @@
    "finding": "FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
    "deployed_at": "2026-12-21T12:31",
    "landed_at": "2026-12-21T12:32"
+  },
+  {
+   "id": "18_dExplore-01",
+   "class": "18_displacement",
+   "angle": "Explore",
+   "question": "where the residual displacement sits on three of the 47 after the rowgap arm, and which worst runs are pairing artifacts",
+   "expected": "13:20",
+   "deployed": "13:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-21T13:40"
+  },
+  {
+   "id": "18_dExplore-02",
+   "class": "18_displacement",
+   "angle": "Explore",
+   "question": "rank all 47 by how far each is from passing 18_displacement, and name the five closest",
+   "expected": "13:25",
+   "deployed": "13:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-21T13:40"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -384,14 +383,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 179 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
  "next_class": "payslip-label-left-amount-right",
  "notes": [
-  {
-   "at": "10:04",
-   "text": "attempt 24 on 18_displacement -> kept (1/56 moved)"
-  },
-  {
-   "at": "10:31",
-   "text": "agent deployed: Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit /  - "
-  },
   {
    "at": "10:31",
    "text": "agent deployed: general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md /  - "
@@ -623,6 +614,14 @@
   {
    "at": "13:24",
    "text": "attempt 31 on 18_displacement -> lead (0/47 moved)"
+  },
+  {
+   "at": "13:40",
+   "text": "agent deployed: 18_displacement / Explore - where the residual displacement sits on three of the 47 after the rowgap arm, an"
+  },
+  {
+   "at": "13:40",
+   "text": "agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c"
   }
  ],
  "plan": "",
