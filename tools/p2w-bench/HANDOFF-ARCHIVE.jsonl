@@ -1792,3 +1792,4 @@
 {"_list": "notes", "_entry": {"at": "04:35", "text": "attempt 3 on regression:mutual-fund-statement -> lead"}}
 {"_list": "agents", "_entry": {"id": "Rese-01", "class": "Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit", "angle": "", "question": "", "expected": "", "deployed": "10:31", "status": "running", "finding": "", "deployed_at": "2026-12-20T10:31"}}
 {"_list": "notes", "_entry": {"at": "04:39", "text": "attempt 5 on regression:mutual-fund-statement -> reverted"}}
+{"_list": "notes", "_entry": {"at": "05:28", "text": "attempt 2 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"}}

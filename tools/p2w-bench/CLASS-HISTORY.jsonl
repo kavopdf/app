@@ -831,3 +831,4 @@
 {"at": "2026-12-21 07:31", "attempt": 5, "class": "regression:14_stamp_chars_positioned_td", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-21 07:39", "attempt": 29, "class": "18_displacement", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-21 10:36", "attempt": 30, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-21 11:28", "attempt": 4, "class": "regression:07_stamp_over_table", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

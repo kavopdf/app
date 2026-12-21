@@ -385,10 +385,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "05:28",
-   "text": "attempt 2 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
-  },
-  {
    "at": "05:29",
    "text": "attempt 3 on regression:payslip-label-left-amount-right -> reverted (0/38 moved)"
   },
@@ -623,6 +619,10 @@
   {
    "at": "10:36",
    "text": "attempt 30 on 18_displacement -> reverted (0/47 moved)"
+  },
+  {
+   "at": "11:28",
+   "text": "attempt 4 on regression:07_stamp_over_table -> reverted"
   }
  ],
  "plan": "",

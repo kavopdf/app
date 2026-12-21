@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:44` agent deployed: regression / B - history of the top five regression rows: what each attempt proved and what remai
 - `22:44` agent deployed: writer / B - which sites a face-dependent line box would touch - found -Dp2w.autoEm, which ma
 - `00:28` attempt 3 on regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved)
 - `00:51` agent deployed: regression:80_gstin_pan_cin_ifsc_table / A - independently re-measure the fill dose curve on a fresh clone and build
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:43` agent deployed: 075pt ramp survey (Explore): 9 of 244 documents show a constant 0.75 pt row step, 31 show sub-point row drift, so a grid-snapped trHeight can help at most those 9 /  - 
 - `09:43` agent deployed: OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 /  - 
 - `10:36` attempt 30 on 18_displacement -> reverted (0/47 moved)
+- `11:28` attempt 4 on regression:07_stamp_over_table -> reverted
 
 ## Where the rest of the state lives
 
