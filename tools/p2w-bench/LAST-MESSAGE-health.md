@@ -1,37 +1,44 @@
-## Watchdog — is the pipeline moving?
+# P2W Watchdog - Run Report
 
-21 Dec 2026. Yes. Nothing is stopped, the fixer is alive, and no counter moved from yesterday's row.
+**21 Dec 2026 · 18:07 IST**
+
+> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+
+## Stages
 
 | stage | state | progress | age |
-|---|---|---|---|
-| measure-google | unreadable | 28 of 244 | 1.5 h |
-| matrix | done | 244 of 244 | 1.5 h |
-| classify | waiting | — | 7.2 h |
-| fix | moving | 9 attempts in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 5.5 h |
+|:--|:--|--:|--:|
+| measure-google | unreadable | 3 of 244 | 0.4 h |
+| matrix | done | 244 of 244 (5 on the engine in the tree) | 0.4 h |
+| classify | waiting |  | 1.2 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 233 clean, 11 failing | 0.4 h |
 
-matrix carries 234 of its 244 results on the engine in the tree. measure-google is unreadable because most of its verdicts carry a document hash whose .docx is not on this pod — the tool says that is a corpus not built here, not a stage that stopped. classify is waiting its turn: the phase is fix.
+## Trend
 
-## Trend — the row did not move
+| | 2026-12-20 | 2026-12-21 | |
+|:--|--:|--:|:--|
+| Google clean | 21 | **21** | no change |
+| Google measured | 244 | **244** | no change |
+| .docx open | 161 | **161** | no change |
+| .txt failing | 11 | **11** | no change |
 
-Today against yesterday: docx open 161 -> 161, txt failing 11 -> 11, google clean 21 -> 21, google measured 244 -> 244. The fixer made 9 attempts in the last 3 h and no document became newly clean. docx open has held at 161 for three rows; txt failing has held at 11 since 06 Dec. Phase fix, round 1 of 3, and classes are still open.
+## What this pass did
 
-## What I could not do
+Nothing is stopped: health.py --stalled exits zero and prints "nothing is stopped". No stage was stopped, so no stage needed acting on.
 
-This run has no cron tool. It cannot list a cron, read a run, pause, resume, delete or recreate one, so no paused or zombie cron can be moved by automation here. The exact calls, with the tool's argument names, are written into BLOCKERS.md and a run that has the tool must make them. The two fixer crons are a pair by design and share one slot, so a wedged run on one is taken by the other twenty minutes later — that mechanism still works. What does not work is a cron paused by anything else: nothing in this pipeline can un-pause it.
+The measure-google row reading unreadable is the pod fact the banner names, not a stopped stage. gverify.py --report says the same thing to the document - not built here over the whole corpus - and counts the rows current on the engine stamp.
 
-## What I did not do, and why
+The trend row did not move and progress.py appended nothing, because today's row already existed. Every figure in it is identical to the day before, with the fixer at 4 attempt(s) in 3 h. The one figure that moved this week is Google clean, and it moved on the previous row, not this one.
 
-No reopen. The phase is fix, not done; reopen is for a finished phase whose documents still fail, and running it now would reset a live round.
+round.py --phase reads phase fix, with open classes still open. round.py --reopen was called and refused, correctly: the phase is fix, not done, so there is nothing to reopen.
 
-No release of the fixer slot. Its beacon is past round.py's 15-minute no-beat grace, which is exactly what a forced release exists for — but the owner committed engine and report work after its claim and inside the last quarter hour. It is mid-measurement, not dead. Forcing the slot would put a second run into the same shared build directory while the first is still measuring, which is the trap this pipeline already recorded once today.
+No slot action was taken. The fixer claim is beating inside round.py's stale window, so releasing it with force would have broken the rule that a slot still beating is never released, and the claim's own doing line is live engine work on row 1. Nothing was force-released, and nothing was reopened.
 
-## The stall, decided
+## The cron I cannot reach
 
-The 11 .txt failures are not an orphaned stage: ten of the eleven are rows the fixer already has in front of it. One, eq-inline-01, sits in no pending row, so its single word-accuracy failure has no owner in this phase.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls this pass would have made - a list, runs on the fixer id read from HEALTH-BRIEF's table and never from memory, pause then resume for a stale next fire, delete and create for a zombie - were not made. This report claims nothing about cron state. No cron was recreated and no id changed.
 
-Both headline counters are blocked by the same two documents, and their root cause is measured and named in BLOCKERS.md: a heading held twice, in cell 1 and cell 2 of a three-column grid whose outer columns are slivers.
+## The flat row, and the decision on it
 
-So the class is winnable and is not parked — the duplicate kill is a page-count win on its own, independent of the size leg. What is wrong is the order. The size leg and the duplicate fix keep being applied and reverted together, and each revert returns both documents to where they started. The replacement is the duplicate-cell kill alone, measured with gverify.py --lo on both forms before anything else changes, after a convert of those two documents so the measurement is not another run's bytes. What would overturn it: a measurement showing that kill alone changes no page count on either form.
-
-Decision, evidence and the instrument note are in BLOCKERS.md.
+The .txt row has read the same failing count on every row since the middle of the month while the fixer made 4 attempt(s) in 3 h. It is not parked. classpick.py refuses a new class until the pending list is empty, and the pending list is not empty, so the .txt leg has been starved by queue order rather than proven unwinnable - five of the eleven are Indic-script documents and two are the same account form, one coherent class with no attempts behind it. Parking needs the numbers that say why, and this pass has a shape, not a measurement. The composition, the mechanism and what would overturn it are written into BLOCKERS.md.
