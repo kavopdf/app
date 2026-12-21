@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "p2w.py: scoring eq-integral-04 (12 in this pass)",
-  "fixer_doing_since": 1797848923.673708,
+  "fixer_doing": "p2w.py: scoring eq-mixed-06 (2 in this pass)",
+  "fixer_doing_since": 1797848945.22258,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797848923.6737084,
+  "fixer_last_beat": 1797848945.2225804,
   "fixer_started": 1797847478.441492,
   "history": [
     {
