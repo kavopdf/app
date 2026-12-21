@@ -1,7 +1,7 @@
 {
  "agents": [],
  "attempts": 2,
- "class": "",
+ "class": "regression:balance-sheet-two-columns-of-figures",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

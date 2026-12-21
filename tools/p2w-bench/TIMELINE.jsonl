@@ -34485,3 +34485,7 @@
 {"t": 1797835837.538066, "ist": "12:20:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797835841.8758428, "ist": "12:20:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797835846.2106104, "ist": "12:20:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835851.8838768, "ist": "12:20:51", "ev": "attempt", "d": "regression:balance-sheet-two-columns-of-figures -> reverted"}
+{"t": 1797835851.9133184, "ist": "12:20:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797835851.933759, "ist": "12:20:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797835856.2241104, "ist": "12:20:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}

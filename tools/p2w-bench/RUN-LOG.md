@@ -1,5 +1,3 @@
-| 18 Dec 09:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 18 Dec 09:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 09:54 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 10:01 | fixer | slot claimed - fixer running |
 | 18 Dec 11:44 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 21 Dec 11:30 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
 | 21 Dec 11:53 | fixer | slot claimed - fixer running |
 | 21 Dec 11:53 | fixer | slot claimed - fixer running |
+| 21 Dec 12:20 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> reverted (0/42 moved) |

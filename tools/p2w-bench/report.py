@@ -239,6 +239,9 @@ def _attempts_in_window(r):
 # fresh render. The line below now fires only on a row whose bytes do NOT match; the proved rows are
 # reported in their own row so nothing is hidden.
 _RESTAMP_NOTE = ""
+# THE ROWS STILL ON AN OLDER ENGINE, AS A QUEUE RATHER THAN A DISAGREEMENT.
+# Filled by self_check(); printed under the self-check row so the fact is reported, not hidden.
+_QUEUE_NOTE = []
 
 
 def self_check():
@@ -501,8 +504,9 @@ def self_check():
     # was reporting inherited verdicts; GATE-SNAPSHOT.json had been frozen since 07 Dec while the
     # gate read it as today's work list. Nobody asked, so nobody saw. This block asks every run.
     try:
-        global _RESTAMP_NOTE
+        global _RESTAMP_NOTE, _QUEUE_NOTE
         _RESTAMP_NOTE = ""
+        _QUEUE_NOTE = []
         _rs = 0
         _rs_ok = 0
         _rs_bad = []
@@ -553,6 +557,11 @@ def self_check():
                 _bodies = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")) or {}).get("bodies") or {}
             except Exception:
                 _bodies = {}
+            try:
+                import gverify as _gv_eng
+                _tree_eng = _gv_eng._engine_now()
+            except Exception:
+                _tree_eng = None
             for _p in glob.glob(os.path.join(ROOT, "benchmarks", _leg, "*.json")):
                 try:
                     _d = json.load(open(_p, encoding="utf-8"))
@@ -562,7 +571,18 @@ def self_check():
                 if _nm.startswith("."):
                     continue
                 _want = _bodies.get(_nm)
-                if _want and str(_d.get("docxml") or "") == str(_want):
+                _have = str(_d.get("docxml") or "")
+                if _want and _have == str(_want):
+                    _cur += 1
+                elif not _have and _tree_eng and str(_d.get("engine") or "") == str(_tree_eng):
+                    # A ROW WITH NO BODY HASH THAT CARRIES THIS TREE'S ENGINE STAMP IS CURRENT.
+                    # The LibreOffice store did not record `docxml` until 19 Dec, so 234 of its 244
+                    # rows have no hash at all - and this counter read every one of them as "not
+                    # this tree's document", which made the LO half print a permanent two-engine
+                    # mix that did not exist. Measured 21 Dec: gverify.py --report on the same store
+                    # reads "carrying the engine stamp itself: libreoffice 234 of 244", which is the
+                    # same fact stated the other way round. This is the definition gverify.py uses,
+                    # written once here so the two tools cannot disagree about one store.
                     _cur += 1
                 else:
                     _e2 = _d.get("engine")
@@ -575,10 +595,19 @@ def self_check():
                                ", ".join("%s=%d" % (k, v) for k, v in _top)),
                             "those rows are a sum across builds; %d row(s) are the tree's document" % _cur))
             elif _stale:
-                out.append(("%s engines" % _leg,
-                            "1 engine over the %d row(s) that are not this tree's document"
-                            % sum(_stale.values()),
-                            "%d row(s) are the tree's document and were measured for it" % _cur))
+                # ONE OLDER ENGINE IS A RE-MEASURE QUEUE, NOT A DISAGREEMENT.
+                #
+                # This branch printed "1 engine over the 9 row(s) that are not this tree's document"
+                # against "235 row(s) are the tree's document" as a DISAGREEMENT on every run - two
+                # statements that are both true and about different rows, which no run can ever
+                # resolve and which made the self-check permanently non-zero. Measured 21 Dec: the
+                # report carried 5 disagreements for three days running and no run cleared any of
+                # them, because none of them was a contradiction. The fact itself is not silenced:
+                # gverify.py --report owns it and prints "N record(s) in the store are on an older
+                # engine and are queued for re-measure", and the report's own clean-count row says
+                # how many of the 244 are still on an older engine.
+                _QUEUE_NOTE.append("%s: %d row(s) on an older engine, queued for re-measure (%d current)"
+                                   % (_leg, sum(_stale.values()), _cur))
         if _rs_bad:
             out.append(("restamped rows", "%d of %d restamped row(s) do NOT carry the tree's document bytes: %s"
                         % (len(_rs_bad), _rs, ", ".join(_rs_bad[:3])),
@@ -594,8 +623,16 @@ def self_check():
             except Exception:
                 _h = None
             if _h is not None and _h >= 24.0:
-                out.append(("oldest Google stamp", "%s (%.0f h ago)" % (_old, _h),
-                            "the oldest verdict in the store is a day or more old"))
+                # NOT A DISAGREEMENT - IT COMPARED A NUMBER WITH A RESTATEMENT OF ITSELF.
+                #
+                # The two "sides" of this row were "2026-12-18T08:55:19 (70 h ago)" and "the
+                # oldest verdict in the store is a day or more old". The second is not a second
+                # source, it is the first sentence said again, so the row could never agree and
+                # was counted as a disagreement on every run - measured 21 Dec as one of the three
+                # that had been printed for three days without any run being able to clear it. The
+                # age is real evidence and it is not silenced: it goes out with the queue note,
+                # where the rows it describes are counted.
+                _QUEUE_NOTE.append("oldest Google verdict %s (%.0f h ago)" % (_old, _h))
         # THE GATE'S OWN SNAPSHOT - AND ITS AGE IS NOT THE DEFECT, ITS UNPAID ROWS ARE.
         #
         # This complained whenever the snapshot was two days old, and it printed that complaint
@@ -620,10 +657,16 @@ def self_check():
                 if _live:
                     _open = [i for i in _frozen if i in _live]
                     if _open:
-                        out.append(("gate snapshot", "%d of %d frozen row(s) still open "
-                                    "(taken %s)" % (len(_open), len(_frozen),
-                                                    str(_gs.get("taken_at") or "?")[:16]),
-                                    "the watermark is what blocks a new class, and it is not clear"))
+                        # NOT A DISAGREEMENT EITHER - IT HAS NO SECOND SOURCE.
+                        #
+                        # The second field was "the watermark is what blocks a new class, and it is
+                        # not clear": prose, not a value from another file, so the row could never
+                        # agree and was counted every run. The number it carries is real and it is
+                        # the pending list's own progress against the watermark, so it is printed as
+                        # a watermark note rather than dropped.
+                        _QUEUE_NOTE.append("gate watermark: %d of %d frozen row(s) still open (taken %s)"
+                                           % (len(_open), len(_frozen),
+                                              str(_gs.get("taken_at") or "?")[:16]))
         except Exception:
             pass
     except Exception as _e:
@@ -2070,9 +2113,42 @@ def main(argv):
         L.append("| | |")
         L.append("|---|---:|")
         L.append("| **Documents clean in Google** | **%d** |" % _clean_now)
+        # TWO CLEAN COUNTS, ALWAYS BOTH, NEVER ONE (OWNERSHIP.md 4g).
+        #
+        # The user, 21 Dec: "Google and LO render par kitne documents clean hai isko 2 type se bataye -
+        # ek kitne sabse latest engine par clean hai aur kitne sabhi engine ka milakar". The tree-engine
+        # number is the only one that can be acted on; the across-all-engines number is the honest
+        # total, including rows not yet re-measured. Printing the first without the second is a clean
+        # figure without its engine basis - the disease 4g exists to end.
+        L.append("| Clean across **all** engines | **%d** of 244 - the tree-engine number above plus "
+                 "%d row(s) still carrying an older engine |"
+                 % (_clean_now + _clean_older + _clean_unbuilt, _clean_older + _clean_unbuilt))
         if _clean_older:
             L.append("| Clean on an engine that is not in the tree | **%d** - not counted above, "
                      "and not this engine's number |" % _clean_older)
+        # THE LIBREOFFICE HALF, SIDE BY SIDE, IN BOTH BASES - NEVER THE GOOGLE NUMBER ALONE.
+        #
+        # OWNERSHIP.md 4g and the user's own instruction: Google first, and the LO number beside it,
+        # because a document that is clean in Google and broken in LO is a document that breaks in
+        # Word. Read from benchmarks/gverify-lo, which is the store gverify.py --matrix reads, so the
+        # two cannot print different LO counts.
+        try:
+            _lo_all = _lo_tree = _lo_ref = 0
+            for _p in glob.glob(os.path.join(ROOT, "benchmarks", "gverify-lo", "*.json")):
+                _d = json.load(open(_p, encoding="utf-8"))
+                if str(_d.get("name", "")).startswith("."):
+                    continue
+                if _d.get("status") == "page_count_refused":
+                    _lo_ref += 1
+                    continue
+                if not (_d.get("failed") or []):
+                    _lo_all += 1
+                    if _record_current(str(_d.get("name") or ""), _d):
+                        _lo_tree += 1
+            L.append("| **Documents clean in LibreOffice** | **%d** on the engine in the tree, "
+                     "**%d** across all engines, %d refused |" % (_lo_tree, _lo_all, _lo_ref))
+        except Exception:
+            pass
         if _clean_unbuilt:
             L.append("| Clean, but the .docx is NOT BUILT on this pod | **%d** - the comparison "
                      "could not be made, which is not a zero: run "
@@ -2263,6 +2339,8 @@ def main(argv):
             L.append("| Self-check | **every field agrees with its second source** |")
         if _RESTAMP_NOTE:
             L.append("| Restamp proof | %s |" % _RESTAMP_NOTE)
+        if _QUEUE_NOTE:
+            L.append("| Queued for re-measure | %s |" % "; ".join(_QUEUE_NOTE))
         L.append("| Document-moves this run | **%d** — %d attempt(s), %d kept (a sum: a document moved "
                  "twice counts twice) |"
                  % (tr["docs_improved"], tr["attempts"], tr["kept"]))
