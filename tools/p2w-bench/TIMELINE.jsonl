@@ -34932,3 +34932,4 @@
 {"t": 1797849361.5062375, "ist": "16:06:01", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (4 in this pass)"}
 {"t": 1797849372.823458, "ist": "16:06:12", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (6 in this pass)"}
 {"t": 1797849385.196244, "ist": "16:06:25", "ev": "beat", "d": "p2w.py: scoring table-across-page-break-repe (8 in this pass)"}
+{"t": 1797849398.0127888, "ist": "16:06:38", "ev": "beat", "d": "p2w.py: scoring gst-invoice-multipage-item-t (10 in this pass)"}
