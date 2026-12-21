@@ -99,59 +99,72 @@ Same source, same engine, same instrument, one live Google round trip per arm:
 The rendered pitch went 32.01 → 20.01 pt against a 20.00 pt source. This is the first arm this
 class has had that clears a document in Google without moving a table.
 
-## 5. The LibreOffice leg — measured corpus-wide, and it does NOT hold
+## 5. The LibreOffice leg — measured on the WHOLE corpus, and it does NOT hold
 
-The panel lesson from `rowgap.py` is repeated here, so the whole corpus was measured: the pass applied
-to a copy of each **already-built** `.docx` (pure XML, no reconversion) and scored with the
-pipeline's own LO instrument (`benchmarks/p2w.py measure_doc`) against the baseline `share5` in
-`RANKING.csv`. **114 documents measured, 135 are changed by the pass:**
+The panel lesson from `rowgap.py` is repeated here, so every one of the 244 documents was measured,
+not a sample: the pass applied to a copy of each **already-built** `.docx` (pure XML, no
+reconversion) and scored with the pipeline's own LO instrument (`benchmarks/p2w.py measure_doc`)
+against the baseline `share5` in `RANKING.csv`. Both forms of the arm, on the same 244 copies:
 
-    BETTER      11
-    WORSE       32
-    IDENTICAL   19
+| arm | documents changed | measured | BETTER | WORSE | IDENTICAL |
+|---|---:|---:|---:|---:|---:|
+| tier 1 + tier 2 (as built) | 135 | 134 | 25 | **78** | 31 |
+| **tier 1 only** (no margin change) | 135 | 134 | 21 | **76** | 37 |
 
-The worst, none of them marginal:
+One document could not be measured in each pass; every other changed document has a number. The
+worst, none of them marginal, and the two arms make **different** documents worst:
 
-| document | share5 off -> on | with tier 1 only |
+| document | share5 off -> on (tier 1 + 2) | share5 off -> on (tier 1 only) |
 |---|---:|---:|
-| `371_experience_certificate` | 0.00 -> **79.90** | **0.00** |
-| `05_round_company_seal_curved_text` | 0.78 -> **54.76** | — |
-| `318_court_summons_form` | 0.00 -> **42.64** | **0.00** |
-| `305_vaccination_certificate` | 0.75 -> **41.53** | **0.75** |
-| `352_certificate_ornate_border` | 6.32 -> **40.18** | **6.32** |
-| `13_stamp_non_english` | 0.01 -> **17.71** | **0.01** |
-| `410_form_xobject_reused` | 0.00 -> **3.49** | **85.50** |
-| `411_nested_xobject_transforms` | 0.00 -> **8.58** | **98.33** |
+| `371_experience_certificate` | 0.00 -> **79.90** | 0.00 |
+| `script-mixed-indian-07` | 13.37 -> **88.87** | 13.37 -> **90.62** |
+| `05_round_company_seal_curved_text` | 0.78 -> **54.76** | 0.78 |
+| `318_court_summons_form` | 0.00 -> **42.64** | 0.00 |
+| `305_vaccination_certificate` | 0.75 -> **41.53** | 0.75 |
+| `352_certificate_ornate_border` | 6.32 -> **40.18** | 6.32 |
+| `script-devanagari-heavy-08` | — | 1.69 -> **93.04** |
+| `script-telugu-03` | — | 3.67 -> **80.54** |
+| `411_nested_xobject_transforms` | 0.00 -> **8.58** | 0.00 -> **98.33** |
+| `413_tagged_pdf_actualtext` | — | 0.38 -> **98.63** |
+| `414_transparency_softmask` | — | 0.00 -> **98.01** |
+| `410_form_xobject_reused` | 0.00 -> **3.49** | 0.00 -> **85.50** |
 
-Two attributions, both measured on the same copies:
+Three things are measured here and none of them is an inference:
 
 1. **Tier 2 is the whole of the certificate and form damage.** Re-run with `pages=None` (tier 1
-   only) those five documents return to their baseline share5 to two decimals — `371` 79.90 -> 0.00,
-   `318` 42.64 -> 0.00, `305` 41.53 -> 0.75, `352` 40.18 -> 6.32, `13_stamp` 17.71 -> 0.01. The
-   model that made tier 2 look free — "the baseline sits at the box's bottom edge, so raising the box
-   and lowering the margin cancels" — is **wrong for a large font size**: on a certificate the title
-   line is 30–50 pt, `F` is 700–1150 twips, and the surplus taken off the section's top margin moves
-   the page by a third of the sheet.
-2. **Tier 1 alone is still not neutral on two documents**, and they are the two whose text is
-   positioned by a drawn form: `410_form_xobject_reused` 0.00 -> 85.50 and
-   `411_nested_xobject_transforms` 0.00 -> 98.33. Neither is on the 47, and neither is a document a
-   row height or a table gap touches.
+   only) `371` 79.90 -> 0.00, `318` 42.64 -> 0.00, `305` 41.53 -> 0.75, `352` 40.18 -> 6.32,
+   `13_stamp` 17.71 -> 0.01 — every one back to its baseline to two decimals. On pending row 1
+   (`05_round_company_seal_curved_text`) the same pair reads 0.78 control / 0.78 tier 1 /
+   **54.76** tier 2.
+2. **Tier 1 is not neutral either, and it is worst on the scripts and the tagged-PDF forms**:
+   `script-devanagari-heavy-08` 1.69 -> 93.04, `script-telugu-03` 3.67 -> 80.54,
+   `script-bengali-02` 2.84 -> 83.43, `413_tagged_pdf_actualtext` 0.38 -> 98.63. So removing tier 2
+   does not rescue the arm — it trades one set of 30-point losses for another.
+3. **The transform's central assumption is wrong.** It was built on "the baseline sits at the box's
+   bottom edge, so `before' + L' == before + L` leaves every baseline where it was". That is true in
+   Google, which is why the 415 measurement is clean, and it is **not** true in LibreOffice, which is
+   why 76 of 134 documents move — by up to 98 points. The one document where the two agree is the one
+   the arm was designed on.
 
-So the honest statement is: **the mechanism is real and proven in Google; the arm as built is not
-LO-neutral and cannot be enabled.** It is landed dormant, and it moves no document.
+So the honest statement is: **the mechanism is real and proven in Google; no form of the arm built
+here is LO-neutral, so nothing is enabled.** It is landed dormant and it moves no document.
 
 ## 6. The next move, named
 
-A scoped arm, tier 1 only, with two exclusions read off the measurement above:
+The mechanism is worth keeping and the construct is wrong. What is established:
 
-* **no tier 2 at all** — a page's first line cannot be repaired this way without moving the page;
-* **exclude a paragraph whose box is inside or beside a `wps:txbx` / VML / `v:shape` carrier**, which
-  is `410`/`411`'s construct, and the two documents that pay 85 and 98 points for it.
+* **Google charges an exact line box a floor of `1.15 x` the font size.** That number is measured on
+  a live render and it is the explanation for a whole family of `18_displacement` losses — it is
+  what makes a page laid too LOW accumulate downward, paragraph by paragraph.
+* **Raising the box is not the way to pay it.** LibreOffice's exact-line box is not bottom-anchored,
+  so every form of "grow the box, shrink the gap" moves the page in the renderer that was correct.
 
-On that scope the certificate family returns to baseline and the mechanism still applies to the
-mid-page body lines that carry the accumulating `med_dy` (median +10.10 pt, 40 of 47 laid too low).
-The measurement that decides it is the same one used here — 244 copies, `measure_doc`, diff against
-`RANKING.csv` — and it costs one run.
+What is left is a construct that leaves the line box **exactly as it is** and moves the ink instead:
+`w:position` (a raised/lowered baseline) is the only paragraph property in OOXML that moves a run
+inside an unchanged box. The measurement that decides it is the same pair used here — one live
+Google render per arm on `415_inline_images` (control 41/42, target 42/42), then 244 copies through
+`measure_doc` against `RANKING.csv`. Anything that changes `w:line`, `w:before` or `w:pgMar` has now
+been measured and does not work.
 
 ## 7. Reproducing every number here
 
@@ -168,5 +181,6 @@ python3 tools/p2w-bench/dy.py p2w/corpus/415_inline_images.pdf p2w/exp/<render>.
 python3 tools/p2w-bench/verify_google.py p2w/corpus/415_inline_images.pdf <render> --docx <arm.docx>
 
 # the LibreOffice leg, corpus-wide
-python3 /scratch/work/lo_measure.py     # 114 measured, 11 better / 32 worse / 19 identical
+python3 /scratch/work/lo_measure.py     # tier 1 + 2: 134 measured, 25 better / 78 worse / 31 identical
+python3 /scratch/work/lo_measure_t1.py  # tier 1 only: 134 measured, 21 better / 76 worse / 37 identical
 ```
