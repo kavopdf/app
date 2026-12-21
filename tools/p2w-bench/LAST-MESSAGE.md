@@ -25,9 +25,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Accopage-fit-01, Accosliver-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       8 clean of 28 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 2 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 230 row(s) on an older engine, queued for re-measure (14 current: 10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (74 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | gverify-lo: 230 row(s) on an older engine, queued for re-measure (14 current: 10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (75 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **1** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -49,10 +49,41 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Row 1 is still open because the two defects on these pages trade against each other, and one of them
+> is a page-count refusal in disguise.
+>
+> The duplicate is fixed and that is a real, if small, move: `Annexure-1` is written once instead of
+> twice, the sliver cell no longer carries six 1 pt paragraphs of the text column, and
+> `25_invisible_text` stops failing on the fillable form. It did not close the class because the
+> column the text was duplicated INTO is still there - 456 twips of band between the form's right
+> border (572.723) and the page frame (595.526) - and `62_table_columns`, `63_table_rows`,
+> `66_table_cell_width` and `60_text_column_right_edge` are all judgements about that grid, not about
+> the duplicate. Removing the column means clamping the table region to the form's own borders, which
+> leaves a one-column grid that `buildTables` drops outright at `:9641 if (keep.size() < 2) continue;`
+> - page 7 would become prose. That is a different change with a 24-document reach, and it was not
+> measured today, so it was not made.
+>
+> The size defect is the other half: these pages write `1 Tf` with a `6.5 0 0 6.5 Tm`, so the type is
+> drawn at 6.5 pt and reported as 1 pt, and `10_font_sizes` and `34a_span_size_match` fail on it.
+> Attempt 5 measured the decoupling and it is a genuine improvement in the checks - 041122 goes 29 to
+> 30 of 47 with both of those flipping to passing - and it is still not landable, because the
+> LibreOffice page count goes 9 to 11. The geometry was held: `sizePt` fed the line box, the pitch,
+> the row height, the page budget and the squeeze exactly as before, and only `w:sz` was written from
+> the drawn size. The page count moved anyway. That is the finding worth having: the renderer takes
+> the line box from `w:sz` and not from the `w:line` the writer emits, so where `spacing()` emits no
+> line rule the line height is derived from the font size, and 6.5 pt of type in a 1 pt line is a
+> taller line. Until the paragraph's line rule is pinned to the geometry size wherever `drawn != size`,
+> every attempt on this class will buy two checks with a page-count refusal, and a page-count refusal
+> is forbidden.
+>
+> So: one defect closed, one defect measured to its boundary, and the class stays open at 28 of 47 in
+> LibreOffice and 24 of 47 in Google. The next attempt should pin the line rule first and measure
+> `01_page_count` on `041122` before anything else - that check decides whether the attempt may exist.
 
 ### The run before this one said
 
+>
+>
 > The change was right and it could not land, and both halves of that are measured.
 >
 > Row 1, `regression:Account_Opening_Form_Fillable_filled`, and its sibling `041122`. The engine
@@ -98,6 +129,8 @@
 >
 >
 > Accounts share 4% of their significant words - a different account (the cut is 50%).
+
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -171,7 +204,7 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 **Stage B.** Both refusal counts read 0, so the pending list is the work: Google refused 0, LibreOffice
 refused 0, pending 180. This run claimed at 15:34 after the `:50` run's claim went stale - it started
 14:21, wrote its report at 14:51 and released nothing; `--claim-fixer` refused at 15:23 ("last
-activity 33 min ago, stale after 45") and the slot was taken when the window expired, not forced.
+activity 33 min ago, stale after 45") and the slot was taken when that window expired, not forced.
 
 **One patch landed: `ec8a8f768`.** `PdfToWord.buildTables` trims five of its six per-cell structures
 with `keep` and never trims `pieces`, the one the paragraph copy reads. On a table that lost an empty
@@ -190,18 +223,19 @@ PASS, txt gate PASS. Google was rendered through Drive on the new bytes, not inh
 **Attempts on row 1, `regression:Account_Opening_Form_Fillable_filled`:** attempts 3, 4 and 5 of 5
 are this run's - 3 and 4 kept the patch above, 5 reverted. Attempt 5 put the text matrix's scaleY
 into `w:sz` only, leaving the geometry untouched; `041122` went 29 -> 30 of 47 (two checks flip to
-passing) and its LibreOffice page count went 9 -> 11, a page-count refusal, so it was reverted. The
-useful half: the geometry was held and the page count still moved, so the renderer takes the line box
-from `w:sz` and not from the `w:line` the writer emits - the pitch is not pinned. Both findings are
-committed under `tools/p2w-bench/FINDINGS/`.
+passing) and its LibreOffice page count went 9 -> 11, a page-count refusal, so it was reverted. Both
+findings are committed, and the reasoning above is `/tmp/why-nothing-moved.md`'s.
 
 **Rows closed: 0.** Row 1 improved and stays open. **What remains:** 180 pending rows, 153 closeable
 by a patch; and the LibreOffice 47-check store lost its engine stamps when this run's engine commit
-moved the tree, which is written into BLOCKERS as the next run's first job - stamp the LO half from
-the `DOCX-HASHES.json` byte proof, the way the Google half already is.
+moved the tree - 230 rows now read as an older engine - which is written into BLOCKERS as the next
+run's first job: stamp the LO half from the `DOCX-HASHES.json` byte proof, the way the Google half
+already is. Until that is done the LibreOffice clean count is a cross-engine number and is quoted
+with its engines, never alone.
 
-**Two agents deployed** on row 1 before the work: one on the page-fit / drawn-size split, one on the
-duplicate heading and the sliver. Both landed findings; the second is the patch that shipped.
+**Two agents deployed** on row 1 before the work: `Accopage-fit-01` on the page-fit / drawn-size
+split, `Accosliver-01` on the duplicate heading and the sliver. Both landed; the second is the patch
+that shipped, and both ids are in the finding's filename so the next run can find them.
 
 ---
 

@@ -22,8 +22,8 @@ That is the whole job. Everything below this charter is a means to it, and any m
 document towards 99% is wasted time however tidy it looks.
 
     corpus      244 PDFs
-    today       8 clean of 28 scored in Google;  233 clean of 244 in txt
-    the gap     236 documents, and they are the reason this exists
+    today       0 clean of 2 scored in Google;  233 clean of 244 in txt
+    the gap     244 documents, and they are the reason this exists
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
