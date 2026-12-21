@@ -8230,3 +8230,38 @@ above. `classpick.py --exhaust` would be guessing at a class that does not exist
 **What would overturn it:** a re-proved corpus where `regress.py --check` agrees with the committed
 marks, and the same attempt then still moves nothing - that would make the construct wrong rather than
 the instrument, and the next decision would be about the construct.
+
+---
+
+## 2026-12-22 02:1x - the `:10` relay. STAGE A CLOSED (google 0 / LO 0), the Google leg runs from the sandbox, and `--release-fixer` counted 0 deployments while two agents ran.
+
+**Stage A is met.** `gverify.py --report`: Google refused **0 of 243**, LibreOffice refused **0 of 244**,
+Google clean **21 of 243**, LibreOffice clean **70 of 244**. `pending.py` prints **179**. The run is in
+Stage B, which is what the user's order asks for next.
+
+**Nothing landed on the engine, and the report says so.** Row 1 (`041122-Account_Opening_Form`) took
+its third attempt and was refuted: the 9->13 page count under the `tmScale` size fix reproduces in
+**LibreOffice**, so Google's sub-2.25 pt font floor is not the cause; the declared vertical grows
++2672.1 pt of the 3367 pt four sheets cost, and the largest term is the **line count** (669 laid
+against the source's 586), because at true size the substituted face wraps 14 % more. Spacing decides
+where a line sits, not how many there are. Two further arms built and refuted: pitch-into-`w:line` is
+a no-op at 13 pages, and dropping `w:before` reaches 11 pages at 26/47, four checks below HEAD.
+
+**`18_displacement` (worth 99 clean documents, 217 failing, SKIPPED) had its leading proposal refuted
+by measurement on Google**, and then a second angle censused the residual: **31 flat offsets, 0 ramps,
+186 localised scatters**; 4 genuine near misses and 6 documents that fail the `every_run_out` clause
+with 1-2 runs matched - matching-coverage failures wearing a displacement label, and the cheapest six
+in the store.
+
+**The obstacle, named.** `--release-fixer` refuses with *"this run deployed 0 agent(s). The brief
+requires TWO every run."* **Two agents ran, in this turn, and both returned finished work that is
+committed** (`FINDINGS/STAGE-A-IS-CLOSED-...` and `FINDINGS/18-DISPLACEMENT-THE-RESIDUAL-IS-A-SCATTER-...`).
+`delegate_task` on this platform runs synchronously inside the turn and says so in its own note
+("Ran inside this turn, not in the background (an unattended run has no one to answer later)"), and
+that path does not increment the counter the release gate reads. This is the same defect the
+2026-12-18 13:20 row above records from the other side, still unfixed.
+
+**What would fix it:** have `--release-fixer` price a *completed in-turn delegation* as a deployment -
+the delegation returns a `delegation_id`, `status` and `duration_seconds`, and a counter keyed on that
+would be right. Until then every run on this platform either releases with `--force` and records why,
+or holds a slot it has finished with. This run released with `--force` and this row is the record.
