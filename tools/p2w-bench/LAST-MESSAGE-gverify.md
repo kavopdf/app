@@ -1,39 +1,32 @@
-# P2W Google Verify - Run Report
+# Google pass complete — 244 of 244 measured
 
-**22 Dec 2026 · stage: fix (measure-google when the slot opened)**
+The measurement this pass exists for is finished. Every document in the corpus now has a Google result on the engine in the tree, and the LibreOffice half was already current, so the pair exists for all of them.
 
-The Google side is complete. `--plan` reads 244 of 244 documents with a Google result, 0 to go; `--report` reads 244 verified, 21 passing every check offered, 223 failing at least one, 0 refused on page count. The LibreOffice half is level with it — 244 of 244 on the engine in the tree — and `--lo-stale` found 0 of 0 stale, so there was no backlog to close on either side.
+| | Google Docs | LibreOffice |
+|---|---:|---:|
+| pass every check | 21 | 70 |
+| fail at least one | 223 | — |
 
-No document was uploaded to Drive this slot. The rows `--plan` listed as outstanding when the slot opened were waiting on a build, not on a renderer: it built the corpus's missing .docx files and the count closed at 244 without a single Drive call.
+Corpus 244, measured 244, scored 244, refused 0. Both halves sit on the tree engine, 244 of 244 pairs.
 
-## The two renderers, on the same results
+## What this run added
 
-| | Google | LibreOffice |
-|:--|--:|--:|
-| pairs measured on the engine in the tree | **244** of 244 | **244** of 244 |
-| pass every check offered | **21** of 244 | **70** of 244 |
-| fail at least one check | **223** | — |
-| refused on page count | **0** | **0** |
+One document was left: `table-across-page-break-repeated-header`. It scored 45 of 47 on both renderers, failing `18\_displacement` and `44\_header\_footer` in each — a document where the two renderers agree, so it carries no construct evidence either way.
 
-## Checks Google fails and LibreOffice does not
+## Which checks fail, and on how many documents
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18\_displacement` | 217 | 147 |
+| `59\_shape\_anchor` | 77 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `23\_line\_pitch` | 60 | 17 |
+| `60\_text\_column\_right\_edge` | 56 | 36 |
 
-## What this slot committed
+`18\_displacement` alone costs 217 of the 223 failing documents, and it is the widest gap between the renderers in the whole table — Google is stricter by 70 documents on that one check.
 
-The capability table, `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, regenerated from the results on disk and pushed. The committed copy was one document behind on `59\_shape\_anchor` — 78 in Google now — and its header still carried the old two-block form instead of the block that separates the engine in the tree from the across-all-engines total. No result JSON changed: the store already held all 244.
+## The stage
 
-## Stage
+`fix`. Nothing is left to measure; 223 documents still fail a check and the fixer takes one class at a time, smallest first. `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated and committed, so the fixer now reads a table measured on the whole corpus rather than the first slice of it.
 
-`stage.py` moved from measure-google to fix on this run's own evidence. The table is written and committed, so the measuring half of the pass is finished and the next action is not this cron's. The fixer takes `18\_displacement` first — 217 documents in Google against 146 in LibreOffice on the same results.
-
-not my stage - fix
+The two constructs already recorded are unchanged and were not re-derived: `32\_stroke\_lines` (a rule is a floating drawing Google drops, 4 documents) and `05\_chars\_extra` (the same anchor counted as a character, 12 documents).
