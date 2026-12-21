@@ -252,3 +252,40 @@ It is necessary, not sufficient: 6 of the 39 worse documents satisfy the predica
 anyway, and 45 of the 86 unchanged satisfy it and are untouched. Full numbers:
 `FINDINGS/TABLEGAP-SAFETY-DISCRIMINATOR-21DEC-agent.md`, `21DEC-TABLEGAP-SAFETY-22-MEASURED.csv`.
 The Google leg of the 6 gains is still unmeasured — a sub-agent has no upload tool.
+
+## 12. SECTION 11 IS WRONG, AND THIS IS THE MEASUREMENT THAT SAYS SO
+
+A third angle built `tools/p2w-bench/tablegap-screen.py` — it renders the untransformed `.docx`,
+reads `med_dy` out of `18_displacement`'s own detail through `dy.py`'s matcher, and prints whether the
+section-11 predicate holds plus the exact `tablegap.py --apply` command — and then ran it over the 47
+documents that fail `18_displacement` and nothing else. Two of its results refute section 11:
+
+1. **The predicate refuses the one document the transform is proven on.** `362_price_list_dense`'s
+   **LibreOffice** `med_dy` is **+0.60**, so |dy| < 2 pt and the rule says "unsafe" — while the
+   finding's own Google measurement puts it at 42/42 under the transform. The LibreOffice leg cannot
+   see the defect the transform pays for, so a LibreOffice-only predicate cannot be the rule.
+2. **`59_shape_anchor` is not equivalent to it.** The equivalence holds on **31 of 47** measured
+   (corpus-wide 161 of 235), so section 11's "equivalently" was wrong.
+
+What the screen did establish, on the LibreOffice leg only: **20 of the 47 pass the predicate, 13 of
+those have a spacer to move, and the transform makes 0 of them LibreOffice-clean** — 2 better
+(`mobile-bill`, `electricity-bill`, each recovering `59_shape_anchor`), 1 worse
+(`gst-invoice-3line-items` 46/47 → 45/47), 10 unchanged, and every one of the 13 still fails
+`18_displacement` afterwards, usually further from zero (`marksheet-university-consolidated`
+−3.78 → −13.4, `purchase-order` −2.71 → −10.4).
+
+**And a warning about the 18 Dec census this all started from:** its `med_dy` column is the **Google**
+displacement, not the LibreOffice one (`313_power_of_attorney` carries 5.6 there and measures 0.48 in
+LibreOffice). Reading it as a LibreOffice number would make 44 of the 47 look displaced where the
+secondary renderer says 20. Any predicate built on that column must say which renderer it is.
+
+The screen's own honesty paths are worth keeping: `15_stamp_on_scanned_page` has no upright matched
+run, and `verify_google` writes `med_dy` 0.0 for an empty population — which reads as "safe". The
+screen reports it **UNMEASURED** and exits 1 instead. That is the shape every arm in this family
+should have.
+
+**So the state of the mechanism after this run, honestly:** the construct is real and measured on
+`362` in Google and LibreOffice; the broad arm is refuted (LO clean 25 → 10 over 131 documents); the
+section-11 discriminator is refuted; and the Google-leg cost/benefit over the 47 is still unmeasured.
+The next run's first job is that Google panel — 13 documents, one `gmeasure.py --drive` each — and
+nothing else, because every scoping rule invented so far has been refuted by a measurement.

@@ -1,0 +1,48 @@
+name,lo_med_dy,predicate,spacers,apply_cmd,lo_passed_before,lo_total,lo_failed_before,lo_med_dy_after,lo_passed_after,lo_failed_after,lo_verdict,google_med_dy_18dec
+313_power_of_attorney,0.48,FAILS,none,,42,42,,,,,not run,5.6
+341_shipping_manifest,3.99,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/341_shipping_manifest.docx /scratch/work/p2w/tablegap-out/341_shipping_manifest.docx --delta 378,46,47,18_displacement,1.4,46,18_displacement,unchanged,16.4
+report-2col-table-spanning-both-columns,38.89,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/report-2col-table-spanning-both-columns.docx /scratch/work/p2w/tablegap-out/report-2col-table-spanning-both-columns.docx --delta 163,46,47,18_displacement,34.0,46,18_displacement,unchanged,7.8
+415_inline_images,0.06,FAILS,none,,42,42,,,,,not run,15.8
+370_offer_letter,-0.79,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/370_offer_letter.docx /scratch/work/p2w/tablegap-out/370_offer_letter.docx --delta 211,47,47,,2.6,46,18_displacement,worse,12.3
+402_calendar_month_grid,1.0,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/402_calendar_month_grid.docx /scratch/work/p2w/tablegap-out/402_calendar_month_grid.docx --delta 157,47,47,,-6.8,46,18_displacement,worse,14.0
+71_invoice_space_aligned_no_rules,-1.94,FAILS,none,,41,42,18_displacement,,,,not run,4.2
+325_demat_holdings_statement,-1.6,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/325_demat_holdings_statement.docx /scratch/work/p2w/tablegap-out/325_demat_holdings_statement.docx,46,47,18_displacement,-4.0,45,18_displacement;59_shape_anchor,worse,14.0
+marksheet-university-consolidated,-3.78,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/marksheet-university-consolidated.docx /scratch/work/p2w/tablegap-out/marksheet-university-consolidated.docx,46,47,18_displacement,-13.4,46,18_displacement,unchanged,11.0
+two-tables-stacked-with-no-gap,0.49,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/two-tables-stacked-with-no-gap.docx /scratch/work/p2w/tablegap-out/two-tables-stacked-with-no-gap.docx --delta 247,47,47,,-6.0,46,18_displacement,worse,14.5
+25_signature_block_underscores_txtpos,-1.59,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/25_signature_block_underscores_txtpos.docx /scratch/work/p2w/tablegap-out/25_signature_block_underscores_txtpos.docx,41,42,18_displacement,-2.1,41,18_displacement,unchanged,9.8
+27_two_column_left_short_txtpos,-2.42,HOLDS,none,,41,42,18_displacement,,,,not run,-2.5
+annual-review-2col-uneven-columns,-5.2,HOLDS,none,,41,42,18_displacement,,,,not run,-6.6
+413_tagged_pdf_actualtext,0.06,FAILS,none,,42,42,,,,,not run,15.8
+334_patent_document,-8.17,HOLDS,none,,40,42,18_displacement;59_shape_anchor,,,,not run,0.6
+417_rotate180_and_mirrored,0.02,FAILS,none,,42,42,,,,,not run,2.3
+73_marksheet_subject_marks_grade,0.01,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/73_marksheet_subject_marks_grade.docx /scratch/work/p2w/tablegap-out/73_marksheet_subject_marks_grade.docx --delta 334,42,42,,0.0,42,,clean,5.8
+46_chart_coloured_labels_body_text,-1.99,FAILS,none,,41,42,18_displacement,,,,not run,-11.1
+table-with-no-header-row,0.49,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/table-with-no-header-row.docx /scratch/work/p2w/tablegap-out/table-with-no-header-row.docx --delta 247,46,47,18_displacement,-5.1,46,18_displacement,unchanged,11.1
+gst-invoice-3line-items,-2.68,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/gst-invoice-3line-items.docx /scratch/work/p2w/tablegap-out/gst-invoice-3line-items.docx,46,47,18_displacement,-9.8,45,18_displacement;59_shape_anchor,worse,31.3
+63_three_column_brochure,-1.81,FAILS,none,,42,42,,,,,not run,1.4
+landscape-page-inside-portrait-document,0.53,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/landscape-page-inside-portrait-document.docx /scratch/work/p2w/tablegap-out/landscape-page-inside-portrait-document.docx --delta 310,46,47,18_displacement,-5.3,46,18_displacement,unchanged,9.7
+310_court_judgment,0.43,FAILS,none,,42,42,,,,,not run,4.7
+legal-pleading-us-01,-2.4,HOLDS,none,,41,42,18_displacement,,,,not run,-2.4
+table-with-merged-cells,0.49,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/table-with-merged-cells.docx /scratch/work/p2w/tablegap-out/table-with-merged-cells.docx --delta 327,47,47,,-5.3,46,18_displacement,worse,15.5
+insurance-policy-schedule,-1.51,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/insurance-policy-schedule.docx /scratch/work/p2w/tablegap-out/insurance-policy-schedule.docx,46,47,18_displacement,-13.0,46,18_displacement,unchanged,24.9
+414_transparency_softmask,0.06,FAILS,none,,42,42,,,,,not run,15.8
+41_coloured_headings_white_bg,-2.44,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/41_coloured_headings_white_bg.docx /scratch/work/p2w/tablegap-out/41_coloured_headings_white_bg.docx,41,42,18_displacement,-4.5,41,18_displacement,unchanged,10.0
+mobile-bill,-4.21,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/mobile-bill.docx /scratch/work/p2w/tablegap-out/mobile-bill.docx,45,47,18_displacement;59_shape_anchor,-14.8,46,18_displacement,better,16.4
+electricity-bill,-3.61,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/electricity-bill.docx /scratch/work/p2w/tablegap-out/electricity-bill.docx,45,47,18_displacement;59_shape_anchor,-14.3,46,18_displacement,better,18.1
+eway-bill,-0.01,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/eway-bill.docx /scratch/work/p2w/tablegap-out/eway-bill.docx,46,47,18_displacement,-6.4,46,18_displacement,unchanged,33.1
+bus-timetable-station-left-times-right,2.89,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/bus-timetable-station-left-times-right.docx /scratch/work/p2w/tablegap-out/bus-timetable-station-left-times-right.docx --delta 127,41,42,18_displacement,1.7,41,18_displacement,unchanged,10.1
+61_two_col_abstract_spanning,-4.48,HOLDS,none,,41,42,18_displacement,,,,not run,-4.4
+321_auditors_report,0.28,FAILS,none,,42,42,,,,,not run,5.9
+303_discharge_summary,0.2,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/303_discharge_summary.docx /scratch/work/p2w/tablegap-out/303_discharge_summary.docx --delta 227,47,47,,-0.5,47,,clean,20.5
+53_single_space_body_15_headings,-3.05,HOLDS,none,,41,42,18_displacement,,,,not run,-3.0
+31_times_body_arial_headings,-1.59,FAILS,none,,42,42,,,,,not run,0.2
+315_gazette_notification,-0.8,FAILS,none,,41,42,18_displacement,,,,not run,6.0
+316_contract_with_schedules,0.93,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/316_contract_with_schedules.docx /scratch/work/p2w/tablegap-out/316_contract_with_schedules.docx --delta 167,46,47,18_displacement,-0.6,45,18_displacement;59_shape_anchor,worse,7.4
+320_balance_sheet_statutory,0.75,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/320_balance_sheet_statutory.docx /scratch/work/p2w/tablegap-out/320_balance_sheet_statutory.docx,46,47,18_displacement,-1.4,46,18_displacement,unchanged,14.5
+marksheet-subject-left-marks-right,-4.05,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/marksheet-subject-left-marks-right.docx /scratch/work/p2w/tablegap-out/marksheet-subject-left-marks-right.docx,46,47,18_displacement,-9.0,46,18_displacement,unchanged,20.2
+16_right_aligned_amounts_txtpos,2.01,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/16_right_aligned_amounts_txtpos.docx /scratch/work/p2w/tablegap-out/16_right_aligned_amounts_txtpos.docx --delta 93,41,42,18_displacement,0.3,41,18_displacement,unchanged,12.1
+362_price_list_dense,0.6,FAILS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/362_price_list_dense.docx /scratch/work/p2w/tablegap-out/362_price_list_dense.docx --delta 304,42,42,,0.6,42,,clean,7.7
+invoice-line-items-qty-rate-amount,-2.21,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/invoice-line-items-qty-rate-amount.docx /scratch/work/p2w/tablegap-out/invoice-line-items-qty-rate-amount.docx --delta 428,46,47,18_displacement,-7.6,46,18_displacement,unchanged,27.8
+22_invoice_four_columns_txtpos,2.01,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/22_invoice_four_columns_txtpos.docx /scratch/work/p2w/tablegap-out/22_invoice_four_columns_txtpos.docx,41,42,18_displacement,2.0,41,18_displacement,unchanged,15.4
+purchase-order,-2.71,HOLDS,yes,python3 tools/p2w-bench/tablegap.py --apply /scratch/work/p2w/out/purchase-order.docx /scratch/work/p2w/tablegap-out/purchase-order.docx --delta 348,46,47,18_displacement,-10.4,46,18_displacement,unchanged,32.0
+checkbox-mixed-07,16.52,HOLDS,none,,38,42,18_displacement;43_within_10pt_x;47_margins;59_shape_anchor,,,,not run,2.5
