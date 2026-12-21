@@ -8068,3 +8068,69 @@ whoever is running it.
 Row 2 `regression:05_round_company_seal_curved_text` (0 of 5, Google 36/42, share5 0.19 → 0.78) was
 not started: the run spent its measuring budget on row 1's arm and on making the LibreOffice leg
 describe these bytes.
+
+---
+
+## 21 Dec, watchdog `21:05` IST — nothing is stopped, and the two counters are flat for a third day
+
+**The picture, read not reported.** `health.py --stalled` ends `nothing is stopped`. matrix done
+244 of 244, txt moving 233 clean and 11 failing, fix moving with 4 attempts in 3 h at 0.4 h,
+classify waiting at 1.2 h, measure-google unreadable at 27 of 244. `round.py --phase` reads round 1
+of 3, phase fix. Nothing was measured, classified, fixed or shipped by this pass.
+
+**STEP 4C is not due and STEP 4D was not needed.** The phase is fix, not done, so `round.py
+--reopen` has nothing to reopen and was not run. The fixer slot is free: `ROUND.json` carries
+`fixer.agents: []` with the last beat 0.3 h old and the beacon reading `relay: gate fix landed and
+pushed, writing the report`, so no run is holding it and `--release-fixer --force` was not run.
+Yesterday's pass force-released a dead claim; today the relay took the slot and landed work. That is
+the pair doing what it exists for.
+
+**THIS WATCHDOG HAS NO `cron` TOOL, SO A PAUSED OR ZOMBIE CRON CANNOT BE MOVED BY AUTOMATION.**
+That is a missing tool, not a decision waiting for a person, and it is the same finding the 20 Dec
+pass recorded. STEP 3 and STEP 4 A and B cannot run here. The calls that would have been made, with
+the ids from the brief's table and not from memory:
+
+    cron(action="list")                                   # is any next_fire_at in the past, any paused?
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50 - newest run ended, or zombie?
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="pause",  cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at, once
+
+No cron state was read and nothing was paused, resumed, deleted or recreated, so no cron was left
+paused. Whether the two fixer crons are enabled and firing is UNVERIFIED from here. The only
+evidence of a live fixer is repository evidence — the claim, the beacon and the commits — which
+cannot see a cron that is enabled and not firing. The relay pair was left alone; deleting either
+puts the silent-dead failure back.
+
+**The trend, and the attempt count beside it.** `progress.py` printed today's row already present
+and appended nothing, so there is nothing to commit for it. Against 2026-12-20: .docx open 161 to
+161, .txt failing 11 to 11, Google measured 244 to 244, Google clean 21 to 21 — no change on any of
+the four, with 4 fixer attempts in 3 h beside them. .docx open has read 161 on three consecutive
+rows, 2026-12-19, 2026-12-20 and 2026-12-21. The pipeline is running and the two outcome counters
+are not moving.
+
+**STEP 5 decision: not parked, no instrument fix, and the mechanism is named.**
+*Not the instrument.* Google clean moved 13 to 21 between 2026-12-19 and 2026-12-20, so the Google
+store registers an engine change when one lands. The instrument is not lying; it is reporting no
+movement because there is none.
+*Not a winnable-class question yet.* `classpick.py` does not reach a class ranking at all while
+`pending.py` is non-zero — the gate at the top of `decide()` returns `PENDING FIRST` as a refusal,
+and that gate is the owner's own 07 Dec instruction ("fixer tab tak sirf pending kaam hee kare jab
+tak sabhi fix ya skip nhi hote"). The fixer is therefore working the pending list, which is where
+its 4 attempts went, and a class rotation — .docx or .txt — is not what is being starved by a bug.
+Changing that gate would be changing the owner's instruction, so this pass did not touch it and did
+not run `classpick.py --exhaust` on any class.
+*What is actually blocking the two counters is already measured in this file*: both headline counters
+are held by the same two documents, and their root cause is the duplicate 271-character heading in a
+three-column grid. That is a fixer leg, not a coordination one.
+**What would overturn this decision.** A day in which the pending list prints zero and the rotation
+still picks nothing — then the gate is not the explanation and `classpick.py`'s rotation is the
+defect. Or a measured attempt on the Account Opening Forms pair that changes neither page count nor
+Google clean — then the pair is not winnable with what the engine can emit and it is parked with
+that measurement, not with an opinion.
+
+**measure-google is unreadable on this pod and that is unchanged.** 217 of 244 verdicts carry a
+`word/document.xml` hash whose .docx is not on this pod, so the store cannot be compared to the
+engine in the tree. `health.py` says plainly this is a corpus not built here rather than a stage
+that stopped, and names `corpus-convert.py --ensure` as the repair. Rebuilding a 244-document corpus
+is measurement work, not watchdog work; the 20 Dec pass decided the same and this pass does not
+overturn it. The gverify slot at :20 is what feeds this row.

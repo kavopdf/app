@@ -1,18 +1,18 @@
 # P2W Watchdog - Run Report
 
-**21 Dec 2026 · 18:07 IST**
+**21 Dec 2026 · 21:10 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+> **Nothing is stopped.** One row cannot be read on this pod, and both outcome counters are flat for a third day.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 3 of 244 | 0.4 h |
-| matrix | done | 244 of 244 (5 on the engine in the tree) | 0.4 h |
+| measure-google | unreadable | 27 of 244 | 0.5 h |
+| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.5 h |
 | classify | waiting |  | 1.2 h |
 | fix | moving | 4 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 233 clean, 11 failing | 0.4 h |
+| txt | moving | 233 clean, 11 failing | 0.5 h |
 
 ## Trend
 
@@ -23,22 +23,36 @@
 | .docx open | 161 | **161** | no change |
 | .txt failing | 11 | **11** | no change |
 
+`.docx open` has now read 161 on three consecutive rows, and `.txt failing` 11. Four fixer attempts
+in three hours moved neither. Google clean rose on the previous row, so the store does register an engine change when one
+lands - today's flatness is not the instrument.
+
 ## What this pass did
 
-Nothing is stopped: health.py --stalled exits zero and prints "nothing is stopped". No stage was stopped, so no stage needed acting on.
+* Read `health.py`, `health.py --stalled`, `progress.py`, `round.py --phase`, `pending.py` and `classpick.py`. Nothing was measured, classified, fixed or shipped.
+* STEP 4C was not due: the phase is fix, not done, so `round.py --reopen` had nothing to reopen.
+* STEP 4D was not needed: the fixer slot is free and no dead claim holds it, so `--release-fixer --force` was not run. The relay claimed the slot and landed the gate fix.
 
-The measure-google row reading unreadable is the pod fact the banner names, not a stopped stage. gverify.py --report says the same thing to the document - not built here over the whole corpus - and counts the rows current on the engine stamp.
+## What this pass decided
 
-The trend row did not move and progress.py appended nothing, because today's row already existed. Every figure in it is identical to the day before, with the fixer at 4 attempt(s) in 3 h. The one figure that moved this week is Google clean, and it moved on the previous row, not this one.
+**No `cron` tool is in this pass's tool list.** No cron state was read, nothing was paused, resumed,
+deleted or recreated, and nothing was left paused. Whether the two fixer crons are enabled and firing
+is unverified from here: the only evidence of a live fixer is the claim, the beacon and the commits,
+which is repository evidence and not platform evidence. This is a missing tool, not a decision
+waiting for a person, and it is written into BLOCKERS.md with the exact calls that would have been made.
 
-round.py --phase reads phase fix, with open classes still open. round.py --reopen was called and refused, correctly: the phase is fix, not done, so there is nothing to reopen.
+**The flat trend is the pending gate, not a starved rotation.** `classpick.py` refuses to reach any
+class ranking while the pending list is non-zero - the owner's 07 Dec rule, not a bug - so the
+fixer's attempts go there. No class was parked with `--exhaust`, and the gate was left alone because
+changing it would be changing the owner's instruction.
 
-No slot action was taken. The fixer claim is beating inside round.py's stale window, so releasing it with force would have broken the rule that a slot still beating is never released, and the claim's own doing line is live engine work on row 1. Nothing was force-released, and nothing was reopened.
+**What would overturn that.** A day the pending list prints zero and the rotation still picks
+nothing; or a measured attempt on the Account Opening Forms pair that moves neither page count nor
+Google clean.
 
-## The cron I cannot reach
+## measure-google
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls this pass would have made - a list, runs on the fixer id read from HEALTH-BRIEF's table and never from memory, pause then resume for a stale next fire, delete and create for a zombie - were not made. This report claims nothing about cron state. No cron was recreated and no id changed.
-
-## The flat row, and the decision on it
-
-The .txt row has read the same failing count on every row since the middle of the month while the fixer made 4 attempt(s) in 3 h. It is not parked. classpick.py refuses a new class until the pending list is empty, and the pending list is not empty, so the .txt leg has been starved by queue order rather than proven unwinnable - five of the eleven are Indic-script documents and two are the same account form, one coherent class with no attempts behind it. Parking needs the numbers that say why, and this pass has a shape, not a measurement. The composition, the mechanism and what would overturn it are written into BLOCKERS.md.
+Unreadable on this pod: 27 of 244 verdicts can be compared to the engine in the tree, and the rest
+carry a hash whose .docx is not here. `health.py` says this is a corpus not built here rather than a
+stage that stopped. The repair is `corpus-convert.py --ensure`, which is measurement work and was not
+done by this pass; the gverify slot feeds this row.
