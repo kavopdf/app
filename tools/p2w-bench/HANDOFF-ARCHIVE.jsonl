@@ -1828,3 +1828,5 @@
 {"_list": "notes", "_entry": {"at": "18:34", "text": "agent deployed: regression:table-across-page-break-repeated-header / Explore - map all 185 pending rows by kind and failing check, and the past-attempt reasons"}}
 {"_list": "notes", "_entry": {"at": "20:10", "text": "attempt 3 on regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved)"}}
 {"_list": "notes", "_entry": {"at": "20:11", "text": "agent deployed: Explore /  - "}}
+{"_list": "notes", "_entry": {"at": "20:17", "text": "agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th"}}
+{"_list": "agents", "_entry": {"id": "regrB-04", "class": "regression:06_rect_paid_stamp_red_transparent", "angle": "B", "question": "instrument spacing() on a build of this engine: print the box it computes for the five paragraphs above the table, name the code path, and propose one minimal general change", "expected": "20:20", "deployed": "20:17", "status": "done", "finding": "FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md", "deployed_at": "2026-12-20T20:17"}}
