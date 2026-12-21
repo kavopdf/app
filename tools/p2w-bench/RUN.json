@@ -1,6 +1,6 @@
 {
  "agents": [],
- "attempts": 3,
+ "attempts": 2,
  "class": "regression:22_invoice_four_columns_txtpos",
  "docs_improved": 0,
  "ended": null,

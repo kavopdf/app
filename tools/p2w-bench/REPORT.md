@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-22 03:59
+# Fixer report - 2026-12-22 04:26
 
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 03:59 → running IST · 14 min**
+**22 Dec 2026 · slot 04:26 → running IST · 25 min**
 
 
 ## Clean count
@@ -15,37 +15,39 @@
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 49 documents |
+| 2 checks from clean | 48 documents |
 | 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9696** of 10543 (92.0%) on 242 documents |
+| Check-instances still failing | **847** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrA-03, 18diB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (86 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **242** re-measured on this engine - **2** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `regression:22_invoice_four_columns_txtpos` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:10 | **reverted** | 0/243 | spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer |
+| 04:46 | **reverted** | 0/1 | Attempt 5 of 5. ROOT CAUSE FOUND and the fix REFUTED by dose-response. The +0.37 is the price of the page count and no cap separates them. Implemented p2w.wrapcap in clampWrapInset (DocxWriter.java) capping the leftward ink travel, built, and measured one LibreOffice render per arm on 041122-Account |
+| 04:49 | **reverted** | 0/1 | Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word- |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,12 +55,13 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 03:29** |
+| Measured | **2026-12-22 04:33** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -67,21 +70,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `regrA-03` | what each regression row already tried, and whether  | 04:13 | 04:13 | not recorded |
-| `18diB-01` | is the 18_displacement population instrument-artefac | 04:13 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 14 min |
+| Slot window | 04:26 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **10.2 min** — from 03:59:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 14 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **14.4 min** — from 04:32:01, after `heartbeat from a run that does not hold fixer: gverify: measuring fina` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **19 min of 23 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,8 +89,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| fix - diagnose and change the engine | **10 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| fix - diagnose and change the engine | **12 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#####` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 11 min, last heartbeat`
+- `heartbeat from a run that does not hold fixer: gverify: measuring final Google document + LO backlog check`
+- `regression:041122-Account_Opening_Form -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
