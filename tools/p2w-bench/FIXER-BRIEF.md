@@ -3871,3 +3871,56 @@ getting better: 8 of 26 is not 8 of 244, and 70 across two engines is not 70 on 
 most rows are stale, say the stale count in the same breath. A clean figure printed without its
 engine basis is the disease every other rule in this file is about - a number that does not describe
 the thing it is printed against.
+
+## 4h. TWO WASTE PATTERNS - MEASURED, AND NOT ACCEPTABLE
+
+The user, 21 Dec: "in dono unusual pattern ko fixer cron ko directly batao fix karne ke liye aur dono
+future me na ho iske liye strict warning bhi do taaki fixer pipeline ko efficiently run kare aur
+resources waste na ho."
+
+### Pattern 1: half the claims die
+
+    19 Dec   claims 30   kills  8   27%
+    20 Dec   claims 16   kills  8   50%
+    21 Dec   claims 18   kills  8   44%
+
+One claim in two ends without producing work. Measured cause, from the timelines: a claim is taken,
+nothing is found to do with it, and it is killed. A slot is the scarcest thing in this pipeline - one
+per hour, one holder - and half of them are being thrown away.
+
+**A claim you cannot use is a claim you should not have taken.** Before claiming, know the first
+thing you will do. If the phase, the pending list and the gate all say there is nothing, do not claim
+at all, or claim and release inside a minute with one line saying why. What is not acceptable is
+claiming, sitting, and dying.
+
+### Pattern 2: barely one attempt per claim
+
+    19 Dec   30 claims   41 attempts   1.4 per claim
+    20 Dec   16 claims   19 attempts   1.2
+    21 Dec   18 claims   20 attempts   1.1
+
+A run that takes a slot and records one attempt has used a fraction of what it was given. The slot is
+about ninety minutes; a build is 7-8 s and a conversion about 90 s, so a healthy run has room for
+three or four real attempts.
+
+**One attempt per claim is the shape of a run that arrives, does the minimum, and leaves.** If the
+first attempt reverts, the second must be a different approach on the same row or the next row -
+never the same attempt again, and never the slot handed back with one record in it.
+
+### The strict warning
+
+**Every claim must be worth its slot, and every slot must leave work behind.** Concretely:
+
+1. **Before claiming, name the first row you will attack.** If you cannot name it, do not claim.
+2. **A run records at least two real attempts before it releases**, or it says in one line why the
+   second was impossible. One attempt and a release is a wasted slot.
+3. **A kill with no attempt is a wasted slot and must be reported as one.** Eight kills a day against
+   eighteen claims means the selection is failing before the run starts, and the selection is the
+   thing to fix.
+4. **Never re-record an attempt that did not build and convert.** Measured 20 Dec: five attempts
+   recorded 14-24 seconds apart. That is not four attempts, it is one look written down four times,
+   and it inflates the count while the clean number stays still.
+
+**Resources are not free and the user said so: "resources waste na ho".** A killed claim, a
+single-attempt slot and a repeated record are the three ways this pipeline burns a day and reports it
+as activity.
