@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797888938.7661161
   },
-  "fixer_doing": "row 1 attempt 4 measured and refuted; writing the report",
-  "fixer_doing_since": 1797890939.3621967,
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797890939.3621972,
-  "fixer_started": 1797888938.7661161,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
