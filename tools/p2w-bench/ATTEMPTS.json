@@ -4901,6 +4901,35 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:041122-Account_Opening_Form": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-21 23:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md",
+    "total": null
+   }
+  ],
+  "last": "21 Dec 23:36",
+  "last_engine": "ec8a8f7687",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md",
+  "reasons": [
+   "text-matrix size fix applied (tmScale from tp.getTextMatrix): 10_font_sizes FAIL->PASS on both Account Opening Forms, but page count 9->13 on 041122 and 9->FAIL on Fillable. A page-count failure is a refusal and worse than the 29/47 and 28/47 it started from, so reverted in this run. Measured with a clean full-corpus rebuild; see FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "regression:05_round_company_seal_curved_text": {
   "attempts": 5,
   "first_seen": null,
