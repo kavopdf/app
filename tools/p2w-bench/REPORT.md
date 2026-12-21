@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 11:53 → running IST · 34 min**
+**21 Dec 2026 · slot 11:53 → running IST · 38 min**
 
 
 ## Clean count
@@ -119,6 +119,26 @@
 > refuses until this run says why. A second agent was not deployed: after the build, the remaining work
 > was one document's measurement chain - seven renders that each depend on the previous one's number -
 > and that cannot be split across agents without two of them measuring the same thing.
+>
+> **The second angle, and it found the construct the first one could not.** A measurement agent took
+> `60_text_column_right_edge` from the other end - the source PDF and the Google export side by side,
+> char-level ink extents rather than span bboxes, because the Google export appends a trailing space or
+> ZWSP to 92 of 95 lines. Result: **93 of 94 matched lines are narrower in the render and none is
+> wider**, fitting `render = 0.9665 x source - 0.20`. The column that fails is the left text column at
+> **-13.80 pt**, and the single line that sets its edge is `Significant accounting policies and notes 1
+> to 38 form an integral part of these financial statements.` - the source draws it at **6.8 pt**, the
+> `.docx` declares `<w:sz w:val="13"/>` = **6.5 pt**, and 6.5/6.8 = 0.9559 against a measured width
+> ratio of 0.9548. The control is in the same column at the same x0 in the same face: `As per our report
+> of even date attached.` is 7.0 pt on both sides and moves **-0.41 pt**. Right indent, tab stop, cell
+> width, trailing space and missing glyph are each ruled out with a printed number.
+>
+> So the construct is a **half-point font-size quantisation**: `w:sz` is in half-points, a 6.8 pt run is
+> not representable, and the writer floors it to 6.5 pt, which makes every line in the document about
+> 3.5 % narrow. On the widest line of the widest column that crosses `RIGHT_UNDERRUN` and the check
+> fails. The arm this points at is the one Word already has for it - keep `w:sz` at the representable
+> size and set `<w:w>` character scaling to the ratio - and it is **not** landed here because it is an
+> engine change and it is not corpus-measured. It is recorded for the next run, with the measurement, in
+> `FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md`.
 
 ## The txt
 
@@ -135,18 +155,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `corpA-01` | how to build the converted corpus on a fresh pod: fe | 12:27 | - | - |
+| `corpA-01` | how to build the converted corpus on a fresh pod: fe | 12:27 | 12:31 | 4 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:53 → running · 34 min |
+| Slot window | 11:53 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
+| Tool beats | 35 |
 | Longest silence | **12.1 min** — from 11:53:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **32 min of 34 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **35 min of 37 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -154,7 +174,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
 | fix - diagnose and change the engine | **4 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###############` |
 ## Best results this round
@@ -169,9 +189,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 188. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 187. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 188 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 187 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
