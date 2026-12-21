@@ -1,45 +1,38 @@
-# P2W Watchdog - Run Report
+## Watchdog - 21 Dec, 06:09 IST
 
-**21 Dec 2026 · 03:14 IST**
-
-> Nothing is stopped. The fixer holds the slot and is beating; the Google counter moved, the other two did not.
-
-## Stages
+**Nothing is stopped.** Five rows from health.py:
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | unreadable | 26 of 244 | 0.1 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.1 h |
-| classify | waiting |  | 2.6 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 233 clean, 11 failing | 0.5 h |
+|---|---|---|---|
+| measure-google | unreadable | 26 of 244 | 0.7 h |
+| matrix | done | 244 of 244 | 0.7 h |
+| classify | waiting | - | 0.3 h |
+| fix | moving | attempts in the last three hours | 0.5 h |
+| txt | moving | 233 clean, 11 failing | 0.7 h |
 
-## Trend
+The trend, from progress.py, today against the previous row: docx open 161 to 161, txt failing 11 to
+11, google 244 to 244, google clean 21 to 21. Round phase is fix. The row is committed.
 
-| | 2026-12-19 | 2026-12-20 | |
-|:--|--:|--:|:--|
-| Google clean | 13 | **21** | +8 |
-| Google measured | 244 | **244** | no change |
-| .docx open | 161 | **161** | no change |
-| .txt failing | 11 | **11** | no change |
+**No cron was recreated and no id changed, because this watchdog has no cron tool.** A paused cron, a
+zombie run or a fire time stuck in the past cannot be moved from this pod, and nothing here pretended
+otherwise. The calls that would have been made, had the tool existed: cron list, cron runs on the fixer
+and on the relay, then pause and resume on whichever was stalled. None of those conditions is present
+this run - the newest fixer claim is live, not dead - but that is luck, not coverage.
 
-## What this pass did
+**The score is flat while the fixer works.** docx open has read 161 on 19 Dec, 20 Dec and 21 Dec; txt
+failing has read 11 on every row in December. The fixer is not idle: its own record shows attempts
+landing and being reverted on 06\_rect\_paid\_stamp\_red\_transparent, 80\_gstin\_pan\_cin\_ifsc\_table,
+very-long-single-column-table and 14\_stamp\_chars\_positioned\_td. Google clean is the one number that
+moved inside a day, to 21, which is why no class was parked under a live run.
 
-* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase, round.py --status and status.py.
-* **No stage is stopped.** health.py --stalled prints "nothing is stopped".
-* **progress.py appended nothing.** The row for 2026-12-20 was already written, so there was nothing to commit for it, and no past row was touched.
-* **STEP 4 D not applied.** status.py reads the fixer WORKING on a beacon a few minutes old and health.py puts fix at 0.1 h, so the slot is held by a run that is working, not by a dead one. round.py --release-fixer --force was not run.
-* **STEP 4 C not applied.** round.py --phase prints fix, so no phase is done and there is nothing to reopen.
-* **measure-google is unreadable on this pod, not stopped.** 26 of 244 can be read because the rest carry a hash whose .docx is not on this pod. The Google store itself is complete at 244 and reads 21 clean - that is where this pass's +8 came from.
+**measure-google cannot be read from this pod, and that is structural.** 26 of 244 answered. Checked,
+not assumed: corpus-convert.py --status reports no corpus PDFs, no cached docx, stamp none. The clone
+holds no corpus sources, so the Google leg can only be read across time from the PROGRESS.md columns.
 
-## The flat row, with the attempt count beside it
+**The live fixer claim was not released.** round.py reads the claim live with a recent beacon, doing
+"report: floating-table arm measured and reverted, writing the final message". A run writing its message
+is not a dead run, and forcing the slot free would put a second run into the engine beside one that may
+still be writing. What would change that: the same claim with no beacon and no commit after the stale
+window, and then the release is the correct call.
 
-docx open 161 to 161 and txt failing 11 to 11, unchanged for another pass, with 4 attempt(s) in 3 h beside it. The .txt counter has read 11 on every row since 10 Dec and the .docx counter has not gone below 161 since 11 Dec. Attempts are being recorded and kept - 3 kept in the last day - so the fixer is running; the two outcome counters are not moving with it. Written into BLOCKERS.md.
-
-## STEP 5 - decided on the evidence, not deferred
-
-Both outcome counters are flat past a day, so this is a decision and not a coordination problem. I did not park a class with classpick.py --exhaust: pending.py lists rows closeable by a patch, so the work list is not empty of winnable items, and classpick.py refuses while that list is non-zero. I did not call the instrument wrong: the .txt ranking names 11 distinct documents, each with its own failing check ids. What the attempt log does show is a rotation problem - the last several attempts are regression rows reverted with no movement - while the kept work lands elsewhere. The fixer is the only cron allowed in the engine, so nothing here substitutes for it. What would overturn this: two consecutive passes recording no attempt at all, or a full day with no kept attempt.
-
-## Not done, because the tool does not exist here
-
-This watchdog has no cron tool, so STEP 3 and STEP 4 A and B could not run: no cron was listed, paused, resumed, deleted or recreated, no cron id changed, HEALTH-BRIEF's table is untouched, and no cron was left paused. The exact calls it would have made are written into BLOCKERS.md. Whether the fixer pair is enabled, paused or firing is unverified by this pass; the evidence that the work is live is repository evidence - the claim, the beacon and the attempt log - not platform evidence.
+All of this is in BLOCKERS.md, with the exact cron calls this pod could not make.
