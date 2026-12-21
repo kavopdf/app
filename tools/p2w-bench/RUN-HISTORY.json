@@ -1,29 +1,5 @@
 [
  {
-  "agents": [
-   "row--01",
-   "pageA-04",
-   "pageB-02"
-  ],
-  "attempts": 4,
-  "class": "00_page_count",
-  "counted": [
-   [
-    "00_page_count",
-    4
-   ]
-  ],
-  "docs_improved": 4,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "05:15",
-  "started_ts": 1797119124.7591434,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started_ts": 1797132737.8972514,
   "started": "09:02",
   "ended_ts": 1797136761.6438508,
@@ -1113,5 +1089,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 30.6
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "regression:351_omr_answer_sheet",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797858409.6428885,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "18:18",
+  "started_ts": 1797857311.1048625,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 18.3
  }
 ]

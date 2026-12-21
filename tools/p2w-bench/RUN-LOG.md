@@ -199,3 +199,4 @@
 | 21 Dec 18:36 | fixer | attempt regression:351_omr_answer_sheet -> reverted (0/6 moved) |
 | 21 Dec 19:54 | classifier | slot claimed - classifier running |
 | 21 Dec 19:30 | fixer | slot claimed - fixer running |
+| 21 Dec 19:57 | fixer | attempt 18_displacement -> reverted (8/61 moved) |

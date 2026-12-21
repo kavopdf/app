@@ -5166,7 +5166,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:351_omr_answer_sheet": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-19 23:50",
@@ -5187,10 +5187,36 @@
     "at": "2026-12-21 18:07",
     "outcome": "reverted",
     "reason": "ATTEMPT 4 - refuted by measurement: p2w.pitchinline=1 (move each cell's pitch into w:line, w:before=0, so a reader that ignores lineRule=exact lays its own height instead of height+pitch) converted this document and rendered it in LibreOffice. Result: digits 277.3 -> 276.1 pt against the source's 277.8 (0.5 pt out becomes 1.7 pt out - WORSE), signature unchanged at 666.8 against 767.3, OMR line unchanged at 699.9 against 800.6. The property moves the cell content and not the footer gap, so it is not the term that places the footer, and on the digits it is a loss. Not landed; tree untouched (byte-level arm, no engine change to revert). WHAT THIS NARROWS: the 100.5 pt footer error is decided by the gap the engine computes from its flow, and the flow's remaining excess is in the cell charge - already measured in attempt 3 (removing it takes the Google worst from 85.4 to 15.1 pt). The last 9.56 pt on the digits in Google is NOT reachable through the cell pitch."
+   },
+   {
+    "at": "2026-12-21 18:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5 - the cell-growth-over-the-declared-line arm, rebuilt on the tree engine bd92cc904 and measured on Google through Drive for the document AND for the five it is refused on. WHAT IT DOES: googleLineGrowthTw(size, declaredTw) returns 0 where the cell already declares a full line box, so the invented per-row charge (15 rows x 6.11 pt = 1830 tw) stops being charged. WHAT IT GAINS: 351_omr_answer_sheet Google 40/42 stays, worst_dy 85.4 -> 15.1 pt (-70.3), and LibreOffice 41/42 -> 42/42 - 18_displacement GAINED, the document becomes clean on the second renderer. WHAT IT COSTS, AND THIS IS WHY IT CANNOT LAND: five documents each gain ONE run outside Google's 4-run displacement budget, 314_tender_rfp_boq 69->70, 325_demat_holdings_statement 80->81, 326_itr_computation 72->73, 333_datasheet_spec_tables 112->113, 381_incident_report_timeline 63->64, and on 326 three runs move 25.62 -> 38.07 pt ('ANANYA RAO', 'Place: Bengaluru Date: 18-03-2024') with 'e-Filed under the Digital Signature of t' joining at 39.87. THE MECHANISM: the five each restore one large mid-page before-gap the invented charge had been shaving (5922, 8691, 5969, 5711, 7301 twips, none of them at a page top - w:before-after-pagebreak and w:before-first-para stay 0 in all five), and Google lays that restored gap 12 pt differently from the source. NOTHING BECOMES CLEAN IN GOOGLE, so no document gets worse for nothing. THIS CORRECTS THE PREVIOUS RUN: its 'not one check lost or gained on any of the five' was true and blind - a document already failing 18_displacement keeps its count however much fidelity it loses. regress.py now carries that movement (displacement_worse()). ENGINE REVERTED, corpus reconverted at bd92cc904, the six records restored to their HEAD measurements, regress.py --check PASS.",
+    "total": 6
    }
   ],
+  "last": "21 Dec 18:36",
   "last_attempt": "2026-12-21T12:37Z",
-  "state": "open"
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 6,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ATTEMPT 5 - the cell-growth-over-the-declared-line arm, rebuilt on the tree engine bd92cc904 and measured on Google through Drive for the document AND for the five it is refused on. WHAT IT DOES: googleLineGrowthTw(size, declaredTw) returns 0 where the cell already declares a full line box, so the invented per-row charge (15 rows x 6.11 pt = 1830 tw) stops being charged. WHAT IT GAINS: 351_omr_answer_sheet Google 40/42 stays, worst_dy 85.4 -> 15.1 pt (-70.3), and LibreOffice 41/42 -> 42/42 - 18_displacement GAINED, the document becomes clean on the second renderer. WHAT IT COSTS, AND THIS IS WHY IT CANNOT LAND: five documents each gain ONE run outside Google's 4-run displacement budget, 314_tender_rfp_boq 69->70, 325_demat_holdings_statement 80->81, 326_itr_computation 72->73, 333_datasheet_spec_tables 112->113, 381_incident_report_timeline 63->64, and on 326 three runs move 25.62 -> 38.07 pt ('ANANYA RAO', 'Place: Bengaluru Date: 18-03-2024') with 'e-Filed under the Digital Signature of t' joining at 39.87. THE MECHANISM: the five each restore one large mid-page before-gap the invented charge had been shaving (5922, 8691, 5969, 5711, 7301 twips, none of them at a page top - w:before-after-pagebreak and w:before-first-para stay 0 in all five), and Google lays that restored gap 12 pt differently from the source. NOTHING BECOMES CLEAN IN GOOGLE, so no document gets worse for nothing. THIS CORRECTS THE PREVIOUS RUN: its 'not one check lost or gained on any of the five' was true and blind - a document already failing 18_displacement keeps its count however much fidelity it loses. regress.py now carries that movement (displacement_worse()). ENGINE REVERTED, corpus reconverted at bd92cc904, the six records restored to their HEAD measurements, regress.py --check PASS.",
+  "reasons": [
+   "ATTEMPT 5 - the cell-growth-over-the-declared-line arm, rebuilt on the tree engine bd92cc904 and measured on Google through Drive for the document AND for the five it is refused on. WHAT IT DOES: googleLineGrowthTw(size, declaredTw) returns 0 where the cell already declares a full line box, so the invented per-row charge (15 rows x 6.11 pt = 1830 tw) stops being charged. WHAT IT GAINS: 351_omr_answer_sheet Google 40/42 stays, worst_dy 85.4 -> 15.1 pt (-70.3), and LibreOffice 41/42 -> 42/42 - 18_displacement GAINED, the document becomes clean on the second renderer. WHAT IT COSTS, AND THIS IS WHY IT CANNOT LAND: five documents each gain ONE run outside Google's 4-run displacement budget, 314_tender_rfp_boq 69->70, 325_demat_holdings_statement 80->81, 326_itr_computation 72->73, 333_datasheet_spec_tables 112->113, 381_incident_report_timeline 63->64, and on 326 three runs move 25.62 -> 38.07 pt ('ANANYA RAO', 'Place: Bengaluru Date: 18-03-2024') with 'e-Filed under the Digital Signature of t' joining at 39.87. THE MECHANISM: the five each restore one large mid-page before-gap the invented charge had been shaving (5922, 8691, 5969, 5711, 7301 twips, none of them at a page top - w:before-after-pagebreak and w:before-first-para stay 0 in all five), and Google lays that restored gap 12 pt differently from the source. NOTHING BECOMES CLEAN IN GOOGLE, so no document gets worse for nothing. THIS CORRECTS THE PREVIOUS RUN: its 'not one check lost or gained on any of the five' was true and blind - a document already failing 18_displacement keeps its count however much fidelity it loses. regress.py now carries that movement (displacement_worse()). ENGINE REVERTED, corpus reconverted at bd92cc904, the six records restored to their HEAD measurements, regress.py --check PASS."
+  ],
+  "skipped_at": "21 Dec 18:36",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:35_four_typefaces_one_page": {
   "attempts": 5,
