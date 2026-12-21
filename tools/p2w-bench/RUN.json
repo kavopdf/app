@@ -1,16 +1,13 @@
 {
- "agents": [
-  "regrbisect which commit moved the score, read-only-01",
-  "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01"
- ],
- "attempts": 4,
- "class": "regression:22_invoice_four_columns_txtpos",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797896788.1741195,
+ "started": "05:16",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "04:26",
- "started_ts": 1797893789.499894
+ "needs_human": 0
 }
