@@ -34930,3 +34930,4 @@
 {"t": 1797849336.1581862, "ist": "16:05:36", "ev": "beat", "d": "score-slice: slice 1 starting, 16 to go"}
 {"t": 1797849350.3058918, "ist": "16:05:50", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-01 (2 in this pass)"}
 {"t": 1797849361.5062375, "ist": "16:06:01", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (4 in this pass)"}
+{"t": 1797849372.823458, "ist": "16:06:12", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (6 in this pass)"}
