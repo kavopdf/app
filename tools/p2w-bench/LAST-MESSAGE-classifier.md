@@ -1,17 +1,17 @@
 # P2W Classifier - Run Report
 
-**21 Dec 2026 · 05:54 IST**
+**21 Dec 2026 · 07:56 IST**
 
 > 38 classes cover 223 failing documents across 243 measured in Google.
 
-This run found the pipeline already in the fix phase, checked the Google capability table against the measurement, found it behind the results and regenerated it before standing down. No document was reclassified and no class was re-sorted; the slot was claimed for the regeneration and released clean.
+This run found the pipeline already in the fix phase, so it classified nothing new. It did check the Google capability table against the measurement that keeps arriving, found it behind the newest results on the shape-anchor class, and regenerated it before standing down. No document was re-sorted and no class was written by hand; the slot was claimed for the regeneration and released clean.
 
 ## Classes, biggest first
 
 | class | documents | also failing in LibreOffice |
 |:--|--:|--:|
 | `18\_displacement` | **217** | 147 |
-| `59\_shape\_anchor` | **77** | 50 |
+| `59\_shape\_anchor` | **78** | 50 |
 | `04\_chars\_missing` | **61** | 9 |
 | `23\_line\_pitch` | **60** | 17 |
 | `60\_text\_column\_right\_edge` | **56** | 36 |
@@ -38,4 +38,3 @@ This run found the pipeline already in the fix phase, checked the Google capabil
 
 The top class is `18\_displacement` at 217 documents. Take one class at a time and let the gate decide.
 
-## 21 Dec 06:49 IST - stood down: phase is fix. Nothing classified this run. Google capability table checked and current (38 rows), so no refresh was needed.
