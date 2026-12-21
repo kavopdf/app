@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-zd2hisra/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-bho57ooj/351_omr_answer_sheet.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -287,5 +287,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-zd2hisra/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-bho57ooj/351_omr_answer_sheet.pdf"
 }
