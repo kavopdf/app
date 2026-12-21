@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:32` agent landed: 60_colright / B -> FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md
 - `12:32` attempt 4 on regression:balance-sheet-two-columns-of-figures -> lead
 - `12:51` attempt 5 on regression:balance-sheet-two-columns-of-figures -> reverted
 - `13:24` attempt 31 on 18_displacement -> lead (0/47 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:06` agent landed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 -> FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md
 - `21:06` agent landed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 -> FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md
 - `21:16` attempt 1 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
+- `21:21` attempt 2 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
 
 ## Where the rest of the state lives
 

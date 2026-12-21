@@ -94,3 +94,26 @@ the 41 documents above include the stamps, the seals, the forms, the equations a
 **This is not a claim that all 41 have the same cause.** The mechanism is proved for `05` only: its
 ring is 69 characters the export does not carry, and the angle is not why. The other 40 need their
 own export read before anyone says they are the same defect.
+
+## Attempt 2 — the box-width lever, also refuted
+
+The `ringW` comment records the one parameter that had ever changed whether Google keeps the ring
+text: `length + 1.5 em` lost 12 of 83 matched runs (71/83) and `length + 0.6 em` lost none (41/43).
+That is the lever to test, because it is the only measurement in the file that ever showed the ring
+text surviving the export at all.
+
+    ringW = max(length, 2) + size * 1.5   →  ConvertOne  →  probe-docx.sh --docx
+
+    GOOGLE   36/42 FAIL      (identical to HEAD, to the digit)
+      04_chars_missing  render=86    17_matched_runs  83 -> 20
+      59_shape_anchor   63 -> 0      45_char_accuracy  100 -> 91
+
+So the width does not restore the text either. Two parameters that both once moved this document —
+the angle and the width — now move nothing, which says the change since 15 Nov is not in the ring
+construct's own parameters but in how the drawing reaches the export.
+
+**What attempt 3 should test:** whether Google exports text from a `v:shape` (VML) text box at all,
+by building one document whose ring is VML rather than `wps:wsp`. If VML text survives the export,
+the construct is the answer for all 41 documents in the class; if it does not, the class is closed by
+the renderer and the only route left is an inline text layer, which then has to be measured against
+`05_chars_extra` before it can be kept.

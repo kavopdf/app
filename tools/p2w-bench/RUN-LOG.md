@@ -1,4 +1,3 @@
-| 18 Dec 18:03 | fixer | slot claimed - fixer running |
 | 18 Dec 18:15 | fixer | attempt 00_page_count -> kept (1/3 moved) |
 | 18 Dec 18:17 | fixer | attempt 00_page_count -> reverted (0/4 moved) |
 | 18 Dec 18:32 | fixer | attempt 00_page_count -> lead (0/4 moved) |
@@ -198,3 +197,4 @@
 | 21 Dec 20:04 | fixer | slot FORCED released - no reason given |
 | 21 Dec 21:13 | fixer | slot claimed - fixer running |
 | 21 Dec 21:16 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
+| 21 Dec 21:21 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 21:13 → running IST · 6 min**
+**21 Dec 2026 · slot 21:13 → running IST · 8 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (79 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 21:16 | **reverted** | 0/42 | EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_ch |
+| 21:21 | **reverted** | 0/42 | ATTEMPT 2: the ringW box-width lever. The code comment records 05 at 41/43 with length+0.6 em and 71/83 matched runs at length+1.5 em, so the width was the one parameter that had ever moved whether Google keeps the ring text. Emitted the same 69 boxes at length+1.5 em (ringW 0.6 -> 1.5) and measured |
 
 ## Why nothing moved, in this run's own words
 
@@ -95,12 +96,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:13 → running · 6 min |
+| Slot window | 21:13 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 14 |
-| Longest silence | **2.9 min** — from 21:13:23, after `slot claimed, taking pending row 1 (regression:05_round_company_seal_c` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 3 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 22 |
+| Longest silence | **4.2 min** — from 21:17:04, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 8 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,8 +109,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `#############` |
+| record - attempt, handoff, class rows | **0 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
