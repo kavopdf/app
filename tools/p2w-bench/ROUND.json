@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797884931.357916
   },
-  "fixer_doing": "corpus-slice: 20 of 157 converted",
-  "fixer_doing_since": 1797885109.8891144,
+  "fixer_doing": "row 1 attempt 3 refuted with measurement; 18_displacement autoEm arm refuted; writing report",
+  "fixer_doing_since": 1797887258.8176978,
   "fixer_engine_at_claim": "fc2f850",
-  "fixer_last_beat": 1797885109.889115,
+  "fixer_last_beat": 1797887258.8176982,
   "fixer_started": 1797884931.357916,
   "history": [
     {
