@@ -198,3 +198,4 @@
 | 21 Dec 09:10 | fixer | slot FORCED released - no reason given |
 | 21 Dec 09:20 | fixer | slot claimed - fixer running |
 | 21 Dec 09:36 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
+| 21 Dec 10:00 | fixer | slot claimed - fixer running |

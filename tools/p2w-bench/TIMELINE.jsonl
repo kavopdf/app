@@ -34344,3 +34344,20 @@
 {"t": 1797825969.561062, "ist": "09:36:09", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797825970.2499068, "ist": "09:36:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797825970.3895304, "ist": "09:36:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797827437.6285605, "ist": "10:00:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797827437.6397989, "ist": "10:00:37", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 40 min, found dead, no beat"}
+{"t": 1797827437.663797, "ist": "10:00:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797827437.6844423, "ist": "10:00:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827449.1033578, "ist": "10:00:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827457.527121, "ist": "10:00:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827461.9093704, "ist": "10:01:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827466.5397995, "ist": "10:01:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827470.8675814, "ist": "10:01:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797827480.9309456, "ist": "10:01:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828883.634586, "ist": "10:24:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828888.057105, "ist": "10:24:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828892.6151927, "ist": "10:24:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828897.0833712, "ist": "10:24:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828901.850758, "ist": "10:25:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828906.1799932, "ist": "10:25:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797828938.3319097, "ist": "10:25:38", "ev": "beat", "d": "pod prep: corpus + jdk"}
