@@ -34912,3 +34912,4 @@
 {"t": 1797849140.1582606, "ist": "16:02:20", "ev": "beat", "d": "p2w.py: scoring salary-slip-corporate (2 in this pass)"}
 {"t": 1797849149.603545, "ist": "16:02:29", "ev": "beat", "d": "score-slice: slice 1 starting, 44 to go"}
 {"t": 1797849163.0534227, "ist": "16:02:43", "ev": "beat", "d": "p2w.py: scoring scan-form-clean-05 (2 in this pass)"}
+{"t": 1797849173.0849006, "ist": "16:02:53", "ev": "beat", "d": "p2w.py: scoring scan-receipt-07 (4 in this pass)"}
