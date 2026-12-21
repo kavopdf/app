@@ -35214,3 +35214,13 @@
 {"t": 1797867983.521851, "ist": "21:16:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797867993.9105835, "ist": "21:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797867998.3977036, "ist": "21:16:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797868019.5577512, "ist": "21:16:59", "ev": "attempt", "d": "regression:05_round_company_seal_curved_text -> reverted"}
+{"t": 1797868019.5841258, "ist": "21:16:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797868019.6071782, "ist": "21:16:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797868024.1124933, "ist": "21:17:04", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797868050.2621186, "ist": "21:17:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797868061.1056697, "ist": "21:17:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797868092.9140975, "ist": "21:18:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797868103.8077493, "ist": "21:18:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797868122.3663397, "ist": "21:18:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797868132.8635328, "ist": "21:18:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

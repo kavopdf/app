@@ -1825,3 +1825,4 @@
 {"_list": "notes", "_entry": {"at": "12:58", "text": "agent landed: general-purpose / A -> FINDINGS/20DEC-18DISPLACEMENT-THREE-CLUSTERS-PARTITION-217-agent.md"}}
 {"_list": "notes", "_entry": {"at": "15:07", "text": "attempt 1 on regression:table-across-page-break-repeated-header -> reverted (0/1 moved)"}}
 {"_list": "notes", "_entry": {"at": "15:21", "text": "agent deployed: regression:table-across-page-break-repeated-header / A - bisect 6179d975b on the four scans that refuse the table - two builds, four docu"}}
+{"_list": "notes", "_entry": {"at": "18:34", "text": "agent deployed: regression:table-across-page-break-repeated-header / Explore - map all 185 pending rows by kind and failing check, and the past-attempt reasons"}}

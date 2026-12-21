@@ -885,23 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 35,
+  "attempts": 36,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-07 08:24",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "engine: a ticked box is placed by a TAB STOP, not by 383 padding spaces (391 41/42 -> 42/4"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Bisected the worst regression on the board and proved its commit, then refuted the first fix by measurement. BISECT (one document, engine rebuilt at each commit, share5 via p2w's own position()): ead0",
-    "total": 243
-   },
    {
     "at": "2026-12-07 14:49",
     "changed": {
@@ -1129,13 +1115,25 @@
     "outcome": "reverted",
     "reason": "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
     "total": 5
+   },
+   {
+    "at": "2026-12-21 20:02",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no separation at all. The two groups are the same population by table count, so no construct gate can be written on this evidence, and the 8 that improve cannot be selected without a rule for specific documents, which OWNERSHIP 5 forbids. Arm closed on three measured approaches: the corpus measurement (25 worse), the trim sweep (4 of 5 deepen), and this feature probe (no discriminator).",
+    "total": 61
    }
   ],
   "last": "21 Dec 20:02",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 5,
+  "last_total": 61,
   "outcomes": [
    "lead",
    "error",
@@ -1172,13 +1170,14 @@
    "reverted",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
+  "reason": "third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no separation at all. The two groups are the same population by table count, so no construct gate can be written on this evidence, and the 8 that improve cannot be selected without a rule for specific documents, which OWNERSHIP 5 forbids. Arm closed on three measured approaches: the corpus measurement (25 worse), the trim sweep (4 of 5 deepen), and this feature probe (no discriminator).",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1214,7 +1213,8 @@
    "ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 PASS (med_dy +1.2/+0.8/+0.2/-0.5/-1.2), a linear 0.048 pt per twip crossing zero near 25 tw. REFUTED ON THE OTHER LEG: LibreOffice honours w:before 1:1, so a trim moves the table there, and on the 14-document panel trim 20 made every covered document worse (22_invoice 0.32->3.34, gst-invoice 13.32->23.98, eway-bill 0.19->0.62, 16_right_aligned 0.03->0.53). So the trim is NOT landed; only the property exists so the next run can take a per-document value without a build. Why it failed: a single trim cannot be right for both renderers, because the gap it removes is delivered at ~1:1 by one and at ~0.3 by the other.",
    "ATTEMPT 3 OF THIS RUN, A THIRD APPROACH: attribute the one non-neutral document and scope it out. 22_invoice_four_columns_txtpos was the only panel document the pass moved at trim 0 (+0.80). Attributed one table at a time with a new P2W_ROWGAP_ONLY selector: table 1 +0.00, table 2 +0.80. Table 2's spacer sits behind another spacer with w:line=1 exact; the render shows the table body's median dy is +2.82 pt in BOTH renders - the table did not move - while the elements under it went 1.30 pt further down, so the row grew ~26 tw more than the gap removed. LANDED as a scope, not as a fix: the pass now skips a spacer preceded by a hairline spacer rather than guessing its constant. MEASURED after: 22_invoice 0.32->0.32, 362 0.07->0.07, 16_right_aligned 0.03->0.01, eway-bill 0.19->0.19, gst-invoice 13.32->13.32 - LibreOffice neutral on every panel document at trim 0 - and the blast radius falls from 64 documents/90 tables to 61/81. Committed c773bb3ce. No document moved, so this is a lead, not a kept.",
    "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
-   "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked."
+   "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
+   "third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no separation at all. The two groups are the same population by table count, so no construct gate can be written on this evidence, and the 8 that improve cannot be selected without a rule for specific documents, which OWNERSHIP 5 forbids. Arm closed on three measured approaches: the corpus measurement (25 worse), the trim sweep (4 of 5 deepen), and this feature probe (no discriminator)."
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T08:13Z",
@@ -1683,6 +1683,69 @@
   "attempts": 1,
   "history": [],
   "last_attempt": "2026-12-07T14:25Z",
+  "state": "open"
+ },
+ "INSTRUMENT_docx_gate_blind_to_the_change": {
+  "attempts": 1,
+  "first_seen": "2026-12-21 15:11",
+  "history": [
+   {
+    "at": "2026-12-21 20:41",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/regress.py"
+     ],
+     "last_engine_commit": "21688bec0"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt - attempt 1. regress.py --check printed PASS on a commit that moved 62 documents' word/document.xml and was not measured on them; every clause compares two stored numbers and for those documents both numbers are the same number. The docx leg now refuses: a built .docx whose word/document.xml no verdict of its own names is a document the gate has no number for. Measured on the same build, same pod: HEAD's regress.py PASS; this one REFUSED naming 62 (rowgap post-pass on). Clean tree still PASS in 2.7 s."
+   }
+  ],
+  "last_attempt": "2026-12-21T15:39Z",
+  "state": "open"
+ },
+ "INSTRUMENT_lo_clean_count_read_an_empty_name_field": {
+  "attempts": 1,
+  "first_seen": "2026-12-21 15:38",
+  "history": [
+   {
+    "at": "2026-12-21 21:08",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/report.py"
+     ],
+     "last_engine_commit": "7d266cace"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, not a class attempt. report.py read a document's name from the row's `name` field to run the byte test on the LibreOffice store; all 244 rows in benchmarks/gverify-lo/ carry `name: \"\"` (the writer stamps `document` instead), so the byte test never ran, the code fell back to the engine stamp, and the report printed 63 documents clean on the engine in the tree while gverify.py --matrix printed 70 of 244 on that same engine. Fixed by reading the name from the filename, which is how every other reader in the pipeline finds it. Measured before/after on the same store: 63 -> 70, agreeing with gverify --matrix. Root cause named by an agent: verify_google.py:7077 stamps res[\"document\"] and never res[\"name\"]."
+   }
+  ],
+  "last_attempt": "2026-12-21T15:39Z",
+  "state": "open"
+ },
+ "INSTRUMENT_lo_store_row_carried_no_name": {
+  "attempts": 1,
+  "first_seen": "2026-12-21 15:39",
+  "history": [
+   {
+    "at": "2026-12-21 21:09",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/verify_google.py"
+     ],
+     "last_engine_commit": "6f31ea18f"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, the ROOT CAUSE of the report bug this run fixed at the reader. verify_google.py stamped res['document'] and never res['name'], and gverify.py collect_lo writes that dict as the LibreOffice store row - so 244 of 244 LO rows carried `document` and 0 carried `name`, while the Google half escaped because gverify.py re-wraps it with a name. Measured before and after on one document, same build: 362_price_list_dense row name None -> '362_price_list_dense', verdict unchanged 42/42, 0 failing, engine bd92cc904b0c3beb. regress.py --check PASS - a key cannot move a verdict."
+   }
+  ],
+  "last_attempt": "2026-12-21T15:39Z",
   "state": "open"
  },
  "INSTRUMENT_score_starvation": {
@@ -2353,7 +2416,7 @@
   "status": "OPEN"
  },
  "open:table-across-page-break-repeated-header": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2367,9 +2430,22 @@
     "outcome": "kept",
     "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the",
     "total": null
+   },
+   {
+    "at": "2026-12-21 21:10",
+    "changed": {
+     "files": [
+      "benchmarks/gverify-lo/table-across-page-break-repeated-header.json"
+     ]
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "reason": "The one document on a clean tree whose stored verdict names bytes no build emits (Google row docxml 20c50434; HEAD's manifest and this build both say d677f6a8). Re-measured the LibreOffice leg on the current bytes: 45/47 before and after, failing 18_displacement and 44_header_footer - the verdict is unchanged, so this document was never mis-scored, its row was merely written by a build that no longer exists. The row now carries its own name (the writer fix in this run) so the byte test can find it. The GOOGLE row is still stale and needs a real Google render, which is the :20 gverify cron's job, not a slot's."
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-21T15:40Z",
   "last_engine": "f8e22bf28",
   "outcomes": [
    "kept"

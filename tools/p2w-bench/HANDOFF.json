@@ -386,10 +386,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "18:34",
-   "text": "agent deployed: regression:table-across-page-break-repeated-header / Explore - map all 185 pending rows by kind and failing check, and the past-attempt reasons"
-  },
-  {
    "at": "20:10",
    "text": "attempt 3 on regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved)"
   },
@@ -624,6 +620,10 @@
   {
    "at": "21:06",
    "text": "agent landed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 -> FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md"
+  },
+  {
+   "at": "21:16",
+   "text": "attempt 1 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"
   }
  ],
  "plan": "",
