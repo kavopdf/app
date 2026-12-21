@@ -853,3 +853,4 @@
 {"at": "2026-12-21 21:24", "attempt": 3, "class": "regression:05_round_company_seal_curved_text", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-21 21:27", "attempt": 4, "class": "regression:05_round_company_seal_curved_text", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-21 21:32", "attempt": 4, "class": "regression:05_round_company_seal_curved_text", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-21 23:36", "attempt": 1, "class": "regression:041122-Account_Opening_Form", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

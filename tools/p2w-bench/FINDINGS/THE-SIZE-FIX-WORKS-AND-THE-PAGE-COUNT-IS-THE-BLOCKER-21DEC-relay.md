@@ -93,3 +93,30 @@ subprocess.run([cc.java_bin()]+cc._jvm_props()+['-cp',cc.DEFAULT_CP,'ConvertAll'
 
 `corpus-convert.py --force -j 1` with `JAVA_TOOL_OPTIONS=-Xmx600m` **does** rebuild all 244 in
 2.2 min and is the reliable path; the `--only`/`--force` pair on `corpus-slice.py` is not.
+
+## 6. A second agent measured the row height — and found the duplicate where the first finding said it was
+
+Measured with PyMuPDF on the source and an ElementTree parse of the emitted `.docx`:
+
+* The source draws the FORM NO.60 table as **20 numbered rows**, pitch **17.51 pt**, block height
+  **458.2 pt**, all on **one page**. The emitted table is **24 rows** and `w:trHeight` sums to
+  **16 649 tw = 832.45 pt**.
+* **Row 22 (Verification) is the whole of the growth: 231.5 -> 479.8 pt, +248.3 pt of the +396.0.**
+  Its middle cell holds 258 words at `w:line="24" exact` (1.2 pt) in **17 paragraphs**, and the same
+  258 words appear a **second time in the 22.8 pt column** — identical token sequence. In a 22.8 pt
+  measure those 258 words lay out as **252 line boxes** at 1.2 pt each = **302.4 pt** against a
+  declared 231.5 pt row.
+* The code: `DocxWriter.java:10518` `cellParaXml(...)` writes each page line as its own paragraph
+  inside the 456-twip cell; `DocxWriter.java:10800` turns the clamped 1 pt into the 24-twip line
+  box; `DocxWriter.java:10609` is the `w:sz` floor.
+
+**So the phantom column is real — it is row 22, not every row.** §1 of this file is right that
+column 2 is empty in rows 1-7 and wrong to conclude there is no duplicate anywhere: rows 8-23 were
+not examined. The next run should attack the duplicate-into-a-sliver construct in row 22, which is
+general (a cell that repeats a sibling's text into a measure it cannot fit) and is independent of
+the size fix.
+
+Also measured, and it corrects this file: the source's body text is **10.0 pt**, not 6 pt. Setting
+every run in the document to 6 pt renders **21 pages**; the FORM NO.60 table alone at 6 pt renders
+10; the non-table body at 6 pt renders 11. The 13 this run measured came from the `tmScale` patch
+and is a different transformation from all three.

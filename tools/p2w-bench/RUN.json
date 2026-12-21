@@ -1,7 +1,7 @@
 {
  "agents": [],
  "attempts": 1,
- "class": "",
+ "class": "regression:041122-Account_Opening_Form",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

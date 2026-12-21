@@ -35372,3 +35372,13 @@
 {"t": 1797876541.981233, "ist": "23:39:01", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797876542.7089846, "ist": "23:39:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797876542.8551579, "ist": "23:39:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797876420.2283263, "ist": "23:37:00", "ev": "attempt", "d": "regression:041122-Account_Opening_Form -> reverted"}
+{"t": 1797876420.2531717, "ist": "23:37:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797876420.2775912, "ist": "23:37:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797876424.7364032, "ist": "23:37:04", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797876436.3061645, "ist": "23:37:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797876446.9327202, "ist": "23:37:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797876448.5164957, "ist": "23:37:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797876459.238427, "ist": "23:37:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797876503.1199088, "ist": "23:38:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797876513.7774916, "ist": "23:38:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
