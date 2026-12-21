@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797820029.038479
   },
-  "fixer_doing": "measuring the 18_displacement rigid offset above tables; testing the one-document Google route",
-  "fixer_doing_since": 1797820524.9480858,
   "fixer_engine_at_claim": "6179d975b",
   "fixer_last_beat": 1797820524.948086,
-  "fixer_started": 1797820029.038479,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
