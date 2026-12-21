@@ -35294,3 +35294,6 @@
 {"t": 1797870447.3341324, "ist": "21:57:27", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797870486.3493154, "ist": "21:58:06", "ev": "beat", "d": "corpus-slice: 10 of 158 converted"}
 {"t": 1797870496.6419024, "ist": "21:58:16", "ev": "beat", "d": "corpus-slice: 20 of 158 converted"}
+{"t": 1797870653.572672, "ist": "22:00:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797871117.1357126, "ist": "22:08:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797871302.2456868, "ist": "22:11:42", "ev": "beat", "d": "18_displacement line-box floor: proven 41/42->42/42 on 415 in Google, checking LO neutrality"}
