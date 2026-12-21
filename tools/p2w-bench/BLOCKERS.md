@@ -8181,3 +8181,52 @@ recorded on an engine that is not the one the tree compiles to. It is why `grest
 answers `the proof describes a252139c6eb989ca, the tree is bd92cc904b0c3beb - re-prove, do not
 guess`. **The next run must re-prove (`--prove OLD_OUT NEW_OUT`) before it trusts any corpus number
 on this pod**, and until then no engine change can land here.
+
+## 2026-12-22 00:05 IST, watchdog - nothing stopped, nothing moved, and the fixer is measuring against marks the tree does not write
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped": measure-google
+unreadable (27 of 244), matrix done (244 of 244, 234 on the engine in the tree), classify waiting,
+fix moving (9 attempt(s) in 3 h), txt moving (233 clean, 11 failing). `round.py --phase` says fix, round
+1 of 3, 145 open classes.
+
+**The trend row did not move, and that is the finding.** Today's row against the last: .docx open
+161 -> 161, .txt failing 11 -> 11, Google measured 244 -> 244, Google clean 21 -> 21. The fixer's
+attempt count beside it is 9 attempt(s) in 3 h. So attempts are being spent and nothing is landing:
+`RUN-LOG.md` for 21 Dec records one attempt kept (16:27, 1/244 moved) and reverted-with-numbers for
+18_displacement, 05_round_company_seal_curved_text (four times, 0/42) and 041122-Account_Opening_Form
+(23:37). The .txt column has read 11 failing since 2026-12-06.
+
+**STEP 4 C - `round.py --reopen` refused, correctly:** "the phase is fix, not done - there is nothing to
+reopen."
+
+**STEP 4 D - no slot was released, and none should have been.** `ROUND.json` shows the fixer slot
+claimed at 18:30 UTC, five minutes before this pass ran, with the claim age at 0.09 h. A claim that
+young is a live run, not a dead one. Releasing it would kill the attempt in flight, which is the exact
+mistake this file records for 03 Dec 18:03.
+
+**This watchdog still has no cron tool.** Its declared tool list carries no `cron` operation, so a paused
+or zombie cron cannot be moved by automation here. The exact calls, with the ids from HEALTH-BRIEF's
+table, are in the "This watchdog has no cron tool" section above; none was needed on this pass's
+evidence, and none could have been made.
+
+**STEP 5 decision - the instrument is what is not moving, not the approach.** The two documents the
+fixer keeps spending attempts on, 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled,
+are the same two this file records under the committed-corpus blocker: their committed marks were
+recorded on an engine that is not the one the tree compiles to (`grestamp.py` says the proof describes
+a252139c6eb989ca, the tree is bd92cc904b0c3beb). Both are also among the 11 .txt failures. So "reverted,
+0 moved" on those documents is a statement about a measurement taken against marks the build does not
+produce, not a statement about the construct.
+
+What I decided: **before another attempt on either of those two documents, the corpus is re-proved on
+this pod** - `corpus-convert.py --force -j 1`, then `grestamp.py --prove OLD_OUT NEW_OUT`, and the LO
+store stamped from the hash proof as the 17:15 row above sets out. Until then the fixer is not to read a
+reverted attempt on those two as evidence. I did not run it myself because the slot is held by a live
+run that is measuring right now, and rebuilding the corpus under it would corrupt the attempt in flight.
+
+The .txt column is not a class to park: the 11 failures are 11 documents with 1 to 4 failed checks each
+across Indic script, equation, pleading and form documents, and two of them are the same instrument case
+above. `classpick.py --exhaust` would be guessing at a class that does not exist.
+
+**What would overturn it:** a re-proved corpus where `regress.py --check` agrees with the committed
+marks, and the same attempt then still moves nothing - that would make the construct wrong rather than
+the instrument, and the next decision would be about the construct.
