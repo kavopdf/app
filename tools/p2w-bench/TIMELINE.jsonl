@@ -34153,3 +34153,5 @@
 {"t": 1797817376.0385544, "ist": "07:12:56", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1797817385.9604423, "ist": "07:13:05", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797817452.2236857, "ist": "07:14:12", "ev": "beat", "d": "corpus-slice: 10 of 177 converted"}
+{"t": 1797817462.115328, "ist": "07:14:22", "ev": "beat", "d": "corpus-slice: 20 of 177 converted"}
+{"t": 1797818478.562415, "ist": "07:31:18", "ev": "beat", "d": "attempt 4 on row 1 built and measured on both legs, reverted, writing the finding"}

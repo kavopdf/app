@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797816749.349579
   },
-  "fixer_doing": "corpus-slice: 10 of 177 converted",
-  "fixer_doing_since": 1797817452.2500377,
+  "fixer_doing": "attempt 4 on row 1 built and measured on both legs, reverted, writing the finding",
+  "fixer_doing_since": 1797818478.5625138,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797817452.250039,
+  "fixer_last_beat": 1797818478.5625145,
   "fixer_started": 1797816749.349579,
   "history": [
     {
