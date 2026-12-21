@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 07:57 → running IST · 37 min**
+**21 Dec 2026 · slot 07:57 → running IST · 43 min**
 
 ## Stage, and the two numbers that decide it
 
@@ -83,11 +83,11 @@ says Google honours 1:1 is worse than doing nothing. The third improves all thre
 
 | | |
 |---|---:|
-| documents carrying a fresh Google verdict from this arm | 144 |
+| documents carrying a fresh Google verdict from this arm | 144 of the corpus |
 | **WORSE** | **2** |
 | **BETTER** | **5** |
 | SAME | 137 |
-| clean, over the 144 | 17 → **18** |
+| clean, over the 144 measured | 17 → **18** |
 | page-count changes | **0** |
 
 `73_marksheet_subject_marks_grade` 41/42 → **42/42** (a document clean). `payslip-label-left-amount-right`
@@ -95,10 +95,22 @@ says Google honours 1:1 is worse than doing nothing. The third improves all thre
 `gst-invoice-multipage-item-table` 43 → 44. **Worse: `newsletter-3col-header-footer` 40 → 39 and
 `314_tender_rfp_boq` 44 → 43, both gaining `59_shape_anchor`.**
 
-**Reverted under OWNERSHIP 4d.** Two documents worse is two too many, and both losses are the same
-check, which is the whole narrowing target for the next run: withhold the change where an anchored
-drawing sits on the same page as the table. The Google and LibreOffice stores were restored from the
-byte-identical backup taken before the arm; the tree carries no engine change and no arm record.
+**Reverted under OWNERSHIP 4d.** Two documents worse is two too many. The Google and LibreOffice
+stores were restored from the byte-identical backup taken before the arm; the tree carries no engine
+change and no arm record.
+
+**And the gate I named for the next run does not exist - measured, not assumed.** A second agent was
+set on exactly that question and came back negative
+(`FINDINGS/21DEC-NO-ANCHORED-DRAWING-PROPERTY-SEPARATES-THE-TWO-59-LOSSES-21DEC-explore.md`). Every
+`wp:anchor` in this corpus is `wp:positionV relativeFrom="page"` with an absolute offset - there are
+**zero** paragraph-relative vertical anchors, so "an anchored drawing on the table's page" is true on
+**127 of the 133** documents that carry a pre-table spacer and cannot separate anything. The two
+losses are opposite in geometry: `newsletter-3col-header-footer` has **no pre-table spacer at all**
+(six page-fixed shapes below both tables), and `314_tender_rfp_boq` has three spacers with 79 anchors
+above the tables. `gst-invoice-multipage-item-table` has the configuration the gate would have
+refused and it **dropped** `59_shape_anchor` (43 -> 44). So the arm needs a **per-document
+measurement gate**, not a construct predicate - which is what this run's own numbers already said:
+safe on 137 of the 144 measured, worth one check on 5.
 
 ## The disagreements in this report, and what this run did about them
 
@@ -121,7 +133,7 @@ byte-identical backup taken before the arm; the tree carries no engine change an
 * **`very-long-single-column-table` is now the third document whose `word/document.xml` differs
   across two builds of the SAME engine** (`2dde22b3…` at 20 Dec 22:56, `1ac641e8…` at 21 Dec 02:32),
   alongside `330` and `itr`. Every rebuild retires its verdict for no reason.
-* **One sub-agent** ran this slot, and it is in `HANDOFF.json` as `debtA-01`: the debt-attribution
+* **Two sub-agents** ran this slot, and it is in `HANDOFF.json` as `debtA-01`: the debt-attribution
   read, which found the eleven debt rows were *published* at `f8e22bf28`, not caused by it - the
   corpus was rebuilt at `a22c9afe3` and only 2 documents moved into it. The rest of the run is this
   run's own measurement.
@@ -192,6 +204,8 @@ byte-identical backup taken before the arm; the tree carries no engine change an
 >
 >
 >
+>
+>
 > **The row rung is a per-renderer trade, and that is a measurement, not a suspicion.**
 >
 > The rung exists because Google lays a declared `w:trHeight` one 15-twip bucket ABOVE the
@@ -244,17 +258,18 @@ byte-identical backup taken before the arm; the tree carries no engine change an
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `debtA-01` | read the 20DEC debt finding and bisect which of a0fb | 08:31 | - | - |
+| `18_dB-01` | asked for the construct gate the reverted spacer arm | 08:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:57 → running · 37 min |
+| Slot window | 07:57 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
+| Tool beats | 23 |
 | Longest silence | **24.5 min** — from 08:05:24, after `measuring the 18_displacement rigid offset above tables; testing the o` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 36 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **38 min of 43 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -263,7 +278,8 @@ byte-identical backup taken before the arm; the tree carries no engine change an
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **10 min** | `######` |
-| fix - diagnose and change the engine | **24 min** | `################` |
+| fix - diagnose and change the engine | **24 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

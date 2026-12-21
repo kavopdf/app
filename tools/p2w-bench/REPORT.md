@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 07:57 → running IST · 37 min**
+**21 Dec 2026 · slot 07:57 → running IST · 44 min**
 
 
 ## Clean count
@@ -50,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -106,17 +108,18 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `debtA-01` | read the 20DEC debt finding and bisect which of a0fb | 08:31 | - | - |
+| `18_dB-01` | asked for the construct gate the reverted spacer arm | 08:40 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:57 → running · 37 min |
+| Slot window | 07:57 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
+| Tool beats | 23 |
 | Longest silence | **24.5 min** — from 08:05:24, after `measuring the 18_displacement rigid offset above tables; testing the o` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 36 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **38 min of 43 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,7 +128,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **10 min** | `######` |
-| fix - diagnose and change the engine | **24 min** | `################` |
+| fix - diagnose and change the engine | **24 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

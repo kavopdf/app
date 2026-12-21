@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| Rese-01 | Research: analysed the first 10 open regression rows - REGRESSION-BRIEF.md, only 3 of 10 have a named engine commit |  |  | 10:31 |  | running |  |
 | gene-01 | general-purpose: ranked the 9 candidate mechanisms for 362_price_list_dense's residual 7.67 pt; 3.18 measured as the spacer line term, 4.49 best explained by the r*size term on the flow lines - FINDINGS/20DEC-362-RESIDUAL-7.67-...-agent.md |  |  | 10:31 |  | running |  |
 | gene-02 | general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md |  |  | 10:31 |  | running |  |
 | 18_dA-02 | 18_d | A | read every finding on 18_displacement and 23_line_pitch and separate c | 11:43 | 11:04 | landed | tools/p2w-bench/FINDINGS/THE-SPACER-LINE-IS-CHARGED-170PC-AND-THE-21.6PC-LAW-IS-REFUTED-20DEC-fixer.md |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | regr-01 | regrA-02: Google Drive probe of a wide single-cell floating table (w:tblpPr) - LibreOffice leg measured on 18 probe files: any width >= the label's natural width stops the wrap (0.5x wraps to 3 lines, 0.9x to 2), 1.5x keeps the float, 3x kills the float and renders inline 48pt off; Google leg NOT measured (Drive upload refused: the s3key must be minted in the sub-agent's own session) |  |  | 07:34 |  | running |  |
 | regr-02 | regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt |  |  | 07:38 |  | running |  |
 | debtA-01 | debt | A | read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25 | 08:31 | 09:02 | running |  |
+| 18_dB-01 | 18_dis | B | asked for the construct gate the reverted spacer arm needs: is there a | 08:40 | 10:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:34` agent deployed: regression:table-across-page-break-repeated-header / Explore - map all 185 pending rows by kind and failing check, and the past-attempt reasons
 - `20:10` attempt 3 on regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved)
 - `20:11` agent deployed: Explore /  - 
 - `20:17` agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:38` agent deployed: regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt /  - 
 - `07:39` attempt 29 on 18_displacement -> lead (0/47 moved)
 - `08:31` agent deployed: debt / A - read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 mo
+- `08:40` agent deployed: 18_dis / B - asked for the construct gate the reverted spacer arm needs: is there a general p
 
 ## Where the rest of the state lives
 

@@ -1,6 +1,7 @@
 {
  "agents": [
-  "debtA-01"
+  "debtA-01",
+  "18_dB-01"
  ],
  "attempts": 1,
  "class": "",
