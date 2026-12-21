@@ -183,3 +183,33 @@ one property away: the same `vmlAt` call with `rotDeg = 0`.
 written the record, and the second wrote it again. `ATTEMPTS.json` therefore held four entries for
 three attempts. The later duplicate (21:27) was removed, so the row reads 3 attempts of 5 — the
 number that describes the work. No other field was touched.
+
+## Attempt 4 — upright VML. The marker probe was not representative. VML is refuted too.
+
+Built the ring as upright VML boxes (`rotation:0`), the one combination attempt 3 left open.
+
+    GOOGLE   34/42 FAIL      (HEAD is 36/42)
+      images on the exported page:  70 -> 10      <- the 60 ring boxes are DROPPED, not rasterised
+      drawings:                     1
+      17_matched_runs  83 -> 20     no ring text
+      35_rotation      57 -> 0      18_displacement  0 -> 1
+
+So the ring's characters vanish from the picture entirely, which is worse than a picture of them.
+
+**Correction to the section above.** The `VMLPROBEMARKER` probe proved that a `v:shape` textbox's
+text *can* reach the export; it did not prove that *these* boxes can. The marker was an inline
+`w:pict` at `left:0;top:0` with no page-relative margins; the ring's boxes are absolutely positioned
+with `mso-position-*-relative:page` and a per-box rotation, and Google's importer drops them.
+Four measurements now agree on one sentence:
+
+    wps:wsp, rotated       text lost, picture kept       (attempt 1 baseline, 36/42)
+    wps:wsp, upright       text lost, picture kept       (attempt 1, 35/42)
+    wps:wsp, wider         text lost, picture kept       (attempt 2, 36/42)
+    v:shape, rotated       text lost, picture kept       (attempt 3, 34/42)
+    v:shape, upright       text AND picture lost         (attempt 4, 34/42)
+
+**What that leaves.** No floating-box construct in this writer puts `05`'s ring characters into
+Google's export. The remaining route is not a construct but a layer: the same 69 characters as
+ordinary inline body text (which Google always exports) placed so they do not disturb the page, and
+measured on `05_chars_extra` before it can be kept. That is the next attempt and it is a different
+piece of work from anything tried today.

@@ -386,10 +386,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "20:11",
-   "text": "agent deployed: Explore /  - "
-  },
-  {
    "at": "20:17",
    "text": "agent deployed: regression:06_rect_paid_stamp_red_transparent / B - instrument spacing() on a build of this engine: print the box it computes for th"
   },
@@ -624,6 +620,10 @@
   {
    "at": "21:21",
    "text": "attempt 2 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"
+  },
+  {
+   "at": "21:33",
+   "text": "attempt 4 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"
   }
  ],
  "plan": "",
