@@ -273,11 +273,6 @@
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
  "history": [
   {
-   "at": "18:04",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "18:14",
    "how": "released",
    "plan": ""
@@ -369,6 +364,11 @@
   },
   {
    "at": "02:44",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "02:46",
    "how": "forced",
    "plan": ""
   }
@@ -628,7 +628,7 @@
  "plan": "",
  "run": {
   "started": "21:55",
-  "ended": "02:44",
+  "ended": "02:46",
   "ended_how": "forced"
  }
 }
