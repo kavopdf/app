@@ -1812,3 +1812,69 @@ runs passes: its `## Progress`, `## The txt` and `## Timing` sections are copied
 verbatim from `report.py`'s own output. The one thing it will not accept is a 103-minute understatement
 of its own slot, and a run that retyped "17 min" to get a green light would be writing the exact number
 this file exists to stop. **The fix is in `round.py`'s restamp, not in the message.**
+
+## 2026-12-21 18:05 IST watchdog - nothing stopped, the trend row has not moved, the slot is inside its stale window, and the txt leg is starved by queue order
+
+**health.py, all five rows.** corpus 244. measure-google unreadable 3 of 244 at 0.4 h (241 of 244
+verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod); matrix done 244 of 244 at
+0.4 h, of which 5 carry the engine in the tree; classify waiting at 1.1 h; fix moving, 4 attempt(s) in
+3 h at 0.4 h; txt moving 233 clean and 11 failing at 0.3 h. `health.py --stalled` exits 0 and prints
+"nothing is stopped". So this pass has no stopped stage to act on.
+
+**The trend row, with the fixer's attempt count beside it.** `progress.py` appended nothing - today's
+row already exists - and prints no change on any of its four figures: docx open 161 -> 161, txt failing
+11 -> 11, google 244 -> 244, google clean 21 -> 21. The fixer's count for the same window is 4
+attempt(s) in 3 h. The longer read: `docx open` has read 157, 158 or 161 on every row from 2026-12-14
+to today, and `txt failing` has read 11 on every one of those rows. The one figure that moved in that
+span is `google clean`, 13 -> 21 on the 2026-12-20 row, so the pipeline is producing - just not on the
+LibreOffice proxy or the .txt leg.
+
+**Slot: not released, and here is the measurement.** ROUND.json holds a fixer claim made 17:02 IST
+with the last beat at 17:32 IST - 32 minutes before this pass, inside `CLAIM_STALE_MIN["fixer"]` of 45
+- so `round.py --release-fixer --force` was NOT called. OWNERSHIP.md forbids releasing a slot that is
+still beating, and the claim's own `fixer_doing` is "row 1: 351_omr_answer_sheet - cell line-excess
+charge bounded by the declared box, rebuilding the corpus to measure it", which is live work, not a
+stale record. The run's report landed at 17:46 IST and RUN.json's `ended_ts` is still null: that is the
+shape of a run that wrote its message and kept working, which FIXER-BRIEF STEP 9b requires, not of one
+that died. What would overturn this: a beat older than the window with the phase still `fix` - then the
+slot is released with `--force` and this entry is amended with the release, not rewritten.
+
+**`round.py --reopen` was called and refused**, correctly: "refused: the phase is fix, not done - there
+is nothing to reopen." Round 1 of 3, phase fix, 243 of 244 documents scored, 145 open classes.
+
+**No cron tool, so a paused or zombie cron cannot be moved by automation.** This watchdog has no cron
+tool: it is not in this run's tool list, and `tool_search` for cron scheduling returns only unrelated
+Google, Hugging Face and Netlify operations. The calls this run would have made, with the fixer id read
+from HEALTH-BRIEF's table and not from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<fixer id from HEALTH-BRIEF>")
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at
+    cron(action="delete", cron_id="<id>")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)            # zombie run
+
+None was made, and this entry claims nothing about cron state. What this run can see instead is the
+slot and the beat, and both say the fixer is live.
+
+**STEP 5 decision on the .txt row, flat at 11 since 2026-12-14 - not parked, and the mechanism is queue
+order.** The 11 are `041122-Account_Opening_Form` (2 checks), `Account_Opening_Form_Fillable_filled`
+(2), `Prakashan_Print_Fidelity_Handbook` (4), `eq-inline-01` (1), `eq-matrix-05` (2),
+`legal-pleading-us-02` (1), `script-bengali-02` (2), `script-kannada-05` (2), `script-malayalam-06`
+(2), `script-tamil-01` (2), `script-telugu-03` (1). Five of the eleven are Indic-script documents and
+two are the same account form, so it is one coherent class and not eleven unrelated walls. It has had
+no attempts because nothing has picked it: `classpick.py` this pass answered "refused: PENDING FIRST:
+38 item(s) you can close", and `pending.py` prints PENDING (193), of which 191 have no verdict at all.
+The docx pending list has never emptied, so the leg that ranks below it is never reached. That is
+starvation by queue order, which is a different fact from a class proven unwinnable, and
+`classpick.py --exhaust` was not called: FIXER-BRIEF STEP 10 requires the numbers that say why, and
+this run has none - it has a shape, not a measurement. What would overturn this: a run that closes the
+pending list and still measures the same 11; or a measurement showing the five script documents fail on
+a construct the engine cannot emit. Then the class is parked with that measurement, not with this note.
+
+**Instrument notes, both left alone deliberately.** `health.py` prints "documents table: STALE - run
+docs-rank.py to rebuild it". `docs-rank.py` was run (it ignores `--help` and writes the table) and
+printed "200 failing, 13 clean, 0 refused, 31 stale"; the 31 stale rows are the pod-not-built fact, so
+the regenerated table was reverted rather than committed carrying a figure this pod cannot verify.
+The `measure-google` row reading `unreadable` is the same pod fact, already recorded in this file, and
+`gverify.py --report` agrees with `health.py` about it to the document: "NOT BUILT HERE: 244 of 244",
+3 of 3 current on the engine stamp.
