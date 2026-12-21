@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 13:05 → running IST · 35 min**
+**21 Dec 2026 · slot 13:05 → 13:45 IST · 40 min**
 
 
 ## Clean count
@@ -15,27 +15,28 @@
 | **Documents clean in LibreOffice** | **63** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 50 documents |
+| 2 checks from clean | 49 documents |
 | 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9786** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **851** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Restamp proof | 158 restamped row(s): 158 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (71 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       8 clean of 27 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       8 clean of 28 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (71 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -45,6 +46,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:24 | **lead** | 0/47 | FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEA |
+| 13:43 | **reverted** | 0/47 | ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 |
+| 13:43 | **lead** | 0/47 | ATTEMPT 3 OF THIS RUN, A THIRD APPROACH: attribute the one non-neutral document and scope it out. 22_invoice_four_columns_txtpos was the only panel document the pass moved at trim 0 (+0.80). Attributed one table at a time with a new P2W_ROWGAP_ONLY selector: table 1 +0.00, table 2 +0.80. Table 2's s |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +55,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -75,12 +79,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:05 → running · 35 min |
+| Slot window | 13:05 → 13:45 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
+| Tool beats | 47 |
 | Longest silence | **13.2 min** — from 13:26:46, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **30 min of 34 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **33 min of 40 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,12 +92,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `###############` |
-| other - not attributed to a tool | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `stage B: verifying the 3 vertical-slack commits before touching them`
 - `rowgap arm: 362 42/42 in Google, now panel-testing the trim`

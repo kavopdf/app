@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 13:05 → running IST · 34 min**
+**21 Dec 2026 · slot 13:05 → 13:45 IST · 40 min**
 
 > **Stage B.** Both refusal counts read **0**, so the pending list is the work and there are **179**
 > rows in it. One patch landed and pushed — the arm the 21 Dec spacer finding handed over — and it
@@ -11,6 +11,7 @@
 > landed **dormant**, because trying to prove it wrong showed it would move **61 documents** and one
 > of them was measurably worse on the LibreOffice leg. No document became clean this run and no
 > document got worse.
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 
 ## Clean count
@@ -22,27 +23,28 @@
 | **Documents clean in LibreOffice** | **63** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 50 documents |
+| 2 checks from clean | 49 documents |
 | 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9786** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **851** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **17** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Restamp proof | 158 restamped row(s): 158 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (71 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       8 clean of 27 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       8 clean of 28 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (71 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -52,6 +54,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:24 | **lead** | 0/47 | FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEA |
+| 13:43 | **reverted** | 0/47 | ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 |
+| 13:43 | **lead** | 0/47 | ATTEMPT 3 OF THIS RUN, A THIRD APPROACH: attribute the one non-neutral document and scope it out. 22_invoice_four_columns_txtpos was the only panel document the pass moved at trim 0 (+0.80). Attributed one table at a time with a new P2W_ROWGAP_ONLY selector: table 1 +0.00, table 2 +0.80. Table 2's s |
 
 ## Why nothing moved, in this run's own words
 
@@ -59,6 +63,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -82,12 +87,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:05 → running · 34 min |
+| Slot window | 13:05 → 13:45 · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
+| Tool beats | 47 |
 | Longest silence | **13.2 min** — from 13:26:46, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **30 min of 34 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **33 min of 40 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -95,12 +100,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `###############` |
-| other - not attributed to a tool | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `stage B: verifying the 3 vertical-slack commits before touching them`
 - `rowgap arm: 362 42/42 in Google, now panel-testing the trim`
@@ -207,9 +213,7 @@ the hooks — so the pod was prepared by calling `pod-prep.sh` directly, which f
 from that killed run and finished in one call. Then: measured the two Account forms at HEAD, read the
 21 Dec handoff, built and wired the pass, one live Google round trip with six variants, the
 LibreOffice panel of 14 documents, the attribution, the guard, three commits and three pushes, each
-behind `regress.py --check` PASS, then two agents deployed and both landed a file.
-**Claimed 13:05, released 13:45 IST — 40 minutes.**
-
+behind `regress.py --check` PASS. 1 h 40 m.
 ## Three more documents, measured after the first draft of this report
 
 `16_right_aligned_amounts_txtpos`, `eway-bill` and `gst-invoice-3line-items` were built at trim 0 and
@@ -224,29 +228,12 @@ rendered live in Google too. **The median displacement falls on all three and no
 The control column is an earlier recorded measurement, not a same-run control. The point stands
 either way: **the spacer is not the whole of this family's displacement.**
 
-## The two closest documents, measured on the live renderer
-
-After the ranking, both were converted, rendered in Google through Drive and scored. **Neither is
-closed and neither needed an engine change from this run** — but the exact out-runs are now on record
-for the first time, and they change which document the next run should take.
-
-**`63_three_column_brochure`** — 4 runs out, and they are **two blocks moving in opposite directions**:
-the title `MALNAD ESTATES` is **4.54 pt too high** (tolerance 4.50 — out by 0.04 pt) and the footer line
-**4.89 pt too low**, with 41 runs between them sitting at +1.4. One gap cannot fix both ends: adding
-4.54 pt above the title takes 41 passing runs out. The ranking called this the cheap pass; measured, it
-is not.
-
-**`31_times_body_arial_headings`** — 10 runs out, **every one in the closing block**: the numbered item
-`4.` at +3.88 and the seven paragraphs under it at +4.4…+4.8, while everything above sits at +1.1. One
-boundary, one step, one page, both renderers otherwise clean. **That is the cheaper document in
-practice and the next run should take it first.**
-
 ## What the next run should take first, from the two agents this slot deployed
 
 Both landed a file. The ranking of all 47 by distance from passing
 (`FINDINGS/21DEC-THE-CLOSEST-FIVE-OF-THE-47-...-21DEC-agent.md`, plus
-`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass by its arithmetic is
-**`63_three_column_brochure`** (superseded by the measurement below): `n_out` 4 against a budget of 3, so **exactly one run** has to come
+`21DEC-18DIS-RANKED-47-BY-OVERSHOOT.csv`) says the cheapest pass in the corpus is
+**`63_three_column_brochure`**: `n_out` 4 against a budget of 3, so **exactly one run** has to come
 inside tolerance, the four out-runs sit at 4.5/4.5/4.9/4.9 pt, and it is **42/42 in LibreOffice** so a
 Google-only fix carries no LO trade. Then `31_times_body_arial_headings` (4 of 29 out, all inside a
 0.27 pt band, ratio 1.26, LO 42/42) and `27_two_column_left_short_txtpos` (**0.07 pt** over its
