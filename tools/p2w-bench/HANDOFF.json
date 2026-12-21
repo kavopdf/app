@@ -384,10 +384,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "10:31",
-   "text": "agent deployed: general-purpose: diagnosed the postpass 30-point gap - page-fit.py shaves 328tw of w:trHeight and w:before, 5 of 244 documents, this one is page-fit-restore-cost.json's only entry - FINDINGS/20DEC-THE-POSTPASS-COSTS-...-fixer.md /  - "
-  },
-  {
    "at": "11:34",
    "text": "attempt 26 on 18_displacement -> reverted"
   },
@@ -622,6 +618,10 @@
   {
    "at": "13:43",
    "text": "attempt 32 on 18_displacement -> reverted (0/47 moved)"
+  },
+  {
+   "at": "13:43",
+   "text": "attempt 33 on 18_displacement -> lead (0/47 moved)"
   }
  ],
  "plan": "",

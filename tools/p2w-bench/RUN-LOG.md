@@ -1,6 +1,4 @@
 | 18 Dec 12:22 | fixer | slot claimed - fixer running |
-| 18 Dec 12:22 | fixer | slot claimed - fixer running |
-| 18 Dec 12:22 | fixer | slot claimed - fixer running |
 | 18 Dec 12:35 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved) |
 | 18 Dec 12:54 | fixer | slot claimed - fixer running |
 | 18 Dec 13:13 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +196,5 @@
 | 21 Dec 12:54 | fixer | slot FORCED released - no reason given |
 | 21 Dec 13:05 | fixer | slot claimed - fixer running |
 | 21 Dec 13:24 | fixer | attempt 18_displacement -> lead (0/47 moved) |
+| 21 Dec 13:43 | fixer | attempt 18_displacement -> reverted (0/47 moved) |
+| 21 Dec 13:43 | fixer | attempt 18_displacement -> lead (0/47 moved) |

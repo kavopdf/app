@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:35` agent deployed: regression:14_stamp_chars_positioned_td / B - independently recompute the per-band pixel breakdown of the row-1 document and t
-- `04:35` agent landed: regression:14_stamp_chars_positioned_td / A -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
 - `04:35` agent landed: regression:14_stamp_chars_positioned_td / B -> FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md
 - `07:32` attempt 5 on regression:14_stamp_chars_positioned_td -> reverted (13/21 moved)
 - `07:34` agent deployed: regrA-02: Google Drive probe of a wide single-cell floating table (w:tblpPr) - LibreOffice leg measured on 18 probe files: any width >= the label's natural width stops the wrap (0.5x wraps to 3 lines, 0.9x to 2), 1.5x keeps the float, 3x kills the float and renders inline 48pt off; Google leg NOT measured (Drive upload refused: the s3key must be minted in the sub-agent's own session) /  - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:24` attempt 31 on 18_displacement -> lead (0/47 moved)
 - `13:40` agent deployed: 18_displacement / Explore - where the residual displacement sits on three of the 47 after the rowgap arm, an
 - `13:40` agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c
+- `13:43` attempt 32 on 18_displacement -> reverted (0/47 moved)
+- `13:43` attempt 33 on 18_displacement -> lead (0/47 moved)
 
 ## Where the rest of the state lives
 
