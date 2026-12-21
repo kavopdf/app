@@ -7871,3 +7871,50 @@ is byte-identical to HEAD, and the two histories were integrated by rebase (`ac1
 double run is a timestamp on a call nobody makes, and that is the defect. The fix is not a longer
 window: it is a heartbeat written by the tools themselves (every `ConvertOne`, `gverify --lo`,
 `probe-docx` and `gate.py` call), so a run that is working is a run that is beating.
+
+## 2026-12-21 12:10 IST (watchdog) - nothing stopped, the fixer is live, the trend is flat for a third day, and this run has no cron tool
+
+**The picture.** `health.py --stalled` exits 0 and prints "nothing is stopped". The five rows:
+measure-google `unreadable` 26 of 244 at 2.5 h; matrix `done` 244 of 244 at 0.6 h; classify `waiting`
+at 4.2 h; fix `moving` 3 attempt(s) in 3 h at 0.6 h; txt `moving` 233 clean and 11 failing at 2.5 h.
+Corpus 244.
+
+**The slot is live, and was left alone.** `ROUND.json` carries a fixer claim at 06:23:29Z, 14 minutes
+old at this pass, with the commit graph behind it - `34b32454b` attempt 06:00:21Z, `03cad81ce` ledger
+06:01:01Z, `964db9f2a` report 06:02:06Z, `1573bb274` release 06:02:29Z, `3ae1f172e` claim 06:23:29Z.
+No force release: per the 03 Dec rule in HEALTH-BRIEF, claim age from a clone is not evidence that a
+run died, and the evidence of a wedged slot is a missed fire with no commit from that run - neither is
+present. `round.py --phase` prints `fix` in round 1 of 3 with 243 of 244 scored and 145 open classes,
+so `--reopen` was not run: it refuses by definition outside `done`.
+
+**The trend is flat again, and here is the attempt count beside it.** `progress.py` found today's row
+already present and appended nothing. 2026-12-20 -> 2026-12-21: docx open 161 -> 161, txt failing
+11 -> 11, google 244 -> 244, google clean 21 -> 21. No change on any of the four. That is the third
+row in a row at docx open 161 and every row since 10 Dec at txt failing 11, against 3 attempt(s) in
+3 h from the fixer. **The recorded explanation still holds and was re-tested this pass, not assumed:**
+`pending.py` prints 192 pending with 15 closeable by a patch and 0 needing a decision, and
+`classpick.py` refuses a new class with "PENDING FIRST: 40 item(s) you can close". The .txt row is
+sequenced behind that list, so a flat counter here is not an idle pipeline. **What would overturn it
+on a later pass:** `pending.py` printing no closeable row while txt failing stays 11; or an arm kept
+that moves docx open without moving txt failing; or the failing set changing while the count does not.
+
+**No cron tool - a missing tool, not a decision.** This run's declared tool list carries no `cron`
+operation, so STEP 3 and STEP 4 A and B did not run: no cron state was read, nothing was paused,
+resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched, and no
+cron was left paused. The calls it would have made, in the brief's order: `cron(action="list")`; then
+`cron(action="runs", cron_id=...)` for both fixer crons - `01M7Y5WNJ9E0N78KRHX2TRJGQ6` at :50 and the
+relay `01M7Y6DSBB2KBYAREFVMHYAB4D` at :10, ids read from HEALTH-BRIEF's table; then `cron(action="pause")`
+followed by `cron(action="resume")` once per stalled stage for a stale `next_fire_at`; and
+`cron(action="delete")` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` only
+for a zombie run. Consequence: whether the :50 fixer and the :10 relay are enabled, paused or firing is
+unverified by this pass, and a paused cron would look exactly like this one. The evidence that the work
+is live is repository evidence - the claim, the beacons and the attempt log - not platform evidence.
+
+**measure-google is unreadable by construction on this pod, and the reason is now measured rather than
+assumed.** `corpus-convert.py --status` prints: corpus PDFs 0 (none found), .docx cached 0 in
+/scratch/work/p2w/out, state COLD. The 218 verdicts it cannot read carry a word/document.xml hash whose
+.docx is not here. `corpus-fetch.sh` exists and `build-engine.sh` would fetch a JDK (`javac` is not on
+this image), so the warm-up is possible in principle - but it is the gverify stage's work, not a
+watchdog step, and it must not run while a fixer holds the slot and is editing the engine. Until some
+run builds the corpus here, the Google reading the trend uses is the committed store: google 244
+measured, google clean 21. This row is not a stopped stage and was not treated as one.
