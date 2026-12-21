@@ -34904,3 +34904,4 @@
 {"t": 1797849047.60682, "ist": "16:00:47", "ev": "beat", "d": "p2w.py: scoring marksheet-subject-left-marks (2 in this pass)"}
 {"t": 1797849057.6470854, "ist": "16:00:57", "ev": "beat", "d": "score-slice: slice 1 starting, 58 to go"}
 {"t": 1797849071.1864228, "ist": "16:01:11", "ev": "beat", "d": "p2w.py: scoring mobile-bill (2 in this pass)"}
+{"t": 1797849080.544375, "ist": "16:01:20", "ev": "beat", "d": "p2w.py: scoring newspaper-2col-fullwidth-hea (4 in this pass)"}
