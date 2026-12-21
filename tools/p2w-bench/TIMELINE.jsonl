@@ -34699,3 +34699,4 @@
 {"t": 1797841975.772498, "ist": "14:02:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797841981.8445332, "ist": "14:03:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797842530.2021372, "ist": "14:12:10", "ev": "beat", "d": "engine fix built: text-matrix scale now counted in font size; converting corpus"}
+{"t": 1797842554.4798567, "ist": "14:12:34", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}

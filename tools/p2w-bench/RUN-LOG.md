@@ -1,4 +1,3 @@
-| 18 Dec 12:35 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> reverted (0/244 moved) |
 | 18 Dec 12:54 | fixer | slot claimed - fixer running |
 | 18 Dec 13:13 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 13:31 | fixer | attempt 00_page_count -> kept (1/244 moved) |
