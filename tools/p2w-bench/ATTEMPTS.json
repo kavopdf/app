@@ -4821,6 +4821,18 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:041122-Account_Opening_Form": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-21 14:28",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-21T08:58Z",
+  "state": "open"
+ },
  "regression:06_rect_paid_stamp_red_transparent": {
   "attempts": 5,
   "first_seen": null,
@@ -5404,6 +5416,42 @@
   ],
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:Account_Opening_Form_Fillable_filled": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-21 14:28",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-21 14:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING.",
+    "total": 2
+   }
+  ],
+  "last": "21 Dec 14:29",
+  "last_attempt": "2026-12-21T08:58Z",
+  "last_engine": "6179d975b",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 2,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING.",
+  "reasons": [
+   "g.size x text-matrix scale: 10_font_sizes PASSES (render 2->9 vs source 10) but page count 9->23 REFUSED; reverted. Blocked by phantom table column, see FINDING."
+  ],
+  "state": "open"
  },
  "regression:balance-sheet-two-columns-of-figures": {
   "attempts": 5,
