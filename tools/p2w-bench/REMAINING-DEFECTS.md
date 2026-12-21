@@ -368,3 +368,10 @@ top rule at the flow cursor while the text moves down, so scope the arm to `!t.r
 (10 tw on this document) on any other document — do not assume 0.45 pt. (3) The 47-document panel
 that fails `18_displacement` and nothing else. (4) The full corpus on both renderers, which is what
 the commit gate will demand before the arm can land.
+
+**And the generalisation is REFUTED, measured 21 Dec.** `tablegap.py` reproduces the clean result on
+`362` (42/42 Google, `worst_over_tolerance` 1.92) and then applied to **all 131** documents that have
+a spacer above a table it takes the LibreOffice clean count **25 → 10**: 39 worse, 6 better, 16 that
+were clean are not. Raw data `21DEC-TABLEGAP-LO-SAFETY-131.csv`. **Do not open with the broad arm.**
+The question to measure first is what separates `362` (42/42) from `23_timetable_grid_txtpos` (47 →
+45), and the arms must be measured together with `SPACER_SPEND_FRAC`, not one after the other.

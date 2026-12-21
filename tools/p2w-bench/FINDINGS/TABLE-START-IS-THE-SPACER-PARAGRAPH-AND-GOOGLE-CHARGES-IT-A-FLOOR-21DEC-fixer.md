@@ -173,3 +173,51 @@ this run: `python3 /scratch/work/dump.py` (out of tree) abstained; `python3 tool
 did not. One `sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))` before the import fixes
 it, and it must be done with a full re-measure because on a ruleless-table document it turns a
 42-check verdict into a 47-check one.
+
+---
+
+## 10. THE UNSCOPED TRANSFORM IS REFUTED — measured on all 131 documents it touches
+
+Section 3 proves the construct on `362`. This section answers the question that comes next — *does
+it hold for every table?* — and the answer is **no**, measured.
+
+`tools/p2w-bench/tablegap.py` was written to reproduce the transform mechanically, and it reproduces
+the proven result: `--apply 362_price_list_dense.docx out.docx --delta 294` gives **42/42 PASS in
+Google** (`n_out` 0, `med_dy` 1.2, worst 4.7, `worst_over_tolerance` 1.92 against the tail clause's
+2.0) — the tool, not a hand edit, so the recipe is now executable.
+
+Then it was applied to **every corpus document that has a spacer directly above a table — 131 of the
+244, 276 spacers** — with the honest default delta (each spacer's own `before + line`), rendered in
+LibreOffice and scored against the source with `--docx` so the denominators are the stored ones.
+Raw data: `tools/p2w-bench/21DEC-TABLEGAP-LO-SAFETY-131.csv`.
+
+| | |
+|---|---:|
+| documents the transform touches | **131** |
+| LibreOffice clean (every applicable check) **before** | **25** |
+| LibreOffice clean **after** | **10** |
+| better | 6 |
+| unchanged | 86 |
+| **worse** | **39** |
+| **clean before, not clean after** | **16** |
+
+Named, because a count is not evidence: `23_timetable_grid_txtpos` 47 → 45, `306_clinical_protocol_
+synopsis` 47 → 45, `311_fir_police_form` 47 → 45, `318_court_summons_form` 47 → 45,
+`324_loan_amortisation_schedule` 47 → 46, `330_cad_drawing_sheet` 46 → 43, `314_tender_rfp_boq`
+44 → 41, `07_stamp_over_table` 37 → 36. The one document it cleans is
+`35_four_typefaces_one_page` 40 → 42.
+
+**What that means, and it is the point of this section.** The mechanism in section 3 is real — it
+explains `362` completely and it is the only construct that has ever moved that document's `dy` from
++6.55 to under tolerance. It is **not** a general replacement for the spacer paragraph: applied
+everywhere it costs 15 LibreOffice-clean documents to gain 1, which `regress.py --check` would and
+should refuse.
+
+So the next run must NOT open with the broad arm. The question to measure first is **what
+distinguishes `362` from `23_timetable_grid_txtpos`** — both ruleless grids, both with a spacer, one
+gains 42/42 and the other loses 2 checks. The obvious discriminator to test is the page budget: the
+transform moves the gap out of a paragraph and into a row, and a row that grows is a row that can
+push the last line off the sheet. `mobile-bill` and `electricity-bill` gain a check each under the
+transform and `316_contract_with_schedules` loses one, and those three are exactly the documents the
+27 Nov `SPACER_SPEND_FRAC = 0.70` measurement was fitted to — so the two arms are not independent and
+must be measured together, not one after the other.
