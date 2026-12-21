@@ -135,3 +135,33 @@ no document worse, no new debt, google-safe clean.
         /scratch/work/exp/<render>.pdf --json /tmp/r.json
     python3 tools/p2w-bench/dy.py /scratch/work/p2w/corpus/362_price_list_dense.pdf \
         /scratch/work/exp/<render>.pdf
+
+---
+
+## 8. After committing it, this run tried to prove it wrong - and did, in the way that matters
+
+**The blast radius is 64 of 244 documents, 90 tables.** The pass was run over the corpus build the
+tree already holds (`/scratch/work/p2w/out/*.docx`), one copy each, and counted:
+
+    documents scanned   244
+    documents changed    64      (90 tables rewritten)
+
+That is far wider than the 47-document family it was built for, and **it includes documents that are
+clean in Google today** - `16_right_aligned_amounts_txtpos` (1 table) and
+`22_invoice_four_columns_txtpos` (2 tables) are both in the changed set and both pass all 42 checks.
+Turning `P2W_ROWGAP` on by default would therefore move 64 documents' bytes, and the one of them
+this run measured on the LibreOffice leg got **worse** (`22_invoice_four_columns_txtpos`
+0.32 -> 1.12 at trim 0).
+
+So the honest conclusion is not "the arm works, turn it on". It is:
+
+* the mechanism is **proven** - the spacer's floor is real, the arm removes it, and the body offset
+  goes +6.55 -> +0.63 pt on a live render;
+* the arm is **not safe to enable**, because it fires on 64 documents, at least one of them
+  measurably worse on the renderer the user does not open, and `regress.py`'s ratchet would be right
+  to refuse it;
+* it is landed **dormant** for that reason and that reason alone, and the next run's job is the
+  22_invoice delta (section 6.1), not a corpus-wide switch.
+
+The dormancy is a measurement result, not caution. The three things that would let it be turned on
+are named in section 6, and the first one is a single document.

@@ -1209,11 +1209,11 @@
    "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-21T05:06Z",
+  "reset_at": "2026-12-21T07:54Z",
   "skipped_at": "21 Dec 13:24",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-21T07:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

@@ -5400,7 +5400,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:balance-sheet-two-columns-of-figures": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-21 08:41",
@@ -5435,6 +5435,18 @@
     "outcome": "lead",
     "reason": "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
     "total": null
+   },
+   {
+    "at": "2026-12-21 12:51",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt: the one-line cell arm extended one twip the other side of zero - the shipped GOOGLE_CELL_SLACK_TW arm pays 40 tw only where a one-line value ALREADY fits its cell; this arm paid the measured shortfall (deficit + 1 tw, bounded at 40 tw) where the page drew the value on one line up to 2 pt WIDER than the cell, on the theory that the broken line makes the cantSplit row taller and moves every row under it (18_displacement). Built (engine 3a575f31d187a129), corpus converted 244 of 244, measured: this document share5 2.10 -> 2.10, share10 0.07 -> 0.07, median 0.96 -> 0.96, max 6.24 -> 6.24 - the arm does not reach this document's cells at all. It changed 4 of 244 .docx (corpus-changed.py --record: 4 changed) and regress.py --check REFUSED on the unmeasured engine (lo-leg 10 of 244 carry the tree engine). So: no effect on the row it was aimed at, and an engine change that would cost 234 LibreOffice re-measurements for 4 documents. Reverted under 4d, engine rebuilt at HEAD, corpus reconverted to 52aee07e3fb0f26f. The row's real defect is 60_text_column_right_edge (horizontal, two-column figures), not a broken line box.",
+    "total": null
    }
   ],
   "last": null,
@@ -5445,14 +5457,18 @@
   "last_total": 42,
   "outcomes": [
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
+  "reason": "attempt: the one-line cell arm extended one twip the other side of zero - the shipped GOOGLE_CELL_SLACK_TW arm pays 40 tw only where a one-line value ALREADY fits its cell; this arm paid the measured shortfall (deficit + 1 tw, bounded at 40 tw) where the page drew the value on one line up to 2 pt WIDER than the cell, on the theory that the broken line makes the cantSplit row taller and moves every row under it (18_displacement). Built (engine 3a575f31d187a129), corpus converted 244 of 244, measured: this document share5 2.10 -> 2.10, share10 0.07 -> 0.07, median 0.96 -> 0.96, max 6.24 -> 6.24 - the arm does not reach this document's cells at all. It changed 4 of 244 .docx (corpus-changed.py --record: 4 changed) and regress.py --check REFUSED on the unmeasured engine (lo-leg 10 of 244 carry the tree engine). So: no effect on the row it was aimed at, and an engine change that would cost 234 LibreOffice re-measurements for 4 documents. Reverted under 4d, engine rebuilt at HEAD, corpus reconverted to 52aee07e3fb0f26f. The row's real defect is 60_text_column_right_edge (horizontal, two-column figures), not a broken line box.",
   "reasons": [
    "the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands",
-   "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md"
+   "second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and the line that sets its edge is 'Significant accounting policies and notes 1 to 38 form an integral part of these financial statements.': source draws it at 6.8 pt, the docx declares w:sz=13 (6.5 pt), 6.5/6.8 = 0.9559 against a measured width ratio of 0.9548. Control in the same column at the same x0 in the same face moves -0.41 pt and is 7.0 pt on both sides. So the construct is a half-point w:sz quantisation - w:sz is in half-points, 6.8 pt is not representable, and the writer floors it to 6.5. Not landed: an engine change, not corpus-measured. The arm it points at is w:w character scaling on a representable w:sz. FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md",
+   "attempt: the one-line cell arm extended one twip the other side of zero - the shipped GOOGLE_CELL_SLACK_TW arm pays 40 tw only where a one-line value ALREADY fits its cell; this arm paid the measured shortfall (deficit + 1 tw, bounded at 40 tw) where the page drew the value on one line up to 2 pt WIDER than the cell, on the theory that the broken line makes the cantSplit row taller and moves every row under it (18_displacement). Built (engine 3a575f31d187a129), corpus converted 244 of 244, measured: this document share5 2.10 -> 2.10, share10 0.07 -> 0.07, median 0.96 -> 0.96, max 6.24 -> 6.24 - the arm does not reach this document's cells at all. It changed 4 of 244 .docx (corpus-changed.py --record: 4 changed) and regress.py --check REFUSED on the unmeasured engine (lo-leg 10 of 244 carry the tree engine). So: no effect on the row it was aimed at, and an engine change that would cost 234 LibreOffice re-measurements for 4 documents. Reverted under 4d, engine rebuilt at HEAD, corpus reconverted to 52aee07e3fb0f26f. The row's real defect is 60_text_column_right_edge (horizontal, two-column figures), not a broken line box."
   ],
-  "state": "open"
+  "skipped_at": "21 Dec 12:51",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:eq-display-02": {
   "attempts": 5,
