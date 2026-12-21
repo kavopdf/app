@@ -330,3 +330,41 @@ anywhere in the repository that describes HEAD. `RESULTS.jsonl`'s 208 rows are e
 `2a68de6`, and every ruler fix of 13 Nov (10:08-15:34) landed after the last snapshot
 (08:47). Every class number in `DEFECT-CLASSES.md` is therefore a pre-fix number, which that
 file already says at `:163`.
+
+
+## The table's top y — MEASURED 21 Dec, mechanism found, engine arm NOT landed
+
+The code has said since D-26 that a table's own top y is unfixed and "recorded in
+REMAINING-DEFECTS.md". It was not recorded here, so it is now.
+
+**The defect, in one sentence.** The gap between the last line of prose and a table's first row is
+carried by an EMPTY spacer paragraph, and Google charges an empty paragraph a floor of its own, so
+the table starts lower in Google than in LibreOffice by a constant that no spacer value can remove.
+
+**Measured on `362_price_list_dense`** — one page, a ruleless price grid, fails `18_displacement`
+and nothing else in Google, passes all 42 in LibreOffice, same .docx bytes:
+
+| spacer `before`/`line` (tw) | Google body `dy` |
+|---|---:|
+| `212 / 92` (the tree, `SPACER_SPEND_FRAC` 0.70) | **+6.55** |
+| `0 / 304` | **+20.22** |
+| `304 / 1` | **+3.37** |
+
+Solved exactly from the three points: `dy = 15.66 − 0.99*before_pt + 0.30*line_pt`. So `w:before`
+arrives at 99 % and `w:line` exact at 30 % — and **the intercept is the defect**: with no spacer at
+all this table would sit 15.66 pt low, and the whole gap in the property Google honours 1:1 still
+leaves +3.37 pt. No value of `SPACER_SPEND_FRAC` can place this table, which is why tuning it has
+never closed the family.
+
+**What removes it.** Carry the same gap in the `w:before` of **every paragraph of the table's row 0**
+and delete the spacer paragraph: body `dy` **+6.55 → +0.63** (LibreOffice's own +0.61), and with
+`+294` tw rather than `+304` the document is **42/42 in Google AND 42/42 in LibreOffice**. Full
+numbers, the negative results and the reproduction recipe:
+`FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md`.
+
+**Still untested, in the order that matters.** (1) A ruled table — the transform leaves the table's
+top rule at the flow cursor while the text moves down, so scope the arm to `!t.ruled` until
+`32_stroke_lines` / `46_text_crossing_rule` are measured on it. (2) The row-0 correction term
+(10 tw on this document) on any other document — do not assume 0.45 pt. (3) The 47-document panel
+that fails `18_displacement` and nothing else. (4) The full corpus on both renderers, which is what
+the commit gate will demand before the arm can land.
