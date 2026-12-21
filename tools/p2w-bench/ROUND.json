@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)",
-  "fixer_doing_since": 1797847947.7293284,
+  "fixer_doing": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)",
+  "fixer_doing_since": 1797847967.755171,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797847947.7293289,
+  "fixer_last_beat": 1797847967.7551715,
   "fixer_started": 1797847478.441492,
   "history": [
     {

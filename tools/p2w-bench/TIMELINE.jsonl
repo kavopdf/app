@@ -34808,3 +34808,4 @@
 {"t": 1797847928.7402654, "ist": "15:42:08", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1797847938.6123393, "ist": "15:42:18", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
 {"t": 1797847947.7292793, "ist": "15:42:27", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797847967.7549565, "ist": "15:42:47", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
