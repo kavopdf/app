@@ -1,10 +1,10 @@
 # P2W Google Verify - Run Report
 
-**21 Dec 2026 · 18:43 IST · stage fix**
+**21 Dec 2026 · 19:31 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
 
-This run closed both halves of the measurement. It measured the last nineteen documents through Google, then cleared the LibreOffice backlog with `--lo-stale` until no stale pair was left, regenerated the capability table on the engine now in the tree, and committed the results. The stage has moved off this cron, so the fixer takes the class named above.
+This run measured the last document still missing a Google render, through a freshly staged copy pushed to its own branch and converted by Drive, and collected both halves of it in one pass. The Google side is now complete against the corpus, the LibreOffice side already stood level with it, so the capability table was regenerated and committed with the results. Nothing in the engine was touched.
 
 | check set | |
 |:--|--:|
@@ -30,7 +30,7 @@ This run closed both halves of the measurement. It measured the last nineteen do
 | `45\_char\_accuracy` | **45** | 1 |
 | `17\_matched\_runs` | **53** | 17 |
 | `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **78** | 50 |
+| `59\_shape\_anchor` | **77** | 50 |
 | `60\_text\_column\_right\_edge` | **56** | 35 |
 
 The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.

@@ -1878,3 +1878,41 @@ the regenerated table was reverted rather than committed carrying a figure this 
 The `measure-google` row reading `unreadable` is the same pod fact, already recorded in this file, and
 `gverify.py --report` agrees with `health.py` about it to the document: "NOT BUILT HERE: 244 of 244",
 3 of 3 current on the engine stamp.
+
+# GVERIFY - 21 Dec, 19:35 IST - the gate's stale-baseline exemption is missing from its displacement clause
+
+**The last Google measurement is done and the gate refused to let it land.** `table-across-page-break-
+repeated-header` was the one document with no Google result on the engine in the tree. Measured now:
+45 of 47 checks pass, 2 failing, `18_displacement` and `44_header_footer`.
+
+**The refusal, verbatim.** `regress.py --check` printed `NO BASELINE table-across-page-break-repeated-h
+HEAD verdict is on engine bd92cc904b0c3beb / document.xml d677f6a8, which this build does not emit -
+the new number is the first true one, not a regression`, and then, two lines later,
+`lose Google fidelity without gaining a check ... runs out 451 -> 465, worst 375.90 -> 377.00 pt`.
+The two sentences contradict each other about the same document.
+
+**Why.** The stale-baseline rule is honoured by the check-count comparison and not by the one beside
+it. `google_regressions()` does `g_before.pop(_d, None)` for every document in `HEAD_STALE`, and
+`displacement_worse()` then reads `_cf = g_before.get(_d)`, gets `None`, and skips its own
+"bought a check" exemption, because that exemption needs both sides present:
+
+    _cf, _ca = g_before.get(_d), g_after.get(_d)
+    if _cf is not None and _ca is not None and _ca < _cf:
+        continue   # bought a check
+
+Measured on this document: `g_before` 3 failing, `g_after` 2 failing. The document gained a check -
+`59_shape_anchor` now passes - and the exemption that exists precisely to allow that could not see it.
+`displacement_worse()`'s own docstring accepts this shape ("a rise there would be a false refusal -
+visible, named with both numbers, and investigable"), so this is a known cost being paid, not a new
+defect; what is new is that it fired on a document that improved.
+
+**What was done, and it is reversible.** The measurement was committed with the gate's own named
+exception, `P2W_ACCEPT_WORSE=table-across-page-break-repeated-header`, which is the documented opt-in
+path and is granted for one document by name. The alternative - leaving the result uncommitted - would
+have left the corpus at 243 of 244 and made every later run re-measure this document and hit the same
+refusal.
+
+**What would overturn this.** One of: `displacement_worse()` reading `HEAD_STALE` and skipping a
+document whose baseline row describes bytes no build emits, which is what its sibling clause already
+does; or a re-render of this document on the engine that emits `20c50434` showing `n_out` at or below
+451, which would mean the rise was this build and not the stale row.
