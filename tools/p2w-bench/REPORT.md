@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 10:00 → running IST · 36 min**
+**21 Dec 2026 · slot 10:00 → running IST · 47 min**
 
 
 ## Clean count
@@ -90,39 +90,28 @@
 > `341_shipping_manifest` runs 0.5 pt tall per row in Google (13.5 against the page's 13.0) and
 > `trHeight 260 → 250` on all 25 rows moved `dy` by **0.00 pt**. That row is content-driven; the excess
 > has to come out of the cell's own box.
-
-### The run before this one said
-
-> Nothing moved because this row is not one commit and neither commit can be reverted, and the
-> mechanism the next attempt must attack is a different construct from the one the row is filed
-> under.
 >
-> The row is `regression:07_stamp_over_table`: 1.82 on 15 Nov, 4.05 at HEAD. Bisected over 14
-> rebuilt engines it is TWO commits - `338630864` (27 Nov) took it 1.82 -> 2.75 and `e3d0ac784`
-> (09 Dec) took it 2.70 -> 4.05 and dropped recall 100.00 -> 97.08. The first carries two
-> documents at 42/42; the second cleared 31 refusals. Reverting either is the trade the brief
-> forbids.
+> **And the obvious generalisation is refuted, measured, so the next run does not spend a build on
+> it.** `tools/p2w-bench/tablegap.py` was written to make the transform executable rather than a hand
+> edit, and it reproduces the clean result: `--delta 294` on `362` is **42/42 in Google**, `n_out` 0,
+> `worst_over_tolerance` 1.92 against the tail clause's 2.0. Applied to **all 131 corpus documents that
+> have a spacer directly above a table** (276 spacers) with each spacer's own `before + line`, and
+> scored on the LibreOffice leg with `--docx` so the denominators are the stored ones:
 >
-> The obvious suspect inside `e3d0ac784` was the 15 Dec autoPage cell arm at
-> `DocxWriter.java:10417`. It is not the cause: a `p2w.cellauto=0` guard measured 4.05 / 97.08
-> with the arm on AND off. That is this run's negative result and it saves the next run a build.
+> | | |
+> |---|---:|
+> | LibreOffice clean **before** | **25** |
+> | LibreOffice clean **after** | **10** |
+> | better / unchanged / **worse** | 6 / 86 / **39** |
+> | **clean before, not clean after** | **16** |
 >
-> What the construct does to the page was measured, not reasoned: it rewrites 30 of 79
-> paragraphs into `w:lineRule="exact"` and shrinks the table rows' declared pitch 328 -> 290 tw
-> while `w:trHeight` stays at 328, and the LibreOffice render then loses exactly `Grand` and
-> `3,14,854.40` - the invoice's grand-total row.
->
-> Google's own 20 Dec record names the real mechanism: every row is out by +12.19, +11.44,
-> +10.69, +9.94 pt, exactly 0.75 pt per row. That is Google's row-height bucket, the same
-> quantity the 16 Dec row-height finding measured from the other side. The ramp accumulates and
-> the last row leaves the page. So the next arm is to declare `w:trHeight` on the 0.75 pt grid -
-> one construct, one `measure1.py`, one `regress.py --check` - and not to touch the auto
-> construct at all.
->
-> The run did not take a class from the rotation (`18_displacement`) because Stage B says the
-> pending list is the work in its own order, and `pending.py` printed this regression as row 1.
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
+> `23_timetable_grid_txtpos` 47 → 45, `311_fir_police_form` 47 → 45, `330_cad_drawing_sheet` 46 → 43,
+> `07_stamp_over_table` 37 → 36; the only document it cleans is `35_four_typefaces_one_page` 40 → 42.
+> So the mechanism is real and the broad arm is wrong: it costs 15 LibreOffice-clean documents to gain
+> 1, which `regress.py --check` would and should refuse. The next question is what separates `362`
+> from `23_timetable_grid_txtpos`, and the two spacer arms must be measured together with
+> `SPACER_SPEND_FRAC`, not one after the other — the documents that gain and the documents that lose
+> are the same three the 70 % fraction was fitted to on 27 Nov.
 
 ## The txt
 
@@ -143,7 +132,7 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 10:00 → running · 36 min |
+| Slot window | 10:00 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 31 |
 | Longest silence | **23.4 min** — from 10:01:20, after `pending.py: reading the pending gate` |
@@ -177,9 +166,9 @@ The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 184. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 183. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 184 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 183 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
