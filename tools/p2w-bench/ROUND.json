@@ -4,14 +4,27 @@
   "classifier_last_beat": 1797783861.386199,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "17:47",
+        "claim": 1797852723.0947568,
+        "result": "Returned nothing usable: the sub-agent runs in its own sandbox with no copy of this repo, so it had no tree to grep and no code to quote. It correctly refused to invent formulas rather than guess, and named the unblock (mount the repo or attach an archive). The check semantics were then read in this run directly - the cell line-excess charge at DocxWriter googleLineExcessTw, which is where row 1's 18_displacement actually came from.",
+        "role": "Explore",
+        "title": "Check semantics 18_displacement and 59_shape_anchor"
+      },
+      {
+        "at": "17:47",
+        "claim": 1797852723.0947568,
+        "result": "Not delegated to a sub-agent: the first agent proved sub-agents cannot see /scratch/work/CS, so this angle was worked in-sandbox instead. Outcome: 1830 twips of invented cell growth found, the arm measured on both renderers, the gate refusal and its five documents named.",
+        "role": "general-purpose",
+        "title": "Row 1 diagnosis: the invented cell charge"
+      }
+    ],
     "agents_for_claim": 1797852723.0947568
   },
-  "fixer_doing": "row 1: 351_omr_answer_sheet - cell line-excess charge bounded by the declared box, rebuilding the corpus to measure it",
-  "fixer_doing_since": 1797854561.530693,
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797854561.5306938,
-  "fixer_started": 1797852723.0947568,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
