@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "regression:351_omr_answer_sheet",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797861641.0574086,
+ "started": "19:30",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:18",
- "started_ts": 1797857311.1048625
+ "needs_human": 0
 }

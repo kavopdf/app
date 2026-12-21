@@ -35125,3 +35125,9 @@
 {"t": 1797862949.7413611, "ist": "19:52:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 2 of 2 converted"}
 {"t": 1797863086.8211775, "ist": "19:54:46", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797863124.9644074, "ist": "19:55:24", "ev": "release", "d": "classifier released"}
+{"t": 1797860639.5007079, "ist": "19:13:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797861643.5798864, "ist": "19:30:43", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797861643.5906882, "ist": "19:30:43", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 18 min, last heartbeat"}
+{"t": 1797861643.6189716, "ist": "19:30:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797861643.6449099, "ist": "19:30:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797861653.4713306, "ist": "19:30:53", "ev": "beat", "d": "relay 19:10: slot recovered from a dead 18:18 claim, corpus rebuild + pending row work"}
