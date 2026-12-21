@@ -4,8 +4,8 @@
   "regr-01",
   "regr-02"
  ],
- "attempts": 2,
- "class": "regression:14_stamp_chars_positioned_td",
+ "attempts": 3,
+ "class": "18_displacement",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
