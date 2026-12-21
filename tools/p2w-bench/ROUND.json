@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797870335.4650214
   },
-  "fixer_doing": "report: writing the full report from report.py",
-  "fixer_doing_since": 1797873345.599158,
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797873345.5991585,
-  "fixer_started": 1797870335.4650214,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
