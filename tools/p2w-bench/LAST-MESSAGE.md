@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 07:57 → running IST · 34 min**
+**21 Dec 2026 · slot 07:57 → running IST · 37 min**
 
 ## Stage, and the two numbers that decide it
 
@@ -11,12 +11,23 @@
 | **LibreOffice refused (page count)** | **0 of 244** |
 | Pending | **184** (`pending.py`: 157 closeable by a patch, 0 blocked on a Google measurement, 27 with no verdict) |
 
-## Clean count, both renderers, Google first
+## Clean count, both renderers, Google first - and both counts, on this engine and across all engines
+
+`OWNERSHIP.md` 4g, added by the user on 21 Dec: two clean counts, always both, never one.
+
+| | on the engine in the tree | across all engines |
+|---|---:|---:|
+| **Google clean, every applicable check** | **21 of 244** (244 of 244 records current) | **21 of 244** (no stale row in the store) |
+| **LibreOffice clean, every applicable check** | **70 of 244** (244 of 244 records current) | **70 of 244** (no stale row in the store) |
+
+The two pairs are equal because every record is current on this engine - 26 Google and 234 LibreOffice
+carry the engine stamp itself, and the rest are current on the byte proof (`word/document.xml` is the
+hash this build emits) that `gverify._record_current()` accepts. The LibreOffice side is the weaker
+evidence of the two: its 234 rows carry no `docxml` at all, so they are current on the engine stamp
+alone and a byte proof for them does not exist yet.
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **21 of 244** |
-| **Documents clean in LibreOffice** | **70 of 244** |
 | 1 check from clean | **47** documents, and all 47 fail the same check, `18_displacement` |
 | 2 checks from clean | 49 documents |
 | 3 or more | 127 documents |
@@ -89,6 +100,17 @@ check, which is the whole narrowing target for the next run: withhold the change
 drawing sits on the same page as the table. The Google and LibreOffice stores were restored from the
 byte-identical backup taken before the arm; the tree carries no engine change and no arm record.
 
+## The disagreements in this report, and what this run did about them
+
+`OWNERSHIP.md` 4f: a disagreement the report prints is a defect the run resolves, not a line it prints.
+
+| disagreement, as printed | verified from the file | what this run did |
+|:--|:--|:--|
+| `gate snapshot: taken 2026-12-07 17:06 (327 h ago)` | `GATE-SNAPSHOT.json` holds **68 frozen ids, 29 still in `pending.py`, 39 closed**. It is a WATERMARK, not a cache - `snapshot.py` freezes ids so the gate cannot be outrun, and age is the design working. The age test was the wrong test. | **Fixed.** `report.py` now prints **"29 of 68 frozen row(s) still open"** - the number that actually blocks a new class. |
+| `1 check from clean: 3 · 2 checks: 2 · 3 or more: 13` against `gverify --report`'s "244 of 244 current" | `report.py` compared the record's `engine` string to the tree's; only 26 of 244 Google records carry it and 218 are current on the byte proof | **Fixed.** It imports `gverify._record_current()` now: **47 / 49 / 127**, which sums to 223 failing + 21 clean = 244 |
+| `gverify-lo engines: 1 engine over the 234 rows that are not this tree's document` | 234 LibreOffice records carry the tree's engine and **no `docxml`**; 10 carry an older engine (`7cef7b3b4a2`) with a `docxml` | **Stated, not fixed.** A byte proof for the LibreOffice half does not exist yet; the 10 stale rows are on an older engine and none of them is clean, so the 70 is not a mix. Writing `docxml` into LO records is what would fix it. |
+| `oldest Google stamp: 2026-12-18T08:55:19 (66 h ago)` | the record is current: its `docxml` is the hash this build emits | **Stated, not fixed.** Refreshing the stamp means re-rendering 244 documents in Drive (about 1000 calls) to re-learn what the byte proof already establishes. `gcheck.py` is the tool that would do it, and this run used it for the arm below. |
+
 ## What remains, and the honest limits
 
 * **184 pending rows.** 47 of them are the documents that fail only `18_displacement`, and the arm
@@ -120,8 +142,7 @@ byte-identical backup taken before the arm; the tree carries no engine change an
 
 ## The tool's own report, verbatim
 
-`python3 tools/p2w-bench/report.py`, run after the commit above. Every row this run's table
-quotes is in here.
+`python3 tools/p2w-bench/report.py`, run after both fixes above. Every row this run's tables quote is in here.
 
 ## Clean count
 
@@ -142,7 +163,7 @@ quotes is in here.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (327 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: 29 of 68 frozen row(s) still open (taken 2026-12-07 17:06) vs the watermark is what blocks a new class, and it is not clear |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -167,6 +188,8 @@ quotes is in here.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > **The row rung is a per-renderer trade, and that is a measurement, not a suspicion.**
@@ -226,12 +249,12 @@ quotes is in here.
 
 | | |
 |:--|:--|
-| Slot window | 07:57 → running · 35 min |
+| Slot window | 07:57 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 21 |
 | Longest silence | **24.5 min** — from 08:05:24, after `measuring the 18_displacement rigid offset above tables; testing the o` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **31 min of 34 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **31 min of 36 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -239,7 +262,7 @@ quotes is in here.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
 | fix - diagnose and change the engine | **24 min** | `################` |
 ## Best results this round
 

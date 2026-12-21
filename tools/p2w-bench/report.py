@@ -596,17 +596,34 @@ def self_check():
             if _h is not None and _h >= 24.0:
                 out.append(("oldest Google stamp", "%s (%.0f h ago)" % (_old, _h),
                             "the oldest verdict in the store is a day or more old"))
-        # THE GATE'S OWN SNAPSHOT. pending.py decides what blocks a new class by reading this
-        # file, and a snapshot frozen a week ago is a week-old answer to "is the queue clear".
-        # Measured 13 Dec: frozen 07 Dec 11:40 while the gate read it as today's work list.
+        # THE GATE'S OWN SNAPSHOT - AND ITS AGE IS NOT THE DEFECT, ITS UNPAID ROWS ARE.
+        #
+        # This complained whenever the snapshot was two days old, and it printed that complaint
+        # every run for three days (measured 21 Dec: "taken 2026-12-07 17:06 (327 h ago)"). The
+        # snapshot is a WATERMARK, not a cache: snapshot.py freezes the ids that existed when it was
+        # taken and the gate counts exactly those, so an old watermark is the design working, not a
+        # stale answer. What decides whether the gate is blocked is how many of the frozen ids are
+        # still in pending.py, and that is the number nothing printed. Measured 21 Dec 2026 on
+        # GATE-SNAPSHOT.json: 68 frozen ids, 29 of them still pending, 39 closed - a snapshot that
+        # is being paid down, which the age test called a defect for three days.
         try:
             _gs = json.load(open(os.path.join(HERE, "GATE-SNAPSHOT.json"), encoding="utf-8"))
-            _gt = float(_gs.get("taken_ts") or 0)
-            if _gt:
-                _gh = (time.time() - _gt) / 3600.0
-                if _gh >= 48.0:
-                    out.append(("gate snapshot", "taken %s (%.0f h ago)" % (str(_gs.get("taken_at") or "?")[:16], _gh),
-                                "the gate is answering with a snapshot older than two days"))
+            _frozen = list(_gs.get("ids") or [])
+            if _frozen:
+                try:
+                    import subprocess as _sp
+                    _pend = _sp.run([sys.executable, os.path.join(HERE, "pending.py")],
+                                    capture_output=True, text=True).stdout
+                    _live = set(re.findall(r"^\s*id:\s*(\S+)", _pend, re.M))
+                except Exception:
+                    _live = set()
+                if _live:
+                    _open = [i for i in _frozen if i in _live]
+                    if _open:
+                        out.append(("gate snapshot", "%d of %d frozen row(s) still open "
+                                    "(taken %s)" % (len(_open), len(_frozen),
+                                                    str(_gs.get("taken_at") or "?")[:16]),
+                                    "the watermark is what blocks a new class, and it is not clear"))
         except Exception:
             pass
     except Exception as _e:
