@@ -7964,3 +7964,74 @@ this one was measuring. The reap is not wrong on its own terms (a claim that nev
 it is for), but it cannot tell "claimed and died" from "claimed, has not beaten yet, is working". Any run
 that reaps a slot this way should re-check `git log origin/main` for commits newer than the claim before
 it starts, and stand down if the slot's owner is visibly producing.
+
+## 2026-12-21 15:05 IST — watchdog pass
+
+**Nothing is stopped.** health.py reads measure-google unreadable (28 of 244, 1.5 h), matrix done
+(244 of 244, 1.5 h), classify waiting (7.2 h, waiting for its turn — the phase is fix), fix moving
+(9 attempts in 3 h, 0.3 h), txt moving (233 clean, 11 failing, 5.5 h). No stage is stopped.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** There is
+no way from this run to list crons, read a run, pause, resume, delete or recreate one. The calls that
+would have run, and that a run with the tool must run:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<the id in HEALTH-BRIEF's table, never from memory>")
+    # stale next_fire_at, once per stalled stage, never left paused:
+    cron(action="pause", cron_id="<id>");  cron(action="resume", cron_id="<id>")
+    # zombie run (newest run `running`, ended_at null, over an hour old, slot free):
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+That is a missing tool, not a decision waiting for a person. Two fixer crons (:50 and :10) share one
+slot through `round.py --claim-fixer`, so a wedged :50 is covered by the :10 relay — but a cron paused
+by anything else cannot be un-paused from here.
+
+**STEP 2 — the row did not move, with the fixer's attempt count beside it.** Today's row equals
+yesterday's on every counter: docx open 161 -> 161, txt failing 11 -> 11, google clean 21 -> 21,
+google measured 244 -> 244. The fixer made 9 attempts in the last 3 h and no document became newly
+clean today. docx open has not moved for three rows (19 Dec, 20 Dec, 21 Dec); txt failing has not moved
+since 06 Dec.
+
+**STEP 4 C — not run.** `round.py --reopen` is for a phase that is done with documents still failing.
+The phase is `fix`, not done (round 1 of 3), so there is nothing to reopen and running it would reset a
+live round.
+
+**STEP 4 D — not run, and the slot is not held by a dead run.** ROUND.json shows a claim and a beacon
+that is past round.py's 15-minute no-beat grace, which is what `--release-fixer --force` exists for. But
+the owner committed engine and report work AFTER the claim and inside the last quarter hour, so it is
+mid-measurement, not dead. The rule this file already carries — re-check `git log origin/main` for
+commits newer than the claim and stand down if the slot's owner is visibly producing — is the one that
+applies. Forcing the slot here would put a second run into the same shared `/scratch/work/p2w/out/`
+build directory while the first is measuring, which is the trap recorded in this file on 21 Dec.
+
+**STEP 5 — the stall, decided.** The evidence:
+
+* The 11 .txt failures are not an orphaned stage. Ten of the eleven documents are already rows in the
+  fixer's pending list: the two Account Opening Forms, the four script documents, the equation pair,
+  the Prakashan handbook and the pleading. One, `eq-inline-01`, appears in no pending row — its single
+  failure (`t01_word_accuracy`) therefore has no owner in this phase. That is a real, small hole.
+* Both headline counters are blocked by the same two documents, and the root cause of those two is
+  measured and named in this file already: a 271-character heading held twice, in cell 1 and cell 2 of
+  a three-column grid whose outer columns are 18.15 pt and 22.80 pt slivers.
+
+**Decision: the class is winnable, so it is not parked, and `classpick.py --exhaust` is not run.** The
+duplicate kill is a page-count win on its own, independent of the size leg — this file records it as
+step 1 of a two-commit order. What is wrong is the ORDER, not the class and not the instrument: the
+size leg and the duplicate fix have now been applied and reverted together more than once, and each
+revert returns both documents to their starting page count.
+
+**What replaces it.** Land the duplicate-cell kill ALONE — a column that carries no box whose own start
+x lies inside it is not a column, and a row's text belongs to one cell — and measure it with
+`gverify.py --lo` on `Account_Opening_Form_Fillable_filled` and `041122-Account_Opening_Form` before
+anything else changes. Run `corpus-convert.py --ensure` (or a `-j 1` convert of the two documents)
+first, or `--lo` measures another run's bytes.
+
+**What would overturn this.** A measurement showing the duplicate kill alone changes no page count on
+either form. Then the two documents are not winnable by the construct the engine can emit and the pair
+is parked with that measurement, not with an opinion.
+
+**Instrument note, not acted on.** health.py reads measure-google as `unreadable` because 216 of 244
+verdicts carry a document hash whose .docx is not on this pod. It says plainly that this is a corpus
+not built here rather than a stage that stopped, and it names `corpus-convert.py --ensure` as the
+repair. Rebuilding a 244-document corpus is measurement work, not watchdog work, so this pass did not
+run it; the next baseline or gverify slot should.
