@@ -34561,3 +34561,8 @@
 {"t": 1797836012.488328, "ist": "12:23:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797836019.7078972, "ist": "12:23:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797836802.595056, "ist": "12:36:42", "ev": "beat", "d": "relay: fixed report.py false-zero self-check (6->4 disagreements), completing corpus build"}
+{"t": 1797837673.9806335, "ist": "12:51:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797837676.9624684, "ist": "12:51:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797837677.0146916, "ist": "12:51:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797837681.412732, "ist": "12:51:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797837685.838397, "ist": "12:51:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
