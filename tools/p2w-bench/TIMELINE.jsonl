@@ -35551,3 +35551,13 @@
 {"t": 1797887081.1892407, "ist": "02:34:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797887250.9501042, "ist": "02:37:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797887258.817501, "ist": "02:37:38", "ev": "beat", "d": "row 1 attempt 3 refuted with measurement; 18_displacement autoEm arm refuted; writing report"}
+{"t": 1797887350.7434301, "ist": "02:39:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797887361.0341175, "ist": "02:39:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797887378.9963257, "ist": "02:39:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797887389.2574682, "ist": "02:39:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797887395.742264, "ist": "02:39:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797887406.0724554, "ist": "02:40:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797887407.8284612, "ist": "02:40:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797887418.119993, "ist": "02:40:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797887420.4834373, "ist": "02:40:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797887431.0032318, "ist": "02:40:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
