@@ -1,6 +1,3 @@
-| 18 Dec 07:32 | fixer | attempt 00_page_count -> reverted (0/4 moved) |
-| 18 Dec 07:58 | fixer | slot claimed - fixer running |
-| 18 Dec 08:17 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 08:24 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 08:28 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 08:54 | fixer | slot claimed - fixer running |
@@ -199,3 +196,5 @@
 | 21 Dec 07:40 | fixer | slot FORCED released - two genuine attempts recorded (row 1 reverted with 67 documents measured on two full-corpus passes; the 18_displacement class split as a lead, 0 of 47 moved); the third would be a double-count or a ru |
 | 21 Dec 07:57 | fixer | slot claimed - fixer running |
 | 21 Dec 09:10 | fixer | slot FORCED released - no reason given |
+| 21 Dec 09:20 | fixer | slot claimed - fixer running |
+| 21 Dec 09:36 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
