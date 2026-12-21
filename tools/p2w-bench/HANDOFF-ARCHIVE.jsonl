@@ -1832,3 +1832,4 @@
 {"_list": "agents", "_entry": {"id": "regrB-04", "class": "regression:06_rect_paid_stamp_red_transparent", "angle": "B", "question": "instrument spacing() on a build of this engine: print the box it computes for the five paragraphs above the table, name the code path, and propose one minimal general change", "expected": "20:20", "deployed": "20:17", "status": "done", "finding": "FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md", "deployed_at": "2026-12-20T20:17"}}
 {"_list": "notes", "_entry": {"at": "21:30", "text": "attempt 1 on 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved)"}}
 {"_list": "notes", "_entry": {"at": "22:44", "text": "agent deployed: regression / B - history of the top five regression rows: what each attempt proved and what remai"}}
+{"_list": "notes", "_entry": {"at": "22:44", "text": "agent deployed: writer / B - which sites a face-dependent line box would touch - found -Dp2w.autoEm, which ma"}}

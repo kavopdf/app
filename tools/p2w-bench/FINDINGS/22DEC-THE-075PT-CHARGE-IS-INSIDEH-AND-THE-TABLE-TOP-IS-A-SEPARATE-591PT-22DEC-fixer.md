@@ -109,3 +109,64 @@ subset before the full corpus.**
   tell a constant from a drift. This run's mistake in three earlier arms was steering by `med_dy`
   alone.
 * Five probe Docs were left in `p2w-exp-12dec` (the no-delete rule stops this run removing them).
+
+---
+
+# PART TWO (same run, 25 min later): the table-top term has a fix, and it takes this document from 196 out-runs to 4
+
+The table top is a **spacer paragraph** whose `w:line` Google does not honour. Declared:
+
+    <w:spacing w:before="172" w:after="0" w:line="75" w:lineRule="exact"/>
+
+8.6 pt of `before` and a 3.75 pt line = 12.35 pt declared; the source draws **12.0 pt** between the
+title baseline (74.52) and the table's top rule (86.52). Google lays **19.9 pt** — it ignores the
+3.75 pt `exact` line on an empty paragraph and uses its own box, ~11.3 pt, keeping `before`.
+
+So the term is `before − (Google's box − declared line)`. Three renders, same document, only that
+one attribute changed:
+
+| `w:before` on the spacer | first rule (source 86.52) | med_dy | worst_dy | **n_out** |
+|---:|---:|---:|---:|---:|
+| 172 (HEAD) | 92.5 | 11.1 | 371.7 | **196** |
+| 14 | 84.5 | 5.2 | 194.8 | **156** |
+| **55** | ~86.4 | −1.2 | 211.5 | **4** |
+
+55 twips is the value the two measurements interpolate to (158 twips of `before` moves the table
+8.0 pt; 5.91 pt needs 117), and it lands the table where the page drew it.
+
+## The two fixes together
+
+    insideH -> w:pBdr/w:bottom   (row drift 0.75 pt/row -> 0)
+    spacer w:before 172 -> 55    (table top +5.91 -> ~0)
+
+    HEAD           med_dy 11.1   worst_dy 371.7   n_out 196   budget 11
+    both           med_dy -1.2   worst_dy 211.5   n_out   4   budget 11
+
+**`n_out` is 4 against a budget of 11 — the page passes on the out-run count.** It still fails
+`18_displacement` on one thing only: `worst/tol > TAIL_FACTOR 2.0` (`211.5 / 2.24 = 94`), and that
+211 pt run is **not the table**:
+
+| | source y | render y |
+|---|---:|---:|
+| `Vehicle log sheet · MH-12-KT-4471 · October 2026` | **816.38** | **604.94** |
+| `Page 1 of 1` | 816.38 | 604.94 |
+
+The page footer is emitted as the **last body paragraph** — the package has **no `word/footer1.xml`
+at all** (`[n for n in z.namelist() if 'footer' in n]` returns `[]`) and the text sits in
+`word/document.xml` immediately before `<w:sectPr>`. So it lands wherever the flow has reached
+(605) instead of in the bottom band (816), and the pairing reports −211.5. This is a third term, it
+is present at HEAD (worst 371.7), and neither table fix can move it.
+
+That also explains why `table-with-no-header-row` was never going to be cleared by a table arm: it
+carries a **body-emitted footer**, and the footer is worth more of the check than the table was.
+
+## The three terms, and who owns each
+
+    residual = 0.75 x (ruled rows above i)    row drift      -> insideH -> w:pBdr        [measured, fixed]
+             + spacer_before - Google box     table top      -> spacer 172 -> 55        [measured, fixed]
+             + 211 pt                          page footer    -> emit a w:footer part   [measured, NOT fixed]
+
+Nothing is landed by this run: the first two are byte-level fixes on one document, and the third has
+no owner yet. A landing run must do all three on one build, because two of three still fails the
+document (n_out 4 but `worst` 211), and the corpus-wide page-count risk of the border change has to
+be paid once, not twice.
