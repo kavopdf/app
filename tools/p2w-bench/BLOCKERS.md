@@ -8351,3 +8351,29 @@ against the same phantom.
 what the build emits, showing the displacement rise is real rather than an artefact of comparing two
 different documents. If that happens, the 18_displacement class owns this document and the acceptance
 should be withdrawn, not extended.
+
+## 22 Dec, relay — why this run released the slot with 178 pending
+
+Not a blocker in the sense of a broken build: `regress.py --check` is PASS, the corpus converts, the
+engine compiles, Drive renders. The run stopped at a **clean handover point**, with four measured
+attempts and no document worse, because the next step is a scoped engine change that must be designed
+rather than guessed:
+
+`regression:22_invoice_four_columns_txtpos` is at **n_out 22 against a budget of 4** on the
+three-lever arm (`w:line` −17 tw, in-table `w:before` −17 tw, in-table `w:trHeight` −17 tw), with
+`med_dy` 15.4 → 2.6 and worst 42.5 → 7.8. The remaining 18 runs are two scoping questions, not a new
+mechanism:
+
+1. table 1 (the totals table) under-corrects — its `w:before` is already 144/109 tw, not 190, so a
+   flat −17 tw is the wrong dose for a row whose content was never at its declaration;
+2. the footer band overshoots to −7.78 because it took a global `w:line` reduction it did not need.
+
+The arm is written out in full in
+`FINDINGS/22-INVOICE-THE-DRIFT-IS-IN-THE-TABLE-AND-IT-IS-VERTICAL-ONLY-22DEC-relay.md` (Addendum 2):
+per row, `line' = line − 17`, `trHeight' = trHeight − 17`, `before' = trHeight' − line'`, so every row
+normalises to *content equals declaration* instead of taking a constant shave — a formula, not a
+per-document fit — and the `w:line` reduction scoped to body and tables, not the footer band.
+
+**Anyone picking this up does not need to re-measure anything above.** The five arms, their numbers
+and the per-row decomposition are all in that file. Build the formula, run the full-corpus gate, and
+the document is one arm from 42/42.
