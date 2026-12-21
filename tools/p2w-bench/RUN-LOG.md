@@ -1,5 +1,3 @@
-| 18 Dec 18:17 | fixer | attempt 00_page_count -> reverted (0/4 moved) |
-| 18 Dec 18:32 | fixer | attempt 00_page_count -> lead (0/4 moved) |
 | 18 Dec 19:21 | fixer | slot FORCED released - no reason given |
 | 18 Dec 19:21 | fixer | slot claimed - fixer running |
 | 18 Dec 20:15 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 21 Dec 21:21 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:33 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:35 | fixer | slot FORCED released - 4 measured attempts on pending row 1, all reverted with numbers; no subagents deployed - the shared slot was released to this run 23 minutes in, and the four Drive measurements on 05 (each a build, a  |
+| 21 Dec 21:55 | fixer | slot claimed - fixer running |

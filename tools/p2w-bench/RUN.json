@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 4,
- "class": "regression:05_round_company_seal_curved_text",
- "docs_improved": 0,
- "ended": "21:35",
- "ended_ts": 1797869110.39937,
+ "started_ts": 1797870335.4650214,
+ "started": "21:55",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "21:13",
- "started_ts": 1797867788.5880842
+ "needs_human": 0
 }

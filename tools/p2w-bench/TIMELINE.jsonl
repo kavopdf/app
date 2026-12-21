@@ -35285,3 +35285,7 @@
 {"t": 1797869105.9311452, "ist": "21:35:05", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797869105.9548838, "ist": "21:35:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797869105.9758565, "ist": "21:35:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797870337.6947792, "ist": "21:55:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797870337.7290778, "ist": "21:55:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797870337.7502925, "ist": "21:55:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797870404.5496707, "ist": "21:56:44", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
