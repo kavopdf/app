@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "regr-01",
+  "regr-02"
+ ],
  "attempts": 1,
  "class": "regression:14_stamp_chars_positioned_td",
  "docs_improved": 0,
