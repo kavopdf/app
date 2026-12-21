@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 01:01 → running IST · 15 min**
+**22 Dec 2026 · slot 01:01 → running IST · 18 min**
 
 ## Stage, and the numbers that decide it
 
@@ -13,16 +13,24 @@ is the work.
 | LibreOffice (secondary) | **0** of 244 |
 | pending | **179** rows (151 closeable by a patch, 28 with no verdict) |
 
-**Patches in hand: 1 measured, 0 landed.** `insideH` -> `w:pBdr/w:bottom` removes the 0.75 pt/row
-charge on ruled tables (row pitch 19.15 -> 18.40, the source's own pitch, with all 26 rules still
-drawn within 0.42 pt of where the page drew them) and it clears no document on its own, because the
-table top carries a separate pre-existing +5.91 pt that the border arm cannot touch (HEAD and every
-arm put the first data-row baseline at 103.03 against the source's 97.12). Under OWNERSHIP a patch
-that moves no document towards the goal is a trade, so it is recorded as a finding, not landed.
+**Patches in hand: 2 measured, 0 landed.** Both are byte-level fixes proved on a live Google render of
+`table-with-no-header-row`, and together they take that document from **196 out-runs to 4 of a budget
+of 11** (`med_dy` 11.1 -> -1.2):
 
-**Rows closed: 0. Attempts: 1** - class `18_displacement`, attempt 37, outcome `reverted`, measured
-on six live Google renders (one HEAD control that reproduced the committed record to the digit, and
-five byte-edited variants).
+1. `insideH` -> `w:pBdr/w:bottom` - the 0.75 pt/row table charge is `insideH` alone; relocating the
+   row separators to paragraph borders lays the source's 18.40 pt pitch and still draws all 26 rules.
+2. spacer `w:before` 172 -> 55 - Google ignores the 3.75 pt `exact` line on the empty spacer above a
+   table and lays its own ~11.3 pt box, which is the +5.91 pt the table top carries.
+
+They are not landed because the document still fails, on a **third** term neither can move: its page
+footer is emitted as the last **body** paragraph (the package has no `word/footer1.xml`), so it lands
+at y=605 where the source draws it at 816 - a 211 pt run, `worst/tol = 94`, which is what fails the
+check once `n_out` is down to 4. 151 of 244 packages carry no footer part at all, and 70 of those have
+text in the source's bottom band, so the next run has a population to measure - not a proved defect.
+
+**Rows closed: 0. Attempts: 2** - class `18_displacement`, attempts 37 and 38, both `reverted`, on
+eleven live Google renders (a HEAD control that reproduced the committed record to the digit, and ten
+byte-edited variants).
 
 
 ## Clean count
@@ -49,7 +57,7 @@ five byte-edited variants).
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (83 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -67,6 +75,7 @@ five byte-edited variants).
 | 01:07 | **reverted** | None/None | test |
 | 01:07 | **reverted** | None/None | test |
 | 01:14 | **reverted** | 0/None | insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212 |
+| 01:19 | **reverted** | 1/None | two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which nei |
 
 ## Why nothing moved, in this run's own words
 
@@ -74,6 +83,8 @@ five byte-edited variants).
 
 ### The run before this one said
 
+>
+>
 > The row was `regression:041122-Account_Opening_Form` and the defect is one construct, found and
 > proved: `PdfToWord.buildTables` joins the page's border stroke to the form's row rules because the
 > grouping test is `overlap >= shorter * 0.6` and the border is only 22.7 pt wider on each side than
@@ -148,12 +159,12 @@ five byte-edited variants).
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 15 min |
+| Slot window | 01:01 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Longest silence | **3.9 min** — from 01:02:31, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 12 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 30 |
+| Longest silence | **4.8 min** — from 01:14:44, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **15 min of 17 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,8 +172,8 @@ five byte-edited variants).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `###################` |
-| record - attempt, handoff, class rows | **2 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `##################` |
+| record - attempt, handoff, class rows | **3 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

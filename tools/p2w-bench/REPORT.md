@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 01:01 → running IST · 15 min**
+**22 Dec 2026 · slot 01:01 → running IST · 18 min**
 
 
 ## Clean count
@@ -30,7 +30,7 @@
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (83 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,6 +48,7 @@
 | 01:07 | **reverted** | None/None | test |
 | 01:07 | **reverted** | None/None | test |
 | 01:14 | **reverted** | 0/None | insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212 |
+| 01:19 | **reverted** | 1/None | two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which nei |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,6 +56,8 @@
 
 ### The run before this one said
 
+>
+>
 > The row was `regression:041122-Account_Opening_Form` and the defect is one construct, found and
 > proved: `PdfToWord.buildTables` joins the page's border stroke to the form's row rules because the
 > grouping test is `overlap >= shorter * 0.6` and the border is only 22.7 pt wider on each side than
@@ -129,12 +132,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:01 → running · 15 min |
+| Slot window | 01:01 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Longest silence | **3.9 min** — from 01:02:31, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 12 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 30 |
+| Longest silence | **4.8 min** — from 01:14:44, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **15 min of 17 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,8 +145,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `###################` |
-| record - attempt, handoff, class rows | **2 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `##################` |
+| record - attempt, handoff, class rows | **3 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
