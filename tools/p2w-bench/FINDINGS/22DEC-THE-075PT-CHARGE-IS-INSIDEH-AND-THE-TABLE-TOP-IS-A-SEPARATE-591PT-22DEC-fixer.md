@@ -191,3 +191,26 @@ The population, screened not proved: **151 of 244** packages carry no footer par
 have text inside the source page's bottom 8 % band. The screen cannot tell a footer from a footnote or
 a legal line, so 70 is an upper bound — but two of two measured are real, and the term is worth more
 of `18_displacement` on those documents than the table was.
+
+## Addendum 2: the same arm on a second ruled table — 25 out-runs to 10, and it COSTS a check
+
+`370_offer_letter` (1 page, 1 table, 8 rows, all six `w:tblBorders` single, spacer
+`before="147" line="64" exact`), the same two edits (`before` 147 -> 0 because 147 - 162 would go
+negative, and `insideH` -> `w:pBdr` at the page's own `sz=3` / `808080`):
+
+| | committed (HEAD) | arm |
+|---|---:|---:|
+| `18_displacement` | fail, **med_dy 12.3, n_out 25** | fail, **med_dy 2.2, n_out 10, worst_dy 4.8** |
+| page count | 1 of 1 | **1 of 1** |
+| checks failing | `18_displacement` | `18_displacement`, **`60_text_column_right_edge`** |
+| verdict | 41/42 | **40/42** |
+
+The geometry improves a lot - `med_dy` 12.3 -> 2.2, `worst_dy` down to 4.8, out-runs 25 -> 10 - and
+the document is still **worse** by the rule that matters: it gains `60_text_column_right_edge`
+(`source 0, render 1`). So on this document the border relocation costs a check even though it fixes
+the drift, and on `table-with-no-header-row` it clears nothing on its own.
+
+**That is the third independent reason not to land it blind**, and it is the one a landing run has to
+answer first: `insideH` -> `w:pBdr` changes what the column detector sees, and the page's own rules
+stop being table borders. The two-document evidence now reads: pitch fixed on both, out-runs 196 -> 4
+and 25 -> 10, documents cleared **0**, checks lost **1**.

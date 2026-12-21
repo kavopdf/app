@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regrB-05 | regression | B | history of the top five regression rows: what each attempt proved and  | 22:44 | 22:05 | running |  |
-| writB-01 | writer | B | which sites a face-dependent line box would touch - found -Dp2w.autoEm | 22:44 | 22:30 | running |  |
 | regrA-01 | regression:80_gstin_pan_cin_ifsc_table | A | independently re-measure the fill dose curve on a fresh clone and buil | 00:51 | 00:35 | running |  |
 | regrB-06 | regression:14_stamp_chars_positioned_td | B | which construct makes LibreOffice render a rotated text box rotated | 00:51 | 01:20 | landed | FINDINGS/21DEC-THE-RUNG-LAW-IS-ONE-BUCKET-WRONG-AND-GOOGLE-SAYS-SO-21DEC-fixer.md |
 | --ag-01 | --agent |  |  | 03:06 |  | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | Expl6W8WYNMFV09VFV8XHVVGVB6JK6-01 | Explore | 6W8WYNMFV09VFV8XHVVGVB6JK6 | the source row pitch for the 47 one-check documents, measured | 21:06 | 22:52 | landed | FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md |
 | Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01 | Explore | 5PG5FY0T7Y9BE8AFDQ08K21FD8 | every reader that takes a document name from a JSON field | 21:06 | 22:58 | landed | FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md |
 | pendExplore-01 | pending-list leverage analysis | Explore | ranked the 177 pending rows by failing check and named the rows that f | 23:02 | 22:30 | running |  |
+| 18_dA-01 | 18_displacement | A | root cause of 18_displacement: 217/244 fail, 47 fail only it; three ca | 01:22 | 01:09 | running |  |
+| measB-01 | measurement | B | the exact copy-pasteable measure loop: pod-prep, build-engine, corpus- | 01:22 | 01:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:43` attempt 32 on 18_displacement -> reverted (0/47 moved)
-- `13:43` attempt 33 on 18_displacement -> lead (0/47 moved)
 - `14:44` attempt 2 on regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved)
 - `14:50` Explore subagent proved the drawn size is Tm scaleY vs PyMuPDF on 4 docs; engine reverted on a page-count refusal
 - `14:50` agent deployed: account-form-size /  - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:37` attempt 1 on regression:041122-Account_Opening_Form -> reverted
 - `01:14` attempt 37 on 18_displacement -> reverted
 - `01:19` attempt 38 on 18_displacement -> reverted
+- `01:22` agent deployed: 18_displacement / A - root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate en
+- `01:22` agent deployed: measurement / B - the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, g
 
 ## Where the rest of the state lives
 
