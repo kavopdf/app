@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 20:12 → 21:11 IST · 58 min**
+**21 Dec 2026 · slot 20:12 → running IST · 59 min**
 
 > **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
@@ -87,8 +87,8 @@ pipeline finds it. Before: 63 on the tree engine. After: **70**, agreeing with `
 
 | angle | answer |
 |---|---|
-| the source row pitch for the 47 one-check documents, measured from the PDFs | **The declared `w:trHeight` never overshoots the source pitch.** 0 overshoot, 26 undershoot by 0.4-0.9 pt, 9 exact. What overshoots is the WRITER's own `laidTw(d) = (round(d/15)+1)*15`, which lands 24 of the 35 tables at or above the pitch - but that does **not** explain the class: Pearson r = -0.21 against `med_dy`, five documents predict zero drift and still fail, five predict negative drift and are +11 to +31 pt, and 31 of the 47 also fail `18_displacement` in LibreOffice where no staircase exists. `FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md` |
-| every reader that takes a document's name from a JSON field | **The root cause of this run's own report bug, in one line:** `verify_google.py:7077` stamps `res["document"]` and never `res["name"]`, and `gverify.py`'s `collect_lo` writes that record as the LibreOffice store row - so 244 of 244 LO rows carry `document` and 0 carry `name`, while the Google half escapes because `gverify.py:776` re-wraps it with a `name`. 14 sites read a name from a field; 13 already fall back to the filename, and `report.py:2198` was the one that did not. `FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md` |
+| the source row pitch for the 47 one-check documents, measured from the PDFs | **The declared `w:trHeight` never overshoots the source pitch.** 0 overshoot, 26 undershoot by 0.4-0.9 pt, 9 exact. What overshoots is the WRITER's own `laidTw(d) = (round(d/15)+1)*15`, which lands 24 of the 35 tables at or above the pitch - but that does **not** explain the class: Pearson r = -0.21 against `med_dy`, five documents predict zero drift and still fail, five predict negative drift and are +11 to +31 pt, and 31 of the 47 also fail `18_displacement` in LibreOffice where no staircase exists. `FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore-6W8WYNMFV09VFV8XHVVGVB6JK6.md` |
+| every reader that takes a document's name from a JSON field | **The root cause of this run's own report bug, in one line:** `verify_google.py:7077` stamps `res["document"]` and never `res["name"]`, and `gverify.py`'s `collect_lo` writes that record as the LibreOffice store row - so 244 of 244 LO rows carry `document` and 0 carry `name`, while the Google half escapes because `gverify.py:776` re-wraps it with a `name`. 14 sites read a name from a field; 13 already fall back to the filename, and `report.py:2198` was the one that did not. `FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore-5PG5FY0T7Y9BE8AFDQ08K21FD8.md` |
 
 ## Pending, and what remains
 
@@ -188,12 +188,12 @@ number on the row and the number in this sentence disagree. The true window is t
 
 | | |
 |:--|:--|
-| Slot window | 20:12 → 21:11 · 58 min |
+| Slot window | 20:12 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 5 |
 | Longest silence | **18.1 min** — from 20:33:28, after `heartbeat from a run that does not hold fixer: gverify: staging the la` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **37 min of 37 = 98%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **34 min of 34 = 99%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -202,14 +202,13 @@ number on the row and the number in this sentence disagree. The true window is t
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `###################` |
+| measure or build - a conversion, screen or compile writes no beacon | **31 min** | `####################` |
 | other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 - `heartbeat from a run that does not hold fixer: gverify: staging the last Google documents`
 - `relay: gate fix landed and pushed, writing the report`
-- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
