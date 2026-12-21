@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "11:51",
-   "text": "attempt 26 on 18_displacement -> reverted"
-  },
-  {
-   "at": "11:51",
    "text": "attempt 27 on 18_displacement -> reverted"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "15:35",
    "text": "attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead"
+  },
+  {
+   "at": "16:27",
+   "text": "attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)"
   }
  ],
  "plan": "",

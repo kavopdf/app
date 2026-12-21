@@ -1,13 +1,19 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 3,
  "class": "regression:Account_Opening_Form_Fillable_filled",
- "docs_improved": 0,
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "15:34",
- "started_ts": 1797847478.441492
+ "started_ts": 1797847478.441492,
+ "counted": [
+  [
+   "regression:Account_Opening_Form_Fillable_filled",
+   1
+  ]
+ ]
 }

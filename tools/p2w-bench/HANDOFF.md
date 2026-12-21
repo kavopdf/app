@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:31` agent deployed: debt / A - read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 mo
 - `08:40` agent deployed: 18_dis / B - asked for the construct gate the reverted spacer arm needs: is there a general p
 - `09:36` attempt 3 on regression:07_stamp_over_table -> reverted
 - `09:43` agent deployed: 075pt ramp survey (Explore): 9 of 244 documents show a constant 0.75 pt row step, 31 show sub-point row drift, so a grid-snapped trHeight can help at most those 9 /  - 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:50` agent deployed: account-form-size /  - 
 - `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
 - `15:35` attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead
+- `16:27` attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)
 
 ## Where the rest of the state lives
 

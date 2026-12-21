@@ -1,4 +1,3 @@
-| 18 Dec 13:37 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 18 Dec 13:41 | fixer | attempt 00_page_count -> kept (2/244 moved) |
 | 18 Dec 13:59 | fixer | slot claimed - fixer running |
 | 18 Dec 14:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 21 Dec 14:44 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved) |
 | 21 Dec 15:34 | fixer | slot claimed - fixer running |
 | 21 Dec 15:35 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> lead |
+| 21 Dec 16:27 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved) |
