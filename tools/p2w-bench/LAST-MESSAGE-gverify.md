@@ -1,33 +1,38 @@
-# gverify - the Google side is complete, 244 of 244
+# The Google measurement is finished: 244 of 244
 
-**This run** measured the one document still without a Google result, `table-across-page-break-repeated-header`, collected it, and committed both halves of its result. The engine was not touched.
+Every corpus document now has a Google result on the engine in the tree, and a LibreOffice partner
+beside it. `stage.py` has moved off `measure-google`.
 
-## Where the corpus stands
-
-| | count |
-|---|---:|
-| documents verified | 244 |
-| pass every check offered | 21 |
-| fail at least one | 223 |
-| refused (page count) | 0 |
-
-Both halves are current against the engine in the tree: Google 244 of 244, LibreOffice 244 of 244.
-
-## Stage
-
-`stage.py` now reads **fix** - 223 documents still fail a check. `measure-google` is done, so this cron stops here. The table below is the fixer's input, not this run's.
-
-## Where the two renderers disagree
-
-| check | LibreOffice fails | Google fails |
+| | Google | LibreOffice |
 |---|---:|---:|
-| `18_displacement` | 147 | 217 |
-| `59_shape_anchor` | 50 | 78 |
-| `04_chars_missing` | 9 | 61 |
-| `23_line_pitch` | 17 | 60 |
-| `60_text_column_right_edge` | 36 | 56 |
-| `17_matched_runs` | 18 | 53 |
-| `47_margins` | 40 | 46 |
-| `45_char_accuracy` | 2 | 45 |
+| measured on the tree engine | 244 | 244 |
+| pass every check offered | 21 | 70 |
+| fail at least one | 223 | - |
+| refused on page count | 0 | 0 |
 
-Documents passing every check offered: LibreOffice 70 of 244, Google 21 of 244. Every one of the checks above is stricter in Google, which is the renderer the users open.
+**What this run added:** the last document, `table-across-page-break-repeated-header`. It fails
+`18\_displacement` and `44\_header\_footer` and passes the rest, so it lands in the same displacement
+class as most of the corpus.
+
+**Where the two renderers disagree most** - a check Google fails and LibreOffice does not is a
+construct LibreOffice honours and Google drops:
+
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18\_displacement` | 217 | 147 |
+| `59\_shape\_anchor` | 77 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `23\_line\_pitch` | 60 | 17 |
+| `60\_text\_column\_right\_edge` | 56 | 36 |
+
+**Stage: `fix`** - 244 documents, 244 measured, 223 still failing at least one check. Next is the
+fixer's, one class at a time; nothing more is mine to measure.
+
+**One thing the next run should know.** The committed row this document replaced was not a render of
+anything this build emits - its `word/document.xml` hash is not what the tree produces, and the tree
+reproduces its own hash deterministically. `regress.py` named it as having no baseline and then
+refused the true row anyway, because its displacement guard deliberately does not skip such rows. I
+committed the true row under a named, single-document acceptance and recorded the evidence in
+`BLOCKERS.md`; no engine code and no gate code was touched. What would overturn it: a rebuild on a pod
+where the old hash is what the build emits, which would make the displacement rise real and hand the
+document to the displacement class.

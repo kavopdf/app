@@ -35794,3 +35794,12 @@
 {"t": 1797893000.1925051, "ist": "04:13:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797893017.9383357, "ist": "04:13:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797893028.5569556, "ist": "04:13:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797894121.3508008, "ist": "04:32:01", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring final Google document + LO backlog check"}
+{"t": 1797894253.2922652, "ist": "04:34:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894254.1964893, "ist": "04:34:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894254.9041283, "ist": "04:34:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894255.0423331, "ist": "04:34:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894255.4308612, "ist": "04:34:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894256.2607749, "ist": "04:34:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894256.9679093, "ist": "04:34:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797894257.1037369, "ist": "04:34:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
