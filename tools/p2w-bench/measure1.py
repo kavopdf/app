@@ -94,6 +94,13 @@ def convert(pdf, outdir):
         _cc._merge_carriers(dx)
         _cc._merge_baselines(dx)
         _cc._page_fit(dx)
+        # THE FOURTH PASS, DORMANT UNLESS P2W_ROWGAP=1 - the same call corpus-convert.py makes
+        # at all three of its conversion paths. A tool that runs three of four post-passes
+        # measures a document the pipeline does not make, which is the defect this file's
+        # post-pass block was written to close.
+        _moved = _cc._rowgap(dx)
+        if _moved:
+            print("ROWGAP %d table(s) rewritten" % _moved)
     except Exception as e:
         # A SILENT CATCH HERE WOULD HIDE THE VERY BUG THIS FIXES - say so and fail loudly, because
         # a document without its post-passes is a different document and the score is not this

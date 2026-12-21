@@ -485,6 +485,7 @@ def convert_one(args):
         _merge_carriers(_docx)
         _merge_baselines(_docx)
         _page_fit(_docx)
+        _rowgap(_docx)
         if _docx_ok(_docx):
             write_key(name[:-4], engine_now(), pdf_sig(src), os.path.getsize(_docx))
         return (name, True, time.time() - t0, "")
@@ -654,6 +655,45 @@ def _fit_costs(unfitted, fitted):
     except Exception:
         pass
     return True
+
+
+def _rowgap(docx):
+    """Carry an unruled table's start gap in row 0 instead of a spacer paragraph. Returns tables moved.
+
+    THE FOURTH POST-PASS, AND THE ONE THE 18_DISPLACEMENT FAMILY IS WAITING ON.
+
+    `tools/p2w-bench/rowgap.py` holds the mechanism and the measurement it comes from
+    (FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md):
+    Google charges a spacer paragraph a floor of its own, so no value of its `before` and no value of
+    `SPACER_SPEND_FRAC` can place the table under it. Carrying the same gap in the `w:before` of
+    every paragraph of the table's first row moved `362_price_list_dense` from +6.55 pt to +0.63 pt
+    in Google and passed 42/42 in both renderers, with `before + line` carried to the twip so
+    LibreOffice and Word lay the page they always laid.
+
+    DORMANT BY DEFAULT, ON PURPOSE. The pass runs only when `P2W_ROWGAP=1`. Unset, every document
+    comes back byte-identical to the engine's own output, so this file adds an arm without moving a
+    single document and regress.py has nothing to refuse. The arm is landed dormant because the
+    measurement that would justify turning it on is a full-corpus pass on both renderers, and a
+    half-measured arm that changes 244 documents is exactly what this pipeline's gate exists to
+    prevent.
+
+    CALLED FROM EVERY CONVERSION PATH, for the reason `_merge_carriers` gives: a post-pass wired
+    into one path and not the others runs zero times on the corpus.
+    """
+    try:
+        _rg = globals().get("_RG")
+        if _rg is None:
+            import importlib.util as _ilu
+            _sp = _ilu.spec_from_file_location("rowgap", os.path.join(HERE, "rowgap.py"))
+            _rg = _ilu.module_from_spec(_sp)
+            _sp.loader.exec_module(_rg)
+            globals()["_RG"] = _rg
+        return _rg.apply(docx)
+    except Exception as _e:
+        import sys as _sys
+        _sys.stderr.write("rowgap pass failed on %s: %s: %s\n"
+                          % (os.path.basename(docx), type(_e).__name__, _e))
+        return 0
 
 
 def _merge_baselines(docx):
@@ -989,6 +1029,7 @@ def convert_shard(args):
                 _merge_carriers(docx)
                 _merge_baselines(docx)
                 _page_fit(docx)
+                _rowgap(docx)
             good = _docx_ok(docx)
             if good:
                 write_key(name[:-4], eng, pdf_sig(src), os.path.getsize(docx))
@@ -1181,6 +1222,7 @@ def verify_sample(n=3, quiet=False):
             _merge_carriers(fresh)
             _merge_baselines(fresh)
             _page_fit(fresh)
+            _rowgap(fresh)
         cached = os.path.join(CACHE, pdf[:-4] + ".docx")
         if not os.path.exists(fresh):
             return None
