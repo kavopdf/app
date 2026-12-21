@@ -7851,3 +7851,23 @@ The :50 fixer claimed at 04:30:30Z, last beat 05:06:45Z ("writing the run report
 CLAIM_STALE_MIN["fixer"]=45, with refs/heads/beacon-fixer unchanged at 2b74b34a7 (the 05:05:01Z
 beat). The relay waited out the window rather than stealing a live slot - it did not touch the
 claim at 05:42 when the beat was 35.2 min old - then force-released and claimed.
+
+## 21 Dec 11:55 IST - TWO RUNS ON ONE SLOT, AND THE RUN THAT HELD IT WAS ALIVE WITHOUT BEATING
+
+The relay force-released the fixer slot at 05:52:45Z on the rule that `fixer_last_beat` was 46.0 min
+old (CLAIM_STALE_MIN 45), then claimed at 05:53:2xZ. **That judgement was wrong in fact even though it
+was right by the rule.** A second run was alive and committing: `0a5856b42` finding at 05:54:23Z and
+`e6df8e3c0` report at 05:55:19Z ("both scoping rules refuted, the hand-over is a Google panel"), then
+`c811a842c` "release: fixer frees the slot" at 05:55:44Z - which released the claim this run was
+holding. Its last beat before all of that was 05:06:45Z: **48 minutes of live work with no heartbeat.**
+
+So the window did not fail to cover a silent stretch - it cannot cover a run that does real work and
+never beats. `--heartbeat` is a manual call, and a run inside a long measurement or a report never makes
+it. Two runs then wrote to the same tree between 05:53 and 05:56.
+
+Nothing was corrupted: this run's engine arm was reverted before either run committed, `document.xml`
+is byte-identical to HEAD, and the two histories were integrated by rebase (`ac1b1d2c4`) with
+`regress.py --check` PASS and the debt unchanged at 170. But the rule that is supposed to prevent a
+double run is a timestamp on a call nobody makes, and that is the defect. The fix is not a longer
+window: it is a heartbeat written by the tools themselves (every `ConvertOne`, `gverify --lo`,
+`probe-docx` and `gate.py` call), so a run that is working is a run that is beating.
