@@ -5,13 +5,11 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797884931.357916
+    "agents_for_claim": 1797885997.7650988
   },
-  "fixer_doing": "row 1 attempt 3 refuted with measurement; 18_displacement autoEm arm refuted; writing report",
-  "fixer_doing_since": 1797887258.8176978,
-  "fixer_engine_at_claim": "fc2f850",
-  "fixer_last_beat": 1797887258.8176982,
-  "fixer_started": 1797884931.357916,
+  "fixer_engine_at_claim": "ec8a8f768",
+  "fixer_last_beat": 1797882577.6243508,
+  "fixer_started": 1797885997.7650988,
   "history": [
     {
       "at": "2026-12-04 22:08",
