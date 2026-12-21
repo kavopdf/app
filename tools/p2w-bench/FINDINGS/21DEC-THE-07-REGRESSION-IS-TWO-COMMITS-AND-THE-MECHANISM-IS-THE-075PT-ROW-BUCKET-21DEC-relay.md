@@ -117,3 +117,23 @@ PDFBox libraries, `corpus-fetch.sh` put **244 PDFs, 0 missing**, and
 scans all built to the **same** `word/document.xml` (`2578c1fe`) — the OCR sidecar did not run
 in this build, so those documents are empty rather than converted. That is a build defect, not
 a document defect, and it is why they cannot be scored.
+
+## Two agents answered this row's next step, and both scoped it down
+
+**`FINDINGS/21DEC-THE-075PT-RAMP-IS-9-DOCUMENTS-NOT-THE-CORPUS-21DEC-agentA.md`** — the 0.75 pt
+step is real but it is **not corpus-wide**: 9 of 244 documents show it (3.7 %), 31 show some
+sub-point row drift (12.7 %), and the rest do not. So the grid-snapped `w:trHeight` arm this
+finding recommends can help **at most nine documents**. `07_stamp_over_table` is the only one of
+the nine whose page is badly off (median 9.9 pt, worst 240.3 pt); the other eight ramps are
+2.25–6.84 pt deep and lose one to three checks each. The agent also warns that `out_runs` is
+truncated to the top 40 by `|dy|` in 114 of 244 records, so nine is a lower bound.
+
+**`FINDINGS/21DEC-THE-SCANS-BUILD-EMPTY-BECAUSE-TESSEROCR-IS-NOT-PROVISIONED-21DEC-agentB.md`**
+— the nine records with no verdict are a **build** defect with a one-line fix. `ocr-sidecar.py`
+IS called on the `--ensure` path (`corpus-convert.py:971`), and it fails because `tesserocr` is
+not installed: the import at `ocr-sidecar.py:52` sits outside its own `try`, `ensure_sidecar()`
+swallows the `ModuleNotFoundError` at `:409`, and `quiet=True` at `:971` suppresses the message
+that would have named the cause. With `tesserocr` + `eng.traineddata` + `TESSDATA_PREFIX`
+provisioned, the agent measured all eight scans writing 533/510/437/225/710/471/362/740
+characters in 19.9 s. `very-long-single-column-table` is a different cause — a table reflow
+move, not a sidecar gap.
