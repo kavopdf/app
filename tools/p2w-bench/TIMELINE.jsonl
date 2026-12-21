@@ -34877,3 +34877,4 @@
 {"t": 1797848769.5876622, "ist": "15:56:09", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (4 in this pass)"}
 {"t": 1797848771.792356, "ist": "15:56:11", "ev": "beat", "d": "score-slice: slice 1 starting, 102 to go"}
 {"t": 1797848786.1500723, "ist": "15:56:26", "ev": "beat", "d": "p2w.py: scoring 74_balance_sheet_indented_su (2 in this pass)"}
+{"t": 1797848795.4857526, "ist": "15:56:35", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (4 in this pass)"}
