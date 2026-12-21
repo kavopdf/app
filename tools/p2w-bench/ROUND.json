@@ -7,7 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797852723.0947568
   },
+  "fixer_doing": "phantom-claim fix landed (3d7d07f87); row 1 = 351_omr_answer_sheet, diagnosing the new 18_displacement",
+  "fixer_doing_since": 1797852878.291861,
   "fixer_engine_at_claim": "ec8a8f768",
+  "fixer_last_beat": 1797852878.2918615,
   "fixer_started": 1797852723.0947568,
   "history": [
     {
