@@ -34814,3 +34814,4 @@
 {"t": 1797847995.8980286, "ist": "15:43:15", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
 {"t": 1797848116.58633, "ist": "15:45:16", "ev": "beat", "d": "score-slice: slice 1 starting, 211 to go"}
 {"t": 1797848127.4256575, "ist": "15:45:27", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (2 in this pass)"}
+{"t": 1797848136.521737, "ist": "15:45:36", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (4 in this pass)"}
