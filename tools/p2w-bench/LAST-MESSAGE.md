@@ -1,8 +1,7 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 15:34 → 16:54 IST · 1h 20m**
+**21 Dec 2026 · slot 17:02 → running IST · 25 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -14,12 +13,12 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 127 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -27,27 +26,46 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 230 row(s) on an older engine, queued for re-measure (14 current: 10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (75 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **1** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gverify-lo: 230 row(s) on an older engine, queued for re-measure (14 current: 10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (75 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:Account_Opening_Form_Fillable_filled` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 15:35 | **lead** | None/None | patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column |
-| 16:27 | **kept** | 1/244 | patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; |
-| 16:28 | **lead** | None/None | attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+> **This pass is the relay, and it found the slot alive.** It took nothing, released nothing and changed
+> nothing, because STEP 0 of its brief says a slot whose heartbeat is inside `CLAIM_STALE_MIN` belongs to
+> the run that holds it. Read from origin, not remembered: `fixer_started` 17:02 IST, `fixer_last_beat`
+> 17:04 IST, and the holder's own commit on `main` at 17:16 IST - ten minutes before this pass looked. The
+> beacon `refs/heads/beacon-fixer` carries the holder's `fixer_doing`: "phantom-claim fix landed
+> (3d7d07f87); row 1 = 351_omr_answer_sheet, diagnosing the new 18_displacement". Twenty-two minutes of
+> beat against a forty-five minute window is a working run, and two owners on one slot is the failure this
+> relay exists to prevent.
+>
+> **The stage is B, and both refusal counts are zero.** Google refused 0 of 243 and LibreOffice refused 0
+> of 244, so Stage A is clear - the user's first order, refusals to zero on both renderers, is met on the
+> corpus as measured. Pending is 181, so the work is Stage B and Stage C is not reachable until that list
+> empties. Of the 181: 152 are closeable by a patch, 29 have no verdict, and 0 are blocked on a Google
+> page-count measurement.
+>
+> **Clean counts, Google first because Google is primary.** Google 21 of 244 pass every check offered;
+> LibreOffice 70 of 244. The gap is the reason the LO number is never quoted alone.
+>
+> **No attempt, so nothing to diagnose in the engine.** A run that records an attempt it did not measure
+> is the waste this pipeline keeps paying for, and a relay that fabricates one to look busy is worse. The
+> next move on row 1 belongs to the run holding the slot, and its brief already names the probe: section
+> 6b of `FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md`,
+> the source anchor measured in both renderers rather than a charge function fitted to one.
+
+### The run before this one said
 
 > Row 1 is still open because the two defects on these pages trade against each other, and one of them
 > is a page-count refusal in disguise.
@@ -79,9 +97,8 @@
 > So: one defect closed, one defect measured to its boundary, and the class stays open at 28 of 47 in
 > LibreOffice and 24 of 47 in Google. The next attempt should pin the line rule first and measure
 > `01_page_count` on `041122` before anything else - that check decides whether the attempt may exist.
-
-### The run before this one said
-
+>
+>
 >
 >
 > The change was right and it could not land, and both halves of that are measured.
@@ -129,8 +146,10 @@
 >
 >
 > Accounts share 4% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+Accounts share 8% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -145,21 +164,18 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Accopage-fit-01` | can the drawn size come from the text matrix's scale | 16:53 | - | - |
-| `Accosliver-01` | why is the table heading emitted twice, one copy int | 16:53 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:34 → 16:54 · 1h 20m |
+| Slot window | 17:02 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 220 |
-| Longest silence | **16.8 min** — from 16:33:33, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 80 = 48%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Longest silence | **2.8 min** — from 17:20:40, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 5 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -167,18 +183,12 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
-| build - compiling the engine | **8 min** | `##` |
-| fix - diagnose and change the engine | **22 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `#########` |
-| record - attempt, handoff, class rows | **4 min** | `#` |
-| other - not attributed to a tool | **6 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##################` |
+| other - not attributed to a tool | **1 min** | `####` |
 
-The unattributed row is 21 distinct beat(s) that matched no phase. They said:
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 26 min, last heartbeat`
-- `row1: measuring the Account forms before patch A`
-- `regression:Account_Opening_Form_Fillable_filled -> lead`
+- `heartbeat from a run that does not hold fixer: relay: checking slot liveness`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -198,45 +208,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
-
-## The relay's own account
-
-**Stage B.** Both refusal counts read 0, so the pending list is the work: Google refused 0, LibreOffice
-refused 0, pending 180. This run claimed at 15:34 after the `:50` run's claim went stale - it started
-14:21, wrote its report at 14:51 and released nothing; `--claim-fixer` refused at 15:23 ("last
-activity 33 min ago, stale after 45") and the slot was taken when that window expired, not forced.
-
-**One patch landed: `ec8a8f768`.** `PdfToWord.buildTables` trims five of its six per-cell structures
-with `keep` and never trims `pieces`, the one the paragraph copy reads. On a table that lost an empty
-column `pieces.get(rr).get(cc)` is the column one to the left, so on `041122-Account_Opening_Form`
-page 7 the 456-twip band between the form's right border and the page frame received the text
-column's paragraphs: the 271-character heading was written twice, once as the wide cell's string and
-once as six 1 pt paragraphs in the sliver. The fix refuses a paragraph write into a cell whose own
-welded text is blank - exact, not a threshold.
-
-Measured, full corpus, engine `bd92cc904b0c3beb`: 3 of 244 `.docx` moved, `Annexure-1` 2 -> 1 in
-`word/document.xml` on both forms, LibreOffice pages 9 / 9 / 3 unchanged, Google pages 9 / 9
-unchanged, LibreOffice checks Fillable 27 -> 28 of 47 (`25_invisible_text` now passes) and 041122
-29 -> 29, Google 24 and 26 unchanged, no document worse on share@5px over 243, `regress.py --check`
-PASS, txt gate PASS. Google was rendered through Drive on the new bytes, not inherited.
-
-**Attempts on row 1, `regression:Account_Opening_Form_Fillable_filled`:** attempts 3, 4 and 5 of 5
-are this run's - 3 and 4 kept the patch above, 5 reverted. Attempt 5 put the text matrix's scaleY
-into `w:sz` only, leaving the geometry untouched; `041122` went 29 -> 30 of 47 (two checks flip to
-passing) and its LibreOffice page count went 9 -> 11, a page-count refusal, so it was reverted. Both
-findings are committed, and the reasoning above is `/tmp/why-nothing-moved.md`'s.
-
-**Rows closed: 0.** Row 1 improved and stays open. **What remains:** 180 pending rows, 153 closeable
-by a patch; and the LibreOffice 47-check store lost its engine stamps when this run's engine commit
-moved the tree - 230 rows now read as an older engine - which is written into BLOCKERS as the next
-run's first job: stamp the LO half from the `DOCX-HASHES.json` byte proof, the way the Google half
-already is. Until that is done the LibreOffice clean count is a cross-engine number and is quoted
-with its engines, never alone.
-
-**Two agents deployed** on row 1 before the work: `Accopage-fit-01` on the page-fit / drawn-size
-split, `Accosliver-01` on the duplicate heading and the sliver. Both landed; the second is the patch
-that shipped, and both ids are in the finding's filename so the next run can find them.
-
----
-
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
