@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "regrA-03",
+  "18_dB-02"
+ ],
  "attempts": 3,
  "class": "regression:Account_Opening_Form_Fillable_filled",
  "docs_improved": 0,

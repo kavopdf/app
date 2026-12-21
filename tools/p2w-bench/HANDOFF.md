@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 179 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 180 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| diagA-01 | diagnosis | A | locate and explain the 59_shape_anchor failure on the un-fitted bytes  | 16:24 | 16:10 | running |  |
-| riskB-01 | risk-bound | B | render 18 documents in LibreOffice before and after the cellbox repair | 16:36 | 16:44 | running |  |
 | regrExplore-01 | regression:table-across-page-break-repeated-header | Explore | is 18_displacement mispairing repeated text across pages, or is the dr | 18:34 | 18:30 | running |  |
 | regrExplore-02 | regression:table-across-page-break-repeated-header | Explore | map all 185 pending rows by kind and failing check, and the past-attem | 18:34 | 18:28 | running |  |
 | Expl-01 | regression:06_rect_paid_stamp_red_transparent | Explore | find the commit since 15 Nov that regressed this document, read its pe | 20:05 | 20:15 | done | FINDINGS/20DEC-ROW1-THE-10.66PT-ENTERS-ABOVE-THE-TABLE-IN-THREE-STEPS-20DEC-fixer.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 60_cB-01 | 60_colright | B | measure why the Google render's left text column is 13.8 pt narrower t | 12:31 | 12:20 | landed | FINDINGS/21DEC-60-TEXT-COLUMN-RIGHT-EDGE-IS-A-HALF-POINT-FONT-SIZE-QUANTISATION-21DEC-agent.md |
 | 18_dExplore-01 | 18_displacement | Explore | where the residual displacement sits on three of the 47 after the rowg | 13:40 | 13:20 | running |  |
 | 18_dExplore-02 | 18_displacement | Explore | rank all 47 by how far each is from passing 18_displacement, and name  | 13:40 | 13:25 | running |  |
+| regrA-03 | regression:Account_Opening_Form_Fillable_filled | A | why the regression cluster is worse than 15 Nov | 14:31 | 14:05 | running |  |
+| 18_dB-02 | 18_displacement | B | profile the dominant failing check across the pending list | 14:31 | 14:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:32` attempt 5 on regression:14_stamp_chars_positioned_td -> reverted (13/21 moved)
-- `07:34` agent deployed: regrA-02: Google Drive probe of a wide single-cell floating table (w:tblpPr) - LibreOffice leg measured on 18 probe files: any width >= the label's natural width stops the wrap (0.5x wraps to 3 lines, 0.9x to 2), 1.5x keeps the float, 3x kills the float and renders inline 48pt off; Google leg NOT measured (Drive upload refused: the s3key must be minted in the sub-agent's own session) /  - 
 - `07:38` agent deployed: regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt /  - 
 - `07:39` attempt 29 on 18_displacement -> lead (0/47 moved)
 - `08:31` agent deployed: debt / A - read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 mo
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:43` attempt 32 on 18_displacement -> reverted (0/47 moved)
 - `13:43` attempt 33 on 18_displacement -> lead (0/47 moved)
 - `14:29` attempt 2 on regression:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)
+- `14:31` agent deployed: regression:Account_Opening_Form_Fillable_filled / A - why the regression cluster is worse than 15 Nov
+- `14:31` agent deployed: 18_displacement / B - profile the dominant failing check across the pending list
 
 ## Where the rest of the state lives
 

@@ -34719,3 +34719,19 @@
 {"t": 1797843584.7388396, "ist": "14:29:44", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797843610.9417086, "ist": "14:30:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797843621.4444113, "ist": "14:30:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797843653.6695006, "ist": "14:30:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797843653.6910906, "ist": "14:30:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843660.1201646, "ist": "14:31:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797843660.1477191, "ist": "14:31:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843668.885899, "ist": "14:31:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797843668.9574826, "ist": "14:31:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843673.3970966, "ist": "14:31:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797843673.424032, "ist": "14:31:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843680.1970234, "ist": "14:31:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843684.924242, "ist": "14:31:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843751.6227665, "ist": "14:32:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843756.3941164, "ist": "14:32:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797843861.2950823, "ist": "14:34:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797843871.7108762, "ist": "14:34:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797843886.4271965, "ist": "14:34:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797843896.7908087, "ist": "14:34:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

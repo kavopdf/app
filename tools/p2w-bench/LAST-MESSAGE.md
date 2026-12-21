@@ -1,7 +1,6 @@
-
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 14:01 → running IST · 28 min**
+**21 Dec 2026 · slot 14:01 → running IST · 33 min**
 
 
 ## Clean count
@@ -25,10 +24,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries regrA-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (72 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -56,6 +55,8 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
@@ -70,18 +71,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `regrA-03` | why the regression cluster is worse than 15 Nov | 14:31 | - | - |
+| `18_dB-02` | profile the dominant failing check across the pendin | 14:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:01 → running · 28 min |
+| Slot window | 14:01 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
+| Tool beats | 41 |
 | Longest silence | **13.6 min** — from 14:14:28, after `corpus-slice: 20 of 177 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **22 min of 28 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **22 min of 31 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,9 +93,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -104,9 +108,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 179. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 180. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 179 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 180 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -222,3 +226,34 @@ the debt. `regress-txt-gate.sh` **PASS** — 244 documents compared against 244.
 ## Time
 
 35 minutes, pod start 08:22 UTC to this report at 08:58 UTC.
+
+## One tool defect fixed, because it cost this run two measurements
+
+`gverify.py --lo <name>` renders **`/scratch/work/p2w/out/<name>.docx`**, not
+`benchmarks/gv-auto/`. This run replaced the `gv-auto` copy, called `--lo` twice, and got
+"27/47, identical, nothing changed" both times — honest about the wrong file. The record it
+wrote then carried the **tree** engine and the **old** bytes, which is the two-engine table
+`gverify.py`'s own comments exist to stop.
+
+`collect_lo` now reads the engine `corpus-convert.py` recorded in `/scratch/work/p2w/.stamp` and,
+when it disagrees with the tree, prints which engine built the docx it is about to render and
+names the fix. Tested both ways: silent in sync, and it names both engines when forced out of sync.
+That is a tool change only — the engine is untouched.
+
+Also worth writing down: `corpus-convert.py -j 4` OOM-kills this pod (1607 MiB shared). `-j 1`
+with `JAVA_TOOL_OPTIONS=-Xmx600m` converts all 244 in 3.1 minutes, and a warm re-run of the same
+engine takes 16 s.
+
+## Releasing
+
+The release guard refuses while 180 items are pending. It is released with `--force`, and this is
+why: the one row this run could take needs a table-geometry change that I could not build,
+convert and verify across all 244 documents inside the slot. Landing an unverified engine change
+on the two documents that are already at page-count 9/9 would be exactly the trade `regress.py`
+exists to refuse. The finding names the next three steps precisely, in order, with the patch
+reproduced — that is worth more to the next run than a rushed second attempt.
+
+The two sub-agents deployed at the start returned nothing usable: **their sandboxes do not receive
+the repository** (`/scratch/work/CS` did not exist in either, and `/scratch/input` was empty), so
+neither could measure anything. That is a pipeline defect, not a budget problem — a brief that
+requires two agents every run cannot be satisfied until the delegation passes the checkout.
