@@ -66,8 +66,8 @@ test divide by, so the defect is not only in the emitted size: the geometry was 
 | 2 | `runsOf` → `getFontSizeInPt()` | 212 of 244 documents' bytes moved | `getFontSizeInPt()` is **rounded to a whole point** by PDFBox; the code reads the exact `Tf` precisely to avoid that (`Glyph#sizePt`'s own javadoc). Wrong direction |
 | 3 | gate on the text matrix scale, fallback 10 pt | 236 of 244 moved | the fallback changed what the document says: a glyph with `size == 0` emits **no** `w:sz` today, and 10 pt is not nothing |
 | 4 | same, no fallback | 236 of 244 moved | the gate itself was wrong: `tp.getTextMatrix().getScalingFactorY()` is text×CTM, i.e. the **page** scale (7.5–44 across the corpus), not the font's. It fired on 236 documents |
-| 5 | gate on `sizePt >= 2 * size`, emission only | **237 identical, 7 moved**; 041122 → 671 runs at `w:sz="12"`, LO body text 6.0 pt | LO renders **11 pages against the page's 9** — `01_page_count` refused, and LO's refusal count goes 0 → 1 |
-| 6 | + carry the drawn size into `g.size` | 7 moved; LO **29/47** and still `01_page_count` 11 vs 9 | the run sizes and the line boxes are now consistent, and the document still does not fit in 9 pages |
+| 5 | gate on `sizePt >= 2 * size`, emission only | **242 of 244 byte-identical, 2 moved** (independently re-measured by a second agent: `hash_before.json` vs `hash_after.json`, 244 keys each); 041122 → 671 runs at `w:sz="12"`, LO body text 6.0 pt | LO renders **11 pages against the page's 9** — `01_page_count` refused; and in **Google** the same bytes score **25/47** with `01_page_count` 9 vs **10**, so it takes the primary renderer's refusal count from 0 to 1 as well |
+| 6 | + carry the drawn size into `g.size` | LO **29/47**, still `01_page_count` 11 vs 9 | run sizes and line boxes are now consistent and the document still does not fit in 9 pages |
 
 The gate in attempts 5 and 6 is the measurement: `sizePt / size` is **10** on the two account forms and
 **≤1.15** on every other document (that is PDFBox's whole-point rounding of `sizePt`, which is why `size` is
@@ -75,11 +75,13 @@ the better number there).
 
 ## 5. Why nothing landed
 
-**The refusal.** Google refused 0 of 243 and LibreOffice refused 0 of 244 at the start of this slot. Attempt 5
-and attempt 6 both make `041122` render at **11 pages against its 9** in LibreOffice. Landing either one takes
-the LibreOffice refusal count from 0 to 1, and the final order says Stage A — refusals zero on both renderers —
-is the only work until it is met. A fix that trades a refusal for a pixel number is the trade `regress.py`
-exists to refuse.
+**The refusal, on both renderers.** Google refused 0 of 244 and LibreOffice refused 0 of 244 at the start of
+this slot. Attempts 5 and 6 make `041122` render at **11 pages against its 9** in LibreOffice, and a second
+agent measuring the gated bytes through `probe-docx.sh` in **Google** scored the document **25 of 47** with
+`01_page_count` **source 9, render 10** — so the change does not merely fail to help the primary renderer, it
+creates the refusal there too, where HEAD passes it at 26 of 47. Landing it takes both refusal counts from 0 to
+1, and the final order says Stage A — refusals zero on both renderers — is the only work until it is met. A fix
+that trades a refusal for a pixel number is the trade `regress.py` exists to refuse.
 
 The document is a 9-page A4 form whose page holds 47,477 glyphs of 6 pt text in dense tables. At 1 pt it fits
 in 9 pages because it is six times too small; at its true 6 pt it needs 11. So the size is right and the
@@ -93,11 +95,14 @@ text was 6× smaller in this document. That is a second, larger change and it is
 2. Attempt 6's patch is in this repo, 99 lines, and it makes the text right. The next attempt should start
    from it and add the fit: `ROW_RUNG_UNDER_TW` / the table row-height path for a document whose cells now
    hold 6 pt text, measured on `01_page_count` **first** and the pixel checks second.
-3. **Unmeasured and flagged:** the same gate moves five Indic-script documents —
-   `40_devanagari_shaping_font`, `script-bengali-02`, `script-devanagari-heavy-08`, `script-malayalam-06`,
-   `script-tamil-01`. Their bytes changed under attempts 5 and 6 and **none of them was measured in Google or
-   LibreOffice this slot**, so nothing is claimed about them. A future run must measure those five before it
-   considers this gate.
+3. **The five Indic-script documents do not move, and that is now measured, not assumed.** A second
+   agent converted the corpus at HEAD and again with this gate and hashed `word/document.xml` for all 244
+   (`hash_before.json` / `hash_after.json`): exactly **2** documents differ. `40_devanagari_shaping_font`,
+   `script-bengali-02`, `script-devanagari-heavy-08`, `script-malayalam-06` and `script-tamil-01` are
+   byte-identical, and on both renderers each scored the same before and after — 43/47, 36/42, 40/47, 37/42,
+   40/47 in Google and 42/47, 40/42, 44/47, 39/42, 39/47 in LibreOffice, zero checks gained or lost. An
+   earlier count of "7 moved" in this run came from comparing against a baseline hash file that still carried
+   five documents from an intermediate build; it is withdrawn.
 4. **`Account_Opening_Form_Fillable_filled` is the same document defect** — 24 of 47 in Google, `Tf 1`,
    matrix 10, all 47,477 glyphs. One change fixes both, and both are refused by the same page overflow.
 

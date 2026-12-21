@@ -1974,3 +1974,13 @@ on the engine that emits `20c50434` showing `n_out` at or below 451". It does no
 The rise is this build's, not the stale row's, and it is still a cost that buys a check. What remains
 open is the code question, and it is the fixer's: `displacement_worse()` reading `HEAD_STALE` the way
 its sibling check-count clause already does.
+
+## 2026-12-22 03:20 IST — relay: row 1's fix cannot land without a page-count refusal
+
+`regression:041122-Account_Opening_Form` is closed at 5 of 5 attempts, none landed. The defect is found and
+proved: the document is written at 1 pt because `runsOf()` passes the `Tf` operand (1) into the `Run`'s point
+size while the drawn size is 6 (`getFontSizeInPt()` 6.000 on all 47,477 glyphs). The patch that fixes it is in
+`FINDINGS/22DEC-041122-...-22DEC-relay.patch` and makes the text correct — 242 of 244 documents byte-identical,
+2 moved — but the document then renders **11 pages against its 9** in LibreOffice and **10 against 9** in
+Google, taking both refusal counts from 0 to 1. The size and the 9-page fit are one problem; this slot solved
+only the size. The next run must start from that patch and add the fit, measuring `01_page_count` first.
