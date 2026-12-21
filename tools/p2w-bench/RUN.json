@@ -1,6 +1,7 @@
 {
  "agents": [
-  "corpA-01"
+  "corpA-01",
+  "60_cB-01"
  ],
  "attempts": 2,
  "class": "regression:balance-sheet-two-columns-of-figures",

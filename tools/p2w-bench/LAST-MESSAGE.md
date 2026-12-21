@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 11:53 → running IST · 37 min**
+**21 Dec 2026 · slot 11:53 → running IST · 38 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 1 deployed vs no FINDINGS filename carries corpA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries corpA-01, 60_cB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 9 row(s) on an older engine, queued for re-measure (235 current); oldest Google verdict 2026-12-18T08:55:19 (70 h ago); gate watermark: 27 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -153,17 +153,18 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `corpA-01` | how to build the converted corpus on a fresh pod: fe | 12:27 | 12:31 | 4 min |
+| `60_cB-01` | measure why the Google render's left text column is  | 12:31 | 12:32 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:53 → running · 37 min |
+| Slot window | 11:53 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
+| Tool beats | 39 |
 | Longest silence | **12.1 min** — from 11:53:45, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **35 min of 37 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **35 min of 38 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -171,7 +172,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
 | fix - diagnose and change the engine | **4 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###############` |
 ## Best results this round
