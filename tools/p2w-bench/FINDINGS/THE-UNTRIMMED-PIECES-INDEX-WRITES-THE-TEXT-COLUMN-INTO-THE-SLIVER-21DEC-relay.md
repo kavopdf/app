@@ -110,3 +110,32 @@ The Google leg was rendered through Drive on the new bytes (`gverify.py --collec
   adds a `drawn` size beside `g.size` without touching the fitter is in
   `/scratch/input/P2W-SIZE-FROM-TEXT-MATRIX.patch` from this run's sub-agent; it is **unbuilt and
   unmeasured**.
+
+---
+
+## 6. Attempt 5, same run: the drawn size decoupled from the geometry - REVERTED
+
+The 14:41 attempt took the run's size from the text matrix's scaleY and changed `g.size`, which is
+the size every layout number in the engine is built from. LibreOffice went 9 -> 22 pages.
+
+So this run tried the decoupling instead: `Glyph.drawnPt` and `Table.drawnAt` carry the scaleY, and
+`w:sz` is written from `drawn`, while `sizePt` - the line box, the pitch, the row height, the page
+budget, the squeeze - stays exactly what it was. Nothing but `w:sz` and `w:szCs` reads `drawn`.
+
+**Measured, engine `fc715097bbb4c1ce`, 3 of 244 `.docx` moved** (both Account forms and
+`600_reviewed_invoice_with_annotations`):
+
+| | before | after |
+|---|---|---|
+| `041122` LO checks | 29/47 | **30/47** - `10_font_sizes` and `34a_span_size_match` flip to passing |
+| `041122` LO page count | 9 | **11** (`01_page_count` ok=false) |
+
+**Reverted. A page-count refusal is forbidden.** The lesson is the useful part: the geometry was held
+and the page count STILL moved, so **the renderer takes the line box from `w:sz`, not from the
+`w:line` the writer emits** - the pitch is not pinned. `DocxWriter.spacing()` emits `w:line` only
+when the value is > 0 (and `w:lineRule` with it); where it emits nothing, the renderer derives the
+line height from the font size, and 6.5 pt of type in a 1 pt line is a taller line.
+
+The next attempt on this class must, wherever `drawn != size`, also emit an **exact** line rule
+computed from `size` - and measure `01_page_count` on `041122` before anything else, because that is
+the check that decides whether the attempt may exist at all.

@@ -5406,7 +5406,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:Account_Opening_Form_Fillable_filled": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -5456,10 +5456,25 @@
     "outcome": "kept",
     "reason": "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
     "total": 244
+   },
+   {
+    "at": "2026-12-21 16:28",
+    "changed": {
+     "files": [
+      "DocxWriter.java",
+      "PdfToWord.java"
+     ],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages",
+    "total": null
    }
   ],
-  "last": "21 Dec 16:27",
-  "last_engine": "ec8a8f768",
+  "last": "21 Dec 16:28",
+  "last_engine": "ec8a8f768+3b6cd18343",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -5467,17 +5482,22 @@
    "reverted",
    "reverted",
    "lead",
-   "kept"
+   "kept",
+   "lead"
   ],
-  "reason": "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
+  "reason": "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages",
   "reasons": [
    "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 on share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model (DocxWriter:1834-1890), which emits w:line of 1-8 twips for 6.5pt text.",
    "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
    "patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column",
-   "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243"
+   "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
+   "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "21 Dec 16:28",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:balance-sheet-two-columns-of-figures": {
   "attempts": 5,
