@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:44` attempt 2 on regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved)
 - `14:50` Explore subagent proved the drawn size is Tm scaleY vs PyMuPDF on 4 docs; engine reverted on a page-count refusal
 - `14:50` agent deployed: account-form-size /  - 
 - `14:50` attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two.
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:19` attempt 38 on 18_displacement -> reverted
 - `01:22` agent deployed: 18_displacement / A - root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate en
 - `01:22` agent deployed: measurement / B - the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, g
+- `03:11` attempt 4 on regression:041122-Account_Opening_Form -> reverted
 
 ## Where the rest of the state lives
 

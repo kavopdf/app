@@ -386,10 +386,6 @@
  "next_class": "payslip-label-left-amount-right",
  "notes": [
   {
-   "at": "00:51",
-   "text": "agent deployed: regression:14_stamp_chars_positioned_td / B - which construct makes LibreOffice render a rotated text box rotated"
-  },
-  {
    "at": "03:02",
    "text": "attempt 2 on open:very-long-single-column-table -> reverted"
   },
@@ -624,6 +620,10 @@
   {
    "at": "01:22",
    "text": "agent deployed: measurement / B - the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, g"
+  },
+  {
+   "at": "03:11",
+   "text": "attempt 4 on regression:041122-Account_Opening_Form -> reverted"
   }
  ],
  "plan": "",
