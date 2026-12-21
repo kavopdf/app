@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797835675.2876608
   },
-  "fixer_doing": "corpus-fetch + engine build + corpus convert (tree was NOT BUILT)",
-  "fixer_doing_since": 1797834951.1831837,
+  "fixer_doing": "corpus built; row 1 attempt recorded; report.py 4f/4g fixes committed",
+  "fixer_doing_since": 1797836097.1129093,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797835851.8839624,
+  "fixer_last_beat": 1797836097.1129096,
   "fixer_started": 1797834209.31977,
   "history": [
     {
