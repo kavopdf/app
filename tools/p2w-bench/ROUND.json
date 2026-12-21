@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "p2w.py: scoring gst-invoice-3line-items (4 in this pass)",
-  "fixer_doing_since": 1797848954.540174,
+  "fixer_doing": "row1 patch A: full-corpus LO re-score 168 of 243",
+  "fixer_doing_since": 1797848957.3714905,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797848954.5401742,
+  "fixer_last_beat": 1797848957.371491,
   "fixer_started": 1797847478.441492,
   "history": [
     {
