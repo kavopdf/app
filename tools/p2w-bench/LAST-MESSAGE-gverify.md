@@ -1,46 +1,46 @@
-# Google verification - the corpus is measured through Google
+**gverify — Google measurement is complete: 244 of 244**
 
-**21 Dec 2026 · every document in the corpus now has a Google result, and both renderers are on the engine in the tree.**
+This run closed the last two documents, `table-across-page-break-repeated-header` and
+`very-long-single-column-table`. Both scored, neither refused: Google 45/47 each, LibreOffice 45/47
+each, failing `18_displacement` and `44_header_footer` on both renderers — so neither is a
+Google-specific defect.
 
-This run measured the last nine documents through Google. Eight of them are 7 to 9 MB scans of
-handwritten notes and forms, past the upload tool's size ceiling, so they went up through the
-staging-branch route instead; the ninth is a small table document. Eight scored clean on both
-renderers and nothing was refused for page count. `very-long-single-column-table` fails
-18\_displacement and 44\_header\_footer on both renderers, which is a fault the two agree on rather
-than one Google alone shows.
-
-## Where the corpus stands
-
-| Measure | Value |
+| measure | count |
 |---|---:|
-| Verified through Google | **244** of 244 |
-| Pass every check offered | **21** |
-| Fail at least one check | **223** |
-| Refused - page count did not match | **0** |
-| Rows still on an older engine | **0** |
+| verified through Google | 244 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
+| refused (page count) | 0 |
 
-## What fails, and on how many documents
+Both halves are on the tree engine `52aee07e3fb0f26f`: Google 244 of 244 pairs, LibreOffice 244 of
+244. The LibreOffice backlog was already clear — `--lo-stale` found 0 of 0 stale, so no re-measure was
+owed.
 
-| Check | Google |
+**Top failing checks**
+
+| check | docs failing |
 |---|---:|
-| 18\_displacement | **217** |
-| 59\_shape\_anchor | **78** |
-| 04\_chars\_missing | **61** |
-| 23\_line\_pitch | **60** |
-| 60\_text\_column\_right\_edge | **56** |
+| `18_displacement` | 217 |
+| `59_shape_anchor` | 77 |
+| `04_chars_missing` | 61 |
+| `23_line_pitch` | 60 |
+| `60_text_column_right_edge` | 56 |
 
-## The capability table
+**The pair, which is what a fixer acts on.** LibreOffice passes every check on 70 of 244 documents,
+Google on 21 of 244. The widest gaps are the ones Google alone fails:
 
-| Renderer | Pass every check offered |
-|---|---:|
-| Google Docs | **21** of 244 |
-| LibreOffice | **70** of 244 |
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 147 | 217 |
+| `04_chars_missing` | 9 | 61 |
+| `23_line_pitch` | 17 | 60 |
+| `45_char_accuracy` | 2 | 45 |
+| `17_matched_runs` | 18 | 53 |
 
-Every check Google fails and LibreOffice passes is a construct LibreOffice honours and Google does not.
-The two halves are now on one engine, so the table is a comparison of renderers and not of code.
+**Stage: `fix`.** Not mine — the measurement is finished and `stage.py` has moved past
+`measure-google`. I regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md` against the completed results,
+which corrected the `59_shape_anchor` count in Google against the completed results, and committed
+it with both result stores (`benchmarks/gverify/`, `benchmarks/gverify-lo/`) in `6f61bc319`. Next action belongs to the
+fixer: one class at a time, 223 documents still failing.
 
-## The stage
-
-`stage.py` reads **fix**: measured 244, failing 223, next is to fix one class at a time. The measuring
-half of this cron's work is finished; the matrix stage is passed because both halves exist for every
-document. Not my stage from here on.
+The staging branch `gverify-stage-2026-12-21` is left in place — nothing gets deleted.
