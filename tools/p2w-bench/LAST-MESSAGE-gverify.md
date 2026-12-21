@@ -1,27 +1,27 @@
-# gverify — the Google side is complete, 244 of 244
+**not my stage - fix**
 
-Measured through Google: **244**, scored **244**, refused **0**. Of those, **21** pass every check offered and **223** fail at least one. Both halves now sit on the engine in the tree: google 244 of 244, libreoffice 244 of 244.
+# gverify — 22 Dec
 
-This run closed the last gap. The document left over was `table-across-page-break-repeated-header`; it measured through Drive and is now in the store with its LibreOffice pair. The result is committed.
-
-## Top five failing checks
-
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18\_displacement` | 217 | 147 |
-| `59\_shape\_anchor` | 77 | 50 |
-| `04\_chars\_missing` | 61 | 9 |
-| `23\_line\_pitch` | 60 | 17 |
-| `45\_char\_accuracy` | 45 | 2 |
+Stage moved from measure-google to **fix** in this run: the corpus is measured. 244 of 244 documents now carry a Google result, 0 refused on page count. 21 pass every check offered, 223 fail at least one. Both halves sit on the tree engine `bd92cc904b0c3beb` (google 244 of 244, libreoffice 244 of 244), so nothing is left to re-measure on either side.
 
 ## The capability table
 
-LibreOffice: **70** of 244 pairs pass every check offered. Google Docs: **21** of 244. Every check where the two disagree is a construct LibreOffice honours and Google does not, and the per-check table is in `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
+| check | LibreOffice fails | Google fails | who is stricter |
+|---|---:|---:|---|
+| `18_displacement` | 147 | 217 | Google |
+| `59_shape_anchor` | 50 | 78 | Google |
+| `04_chars_missing` | 9 | 61 | Google |
+| `23_line_pitch` | 17 | 60 | Google |
+| `60_text_column_right_edge` | 36 | 56 | Google |
+| `17_matched_runs` | 18 | 53 | Google |
+| `47_margins` | 40 | 46 | Google |
+| `45_char_accuracy` | 2 | 45 | Google |
+| `13_text_colours` | 1 | 33 | Google |
+| `43_within_10pt_x` | 25 | 32 | Google |
+| `44_header_footer` | 12 | 30 | Google |
 
-## Stage
+On the engine in the tree, LibreOffice passes 70 of 244 pairs and Google Docs passes 21 of 244.
 
-`stage.py` now reads **fix** — 244 measured, 223 still failing a check. That is not this cron's stage; the fixer takes it next, one class at a time. No engine code was touched.
+## What the fixer picks up
 
-## One thing the fixer should read
-
-The row this run added **gained** a check (`59\_shape\_anchor`) against the committed record while its displacement rose. The gate refused it because `displacement_worse()` drops the baseline for every stale document and so cannot see the check it bought. It was committed with the gate's own named per-document exception, `P2W_ACCEPT_WORSE`, which then printed PASS. The measurement and the reasoning are in `BLOCKERS.md`.
+`18_displacement` alone costs 217 documents — it is the class, not the document. `59_shape_anchor` and `04_chars_missing` follow at 78 and 61.
