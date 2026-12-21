@@ -1,6 +1,6 @@
 # P2W Fixer — Run Report
 
-**22 Dec 2026 · slot 01:58 → running IST · 41 min**
+**22 Dec 2026 · slot 01:58 → running IST · 44 min**
 
 **STAGE B. Both refusal counts read ZERO, so Stage A is met — and the pending list is the work.**
 
@@ -215,13 +215,26 @@ single constant cannot clear it, so the class stays skipped rather than re-opene
    documents this run. Copy the docx to `/scratch/output`, `upload` it with `tool_slug` **and**
    `toolkit`, `GOOGLEDRIVE_CREATE_FILE` as `application/vnd.google-apps.document`, export to PDF, then
    `gverify.py --collect`. Runs that lost whole slots to the 403 have no reason to lose another.
-3. **`18_displacement` is the gate, and it needs a distribution fix, not an offset.** The remaining 99
-   documents are in a per-face `r` read from Google, or a per-paragraph solve.
+3. **`18_displacement` is the gate, and the census now says what it is made of.** A second angle
+   classified all 217 failing documents from the committed store: **CONSTANT flat offset 31,
+   ACCUMULATING RAMP 0, MIXED/LOCALISED SCATTER 186.** There is **no ramp left to fix** — the D-26
+   absolute-positioning work already closed it, which is exactly why the pitch arm refuted. 62 % of
+   the residual mass is a wide scatter in table/form documents (the 15 documents with `n_out >= 200`
+   are all tables, forms, statements, invoices or schedules), and the 31-document flat-offset family is
+   the most tractable. Only **4 genuine near misses** exist (18 out-runs between them):
+   `63_three_column_brochure`, `31_times_body_arial_headings`, `352_certificate_ornate_border`,
+   `365_recipe_card`. Six more — `331_pid_diagram`, `400_comic_page_speech_bubbles`,
+   `411_nested_xobject_transforms`, `413_tagged_pdf_actualtext`, `414_transparency_softmask`,
+   `415_inline_images` — fail the `every_run_out` clause with 1–2 runs matched: **matching-coverage
+   failures wearing a displacement label, and the cheapest six in the store.** The leading hypothesis
+   for the table family is `DocxWriter.java:4774` writing `<w:vAlign w:val="top"/>` on every cell
+   against `tblCellMar` top = 0 at `:4665-4668` — a hypothesis, not a measurement.
 4. **Row 1 needs a wrapping fix.** 669 lines against the source's 586 is the number to beat.
 
 ## How long it took
 
-Claimed **01:58 IST**; this report was written at **41 minutes** and the slot is released after it is
+Claimed **01:58 IST**; this report was written at **44 minutes** and the slot is released after it is
 committed, not before.
 
 Full evidence: `tools/p2w-bench/FINDINGS/STAGE-A-IS-CLOSED-AND-THE-GOOGLE-LEG-IS-OPEN-FROM-THE-SANDBOX-22DEC-fixer.md`
+and `tools/p2w-bench/FINDINGS/18-DISPLACEMENT-THE-RESIDUAL-IS-A-SCATTER-NOT-A-RAMP-31-FLAT-OFFSETS-4-NEAR-MISSES-22DEC-agent.md`
