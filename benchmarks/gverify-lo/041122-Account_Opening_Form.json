@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-tc8c8_vr/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-vht_1qnv/041122-Account_Opening_Form.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -23,7 +23,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "52aee07e3fb0f26f",
+  "engine": "bd92cc904b0c3beb",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,9 +71,9 @@
       "render": 9,
       "ok": false,
       "detail": {
-        "med_dy": -102.6,
+        "med_dy": -102.0,
         "worst_dy": 734.1,
-        "med_dx": 0.2,
+        "med_dx": 0.1,
         "bad_pages": [
           0,
           1,
@@ -147,8 +147,8 @@
             "n_out": 13,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 105.92,
-            "worst_over_tolerance": 30.26
+            "worst_pt": 85.35,
+            "worst_over_tolerance": 24.39
           },
           {
             "page": 8,
@@ -421,12 +421,12 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 3,
+      "render": 2,
       "ok": false
     },
     "26_text_overlap": {
       "source": 513,
-      "render": 56,
+      "render": 42,
       "ok": true
     },
     "27_text_off_page": {
@@ -436,7 +436,7 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 3,
+      "render": 1,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -471,7 +471,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 25,
+      "render": 24,
       "ok": true
     },
     "37_super_subscript": {
@@ -523,7 +523,7 @@
       "ok": true
     },
     "47_margins": {
-      "source": 26.5,
+      "source": 13.0,
       "render": 53,
       "ok": false
     },
@@ -623,7 +623,7 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 26.5,
+      "worst_median_pt": 13.0,
       "worst_unregistered": 53,
       "margin_bad": [],
       "indent_bad": [
@@ -649,8 +649,8 @@
         },
         {
           "page": 7,
-          "unregistered": 13,
-          "worst_pt": 299.6
+          "unregistered": 12,
+          "worst_pt": 472.3
         },
         {
           "page": 8,
@@ -662,5 +662,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-tc8c8_vr/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-vht_1qnv/041122-Account_Opening_Form.pdf"
 }

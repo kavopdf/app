@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 22 | 336.0% | 66_two_col_footnotes_bottom 78.1%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2986.9% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 127 | 2957.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -25,8 +25,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
-| Account_Opening_Form_Fillable_fill | 99.02 | 14.8 | -12.3 | 0.0 | 66.0% |
-| 041122-Account_Opening_Form | 99.02 | 14.9 | -12.4 | 0.0 | 67.0% |
+| Account_Opening_Form_Fillable_fill | 99.02 | 0.0 | -15.0 | 0.0 | 65.0% |
+| 041122-Account_Opening_Form | 99.02 | 0.0 | -15.1 | 0.0 | 66.0% |
 | 66_two_col_footnotes_bottom | 78.06 | 0.0 | 0.0 | 0.0 | 30.0% |
 | itr-computation-with-slab-table | 77.77 | 0.0 | -43.2 | 7.0 | 13.0% |
 | 77_arabic_rtl_document | 73.12 | 0.5 | 32.2 | 20.0 | 1.0% |

@@ -9710,6 +9710,29 @@ public final class PdfToWord {
             t.shapeParas(rows, cols);
             for (int rr = 0; rr < rows; rr++) {
                 for (int cc = 0; cc < cols; cc++) {
+                    // A CELL THAT HOLDS NO TEXT OF ITS OWN TAKES NO PARAGRAPHS.
+                    //
+                    // `pieces` is indexed by the PAGE's columns and is NOT trimmed with
+                    // `keep` the way `cells`, `faces`, `firstX`, `firstY` and `colours` above
+                    // are, so on a table that lost an empty column `pieces.get(rr).get(cc)` is
+                    // the column one to the LEFT of the one it is written into. On
+                    // 041122-Account_Opening_Form page 7 the page frame gives the pass a
+                    // four-column grid [0.125, 22.802, 40.942, 572.723, 595.526] whose first
+                    // column holds no text; `keep` drops it, `cols` becomes 3, and column 2 -
+                    // the 456-twip (22.8 pt) band between the form's own right border and the
+                    // page frame - then receives the paragraphs of column 2 of `pieces`, which
+                    // is the TEXT column. The row's 271-character heading is therefore written
+                    // twice: once as the wide cell's welded string and again as six 1 pt
+                    // paragraphs in the sliver beside it. The page draws "Annexure-1" once.
+                    //
+                    // The test is exact rather than a threshold: it can only fire on a cell
+                    // whose own text is blank, where the write it refuses could have added
+                    // nothing but blank paragraphs. Where no column was dropped the index is
+                    // the identity, so such a cell's own `pieces` slot holds at most the same
+                    // blank lines and the refusal costs nothing; where a column WAS dropped it
+                    // is the shift that is refused, and that write is another column's text.
+                    String own = cells[rr][cc];
+                    if (own == null || own.trim().isEmpty()) continue;
                     List<Table.CellPara> cp = parasOfLines(pieces.get(rr).get(cc));
                     if (cp.size() >= 2) t.paras.get(rr).get(cc).addAll(cp);
                 }
