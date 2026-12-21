@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 10:00 → running IST · 47 min**
+**21 Dec 2026 · slot 10:00 → running IST · 1h 24m**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (68 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: 28 of 68 frozen row(s) still open (taken 2026-12-07 17:06) vs the watermark is what blocks a new class, and it is not clear |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 234 row(s) that are not this tree's document vs 10 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-18T08:55:19 (69 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: 28 of 68 frozen row(s) still open (taken 2026-12-07 17:06) vs the watermark is what blocks a new class, and it is not clear |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -109,6 +109,23 @@
 > from `23_timetable_grid_txtpos`, and the two spacer arms must be measured together with
 > `SPACER_SPEND_FRAC`, not one after the other — the documents that gain and the documents that lose
 > are the same three the 70 % fraction was fitted to on 27 Nov.
+>
+> **And the two scoping rules I would have handed over are both refuted by the same run's own second
+> and third angles, which is why the hand-over is a Google panel and not an arm.** A screen built on
+> the discriminator (`tablegap-screen.py`) measures `362_price_list_dense` at **LibreOffice `med_dy`
+> +0.60**, so a LibreOffice-only "|dy| ≥ 2 pt" predicate calls the one proven document *unsafe* while
+> Google puts it at 42/42. `59_shape_anchor` is not equivalent to it either (31 of 47). And on the 47
+> documents that fail `18_displacement` and nothing else: **20 pass the predicate, 13 have a spacer to
+> move, and the transform makes 0 of them LibreOffice-clean** — 2 better, 1 worse, 10 unchanged, every
+> one still failing `18_displacement` afterwards and usually further from zero. Also worth knowing
+> before anyone reads that census again: its `med_dy` column is the **Google** displacement, not the
+> LibreOffice one (`313_power_of_attorney` carries 5.6 there and measures 0.48 in LibreOffice).
+>
+> So the state of the mechanism is: the construct is real and measured on `362` in both renderers; the
+> broad arm is refuted (LibreOffice clean 25 → 10 over 131 documents); both scoping rules are refuted;
+> and the Google-leg cost/benefit over the 47 is **still unmeasured**. The next run's first job is that
+> Google panel — 13 documents, one `gmeasure.py --drive` each, nothing else — because every rule
+> invented so far has died to a measurement.
 
 ## The txt
 
@@ -129,7 +146,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 10:00 → running · 47 min |
+| Slot window | 10:00 → running · 1h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 31 |
 | Longest silence | **23.4 min** — from 10:01:20, after `pending.py: reading the pending gate` |
