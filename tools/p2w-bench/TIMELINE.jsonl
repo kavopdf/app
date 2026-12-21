@@ -34843,3 +34843,4 @@
 {"t": 1797848399.695748, "ist": "15:49:59", "ev": "beat", "d": "score-slice: slice 1 starting, 160 to go"}
 {"t": 1797848423.4192073, "ist": "15:50:23", "ev": "beat", "d": "p2w.py: scoring 37_font_not_embedded_substit (2 in this pass)"}
 {"t": 1797848432.7816596, "ist": "15:50:32", "ev": "beat", "d": "p2w.py: scoring 381_incident_report_timeline (4 in this pass)"}
+{"t": 1797848441.9492233, "ist": "15:50:41", "ev": "beat", "d": "p2w.py: scoring 383_api_docs_page (6 in this pass)"}
