@@ -35363,3 +35363,4 @@
 {"t": 1797876403.6970782, "ist": "23:36:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797876408.2551792, "ist": "23:36:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797876412.7873821, "ist": "23:36:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797876332.0601268, "ist": "23:35:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring remaining Google document"}
