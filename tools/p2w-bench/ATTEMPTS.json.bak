@@ -5166,15 +5166,30 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:351_omr_answer_sheet": {
-  "attempts": 1,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-19 23:50",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-21 17:43",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 - the charge is real enough to be measured, the page's placement of it is not. WHAT IT PROVED WRONG: attempt 1's premise that the footer gap move (FOOTERGAP grow=1830 gave=1830) is what puts the footer 86.8 pt high. Measured through Google with the move suppressed (release fix21dec-351-nofootgap, gcheck --suffix nofg351): the emitted footer gap moves 299 twips, not 1830, and the page re-lays down a different branch - so the shave is not the cause. WHAT THE CAUSE IS: the cell line-excess charge. 15 rows of 5.5 pt digits in 12 pt (w:line=240) boxes, googleLineExcessTw(5.5) = 6.11 pt a row = 1830 twips, charged into the page's flow for a table BOTH renderers lay at the declared 14 pt pitch (LO digits 277.3 vs source 277.8; Google 286.1). The invented charge shortens the footer gap by exactly that: LO signature 666.8 vs source 767.3, Google 680.5 - failing 18_displacement on both. THE ARM, BUILT AND MEASURED: bound the cell charge by the declared box (googleLineExcessTw(size, declaredPt) returns 0 when the declared box already holds the run). 351_omr_answer_sheet: one attribute changes (w:before 7631 -> 9605), LO signature 666.8 -> 765.5 against the source's 767.3, OMR line 699.9 -> 798.6 against 800.6, page count still 1, table untouched. WHY IT DID NOT LAND: regress.py --check REFUSED. Five documents (314_tender_rfp_boq 81->82, 325_demat_holdings_statement 80->81, 326_itr_computation 69->70, 333_datasheet_spec_tables 139->140, 381_incident_report_timeline 62->63) each gain ONE w:before-any. Proved not a stale mark: rebuilt the corpus at HEAD bd92cc90 and scanned, all five read exactly the mark (81/80/69/139/62), so the rise is mine. Narrowed twice (single-line cells only; declared-box-holds-the-run only) - the five move either way, so they carry the same construct as 351. Reverted, corpus rebuilt, regress PASS. NEXT: measure those five in Google before/after - google_safe.py's own docstring says w:before-any is 'not a defect on its own', so if their 42 checks do not move the rise is a bookkeeping mark, not a fidelity regression, and the fix is to prove that and re-stamp, not to narrow further. Patch kept at FINDINGS/21DEC-...-fixer.md."
+   },
+   {
+    "at": "2026-12-21 18:06",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 - the arm measured in GOOGLE on the row's own document and on the five that refused it. Two measurements, both before/after through Drive.\n\n(1) 351_omr_answer_sheet with the arm (release fix21dec-351-arm, engine 618accc0, gcheck --suffix arm351): Google still 40/42, still failing 18_displacement and 59_shape_anchor - but worst_dy 85.4 -> 15.1 pt and the signature block 85.4 pt high -> 13.3 pt low. The digits stay 9.56 pt low (65 of 66 runs out of a budget of 4). So the invented 1830-twip cell charge is real and removing it takes 70 of the 85 pt off, and what is left is Google's own line growth over the 5.5 pt runs - a different term, not this one. NO CHECK FLIPS.\n\n(2) The five documents that made the gate refuse (releases fix21dec-five-base at bd92cc90 and fix21dec-five-arm at 618accc0, gcheck --suffix fivebase / fivearm, 10 Drive measurements): 314_tender_rfp_boq 44/47 -> 44/47, 325_demat_holdings_statement 46/47 -> 46/47, 326_itr_computation 44/47 -> 44/47, 333_datasheet_spec_tables 45/47 -> 45/47, 381_incident_report_timeline 45/47 -> 45/47. NOT ONE CHECK LOST OR GAINED on any of the five, in the renderer the user opens. The w:before-any rise is exactly what google_safe.py's own docstring says it is: 'ANY paragraph or cell before-gap - not a defect on its own'.\n\nVERDICT: not landed, and the reason is now measured rather than assumed. The trade is one before-gap on five documents (no verdict change) for 70 pt less displacement on one document (no check change either) - nothing becomes clean, so it does not earn a mark. REVERTED; engine rebuilt, corpus rebuilt (bd92cc904b0c3beb), the five's before records restored, 351 re-measured at HEAD (40/42). The finding carries the numbers and the next step: the remaining 15 pt is Google's line growth over sub-10 pt runs, which is a separate term in googleLineExcessTw's one-argument form."
+   },
+   {
+    "at": "2026-12-21 18:07",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 - refuted by measurement: p2w.pitchinline=1 (move each cell's pitch into w:line, w:before=0, so a reader that ignores lineRule=exact lays its own height instead of height+pitch) converted this document and rendered it in LibreOffice. Result: digits 277.3 -> 276.1 pt against the source's 277.8 (0.5 pt out becomes 1.7 pt out - WORSE), signature unchanged at 666.8 against 767.3, OMR line unchanged at 699.9 against 800.6. The property moves the cell content and not the footer gap, so it is not the term that places the footer, and on the digits it is a loss. Not landed; tree untouched (byte-level arm, no engine change to revert). WHAT THIS NARROWS: the 100.5 pt footer error is decided by the gap the engine computes from its flow, and the flow's remaining excess is in the cell charge - already measured in attempt 3 (removing it takes the Google worst from 85.4 to 15.1 pt). The last 9.56 pt on the digits in Google is NOT reachable through the cell pitch."
    }
   ],
-  "last_attempt": "2026-12-19T18:20Z",
+  "last_attempt": "2026-12-21T12:37Z",
   "state": "open"
  },
  "regression:35_four_typefaces_one_page": {
@@ -5406,7 +5421,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:Account_Opening_Form_Fillable_filled": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -5456,10 +5471,25 @@
     "outcome": "kept",
     "reason": "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
     "total": 244
+   },
+   {
+    "at": "2026-12-21 16:28",
+    "changed": {
+     "files": [
+      "DocxWriter.java",
+      "PdfToWord.java"
+     ],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages",
+    "total": null
    }
   ],
-  "last": "21 Dec 16:27",
-  "last_engine": "ec8a8f768",
+  "last": "21 Dec 16:28",
+  "last_engine": "ec8a8f768+3b6cd18343",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -5467,17 +5497,22 @@
    "reverted",
    "reverted",
    "lead",
-   "kept"
+   "kept",
+   "lead"
   ],
-  "reason": "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
+  "reason": "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages",
   "reasons": [
    "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 on share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model (DocxWriter:1834-1890), which emits w:line of 1-8 twips for 6.5pt text.",
    "drawn size from text-matrix scaleY: both Account forms 99.02->92.33 share@5 and 10_font_sizes/34a fixed, but LO page count 9->22 (page_count_refused, 27/47 -> 25/47). Reverted: page-count refusal forbidden. Leg 2 is the page-fit squeeze model DocxWriter:1834-1890 which emits w:line of 1-8 twips for 6.5pt text.",
    "patch A: refuse paragraphs into a cell whose own welded text is blank - the untrimmed pieces index writes the text column's paragraphs into the 456-twip sliver, duplicating the 271-char heading. Narrower than the 19 Dec trim (15 worse / 0 better); fires only where keep dropped a column",
-   "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243"
+   "patch A kept: refuse paragraphs into a cell whose own welded text is blank. 3 of 244 docx moved; duplicate heading 2->1 in document.xml; LO pages 9/9/3 unchanged, Google pages 9/9; LO Fillable 27->28 (25_invisible_text passes), 041122 29->29, table-across-page-break 45->45; Google 24->24 and 26->26; share5 no document worse on 243",
+   "attempt 5: decouple the drawn size from the geometry - Glyph.drawnPt and Table.drawnAt carry the text-matrix scaleY into w:sz only, while sizePt (line box, pitch, row height, page budget, squeeze) stays as it is. The 14:41 attempt changed the model's size itself and LO went 9 -> 22 pages"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "21 Dec 16:28",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:balance-sheet-two-columns-of-figures": {
   "attempts": 5,
