@@ -1,5 +1,7 @@
 {
- "agents": [],
+ "agents": [
+  "corpA-01"
+ ],
  "attempts": 2,
  "class": "regression:balance-sheet-two-columns-of-figures",
  "docs_improved": 0,
