@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797827430.6783001
   },
-  "fixer_doing": "pod prep: corpus + jdk",
-  "fixer_doing_since": 1797828938.3320265,
+  "fixer_doing": "proved a table-start mechanism on 362 in Google and LO (42/42 both); writing it up",
+  "fixer_doing_since": 1797829369.579692,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797828938.332027,
+  "fixer_last_beat": 1797829369.5796924,
   "fixer_started": 1797827430.6783001,
   "history": [
     {
