@@ -34701,3 +34701,4 @@
 {"t": 1797842530.2021372, "ist": "14:12:10", "ev": "beat", "d": "engine fix built: text-matrix scale now counted in font size; converting corpus"}
 {"t": 1797842554.4798567, "ist": "14:12:34", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797842575.811017, "ist": "14:12:55", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797842585.8882065, "ist": "14:13:05", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
