@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "corpus-slice: 47 of 47 converted",
-  "fixer_doing_since": 1797844644.3154414,
+  "fixer_doing": "row1: measuring the Account forms before patch A",
+  "fixer_doing_since": 1797847492.6205478,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797844644.3154418,
+  "fixer_last_beat": 1797847492.6205482,
   "fixer_started": 1797847478.441492,
   "history": [
     {

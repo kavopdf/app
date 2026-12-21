@@ -1,15 +1,13 @@
 {
- "agents": [
-  "acco-01"
- ],
- "attempts": 2,
- "class": "regression:Account_Opening_Form_Fillable_filled",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797847478.441492,
+ "started": "15:34",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "14:21",
- "started_ts": 1797843092.1333673
+ "needs_human": 0
 }

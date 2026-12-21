@@ -34780,3 +34780,9 @@
 {"t": 1797845951.5124876, "ist": "15:09:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797845951.5452096, "ist": "15:09:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797845958.7631238, "ist": "15:09:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797846624.1796892, "ist": "15:20:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847486.2181685, "ist": "15:34:46", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797847486.2304184, "ist": "15:34:46", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 26 min, last heartbeat"}
+{"t": 1797847486.261337, "ist": "15:34:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797847486.284242, "ist": "15:34:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797847492.6204317, "ist": "15:34:52", "ev": "beat", "d": "row1: measuring the Account forms before patch A"}
