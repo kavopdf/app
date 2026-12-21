@@ -1952,3 +1952,25 @@ fixer's question.
 different bytes of the same engine may be written as a regression. Until it is made, `stage.py` reads
 `measure-google`, 243 of 244, and every planning run re-measures this one document and hits the same
 refusal. Numbers and the full table: `FINDINGS/21DEC-THE-LAST-GOOGLE-ROW-MEASURES-510-AND-THE-GATE-CANNOT-CARRY-IT-agent.md`.
+
+# GVERIFY - 21 Dec, 23:30 IST - the Google side is complete at 244 of 244
+
+`table-across-page-break-repeated-header` was the last document with no Google result on the engine in
+the tree. Measured now on today's build (`word/document.xml` `20c50434`): **45 of 47 pass, 2 failing,
+`18_displacement` and `44_header_footer`**, `n_out 465`, worst 377.00 pt.
+
+It **gained** `59_shape_anchor` against the committed row (44/47, three failing, `n_out 451`, worst
+375.90 pt, `docxml d677f6a8`). The gate still refused it, for the reason already recorded above:
+`displacement_worse()` pops `g_before` for every `HEAD_STALE` document, so the "bought a check"
+exemption cannot see the check this row bought.
+
+Committed with the same documented per-document exception the 19:35 entry used,
+`P2W_ACCEPT_WORSE=table-across-page-break-repeated-header`; `regress.py --check` then printed
+`PASS - nothing got worse in both formats, and the table matches this engine`. Commit `605294802`.
+The engine stamp did not move and no engine, gate or tool code was touched.
+
+**What this settles.** The 19:35 entry offered, as a way to overturn it, "a re-render of this document
+on the engine that emits `20c50434` showing `n_out` at or below 451". It does not: 465 on those bytes.
+The rise is this build's, not the stale row's, and it is still a cost that buys a check. What remains
+open is the code question, and it is the fixer's: `displacement_worse()` reading `HEAD_STALE` the way
+its sibling check-count clause already does.
