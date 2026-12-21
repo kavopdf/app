@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797847478.441492
   },
-  "fixer_doing": "score-slice: slice 1 starting, 102 to go",
-  "fixer_doing_since": 1797848771.7924113,
+  "fixer_doing": "p2w.py: scoring 74_balance_sheet_indented_su (2 in this pass)",
+  "fixer_doing_since": 1797848786.150134,
   "fixer_engine_at_claim": "6179d975b",
-  "fixer_last_beat": 1797848771.7924118,
+  "fixer_last_beat": 1797848786.1501343,
   "fixer_started": 1797847478.441492,
   "history": [
     {
