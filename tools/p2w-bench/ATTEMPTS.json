@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 31,
+  "attempts": 32,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-06 17:42",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: drawn marks landed - a tick is a stroked path, one X per ticked box; t12 carve-out me"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "Refuted trHeight hRule, absolute row height, page-foot and per-row fire-fraction discriminators on the whole-row-charge patch (corpus built 244/244, gate 240s->10s). Agent A: lastRowContentTw closed b",
-    "total": null
-   },
    {
     "at": "2026-12-06 23:01",
     "changed": {
@@ -1129,9 +1117,21 @@
     "outcome": "lead",
     "reason": "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md",
     "total": 47
+   },
+   {
+    "at": "2026-12-21 13:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the scan's OCR transcript was drawn on top of the scan - w:vanish, eight documents"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 PASS (med_dy +1.2/+0.8/+0.2/-0.5/-1.2), a linear 0.048 pt per twip crossing zero near 25 tw. REFUTED ON THE OTHER LEG: LibreOffice honours w:before 1:1, so a trim moves the table there, and on the 14-document panel trim 20 made every covered document worse (22_invoice 0.32->3.34, gst-invoice 13.32->23.98, eway-bill 0.19->0.62, 16_right_aligned 0.03->0.53). So the trim is NOT landed; only the property exists so the next run can take a per-document value without a build. Why it failed: a single trim cannot be right for both renderers, because the gap it removes is delivered at ~1:1 by one and at ~0.3 by the other.",
+    "total": 47
    }
   ],
-  "last": "21 Dec 13:24",
+  "last": "21 Dec 13:43",
   "last_engine": "6179d975b",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -1168,13 +1168,14 @@
    "reverted",
    "lead",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md",
+  "reason": "ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 PASS (med_dy +1.2/+0.8/+0.2/-0.5/-1.2), a linear 0.048 pt per twip crossing zero near 25 tw. REFUTED ON THE OTHER LEG: LibreOffice honours w:before 1:1, so a trim moves the table there, and on the 14-document panel trim 20 made every covered document worse (22_invoice 0.32->3.34, gst-invoice 13.32->23.98, eway-bill 0.19->0.62, 16_right_aligned 0.03->0.53). So the trim is NOT landed; only the property exists so the next run can take a per-document value without a build. Why it failed: a single trim cannot be right for both renderers, because the gap it removes is delivered at ~1:1 by one and at ~0.3 by the other.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1206,14 +1207,15 @@
    "dose 1.00 + 40tw hairline: the LO cost is CLEARED (Account_Opening_Form_Fillable_filled 26/47 -> 27/47, HEAD's number) and Google keeps the full gain (362 med_dy 4.3 at hair=40 vs 4.4 at hair=1 vs 7.7 at HEAD). Not landed: the 131 changed documents need the full-corpus Google pass this run had no calls for, and it clears no document on its own",
    "CLASS SPLIT, measured read-only from benchmarks/gverify/*.json, no engine change: 47 documents fail exactly one Google check and it is 18_displacement, which alone is the whole of the gap between 21 clean documents and the next 47. Of the 47, 35 carry a table and w:trHeight, 0 carry wps:txbx, med_dy min -11.10 / median +10.10 / max +33.10 pt (40 positive, 6 negative), worst_dy median 23.60, only 2 of 47 within 1.5 pt across their out-runs. So 74 percent of the class is a row height and the wps:txbx construct is not in this set at all. FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md + tools/p2w-bench/18DEC-18dis-one-check-47.csv.",
    "FORCED OUTSIDE THE QUEUE ON PURPOSE: 18_displacement is worth 99.1 clean documents (classpick --leverage) and 47 documents fail it and nothing else, so it is the queue's first question wearing a skipped class's name. Measured with 3 points on 362_price_list_dense (a real Google export): before=212/line=92 -> body dy +6.55; before=0/line=304 -> +20.22; before=304/line=1 -> +3.37. Solved exactly: dy = 15.66 - 0.99*before_pt + 0.30*line_pt - w:before arrives at 99%, w:line exact at 30%, and the intercept is the defect, so no SPACER_SPEND_FRAC can place this table. Carrying the same gap in every paragraph of row 0 instead of an empty spacer paragraph gives body dy +0.63 and 42/42 in Google AND 42/42 in LibreOffice at +294 tw. Negative result kept: trHeight 260->250 on 341_shipping_manifest moved Google dy by 0.00 pt. Not landed: the engine arm needs a full-corpus measurement on both renderers first. See FINDINGS/TABLE-START-IS-THE-SPACER-PARAGRAPH-AND-GOOGLE-CHARGES-IT-A-FLOOR-21DEC-fixer.md",
-   "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md"
+   "FORCED, AND THE FORCE IS THE POINT: this attempt closed no queue row. It is the arm the 21DEC spacer finding handed over as the next run's first move, and the queue's first row is a different document, so the class attempt is recorded outside the queue rather than against a row it did not close. MEASURED: rowgap arm landed dormant behind P2W_ROWGAP=1. The spacer paragraph before an unruled table is charged a floor by Google; carrying the gap in row 0 removes it. 362_price_list_dense, live Drive render: 18_displacement n_out 257/258 -> 3/258, med_dy +6.55 -> +0.63 pt. Still 41/42 at trim 0 (header row +5.2 pt, tail 2.12 vs 2.0). trim>=10 clears it 42/42 in Google but costs LibreOffice on the panel (22_invoice 0.32->3.34, gst-invoice 13.32->23.98 at trim 20), so the trim is not landed. LO at trim 0 is neutral on 3 of 4 panel documents to two decimals. Coverage 4 of 14 panel documents; the other 10 have ruled tables the arm does not reach. FINDINGS/21DEC-ROWGAP-ARM-BODY-OFFSET-GONE-LO-UNTOUCHED-AT-TRIM-0-21DEC-fixer.md",
+   "ATTEMPT 2 OF THIS RUN, A DIFFERENT APPROACH: trim the carried gap. The exact-sum arm leaves 362_price_list_dense at 41/42 with three header runs +5.2 pt (tail 2.12 vs 2.0), so the gap was trimmed before it is carried - P2W_ROWGAP_TRIM. MEASURED, six live Google renders: trim 10/20/30/45/60 all 42/42 PASS (med_dy +1.2/+0.8/+0.2/-0.5/-1.2), a linear 0.048 pt per twip crossing zero near 25 tw. REFUTED ON THE OTHER LEG: LibreOffice honours w:before 1:1, so a trim moves the table there, and on the 14-document panel trim 20 made every covered document worse (22_invoice 0.32->3.34, gst-invoice 13.32->23.98, eway-bill 0.19->0.62, 16_right_aligned 0.03->0.53). So the trim is NOT landed; only the property exists so the next run can take a per-document value without a build. Why it failed: a single trim cannot be right for both renderers, because the gap it removes is delivered at ~1:1 by one and at ~0.3 by the other."
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T07:54Z",
-  "skipped_at": "21 Dec 13:24",
-  "state": "open",
+  "skipped_at": "21 Dec 13:43",
+  "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-21T07:54Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
