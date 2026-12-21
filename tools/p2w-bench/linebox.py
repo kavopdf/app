@@ -122,17 +122,27 @@ def transform(xml, pages=None):
         if L >= F:
             continue
         surplus = F - L
-        new = body[:lm.start(1)] + str(F) + body[lm.end(1):]
-        bm = BEFORE_RE.search(new)
+        bm = BEFORE_RE.search(body)
         before = int(bm.group(1)) if bm else 0
-        take = min(before, surplus)
-        if take and bm:
-            new = new[:bm.start(1)] + str(before - take) + new[bm.end(1):]
-        edits.append([m.start(), m.end(), new, surplus - take])
+        # A PARAGRAPH THAT CANNOT PAY IS LEFT COMPLETELY ALONE.
+        #
+        # MEASURED 21 DEC, corpus-wide, and it is the whole of the arm's first failure. The earlier
+        # form raised the box unconditionally and clamped the payment at whatever `before` held, so a
+        # paragraph with `before="0"` (every tightly-set body line, and the whole of the Indic
+        # scripts) kept the bigger box and passed the surplus on to everything below it:
+        # `script-devanagari-heavy-08` 1.69 -> 93.04, `script-telugu-03` 3.67 -> 80.54,
+        # `413_tagged_pdf_actualtext` 0.38 -> 98.63. Raising a box that cannot be paid for is a move,
+        # and this pass is only allowed to make a move that cancels.
+        if before < surplus:
+            continue
+        new = body[:lm.start(1)] + str(F) + body[lm.end(1):]
+        bm2 = BEFORE_RE.search(new)
+        new = new[:bm2.start(1)] + str(before - surplus) + new[bm2.end(1):]
+        edits.append([m.start(), m.end(), new, 0])
     if not edits:
         return xml, 0, 0
 
-    debt = edits[0][3] if pages == 1 else 0
+    debt = 0
     out = []
     pos = 0
     for s, e, new, _rest in edits:

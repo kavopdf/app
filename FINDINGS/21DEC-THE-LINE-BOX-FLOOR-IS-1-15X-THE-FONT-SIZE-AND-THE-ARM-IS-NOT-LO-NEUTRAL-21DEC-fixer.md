@@ -149,6 +149,44 @@ Three things are measured here and none of them is an inference:
 So the honest statement is: **the mechanism is real and proven in Google; no form of the arm built
 here is LO-neutral, so nothing is enabled.** It is landed dormant and it moves no document.
 
+## 5b. The narrowing was tried and measured: a third form, and the constant it exposes
+
+The 76-of-134 result has a cause that is a **code defect**, not only a wrong premise: the first form
+raised the box **unconditionally** and clamped the payment at whatever `before` held. A paragraph with
+`before="0"` — every tightly-set body line, and the whole of the Indic scripts — therefore kept the
+bigger box and passed the surplus on to everything below it, which is the whole of the 80-to-98-point
+losses on `script-devanagari-heavy-08`, `script-telugu-03` and `413_tagged_pdf_actualtext`.
+
+**Third form, measured: raise the box only where `before` can pay the whole surplus, and leave every
+other paragraph completely alone.** 112 of 244 documents still change. LO leg, whole corpus:
+
+| form | changed | measured | BETTER | WORSE | IDENTICAL | worst |
+|---|---:|---:|---:|---:|---:|---|
+| tier 1 + tier 2 | 135 | 134 | 25 | 78 | 31 | 0.00 -> 79.90 |
+| tier 1 only, clamped | 135 | 134 | 21 | 76 | 37 | 0.38 -> 98.63 |
+| **payable only** | 112 | 111 | 21 | **53** | 37 | 19.50 -> 34.17 |
+
+The catastrophic losses are gone — the worst is now +14.67 rather than +98 — and 21 documents still
+improve. It is still not landable, and the residual is one constant.
+
+**Measured, `415_inline_images`, two LibreOffice renders of the same document, `dy.py` against the
+source:**
+
+| render | line 1 dy | line 2 dy |
+|---|---:|---:|
+| control | +3.08 | +3.09 |
+| payable-only variant | +3.08 | **+0.69** |
+
+Only line 2 was changed by that form (`w:before` 387 -> 147, `w:line` 13 -> 253, so
+`before + line = 400` to the twip). LibreOffice moved it **up by 2.40 pt**, which means it advanced
+that line by **205 twips (10.25 pt)**, not the 253 declared — i.e. **LibreOffice clamps an exact line
+box to about 0.93 x the font size (the ascent), while Google floors it at 1.15 x**. The two renderers
+disagree about the same property, in opposite directions, and one number cannot satisfy both.
+
+That is the quantity the next run must pin per size, and it is a single-document measurement: two LO
+renders per size, `dy.py`, one number each. With LO's clamp known, the payment can be split — LO's
+part out of `w:before`, Google's extra out of something that moves glyphs rather than the cursor.
+
 ## 6. The next move, named
 
 The mechanism is worth keeping and the construct is wrong. What is established:
@@ -183,4 +221,5 @@ python3 tools/p2w-bench/verify_google.py p2w/corpus/415_inline_images.pdf <rende
 # the LibreOffice leg, corpus-wide
 python3 /scratch/work/lo_measure.py     # tier 1 + 2: 134 measured, 25 better / 78 worse / 31 identical
 python3 /scratch/work/lo_measure_t1.py  # tier 1 only: 134 measured, 21 better / 76 worse / 37 identical
+python3 /scratch/work/lo_measure_pay.py # payable only: 111 measured, 21 better / 53 worse / 37 identical
 ```
