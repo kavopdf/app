@@ -8136,3 +8136,48 @@ is measurement work, not watchdog work; the 20 Dec pass decided the same and thi
 overturn it. The gverify slot at :20 is what feeds this row.
 
 | 2026-12-21 23:55 | the release gate wants the pending list empty and 176 rows are left | Stage B, 176 pending, Google 21 of 244 clean. Both live routes to the largest class are closed by measurement TODAY: the rung is a per-renderer trade (21DEC-THE-RUNG-IS-A-PER-RENDERER-TRADE) and the rowgap arm makes 25 of the 61 it moves worse (21DEC-THE-ROWGAP-ARM-WORSENS-25-DOCUMENTS), and the agent that measured the source pitch for the 47 one-check documents found the declared row height never overshoots, so the row-height route as stated is refuted too. What is left is a new mechanism, not another pass at a closed one. | unresolved: yes - the slot is released with --force so the next run starts on a measured state rather than a wedged one |
+
+---
+
+## 21 Dec, relay 23:10 — TWO DISAGREEMENTS FOUND AND RESOLVED, AND ONE POD DEFECT THAT COST 40 MINUTES
+
+**1. `gverify --report` and `gverify --matrix` printed two different Google clean counts in the same
+run — FIXED AND LANDED (`a92e079e57`).**
+
+    --report : 235 verified | 13 pass every check offered
+    --matrix : Google Docs : 21 of 244 pass every check offered
+
+The 8 documents between them were rows on `52aee07e3fb0f26f` — 4 hand-note and 4 scan documents —
+whose verdicts describe bytes this tree does not write. `--matrix` counted them into a clean figure
+with no engine basis and then printed "so this table is not stale" over 9 rows that are. `--matrix`
+now prints both counts, labelled, per OWNERSHIP 4g:
+
+    on the engine in the tree    LibreOffice 70 of 244 / Google 13 of 233
+    across all engines           LibreOffice 70 of 244 / Google 21 of 244
+
+**2. `corpus-slice.py --only <doc> --force` reports `1 converted` and writes nothing — OPEN.**
+
+Verified twice. md5 of `/scratch/work/p2w/out/041122-Account_Opening_Form.docx` was unchanged across
+a run that printed `1 converted, 0 failed in 54 s`; the same document converted directly through
+`ConvertAll` with an absolute classpath changed it immediately. A run that trusts that line measures
+the previous engine's bytes and stamps them with the new engine hash — the same disease as
+`gverify --lo` reading `gv-auto`, one layer down.
+
+**What fixes it:** `corpus-convert.py --force -j 1` with `JAVA_TOOL_OPTIONS=-Xmx600m` rebuilds all
+244 in 2.2 min and does write. Until the `--only` path is repaired, a single-document measurement
+must use the direct `ConvertAll` invocation recorded in
+`FINDINGS/THE-SIZE-FIX-WORKS-AND-THE-PAGE-COUNT-IS-THE-BLOCKER-21DEC-relay.md` §5.
+
+**3. The committed corpus and a clean build of HEAD disagree — the marks are on an older engine.**
+
+After `rm -rf tools/engine-verify/out` and a full rebuild, `regress.py --check` refuses:
+
+    041122-Account_Opening_Form: w:before-after-pagebreak 4 now, the mark has 3
+    Account_Opening_Form_Fillable_filled: w:drawing 2796 now, the mark has 2656
+
+No engine change of this run is in the tree — the size patch was reverted. So this is a **pod
+measurement-state fact, not a repo regression**: the store's marks for these two documents were
+recorded on an engine that is not the one the tree compiles to. It is why `grestamp.py --stamp`
+answers `the proof describes a252139c6eb989ca, the tree is bd92cc904b0c3beb - re-prove, do not
+guess`. **The next run must re-prove (`--prove OLD_OUT NEW_OUT`) before it trusts any corpus number
+on this pod**, and until then no engine change can land here.
