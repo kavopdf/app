@@ -8,7 +8,7 @@ Same source PDF, same instrument. Only the renderer differs.
 ## Which engine each half was measured on
 
     measured on        : the bytes this tree builds - both halves, 244 of 244 pairs
-    tree now           : 52aee07e3fb0f26f
+    tree now           : bd92cc904b0c3beb
     Google on the tree engine      : 244 of 244 pairs
     LibreOffice on the tree engine : 244 of 244 pairs
 
@@ -25,7 +25,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `59_shape_anchor` | 50 | 78 | **Google** |
 | `60_text_column_right_edge` | 36 | 56 | **Google** |
 | `44_header_footer` | 12 | 30 | **Google** |
-| `25_invisible_text` | 7 | 15 | **Google** |
+| `25_invisible_text` | 6 | 15 | **Google** |
 | `43_within_10pt_x` | 25 | 32 | **Google** |
 | `47_margins` | 40 | 46 | **Google** |
 | `10_font_sizes` | 5 | 11 | **Google** |
