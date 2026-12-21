@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797864152.9696755
   },
+  "fixer_doing": "relay: gate fix landed and pushed, writing the report",
+  "fixer_doing_since": 1797866497.0993059,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797863579.9226909,
+  "fixer_last_beat": 1797866497.0993063,
   "fixer_started": 1797864152.9696755,
   "history": [
     {
