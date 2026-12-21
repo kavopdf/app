@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 37,
+  "attempts": 38,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-07 14:50",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "txt: a prose right column passes the modal-edge test at 0.5, not 0.8 - magazine-2col now p"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=",
-    "total": 1
-   },
    {
     "at": "2026-12-07 14:51",
     "changed": {
@@ -1127,9 +1115,21 @@
     "outcome": "reverted",
     "reason": "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
     "total": null
+   },
+   {
+    "at": "2026-12-22 01:19",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
+    "total": null
    }
   ],
-  "last": "22 Dec 01:14",
+  "last": "22 Dec 01:19",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -1172,13 +1172,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
+  "reason": "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1216,7 +1217,8 @@
    "rowgap arm flipped on by default (rowgap.py enabled() 0->1): 61 of 244 documents' document.xml move. Measured on the LibreOffice leg, same build, flag off vs on, one measure1 run per document per arm: 8 BETTER, 28 identical, 25 WORSE - 41_coloured_headings_white_bg share5 19.72->48.33, 50_invoice_coloured_total_row max 3.36->119.52, 79_inr_indian_digit_grouping_table 2.12->13.31, 383_api_docs_page 0.30->5.96. The arm's docstring claimed 'LibreOffice is neutral at trim 0 on every panel document' from a 14-document panel; at 61 it is not. Reverted under OWNERSHIP 4d. regress.py --check PASSED the same tree and named none of the 25 - separate gate finding.",
    "second approach to the same arm: does a trim value rescue the rowgap regressions? P2W_ROWGAP=1 with P2W_ROWGAP_TRIM in {0,10,20,30}, one measure1 run per document per value, on the five worst of the 25. Trim 0 is the value the arm ships. share5 trim0 -> trim10/20/30: 41_coloured_headings_white_bg 48.33 -> 58.06/63.09/66.00; 79_inr_indian_digit_grouping_table 13.31 -> 15.56/18.01/19.65; 383_api_docs_page 5.96 -> 7.31/7.49/7.57; 10_stamp_as_image 23.97 -> 28.51/33.77/38.30. Only 50_invoice_coloured_total_row improves (7.68 -> 0.20 at trim 10). Trimming does not rescue the arm - it deepens four of the five - so the regression is not a trim artefact and the arm is closed, not parked.",
    "third approach: can the arm be gated on a construct, so it runs only where it helps? Probed the 61 moved documents for a feature separating the 8 improved from the 25 worsened. Number of <w:tbl> in document.xml: worse median 1 (range 1-3), better median 1 (range 1-3), identical 28 median 2 - no separation at all. The two groups are the same population by table count, so no construct gate can be written on this evidence, and the 8 that improve cannot be selected without a rule for specific documents, which OWNERSHIP 5 forbids. Arm closed on three measured approaches: the corpus measurement (25 worse), the trim sweep (4 of 5 deepen), and this feature probe (no discriminator).",
-   "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212"
+   "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
+   "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move"
   ],
   "requeues": 0,
   "reset_at": "2026-12-21T08:13Z",
