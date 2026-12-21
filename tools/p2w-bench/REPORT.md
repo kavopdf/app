@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 11:53 → running IST · 38 min**
+**21 Dec 2026 · slot 11:53 → running IST · 39 min**
 
 
 ## Clean count
@@ -31,7 +31,7 @@
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries corpA-01, 60_cB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 158 restamped row(s), and 158 of them carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 9 row(s) on an older engine, queued for re-measure (235 current); oldest Google verdict 2026-12-18T08:55:19 (70 h ago); gate watermark: 27 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,6 +49,7 @@
 |--:|:--|--:|:--|
 | 12:20 | **reverted** | None/None |  |
 | 12:20 | **reverted** | 0/42 | the pre-table spacer's w:line is a real line box in Google: 5 Google renders of this document measured med_dy 13.4 -> 11.65(line 76->1) ... no form reaches 42/42 and none is corpus-measured, so no engine change lands |
+| 12:32 | **lead** | None/None | second angle on the same row's OTHER failing check: 60_text_column_right_edge measured source vs Google render at char-level ink extents. 93 of 94 matched lines are narrower in the render and none is wider, render = 0.9665 x source - 0.20. The failing column is the left text column at -13.80 pt and  |
 
 ## Why nothing moved, in this run's own words
 
@@ -162,12 +163,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:53 → running · 38 min |
+| Slot window | 11:53 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
+| Tool beats | 47 |
 | Longest silence | **12.1 min** — from 11:53:45, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **35 min of 38 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **35 min of 39 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -177,7 +178,7 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **4 min** | `####` |
 | fix - diagnose and change the engine | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

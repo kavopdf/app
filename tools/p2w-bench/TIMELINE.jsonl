@@ -34521,3 +34521,9 @@
 {"t": 1797836554.7930377, "ist": "12:32:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797836559.191424, "ist": "12:32:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797836563.5283856, "ist": "12:32:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836570.6383033, "ist": "12:32:50", "ev": "attempt", "d": "regression:balance-sheet-two-columns-of-figures -> lead"}
+{"t": 1797836570.662166, "ist": "12:32:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797836570.682517, "ist": "12:32:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797836575.0440776, "ist": "12:32:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797836587.0320272, "ist": "12:33:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797836597.143031, "ist": "12:33:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
