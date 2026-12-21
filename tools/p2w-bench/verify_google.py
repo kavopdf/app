@@ -7075,6 +7075,17 @@ def main(argv):
             if DETAIL:
                 res["detail"] = DETAIL
             res["document"] = os.path.splitext(os.path.basename(src))[0]
+            # THE ROW CARRIES ITS OWN NAME, IN THE FIELD EVERY READER LOOKS FOR.
+            #
+            # Measured 21 Dec by an agent audit of the stores: all 244 rows in
+            # `benchmarks/gverify-lo/` carry `document` and NOT ONE carries `name`, while all 244 rows
+            # in `benchmarks/gverify/` carry `name` - because `gverify.py`'s Google path re-wraps this
+            # result with a `name` and `collect_lo` writes this dict as the row untouched. So the
+            # LibreOffice half had no `name` at all, and `report.py`'s byte test - which asks a row
+            # what bytes it describes by name - could not run for any of them: it fell back to the
+            # engine stamp and reported 63 documents clean on the engine in the tree when the store
+            # says 70. Two keys with the same value cost nothing and neither reader has to guess.
+            res["name"] = res["document"]
             res["source_file"] = src
             res["render_file"] = gd
             json.dump(res, f, indent=2)

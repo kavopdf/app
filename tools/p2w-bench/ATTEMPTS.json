@@ -1727,6 +1727,27 @@
   "last_attempt": "2026-12-21T15:38Z",
   "state": "open"
  },
+ "INSTRUMENT_lo_store_row_carried_no_name": {
+  "attempts": 1,
+  "first_seen": "2026-12-21 15:39",
+  "history": [
+   {
+    "at": "2026-12-21 15:39",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/verify_google.py"
+     ],
+     "last_engine_commit": "6f31ea18f"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "INSTRUMENT FIX, the ROOT CAUSE of the report bug this run fixed at the reader. verify_google.py stamped res['document'] and never res['name'], and gverify.py collect_lo writes that dict as the LibreOffice store row - so 244 of 244 LO rows carried `document` and 0 carried `name`, while the Google half escaped because gverify.py re-wraps it with a name. Measured before and after on one document, same build: 362_price_list_dense row name None -> '362_price_list_dense', verdict unchanged 42/42, 0 failing, engine bd92cc904b0c3beb. regress.py --check PASS - a key cannot move a verdict."
+   }
+  ],
+  "last_attempt": "2026-12-21T15:39Z",
+  "state": "open"
+ },
  "INSTRUMENT_score_starvation": {
   "attempts": 1,
   "first_seen": "2026-12-20 01:10",

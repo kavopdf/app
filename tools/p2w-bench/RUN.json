@@ -4,8 +4,11 @@
  "window_for_claim": 1797864152.9696755,
  "ended_ts": null,
  "ended": null,
- "attempts": 0,
- "kept": 0,
- "agents": [],
+ "attempts": 3,
+ "kept": 3,
+ "agents": [
+  "the source row pitch for the 47 one-check documents",
+  "every reader that takes a document name from a JSON field"
+ ],
  "docs_improved": 0
 }
