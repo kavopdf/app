@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 17:02 → running IST · 43 min**
+**21 Dec 2026 · slot 17:02 → running IST · 1h 06m**
 
 
 ## Stage, and the two numbers that decide it
@@ -10,8 +10,8 @@
     refused (page count), both gates: google 0 of 244, libreoffice 0 of 244
 
 **Stage A is clear on both renderers, so this run worked Stage B — the pending list.** It printed
-**PENDING (181)** and row 1 was `regression:351_omr_answer_sheet`. The two refusal counts are both
-**0**, and they stay 0: no document was refused by either renderer before or after this run.
+**PENDING (181)** and row 1 was `regression:351_omr_answer_sheet`. Both refusal counts are **0** and
+they stay 0: no document was refused by either renderer before or after this run.
 
 ## Patches in hand: two. One landed.
 
@@ -25,29 +25,40 @@ every other slot's fields from origin before `claim()`/`release()` writes the fi
 phantom, because `time.time()` only moves forward. False-positive tested against a stamp genuinely
 made after the release. This run's slot was taken through it.
 
-**2. The cell line-excess charge — MEASURED, REFUSED, kept in `PATCHES/`.** A patch that cannot be
-committed this run is a finding, not a success:
+**2. The cell line-excess charge — MEASURED IN GOOGLE ON SIX DOCUMENTS, NOT LANDED, kept in
+`PATCHES/`.** A patch that cannot be committed this run is a finding, not a success:
 `FINDINGS/21DEC-ROW1-THE-INVENTED-CELL-CHARGE-AND-THE-FIVE-DOCUMENTS-THAT-REFUSE-IT-21DEC-fixer.md`.
 
-## The attempt on row 1, and what it measured
+## Row 1: three attempts, all measured, all recorded
 
-`regression:351_omr_answer_sheet`, attempt 2 of 5. Google 40/42 (`18_displacement`,
-`59_shape_anchor`), LibreOffice 41/42 (`18_displacement`); its 26 Nov verdict was 41/42 failing
-`59_shape_anchor` alone, so `18_displacement` is the new loss.
+`regression:351_omr_answer_sheet`, Google 40/42 (`18_displacement`, `59_shape_anchor`), LibreOffice
+41/42 (`18_displacement`). Its 26 Nov verdict was 41/42 failing `59_shape_anchor` alone, so
+`18_displacement` is the new loss.
 
-Attempt 2 first refuted attempt 1's premise by measurement: suppressing the foot-gap move through
-Google (release `fix21dec-351-nofootgap`, `gcheck --suffix nofg351`) moves the emitted gap **299
-twips, not the 1830** the shave gives up.
+**Attempt 2 refuted attempt 1 by measurement.** Suppressing the foot-gap move through Google (release
+`fix21dec-351-nofootgap`, `gcheck --suffix nofg351`) moves the emitted gap **299 twips, not the 1830**
+the shave gives up — so the shave is not what puts the footer high.
 
-The cause, measured on both renderers: 15 rows of 5.5 pt digits in 12 pt boxes are charged 6.11 pt a
-row — **1830 twips** of growth for a table both renderers lay at the declared 14 pt pitch (LibreOffice
+**The cause, measured on both renderers:** 15 rows of 5.5 pt digits in 12 pt boxes are charged 6.11 pt
+a row — **1830 twips** of growth for a table both renderers lay at the declared 14 pt pitch (LibreOffice
 digits 277.3 against the source's 277.8, Google 286.1). The charge enters the page's flow, the footer
 gap comes out short, and the signature block lands **100.5 pt high in LibreOffice and 86.8 pt in
-Google**. The arm bounds the cell charge by the declared box: one attribute changes (`w:before` 7631 →
-9605), LibreOffice signature **666.8 → 765.5** against the source's 767.3, OMR line 699.9 → 798.6
-against 800.6, still **1 page**, table untouched. The gate refused it: five documents each gain one
-`w:before-any`, proved not to be a stale mark by rebuilding the corpus at HEAD and re-scanning.
-Reverted; engine and corpus rebuilt; `regress.py --check` **PASS**.
+Google**.
+
+**Attempt 3 measured the arm on both sides, through Drive.** Bounding the cell charge by the declared
+box changes one attribute (`w:before` 7631 → 9605), puts the LibreOffice signature at **765.5 against
+the source's 767.3**, keeps **1 page**, and in Google takes the worst displacement from **85.4 pt to
+15.1 pt** — but Google still returns **40/42**, so no check flips. The five documents the gate refused
+it for were measured before and after in Google: **44/47, 46/47, 44/47, 45/47, 45/47, identical on
+both sides, not one check lost or gained.** The `w:before-any` rise is the bookkeeping count
+`google_safe.py`'s own docstring describes, and the arm still does not earn the mark it would need,
+because nothing becomes clean.
+
+**Attempt 4 was refuted on the bytes:** `p2w.pitchinline=1` moves the digits from 0.5 pt out to 1.7 pt
+out and does not move the footer at all.
+
+Engine reverted, corpus rebuilt (244, `bd92cc904b0c3beb`), the five's before records restored, row 1
+re-measured at HEAD. `regress.py --check` **PASS**.
 
 ## Clean count
 
@@ -70,10 +81,10 @@ Reverted; engine and corpus rebuilt; `regress.py --check` **PASS**.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 2 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 3 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Restamp proof | 157 restamped row(s): 157 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify-lo: 229 row(s) on an older engine, queued for re-measure (15 current: 10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (75 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - gverify-lo engines: 2 engines over the 229 row(s) that are not this tree's document: 52aee07e3fb0f26f=224, 618accc0e0166648=5 vs those rows are a sum across builds; 15 row(s) are the tree's document (10 by the byte proof, the rest on the engine stamp because the document is not built on this pod); subagents: 2 deployed vs no FINDINGS filename carries Check semantics , Row 1 diagnosis: - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 2 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 8 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (76 h ago); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -89,8 +100,24 @@ Reverted; engine and corpus rebuilt; `regress.py --check` **PASS**.
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:43 | **reverted** | None/None | ATTEMPT 2 - the charge is real enough to be measured, the page's placement of it is not. WHAT IT PROVED WRONG: attempt 1's premise that the footer gap move (FOOTERGAP grow=1830 gave=1830) is what puts the footer 86.8 pt high. Measured through Google with the move suppressed (release fix21dec-351-nof |
+| 18:06 | **reverted** | None/None | ATTEMPT 3 - the arm measured in GOOGLE on the row's own document and on the five that refused it. Two measurements, both before/after through Drive.  (1) 351_omr_answer_sheet with the arm (release fix21dec-351-arm, engine 618accc0, gcheck --suffix arm351): Google still 40/42, still failing 18_displa |
+| 18:07 | **reverted** | None/None | ATTEMPT 4 - refuted by measurement: p2w.pitchinline=1 (move each cell's pitch into w:line, w:before=0, so a reader that ignores lineRule=exact lays its own height instead of height+pitch) converted this document and rendered it in LibreOffice. Result: digits 277.3 -> 276.1 pt against the source's 27 |
 
 ## Why nothing moved, in this run's own words
+
+> Row 1 did not close, and every step of the way is measured rather than argued. `18_displacement` on
+> `351_omr_answer_sheet` is caused by 1830 twips of invented cell growth that the engine charges for a
+> table both renderers lay at the declared pitch. Bounding that charge by the declared box moves the
+> signature block from 100.5 pt high to 1.8 pt from the source in LibreOffice, and in Google takes the
+> worst displacement from 85.4 pt to 15.1 pt - but it flips no check, and it costs five documents one
+> `w:before-any` each. Those five were measured in Google before and after: 44/47, 46/47, 44/47, 45/47,
+> 45/47, identical both sides, not one check lost or gained. So the rise is bookkeeping, exactly as
+> `google_safe.py`'s docstring says - and the arm still does not earn a mark, because nothing becomes
+> clean. A fourth arm, `p2w.pitchinline=1`, was refuted on the bytes: the digits move from 0.5 pt out to
+> 1.7 pt out and the footer does not move at all. The next run has the patch, the five names, both
+> Google measurements, and the one term that is left.
+
+### The run before this one said
 
 > Row 1 did not close because the fix it needs cannot land yet, and that is measured rather than
 > argued. `18_displacement` on `351_omr_answer_sheet` is caused by 1830 twips of invented cell growth
@@ -101,9 +128,8 @@ Reverted; engine and corpus rebuilt; `regress.py --check` **PASS**.
 > stale mark by rebuilding the corpus at HEAD and re-scanning, and it is the change's own, so the
 > no-regression rule is right to refuse it. The next run has the patch, the five document names, and
 > the one measurement that decides whether the rise is bookkeeping or a real loss.
-
-### The run before this one said
-
+>
+>
 > **This pass is the relay, and it found the slot alive.** It took nothing, released nothing and changed
 > nothing, because STEP 0 of its brief says a slot whose heartbeat is inside `CLAIM_STALE_MIN` belongs to
 > the run that holds it. Read from origin, not remembered: `fixer_started` 17:02 IST, `fixer_last_beat`
@@ -212,14 +238,16 @@ Reverted; engine and corpus rebuilt; `regress.py --check` **PASS**.
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 8% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 11% of their significant words - a different account (the cut is 50%).
 
-Accounts share 11% of their significant words - a different account (the cut is 50%).
+Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-21 16:25** |
+| Measured | **2026-12-21 17:45** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -228,18 +256,21 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Check semantics 18_displacement and 59_shape_anchor` | Explore | 17:47 | - | not recorded |
+| `Row 1 diagnosis: the invented cell charge` | general-purpose | 17:47 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 43 min |
+| Slot window | 17:02 → running · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 13 |
+| Tool beats | 19 |
 | Longest silence | **28.1 min** — from 17:04:38, after `phantom-claim fix landed (3d7d07f87); row 1 = 351_omr_answer_sheet, di` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **40 min of 43 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **62 min of 66 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -247,8 +278,8 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **58 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -261,9 +292,9 @@ Accounts share 11% of their significant words - a different account (the cut is 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 181. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 180. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 181 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 180 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
