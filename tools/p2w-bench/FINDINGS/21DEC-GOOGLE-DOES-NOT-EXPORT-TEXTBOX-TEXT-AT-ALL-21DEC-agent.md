@@ -152,3 +152,34 @@ different trade and has to be measured on `share5` and `35_rotation` before anyt
 
 Not built this run: the writer has no VML path (`anchorShape` emits DrawingML only), and a new
 construct is not something to land in the last minutes of a slot without both legs measured.
+
+## Attempt 3 — VML, refuted for a ROTATED box
+
+Built the ring as VML (`w:pict`/`v:shape` with `style="…;rotation:<deg>"`), the construct the marker
+probe proved survives the export. 60 of the 70 ring boxes became `v:shape` (the other 10 keep the
+DrawingML path), everything else identical.
+
+    GOOGLE   34/42 FAIL      (HEAD is 36/42)
+      04_chars_missing  render=86      17_matched_runs  83 -> 20
+      59_shape_anchor   63 -> 0        35_rotation      57 -> 0     <- NEW
+      18_displacement   0 -> 1                                       <- NEW
+
+Worse, and the ring text is still absent. **The VML text survives only while the shape is
+unrotated** — the marker probe had no rotation, and this build has one on every box. So the two
+constructs fail in opposite ways:
+
+    wps:wsp (DrawingML)   text lost whether rotated or not   (attempts 1 and 2)
+    v:shape (VML)         text lost when rotated, kept when upright   (probe + attempt 3)
+
+Which leaves exactly one untested combination that could put the ring's characters into the export:
+**upright VML boxes placed on the arc.** The characters would be selectable and matchable but each
+one would sit square instead of on its tangent — a picture the user would call wrong, so it can only
+be kept if `share5` and `35_rotation` say the trade is not a regression. That is attempt 4 and it is
+one property away: the same `vmlAt` call with `rotDeg = 0`.
+
+## Housekeeping — a duplicate attempt record, repaired
+
+`attempt.py` was run twice for attempt 3: the first call was killed by the sandbox (OOM) after it had
+written the record, and the second wrote it again. `ATTEMPTS.json` therefore held four entries for
+three attempts. The later duplicate (21:27) was removed, so the row reads 3 attempts of 5 — the
+number that describes the work. No other field was touched.

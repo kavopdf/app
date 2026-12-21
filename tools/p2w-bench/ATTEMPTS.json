@@ -4902,7 +4902,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:05_round_company_seal_curved_text": {
-  "attempts": 4,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -4941,18 +4941,6 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "ATTEMPT 3: write the ring's boxes as VML (w:pict/v:shape, style rotation:) instead of DrawingML (wps:wsp), because a probe showed a v:shape textbox's text IS in Google's export while a wps:wsp box is rasterised. Measured through Drive: 34/42 against HEAD's 36/42 - WORSE. 60 of the 70 ring boxes became v:shape, the export still carries no ring text (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86 unchanged) and the build ADDS 35_rotation 57->0 and 18_displacement 0->1. REFUTED for a rotated box: the VML text survives only when the shape is unrotated (the probe had no rotation). Reverted, engine back at HEAD.",
-    "total": 42
-   },
-   {
-    "at": "2026-12-21 21:27",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 3: write the ring's boxes as VML (w:pict/v:shape with style rotation:) instead of DrawingML (wps:wsp), because a probe showed a v:shape textbox's text IS in Google's export while a wps:wsp box is rasterised. Measured through Drive: 34/42 against HEAD 36/42 - WORSE. 60 of the 70 ring boxes became v:shape, the export still carries no ring text (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_chars_missing render=86 unchanged) and it ADDS 35_rotation 57->0 and 18_displacement 0->1. REFUTED for a rotated box: the VML text survives only unrotated (the marker probe had no rotation). Reverted, engine at HEAD.",
     "total": 42
    }
   ],

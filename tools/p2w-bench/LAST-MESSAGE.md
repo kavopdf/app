@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**21 Dec 2026 · slot 21:13 → running IST · 8 min**
+**21 Dec 2026 · slot 21:13 → running IST · 17 min**
 
 
 ## Clean count
@@ -13,27 +13,26 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 126 documents |
+| 3 or more | 123 documents |
 
 ## Progress
 
-| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9633** of 10464 (92.1%) on 240 documents |
+| Check-instances still failing | **831** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Restamp proof | 155 restamped row(s): 155 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (79 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - gverify engines: 2 engines over the 4 row(s) that are not this tree's document: a252139c6eb989ca=3, bd92cc904b0c3beb=1 vs those rows are a sum across builds; 240 row(s) are the tree's document (240 by the byte proof, the rest on the engine stamp because the document is not built on this pod); restamped rows: 3 of 155 restamped row(s) do NOT carry the tree's document bytes: newspaper-2col-fullwidth-headline, 20_numbered_list_separate_column_txtpos, magazine-2col-pullquote-spanning vs those verdicts are inherited for a DIFFERENT document and are not true of this engine - re-measure them |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (79 h ago); gate watermark: 25 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **240** re-measured on this engine - **4** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 4 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -45,6 +44,7 @@
 |--:|:--|--:|:--|
 | 21:16 | **reverted** | 0/42 | EXPERIMENT: does the ring's <a:xfrm rot> cause Google's PDF export to rasterise the 70 ring text boxes? Ring boxes emitted with angle 0 (upright) instead of the tangent angle. Measured on 05 through Drive, both builds, same corpus PDF: HEAD 36/42 (17_matched_runs 83->20, 59_shape_anchor 63->0, 04_ch |
 | 21:21 | **reverted** | 0/42 | ATTEMPT 2: the ringW box-width lever. The code comment records 05 at 41/43 with length+0.6 em and 71/83 matched runs at length+1.5 em, so the width was the one parameter that had ever moved whether Google keeps the ring text. Emitted the same 69 boxes at length+1.5 em (ringW 0.6 -> 1.5) and measured |
+| 21:24 | **reverted** | 0/42 | ATTEMPT 3: write the ring's boxes as VML (w:pict/v:shape, style rotation:) instead of DrawingML (wps:wsp), because a probe showed a v:shape textbox's text IS in Google's export while a wps:wsp box is rasterised. Measured through Drive: 34/42 against HEAD's 36/42 - WORSE. 60 of the 70 ring boxes beca |
 
 ## Why nothing moved, in this run's own words
 
@@ -96,12 +96,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:13 → running · 8 min |
+| Slot window | 21:13 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 53 |
 | Longest silence | **4.2 min** — from 21:17:04, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **7 min of 8 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **9 min of 16 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -109,9 +109,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######` |
-| fix - diagnose and change the engine | **2 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#####` |
+| build - compiling the engine | **5 min** | `##########` |
+| fix - diagnose and change the engine | **2 min** | `######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
