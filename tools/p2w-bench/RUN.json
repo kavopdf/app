@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "adversarial review of the body line box claim: refuted the e",
+  "regression cluster bisect: 84 regressions attributed to two "
+ ],
  "attempts": 1,
  "class": "18_displacement",
  "docs_improved": 0,
