@@ -7168,6 +7168,35 @@
   ],
   "state": "open"
  },
+ "txt:eq-matrix-05": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-23 01:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended the _named_spans arm to fire when the printed char is a code the face names (not only 0/U+FFFD): WORSE - t07 source 419->14, t12 44->46, t02 abstains at 17.2% coverage, because _apply_named_codes substitutes for every character of a Latin face whose code names something else. Reverted. The bar/form-feed diagnosis stands; the substitution rule needs to be scoped to the codes the CMap actually omitted.",
+    "total": 0
+   }
+  ],
+  "last": "23 Dec 01:40",
+  "last_engine": "d891234b6",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended the _named_spans arm to fire when the printed char is a code the face names (not only 0/U+FFFD): WORSE - t07 source 419->14, t12 44->46, t02 abstains at 17.2% coverage, because _apply_named_codes substitutes for every character of a Latin face whose code names something else. Reverted. The bar/form-feed diagnosis stands; the substitution rule needs to be scoped to the codes the CMap actually omitted.",
+  "reasons": [
+   "t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended the _named_spans arm to fire when the printed char is a code the face names (not only 0/U+FFFD): WORSE - t07 source 419->14, t12 44->46, t02 abstains at 17.2% coverage, because _apply_named_codes substitutes for every character of a Latin face whose code names something else. Reverted. The bar/form-feed diagnosis stands; the substitution rule needs to be scoped to the codes the CMap actually omitted."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "txt:script-tamil-01": {
   "attempts": 1,
   "first_seen": null,
