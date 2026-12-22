@@ -35975,3 +35975,4 @@
 {"t": 1797898382.0229342, "ist": "05:43:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797898386.484405, "ist": "05:43:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797898411.2764792, "ist": "05:43:31", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797898431.866596, "ist": "05:43:51", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
