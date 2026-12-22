@@ -22,11 +22,9 @@
     ],
     "agents_for_claim": 1797906289.373808
   },
-  "fixer_doing": "report committed, releasing",
-  "fixer_doing_since": 1797908219.5745735,
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797908219.574574,
-  "fixer_started": 1797906289.373808,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
