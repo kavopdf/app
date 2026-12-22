@@ -1,38 +1,38 @@
-# The Google measurement is finished: 244 of 244
+# P2W Google Verify - Run Report
 
-Every corpus document now has a Google result on the engine in the tree, and a LibreOffice partner
-beside it. `stage.py` has moved off `measure-google`.
+**22 Dec 2026 · 05:35 IST · stage fix**
 
-| | Google | LibreOffice |
-|---|---:|---:|
-| measured on the tree engine | 244 | 244 |
-| pass every check offered | 21 | 70 |
-| fail at least one | 223 | - |
-| refused on page count | 0 | 0 |
+The Google measurement is complete. All 244 corpus documents now have a Google result, so this cron's
+measuring work is finished and the slot stops there: `fix` is the fixer's stage, not this one.
 
-**What this run added:** the last document, `table-across-page-break-repeated-header`. It fails
-`18\_displacement` and `44\_header\_footer` and passes the rest, so it lands in the same displacement
-class as most of the corpus.
+| measured | |
+|:--|--:|
+| corpus | **244** |
+| scored through Google | **244** |
+| refused on page count | **0** |
+| fail at least one check | **223** |
+| clean in Google | **21** |
+| clean in LibreOffice | **70** |
 
-**Where the two renderers disagree most** - a check Google fails and LibreOffice does not is a
-construct LibreOffice honours and Google drops:
+This run added the last three documents (`305_vaccination_certificate`, `311_fir_police_form`,
+`table-across-page-break-repeated-header`), each collected with its LibreOffice twin in the same pass.
+The LibreOffice side is current on the engine in the tree: `--lo-stale` found no stale document, and
+`--matrix` reads LibreOffice on it for 244 of 244 pairs against Google on it for 244 of 244.
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18\_displacement` | 217 | 147 |
-| `59\_shape\_anchor` | 77 | 50 |
-| `04\_chars\_missing` | 61 | 9 |
-| `23\_line\_pitch` | 60 | 17 |
-| `60\_text\_column\_right\_edge` | 56 | 36 |
+## Top five failing checks
 
-**Stage: `fix`** - 244 documents, 244 measured, 223 still failing at least one check. Next is the
-fixer's, one class at a time; nothing more is mine to measure.
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **217** | 146 |
+| `59\_shape\_anchor` | **78** | 50 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **60** | 16 |
+| `60\_text\_column\_right\_edge` | **56** | 35 |
 
-**One thing the next run should know.** The committed row this document replaced was not a render of
-anything this build emits - its `word/document.xml` hash is not what the tree produces, and the tree
-reproduces its own hash deterministically. `regress.py` named it as having no baseline and then
-refused the true row anyway, because its displacement guard deliberately does not skip such rows. I
-committed the true row under a named, single-document acceptance and recorded the evidence in
-`BLOCKERS.md`; no engine code and no gate code was touched. What would overturn it: a rebuild on a pod
-where the old hash is what the build emits, which would make the displacement rise real and hand the
-document to the displacement class.
+The capability table is regenerated and committed with the results; its only change this run was
+the `59\_shape\_anchor` count, which the table now carries.
+
+## What is next
+
+`stage.py` reads **fix**: 223 documents still fail a check, and the fixer takes one class at a time.
+This cron has nothing left to measure, so it stops here rather than touching the engine.
