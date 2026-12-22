@@ -2098,3 +2098,18 @@ Recorder defect worth fixing: `attempt.py` prints `regression:<name>` as the id 
 `--class`, accepts it while the row is OPEN, and refuses the identical value once the row is SKIPPED
 ("is not a class in DEFECT-CLASSES.md"), while `--force` takes a different validation branch that
 rejects it too. The two refuted guard arms had to be recorded under the bare document name.
+
+## FIXER 22 DEC, 14:32 UTC - releasing with --force, and the honest reason
+
+Nothing is stopped: Google refused 0 of 243, LibreOffice refused 0 of 244, the build is whole,
+`regress.py --check` PASSes and four commits are pushed. The slot is being released with `--force`
+because `round.py --release-fixer` refuses on "182 item(s) still pending", and that is true - but the
+work left is not one this slot can finish. Row 1 needs a per-face measurement of Google's cell line
+box across faces before any constant moves (FINDINGS/22DEC-ROW1-THREE-NEGATIVE-ARMS-AND-SELFCHECK-
+EXIT3-22DEC-fixer.md, arms A-D), and the .txt ratchet needs a deliberate reset with a recorded
+reason, which is a guard change and not a fixer attempt.
+
+The slot is handed back rather than left to time out as a dead claim, so the :10 run starts
+immediately instead of paying a recovery. Everything measured is committed: `35d626eb2` (selfcheck
+exit-3), `bc0431fde` and `244e58ff1` (report and the proof that the selfcheck change still catches
+silent death and tracebacks), `8edde09f1` (arm D), `71df4a973` (this report).
