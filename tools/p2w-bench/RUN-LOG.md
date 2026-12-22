@@ -1,5 +1,3 @@
-| 21 Dec 21:16 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
-| 21 Dec 21:21 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:33 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:35 | fixer | slot FORCED released - 4 measured attempts on pending row 1, all reverted with numbers; no subagents deployed - the shared slot was released to this run 23 minutes in, and the four Drive measurements on 05 (each a build, a  |
 | 21 Dec 21:55 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 22 Dec 22:43 | fixer | slot claimed - fixer running |
 | 22 Dec 22:43 | fixer | slot claimed - fixer running |
 | 22 Dec 22:44 | fixer | slot claimed - fixer running |
+- 22 Dec 22:47 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 22 Dec 22:48 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |

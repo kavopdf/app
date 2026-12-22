@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 22:21 → running IST · 26 min**
+**22 Dec 2026 · slot 22:21 → running IST · 28 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 153 restamped row(s): 153 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (104 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,8 +44,42 @@
 |--:|:--|--:|:--|
 | 22:40 | **reverted** | 0/42 | anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no  |
 | 22:40 | **reverted** | 0/42 | lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an un |
+| 22:48 | **reverted** | 0/42 | lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice.  |
 
 ## Why nothing moved, in this run's own words
+
+> Row 1 `364_event_ticket` and row 2 `401_trifold_brochure` are ONE class, and three arms were
+> falsified by measurement on it, not skipped.
+>
+> Both documents are built entirely from hairline `w:lineRule="exact"` flow paragraphs (22 of 22 and
+> 31 of 31; 21 and 25 of them with `w:line` under 20 twips). LibreOffice honours `exact` and renders
+> both correctly - every block within 1.6 pt of the source PDF. Google does not implement `exact`, so
+> each hairline paragraph advances long and the error accumulates down the page: 85.9 pt median /
+> 245.3 pt worst on 364, 74.9 / 99.4 on 401, with the displacement growing from the top of the sheet
+> to the bottom.
+>
+> Arm 1, `-Dp2w.anchorkeep=0`: the 88 anchored shapes made it look live, but the converted
+> `word/document.xml` is byte-identical to HEAD (sha256 3c32945383192769) because the engine's census
+> reports `zeroGapAnchored=0` - no anchored box here is in the class the property governs.
+>
+> Arm 2, `-Dp2w.lineRule=auto`: the transform changes the document, but rendered in LibreOffice the
+> same blocks move from within 1.6 pt to -13.4 pt. LibreOffice is the secondary gate and a document
+> that gets worse there is not landable, so no Google call was spent.
+>
+> Arm 3, the same with the em swept: 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE. Monotone
+> away from zero, so the residual is not an `autoEm` calibration error and no em rescues `auto`.
+>
+> The fourth lever checked: `p2w.pagepos` is the only property that could turn flow text into anchored
+> text, and it is already on at HEAD - `-Dp2w.pagepos=0` reproduces HEAD byte-for-byte on both
+> documents. So there is no "anchor the text" arm left to flip.
+>
+> The class is therefore a complement: `exact` is right for LibreOffice and wrong for Google, `auto`
+> the reverse, and the anchoring lever is already spent. The fix is an engine change in WHAT gets
+> anchored - not a property - and that must be built, converted across 244 and regression checked.
+> Rushing it inside the remaining minutes of this slot would risk a regression across the corpus, which
+> the non-negotiables forbid, so it is written up in BLOCKERS.md and the finding instead.
+
+### The run before this one said
 
 > Row 1 `364_event_ticket` (Google 37/42, LO 41/42) was worked and both arms were falsified by
 > measurement, not skipped.
@@ -77,9 +111,8 @@
 > must stop being 22 hairline paragraphs - either the text is anchored the way the frame already is, or
 > the pitch is paid in `w:before` alone with `w:line` inside Google's 0.069 em floor at every size on
 > the page. Neither was attempted here; this run spent its attempts proving the two cheap arms dead.
-
-### The run before this one said
-
+>
+>
 > The row was worked and the change was falsified, not skipped.
 >
 > `open:bank-statement-5-pages` fails 4 Google checks and 2 LibreOffice checks. Measured in
@@ -110,8 +143,10 @@
 >
 > Nothing landed because landing it would have traded a scored check on the secondary renderer for a
 > refusal on the primary one, and Google is primary.
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 27% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -132,12 +167,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:21 → running · 26 min |
+| Slot window | 22:21 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
+| Tool beats | 71 |
 | Longest silence | **9.9 min** — from 22:30:04, after `corpus-slice: 42 of 42 converted` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **16 min of 25 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 27 = 58%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -145,10 +180,10 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `##########` |
 | build - compiling the engine | **4 min** | `####` |
 | fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -161,9 +196,9 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 178. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 177. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 178 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 177 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -186,16 +221,22 @@ The Google clean count is 21, and it is **0 measured on THIS engine + 21 carried
 | change | state |
 |---|---|
 | `variant-convert.py`: a dash-prefixed argv[1] is help, never an output directory | **LANDED** |
-| row-1 arm `-Dp2w.anchorkeep=0` | refuted, reverted |
-| row-1 arm `-Dp2w.lineRule=auto` | refuted, reverted |
+| `-Dp2w.anchorkeep=0` (row 1) | refuted - document.xml byte-identical |
+| `-Dp2w.lineRule=auto` (row 1) | refuted - LO 1.6 pt -> 13.4 pt worse |
+| `autoEm` 1.15/1.18/1.20 (row 1) | refuted - monotone away from zero |
 
 ## Rows closed
 
-**0.** No document became newly clean this run. Two arms were spent on row 1 and both are dead.
+**0.** No document became newly clean this run. Three arms were spent and all are dead.
 
-## What remains
+## What remains, and what this run established
 
-**178 pending rows** in `pending.py`'s order; 153 closeable by a patch.
+**177 pending rows** in `pending.py`'s order. The substantive result is that rows 1 and 2
+(`364_event_ticket`, `401_trifold_brochure`) are **one class, not two**: both are built entirely from
+hairline `lineRule="exact"` flow paragraphs, LibreOffice is correct to <=1.6 pt on both, and Google
+accumulates 74.9-85.9 pt median down the page. A single construct fix reaches both plus the rest of
+the class. The four cheap levers are now measured and spent, and the remaining fix - changing what
+gets anchored - is written up in `BLOCKERS.md`.
 
 ## Subagents - two deployed
 
@@ -211,4 +252,4 @@ older bytes - the misattribution `gcheck.py:104-117` exists to prevent.
 
     regress.py --check    PASS - nothing worse in docx or txt, table matches this engine
     selfcheck.py --save   EXIT 0
-    push                  e12c8b3e3, d25b2d170, d1ca3afe0 on origin/main
+    push                  e12c8b3e3, d25b2d170, d1ca3afe0, efc0680de on origin/main

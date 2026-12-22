@@ -1902,3 +1902,4 @@
 {"_list": "notes", "_entry": {"at": "16:53", "text": "agent deployed: Account_Opening_Form_Fillable_filled / sliver - why is the table heading emitted twice, one copy into a 456-twip column at 1 pt"}}
 {"_list": "notes", "_entry": {"at": "15:35", "text": "attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead"}}
 {"_list": "notes", "_entry": {"at": "16:27", "text": "attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "16:53", "text": "agent deployed: Account_Opening_Form_Fillable_filled / page-fit - can the drawn size come from the text matrix's scaleY while the line pitch and p"}}

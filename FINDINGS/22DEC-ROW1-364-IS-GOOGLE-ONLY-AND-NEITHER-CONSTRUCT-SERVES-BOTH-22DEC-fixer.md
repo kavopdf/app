@@ -100,3 +100,36 @@ its OUT directory and handed it to `ConvertAll` with `cwd=tools/engine-verify`, 
 488 junk files (`bc0431fde`), and every later selfcheck re-dirtied the tree with them. Fixed: a
 dash-prefixed token is answered as help and writes nothing. Verified: `variant-convert.py --help`
 now prints a usage line, exits 0, and leaves the tree clean.
+
+## This is a CLASS, not one document — rows 1 and 2 are the same mechanism
+
+Row 2 `401_trifold_brochure` (Google 35/42, LO 41/42, 0 prior attempts) was diagnosed with the
+same method and behaves identically:
+
+    LO block deltas vs source:  -0.4  -0.3  -0.8  -0.4  -0.4  -0.4  -0.3  -0.3   (all <= 0.8 pt)
+    Google: med_dy 74.9   worst_dy 99.4   n_out 19 of 19   budget 2
+
+and the construct is the same one:
+
+    document              top-level p   all lineRule=exact   tiny w:line (<20 tw)
+    364_event_ticket          22              22                  21
+    401_trifold_brochure      31              31                  25
+
+So the row that "no run would ever fix" because "nothing else in this list reaches it" is in fact
+reached by every document in this class: **LibreOffice is correct and Google accumulates**, because
+Google does not implement `lineRule="exact"` and a flow built from hairline paragraphs advances long
+once per paragraph. Fixing the construct fixes both rows and the rest of the class.
+
+## The fourth lever checked and spent
+
+`p2w.pagepos` (`PAGE_POSITION_ON_ANCHOR`, `DocxWriter.java:580`) is the only property that could turn
+flow text into page-anchored text. It is **already on at HEAD**: `-Dp2w.pagepos=0` reproduces HEAD
+byte-for-byte on both documents (verified, both `True`), so there is no "anchor the text" arm left to
+flip — the engine anchors what it chooses to anchor and leaves this text in flow. The remaining route
+is therefore an engine change in *what gets anchored*, not a property.
+
+## Third arm recorded
+
+`lineRule=auto` with the em swept — 1.15 → −13.4 pt, 1.18 → −14.9 pt, 1.20 → −15.8 pt at ATTENDEE.
+Monotone away from zero, so the LO residual is not an `autoEm` calibration error and no em rescues
+`auto` for LibreOffice on this class.
