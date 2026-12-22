@@ -36321,3 +36321,4 @@
 {"t": 1797915704.447249, "ist": "10:31:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797915704.4677136, "ist": "10:31:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797915709.0508049, "ist": "10:31:49", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797915823.0313761, "ist": "10:33:43", "ev": "beat", "d": "linebox tier2: refuted at corpus scale (29/244 LO lose a check), landed behind P2W_LINEBOX_TIER2; diagnosing the 28 unreachable solo-18 docs"}
