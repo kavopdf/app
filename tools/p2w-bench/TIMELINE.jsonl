@@ -2041,3 +2041,5 @@
 {"t": 1797947776.2496614, "ist": "19:26:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797947823.8220408, "ist": "19:27:03", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797947823.9228144, "ist": "19:27:03", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1797947951.4597075, "ist": "19:29:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring last document through Google"}
+{"t": 1797948000.9895532, "ist": "19:30:00", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: committing results"}

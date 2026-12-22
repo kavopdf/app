@@ -1495,6 +1495,28 @@ def docx_regressions(gbase=None):
               % (_d[:34], _e, _h or "?"))
         print('        build does not emit - the new number is the first true one, not a regression')
         g_before.pop(_d, None)
+        # THE DISPLACEMENT HALF OF THE SAME STALE ROW, AND IT WAS LEFT BEHIND.
+        #
+        # `g_before` and `HEAD_DISP` are two views of ONE committed row: the failing-check count and
+        # the displacement numbers out of the same JSON. The paragraph above drops the row from
+        # `g_before` because a verdict taken on bytes no build emits is not a "before" - but
+        # `HEAD_DISP` kept it, and `displacement_worse()` then read a baseline this very loop had
+        # just declared invalid.
+        #
+        # Measured 22 Dec 2026, and it is the exact defect the paragraph above was written to fix,
+        # one field over. `table-across-page-break-repeated-header` is the only HEAD_STALE row. Its
+        # committed verdict is 3 failing checks, the tree emits a document.xml that verdict was not
+        # taken on, and re-measuring honestly moved it to 2 failing - a GAIN. Because `g_before`
+        # no longer held it, `displacement_worse()` found `_cf is None`, could not see the gain, and
+        # refused the commit on `runs out 451 -> 465`. The measured document gained a check and the
+        # gate called it a fidelity loss. The 22 Dec run could not commit the last document of the
+        # corpus through the gate at all.
+        #
+        # NOT A LOOSENING: only a row that already left `g_before` leaves `HEAD_DISP`, so nothing
+        # measured on THESE bytes is excused. A stale row still gets its new number written,
+        # reported, and counted against the pending list; it still cannot be judged worse than a
+        # number nobody ever measured.
+        HEAD_DISP.pop(_d, None)
 
     # A GOOGLE LEG THAT CANNOT SEE THE CHANGE MUST SAY SO, NOT PASS.
     #
