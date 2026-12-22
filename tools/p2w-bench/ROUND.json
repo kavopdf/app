@@ -4,28 +4,13 @@
   "classifier_last_beat": 1797881153.8083186,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "03:29",
-        "claim": 1797974929.2852569,
-        "result": "Not a counter bug: pending.py's queue vs the 07 Dec snapshot's 26 still-open frozen rows (68 frozen, 141 deferred). Also independently caught the _apply_skip 2-tuple/3-tuple mismatch, which was reproduced and fixed in 769e19d24.",
-        "role": "Explore",
-        "title": "Pending 165 vs 27"
-      },
-      {
-        "at": "03:29",
-        "claim": 1797974929.2852569,
-        "result": "Proposed w:line written in points into a twips field - WRONG, that construct is deliberate (DocxWriter.java:275) and refuted at corpus scale on 18 Dec. Its measurements of the PDF baselines and docx internals were sound and led to the real mechanism: Google's line box is 1.20 em, not the 0.069 em HAIRLINE_EM floor.",
-        "role": "Explore",
-        "title": "Trifold vertical drift"
-      }
-    ],
-    "agents_for_claim": 1797974929.2852569
+    "agents": [],
+    "agents_for_claim": 1797978399.785191
   },
   "fixer_engine_at_claim": "d891234b6",
   "fixer_engine_at_claim_note": "corrected 22 Dec 23:0x: the claim wrote 46f7d0a9b, which is the claim commit and does not touch app/src/main/java/com/kavopdf/app/engine/. The last engine-touching commit in the claimed tree is d891234b6, and `git diff 46f7d0a9b d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine content is identical to the claim. The release guard compared the two hashes and refused a run that changed no engine code.",
   "fixer_last_beat": 1797976238.1954556,
-  "fixer_started": 0,
+  "fixer_started": 1797978399.785191,
   "history": [
     {
       "at": "2026-12-04 22:08",
