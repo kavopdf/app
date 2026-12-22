@@ -76,3 +76,47 @@ Google store was 21 clean of 244 and whose `.txt` failing count was 11; every am
 `PROGRESS.md` carries the same shift, e.g. 19 Dec. The columns of the row are correct - only the note's
 labels are wrong. Not fixed: `progress.py` is protected. Today's row was amended through the tool from
 `txt failing` 11 to the live 9, so the trend for 22 Dec is not read off a stale row.
+
+## 23 Dec 2026 03:06 IST, watchdog
+
+Not a gate blocker: `health.py --stalled` exits 0, nothing is stopped, and `health.py --json` carries an
+empty `blockers` list. Recorded because the watchdog is the only thing that reads these.
+
+**1. Still no `cron` tool.** This run's declared tool list has no `cron` operation and two `tool_search`
+calls for one returned Hugging Face and Google Sheets operations instead. STEP 3 and STEP 4 A and B
+cannot run, so a paused, stale-firing or zombie cron cannot be moved by automation. The exact calls I
+would have made, ids copied from HEALTH-BRIEF's table: `cron(action="list")`, then for the fix stage
+`cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` and the same for the relay
+`01M7Y6DSBB2KBYAREFVMHYAB4D`. This is a missing tool, not a decision for a person.
+
+**2. The parking trigger the 00:05 entry set is OVERTURNED by its own overturn condition.** That entry
+said: if the 23 Dec row still reads `docx open` 161 after the next three `open:` arms, park the top
+`open` class, and "what overturns this: one kept arm that moves a single Google document". Two arms
+were kept since then, both in `ATTEMPTS.json`: 00:52, separator-run rPr - the tab between two tabbed
+fields carried no `w:rPr` - `moved` 1, `outcome` kept, "Google clean 21->26, LO 70->70, refusals 0/0,
+regress PASS"; and 01:46, a control character a face NAMES is a glyph - eq-matrix-05's determinant bars
+printed as chr(12) - `moved` 1, `outcome` kept. Between them, 01:08 recorded an honest `error` that
+localised the .txt Indic word split to `TxtWriter.appendPara`'s row join, and 01:36 and 01:40 were
+reverted with their measurements. Decision: no class parked this run. `classpick.py --exhaust` would
+park a class while the Google leg is landing work.
+
+**3. `docx open` is still 161 but this is not a nothing-moved stall.** The rows for 19, 20, 21 and 22
+Dec all read `docx open` 161; over the same rows `google clean` went 21 to 26 and `txt failing` went 11
+to 9. `health.py --json` reports the fix stage moving with 7 attempts in 3 h and the txt stage moving at
+235 clean, 9 failing. STEP 5 does not apply: something moved inside 24 h, and it moved because a
+construct landed, not because of coordination.
+
+**4. The fixer slot is held by a live claim, not a dead one - released nothing.** `ROUND.json` carries
+`fixer_started` 9.9 minutes before this run and `fixer_doing` "claimed, gathering work"; `round.py
+--release-fixer` answers "this run has recorded 0 attempt(s)". `round.py`'s own guard is a 15-minute
+grace after a claim before a beatless slot is read as dead, and a 45-minute `CLAIM_STALE_MIN`, so this
+claim is inside both and force-releasing it would kill a run that is still starting up. `round.py
+--reopen` refuses as it should: "the phase is fix, not done - there is nothing to reopen."
+
+**5. Unchanged from the last entry, both still open.** `measure-google` still reads `unreadable` on a
+fresh pod because the verdicts carry `word/document.xml` hashes whose `.docx` the repository does not
+carry, so that row cannot tell a healthy gverify from a stopped one from a new pod; and
+`progress.py --amend` still writes its note with the labels shifted (`was google <txt>/<clean>, docx
+<open>, txt <total>`). `progress.py` is protected, so the label shift stays recorded rather than fixed.
+Today's row was amended through the tool, so the trend is not read off a stale row. The documents table
+was rebuilt with `docs-rank.py` and committed, because `health.py` flagged it STALE.
