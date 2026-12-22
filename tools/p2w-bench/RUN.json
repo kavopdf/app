@@ -4,8 +4,8 @@
   "regrA-04",
   "regrB-01"
  ],
- "attempts": 2,
- "class": "regression:02_stamp_rotated_15deg_upleft",
+ "attempts": 3,
+ "class": "02_stamp_rotated_15deg_upleft",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

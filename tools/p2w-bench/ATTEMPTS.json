@@ -715,6 +715,18 @@
     "outcome": "reverted",
     "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
     "total": 244
+   },
+   {
+    "at": "2026-12-22 12:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted.",
+    "total": 244
    }
   ],
   "last": "22 Dec 12:04",
@@ -723,14 +735,17 @@
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+  "reason": "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted.",
   "reasons": [
-   "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only."
+   "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+   "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "status": "OPEN",
+  "suspect": 1
  },
  "04_chars_missing": {
   "attempts": 2,
