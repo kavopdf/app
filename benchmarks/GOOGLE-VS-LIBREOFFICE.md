@@ -4,15 +4,15 @@ Same source PDF, same instrument. Only the renderer differs.
 
     on the engine in the tree        <- the only number that can be acted on
       LibreOffice : 70 of 244 current pairs pass every check offered
-      Google Docs : 21 of 244 current pairs pass every check offered
+      Google Docs : 26 of 244 current pairs pass every check offered
     across all engines               <- the honest total, including rows not re-measured
       LibreOffice : 70 of 244 pairs pass every check offered
-      Google Docs : 21 of 244 pairs pass every check offered
+      Google Docs : 26 of 244 pairs pass every check offered
 
 ## Which engine each half was measured on
 
     measured on        : the bytes this tree builds - both halves, 244 of 244 pairs
-    tree now           : a2859838ed96fca7
+    tree now           : 64b0ff96fafdab9b
     Google on the tree engine      : 244 of 244 pairs
     LibreOffice on the tree engine : 244 of 244 pairs
 
@@ -20,20 +20,21 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 147 | 217 | **Google** |
+| `18_displacement` | 148 | 213 | **Google** |
 | `04_chars_missing` | 9 | 61 | **Google** |
-| `23_line_pitch` | 17 | 60 | **Google** |
+| `23_line_pitch` | 17 | 62 | **Google** |
 | `45_char_accuracy` | 2 | 45 | **Google** |
-| `17_matched_runs` | 18 | 53 | **Google** |
-| `13_text_colours` | 1 | 33 | **Google** |
-| `59_shape_anchor` | 50 | 77 | **Google** |
+| `17_matched_runs` | 18 | 57 | **Google** |
+| `13_text_colours` | 1 | 34 | **Google** |
+| `59_shape_anchor` | 50 | 73 | **Google** |
 | `60_text_column_right_edge` | 36 | 56 | **Google** |
-| `44_header_footer` | 12 | 30 | **Google** |
+| `44_header_footer` | 12 | 31 | **Google** |
 | `25_invisible_text` | 6 | 15 | **Google** |
-| `43_within_10pt_x` | 25 | 32 | **Google** |
-| `47_margins` | 40 | 46 | **Google** |
-| `10_font_sizes` | 5 | 11 | **Google** |
+| `43_within_10pt_x` | 25 | 33 | **Google** |
+| `10_font_sizes` | 5 | 10 | **Google** |
 | `38_list_markers` | 2 | 7 | **Google** |
+| `47_margins` | 40 | 44 | **Google** |
+| `26_text_overlap` | 13 | 15 | **Google** |
 | `05_chars_extra` | 10 | 12 | **Google** |
 | `32_stroke_lines` | 2 | 4 | **Google** |
 | `51_field_values` | 1 | 3 | **Google** |
@@ -41,7 +42,6 @@ Same source PDF, same instrument. Only the renderer differs.
 | `46_text_crossing_rule` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `34b_span_colour_match` | 0 | 1 | **Google** |
-| `26_text_overlap` | 13 | 13 | same |
 | `35_rotation` | 12 | 12 | same |
 | `37_super_subscript` | 9 | 9 | same |
 | `66_table_cell_width` | 8 | 8 | same |
@@ -53,9 +53,9 @@ Same source PDF, same instrument. Only the renderer differs.
 | `40_link_targets` | 1 | 1 | same |
 | `50_annotation_text` | 1 | 1 | same |
 | `64_table_span_across` | 1 | 1 | same |
-| `36_underline_rules` | 4 | 3 | LibreOffice |
 | `27_text_off_page` | 2 | 1 | LibreOffice |
 | `34a_span_size_match` | 4 | 2 | LibreOffice |
+| `36_underline_rules` | 4 | 2 | LibreOffice |
 | `42_justification_edges` | 7 | 4 | LibreOffice |
 | `14_filled_shapes` | 5 | 2 | LibreOffice |
 

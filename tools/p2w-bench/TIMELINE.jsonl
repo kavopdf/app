@@ -2254,3 +2254,28 @@
 {"t": 1797977076.6211898, "ist": "03:34:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797977090.0427787, "ist": "03:34:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797977100.5957673, "ist": "03:35:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797976781.0321205, "ist": "03:29:41", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797976796.3074508, "ist": "03:29:56", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797976796.6569314, "ist": "03:29:56", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797976797.0210102, "ist": "03:29:57", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797976962.4363508, "ist": "03:32:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797976962.5672731, "ist": "03:32:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797976962.6818306, "ist": "03:32:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797976962.8020437, "ist": "03:32:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797976962.9289, "ist": "03:32:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797976963.0334942, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797976963.146011, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797976963.2557144, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797976963.39244, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797976963.5011697, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797976963.6147215, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797976963.7273915, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797976963.8457048, "ist": "03:32:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797976996.7530298, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1797976996.8235648, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1797976996.8890681, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1797976996.9221642, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1797976996.9541814, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1797976996.9850183, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1797977010.9970512, "ist": "03:33:30", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797977081.5685456, "ist": "03:34:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring table-across-page-break-repeated-header through Google (plan 0: 1 to go)"}
