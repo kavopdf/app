@@ -270,3 +270,35 @@ declaration with `hRule="atLeast"` and Google clamps to it — measured on this 
 rows declared 340 tw are laid at 345 tw each (its 15-twip staircase, `laidTw()`), not at
 `2.288 * 201/20 = 23.0` pt. So the 2.288 law is a **body-flow** law. Whether it also applies to a cell
 whose content is taller than its declaration was not measured.
+
+---
+
+## 9. What the fold does NOT do, measured: it removes the block, not the tail
+
+The fold was run on the two documents from the 47 that fail **only** `18_displacement` and sit closest
+to passing (`18-DISPLACEMENT-ONLY-RANKED-22DEC.csv` ranks all 47 by the points that must be removed):
+
+| document | points needed to pass | fold gain predicted | Google `med_dy` | Google verdict | LO verdict |
+|:--|--:|--:|:--|:--|:--|
+| `73_marksheet_subject_marks_grade` | 3.41 | 6.50 | 5.8 → **1.4** | 41/42, still `18` (worst 17.0) | 42/42 → **42/42** |
+| `362_price_list_dense` | 6.22 | 5.92 | 7.7 → **1.8** | 41/42, still `18` (worst 15.0) | 42/42 → **42/42** |
+
+Both documents lose almost their whole block offset — the median falls to 1.4 and 1.8 pt — and **both
+still fail**, because `18_displacement` has a second clause: a run more than **twice its own
+tolerance** out fails the page whatever the budget says, and these two carry a single run at 17.0 and
+15.0 pt. A block shift and one stray run are two different defects, and this arm only owns the first.
+
+That is the most useful thing this run learned about the class after the law itself: **the 47
+documents that fail only `18_displacement` are not one problem.** Ranked by what they need
+(`18-DISPLACEMENT-ONLY-RANKED-22DEC.csv`):
+
+* **4 need under 1 pt** — `27_two_column_left_short_txtpos` 0.10, `31_times_body_arial_headings` 0.31,
+  `checkbox-mixed-07` 0.32, `legal-pleading-us-01` 0.67. These are rounding, not layout.
+* 9 need under 5 pt, 18 under 10 pt.
+* 25 need 20 pt or more and 11 need 100 pt or more, up to 532 pt
+  (`bus-timetable-station-left-times-right`). The far end is pages displaced by whole lines or blocks.
+
+So the next run has a cheap head and an expensive tail, and the fold addresses the head's block
+component only. The four sub-1-pt documents are where a clean count can be bought first — none of them
+carries a foldable carrier, so they need a different lever: a rounding-level change to where a
+baseline is put, not to how the flow is spaced.
