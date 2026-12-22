@@ -2597,3 +2597,4 @@
 {"t": 1797961000.3765118, "ist": "23:06:40", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (4 in this pass)"}
 {"t": 1797961017.6329772, "ist": "23:06:57", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
 {"t": 1797961041.5028396, "ist": "23:07:21", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
+{"t": 1797961088.770339, "ist": "23:08:08", "ev": "beat", "d": "score-slice: scoring, 257 s in"}
