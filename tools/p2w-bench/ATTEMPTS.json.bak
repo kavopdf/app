@@ -700,6 +700,38 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "02_stamp_rotated_15deg_upleft": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 12:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+    "total": 244
+   }
+  ],
+  "last": "22 Dec 12:04",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+  "reasons": [
+   "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "04_chars_missing": {
   "attempts": 2,
   "first_seen": null,
@@ -4947,7 +4979,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:02_stamp_rotated_15deg_upleft": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -4992,24 +5024,40 @@
     "at": "2026-12-22 07:49",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-22 12:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 10,
+    "outcome": "lead",
+    "reason": "stamp angle written in a:xfrm rot instead of a custGeom parallelogram: 35_rotation kept 0/2 -> 2/2 on this document (Google 37/42 -> 38/42); 10 documents +1 check in Google, 0 lost; LO loses 2 checks on 15_stamp_on_scanned_page (41/42 -> 40/42, same engine) so the arm ships as patches/stamp-angle-in-xfrm-rot-22DEC.patch, not landed",
+    "total": 244
    }
   ],
-  "last": "22 Dec 06:03",
+  "last": "22 Dec 12:00",
   "last_attempt": "2026-12-22T02:19Z",
-  "last_engine": "ec8a8f768+99f0692a03",
-  "last_moved": 0,
+  "last_engine": "ec8a8f768",
+  "last_moved": 10,
   "last_moved_from": "google",
-  "last_total": 1,
+  "last_total": 244,
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "Three measured arms, all refuted on the LibreOffice leg or unable to close: the law is that Google lays an exact w:line box at 2.288x its ask while w:before is 1:1 (three single-variable probes). The fold arm that follows from it is LO-neutral by arithmetic and Google-positive (measured on 6 documents) but the gate refuses it until its 130 affected documents are re-measured. See FINDINGS/GOOGLE-EXACT-LINEBOX-IS-2.29X-ITS-ASK-22DEC-fixer.md",
+  "reason": "stamp angle written in a:xfrm rot instead of a custGeom parallelogram: 35_rotation kept 0/2 -> 2/2 on this document (Google 37/42 -> 38/42); 10 documents +1 check in Google, 0 lost; LO loses 2 checks on 15_stamp_on_scanned_page (41/42 -> 40/42, same engine) so the arm ships as patches/stamp-angle-in-xfrm-rot-22DEC.patch, not landed",
   "reasons": [
-   "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched."
+   "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched.",
+   "stamp angle written in a:xfrm rot instead of a custGeom parallelogram: 35_rotation kept 0/2 -> 2/2 on this document (Google 37/42 -> 38/42); 10 documents +1 check in Google, 0 lost; LO loses 2 checks on 15_stamp_on_scanned_page (41/42 -> 40/42, same engine) so the arm ships as patches/stamp-angle-in-xfrm-rot-22DEC.patch, not landed"
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "22 Dec 12:00",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:041122-Account_Opening_Form": {
   "attempts": 5,

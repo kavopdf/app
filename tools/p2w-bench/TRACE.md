@@ -13,8 +13,6 @@
 | 22 Dec 05:49 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 05:49 | fixer | build-engine | started |
 | 22 Dec 05:49 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 05:49 | fixer | build-engine | started |
-| 22 Dec 05:49 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 05:50 | fixer | build-engine | started |
 | 22 Dec 05:50 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 05:50 | fixer | build-engine | started |
@@ -406,3 +404,5 @@
 | 22 Dec 11:55 | fixer | build-engine | started |
 | 22 Dec 11:55 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 12:00 | fixer | attempt | regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved) |
+| 22 Dec 12:04 | fixer | attempt | 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
+| 22 Dec 12:04 | fixer | attempt | 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |

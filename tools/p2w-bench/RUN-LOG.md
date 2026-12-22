@@ -1,5 +1,3 @@
-| 19 Dec 05:37 | fixer | attempt 00_page_count -> reverted (0/4 moved) |
-| 19 Dec 05:39 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:41 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:44 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:55 | fixer | slot claimed - fixer running |
@@ -198,3 +196,6 @@
 | 22 Dec 10:31 | fixer | attempt 18_displacement -> reverted (0/? moved) |
 | 22 Dec 11:21 | fixer | slot claimed - fixer running |
 | 22 Dec 12:00 | fixer | attempt regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved) |
+| 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
+| 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
+| 22 Dec 12:06 | fixer | slot FORCED released - no reason given |
