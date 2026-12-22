@@ -36373,3 +36373,4 @@
 {"t": 1797919583.327228, "ist": "11:36:23", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1797919599.355601, "ist": "11:36:39", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1797919618.8356223, "ist": "11:36:58", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1797920231.4001565, "ist": "11:47:11", "ev": "beat", "d": "landing stampRot: 12 docs +35_rotation in Google, 0 lost; rebuilding corpus + LO leg"}
