@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 157 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
@@ -57,16 +57,14 @@ unfinished work, not as a result.
 | txtB-01 | txt | B | inventory of the 11 failing .txt documents | 19:40 | 14:35 | landed | tools/p2w-bench/txt/RANKING-TXT.csv |
 | openA-03 | open:bank-statement-5-pages | A | is 18_displacement measuring displacement or matching | 01:05 | 00:55 | landed | FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md |
 | openB-01 | open:bank-statement-5-pages | B | what trHeight schedule tracks an arbitrary pitch in both renderers | 01:05 | 00:55 | landed | FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md |
-| tabl-01 | table-split-root-cause |  |  | 01:34 |  | running |  |
-| duplExplore-01 | duplicate-table-path | Explore | which builder emits table B from the right-hand column of the page-10  | 01:34 | 01:31 | running |  |
-| tablExplore-01 | table-split-root-cause | Explore | locate the PdfToWord code that turns one visual table into two | 01:34 | 01:28 | running |  |
+| tablA-01 | txt:Prakashan_Print_Fidelity_Handbook | A | locate the PdfToWord code that turns one visual table into two - the p | 01:28 | 01:28 | landed | no result: it ran with an empty sandbox, no repo files passed, and reported that instead of inventing line numbers |
+| tablB-01 | txt:Prakashan_Print_Fidelity_Handbook | B | given the 712-line table-detector excerpt, which builder emits table B | 01:31 | 01:31 | landed | proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:02` agent deployed: regression:02_stamp_rotated_15deg_upleft / B - landed: the stamp angle written in a:xfrm rot - 10 docs +35_rotation in Google, 
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `15:08` attempt 3 on open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved)
@@ -91,6 +89,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:34` agent deployed: table-split-root-cause /  - 
 - `01:34` agent deployed: duplicate-table-path / Explore - which builder emits table B from the right-hand column of the page-10 record blo
 - `01:34` agent deployed: table-split-root-cause / Explore - locate the PdfToWord code that turns one visual table into two
+- `01:37` attempt 2 on txt:Prakashan_Print_Fidelity_Handbook -> reverted
 
 ## Where the rest of the state lives
 

@@ -6,21 +6,6 @@
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:48 | fixer | build-engine | started |
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
-<<<<<<< HEAD
-=======
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
->>>>>>> 9a03048d4 (beacon: fixer beat at 01:21)
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
-| 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:50 | fixer | build-engine | started |
 | 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:50 | fixer | build-engine | started |
 | 22 Dec 22:50 | fixer | build-engine | engine unchanged, compile skipped |
@@ -420,3 +405,4 @@
 | 23 Dec 01:21 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
 | 23 Dec 01:21 | fixer | claim | fixer claimed the slot |
 >>>>>>> 9a03048d4 (beacon: fixer beat at 01:21)
+| 23 Dec 01:37 | fixer | attempt | txt:Prakashan_Print_Fidelity_Handbook -> reverted (0/? moved) |
