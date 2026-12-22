@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 07:54 → running IST · 31 min**
+**22 Dec 2026 · slot 07:54 → running IST · 39 min**
 
 
 ## Clean count
@@ -71,24 +71,6 @@
 > defect with a switch and a guard. It did not land it, because landing it needs a measurement this run
 > could not finish.
 
-### The run before this one said
-
-> Because the arm that works closes no row on any of the six documents it was measured on, and the arm
-> that might have was refuted. The fold removes the page's **block** offset — `med_dy` falls to 1.4, 1.8,
-> 4.2 — and every one of those pages still fails, because `18_displacement` has a second clause: a run
-> more than **twice its own tolerance** out fails the page whatever the budget says. A block shift and one
-> stray run are two different defects and this arm owns only the first.
->
-> That is the run's most useful result after the law itself. The 47 documents that fail **only**
-> `18_displacement` are not one problem, and they are now ranked by what each needs
-> (`FINDINGS/18-DISPLACEMENT-ONLY-RANKED-22DEC.csv`): **4 need under 1 pt** (`27_two_column_left_short_txtpos`
-> 0.10, `31_times_body_arial_headings` 0.31, `checkbox-mixed-07` 0.32, `legal-pleading-us-01` 0.67), 9
-> under 5 pt, 18 under 10 pt; 25 need 20 pt or more and 11 need 100 pt or more, up to 532 pt. A cheap head
-> and an expensive tail, and the four sub-1-pt documents carry no foldable carrier, so they need a
-> different lever: where a baseline is put, not how the flow is spaced.
-
-Accounts share 8% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -108,12 +90,12 @@ Accounts share 8% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 07:54 → running · 31 min |
+| Slot window | 07:54 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **6.8 min** — from 08:03:57, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 19 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 25 |
+| Longest silence | **12.5 min** — from 08:14:27, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **28 min of 32 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
