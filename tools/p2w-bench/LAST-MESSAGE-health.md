@@ -1,31 +1,40 @@
-# Pipeline watchdog, 22 Dec
+## Watchdog — 22 Dec, 09:02 IST: nothing stopped, and the headline is flat for a fourth row
 
-Nothing is stopped. health.py --stalled exits 0 and the round phase is fix.
+Every row below is a tool read on a fresh full clone, not a report repeated.
 
-## The five stages
+| stage | state | progress | age |
+|---|---|---|---|
+| measure-google | unreadable | 29 of 244 | 0.5 h |
+| matrix | done | 244 of 244 | 0.5 h |
+| classify | waiting | — | 8.2 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 3.5 h |
 
-measure-google: unreadable, 28 of 244, age 0.5 h. most verdicts hash a word/document.xml whose .docx is not built on this pod, so the row cannot be compared to the engine here. That is an unbuilt corpus, not a stopped stage.
+Nothing is stopped: `health.py --stalled` exits 0, and `round.py --phase` still says fix, in the first
+of its three rounds.
 
-matrix: done, 244 of 244, age 0.5 h. 234 of 244 carry the engine in the tree.
+**The trend row did not move.** `progress.py` appended nothing because today already carried a row from
+the 06:04 pass. Against 2026-12-21 it reads docx open 161 to 161, txt failing 11 to 11, google 244 to
+244, google clean 21 to 21. docx open has now read 161 on four consecutive rows.
 
-classify: waiting, 5.2 h. It waits on the matrix, which is correct.
+**I have no `cron` tool**, so STEP 3 and both cron-repair steps, the zombie delete-and-recreate and the pause-and-resume, did
+not run, and I am not claiming they did. The
+calls I would have made — list, then runs for the fixer, the relay, gverify and the classifier, by the
+ids in HEALTH-BRIEF's table — are written out in BLOCKERS.md with the command text. Nothing was paused,
+resumed, deleted or created. The slot was not a zombie either: claim and beacon both nine minutes old,
+inside the stale window, so the force-release step did not apply and nothing was force-released.
 
-fix: moving, 7 attempt(s) in 3 h, age 0.3 h.
+**What I decided about the flat row.** Not parked. `ATTEMPTS.json` over the last day shows the fixer
+still recording attempts, a document-level keep yesterday afternoon, instrument fixes kept overnight, and
+the newest attempt a lead with a document moved. Those counts are in BLOCKERS.md rather than here
+because no watchdog tool prints them. The reading is "slow and mostly reverting", not "not winnable", so
+a park would throw away work in flight. The tripwire is recorded as a condition instead: if
+tomorrow's row is again 161 with no kept document that day, the next pass parks the class with
+`classpick.py --exhaust` and names the replacement approach.
 
-txt: moving, 233 clean of 244, 11 failing, age 0.5 h.
-
-## The trend, the only thing that says whether the work is landing
-
-Today's row: docx open 161, txt failing 11 of 244, google 244 with 21 clean. Against yesterday every column is unchanged: 161 to 161, 11 to 11, 21 to 21. The row is committed.
-
-## The round
-
-round.py --phase prints fix, the first of three rounds. No slot was force-released, and none needed to be: the fixer's claim and beacon both sit well inside the stale window, so the slot is held by a live run.
-
-## The cron layer
-
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls I would have made are cron(action="list"), then cron(action="runs", cron_id=...) against the fixer and its relay. None was made, and nothing was paused, resumed, deleted or recreated. The exact ids and call shape are in BLOCKERS.md. That is a missing tool, not a decision a person has to make, and a wedged cron would stay invisible to me.
-
-## The decision
-
-The flat row is recorded in BLOCKERS.md with the fixer's attempt count beside it. I did not park the class: the fixer is working a named class with a written-out arm and an attempt clock that is alive. What would overturn that, and what the next watchdog does when it does, is written there too.
+**The instrument, checked rather than assumed.** measure-google reads unreadable, not stopped, because
+most verdicts carry a hash whose .docx is not on this pod; `corpus-convert.py --status` here reports no
+corpus PDFs at all and a cold cache, so the build has to happen in the gverify slot, not this one. For the
+same reason `stage.py` on this pod still asks for the Google measurement while gverify committed 244 of
+244 through Google at 03:06 UTC today. That disagreement is pod-local, changes no verdict, and the Google
+column above comes from the committed store.

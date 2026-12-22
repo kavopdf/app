@@ -8424,3 +8424,60 @@ repeating this paragraph.
 built here. `corpus-convert.py --ensure` is the fix; it is a long parallel build, past this slot's limit
 and the gverify cron's job, and it changes no verdict above. The Google column of today's row comes from
 the committed verdict store, not from a measurement taken on this pod.
+
+## 22 Dec 09:02 IST, watchdog — nothing stopped, the headline is flat for a fourth row, still no `cron` tool
+
+Read from a fresh full clone. `health.py`: measure-google unreadable at 29 of 244 (0.5 h), matrix done at
+244 of 244 (0.5 h), classify waiting at 8.2 h, fix moving with 5 attempt(s) in 3 h (0.8 h), txt moving
+with 233 clean and 11 failing (3.5 h). `health.py --stalled` exits 0 - nothing is stopped.
+`round.py --phase`: fix, round 1 of 3, 243 of 244 documents scored, 145 open classes.
+
+**No `cron` tool, so STEP 3 and STEP 4 A/B did not run.** The exact calls I would have made, in the
+brief's order, with the ids as the brief's table carries them:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40
+
+No pause, resume, delete or create was issued: nothing was stopped, and no slot was a zombie. `status.py`
+reads the claim 9 min old with a beacon 9 min ago - inside the 45-minute stale window - so STEP 4 D did
+not apply and no slot was force-released. A paused or wedged cron is invisible to this watchdog and would
+stay invisible. That is a missing tool, not a decision a person has to make.
+
+**STEP 2.** `progress.py` appended nothing: 2026-12-22 already carried a row from the 06:04 pass. Today
+against 2026-12-21: docx open 161 to 161, txt failing 11 to 11, google 244 to 244, google clean 21 to 21.
+No column moved. docx open has now read 161 on 2026-12-19, 20, 21 and 22 - four consecutive rows, and
+2026-12-18 was 157.
+
+**Why the flat row is still not a park (STEP 5), on the evidence rather than on the report.** From
+`ATTEMPTS.json`, the last day holds 61 attempt records: 45 reverted, 10 lead, 4 kept, 1 measured, 1
+refuted. Three of the four keeps are instrument fixes (docx gate blind to the change, lo clean count read
+an empty name field, lo store row carried no name); the one document-level keep is
+`regression:Account_Opening_Form_Fillable_filled` at 12-21 16:27 with moved 1. The newest attempt is
+`18_displacement` at 08:14, outcome lead, moved 1. So the attempt clock is alive at about 0.9
+attempts/hour and the last two attempts produced a lead rather than a revert - the class is neither
+unwinnable with what the engine can emit nor being approached in a way that has stopped producing
+information.
+
+**The tripwire, stated so the next pass can test it without re-deriving this paragraph.** If the
+2026-12-23 row is again 161 and `ATTEMPTS.json` holds no kept document dated 2026-12-23, the next
+watchdog parks the class that owns the column with
+`classpick.py --exhaust "<what that day's attempts proved>"` and cites the attempts, rather than
+repeating this section. Two consecutive days of reverts with no keep is the approach being wrong, and
+the replacement to state at that point is the one the falsification pass already points at: stop tuning
+per-document row arithmetic and take the whole-corpus gate result as the decision, because the
+per-row formula in `FINDINGS/22-INVOICE-THE-DRIFT-IS-IN-THE-TABLE-AND-IT-IS-VERTICAL-ONLY-22DEC-relay.md`
+has now been built and refuted once.
+
+**The instrument, checked rather than assumed.** measure-google reads unreadable, not stopped, because
+215 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod.
+`corpus-convert.py --status` on this pod reports "corpus PDFs : 0 (none found)" and a COLD cache, so
+`--ensure` cannot build the corpus here at all - the PDFs have to be fetched first (`corpus-fetch.sh`)
+and that build is the gverify cron's slot. I did not run `--ensure` against an empty corpus, because it
+would have exited 3 and changed nothing. For the same reason `stage.py` on this pod says
+"measured: 29 through Google" and "next: measure 20 more through Google" while gverify committed 244 of
+244 through Google at 03:06 UTC today; that disagreement is pod-local and the Google column of today's
+row comes from the committed verdict store, not from a measurement taken here. No verdict above changes
+and the instrument is not lying, it is blind on this pod by design.
