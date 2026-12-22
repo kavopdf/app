@@ -1,15 +1,17 @@
 {
   "baseline_last_beat": 1797745501.4874191,
   "baseline_started": 0,
-  "classifier_last_beat": 1797881153.8083186,
-  "classifier_started": 0,
+  "classifier_doing": "corpus-slice: 10 of 16 converted",
+  "classifier_doing_since": 1797906123.3256083,
+  "classifier_last_beat": 1797906123.3256092,
+  "classifier_started": 1797906096.4977703,
   "fixer": {
     "agents": [],
     "agents_for_claim": 1797903260.0595891
   },
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797900123.282169,
-  "fixer_started": 1797903260.0595891,
+  "fixer_last_beat": 1797905721.5944946,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
