@@ -1,22 +1,6 @@
 [
  {
   "agents": [],
-  "attempts": 3,
-  "class": "page-count:newsletter-3col-header-footer",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797153278.0065637,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "14:41",
-  "started_ts": 1797153104.9817102,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 2.9
- },
- {
-  "agents": [],
   "attempts": 1,
   "class": "",
   "docs_improved": 0,
@@ -1103,5 +1087,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 11.4
+ },
+ {
+  "agents": [
+   "regrbisect which commit moved the score, read-only-01",
+   "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01"
+  ],
+  "attempts": 4,
+  "class": "regression:22_invoice_four_columns_txtpos",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797895550.0778778,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:26",
+  "started_ts": 1797893789.499894,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 29.3
  }
 ]

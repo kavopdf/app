@@ -1,17 +1,23 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: b56485cea attempt: open:one-page-rotated-180-degrees -> kept (1 of None)
-date:   2026-12-19T13:16Z
+commit: 4c64aff61 attempt: regression:22_invoice_four_columns_txtpos -> reverted (0 of 1)
+date:   2026-12-22T00:12Z
 
-  engine fingerprint : f592aad2b9dadb2c
+  engine fingerprint : dec6e8a7e46bcff6
   scope of the change: docx, txt   (scope.py: both)
-  docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
+  ENGINE CHANGED (docx): table measured on bd92cc904b0c3beb, the tree is dd15440d6dba2c19
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine bd92cc904b0c3beb, the tree is dd15440d6dba2c19 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : all 244 results carry the engine in the tree
-  docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
-  table-across-page-break-repeated-header  2 -> 3 failing
-Google is the renderer the user opens. LibreOffice agreeing is not a defence. - cannot check
+  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine bd92cc904b0c3beb / document.xml 20c50434, which this
+        build does not emit - the new number is the first true one, not a regression
+  google-leg : 243 of 244 results carry the engine in the tree, 1 do not
+  lo-leg     : 10 of 244 results carry the engine in the tree, 234 do not
+  docx: no document got worse, and no new one joined the debt
+  docx: 170 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+        baseline - frozen, not forgiven: the table may pay that debt down,
+        never up, and the freeze does not move when the table does
   txt : no document worse than baseline
-  debt ratchet: 169 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt ratchet: 170 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt ratchet: no document joined or deepened the debt
 
   google-safe : no construct Google ignores has spread

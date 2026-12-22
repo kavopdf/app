@@ -1,0 +1,158 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c2307e5d5..da1b30b55 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1041,6 +1041,140 @@ public final class DocxWriter {
+         return -1;
+     }
+ 
++    /**
++     * GOOGLE'S LINE BOX IS PAID OUT OF {@code w:before} INSIDE A TABLE CELL, AND THE PITCH IS INVARIANT.
++     *
++     * <p>A cell paragraph written as {@code w:before=B w:line=L w:lineRule="exact"} is laid at
++     * {@code B + L} by every reader that honours exact - Word, LibreOffice, and this engine's own
++     * model. Google Docs does not implement exact: it lays the face's own line box and charges
++     * {@code w:before} on top, so the pitch becomes {@code B + r*size}. Measured 13 Dec
++     * ({@code FINDINGS/13DEC-GOOGLE-DISCARDS-W-LINE-ON-EXACT-AND-R-IS-1.55-ON-DEVANAGARI-agent.md})
++     * and again 16 Dec ({@code FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-...-fixer.md}):
++     * <b>Times New Roman 1.1500, Liberation Serif 1.1517, Arial 1.1500, Liberation Sans 1.1500</b>
++     * - the Latin range is 1.149-1.217 and a face Google has natively sits at the bottom of it.
++     *
++     * <p>On 22_invoice_four_columns_txtpos every one of its 16 rows is written
++     * {@code before=190 line=190} against {@code trHeight=380}: pitch 19.00 pt, and Google lays
++     * 9.50 + 1.15 x 9.00 = 19.85 pt. The 0.85 pt is charged once per row and accumulates, which is
++     * exactly the ladder the store records - the four line items come back 17.13, 17.98, 18.83,
++     * 20.17 pt out in document order, and the total row below them at 42.50. med_dy 15.40 against
++     * a 3.15 pt tolerance.
++     *
++     * <p>THE CONSTRUCT THAT SATISFIES BOTH READERS EXISTS AND IT IS A SUBSTITUTION, NOT A DOSE.
++     * Set {@code L' = r*size} and {@code B' = (B + L) - L'}. Then an exact-honouring reader lays
++     * {@code B' + L' = B + L}, and Google lays {@code B' + r*size = B' + L' = B + L}. The pitch is
++     * IDENTICAL in all three; only the split between before and line moves. That is why this arm
++     * cannot move LibreOffice at all, and why it is a Google-side arm in the strict sense the brief
++     * asks for - unlike every "one em constant" arm, which changed the pitch for the readers that
++     * were already right and was refuted on 16 Dec for it
++     * ({@code THE-LINE-RAISE-RULE-IS-REFUTED-BECAUSE-ONE-EM-CONSTANT-CANNOT-EXPRESS-A-FACE}).
++     *
++     * <p>SCOPED, because the face table is only measured for the four Latin faces below. A face
++     * whose {@code r} is not in the table is left exactly as written: Google substitutes some faces
++     * and the substitute's {@code r} is not the written one's (NotoSerif -> ArialMT 1.200,
++     * CMR10 -> OldStandardTT 1.236, measured 17 Dec), so a guess there would move a page that is
++     * correct today. Only paragraphs inside {@code <w:tc>} are touched - a body paragraph's
++     * before/line split is what the shave rules and {@code pitchinline} already own, and two arms
++     * writing the same attribute is how a page gets charged twice.
++     *
++     * <p>Gated on {@code -Dp2w.cellbox=1} so it can be measured before it is a default.
++     *
++     * @return how many cell paragraphs were rewritten
++     */
++    private static int cellBoxPay(StringBuilder pg) {
++        if (indexOf(pg, "<w:tc>", 0) < 0) return 0;
++        final String SP = "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"";
++        String s = pg.toString();
++        StringBuilder out = new StringBuilder(s.length() + 256);
++        int i = 0;
++        int[] done = {0};
++        while (true) {
++            int tc = indexOf(s, "<w:tc>", i);
++            if (tc < 0) { out.append(s, i, s.length()); break; }
++            int tcEnd = indexOf(s, "</w:tc>", tc);
++            if (tcEnd < 0) { out.append(s, i, s.length()); break; }
++            out.append(s, i, tc);
++            out.append(cellBoxPayCell(s.substring(tc, tcEnd), SP, done));
++            i = tcEnd;
++        }
++        String r = out.toString();
++        if (r.equals(s)) return 0;
++        pg.setLength(0);
++        pg.append(r);
++        return done[0];
++    }
++
++    /** The measured Google line-box ratio for a face this arm may rewrite, or 0 to leave it alone. */
++    private static float googleLineEm(String face) {
++        if (face == null) return 0f;
++        switch (face) {
++            case "Times New Roman": return 1.150f;
++            case "Liberation Serif": return 1.152f;
++            case "Arial": return 1.150f;
++            case "Liberation Sans": return 1.150f;
++            default: return 0f;
++        }
++    }
++
++    /** One {@code <w:tc>} body, with every pitch-preserving substitution applied. */
++    private static String cellBoxPayCell(String cell, String SP, int[] done) {
++        StringBuilder out = new StringBuilder(cell.length() + 64);
++        int i = 0;
++        while (true) {
++            int at = indexOf(cell, SP, i);
++            if (at < 0) { out.append(cell, i, cell.length()); break; }
++            int numStart = at + SP.length();
++            int bEnd = cell.indexOf('"', numStart);
++            if (bEnd < 0) { out.append(cell, i, cell.length()); break; }
++            // ... w:before="B" w:after="0" w:line="L" w:lineRule="exact"/>
++            String tail = "\" w:after=\"0\" w:line=\"";
++            if (!startsWith(cell, tail, bEnd)) { out.append(cell, i, numStart); i = numStart; continue; }
++            int lStart = bEnd + tail.length();
++            int lEnd = cell.indexOf('"', lStart);
++            if (lEnd < 0) { out.append(cell, i, cell.length()); break; }
++            String ruleTail = "\" w:lineRule=\"exact\"/>";
++            if (!startsWith(cell, ruleTail, lEnd)) { out.append(cell, i, numStart); i = numStart; continue; }
++            int before, line;
++            try {
++                before = Integer.parseInt(cell.substring(numStart, bEnd));
++                line = Integer.parseInt(cell.substring(lStart, lEnd));
++            } catch (NumberFormatException e) {
++                out.append(cell, i, numStart); i = numStart; continue;
++            }
++            int pitch = before + line;
++            // The face and size are on the run this paragraph holds - the first one, because a
++            // cell paragraph that mixes faces has no single box and is left alone.
++            int pEnd = indexOf(cell, "</w:p>", lEnd);
++            String run = pEnd < 0 ? "" : cell.substring(lEnd, pEnd);
++            String face = attr(run, "w:ascii=\"");
++            String sz = attr(run, "w:sz w:val=\"");
++            float em = googleLineEm(face);
++            if (em <= 0f || sz == null) { out.append(cell, i, numStart); i = numStart; continue; }
++            float sizePt;
++            try { sizePt = Integer.parseInt(sz) / 2f; }
++            catch (NumberFormatException e) { out.append(cell, i, numStart); i = numStart; continue; }
++            int box = (int) Math.round(em * sizePt * TWIPS_PER_PT);
++            // Only when the box fits inside the pitch. A pitch smaller than one line box is the
++            // floored continuation fragment the auto arm already handles; this arm has nothing to
++            // say about it and must not turn a 13-twip fragment into a negative before.
++            if (box <= 0 || box >= pitch) { out.append(cell, i, numStart); i = numStart; continue; }
++            out.append(cell, i, numStart).append(pitch - box)
++               .append(cell, bEnd, lStart).append(box).append(cell, lEnd, lEnd);
++            done[0]++;
++            i = lEnd;
++        }
++        return out.toString();
++    }
++
++    /** The value of one {@code name}...{@code "} attribute in a run, or null. */
++    private static String attr(String xml, String name) {
++        int at = xml.indexOf(name);
++        if (at < 0) return null;
++        int vs = at + name.length();
++        int ve = xml.indexOf('"', vs);
++        return ve < 0 ? null : xml.substring(vs, ve);
++    }
++
+     private static int shaveToFit(StringBuilder xml, int excessTw) {
+         while (excessTw > 0) {
+             int best = -1, bestVal = 0, depth = 0, i = 0, n = xml.length();
+@@ -3481,6 +3615,12 @@ public final class DocxWriter {
+                     }
+                 }
+             }
++            if ("1".equals(System.getProperty("p2w.cellbox"))) {
++                int n = cellBoxPay(pg);
++                if (n > 0 && System.getProperty("p2w.debugFlow") != null) {
++                    System.err.println("CELLBOX paragraphs=" + n + " page=" + (ctx.pageSeq + 1));
++                }
++            }
+             sb.append(pg);
+             if (System.getProperty("p2w.debugFlow") != null) {
+                 System.err.println("FLOW page=" + (++ctx.pageSeq)
