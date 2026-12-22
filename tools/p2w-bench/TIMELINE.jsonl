@@ -36569,3 +36569,12 @@
 {"t": 1797924776.9350266, "ist": "13:02:56", "ev": "beat", "d": "corpus-slice: 20 of 176 converted"}
 {"t": 1797924956.1475415, "ist": "13:05:56", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1797925933.8424327, "ist": "13:22:13", "ev": "beat", "d": "relay: 115 of 243 measured on the patched engine"}
+{"t": 1797927105.5573921, "ist": "13:41:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797927107.3928068, "ist": "13:41:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797927107.5073373, "ist": "13:41:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797927112.6387105, "ist": "13:41:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797927117.3316574, "ist": "13:41:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797927123.905925, "ist": "13:42:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797927123.969451, "ist": "13:42:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797927128.5930548, "ist": "13:42:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797927133.2084706, "ist": "13:42:13", "ev": "beat", "d": "pending.py: reading the pending gate"}

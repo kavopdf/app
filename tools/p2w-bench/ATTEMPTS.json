@@ -5786,7 +5786,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:52_one_cm_margin_wide_body": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -5830,21 +5830,35 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "fold the one gap carrier into the paragraph before it (59 tw of exact box removed, 3.80 pt of Google height by the 1.288 law), hand-edited .docx scored on both legs. Google med_dy 8.0 -> 4.2 exactly as predicted and worst_dy 10.33 -> 9.8; n_out 26 -> 27, still 40/42, still 18_displacement and 59_shape_anchor. LibreOffice 42/42 before and after. So the fold removes the BLOCK and the page still fails on its tail run: 9.8 pt is 2.9x the 3.15 pt tolerance of a 9 pt run and the tail clause needs 2x. Same result as 73_marksheet and 362_price_list_dense - 18_displacement is two defects, not one."
+   },
+   {
+    "at": "2026-12-22 13:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box.",
+    "total": 145
    }
   ],
-  "last": "22 Dec 05:57",
+  "last": "22 Dec 13:42",
   "last_attempt": "2026-12-22T02:19Z",
-  "last_engine": "ec8a8f768+99f0692a03",
-  "last_moved": 0,
-  "last_moved_from": "google",
-  "last_total": 1,
+  "last_engine": "ec8a8f768",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 145,
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "The fold carrier arm removes the block offset (med_dy 8.0 -> 4.2, exactly the 1.288*59/20 = 3.80 pt predicted) and does not clear the page, because the worst run sits at 9.8 pt against a 2x tail clause of 6.3 pt. Not landed: the gate refuses an engine change whose 130 affected documents have no measurement of the bytes it emits.",
+  "reason": "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box.",
   "reasons": [
-   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt)."
+   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+   "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box."
   ],
   "requeues": 0,
   "state": "open",
