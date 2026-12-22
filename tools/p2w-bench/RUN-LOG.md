@@ -1,4 +1,3 @@
-| 19 Dec 07:35 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 08:21 | fixer | slot FORCED released - two agents deployed (the site map returned nothing usable, the carrier analysis produced a measured refutation); two attempts on 00_page_count; one measured arm landed and committed (f8e22bf28) |
 | 19 Dec 10:26 | fixer | slot FORCED released - no reason given |
 | 19 Dec 10:26 | fixer | slot claimed - fixer running |
@@ -198,3 +197,5 @@
 - 22 Dec 15:25 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 22 Dec 16:05 | fixer | slot claimed - fixer running |
 | 22 Dec 16:24 | fixer | attempt open:form16-part-b -> reverted (0/47 moved) |
+- 22 Dec 16:39 fixer released with 1 agent(s), fewer than the two the brief requires.
+| 22 Dec 16:40 | fixer | slot FORCED released - no reason given |
