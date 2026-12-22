@@ -1,46 +1,81 @@
-# P2W Fixer - Run Report
+## Fixer 22 Dec · slot 12:24 -> running IST · STAGE B · Google 0 refused, LibreOffice 0 refused · 21 of 244 clean on Google, 70 of 244 on LibreOffice
 
-**22 Dec 2026 · slot 11:20 → 12:06 IST · 45 min**
+**Stage A is finished. Refusals are zero on both renderers** — `gverify.py --report` prints
+`refused (page count), both gates: google 0 of 244, libreoffice 0 of 244`, and all 244 rows carry a
+page number, so none of them is merely unmeasured. That is the gate the user put first, and it is
+closed.
 
-## Stage, and the arm this run carried
+So the work is Stage B, the pending list, and `pending.py` prints **177** — not zero, so no new
+class was taken and `classpick.py` refused every one: *"PENDING FIRST: 32 item(s) you can close."*
 
-**STAGE B - pending.** Google refused **0** of 243 and LibreOffice refused **0** of 244 on the page
-count, so no [page-count] row is the work; the pending list is. The corpus was **not built on this
-pod** when the run started ("NOT BUILT HERE: 244 of 244"); it is built now - 244 PDFs fetched,
-engine `bd92cc904b0c3beb` compiled, 244 `.docx` converted, stamp written - and every number below is
-measured on it. Pending went **186 -> 177** over the run.
+**Clean, side by side, Google first:** Google Docs **21 of 244** pass every check offered;
+LibreOffice **70 of 244**. Both on the engine in the tree (`bd92cc904b0c3beb`). The 49 documents
+LibreOffice calls fine and Google does not are why Google is the number that matters.
 
-**The row taken: pending row 1, `regression:02_stamp_rotated_15deg_upleft`, attempt 5 of 5**, now
-recorded as a **lead**. The source draws 2 runs at 15.0 degrees; the `.docx` carried **0 anchors with
-an angle**, so `35_rotation` read kept **0 of 2** and the document sat at 37/42 in Google.
-`stampBox` anchors every stamp with `rotDeg = 0f` and draws the tilt as an `a:custGeom`
-parallelogram: the outline tilts, the words do not, and the anchor never says what the page drew.
+## What I did
 
-**The change** - `patches/stamp-angle-in-xfrm-rot-22DEC.patch`, opt-in `-Dp2w.stampRot=1`: the box is
-written as the frame's own rectangle with `<a:xfrm rot=lineAngle>` and each run is re-expressed in the
-frame's axes, guarded to shallow tilts and to runs that do not start left of the frame.
+**Row 1, `regression:52_one_cm_margin_wide_body`, attempt 3 of 5 — measured, falsified, reverted.**
 
-**Measured, Google (primary), same source PDFs:** `02` 35_rotation kept 0/2 -> **2/2**, 37/42 ->
-**38/42**; **10 documents gain `35_rotation`, 0 checks lost, 0 angles invented**; 67 of 244
-`word/document.xml` bodies change and 177 are byte-identical.
+The row is a 0.01 share5 regression. The commit that moved it (`4ea28cc4c`, 11 Dec) put the page
+into the `autoPage` rewrite, which re-expresses each paragraph as `w:line="240" w:lineRule="auto"`
+and removes `AUTO_LINE_EM * size` from `w:before`. The source says in its own comment that the box
+removed must equal the advance the reader puts back, so I made the box a constant 240 twips.
 
-**Measured, LibreOffice, same engine, both paths:** 9 documents gain it;
-`15_stamp_on_scanned_page` goes **41/42 -> 40/42** (`43_within_10pt_x`, `59_shape_anchor`).
-LibreOffice ignores `<a:xfrm rot>`, so the text lands in the frame's axes unrotated - one construct
-cannot place the text in both renderers. The angle guard restores `03` (38/44) and `04` (39/42).
+On that document it is a perfect repair — **share5 0.01 → 0.00, share1 31.04 → 1.37, median
+1.44 → 0.96 pt, tone_share 79.09 → 95.88**: the document's own pre-regression numbers to the digit.
 
-**Patches in hand: 1. Landed as an engine change: 0. Landed as a finding + patch: 1.** See
-`FINDINGS/22DEC-STAMP-ANGLE-IN-XFRM-ROT-22DEC-relay.md`. The default build emits the same bytes (all
-244 hashes equal `benchmarks/DOCX-HASHES.json`), but the gate refuses a moved engine fingerprint with
-no number behind it and 244 Google re-measures are ~65 minutes, so the arm ships as a patch.
-`regress.py --check` on the committed tree reads **PASS**.
+On the corpus it is a catastrophe. 243 documents measured on the patched engine against HEAD's
+table: **145 worse, 34 better, 63 same.** `48_form_coloured_border_coloured_values` 0.00 → 100.00,
+`boq-tender-bill-of-quantities` 2.01 → 72.02, `form16-part-b` 3.74 → 70.31, `310_court_judgment`
+1.01 → 65.21.
 
-**Row 2 (Prakashan) got a diagnostic, not an attempt:** Google 28/47, missing **10,160 characters**,
-and **12,042 of the document's 356,054 characters sit in its 349 `w:txbxContent` boxes** - the two
-numbers are one population. Written up with the deciding probe in
-`FINDINGS/22DEC-PRAKASHAN-THE-MISSING-TEXT-IS-THE-349-TEXTBOXES-22DEC-relay.md`.
+The cause is one misreading, and it is in the source as a comment: `w:lineRule="auto"` does not mean
+12 pt, it means the reader's own line height for the face it substitutes — `r*size`, which is exactly
+what `AUTO_LINE_EM` estimates. A 240-twip box is exact only near 10.4 pt text. At 12 pt the box
+removed is 12 pt and the reader puts back 13.8 pt, so every line on a rewritten page grows 1.8 pt
+and it accumulates. 145 documents carry body text above that size; the document I was aiming at
+sits at the size where the constant happens to be right.
 
+Reverted. Engine and corpus rebuilt for `bd92cc904b0c3beb`, `regress.py --check` **PASS**, attempt
+recorded as `reverted`. **The residual on this row is not the size of the box** — and the comment at
+`DocxWriter.java:373-382` claiming the identity is exact at 240 for every size is false for the
+branch it sits in. That comment is what made the attempt look sound; it is still there.
 
+**What landed instead: a full-corpus check that finally fits a run.**
+`tools/p2w-bench/measure-parallel.py` shards `measure_doc` across processes and writes `p2w.py`'s
+own `DIST/<doc>.json` record, so `rank()`, `gate.py`, `regress.py` and `pending.py` read it without
+knowing which process wrote it. Measured: **14 documents in 260 s sequentially against 114 in
+245 s at `-j 3`**; the 243-document corpus in **~8 minutes instead of ~77**.
+
+Validated, because a faster instrument is not a better one: three LibreOffice conversions sharing a
+profile could produce a wrong render, and a wrong render looks exactly like a regression. Twelve
+documents drawn at random from `RANKING.csv` (share5 0.00 to 64.03), cached renders deleted,
+re-rendered by this tool: **12 of 12 matched to the digit.** The four worst rows of the 145-row
+regression reproduced exactly when re-checked sequentially with fresh renders (100.00, 58.38,
+55.41, 52.12) — those numbers were the engine's, not the tool's.
+
+Every attempt costs a full-corpus measurement to land. Until today that measurement did not fit a
+run, which is why so many attempts ended as "measured one document, committed nothing".
+
+**Patches in hand: 1** — the tool, validated, committed `4035fe7b4`, pushed. **Engine patches
+landed: 0** — the one I made was reverted by its own measurement. **Rows closed: 0.** **Attempts:
+1**, on `regression:52_one_cm_margin_wide_body`, 3 of 5. **Documents worse in the tree: 0** —
+`regress.py --check` PASS, nothing joined or deepened the debt.
+
+**What remains.** 177 pending, 148 closeable by a patch, 0 blocked on a Google measurement. Row 1
+has 2 attempts left and two named candidates that are not the box: the scope of `cellUnpaidTw` at
+`DocxWriter.java:2699` — which must be measured with `370_offer_letter` and
+`344_customs_declaration` in the same pass, because `4ea28cc4c` was landed for those two and a
+re-refusal is a regression — and the `p2w.autoFirst` correction at `:400-401`, the one term in the
+branch that does not cancel. One document must not be read as a pass:
+`Prakashan_Print_Fidelity_Handbook` has no measurement at all — `soffice` returns no render for it,
+twice, on a fresh profile, on both engines; it is pending row 2 and it is a MEASURE-ERROR row. Also
+fixed: `charter.py --write`, because the charter every run reads first was stale (it said "0 clean
+of 28 scored in Google", the store says 29) and report.py was flagging the disagreement.
+
+**Run took 1h 28m** — claimed 12:24, released 13:52, immediately after this message.
+
+---
 ## Clean count
 
 | | |
@@ -51,39 +86,36 @@ numbers are one population. Written up with the deciding probe in
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 126 documents |
+| 3 or more | 127 documents |
 
 ## Progress
 
-| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **849** |
+| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
+| Check-instances still failing | **852** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 3 deployed vs no FINDINGS filename carries corpA-02, regrA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 28 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 29 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (94 h ago); gate watermark: 22 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (95 h ago); gate watermark: 22 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `02_stamp_rotated_15deg_upleft` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:00 | **lead** | 10/244 | stamp angle written in a:xfrm rot instead of a custGeom parallelogram: 35_rotation kept 0/2 -> 2/2 on this document (Google 37/42 -> 38/42); 10 documents +1 check in Google, 0 lost; LO loses 2 checks on 15_stamp_on_scanned_page (41/42 -> 40/42, same engine) so the arm ships as patches/stamp-angle-in |
-| 12:04 | **reverted** | 0/244 | ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only. |
-| 12:04 | **reverted** | 0/244 | ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted. |
+| 13:42 | **reverted** | 1/145 | autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line |
 
 ## Why nothing moved, in this run's own words
 
@@ -91,6 +123,7 @@ numbers are one population. Written up with the deciding probe in
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -105,22 +138,18 @@ numbers are one population. Written up with the deciding probe in
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `corpA-02` | how to build the converted corpus on a fresh pod fro | 12:02 | - | - |
-| `regrA-04` | every attempt already recorded on this row, what 35_ | 12:02 | - | - |
-| `regrB-01` | landed: the stamp angle written in a:xfrm rot - 10 d | 12:02 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:20 → 12:06 · 45 min |
+| Slot window | 12:24 → running · 1h 22m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 146 |
-| Longest silence | **10.2 min** — from 11:36:58, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **30 min of 45 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 57 |
+| Longest silence | **19.5 min** — from 13:22:13, after `relay: 115 of 243 measured on the patched engine` |
+| Silences over 2 min | 8 |
+| Time with no tool call | **69 min of 80 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,10 +157,10 @@ numbers are one population. Written up with the deciding probe in
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| build - compiling the engine | **17 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
+| build - compiling the engine | **8 min** | `##` |
+| fix - diagnose and change the engine | **19 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
