@@ -51,7 +51,7 @@ RATE LIMITS. Google Drive allows ~1000 requests per 100 s per user and this is t
 twenty documents per run is comfortable and leaves room for the retry the doc describes: on 403 with
 userRateLimitExceeded, wait 60 s and retry once; if it fails again record SKIPPED, never PASS.
 """
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, glob, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -405,6 +405,32 @@ def _done():
     return out
 
 
+def _was_clean():
+    """Names whose last Google verdict was CLEAN, whatever engine stamped it.
+
+    WHY THIS ORDER EXISTS. `unverified_clean()` in regress.py found 91 documents that were clean
+    and are no longer measured on this engine - 21 Google, 70 LibreOffice. Those 91 are the only
+    place a NEW refusal can hide, because the gate cannot see a refusal it never measured. So the
+    plan measures them first: 21 Google documents is two or three runs, against 215 for the whole
+    corpus. The hiding place closes in an hour instead of in a week.
+    """
+    out = set()
+    for f in glob.glob(os.path.join(ROOT, "benchmarks", "gverify", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        name = d.get("document") or os.path.basename(f)[:-5]
+        if str(name).startswith("."):
+            continue
+        if d.get("status") == "page_count_refused":
+            continue
+        if d.get("failed"):
+            continue
+        out.add(name)
+    return out
+
+
 def plan(n):
     """The next documents that have no Google result yet, oldest work first.
 
@@ -446,6 +472,14 @@ def plan(n):
             built = _names()
             done = _done()
     todo = [x for x in built if x not in done]
+    # PREVIOUSLY-CLEAN FIRST. A document that was clean and is now unmeasured is the one a new
+    # refusal can hide in; a document that was already failing has nothing to lose.
+    _clean = _was_clean()
+    _first = [x for x in todo if x in _clean]
+    if _first:
+        todo = _first + [x for x in todo if x not in _clean]
+        print("  %d of these were CLEAN before - measuring them first, because a new refusal can "
+              "only hide in a document that was passing" % len(_first))
     print("%d of %d documents have a Google result; %d to go"
           % (len(done), len(built), len(todo)))
     if corpus:

@@ -610,6 +610,59 @@ def google_refused():
 
 
 
+def unverified_clean():
+    """[(renderer, document)] that were CLEAN and are no longer measured on this engine.
+
+    THE ONE PLACE A NEW REFUSAL CAN HIDE, and the gate was blind to it.
+
+    `_newly_refused` blames a change only for a document that HAD a row in the previous table. That
+    is the right rule for blaming - an unmeasured document is not this change's fault - but it
+    leaves a hole: a document that was clean, then went stale, is not in the refusal set at all,
+    because a stale row is not re-read. Measured 22 Dec: Google carried 29 rows on the tree engine
+    and 215 stale, so 215 documents could have become refused and this gate would still have
+    printed PASS.
+
+    This does not blame the change and does not refuse the commit. It says the truth: the coverage
+    is not there, so a PASS would be a claim about documents nobody re-measured. The commit is the
+    fixer's decision; the label is the gate's honesty.
+    """
+    # THE CURRENCY TEST IS gverify'S OWN, NOT A STAMP COMPARE.
+    #
+    # The first version of this function compared the record's engine stamp to the tree's, and
+    # measured 22 Dec it named 91 documents. That was wrong in the direction that costs trust: a
+    # record whose `word/document.xml` hash is the one this build emits is CURRENT even when its
+    # engine stamp is older, because the shipped .docx is the same bytes - gverify._record_current()
+    # has said so since 19 Dec, and the report reads "233 of 244" on that basis. Comparing stamps
+    # alone would have called 91 documents unverified when the real number is far smaller, which is
+    # the same disease as every other number in this file that did not describe its own thing.
+    try:
+        import gverify as _gv
+    except Exception:
+        return []
+    out = []
+    for label, pattern in (("google", os.path.join(ROOT, "benchmarks", "gverify", "*.json")),
+                           ("libreoffice", os.path.join(ROOT, "benchmarks", "gverify-lo", "*.json"))):
+        for f in glob.glob(pattern):
+            try:
+                d = json.load(open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            name = d.get("document") or os.path.basename(f)[:-5]
+            if str(name).startswith("."):
+                continue
+            if d.get("status") == "page_count_refused":
+                continue                      # already counted by google_refused()
+            if d.get("failed"):
+                continue                      # was not clean; nothing to certify
+            try:
+                if _gv._record_current(name, d):
+                    continue                  # bytes or engine match: this verdict still holds
+            except Exception:
+                continue                      # cannot tell -> do not accuse the change
+            out.append((label, name))
+    return out
+
+
 def google_refused_at(ref):
     """{document} that Google refused on page count at `ref`, in ONE git call.
 
@@ -2211,7 +2264,24 @@ def check(allow_engine_change, only=None):
                   "matches this engine." % (len(_skipped), ", ".join(_skipped), _cov))
             print("  This PASS covers the checks that ran. The ones named above were not consulted.")
         else:
-            print("  PASS - nothing got worse in %s, and the table matches this engine." % _cov)
+            _unc = unverified_clean()
+            if _unc:
+                # A PASS IS A CLAIM ABOUT THE DOCUMENTS THAT WERE RE-MEASURED. Say how many were
+                # not, and name the count on each renderer, because a clean figure with no
+                # coverage behind it is the disease this gate exists to catch.
+                _g = sum(1 for r in _unc if r[0] == "google")
+                _l = sum(1 for r in _unc if r[0] == "libreoffice")
+                print("  CANNOT CERTIFY - nothing got worse in %s, but %d document(s) that were "
+                      "CLEAN are not measured on this engine (google %d, libreoffice %d)."
+                      % (_cov, len(_unc), _g, _l))
+                print("  A new refusal can hide in those %d. Re-measure them before reading this "
+                      "as a clean corpus:" % len(_unc))
+                for _r, _n in _unc[:6]:
+                    print("     %-12s %s" % (_r, _n))
+                if len(_unc) > 6:
+                    print("     ... and %d more" % (len(_unc) - 6))
+            else:
+                print("  PASS - nothing got worse in %s, and the table matches this engine." % _cov)
     return fail
 
 
