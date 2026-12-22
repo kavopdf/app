@@ -1,57 +1,59 @@
-# Fixer report - 2026-12-23 01:19
+# Fixer report - 2026-12-23 02:58
 
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 01:19 → running IST · 24 min**
+**23 Dec 2026 · slot 02:58 → running IST · 29 min**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **8** |
-| Clean across **all** engines | **26** of 244 - the tree-engine number above plus 18 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **63** on the engine in the tree, **70** across all engines, 0 refused |
-| Clean, but the .docx is NOT BUILT on this pod | **18** - the comparison could not be made, which is not a zero: run `corpus-convert.py --ensure` |
+| **Documents clean in Google** | **26** |
+| Clean across **all** engines | **26** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **30** documents - one class fix finishes each outright |
-| 2 checks from clean | 37 documents |
-| 3 or more | 86 documents |
+| **1 check from clean** | **45** documents - one class fix finishes each outright |
+| 2 checks from clean | 47 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **6435** of 7059 (91.2%) on 161 documents |
-| Check-instances still failing | **624** |
-| Kept attempts vs documents clean | **21** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Check-instances passing | **9787** of 10638 (92.0%) on 244 documents |
+| Check-instances still failing | **851** |
+| Kept attempts vs documents clean | **22** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - gverify engines: 3 engines over the 83 row(s) that are not this tree's document: a252139c6eb989ca=69, 52aee07e3fb0f26f=8, bd92cc904b0c3beb=6 vs those rows are a sum across builds; 161 row(s) are the tree's document (0 by the byte proof, the rest on the engine stamp because the document is not built on this pod) |
-| Restamp proof | 57 restamped row(s): 0 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows; 57 are on another engine with no build here to compare against, so the byte proof cannot run on this pod and they are counted stale on the engine rule |
-| Queued for re-measure | gverify-lo: 9 row(s) on an older engine, queued for re-measure (235 current: 0 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (107 h ago); gate watermark: 23 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Self-check | **every field agrees with its second source** |
+| Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:39 (109 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **8** of the **161** re-measured on this engine - **83** of the 244 scored are still on an older engine, and **18** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **2** run(s) for the 83 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **26** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `txt:eq-matrix-05` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:36 | **reverted** | None/None |  |
-| 01:36 | **reverted** | 0/0 | attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 |
-| 01:40 | **reverted** | 0/0 | t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended t |
+| 03:20 | **reverted** | None/None |  |
+| 03:20 | **reverted** | 0/1 | ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO  |
+| 03:20 | **reverted** | 0/1 | ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substi |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
 > attempt landed, and the reason is not that the writer is hard: it is that the row's four failures
@@ -75,8 +77,8 @@
 >
 > BOTH ATTEMPTS WERE MEASUREMENT FIXES, NOT WRITER FIXES, AND BOTH MADE TWO CHECKS WORSE.
 >
->   attempt 1, global count-based removal:  t03 421->392  t07 1171->1134  t01 98.3->97.9  t12 88->121
->   attempt 2, ordinal-based removal:       t03 421->421  t07 1171->1171  t01 98.3->97.5  t12 88->158
+> attempt 1, global count-based removal:  t03 421->392  t07 1171->1134  t01 98.3->97.9  t12 88->121
+> attempt 2, ordinal-based removal:       t03 421->421  t07 1171->1171  t01 98.3->97.5  t12 88->158
 >
 > Both improve t03 and t07 and both make t01 and t12 worse, so both were reverted with
 > `git checkout --` and the tree is at HEAD with no .txt changed. Attempt 1 fails because code 0x0022
@@ -130,7 +132,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 01:43** |
+| Measured | **2026-12-23 03:25** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -139,21 +141,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `tablA-01` | locate the PdfToWord code that turns one visual tabl | 01:28 | - | - |
-| `tablB-01` | given the 712-line table-detector excerpt, which bui | 01:31 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:19 → running · 24 min |
+| Slot window | 02:58 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **7.8 min** — from 01:21:44, after `claimed, gathering work` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 23 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 52 |
+| Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 9 = 28%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,9 +160,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `########` |
+| fix - diagnose and change the engine | **2 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `open:401_trifold_brochure -> reverted`
+- `two arms built and refuted on LO; finding written; running selfcheck`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -176,9 +181,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 157. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 167. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 157 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 167 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
