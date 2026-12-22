@@ -4941,7 +4941,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:02_stamp_rotated_15deg_upleft": {
-  "attempts": 2,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -4960,12 +4960,36 @@
    },
    {
     "at": "2026-12-22 07:27",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ]
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "-Dp2w.lineRule=auto -Dp2w.autoEm=1.18, built and measured on BOTH legs. Google med_dy +28.18 -> +20.10 and 13_text_colours clears; LibreOffice 5 of 88 runs out -> 68 of 88. The mechanism is arithmetic: before' + 1.15*size is 0.03*size short of the pitch on every line, so LO loses 0.26 pt a line and 4.1 pt by the foot of the page. Reverted on the LO leg."
+   },
+   {
+    "at": "2026-12-22 07:49",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ]
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "carrier exact box moved into w:before (before += line - 1; line = 1), built and measured on BOTH legs. Google med_dy +20.10 -> +13.51 as the law predicted (7.41 + 4.58 pt); LibreOffice unchanged at 68 of 88 out. The arm was argued LO-advance-neutral and is not: the advance is preserved, the baseline inside the exact box is not, so every run lifts ~4.1 pt. Reverted."
+   },
+   {
+    "at": "2026-12-22 07:49",
     "outcome": "reverted",
     "reason": ""
    }
   ],
   "last": "22 Dec 06:03",
-  "last_attempt": "2026-12-22T01:57Z",
+  "last_attempt": "2026-12-22T02:19Z",
   "last_engine": "ec8a8f768+99f0692a03",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -4973,7 +4997,7 @@
   "outcomes": [
    "lead"
   ],
-  "reason": "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched.",
+  "reason": "Three measured arms, all refuted on the LibreOffice leg or unable to close: the law is that Google lays an exact w:line box at 2.288x its ask while w:before is 1:1 (three single-variable probes). The fold arm that follows from it is LO-neutral by arithmetic and Google-positive (measured on 6 documents) but the gate refuses it until its 130 affected documents are re-measured. See FINDINGS/GOOGLE-EXACT-LINEBOX-IS-2.29X-ITS-ASK-22DEC-fixer.md",
   "reasons": [
    "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched."
   ],
@@ -5693,7 +5717,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:52_one_cm_margin_wide_body": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -5725,9 +5749,22 @@
     "outcome": "lead",
     "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
     "total": 1
+   },
+   {
+    "at": "2026-12-22 07:49",
+    "outcome": "reverted",
+    "reason": "fold the one gap carrier into the paragraph before it (59 tw of exact box removed, 3.80 pt of Google height by the 1.288 law), hand-edited .docx scored on both legs. Google med_dy 8.0 -> 4.2 exactly as predicted and worst_dy 10.33 -> 9.8; n_out 26 -> 27, still 40/42, still 18_displacement and 59_shape_anchor. LibreOffice 42/42 before and after. So the fold removes the BLOCK and the page still fails on its tail run: 9.8 pt is 2.9x the 3.15 pt tolerance of a 9 pt run and the tail clause needs 2x. Same result as 73_marksheet and 362_price_list_dense - 18_displacement is two defects, not one.",
+    "moved": 0,
+    "completed": 0,
+    "changed": {
+     "files": [
+      "DocxWriter.java (hand-edited .docx, no engine build)"
+     ]
+    }
    }
   ],
   "last": "22 Dec 05:57",
+  "last_attempt": "2026-12-22T02:19Z",
   "last_engine": "ec8a8f768+99f0692a03",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -5736,11 +5773,12 @@
    "lead"
   ],
   "pending_moved": 1,
-  "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+  "reason": "The fold carrier arm removes the block offset (med_dy 8.0 -> 4.2, exactly the 1.288*59/20 = 3.80 pt predicted) and does not clear the page, because the worst run sits at 9.8 pt against a 2x tail clause of 6.3 pt. Not landed: the gate refuses an engine change whose 130 affected documents have no measurement of the bytes it emits.",
   "reasons": [
    "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt)."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:59_landscape_mixed_portrait": {

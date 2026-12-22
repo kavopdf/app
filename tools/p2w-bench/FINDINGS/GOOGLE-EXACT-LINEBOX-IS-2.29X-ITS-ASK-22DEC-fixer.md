@@ -298,6 +298,11 @@ documents that fail only `18_displacement` are not one problem.** Ranked by what
 * 25 need 20 pt or more and 11 need 100 pt or more, up to 532 pt
   (`bus-timetable-station-left-times-right`). The far end is pages displaced by whole lines or blocks.
 
+A third document, pending row 2 `regression:52_one_cm_margin_wide_body`, reproduces it exactly: one
+carrier of 59 tw gives `med_dy` 8.0 -> **4.2** — the predicted 3.80 pt — `worst_dy` 10.33 -> 9.8, and
+the page still fails, because 9.8 pt is 2.9x the 3.15 pt tolerance of a 9 pt run and the tail clause
+needs 2x. LibreOffice 42/42 before and after.
+
 So the next run has a cheap head and an expensive tail, and the fold addresses the head's block
 component only. The four sub-1-pt documents are where a clean count can be bought first — none of them
 carries a foldable carrier, so they need a different lever: a rounding-level change to where a

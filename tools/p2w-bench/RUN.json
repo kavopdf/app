@@ -1,6 +1,10 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "Regression history bisect",
+  "18-only distance ranking",
+  "Rotation mechanism audit"
+ ],
+ "attempts": 4,
  "class": "",
  "docs_improved": 0,
  "ended": null,

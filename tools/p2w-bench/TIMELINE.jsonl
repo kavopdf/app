@@ -36163,3 +36163,10 @@
 {"t": 1797905677.569821, "ist": "07:44:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797905688.2631147, "ist": "07:44:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797905721.5943897, "ist": "07:45:21", "ev": "beat", "d": "finding + patch committed and pushed; releasing the slot"}
+{"t": 1797905930.3339145, "ist": "07:48:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797905940.509941, "ist": "07:49:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797905950.0993137, "ist": "07:49:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797905954.9779232, "ist": "07:49:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797905986.2909105, "ist": "07:49:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797906022.0736732, "ist": "07:50:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797906032.840461, "ist": "07:50:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
