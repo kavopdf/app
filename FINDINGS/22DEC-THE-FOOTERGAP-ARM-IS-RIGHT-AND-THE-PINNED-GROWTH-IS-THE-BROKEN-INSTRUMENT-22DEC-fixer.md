@@ -156,13 +156,28 @@ fit, so Google broke the page and put the two foot lines alone on page 2 at y 0.
 carrying one line, which is the classic refusal shape. Page 1 had `841.89 - 624.0 = 217.9 pt` left and
 the foot needed its 213 pt gap plus its own line box. **It missed by a few points, not by 189.**
 
-**So attempt 2 is a dose, not a scope:** give up only what the page actually lacks. The measured
-quantities are already in the engine at that point - `ctx.footBottomPt` / `ctx.lastLinePt` give the
-flow's real bottom, `pageBudgetTw` the sheet - so the gap the foot may keep is
-`pageBudgetTw - flowBottomTw - footLineTw`, and the shave is `gap - that`, not `cellGrowTw`. On this
-page that is about 15-20 pt out of 4247, which lands the foot near 795-805 (inside the 0.90 band, so
-44_header_footer clears) and leaves the page at 5 in Google.
+**AND A DOSE OF THE SHAVE CANNOT FIX THIS ROW. Work the arithmetic before spending attempt 2 on it.**
 
-**Do not reuse `cellGrowTw` at any dose, and do not trust `cellGrowPinnedTw` until it is measured
-against a Google render.** Both were measured wrong on this page today: 188.75 and 0 against a true
-35.2.
+The foot is drawn at y 811.41 and Google's body ends at 624.0. The gap between them is
+`811.41 - 624.0 = 187.4 pt`, and the foot's own line box takes it past 820. The sheet is 841.89. So the
+foot is placeable in Google only if the body ends near `841.89 - 213 = 629` - and it ends at 624, which
+is 5 pt short. **That is the whole margin, and it is why a shave of 3775 tw refused the page while a
+shave of zero refused it too: there is no shave in between that both keeps the foot at 811.41 and keeps
+five pages.**
+
+Give up more and the foot leaves the band (44 fails anyway); give up less and the page breaks (the
+document is refused, which is worse than any check). Measured: the band's floor is 0.90 x 841.89 =
+757.7, so the foot can be anywhere from 757.7 to 811.41 - and `18_displacement`'s tolerance on a 6.4 pt
+run is 4.48 pt, so a foot parked at 758 is 53 pt out and fails 18 regardless. **There is no position
+that clears both 44 and 18 on this page.**
+
+**The row's real subject is the 35.2 pt.** Google lays this table 35.2 pt taller than the source and
+taller than LibreOffice, and every other number in this file is downstream of that. Attempt 2 should
+attack the table's line box in Google - the 25 cell paragraphs written `w:trHeight w:val="360"
+w:hRule="atLeast"` against 18.4 pt of source row pitch, with `googleLineExcessTw` charging 151 tw per
+cell paragraph where the measured growth is 1.4 pt per row. `cellGrowTw` (188.75 pt) and
+`cellGrowPinnedTw` (0) are both wrong about it by an order of magnitude in opposite directions, so
+neither can be the dose.
+
+**Do not spend attempt 2 on the shave dose.** It was worked through above and there is no value of it
+that clears this document. Spend it on the 35.2 pt.
