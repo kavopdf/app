@@ -130,10 +130,19 @@ What survives, and it is the load-bearing part:
   **That comparison is now possible on this pod and it is the next run's first move**:
   `/scratch/work/p2w/corpus` holds all 244 source PDFs, so a per-line `declared pitch` against
   `source baseline delta`, fitted with `y` as the 20 Dec finding could not do for 45 of the 47, is a
-  local computation with no Drive call. The script written this run, `/scratch/work/ana/decomp.py`,
-  is **not yet trustworthy** and must not be quoted: its same-column-band filter matched only 2–7
-  line pairs on the table-heavy documents, which is too few to fit. Match runs by TEXT (source line
-  → the docx paragraph that carries it) instead.
+  local computation with no Drive call. **Two attempts at it were made this run and both are
+  recorded as dead ends so the next run does not repeat them.** (a) `/scratch/work/ana/decomp.py`
+  matched source lines to docx paragraphs by x-band and found only 2–7 pairs per table-heavy
+  document — too few to fit. (b) `/scratch/work/ana/pitch2.py` matched them by normalised TEXT
+  instead, and got 8–32 pairs on 25 of the 47; it reports the declared pitch BELOW the source's on
+  every one of them (median −5.40 pt/line, −0.72 em; `purchase-order` source 18.40 pt against
+  declared 10.20, `eway-bill` 18.40 against 10.60). **Those numbers are NOT a mechanism and must not
+  be quoted:** a smaller declared pitch would put the render ABOVE its source, i.e. a negative
+  `med_dy`, and every one of those documents reads LOW in the store. The reason is structural —
+  `eway-bill` carries 129 `w:spacing` rows against 42 source baselines, because a table CELL is its
+  own paragraph, so most of what the script reads as "line pitch" is a cell's internal spacing. The
+  next attempt must restrict to TOP-LEVEL paragraphs and to source lines outside any table, and
+  check the sign against `med_dy` before believing any of it.
 
 ## 4. THE PENDING LIST IS NOT PHANTOM — 150 of its 154 rises moved real geometry
 
