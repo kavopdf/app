@@ -1,10 +1,9 @@
 {
- "at": "2026-12-22T21:55:42Z",
+ "at": "2026-12-22T22:02:34Z",
  "broken": {
-  ".merge_report.py": "AssertionError: (-1, -1)",
   "19DEC-segfit.py": "IndexError: list index out of range",
   "_assemble_report.py": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mine.md'",
-  "audit_sim.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/sim-cs5165tx/DEFECT-CLASSES.md'",
+  "audit_sim.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/sim-_b8vnqli/DEFECT-CLASSES.md'",
   "checkbody.py": "FileNotFoundError: [Errno 2] No such file or directory: '--help'",
   "classify.py": "TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'",
   "compare_strokes.py": "IndexError: list index out of range",
@@ -23,8 +22,8 @@
   "tail-check-probes.py": "KeyError: '42_alignment_mix'",
   "test_rank.py": "ValueError: invalid literal for int() with base 10: ''",
   "test_run_window.py": "AttributeError: 'NoneType' object has no attribute 'loader'",
-  "verify_toolbox.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/tbx-xyp_kcv3/tools/p2w-bench/ROUND.json'"
+  "verify_toolbox.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/tbx-zkfjfvkw/tools/p2w-bench/ROUND.json'"
  },
- "ok": 185,
+ "ok": 187,
  "total": 216
 }
