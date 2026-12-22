@@ -36375,3 +36375,4 @@
 {"t": 1797919618.8356223, "ist": "11:36:58", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1797920231.4001565, "ist": "11:47:11", "ev": "beat", "d": "landing stampRot: 12 docs +35_rotation in Google, 0 lost; rebuilding corpus + LO leg"}
 {"t": 1797920431.8274982, "ist": "11:50:31", "ev": "beat", "d": "rebuilding corpus on the default (opt-in) engine, then the gate"}
+{"t": 1797920495.819159, "ist": "11:51:35", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
