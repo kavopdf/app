@@ -3,7 +3,7 @@
   "read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01",
   "readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01"
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "regression:22_invoice_four_columns_txtpos",
  "docs_improved": 0,
  "ended": null,
