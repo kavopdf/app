@@ -99,3 +99,39 @@ every place `pg.setLength(0)` or a page buffer is re-emitted, and for every seco
 on a page after `ctx.autoPage` has been set (the candidate is the `flowFromBox` emitter at line 7303,
 which the autoPage rewrite may reach with a recomputed `beforeTw`). Whichever it is, it is the only
 code that can turn 6580 into 4020, and it is invisible to `-Dp2w.traceLines`.
+
+## The page's own accounting, and the sign of the correction
+
+`-Dp2w.debugFlow=1` on the same build prints what the page thinks of itself:
+
+    AUTOPAGE exact=16329 google=18501 extra=2172 budget=16836 auto=14491     page 1
+    AUTOPAGE exact=16330 google=18431 extra=2101 budget=16836 auto=14883     page 2
+
+    exact  16329 tw = 816.5 pt   — FITS the budget (16836 tw = 841.8 pt)
+    Google 18501 tw = 925.1 pt   — 83.2 pt over the sheet
+    auto   14491 tw = 724.6 pt   — 91.9 pt UNDER the exact model
+
+Three numbers that should not be able to sit together:
+
+1. **The exact model says the page fits** — 816.5 of 841.8 pt. That is also what the render shows:
+   every body line lands within a few points and the foot is the only thing out of place.
+2. **Google measures the same page 83.2 pt taller.** That is a real overrun and it is the defect the
+   `autoPage` rewrite exists to answer.
+3. **The rewrite answers it by making the page 91.9 pt shorter than exact** — the wrong direction and
+   the wrong size for an 83 pt overrun. `spacing()`'s auto branch writes `w:line="240"` while removing
+   only `AUTO_LINE_EM × size` from `w:before` (147 tw at 6.4 pt), so each rewritten paragraph's advance
+   grows by 240 − 147 = 93 tw in the reader; over the page's lines that is the same order as the
+   1,838 tw the model lost. The engine's own comment says this: *"the box removed from w:before has to
+   be 240 twips, not a guess at the face's line height"* — and that repair is gated behind
+   `-Dp2w.autoBox=advance` **and `autoScopeOk()`, which is `docSourcePages == 1`** (DocxWriter:341).
+   This document has two pages, so the repair cannot reach it.
+
+**That is the finding: the auto construct's identity repair is limited to single-page documents, and
+this two-page document is exactly where the identity fails.** The foot's 134.8 pt is the accumulated
+difference being paid out of the one gap big enough to pay it — the running foot.
+
+The probe for the next run, in order: (1) run this document with `-Dp2w.autoBox=advance` and lift the
+`autoScopeOk()` gate for the measurement only, then read `AUTOPAGE auto=` — if it comes out at
+~16329 instead of 14491, the identity is the whole of it; (2) if it does, render it and measure the
+foot's y in both renderers before landing anything, because the gate is there for a measured reason
+(the comment cites Prakashan going 10 → 11 sheets in LibreOffice) and this document is 2 pages, not 1.
