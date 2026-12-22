@@ -1,40 +1,6 @@
 {
  "agents": [
   {
-   "id": "Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01",
-   "class": "Explore",
-   "angle": "5PG5FY0T7Y9BE8AFDQ08K21FD8",
-   "question": "every reader that takes a document name from a JSON field",
-   "expected": "22:58",
-   "deployed": "21:06",
-   "status": "landed",
-   "finding": "FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md",
-   "deployed_at": "2026-12-21T21:06",
-   "landed_at": "2026-12-21T21:06"
-  },
-  {
-   "id": "pendExplore-01",
-   "class": "pending-list leverage analysis",
-   "angle": "Explore",
-   "question": "ranked the 177 pending rows by failing check and named the rows that fail only 18_displacement; found the pending total is 187 on an unbuilt pod and 177 once the corpus is built",
-   "expected": "22:30",
-   "deployed": "23:02",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T23:02"
-  },
-  {
-   "id": "18_dA-01",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate engine sites named with file:line (DocxWriter 10534 cell spacing, 2712 autoPage, 7060 flow line). Returned: 18-displacement-rootcause.md",
-   "expected": "01:09",
-   "deployed": "01:22",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T01:22"
-  },
-  {
    "id": "measB-01",
    "class": "measurement",
    "angle": "B",
@@ -271,6 +237,28 @@
    "finding": "FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md",
    "deployed_at": "2026-12-23T01:05",
    "landed_at": "2026-12-23T01:05"
+  },
+  {
+   "id": "tablA-01",
+   "class": "txt:Prakashan_Print_Fidelity_Handbook",
+   "angle": "A",
+   "question": "locate the PdfToWord code that turns one visual table into two - the page-10 record block arrives as tables[9] 8x2 (correct) and tables[10] 6 rows of the same right-hand column as label-over-value cells",
+   "expected": "01:28",
+   "deployed": "01:28",
+   "status": "landed",
+   "finding": "no result: it ran with an empty sandbox, no repo files passed, and reported that instead of inventing line numbers",
+   "deployed_at": "2026-12-22T19:58"
+  },
+  {
+   "id": "tablB-01",
+   "class": "txt:Prakashan_Print_Fidelity_Handbook",
+   "angle": "B",
+   "question": "given the 712-line table-detector excerpt, which builder emits table B - the right-hand column of the page-10 record block re-emitted as label-over-value cells",
+   "expected": "01:31",
+   "deployed": "01:31",
+   "status": "landed",
+   "finding": "proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables",
+   "deployed_at": "2026-12-22T20:01"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -384,21 +372,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 167 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "21:06",
-   "text": "agent deployed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 - every reader that takes a document name from a JSON field"
-  },
-  {
-   "at": "21:06",
-   "text": "agent landed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 -> FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md"
-  },
-  {
-   "at": "21:06",
-   "text": "agent landed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 -> FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md"
-  },
   {
    "at": "21:16",
    "text": "attempt 1 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"
@@ -626,11 +602,23 @@
   {
    "at": "01:08",
    "text": "txt row localised: TxtWriter.appendPara's row join splits Indic words the docx keeps whole (FINDINGS/TXT-INDIC-WORD-SPLIT-IN-TXTWRITER-22DEC-fixer.md); second defect found - \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8 arrives in the docx as \u0b9a\u0bc6\u0bcd\u0ba9\u0ba9\u0bc8, marks reordered, shared model not TxtWriter"
+  },
+  {
+   "at": "01:34",
+   "text": "agent deployed: table-split-root-cause /  - "
+  },
+  {
+   "at": "01:34",
+   "text": "agent deployed: duplicate-table-path / Explore - which builder emits table B from the right-hand column of the page-10 record blo"
+  },
+  {
+   "at": "01:34",
+   "text": "agent deployed: table-split-root-cause / Explore - locate the PdfToWord code that turns one visual table into two"
   }
  ],
  "plan": "",
  "run": {
-  "started": "23:58",
+  "started": "01:19",
   "ended": null,
   "ended_how": null
  }

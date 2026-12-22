@@ -1,22 +1,17 @@
 {
- "agents": [
-  "openA-03",
-  "openB-01"
- ],
- "attempts": 4,
- "class": "txt:script-tamil-01",
- "counted": [
-  [
-   "open:bank-statement-5-pages",
-   1
-  ]
- ],
- "docs_improved": 1,
- "ended": null,
+ "started_ts": 1797968993.912426,
+ "started": "01:19",
  "ended_ts": null,
- "kept": 1,
- "needs_human": 0,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [
+  "tabl-01",
+  "duplExplore-01",
+  "tablExplore-01"
+ ],
  "obstacles_cleared": 0,
- "started": "23:58",
- "started_ts": 1797964125.045996
+ "needs_human": 0
 }
