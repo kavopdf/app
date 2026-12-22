@@ -725,14 +725,40 @@ def _apply_named_codes(declared_page, raw_spans, named_spans):
     code it already is - every Latin face - is left exactly as it was.
     """
     gl = _glyph_names()
+    # A CONTROL CHARACTER THE FACE NAMES IS A GLYPH, NOT LAYOUT.
+    #
     # Ordinals are counted over NON-WHITESPACE characters on both sides: the span list
     # carries the page's own space spans and the declaration carries the layout's spaces,
     # and only the non-space characters are the same stream in the same order.
+    #
+    # BUT `chr(12)` IS WHITESPACE, and here it is a drawn glyph. Measured 22 Dec on
+    # eq-matrix-05: the 44 determinant bars are drawn in SNOMHW+CMEX10, whose own encoding
+    # names code 12 `vextendsingle` (U+2223) while its /ToUnicode omits the code, so pymupdf
+    # prints the CODE as a character - a form feed - and `if ch.isspace(): continue` skipped
+    # every one of them. Instrumented, the arm reported `k=419 total=419 replaced=8`: the
+    # ordinals aligned and the substitution ran, and it never saw a single bar.
+    #
+    # So a character that is whitespace to Python but IS a code this page's faces name is
+    # counted and substituted like any other character. The set is built from the faces
+    # themselves, so an ordinary space - which no face names - stays layout.
+    _glyph_ctl = set()
+    for _n in named_spans:
+        for _code in (_n[1] or {}):
+            try:
+                _cc = chr(_code)
+            except (ValueError, OverflowError):
+                continue
+            if _cc.isspace():
+                _glyph_ctl.add(_code)
+
+    def _is_layout(ch):
+        return ch.isspace() and ord(ch) not in _glyph_ctl
+
     offsets = []
     total = 0
     for _rb, _rt in raw_spans:
         offsets.append(total)
-        total += sum(1 for c in _rt if not c.isspace())
+        total += sum(1 for c in _rt if not _is_layout(c))
     want = {}
     for _i, names in named_spans:
         if _i >= len(raw_spans):
@@ -741,7 +767,7 @@ def _apply_named_codes(declared_page, raw_spans, named_spans):
         _off = offsets[_i]
         _j = 0
         for ch in _txt:
-            if ch.isspace():
+            if _is_layout(ch):
                 continue
             u = gl.get(names.get(ord(ch), ""))
             if u and u != ord(ch):
@@ -753,7 +779,7 @@ def _apply_named_codes(declared_page, raw_spans, named_spans):
     k = 0
     replaced = 0
     for ch in declared_page:
-        if ch.isspace():
+        if _is_layout(ch):
             out.append(ch)
             continue
         new = want.get(k)
@@ -1099,7 +1125,23 @@ def glyph_truth(path):
                 for span in trace:
                     _ch0 = span.get("chars", ())
                     _nm0 = named_by.get((span.get("font") or "").lstrip("/")) or {}
-                    if not _nm0 or not any(c[0] in (0, 0xFFFD) for c in _ch0):
+                    # THE FALLBACK IS NOT ALWAYS 0 OR U+FFFD. A code the CMap omits is
+                    # printed as ITS OWN NUMBER, and for a glyph in the control range that
+                    # number is a control character: eq-matrix-05 draws its determinant bars
+                    # in SNOMHW+CMEX10, which names code 12 `vextendsingle` while /ToUnicode
+                    # omits it, so the declaration holds chr(12). Measured 22 Dec: with this
+                    # arm unable to see those spans, t07 failed 14 against 58 and t12 carried
+                    # 46 surplus characters; with it, t07 passes and t12 falls to 2.
+                    #
+                    # Scoped to CONTROL characters on purpose. A printable character that
+                    # happens to equal a code the face names is ordinary text, and widening
+                    # the gate to every such code was measured WORSE (t07 source 419 -> 14 on
+                    # this document): the substitution then fires on Latin faces whose code
+                    # names something else. A control character cannot be ordinary text.
+                    if not _nm0 or not any(
+                            c[0] in (0, 0xFFFD)
+                            or (c[0] and c[0] < 32 and c[0] in _nm0)
+                            for c in _ch0):
                         continue
                     for _i0, (_rb, _rt) in enumerate(raw_spans):
                         if len(_rt) == len(_ch0) and all(

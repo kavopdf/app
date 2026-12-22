@@ -1,11 +1,3 @@
-| 22 Dec 14:23 | fixer | slot FORCED released - 187 pending is the remaining pipeline, not an idle slot; three measured attempts landed (row 1 now 5 of 5, row 2 unrenderable on this pod). Reason row in BLOCKERS.md 2026-12-22 14:35. |
-| 22 Dec 14:59 | fixer | slot claimed - fixer running |
-| 22 Dec 15:08 | fixer | attempt open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved) |
-- 22 Dec 15:16 fixer released with 0 agent(s), fewer than the two the brief requires.
-| 22 Dec 15:19 | fixer | attempt open:form16-part-b -> reverted (0/1 moved) |
-- 22 Dec 15:25 fixer released with 0 agent(s), fewer than the two the brief requires.
-| 22 Dec 16:05 | fixer | slot claimed - fixer running |
-| 22 Dec 16:24 | fixer | attempt open:form16-part-b -> reverted (0/47 moved) |
 - 22 Dec 16:39 fixer released with 1 agent(s), fewer than the two the brief requires.
 | 22 Dec 16:40 | fixer | slot FORCED released - no reason given |
 | 22 Dec 17:20 | fixer | slot claimed - fixer running |
