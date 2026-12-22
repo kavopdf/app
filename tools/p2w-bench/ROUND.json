@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797956919.3709674
   },
-  "fixer_doing": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)",
-  "fixer_doing_since": 1797961017.6330304,
+  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)",
+  "fixer_doing_since": 1797961041.5029533,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797961017.633031,
+  "fixer_last_beat": 1797961041.5029538,
   "fixer_started": 1797956919.3709674,
   "history": [
     {
