@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 14:58 → running IST · 25 min**
+**22 Dec 2026 · slot 14:58 → running IST · 29 min**
 
 
 ## Clean count
@@ -170,6 +170,44 @@
 >
 > # Why nothing moved, in this run's own words
 >
+> Nothing moved because both rows I took were at their third and last attempt, and the arms I brought
+> were refuted by measurement rather than by reading — which is the right outcome for a run that cannot
+> land a change, but it means the clean counts did not move.
+>
+> **Row 1, `Prakashan_Print_Fidelity_Handbook`.** The 19 Dec finding named the construct: 349 floating
+> text boxes carrying 12,023 characters, and Google's import drops their text. The arm I tested was the
+> z-order reading of it — behind the text versus in front of it — because that is the one part of the
+> finding nobody had measured, and because it is one character. Google's export came back identical to
+> the character: 10 pages, 11,693 characters, both legs. So the loss is the construct, not its stacking
+> order, and `allowOverlap`, `layoutInCell` and `relativeFrom` fall with it.
+>
+> That measurement made the attribution the valuable part, so I took it: `-Dp2w.debugAnchorSite=1` says
+> 361 of the document's 402 anchored boxes come from one call site, the `ctx.positioned` cascade in
+> `para()`, not from any gap rule. Seven zero-gap anchors switch the page to positioned and 361 follow.
+> That is why every earlier attempt framed as "the gap is too wide" was aimed at the wrong 7 boxes.
+>
+> Then I measured the obvious next arm — turn the cascade off — and it failed in the opposite direction:
+> Google goes from 10 pages to 19 and the characters come back (11,693 → 15,972). Nine extra pages is a
+> page-count refusal, which STAGE A says must stay at zero. So the cascade is not the accident that
+> loses the text; it is what keeps Google at the source's page count. Both ways out of that row are now
+> measured dead, and that is worth more to the next run than a patch would have been.
+>
+> **Row 2, `374_org_chart`.** This one looked tractable and was not. Our render visibly collides — the
+> name line sits 5.64 pt under the title where the source has 11.38 pt — because a 6.5 pt run is written
+> in a 9-twip exact line box inside a 100-twip row, so nothing grows the row and the glyphs overflow
+> upward. The repair floors the box at the run's natural height and grows the row to match. It works:
+> the collision is gone and the LibreOffice render is clean. And Google's 18_displacement gets worse —
+> 16 runs out of tolerance become 20, med_dy 8.6 → 12.3 — because the real 68 pt error on that page is
+> the table growing in Google, and growing the rows adds to it.
+>
+> So the run's honest summary is: two mechanisms named precisely, four arms refuted with numbers in
+> both renderers, no document made worse, and nothing landed. The lesson the next run should take is in
+> `HANDOFF.md` — on a table, declare the row height Google honours instead of growing the rows to fit
+> the text, and probe the foot's 68 pt against the top row's 2.6 pt before touching any line box.
+>
+>
+> # Why nothing moved, in this run's own words
+>
 > The table of attempts is not a diagnosis, so here is the diagnosis.
 >
 > **Nothing moved because the row-1 hypothesis was wrong, and it took the whole corpus to prove it.**
@@ -227,6 +265,8 @@
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -249,12 +289,12 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 14:58 → running · 25 min |
+| Slot window | 14:58 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 53 |
 | Longest silence | **7.2 min** — from 15:00:57, after `STAGE B row 1 Prakashan: building engine to measure Google before/afte` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **15 min of 24 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **17 min of 28 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -262,8 +302,8 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
@@ -279,7 +319,7 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 **Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 183. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (181). THE SHARPEST LEAD IN THE REPO IS FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md - read it first. On form16-part-b the running foot lands 134.8 pt high; trace says before=6580, bytes say 3882, and a probe at flowRow's spacing() call shows squeeze=1.000 and wouldWrite=6442 on both passes, so neither traced pass writes that number. Ruled out with numbers: fitPage's clamp (p2w.debugFit never fired), the auto rewrite as the mover (keepauto=0 identical), and the AUTO_LINE_EM-vs-240 identity (autoBox=advance + gate lifted makes it worse: 643.0 vs 676.6). -Dp2w.debugFlow: exact=16329 fits budget 16836, Google=18501 is 83.2 pt over, auto=14491 is 91.9 pt UNDER. Next move: print the foot's before inside the autoPage rewrite's own emitter (candidate: spacing() at line 7303). 44_header_footer is 30 documents. Two other rows were exhausted this run with measured refutations: Prakashan (behindDoc inert in Google; 361/402 anchors are the ctx.positioned cascade; pagepos=0 buys 4,279 chars and costs 9 pages) and 374_org_chart (row-growth fixes a visible collision and makes 18_displacement worse, 16 -> 20 runs out).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (181). THE LEAD THAT CLOSED THIS RUN: FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md. The running foot on form16-part-b lands 134.8 pt high and the cause is now measured to the twip: -Dp2w.debugFlow prints FOOTERGAP grow=2560 gave=2560 (page 1) and grow=2400 gave=2400 (page 2); shaveLastGap subtracts that growth from the foot's w:before (6580-2560=4020, 4020+9-147=3882 = the bytes exactly; page 2: 6348-2400=3948, +9-147=3810 = the bytes exactly). The table's growth charge is paid out of the foot's gap, and the renderer does not grow the table, so the foot loses 128 pt it did not owe - 44_header_footer fails in BOTH renderers on this document. FIRST THING TO FIX: the -Dp2w.shaveExcess=1 arm I wrote did not reach the value the shave reads (its own print still said grow=2560), so the arm is UNTESTED not refuted - find why the property does not land before re-testing. The question the arm answers: is the 2560 tw charge real in Google, when AUTOPAGE google=18501 is only 2172 tw above exact? If the charge is over-stated by 388 tw, bound the shave by the measured excess and measure the foot's y and page count in both renderers. 44_header_footer is 30 documents and this is very likely its mechanism. Two other rows were exhausted this run with measured refutations: Prakashan (behindDoc inert in Google, 11,693 chars both legs; 361/402 anchors are the ctx.positioned cascade; pagepos=0 buys 4,279 chars and costs 9 pages) and 374_org_chart (row-growth removes a visible collision and makes 18_displacement worse, 16 -> 20 runs out).
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
