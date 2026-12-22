@@ -61,6 +61,62 @@ GOOGLE_STORE = os.path.join(ROOT, "benchmarks", "gverify")
 LO_STORE = os.path.join(ROOT, "benchmarks", "gverify-lo")
 
 
+# THE FLOOR BELOW WHICH AN ATTEMPT CANNOT HAVE HAPPENED.
+#
+# An attempt is five things: a change in the tree, a build with the corpus converted, a measurement
+# before and after, a comparison against HEAD, and one line saying why it failed. A build alone is
+# 7-8 s and the 244-document conversion is about 90 s, so the floor is ~100 s and no arrangement of
+# the work gets under it.
+#
+# Measured 22 Dec over 323 recorded attempts: 57 of them (18 percent) sit less than 60 s after the
+# previous one, and the fastest gaps are 4.1, 6.8, 7.5, 8.4 and 9.6 seconds. Those are one look at a
+# document written down several times, and every one of them was spending an attempt against a
+# per-row limit of three to five. A row reached its limit on records that were not work.
+#
+# So an attempt under this floor is still RECORDED - the evidence matters - but it does not consume
+# the row's limit, and it says so in its own line.
+MIN_REAL_SECS = 100
+
+# The timestamp of the most recent attempt anywhere in the ledger, as epoch seconds. The build and
+# the conversion are global steps: a run cannot have built and converted twice inside the floor,
+# whichever rows it was working.
+#
+# THE LEDGER WRITES IST AND time.time() IS UTC. Parsed without the offset, every stored time reads
+# 5.5 hours in the future and the gap comes out NEGATIVE - which would have marked every attempt
+# suspect and frozen the per-row limits entirely. Measured 22 Dec on the first version of this
+# function: "gap now: -277 min". Two formats are in the ledger (`2026-12-20 13:46` from the current
+# writer, `20 Dec 13:46` from older rows), so both are parsed and both lose the IST offset.
+IST_OFFSET = 5.5 * 3600
+
+
+def _parse_ist(v):
+    """Epoch seconds for a ledger timestamp, or None. The ledger's times are IST, not UTC."""
+    import datetime as _dt
+    if not isinstance(v, str) or not v.strip():
+        return None
+    v = v.strip()
+    for fmt in ("%Y-%m-%d %H:%M", "%d %b %H:%M", "%Y-%m-%d %H:%M:%S"):
+        try:
+            t = _dt.datetime.strptime(v, fmt)
+        except ValueError:
+            continue
+        if t.year == 1900:                      # the year-less format
+            t = t.replace(year=_dt.datetime.now().year)
+        return t.replace(tzinfo=_dt.timezone.utc).timestamp() - IST_OFFSET
+    return None
+
+
+def _last_attempt_at(d):
+    best = 0.0
+    for _row in d.values():
+        if not isinstance(_row, dict):
+            continue
+        t = _parse_ist(_row.get("last"))
+        if t:
+            best = max(best, t)
+    return best
+
+
 def _refusal_names(store):
     """The documents in one store whose render drew the wrong number of pages."""
     out = set()
@@ -822,7 +878,19 @@ def add(args):
     row = d.setdefault(name, {"attempts": 0, "first_seen": None, "last": None,
                               "outcomes": [], "reason": "", "requeues": 0,
                               "status": "OPEN"})
-    row["attempts"] = row.get("attempts", 0) + 1
+    # THE BUILD FLOOR. See MIN_REAL_SECS above: an attempt recorded inside 100 s of the previous
+    # one did not build and convert, so it is evidence but it is not a spent attempt.
+    _prev = _last_attempt_at(d)
+    _now = time.time()
+    _gap = (_now - _prev) if _prev else None
+    _suspect = _gap is not None and _gap < MIN_REAL_SECS
+    if _suspect:
+        row["suspect"] = row.get("suspect", 0) + 1
+        print("  note: %.0f s since the previous attempt, under the %d s build+convert floor -"
+              % (_gap, MIN_REAL_SECS))
+        print("        recorded as evidence, NOT counted against the %s limit." % name)
+    else:
+        row["attempts"] = row.get("attempts", 0) + 1
 
     # AND THE PER-KIND SKIP LIMIT, HERE, WHERE THE COUNT IS MADE.
     # The row is keyed by the class name in this file, so the id passed to limit_for is that name.

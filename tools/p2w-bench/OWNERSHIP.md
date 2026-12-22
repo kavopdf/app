@@ -347,3 +347,37 @@ entry and would eat the slot. Ask a question, get one line, go and do the work.
 The index is built from the files every time, so it cannot claim something the repo does not say.
 Measured 21 Dec: 212 tools and 75 briefs indexed, 0 unreadable, and a nonsense query answers with
 "nothing matches" rather than the whole library - which is what it did before the scoring was fixed.
+
+## 4j. SUBAGENTS: AT MOST TWO PER RUN, AND ONLY FOR WHAT YOU CANNOT DO YOURSELF
+
+The user, 21 Dec: one fixer run may deploy at most two sub-agents. Measured 22 Dec, the prompt named
+sub-agents as something the run has and never said how many, so the number was whatever a run felt
+like that hour. Two is the cap. Zero is allowed and is often right.
+
+**Use them for a question that needs its own reading** - a check that may be measuring the wrong
+thing, a class whose cause is not visible from the corpus, a tool that may be lying. Not to do your
+attempts for you: an attempt is yours, the build, the conversion and the before-and-after numbers.
+
+Say in the report how many you deployed and what each one found, or say none. A run that deployed two
+and cannot name what they changed has spent them.
+
+## 4k. SIXTY MINUTES IS A REPORT CHECKPOINT, NOT A STOP
+
+Measured 22 Dec over 221 runs: median 15.4 minutes, mean 23.5, longest 126.7. Twelve percent of runs
+went past sixty and eight went past ninety.
+
+So "at 60 minutes write the full report, commit it, push it" is an instruction about the report, not a
+deadline for the run. **Write the report, then keep working.** The slot ends when the platform takes
+it back, and a run that hands it back because a number said sixty has given away the only thing it was
+given.
+
+## 4l. AN ATTEMPT UNDER THE BUILD FLOOR IS EVIDENCE, NOT A SPENT ATTEMPT
+
+`attempt.py` now refuses to count an attempt recorded inside `MIN_REAL_SECS` (100 s) of the previous
+one, because a build is 7-8 s and the 244-document conversion is about 90 s, so nothing real fits
+under it. Measured 22 Dec over 323 recorded attempts: 57 of them (18 percent) sit under 60 s apart,
+the fastest at 4.1 seconds. Every one was spending a per-row limit of three to five.
+
+The record is still written and still says what happened. It just does not close a row that has not
+been worked. If you see the note, the run did not build and convert before it recorded - fix that, do
+not argue with the counter.
