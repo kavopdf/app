@@ -2474,3 +2474,4 @@
 {"t": 1797959150.8765361, "ist": "22:35:50", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
 {"t": 1797959162.0570662, "ist": "22:36:02", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
 {"t": 1797959173.153587, "ist": "22:36:13", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1797959194.49162, "ist": "22:36:34", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
