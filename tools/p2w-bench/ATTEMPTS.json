@@ -2528,6 +2528,42 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "open:401_trifold_brochure": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-23 03:20",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-23 03:20",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+    "total": 1
+   }
+  ],
+  "last": "23 Dec 03:20",
+  "last_attempt": "2026-12-22T21:50Z",
+  "last_engine": "d891234b6",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+  "reasons": [
+   "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms."
+  ],
+  "state": "open"
+ },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
   "history": [
