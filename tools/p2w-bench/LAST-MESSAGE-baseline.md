@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**22 Dec 2026 · 10:13 IST**
+**22 Dec 2026 · 15:07 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
 
-This run did not measure. The phase is `fix`, so the corpus slot belongs to the fixer, and the brief's stand-down check came back `current` - the .txt table was committed after the engine, `verify_txt.py` and `restamp_txt.py` last moved, so there was no .txt half to refresh either. Nothing was converted, nothing was scored, nothing was claimed and no slot was taken. The tables below are the committed state as it stands.
+This run stood down. The phase on the clock was `fix`, not `measure`, so the slot is not mine; before standing down I checked whether the .txt half of the table was still current against the engine and the verifier in the tree, and it was - so there was nothing to convert, nothing to re-score and nothing to commit beyond this report. No documents were measured by this pass and no LibreOffice regression rows were cleared by it; the regression list below is the frozen debt the fixer owns, unchanged by me.
 
 ## Corpus
 
@@ -40,8 +40,3 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
-
-## 22 Dec 10:13 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current.
-## 22 Dec 12:06 IST - stood down: phase is fix. Nothing measured this run: health.py reports the .txt table current (current: True), so no refresh was needed.
-
-## 22 Dec 14:08 IST - stood down: phase is fix. Nothing classified this run.
