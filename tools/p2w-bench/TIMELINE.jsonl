@@ -36307,3 +36307,4 @@
 {"t": 1797914598.9669678, "ist": "10:13:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797914598.9879344, "ist": "10:13:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797914603.485164, "ist": "10:13:23", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797915429.6881595, "ist": "10:27:09", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: whole remaining corpus through Google"}

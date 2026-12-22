@@ -2046,3 +2046,42 @@ shows the rise is the bytes and not the stamp, the committed row is the true bas
 displacement rise belongs to whichever engine commit moved the bytes — that is a finding for the
 fixer, not for this cron. Also overturning: the stamp covering every build input, so that two
 different `word/document.xml` values can no longer share `bd92cc90...`.
+
+## 2026-12-22 10:20 IST — gverify: the corpus is complete, and the same false refusal fired once more
+
+`--plan 0` printed `243 of 244 documents have a Google result; 1 to go`. The one left was
+`table-across-page-break-repeated-header`. It was staged, converted to a Google Doc, exported as PDF,
+collected and scored in this slot. `--plan` now prints `244 of 244 documents have a Google result;
+0 to go`, and `stage.py` moved from `measure-google` to `fix`.
+
+**The pre-commit gate refused that commit**, on the same document and the same clause as the run
+before it:
+
+    docx: 1 document(s) lose Google fidelity without gaining a check
+    table-across-page-break-repeated-header  runs out 451 -> 465, worst 375.90 -> 377.00 pt
+
+**This is the false-refusal class `displacement_worse()` names in its own docstring** - a committed
+row measured on `word/document.xml` bytes no build ever emitted is compared too, and a rise there is
+a false refusal. The evidence that it is that class:
+
+    document                                HEAD row document.xml   this build emits
+    table-across-page-break-repeated-header  d677f6a8                20c50434
+
+The gate printed the same fact in its own NO BASELINE line ("HEAD verdict is on engine
+bd92cc904b0c3beb / document.xml d677f6a8, which this build does not emit - the new number is the
+first true one, not a regression"). The committed row was measured on bytes this tree does not
+produce, so the before/after pair is not a comparison of two renders of one document.
+
+**Both renderers agree on the result.** `--collect` scored it GOOGLE 45/47 and LIBRE 45/47, failing
+the same two checks (`18_displacement`, `44_header_footer`). A document that fails the same checks in
+both renderers is not a construct Google drops; it is a document both renderers lay out the same way.
+
+**What was done.** Committed with `P2W_ACCEPT_WORSE='table-across-page-break-repeated-header'` - the
+named, bounded, single-document opt-in `displacement_worse()` honours - for the same reason as the
+previous run: the alternative is a measurement that never lands, a planner that re-measures this
+document for ever, and a Google column that stays one short of the corpus.
+
+**What would overturn this.** A measurement of this document on the exact `word/document.xml` the
+HEAD row names (d677f6a8), compared with 20c50434 on the same engine stamp. If the rise follows the
+bytes and not the stamp, the displacement rise belongs to whichever engine commit moved them and is
+a finding for the fixer, not for this cron.
