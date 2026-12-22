@@ -1,11 +1,3 @@
-| 20 Dec 02:14 | fixer | attempt regression:59_landscape_mixed_portrait -> reverted (1/? moved) |
-| 20 Dec 02:19 | fixer | slot claimed - fixer running |
-| 20 Dec 02:31 | fixer | attempt regression:mutual-fund-statement -> reverted (0/42 moved) |
-| 20 Dec 02:44 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 02:45 | fixer | attempt regression:06_rect_paid_stamp_red_transparent -> reverted (0/42 moved) |
-| 20 Dec 03:02 | fixer | slot claimed - fixer running |
-| 20 Dec 04:16 | fixer | slot FORCED released - no reason given |
-| 20 Dec 04:16 | fixer | slot claimed - fixer running |
 | 20 Dec 04:35 | fixer | attempt regression:mutual-fund-statement -> lead (0/? moved) |
 | 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> lead (1/? moved) |
 | 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> reverted (0/? moved) |
@@ -199,3 +191,11 @@
 | 22 Dec 19:38 | fixer | slot claimed - fixer running |
 | 22 Dec 20:02 | fixer | slot claimed - fixer running |
 | 22 Dec 20:05 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:06 | fixer | slot claimed - fixer running |
+| 22 Dec 20:09 | fixer | slot claimed - fixer running |
