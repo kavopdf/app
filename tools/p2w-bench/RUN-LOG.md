@@ -1,11 +1,3 @@
-| 19 Dec 11:13 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 19 Dec 11:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 19 Dec 11:32 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 19 Dec 11:32 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 19 Dec 11:51 | classifier | slot claimed - classifier running |
-| 19 Dec 11:58 | fixer | slot claimed - fixer running |
-| 19 Dec 13:13 | fixer | slot claimed - fixer running |
-| 19 Dec 13:50 | classifier | slot claimed - classifier running |
 | 19 Dec 14:18 | fixer | slot claimed - fixer running |
 | 19 Dec 14:18 | fixer | slot claimed - fixer running |
 | 19 Dec 14:29 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
@@ -199,3 +191,11 @@
 | 22 Dec 17:36 | fixer | slot FORCED released - no reason given |
 | 22 Dec 18:54 | fixer | slot claimed - fixer running |
 | 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:07 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
