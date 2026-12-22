@@ -2589,3 +2589,4 @@
 {"t": 1797960813.6445122, "ist": "23:03:33", "ev": "beat", "d": "score-slice: slice 1 starting, 21 to go"}
 {"t": 1797960839.648522, "ist": "23:03:59", "ev": "beat", "d": "p2w.py: scoring 59_landscape_mixed_portrait (2 in this pass)"}
 {"t": 1797960860.7158027, "ist": "23:04:20", "ev": "beat", "d": "p2w.py: scoring balance-sheet-and-profit-los (4 in this pass)"}
+{"t": 1797960874.1452825, "ist": "23:04:34", "ev": "beat", "d": "p2w.py: scoring legal-indian-court-03 (6 in this pass)"}
