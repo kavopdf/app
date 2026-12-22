@@ -1,37 +1,41 @@
-**Google measurement complete - 244 of 244, the stage has moved to `fix`**
+**gverify — the Google side is complete: 244 of 244 measured**
 
-This run closed the Google side. `stage.py` now reads `fix`, which is not this cron's stage, so the measurement work is finished and the fixer takes over.
-
-| what | count |
+| | |
 |---|---:|
-| corpus | 244 |
+| corpus | 244 documents |
 | measured through Google | 244 |
 | scored | 244 |
-| refused on page count | 0 |
-| pass every check offered | 13 |
-| fail at least one check | 231 |
+| refused (page count) | 0 |
 
-Both halves are on the engine in the tree, `76ea28c21e01ef34`: Google 244 of 244, LibreOffice 244 of 244 pairs. The LibreOffice backlog check re-measured 0 of 0 stale - there is no second-half debt left.
+The whole corpus now carries a Google verdict on the engine in the tree, so `stage.py` reads **fix**, and
+measure-google is no longer this cron's stage. Both renderers are on the same build: google 244 of 244,
+libreoffice 244 of 244.
 
-**Where the two renderers disagree - Google fails, LibreOffice honours**
+What this run added: the last outstanding document, `table-across-page-break-repeated-header`, whose stored
+verdict described bytes the current build no longer emits. It was rebuilt, converted in Drive, exported,
+and re-collected. Its page count matched the source, so it is a real measurement, not a refusal.
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18\_displacement` | 147 | 217 |
-| `59\_shape\_anchor` | 50 | 78 |
-| `04\_chars\_missing` | 9 | 61 |
-| `23\_line\_pitch` | 17 | 61 |
-| `60\_text\_column\_right\_edge` | 36 | 57 |
-| `45\_char\_accuracy` | 2 | 45 |
+**Top five failing checks (Google), from `gverify.py --report`**
 
-On every check in that table Google is the stricter renderer. `32\_stroke\_lines` stays where the findings put it: LibreOffice 2, Google 4 - the rule is emitted as a floating drawing and Google drops the shape, keeps the anchor.
+| check | Google fails |
+|---|---:|
+| `18\_displacement` | 217 docs |
+| `59\_shape\_anchor` | 78 docs |
+| `04\_chars\_missing` | 61 docs |
+| `23\_line\_pitch` | 60 docs |
+| `60\_text\_column\_right\_edge` | 56 docs |
 
-**What this run added**
+**The pair, from `gverify.py --matrix`**
 
-Three documents measured through Google and through LibreOffice in the same pass, from the staging branch route rather than the one-call-per-document upload. No refusal, no staging failure.
+| renderer | pairs passing every check offered |
+|---|---:|
+| LibreOffice | 70 of 244 |
+| Google Docs | 21 of 244 |
 
-**Next**
+223 documents fail at least one check, and 21 pass everything. The gap between the two columns is the
+construct list the fixer works from; `18\_displacement` alone costs 217 documents and is the largest single
+lever.
 
-`stage.py` says `fix`: 231 documents still fail a check. That is the fixer's slot. `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the same results and matches `gverify.py --matrix` byte for byte, so the classifier and fixer read the current table.
-
-Both result sets are committed with this message.
+Next, from `stage.py`: fix one class at a time, smallest first — that is the fixer's slot, not this one.
+The capability table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated and is byte-identical to the
+committed copy, so it already describes this engine. Results are committed and pushed.
