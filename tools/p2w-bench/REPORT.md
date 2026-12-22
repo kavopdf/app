@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 05:16 → running IST · 36 min**
+**22 Dec 2026 · slot 05:16 → 06:12 IST · 56 min**
 
 
 ## Clean count
@@ -29,8 +29,8 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries read18_displacem, readpending-list - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (87 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (88 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -46,6 +46,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 05:42 | **reverted** | 0/1 | cellbox: Google's line box (r=1.15, Times New Roman 9pt) paid out of w:before inside table cells, pitch invariant (before+line held at 380 tw). Google matched-line displacement on 22_invoice_four_columns_txtpos: med 15.40 -> 11.23 pt, max 42.50 -> 16.48 pt, 71 of 71 lines matched, 0 missing. Accumul |
+| 05:57 | **lead** | 0/1 | cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt). |
+| 06:03 | **lead** | 0/1 | cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -83,12 +87,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:16 → running · 36 min |
+| Slot window | 05:16 → 06:12 · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
+| Tool beats | 146 |
 | Longest silence | **9.8 min** — from 05:16:54, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **22 min of 36 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **27 min of 56 = 50%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,9 +100,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **17 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| build - compiling the engine | **27 min** | `###########` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

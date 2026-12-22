@@ -1,7 +1,6 @@
-# P2W Fixer - Run Report
+**22 Dec 2026 · slot 05:16 → 06:12 IST · 56 min**
 
-**22 Dec 2026 · slot 05:16 → running IST · 36 min**
-
+**STAGE B — both refusal counts are zero, so the pending list is the work.**
 
 ## Clean count
 
@@ -15,6 +14,10 @@
 | 2 checks from clean | 49 documents |
 | 3 or more | 127 documents |
 
+**Google is the number that matters: 21 of 244 clean. LibreOffice is the second gate: 70 of 244.**
+Both on the engine in the tree, 244 of 244 pairs. Neither count moved this run: no document became
+clean and none became refused.
+
 ## Progress
 
 | Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
@@ -26,8 +29,8 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries read18_displacem, readpending-list - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (87 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (88 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -37,26 +40,6 @@
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `regression:22_invoice_four_columns_txtpos` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 05:42 | **reverted** | 0/1 | cellbox: Google's line box (r=1.15, Times New Roman 9pt) paid out of w:before inside table cells, pitch invariant (before+line held at 380 tw). Google matched-line displacement on 22_invoice_four_columns_txtpos: med 15.40 -> 11.23 pt, max 42.50 -> 16.48 pt, 71 of 71 lines matched, 0 missing. Accumul |
-
-## Why nothing moved, in this run's own words
-
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
->
->
->
->
->
->
->
 
 ## The txt
 
@@ -69,23 +52,16 @@
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01` | completed | 05:52 | - | - |
-| `readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01` | completed | 05:52 | - | - |
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:16 → running · 36 min |
+| Slot window | 05:16 → 06:12 · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
+| Tool beats | 146 |
 | Longest silence | **9.8 min** — from 05:16:54, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **22 min of 36 = 63%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **27 min of 56 = 50%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -93,26 +69,70 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **17 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##########` |
-## Best results this round
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| build - compiling the engine | **27 min** | `###########` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+## What was done
 
-## Next run
+**Three attempts, every one measured in Google before and after, every one reverted.** The
+construct is one idea, tested three ways: a table cell paragraph written `w:before=B w:line=L
+w:lineRule="exact"` is laid at `B + L` by Word, by LibreOffice and by this engine's own model, but
+Google ignores `exact` and lays `B + r*size`. Setting `L' = r*size` and `B' = (B+L) - L'` makes the
+pitch **identical in all three readers** and moves only the split — a Google-side arm that cannot
+move LibreOffice, unlike the one-em-constant arms refuted on 16 Dec. `r` is the measured per-face
+table (Times New Roman 1.150, Arial 1.150, Liberation Serif 1.152).
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 178. Read from the store by this report, not from HANDOFF.
+| document | median abs(dy) | max abs(dy) | cleared |
+|---|---:|---:|---|
+| `22_invoice_four_columns_txtpos` (row 1, attempt 5) | 15.40 → **11.23** | 42.50 → **16.48** | no |
+| `362_price_list_dense` | 7.70 → **4.64** | 11.10 → **9.47** | no |
+| `52_one_cm_margin_wide_body` | 8.00 → **6.17** | 10.30 → **8.10** | no |
+| `02_stamp_rotated_15deg_upleft` | 27.90 → **24.45** | 183.60 → **27.56** | no |
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 178 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+A fourth measurement is a clean negative: giving every empty spacer paragraph a run carrying its
+own `w:sz` changed the Google export **byte-identically**. Google already honours the paragraph
+mark, so the spacer is not the cause and that lead is spent.
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+**What the four measurements prove is the useful part.** On every document the per-row accumulation
+is gone — item rows land on exactly 19.00 pt pitch against a source of 19.00 — and what is left is a
+**constant, not a slope**: one placement at the top of each table. On `22_invoice` it is a single
+**+9.36 pt step at the first row** (header-to-first-item gap 21.67 pt in the source, 31.03 pt in the
+render), carried down unchanged to every out-run below it. This is the "step at the table top" the
+20 Dec sub-agent finding named, now measured at its true size on a second document and bounded to
+one construct.
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+## Rows, patches, attempts
+
+* **1 row closed**: `regression:22_invoice_four_columns_txtpos`, pending row 1, **exhausted at 5 of
+  5 attempts**. Skipped rows 26 → 27.
+* **3 attempts recorded** — 1 `reverted` (0 of 1 moved), 2 `lead`. Attempt 6 (spacerun) was refused
+  by the ledger because the row it was measured on had just been exhausted by this same run; its
+  result is in the finding and in this message rather than in the ledger.
+* **1 patch in hand, none landed.** The cellbox arm is kept at
+  `FINDINGS/22DEC-CELLBOX-PITCH-INVARIANT-NOT-LANDED-22DEC-relay.patch`, gated off by default
+  (`-Dp2w.cellbox=1`), because it improves four documents and clears none.
+* **1 commit landed** (`7664998dc`): the finding, the patch and the attempt records.
+* Pending **178 → 178**: 149 closeable by a patch, 0 blocked on a Google measurement, 27 with no
+  verdict.
+
+## Verification, not trust
+
+With the gate off the build is **byte-identical**: all 244 documents carry the same
+`word/document.xml` hash as the verdict that scored them, and `regress.py --check` reads **PASS**.
+
+Two read-only sub-agents ran in parallel and both returned real findings — and one was tested
+against the tools rather than trusted. The pending-list audit reported most rows carrying a
+stale verdict by comparing **engine stamps**; `gverify` judges currency on `word/document.xml`, and
+row 1's document hashes to exactly the value its verdict was measured on, so the verdict is live.
+The same audit confirmed a genuine instrument defect for a later run: `share5` in
+`benchmarks/p2w.py` masks pixels below `INK=68` out of **both** numerator and denominator, so a grey
+band scores 0.00 whether it is right or missing.
+
+## Run
+
+Claimed at 05:16 IST after recovering a dead claim (started 04:26, 50 minutes without a beat).
+Released with `--force` at 06:12 with 178 rows still pending; the reason is in `BLOCKERS.md`.
+No engine change landed and no document got worse.

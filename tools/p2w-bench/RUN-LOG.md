@@ -198,3 +198,4 @@
 | 22 Dec 04:55 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
 | 22 Dec 05:16 | fixer | slot claimed - fixer running |
 | 22 Dec 05:43 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
+| 22 Dec 06:12 | fixer | slot FORCED released - no reason given |
