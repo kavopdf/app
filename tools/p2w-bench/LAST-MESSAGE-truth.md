@@ -2,14 +2,14 @@
 
 Measured 2026-12-20 07:41 UTC. The numbers changed since the last run.
 
-TRUTH: 13 clean of 208 scored
+TRUTH: 13 clean of 206 scored
 
-Clean     13 of 208
-Failing   195
+Clean     13 of 206
+Failing   193
 Refused   0
 Engine    a252139c
-Set aside 36 on another engine
-Measured  07:41 UTC (1760 min ago)
+Set aside 38 on another engine
+Measured  07:41 UTC (2544 min ago)
 
 WARNING   the tree builds bd92cc90
           this store is from an older engine
@@ -19,6 +19,6 @@ Clean     233 of 244 measured
 Failing   11
 
 Worst checks
-  18_displacement  189
-  59_shape_anchor  70
+  18_displacement  187
+  59_shape_anchor  69
   23_line_pitch  51
