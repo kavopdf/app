@@ -1,5 +1,3 @@
-| 22 Dec 12:00 | fixer | attempt regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved) |
-| 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:06 | fixer | slot FORCED released - no reason given |
 | 22 Dec 12:24 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 23 Dec 01:01 | fixer | slot claimed - fixer running |
 | 23 Dec 01:01 | fixer | slot claimed - fixer running |
 | 23 Dec 01:02 | fixer | slot claimed - fixer running |
+| 23 Dec 01:08 | fixer | attempt txt:script-tamil-01 -> error |

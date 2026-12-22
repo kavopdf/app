@@ -2621,7 +2621,7 @@
   "why": "reached 3 attempts without closing"
  },
  "open:bank-statement-5-pages": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2640,21 +2640,40 @@
     "at": "2026-12-23 00:52",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-23 00:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "separator run between two tabbed fields carried no w:rPr: every tabbed row laid 1.15x11pt instead of the page's own pitch. Google clean 21->26, LO 70->70, refusals 0/0, regress PASS. bank-statement-5-pages itself still fails 18_displacement, 25_invisible_text, 44_header_footer, 59_shape_anchor - header drift removed, table still 10.85pt low and +0.75pt per row.",
+    "total": 1
    }
   ],
-  "last": "22 Dec 21:54",
+  "last": "23 Dec 00:52",
   "last_attempt": "2026-12-22T19:22Z",
-  "last_engine": "ec8a8f768",
+  "last_engine": "d891234b6",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 1,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+  "reason": "separator run between two tabbed fields carried no w:rPr: every tabbed row laid 1.15x11pt instead of the page's own pitch. Google clean 21->26, LO 70->70, refusals 0/0, regress PASS. bank-statement-5-pages itself still fails 18_displacement, 25_invisible_text, 44_header_footer, 59_shape_anchor - header drift removed, table still 10.85pt low and +0.75pt per row.",
   "reasons": [
-   "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part."
+   "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+   "separator run between two tabbed fields carried no w:rPr: every tabbed row laid 1.15x11pt instead of the page's own pitch. Google clean 21->26, LO 70->70, refusals 0/0, regress PASS. bank-statement-5-pages itself still fails 18_displacement, 25_invisible_text, 44_header_footer, 59_shape_anchor - header drift removed, table still 10.85pt low and +0.75pt per row."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "23 Dec 00:52",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:form16-part-b": {
   "attempts": 3,

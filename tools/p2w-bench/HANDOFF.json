@@ -273,7 +273,7 @@
    "landed_at": "2026-12-23T01:05"
   }
  ],
- "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
+ "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
  "history": [
   {
    "at": "11:23",
@@ -384,17 +384,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 168 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 167 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "20:02",
-   "text": "attempt 36 on 18_displacement -> reverted (0/61 moved)"
-  },
-  {
-   "at": "21:06",
-   "text": "agent deployed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 - the source row pitch for the 47 one-check documents, measured"
-  },
   {
    "at": "21:06",
    "text": "agent deployed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 - every reader that takes a document name from a JSON field"
@@ -626,6 +618,14 @@
   {
    "at": "01:05",
    "text": "agent landed: open:bank-statement-5-pages / B -> FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md"
+  },
+  {
+   "at": "01:08",
+   "text": "attempt 1 on txt:script-tamil-01 -> error"
+  },
+  {
+   "at": "01:08",
+   "text": "txt row localised: TxtWriter.appendPara's row join splits Indic words the docx keeps whole (FINDINGS/TXT-INDIC-WORD-SPLIT-IN-TXTWRITER-22DEC-fixer.md); second defect found - \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8 arrives in the docx as \u0b9a\u0bc6\u0bcd\u0ba9\u0ba9\u0bc8, marks reordered, shared model not TxtWriter"
   }
  ],
  "plan": "",

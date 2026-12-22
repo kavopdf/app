@@ -2066,3 +2066,11 @@
 {"t": 1797968279.3826406, "ist": "01:07:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797968286.4898777, "ist": "01:08:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797968286.540961, "ist": "01:08:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797968301.3924441, "ist": "01:08:21", "ev": "attempt", "d": "txt:script-tamil-01 -> error"}
+{"t": 1797968301.4202452, "ist": "01:08:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797968301.44287, "ist": "01:08:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797968306.0917332, "ist": "01:08:26", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797968308.9478927, "ist": "01:08:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797968308.9694517, "ist": "01:08:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797968313.547939, "ist": "01:08:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797968313.5690064, "ist": "01:08:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
