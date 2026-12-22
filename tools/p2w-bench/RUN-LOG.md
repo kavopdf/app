@@ -1,4 +1,3 @@
-| 20 Dec 00:22 | fixer | slot FORCED released - 194 pending rows is the work of many slots, not one; this slot closed one class's root cause with a measured fix and a measured refusal, and left the engine at 76ea28c2 with regress PASS |
 | 20 Dec 02:14 | fixer | attempt regression:59_landscape_mixed_portrait -> reverted (1/? moved) |
 | 20 Dec 02:19 | fixer | slot claimed - fixer running |
 | 20 Dec 02:31 | fixer | attempt regression:mutual-fund-statement -> reverted (0/42 moved) |
@@ -198,3 +197,5 @@
 | 22 Dec 19:36 | fixer | slot claimed - fixer running |
 | 22 Dec 19:36 | fixer | slot claimed - fixer running |
 | 22 Dec 19:38 | fixer | slot claimed - fixer running |
+| 22 Dec 20:02 | fixer | slot claimed - fixer running |
+| 22 Dec 20:05 | fixer | slot claimed - fixer running |
