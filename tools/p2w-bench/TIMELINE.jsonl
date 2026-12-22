@@ -2461,3 +2461,5 @@
 {"t": 1797957924.0555995, "ist": "22:15:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797957928.565889, "ist": "22:15:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797957939.8247757, "ist": "22:15:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797958088.0160236, "ist": "22:18:08", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797958091.3736985, "ist": "22:18:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
