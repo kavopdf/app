@@ -9,7 +9,7 @@ Failing   153
 Refused   0
 Engine    64b0ff96
 Set aside 83 on another engine
-Measured  20:00 UTC (3 min ago)
+Measured  20:00 UTC (13 min ago)
 
 TXT
 Clean     235 of 244 measured

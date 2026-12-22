@@ -264,9 +264,24 @@ The `_named_spans` arm in `glyph_truth` already substitutes a code through the f
 but only when the extractor answered `0` or `U+FFFD`. The arm was widened to fire when the printed
 character is a code the face names. **Measured: the numbers did not move at all** - t07 14/58 and
 t12 629/46 before and after, byte for byte. So the widened condition never reached this span:
-`_apply_named_codes` returns `declared_page, 0` when its ordinal sum disagrees with the page
-(`if k != total`), and that is where it stops. **The next run should instrument `k != total` on this
-document first** - that is a one-line diagnostic, not a guess.
+and this run then instrumented `if k != total` to find out where. **The answer is not `k != total`.**
+With `P2W_DEBUG_NAMED=1` on this document:
+
+    NAMED-DEBUG OK k=419 total=419 replaced=8
+
+So the ordinals DO align and the arm DOES run - it substitutes 8 characters and then stops, because
+**it never sees the 44 bars at all**. The reason is one line further up:
+
+    for ch in _txt:
+        if ch.isspace():
+            continue
+
+`chr(12)` IS whitespace in Python. The bar glyph arrives in the declaration as U+000C, the ordinal
+machinery skips every whitespace character to keep the layout's spaces aligned, and so the 44 bars are
+not merely mis-substituted - they are invisible to the substitution. **That is the line the next run
+must change**, and the change has to keep the layout's own spaces skipped while not skipping a
+control character that stands for a drawn glyph. `_unnameable_codes`-style per-code knowledge is the
+clean way in: a code the face NAMES is a glyph, whatever character the extractor printed for it.
 
 **A correction to this run's own record:** `ATTEMPTS.json` -> `txt:eq-matrix-05` carries the reason
 "t07 source 419->14, t12 44->46, t02 abstains at 17.2 %" as if those were before/after numbers. They
