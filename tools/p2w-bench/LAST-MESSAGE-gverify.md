@@ -1,15 +1,18 @@
 # P2W Google Verify - Run Report
 
-**22 Dec 2026 · 10:29 IST · stage fix**
+**22 Dec 2026 · 12:40 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
-
-This run took the one document the planner still listed as unmeasured, converted it to a Google Doc, exported the PDF, collected it and scored it - so the Google side of the corpus is now complete and the stage moved off measuring. The document fails the same two checks in both renderers, which is why the gate's displacement clause fired on a stale row rather than on a real regression; the reasoning and what would overturn it are written into BLOCKERS.md, and the capability table was regenerated from the committed results.
 
 | check set | |
 |:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
 | measured against the current set | **79 of 244** |
+
+## What this run did
+
+Measured the one document that had no Google result, so the Google side is now complete: 244 of 244, 0 to go on the planner. `stage.py` moved from measure-google to fix in the same pass, so this cron's measuring work is done and the next action belongs to the fixer. Both results committed, and `benchmarks/GOOGLE-VS-LIBREOFFICE.md` regenerated from `--matrix` at 244.
+
 ## Measured
 
 | | |
@@ -30,8 +33,7 @@ This run took the one document the planner still listed as unmeasured, converted
 | `45\_char\_accuracy` | **45** | 1 |
 | `17\_matched\_runs` | **53** | 17 |
 | `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **77** | 50 |
+| `59\_shape\_anchor` | **78** | 50 |
 | `60\_text\_column\_right\_edge` | **56** | 35 |
 
 The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
-
