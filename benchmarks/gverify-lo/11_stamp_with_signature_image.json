@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render": "/scratch/tmp/lo-one-m2xiffq5/11_stamp_with_signature_image.pdf",
+  "render": "/scratch/tmp/lo-one-xzvsow8j/11_stamp_with_signature_image.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "35_rotation"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -255,6 +255,7 @@
     }
   },
   "document": "11_stamp_with_signature_image",
+  "name": "11_stamp_with_signature_image",
   "source_file": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-m2xiffq5/11_stamp_with_signature_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-xzvsow8j/11_stamp_with_signature_image.pdf"
 }

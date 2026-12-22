@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render": "/scratch/tmp/lo-one-vuvsg5xm/69_two_col_legal_numbered_clauses.pdf",
+  "render": "/scratch/tmp/lo-one-sf1ws1hu/69_two_col_legal_numbered_clauses.pdf",
   "passed": 37,
   "total": 42,
   "failed": [
@@ -10,7 +10,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -349,6 +349,7 @@
     }
   },
   "document": "69_two_col_legal_numbered_clauses",
+  "name": "69_two_col_legal_numbered_clauses",
   "source_file": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
-  "render_file": "/scratch/tmp/lo-one-vuvsg5xm/69_two_col_legal_numbered_clauses.pdf"
+  "render_file": "/scratch/tmp/lo-one-sf1ws1hu/69_two_col_legal_numbered_clauses.pdf"
 }

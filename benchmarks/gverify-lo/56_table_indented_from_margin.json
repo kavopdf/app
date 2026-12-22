@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render": "/scratch/tmp/lo-one-s2tighzj/56_table_indented_from_margin.pdf",
+  "render": "/scratch/tmp/lo-one-0xvu2ndx/56_table_indented_from_margin.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -359,6 +359,7 @@
     }
   },
   "document": "56_table_indented_from_margin",
+  "name": "56_table_indented_from_margin",
   "source_file": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-s2tighzj/56_table_indented_from_margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-0xvu2ndx/56_table_indented_from_margin.pdf"
 }

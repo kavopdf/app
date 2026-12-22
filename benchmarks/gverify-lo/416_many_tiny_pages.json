@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/416_many_tiny_pages.pdf",
-  "render": "/scratch/tmp/lo-one-cbxqdbec/416_many_tiny_pages.pdf",
+  "render": "/scratch/tmp/lo-one-fhhk4exz/416_many_tiny_pages.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -253,6 +253,7 @@
     }
   },
   "document": "416_many_tiny_pages",
+  "name": "416_many_tiny_pages",
   "source_file": "/scratch/work/p2w/corpus/416_many_tiny_pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-cbxqdbec/416_many_tiny_pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-fhhk4exz/416_many_tiny_pages.pdf"
 }

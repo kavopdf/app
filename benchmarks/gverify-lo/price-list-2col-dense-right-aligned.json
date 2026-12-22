@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-1bwy_krj/price-list-2col-dense-right-aligned.pdf",
+  "render": "/scratch/tmp/lo-one-ddwsadzz/price-list-2col-dense-right-aligned.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "46_text_crossing_rule"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -323,6 +323,7 @@
     }
   },
   "document": "price-list-2col-dense-right-aligned",
+  "name": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-1bwy_krj/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-ddwsadzz/price-list-2col-dense-right-aligned.pdf"
 }

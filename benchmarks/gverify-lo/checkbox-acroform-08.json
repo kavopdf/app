@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render": "/scratch/tmp/lo-one-a17fpowl/checkbox-acroform-08.pdf",
+  "render": "/scratch/tmp/lo-one-0wd59qj1/checkbox-acroform-08.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "14_filled_shapes"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -255,6 +255,7 @@
     }
   },
   "document": "checkbox-acroform-08",
+  "name": "checkbox-acroform-08",
   "source_file": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-a17fpowl/checkbox-acroform-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-0wd59qj1/checkbox-acroform-08.pdf"
 }

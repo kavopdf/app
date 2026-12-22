@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-_a2vwgj7/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-zj0s6588/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -280,6 +280,7 @@
     }
   },
   "document": "16_right_aligned_amounts_txtpos",
+  "name": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-_a2vwgj7/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-zj0s6588/16_right_aligned_amounts_txtpos.pdf"
 }

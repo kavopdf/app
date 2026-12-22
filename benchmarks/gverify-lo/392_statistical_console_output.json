@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/392_statistical_console_output.pdf",
-  "render": "/scratch/tmp/lo-one-y9cck7tk/392_statistical_console_output.pdf",
+  "render": "/scratch/tmp/lo-one-uzukne59/392_statistical_console_output.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "a2859838ed96fca7",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -253,6 +253,7 @@
     }
   },
   "document": "392_statistical_console_output",
+  "name": "392_statistical_console_output",
   "source_file": "/scratch/work/p2w/corpus/392_statistical_console_output.pdf",
-  "render_file": "/scratch/tmp/lo-one-y9cck7tk/392_statistical_console_output.pdf"
+  "render_file": "/scratch/tmp/lo-one-uzukne59/392_statistical_console_output.pdf"
 }
