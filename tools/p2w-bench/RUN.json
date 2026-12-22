@@ -1,6 +1,7 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 3,
+ "class": "open:401_trifold_brochure",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
