@@ -36908,3 +36908,4 @@
 {"t": 1797945894.3586738, "ist": "18:54:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797945894.381627, "ist": "18:54:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797945965.7864902, "ist": "18:56:05", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797945983.755192, "ist": "18:56:23", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
