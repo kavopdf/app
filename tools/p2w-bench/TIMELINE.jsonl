@@ -2569,3 +2569,4 @@
 {"t": 1797960480.9042594, "ist": "22:58:00", "ev": "beat", "d": "p2w.py: scoring marksheet-university-consoli (4 in this pass)"}
 {"t": 1797960523.9176064, "ist": "22:58:43", "ev": "beat", "d": "score-slice: slice 1 starting, 57 to go"}
 {"t": 1797960548.7057662, "ist": "22:59:08", "ev": "beat", "d": "p2w.py: scoring newsletter-3col-header-foote (2 in this pass)"}
+{"t": 1797960562.9825172, "ist": "22:59:22", "ev": "beat", "d": "p2w.py: scoring payslip-label-left-amount-ri (4 in this pass)"}
