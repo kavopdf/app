@@ -1,17 +1,13 @@
 {
- "agents": [
-  "Regression history bisect",
-  "18-only distance ranking",
-  "Rotation mechanism audit"
- ],
- "attempts": 4,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797906289.373808,
+ "started": "07:54",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "07:04",
- "started_ts": 1797903260.0595891
+ "needs_human": 0
 }
