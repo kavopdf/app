@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 02:58 → running IST · 31 min**
+**23 Dec 2026 · slot 02:58 → 03:34 IST · 35 min**
 
 
 ## Clean count
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
@@ -134,7 +136,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 03:25** |
+| Measured | **2026-12-23 03:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -152,12 +154,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 31 min |
+| Slot window | 02:58 → 03:34 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
+| Tool beats | 75 |
 | Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **5 min of 12 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **5 min of 17 = 30%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -165,15 +167,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `###########` |
 | fix - diagnose and change the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `open:401_trifold_brochure -> reverted`
 - `two arms built and refuted on LO; finding written; running selfcheck`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

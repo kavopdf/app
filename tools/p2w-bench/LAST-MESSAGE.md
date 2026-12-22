@@ -4,7 +4,7 @@
 **0 of 244** - read off `gverify.py --report` this run, not carried from a note. Stage A is clear, so
 the work is the pending list and `pending.py` prints **167** rows. Stage C has not started.
 
-**23 Dec 2026 · slot 02:58 → running IST · 31 min**
+**23 Dec 2026 · slot 02:58 → 03:34 IST · 35 min**
 
 **The two clean counts, side by side, both engine bases:** Google **26 of 244** on the engine in the
 tree (8 measured on this engine + 18 carried on the byte proof) and **26 of 244** across all engines;
@@ -62,6 +62,8 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
@@ -141,7 +143,7 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 03:25** |
+| Measured | **2026-12-23 03:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -159,12 +161,12 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 31 min |
+| Slot window | 02:58 → 03:34 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
+| Tool beats | 75 |
 | Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **5 min of 12 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **5 min of 17 = 30%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -172,15 +174,16 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `###########` |
 | fix - diagnose and change the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `open:401_trifold_brochure -> reverted`
 - `two arms built and refuted on LO; finding written; running selfcheck`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -203,7 +206,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
 ## This run, in its own words
 
 **What landed, `769e19d24`, pushed** - two defects in the tools that decide what the work IS:
@@ -272,6 +274,16 @@ second measured the trifold's drift and proposed that `w:line` is written in poi
 `FINDINGS/PITCH-IN-LINE-IS-REFUTED-AT-CORPUS-SCALE-18DEC-fixer.md` had already refuted it at corpus
 scale. Verifying instead of trusting it is what produced the real mechanism: Google's line box is
 **1.20 em**, not the 0.069 em floor the engine compensates for.
+
+**Row 2, diagnosed and NOT attempted.** `txt:Prakashan_Print_Fidelity_Handbook`, 2 of 3 attempts,
+`RANKING-TXT.csv` line 162: 11 applicable, 7 passed, 4 failed. Word-multiset diff of the PDF text
+layer against the writer's `.txt`: 4005 vs 4051 tokens, 70 missing, 116 extra - and almost all of that
+is tokenisation of combining marks, not loss. Two real character losses, both general: **U+00AC appears
+2 times in the PDF and 0 in the `.txt`** (NBSP survives 38 of 38, so it is that character, not
+non-ASCII), and the eight longest leader-dot runs are 75/72/67/66/56/56/52/39 in the PDF and
+73/70/65/64/54/54/50/37 in the `.txt` - every one exactly **2** short, with total dots 783 vs 782, so
+the run is re-derived rather than copied. That is `TxtWriter.java`, not the docx engine, and it is not
+fixed here: it needs the `.txt` rebuild plus `txt-gate/regress-txt-gate.sh` over all 244.
 
 **Disagreement in this report, resolved this run:** `report.py` flagged the charter as stale - it said
 8 clean over 161 scored documents where the stores say 8 clean over 164. Ran `charter.py --write`; the
