@@ -5311,7 +5311,7 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:22_invoice_four_columns_txtpos": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-21 08:41",
@@ -5353,26 +5353,44 @@
     "outcome": "reverted",
     "reason": "Attempt 4 of 5. THE BEST ARM SO FAR, and it does not clear the check: n_out 63 -> 22 against a budget of 4. Three levers applied together to a post-processed docx, one Google render each: (a) every declared w:line -17 tw, (b) every in-table w:before -17 tw, (c) every in-table w:trHeight -17 tw. Result med_dy 15.4 -> 2.6, worst_dy 42.5 -> 7.8, n_out 63 -> 22, verdict still 41/42. Controls, so the arm is separable: line-only (-17 tw everywhere, nothing else) gives med_dy 7.6, worst 32.7, n_out 59 - about half the drift; line+trHeight with before untouched gives med_dy 7.0, worst 30.5, n_out 59 - worse than the three together, so the before-gap is load-bearing and cannot be dropped. The 0.85 pt per row and the 0.85 pt per line are the same renderer excess seen twice. RESIDUAL on the best arm, which is what the next run needs: the two table-1 total rows sit at +6.27 and +3.79 (table 1's before is already 144/109 tw, not 190, so a flat -17 under-corrects it), and 'Authorised Signatory' OVERSHOOTS to -7.78 because the footer band took the global line reduction and did not need it. Both are scoping questions, not new mechanisms. Reverted; tree is at HEAD. The arm to build: per-row, set line' = line - 17 and trHeight' = trHeight - 17 and before' = trHeight' - line', so every row normalises to content == declaration instead of taking a flat shave; scope the line reduction to the body and table, not the footer band.",
     "total": 1
+   },
+   {
+    "at": "2026-12-22 05:42",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "cellbox: Google's line box (r=1.15, Times New Roman 9pt) paid out of w:before inside table cells, pitch invariant (before+line held at 380 tw). Google matched-line displacement on 22_invoice_four_columns_txtpos: med 15.40 -> 11.23 pt, max 42.50 -> 16.48 pt, 71 of 71 lines matched, 0 missing. Accumulation removed - rows now flat at 19.00 pt pitch - but 18_displacement still fails: a constant +9.36 pt step at the table's first row remains (source gap header->first item 21.67 pt, render 31.03 pt). Not a clear, so reverted; patch kept at FINDINGS/22DEC-CELLBOX-PITCH-INVARIANT-NOT-LANDED-22DEC-relay.patch",
+    "total": 1
    }
   ],
-  "last": "22 Dec 04:55",
+  "last": "22 Dec 05:42",
   "last_attempt": "2026-12-21T03:11Z",
-  "last_engine": "ec8a8f768",
+  "last_engine": "ec8a8f768+99f0692a03",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "Attempt 4 of 5. THE BEST ARM SO FAR, and it does not clear the check: n_out 63 -> 22 against a budget of 4. Three levers applied together to a post-processed docx, one Google render each: (a) every declared w:line -17 tw, (b) every in-table w:before -17 tw, (c) every in-table w:trHeight -17 tw. Result med_dy 15.4 -> 2.6, worst_dy 42.5 -> 7.8, n_out 63 -> 22, verdict still 41/42. Controls, so the arm is separable: line-only (-17 tw everywhere, nothing else) gives med_dy 7.6, worst 32.7, n_out 59 - about half the drift; line+trHeight with before untouched gives med_dy 7.0, worst 30.5, n_out 59 - worse than the three together, so the before-gap is load-bearing and cannot be dropped. The 0.85 pt per row and the 0.85 pt per line are the same renderer excess seen twice. RESIDUAL on the best arm, which is what the next run needs: the two table-1 total rows sit at +6.27 and +3.79 (table 1's before is already 144/109 tw, not 190, so a flat -17 under-corrects it), and 'Authorised Signatory' OVERSHOOTS to -7.78 because the footer band took the global line reduction and did not need it. Both are scoping questions, not new mechanisms. Reverted; tree is at HEAD. The arm to build: per-row, set line' = line - 17 and trHeight' = trHeight - 17 and before' = trHeight' - line', so every row normalises to content == declaration instead of taking a flat shave; scope the line reduction to the body and table, not the footer band.",
+  "reason": "cellbox: Google's line box (r=1.15, Times New Roman 9pt) paid out of w:before inside table cells, pitch invariant (before+line held at 380 tw). Google matched-line displacement on 22_invoice_four_columns_txtpos: med 15.40 -> 11.23 pt, max 42.50 -> 16.48 pt, 71 of 71 lines matched, 0 missing. Accumulation removed - rows now flat at 19.00 pt pitch - but 18_displacement still fails: a constant +9.36 pt step at the table's first row remains (source gap header->first item 21.67 pt, render 31.03 pt). Not a clear, so reverted; patch kept at FINDINGS/22DEC-CELLBOX-PITCH-INVARIANT-NOT-LANDED-22DEC-relay.patch",
   "reasons": [
    "Attempt 2 of 5. The defect is REAL and current, not a stale record: re-rendered through Google on the engine in the tree (bd92cc904b0c3beb) and got 41/42 with 18_displacement med_dy 15.4, worst 42.5, n_out 63 of 71 - identical to the stored record. dx is clean (-0.4), so this is vertical only. Word-by-word alignment of source vs render shows the drift begins at the table header (dy 4.39 at srcY 162), jumps to 12.33 at the first item row, grows ~0.65 pt/row to 26.9 at the tax rows, then RESETS to -2.29 at the page footer - so it is inside the table, not above or below it. LibreOffice lays the same docx at median 1.44 / max 3.36, so this is a Google-specific row-height excess. PROBE: shaving 45 tw (2.25 pt) off the w:before of every in-cell paragraph moved med_dy 15.4 -> 8.3 and n_out 63 -> 63; shaving every spacing element including non-cell ones overshot to med_dy -7.2. So the in-cell before-gap is 1:1 in Google and carries about 7.1 pt of the 15.4 pt, and the remaining ~8 pt is the row height itself (w:trHeight 380 tw atLeast against before 190 + line 190 exact). Not landed: the before-gap lever alone cannot clear the check, and the row-height half needs its own arm. Reverted; tree is at HEAD. Next lead: the header row is ~8 pt too tall on its own - it is the single largest step in the drift.",
    "Attempt 3 of 5. Per-row decomposition, then the two-part shave, both measured in Google. The drift is a 0.85 pt creep PER ROW plus a 7.95 pt step at the table top plus a 4.39 pt creep above the table. Source rows are exactly 19.00 pt apart and the render steps +0.85 pt on every one of the 12 item rows; the header line Description sits at dy 4.39 and the first item row at 12.33 across a 21.67 pt source gap. Tolerance is _tol(size)=min(max(0.35*size,1.5),4.5) = 3.3 pt at 9.5 pt. PROBE: shaved 176 tw off the first row of each table and 17 tw off every other row (the 0.85 pt/row dose). Result med_dy 15.4 -> 10.9, n_out 63 -> 62, worst 42.5 -> 32.0. It barely moved, and THAT is the finding: w:trHeight is 380 tw hRule=atLeast, so content (before 190 + line 190 exact = 380) is already AT the floor - taking 17 tw out of the before-gap leaves 363 tw of content, the atLeast floor holds the row at 380, and Google lays 380 + ~17 tw regardless. The per-row excess is OUTSIDE the before-gap lever's reach: it needs the declared row height lowered by the renderer's own excess, which atLeast forbids while the content sits at the declaration. Reverted; tree is at HEAD. Next arm: lower w:trHeight by the measured 0.85 pt per row AND take the content down with it, then the 7.95 pt table-top step, then the 4.39 pt creep above the table - three levers, and all three are needed because the tolerance is 3.3 pt.",
-   "Attempt 4 of 5. THE BEST ARM SO FAR, and it does not clear the check: n_out 63 -> 22 against a budget of 4. Three levers applied together to a post-processed docx, one Google render each: (a) every declared w:line -17 tw, (b) every in-table w:before -17 tw, (c) every in-table w:trHeight -17 tw. Result med_dy 15.4 -> 2.6, worst_dy 42.5 -> 7.8, n_out 63 -> 22, verdict still 41/42. Controls, so the arm is separable: line-only (-17 tw everywhere, nothing else) gives med_dy 7.6, worst 32.7, n_out 59 - about half the drift; line+trHeight with before untouched gives med_dy 7.0, worst 30.5, n_out 59 - worse than the three together, so the before-gap is load-bearing and cannot be dropped. The 0.85 pt per row and the 0.85 pt per line are the same renderer excess seen twice. RESIDUAL on the best arm, which is what the next run needs: the two table-1 total rows sit at +6.27 and +3.79 (table 1's before is already 144/109 tw, not 190, so a flat -17 under-corrects it), and 'Authorised Signatory' OVERSHOOTS to -7.78 because the footer band took the global line reduction and did not need it. Both are scoping questions, not new mechanisms. Reverted; tree is at HEAD. The arm to build: per-row, set line' = line - 17 and trHeight' = trHeight - 17 and before' = trHeight' - line', so every row normalises to content == declaration instead of taking a flat shave; scope the line reduction to the body and table, not the footer band."
+   "Attempt 4 of 5. THE BEST ARM SO FAR, and it does not clear the check: n_out 63 -> 22 against a budget of 4. Three levers applied together to a post-processed docx, one Google render each: (a) every declared w:line -17 tw, (b) every in-table w:before -17 tw, (c) every in-table w:trHeight -17 tw. Result med_dy 15.4 -> 2.6, worst_dy 42.5 -> 7.8, n_out 63 -> 22, verdict still 41/42. Controls, so the arm is separable: line-only (-17 tw everywhere, nothing else) gives med_dy 7.6, worst 32.7, n_out 59 - about half the drift; line+trHeight with before untouched gives med_dy 7.0, worst 30.5, n_out 59 - worse than the three together, so the before-gap is load-bearing and cannot be dropped. The 0.85 pt per row and the 0.85 pt per line are the same renderer excess seen twice. RESIDUAL on the best arm, which is what the next run needs: the two table-1 total rows sit at +6.27 and +3.79 (table 1's before is already 144/109 tw, not 190, so a flat -17 under-corrects it), and 'Authorised Signatory' OVERSHOOTS to -7.78 because the footer band took the global line reduction and did not need it. Both are scoping questions, not new mechanisms. Reverted; tree is at HEAD. The arm to build: per-row, set line' = line - 17 and trHeight' = trHeight - 17 and before' = trHeight' - line', so every row normalises to content == declaration instead of taking a flat shave; scope the line reduction to the body and table, not the footer band.",
+   "cellbox: Google's line box (r=1.15, Times New Roman 9pt) paid out of w:before inside table cells, pitch invariant (before+line held at 380 tw). Google matched-line displacement on 22_invoice_four_columns_txtpos: med 15.40 -> 11.23 pt, max 42.50 -> 16.48 pt, 71 of 71 lines matched, 0 missing. Accumulation removed - rows now flat at 19.00 pt pitch - but 18_displacement still fails: a constant +9.36 pt step at the table's first row remains (source gap header->first item 21.67 pt, render 31.03 pt). Not a clear, so reverted; patch kept at FINDINGS/22DEC-CELLBOX-PITCH-INVARIANT-NOT-LANDED-22DEC-relay.patch"
   ],
-  "state": "open"
+  "skipped_at": "22 Dec 05:42",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression:33_sans_nondefault_body": {
   "attempts": 5,
@@ -5632,6 +5650,57 @@
   "last_attempt": "2026-12-08T07:39Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:52_one_cm_margin_wide_body": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "22 Dec 05:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 1
+   },
+   {
+    "at": "22 Dec 05:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 1
+   },
+   {
+    "at": "2026-12-22 05:57",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+    "total": 1
+   }
+  ],
+  "last": "22 Dec 05:57",
+  "last_engine": "ec8a8f768+99f0692a03",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "lead"
+  ],
+  "pending_moved": 1,
+  "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+  "reasons": [
+   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "regression:59_landscape_mixed_portrait": {
   "attempts": 5,

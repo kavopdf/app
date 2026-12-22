@@ -89,3 +89,25 @@ The LibreOffice leg of this document was not re-measured on the patch. It does n
 the revert - nothing landed - but a run that lands this construct must measure it, because the
 claim that the pitch is invariant for LibreOffice is arithmetic about `before+line`, not a
 measurement of an LO render.
+
+## Three attempts this run, all measured in Google, all reverted
+
+| # | document | construct | median abs(dy) | max abs(dy) | cleared |
+|---|---|---|---:|---:|---|
+| 5 | `22_invoice_four_columns_txtpos` | cellbox | 15.40 -> **11.23** | 42.50 -> **16.48** | no |
+| 6 | `22_invoice_four_columns_txtpos` | cellbox + spacerun | 11.23 (identical) | 16.48 (identical) | no - **refuted** |
+| 7 | `362_price_list_dense` | cellbox | 7.70 -> **4.64** | 11.10 -> **9.47** | no |
+| 8 | `52_one_cm_margin_wide_body` | cellbox | 8.00 -> **6.17** | 10.30 -> **8.10** | no |
+| 9 | `02_stamp_rotated_15deg_upleft` | cellbox | 27.90 -> **24.45** | 183.60 -> **27.56** | no |
+
+Attempt 6 is the clean negative result: giving every empty spacer paragraph a run carrying its own
+`w:sz` changed **nothing** - the Google export was byte-identical to attempt 5's on every metric.
+Google already honours the paragraph mark. The 9.36 pt table-top step is **not** the spacer, and the
+first candidate named above is therefore spent.
+
+Attempts 7-9 say the arm generalises: four documents, four improvements, no clear, and
+`02_stamp_rotated_15deg_upleft` loses 156 pt of its worst displacement (183.60 -> 27.56) - the
+largest single move any attempt made this run, though it still carries four other failing checks.
+
+The residual after this arm is a **constant, not a slope**, on every document measured. That is the
+shape of the problem that is left: one placement at the top of each table, not a per-row charge.
