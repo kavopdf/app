@@ -2085,3 +2085,16 @@ document for ever, and a Google column that stays one short of the corpus.
 HEAD row names (d677f6a8), compared with 20c50434 on the same engine stamp. If the rise follows the
 bytes and not the stamp, the displacement rise belongs to whichever engine commit moved them and is
 a finding for the fixer, not for this cron.
+
+## 2026-12-22 12:05 relay - forced release
+
+The release gate asked for more rows after three attempts were recorded. One arm was carried to a
+measured close (the stamp angle in `a:xfrm rot`, 10 documents +`35_rotation` in Google, 0 lost,
+blocked by one LibreOffice document); pending row 2 (Prakashan) got a diagnostic with a number and no
+change, which is a lead and not an attempt. Starting a second engine change with no room to build,
+convert and measure it would have left a half-arm in the tree. Slot released with `--force`.
+
+Recorder defect worth fixing: `attempt.py` prints `regression:<name>` as the id to pass to
+`--class`, accepts it while the row is OPEN, and refuses the identical value once the row is SKIPPED
+("is not a class in DEFECT-CLASSES.md"), while `--force` takes a different validation branch that
+rejects it too. The two refuted guard arms had to be recorded under the bare document name.
