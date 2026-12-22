@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797261671.7480476,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "20:16",
-  "started_ts": 1797259593.999732,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 34.6
- },
- {
   "agents": [
    "pageA-03",
    "pageA-04"
@@ -1097,5 +1081,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 40.9
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "open:364_event_ticket",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797959517.4269915,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "22:21",
+  "started_ts": 1797958262.896583,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 20.9
  }
 ]

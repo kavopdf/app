@@ -2428,10 +2428,66 @@
   "status": "LANDED"
  },
  "open:364_event_ticket": {
-  "attempts": 1,
-  "history": [],
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-22 22:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row.",
+    "total": 42
+   },
+   {
+    "at": "2026-12-22 22:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse.",
+    "total": 42
+   },
+   {
+    "at": "2026-12-22 22:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is).",
+    "total": 42
+   }
+  ],
+  "last": "22 Dec 22:48",
   "last_attempt": "2026-12-08T21:55Z",
-  "state": "open"
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 42,
+  "outcomes": [
+   "reverted",
+   "reverted",
+   "reverted"
+  ],
+  "reason": "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is).",
+  "reasons": [
+   "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row.",
+   "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse.",
+   "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is)."
+  ],
+  "skipped_at": "22 Dec 22:48",
+  "state": "skipped",
+  "suspect": 1,
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:374_org_chart": {
   "attempts": 3,

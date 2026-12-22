@@ -198,3 +198,25 @@
 | 22 Dec 22:18 | fixer | slot claimed - fixer running |
 | 22 Dec 22:18 | fixer | attempt t09_page_furniture -> kept (2/2 moved) |
 | 22 Dec 23:09 | fixer | attempt t06_encoding -> kept (2/2 moved) |
+| 22 Dec 22:21 | fixer | slot claimed - fixer running |
+| 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
+| 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:41 | fixer | slot claimed - fixer running |
+| 22 Dec 22:42 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:43 | fixer | slot claimed - fixer running |
+| 22 Dec 22:44 | fixer | slot claimed - fixer running |
+- 22 Dec 22:47 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 22 Dec 22:48 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
+| 22 Dec 22:50 | fixer | slot FORCED released - no reason given |
