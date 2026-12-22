@@ -1,10 +1,10 @@
 # P2W Google Verify - Run Report
 
-**23 Dec 2026 · 01:30 IST · stage fix**
+**23 Dec 2026 · 02:33 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 26 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
 
-*This run measured the last document the Google side was missing, `very-long-single-column-table`, and its LibreOffice partner in the same pass - both halves now stand on the engine in the tree, so every corpus document carries a pair and the stage has moved off measurement.*
+This run closed the Google side. The last four documents with no Google result - a Devanagari-heavy script, a Kannada script, a dot-leader contents page and a long single-column table - were staged, converted in Drive and collected, and the LibreOffice half was measured alongside each of them. Both result sets are committed. The measurement stage is finished; the pipeline now sits in fix, which is not this cron's stage, so nothing else was touched.
 
 | check set | |
 |:--|--:|
