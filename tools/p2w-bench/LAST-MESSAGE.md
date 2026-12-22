@@ -1,63 +1,54 @@
-# P2W Fixer — 22 Dec 2026 — slot 09:54 -> running IST
+# P2W Fixer - Run Report
 
-**Stage B. Both refusal counts are zero, so the pending list is the work — and the pending list is
-where this run worked.**
+**22 Dec 2026 · slot 11:20 → running IST · 40 min**
 
-| | |
-|---|---|
-| Google refused (page count) | **0** of 243 |
-| LibreOffice refused (page count) | **0** of 244 |
-| Google clean, every check | **21** of 243 |
-| LibreOffice clean, every check | **70** of 244 |
-| Pending rows | **185** |
+## Stage, and the arm this run carried
 
-## What this run found and landed
+**STAGE B - pending.** Google refused **0** of 243 and LibreOffice refused **0** of 244 on the page
+count, so no [page-count] row is the work; the pending list is. The corpus was **not built on this
+pod** when the run started ("NOT BUILT HERE: 244 of 244"); it is built now - 244 PDFs fetched,
+engine `bd92cc904b0c3beb` compiled, 244 `.docx` converted, stamp written - and every number below is
+measured on it.
 
-`18_displacement` fails 217 of 244 documents and is the only failing check on 47 of them, so it is
-the largest lever in the corpus. Two commits landed:
+Pending went **186 -> 175**. The row taken was pending row 1,
+`regression:02_stamp_rotated_15deg_upleft`, **attempt 5 of 5**, now recorded as a **lead**.
 
-**1. `linebox.py`'s tier 2 was dead code.** `debt` was assigned `0` *after* the loop that would
-have accumulated it, so the `if debt > 0` block was unreachable and the top-margin payment the
-module docstring and `corpus-convert._linebox` both describe did not exist. The pass therefore did
-nothing to the first text paragraph of every document and to every paragraph with `before="0"` —
-7345 paragraphs in 112 of 244 documents carry a box below Google's floor, and tier 1 alone reached
-1 paragraph of `415_inline_images`'s 2.
+**The defect.** The source draws 2 runs at 15.0 degrees; the `.docx` carried **0 anchors with an
+angle**, so `35_rotation` read kept **0 of 2** and the document sat at 37/42 in Google. `stampBox`
+anchors every stamp with `rotDeg = 0f` and draws the tilt as an `a:custGeom` parallelogram: the
+outline tilts, the words do not, and the anchor never says what the page drew.
 
-**2. Measured in Google, same run, same instrument, with a base control that reproduces the stored
-verdict exactly:** `415_inline_images` **41/42 FAIL (`18_displacement`) → 42/42 PASS.** Nine probe
-files went through `upload → GOOGLEDRIVE_CREATE_FILE → GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` in the `KavoPDF-Verify` folder and all nine were deleted
-afterwards. Six more solo-18 documents were measured and the arm **lowers the magnitude but clears
-none**: `purchase-order` med_dy 32.0→24.4, `two-tables-stacked-with-no-gap` worst 50.5→14.0,
-`gst-invoice-3line-items` n_out 101→92. No document lost a check and none gained one.
+**The change** (`patches/stamp-angle-in-xfrm-rot-22DEC.patch`, opt-in `-Dp2w.stampRot=1`): the box is
+written as the frame's own rectangle with `<a:xfrm rot=lineAngle>`, each run re-expressed in the
+frame's axes, guarded to shallow tilts and to runs that do not start left of the frame.
 
-**3. Then this run tried to prove itself wrong, and did.** Implementing tier 2 needed a top-margin
-ceiling — 8 single-page documents owed more than their `w:pgMar/@w:top` (`eq-matrix-05`:
-10451 tw against 1649; three have `w:top="0"`). With the ceiling, 0 documents carry a debt above their
-margin and **page count changed on 0** of those 118 single-page documents the pass fires on. But the whole corpus in
-LibreOffice, 244 documents rendered twice and scored: **29 documents lose a check, 7 gain one, net
-−29.** `table-with-rotated-header` 47→45, `23_timetable_grid_txtpos` 47→45,
-`318_court_summons_form` 47→45, `legal-lineno-table-04` 44→42, `08_two_overlapping_stamps` 40→38.
+**Measured, Google (primary), same source PDFs:** `02` 35_rotation kept 0/2 -> **2/2** and 37/42 ->
+**38/42**; **10 documents gain `35_rotation`, 0 checks lost, 0 angles invented**; 67 of 244
+`word/document.xml` bodies change and 177 are byte-identical.
 
-That is the trade `regress.py` exists to refuse, so tier 2 is **landed behind its own switch,
-`P2W_LINEBOX_TIER2`, off even when `P2W_LINEBOX` is on.** `P2W_LINEBOX=1` alone is now byte-for-byte
-HEAD's behaviour, so a dormant tool is never more dangerous than the one it replaces.
+**Measured, LibreOffice, same engine, both paths:** 9 documents gain it;
+`15_stamp_on_scanned_page` goes **41/42 -> 40/42** (`43_within_10pt_x`, `59_shape_anchor`).
+LibreOffice ignores `<a:xfrm rot>`, so the text lands in the frame's axes unrotated - one construct
+cannot place the text in both renderers. The angle guard restores `03` (38/44) and `04` (39/42).
 
-**4. The class is 19 documents, not 47 — the last handoff was wrong and would have cost a corpus
-pass.** Of the 47 solo-18 documents, 19 carry the construct. The other 28: **15 have essentially no
-exact line box** (8 have zero; the rest 1–4), and **13 have boxes already at or above Google's
-floor** (`341_shipping_manifest` 300 of its 301, `table-with-no-header-row` 208 of its 209, `bus-timetable`
-165 of its 166). Diagnosed paragraph by paragraph on `table-with-no-header-row`: 0 paragraphs of its 209 are
-the defect. Their displacement is the table-row family, not the line box.
+**Patches in hand: 1. Landed as an engine change: 0. Landed as a finding + patch: 1.**
+`FINDINGS/22DEC-STAMP-ANGLE-IN-XFRM-ROT-22DEC-relay.md`, commit `eea448e8d`. The default build emits
+the same bytes (all 244 hashes equal `benchmarks/DOCX-HASHES.json`), but the gate refuses a moved
+engine fingerprint with no number behind it and 244 Google re-measures are ~65 minutes, so the arm
+ships as a patch. `regress.py --check` on the committed tree reads **PASS**.
 
-## Rows and attempts
+
+## Clean count
 
 | | |
-|---|---|
-| Attempts recorded | **2** on `18_displacement` (attempts 41 kept, 42 reverted) |
-| Patches in hand | 2, both landed and pushed |
-| Rows closed | **0** — the one document the arm cleans is not in the corpus yet, because the pass is dormant |
-| Sub-agents deployed | **0** — the question this run had (does the arm hold at corpus scale?) is a measurement, not a reading, and one run could take it |
-| Run duration | **~45 min** at the time of writing |
+|---|---:|
+| **Documents clean in Google** | **21** |
+| Clean across **all** engines | **21** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **47** documents - one class fix finishes each outright |
+| 2 checks from clean | 49 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
@@ -70,8 +61,8 @@ the defect. Their displacement is the table-row family, not the line box.
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 28 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 29 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (92 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **7** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (94 h ago); gate watermark: 22 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -81,6 +72,17 @@ the defect. Their displacement is the table-row family, not the line box.
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `regression:02_stamp_rotated_15deg_upleft` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 12:00 | **lead** | 10/244 | stamp angle written in a:xfrm rot instead of a custGeom parallelogram: 35_rotation kept 0/2 -> 2/2 on this document (Google 37/42 -> 38/42); 10 documents +1 check in Google, 0 lost; LO loses 2 checks on 15_stamp_on_scanned_page (41/42 -> 40/42, same engine) so the arm ships as patches/stamp-angle-in |
+
+## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
@@ -93,16 +95,20 @@ the defect. Their displacement is the table-row family, not the line box.
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:54 → running · 40 min |
+| Slot window | 11:20 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
-| Longest silence | **13.8 min** — from 10:13:23, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **32 min of 39 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 99 |
+| Longest silence | **10.2 min** — from 11:36:58, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **30 min of 40 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,33 +116,27 @@ the defect. Their displacement is the table-row family, not the line box.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **17 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `###########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+## Best results this round
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
-- `18_displacement -> kept`
-- `heartbeat from a run that does not hold fixer: gverify: whole remaining corpus through Google`
-- `18_displacement -> reverted`
+## Next run
 
-## What remains
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 175. Read from the store by this report, not from HANDOFF.
 
-Stage B. `pending.py` still prints 185 rows and `classpick.py` still refuses a new class until they
-are empty. The next run's shortest path on `18_displacement` is **not** the line box: 28 of the 47
-solo-18 documents do not carry it, and the 19 that do cost 29 LibreOffice checks to repair. The
-measured near-miss for the table-row family is in `ATTEMPTS.json` at 22 Dec 01:19 — the two-part
-`insideH -> w:pBdr` + spacer arm took `table-with-no-header-row` from `n_out 196` to `n_out 4` against a budget of 11
-and then hit a 211 pt run that is the page footer emitted as the last BODY paragraph.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 175 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
-## Files
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
-* `tools/p2w-bench/linebox.py` — tier 2 implemented and reachable behind `P2W_LINEBOX_TIER2`, with
-  the top-margin ceiling
-* `FINDINGS/22DEC-LINEBOX-TIER2-WAS-DEAD-CODE-ONE-DOC-CLEAN-IN-GOOGLE-AND-THE-CLASS-IS-19-NOT-47-22DEC-fixer.md`
-* `FINDINGS/22DEC-WHY-NOTHING-MOVED-THE-ARM-IS-ONE-DOCUMENT-WIDE-22DEC-fixer.md`
-* `benchmarks/gverify/very-long-single-column-table.json` and its `gverify-lo` leg — re-measured on
-  this build (45/47, `18_displacement`, `44_header_footer`), the one document the gate named as
-  having no measurement of the bytes this change produces
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

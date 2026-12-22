@@ -1,7 +1,7 @@
 {
  "agents": [],
  "attempts": 1,
- "class": "",
+ "class": "regression:02_stamp_rotated_15deg_upleft",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
