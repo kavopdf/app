@@ -2530,3 +2530,10 @@
 {"t": 1797959604.5511065, "ist": "22:43:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797959621.3524907, "ist": "22:43:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797959685.9780254, "ist": "22:44:45", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797959765.0689254, "ist": "22:46:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797959782.0616236, "ist": "22:46:22", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797959792.8433242, "ist": "22:46:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797959822.7946053, "ist": "22:47:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797959833.4039707, "ist": "22:47:13", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797959850.3160055, "ist": "22:47:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797959860.929543, "ist": "22:47:40", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
