@@ -122,17 +122,23 @@ side of both arms is unmeasured and is the next run's first measurement, not a c
   added after the 07 Dec snapshot). Neither counter was wrong; the refusal printed one number for a
   two-number fact. It now prints both.
 
-**Found, not fixed, and it is why attempts on a document cannot be counted:**
+**Found, partly fixed, and the first reading of it was wrong - corrected here.**
 
-`ATTEMPTS.json` is keyed by **class** (`18_displacement`, `00_page_count`, `defect-group:table`) and
-by nothing else - 130 keys, **not one of them a document**. `pending.py:1993` looks a row up as
-`"%s:%s" % (kind, who)`, i.e. `open:401_trifold_brochure`, which cannot exist in that file, so it
-prints `attempts: 0 of 3` for a document whose history holds **five** prior attempts under
-`00_page_count` / `18_displacement`. The line's own comment says "copied from ATTEMPTS.json, not
-remembered" - and it is copied, from a key space that never matches. **A run told "0 of 3" will
-re-run an approach that has already been refuted five times**, which is the exact waste OWNERSHIP
-4h(2) is about. The fix is a per-document attempt record written by `attempt.py` alongside the class
-record; it is not a one-line change and it was not attempted here.
+First reading: `ATTEMPTS.json` is keyed by class and `pending.py:1993` looks a row up as
+`open:401_trifold_brochure`, a key that "cannot exist". **That was wrong.** Verified after this run's
+own attempts were recorded: the file holds **87 row-id keys** (`open:364_event_ticket`,
+`open:374_org_chart`, ...), so the lookup and the key space are both right.
+
+The real defect is narrower and it is still real: `401_trifold_brochure` had **no row-id record at
+all** while its **five** prior attempts sat under the **class** keys it fails (`00_page_count`,
+`18_displacement`) - attempts recorded before the row-id convention and never carried across. So the
+row printed `attempts: 0 of 3`, and a run that reads that re-runs an approach already refuted five
+times, which is the waste OWNERSHIP 4h(2) names.
+
+Partly fixed in this run: when no row-id record exists, `pending.py` no longer prints a `0` that is
+not a measurement - it says there is no per-document record and points at the class rows. The
+remaining work is carrying class-recorded attempts onto the document row, which is a data migration
+and was not attempted here.
 
 ## 8. What was NOT done, plainly
 

@@ -1993,8 +1993,26 @@ def main(argv):
         _n = _st.get("attempts")
         _lim = _limit_for(it)
         if _n is not None or _lim:
-            print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
-                  % (_n if _n is not None else 0, _lim if _lim else "?"))
+            if _n is None:
+                # A ZERO HERE IS NOT A COUNT OF THIS DOCUMENT'S ATTEMPTS, AND IT READ AS ONE.
+                #
+                # `_st` is ATTEMPTS.json keyed "%s:%s" % (kind, who) - "open:401_trifold_brochure".
+                # That key space is right and 87 such rows exist, so the lookup is NOT broken. What is
+                # broken is the HISTORY behind it: measured 22 Dec, 401_trifold_brochure had NO row-id
+                # record while its five prior attempts sat under the CLASS keys it fails
+                # (00_page_count, 18_displacement) - attempts recorded before the row-id convention,
+                # never carried across. The row therefore printed "attempts: 0 of 3" and a run that
+                # read it would re-run an approach already refuted five times, which is the waste
+                # OWNERSHIP.md 4h(2) names. A zero that is not a measurement must not be printed as
+                # one; say what is known. The real fix is carrying class-recorded attempts onto the
+                # document row, recorded in
+                # FINDINGS/22DEC-GOOGLE-SUBSTITUTES-ITS-OWN-LINE-BOX-401-TRIFOLD-BOTH-CONSTRUCTS-BREAK-LO-22DEC-fixer.md.
+                print("   attempts: no per-document record (ATTEMPTS.json is keyed by class, not by "
+                      "document - read the class rows this document fails); limit %s"
+                      % (_lim if _lim else "?"))
+            else:
+                print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
+                      % (_n, _lim if _lim else "?"))
         print("   %s" % it["what"])
         print("   %s" % it["why"])
         print("")

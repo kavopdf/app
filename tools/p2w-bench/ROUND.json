@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797881153.8083186,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "03:29",
+        "claim": 1797974929.2852569,
+        "result": "Not a counter bug: pending.py's queue vs the 07 Dec snapshot's 26 still-open frozen rows (68 frozen, 141 deferred). Also independently caught the _apply_skip 2-tuple/3-tuple mismatch, which was reproduced and fixed in 769e19d24.",
+        "role": "Explore",
+        "title": "Pending 165 vs 27"
+      },
+      {
+        "at": "03:29",
+        "claim": 1797974929.2852569,
+        "result": "Proposed w:line written in points into a twips field - WRONG, that construct is deliberate (DocxWriter.java:275) and refuted at corpus scale on 18 Dec. Its measurements of the PDF baselines and docx internals were sound and led to the real mechanism: Google's line box is 1.20 em, not the 0.069 em HAIRLINE_EM floor.",
+        "role": "Explore",
+        "title": "Trifold vertical drift"
+      }
+    ],
     "agents_for_claim": 1797974929.2852569
   },
   "fixer_doing": "two arms built and refuted on LO; finding written; running selfcheck",
