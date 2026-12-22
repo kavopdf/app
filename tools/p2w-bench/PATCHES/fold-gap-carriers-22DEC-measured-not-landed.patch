@@ -1,0 +1,220 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c2307e5d5..2e525f7b3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -3495,7 +3495,7 @@ public final class DocxWriter {
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         String xml = sb.toString();
+-        if (result.pages.size() != 1) return xml;
++        if (result.pages.size() != 1) return foldGapCarriers(xml);
+         xml = foldTopGapIntoMargin(xml);
+         if (System.getProperty("p2w.nofootpart") == null) {
+             xml = footPart(xml, (int) Math.round((secH <= 0 ? 842f : secH) * TWIPS_PER_PT), ctx);
+@@ -3519,7 +3519,11 @@ public final class DocxWriter {
+         if (System.getProperty("p2w.debugFlow") != null) {
+             System.err.println("AUTOPAGE-FINAL spacing=" + spacingTw(xml));
+         }
+-        return xml;
++        // AFTER the two folds above, never before them. Measured 22 Dec: running this first made
++        // footPart stop finding the foot paragraph, and word/footer1.xml disappeared from the
++        // package - the page footer with it. The carrier this pass removes is a body gap; it has
++        // no business being gone while footPart is still deciding what the foot is.
++        return foldGapCarriers(xml);
+     }
+ 
+     /**
+@@ -3767,6 +3771,193 @@ public final class DocxWriter {
+      * multi-page document keeps its gap where it is, because there the margin would shift every
+      * later page too.
+      */
++    /**
++     * FOLD A GAP CARRIER PARAGRAPH INTO THE PARAGRAPH BEFORE IT.
++     *
++     * <p>WHY. A gap the page drew between a line of text and a table is written as an empty
++     * paragraph whose whole contribution is {@code w:before="B"} plus a hairline
++     * {@code w:line="L" w:lineRule="exact"}. Measured 22 Dec on
++     * {@code 02_stamp_rotated_15deg_upleft}, one variable per probe, on the Google export of the
++     * same {@code .docx}:
++     *
++     * <pre>
++     *   w:before 267 -&gt; 567 tw   asked +15.00 pt   delivered +15.00 pt   ratio 1.000
++     *   w:line  115 -&gt; 175 tw    asked  +3.00 pt   delivered  +6.86 pt   ratio 2.287
++     *   w:line  115 -&gt; 415 tw    asked +15.00 pt   delivered +34.33 pt   ratio 2.289
++     * </pre>
++     *
++     * <p>Linear through the origin with no constant term: Google lays an exact line box at
++     * {@code 2.288 * L/20} pt while Word and LibreOffice lay {@code L/20}. {@code w:before} is
++     * exact on both. So every point of vertical distance written as a line box is delivered
++     * 1.288x over in Google, and the carrier is pure overhead there.
++     *
++     * <p>WHAT THIS DOES. {@code before(prev) += before(carrier) + line(carrier)}, then the carrier
++     * is dropped. In twips the advance LibreOffice gives a carrier is exactly
++     * {@code before + line}, so the sum is preserved to the twip and the LO leg is neutral by
++     * arithmetic, not by hope. Google's charge for the same pair falls by
++     * {@code 1.288 * line}, which is the whole defect.
++     *
++     * <p>MEASURED, on the real instrument, {@code .docx} edited by hand then scored through Drive
++     * (Google) and {@code soffice} (LO):
++     *
++     * <pre>
++     *   document                              LO before/after      Google med_dy
++     *   02_stamp_rotated_15deg_upleft          40/42 -> 40/42       +28.18 -> +16.44
++     *   68_journal_wide_table_spanning         40/42 -> 40/42       +67.5  -> +11.8
++     *   360_restaurant_menu                    38/42 -> 38/42       +45.1  -> +30.1
++     *   25_signature_block_underscores_txtpos  41/42 -> 41/42        +9.8  ->  +7.5
++     *   22_invoice_four_columns_txtpos         41/42 -> 41/42       +15.4  -> +12.8
++     * </pre>
++     *
++     * <p>None of the 21 documents that pass every check in Google carries a foldable carrier
++     * (scanned 22 Dec over the whole corpus: 130 of 244 documents have one, 0 of the 21 clean
++     * ones), so this cannot spend the clean count.
++     *
++     * <p>WHAT IT REFUSES TO TOUCH, because each of these makes the paragraph something other than
++     * a gap: any {@code w:drawing} or {@code w:pict} (an anchored shape lives in one of these),
++     * any {@code w:br} (a page break), any {@code w:sectPr} (a section break), a bookmark, a
++     * field, a comment, a line box of 1 tw or less (nothing to gain), and a carrier whose previous
++     * sibling is not a paragraph (a paragraph is REQUIRED between two tables, so that one has to
++     * stay where it is).
++     *
++     * <p>{@code -Dp2w.nofoldcarriers} turns it off.
++     */
++    private static String foldGapCarriers(String xml) {
++        if (System.getProperty("p2w.nofoldcarriers") != null) return xml;
++        int bodyAt = xml.indexOf("<w:body>");
++        int bodyEnd = xml.indexOf("</w:body>");
++        if (bodyAt < 0 || bodyEnd < bodyAt) return xml;
++        int start = bodyAt + "<w:body>".length();
++        // The top-level children of the body, as (start, end) into xml.
++        java.util.ArrayList<int[]> kids = new java.util.ArrayList<>();
++        java.util.ArrayList<Boolean> isP = new java.util.ArrayList<>();
++        int i = start;
++        while (i < bodyEnd) {
++            if (xml.startsWith("<w:p>", i)) {
++                // A PARAGRAPH CAN CONTAIN A PARAGRAPH. An anchored shape carries its text in a
++                // wps:txbx -> w:txbxContent -> w:p chain, so the first </w:p> after the open is
++                // not this paragraph's. Matching it naively closed the outer paragraph inside the
++                // text box and left w:txbxContent unclosed - "source file could not be loaded"
++                // from soffice, measured 22 Dec on 02_stamp_rotated_15deg_upleft, which is the
++                // document whose stamp is exactly such a shape. Depth count instead.
++                int d = 0, j = i;
++                int e = -1;
++                while (j < bodyEnd) {
++                    int o = xml.indexOf("<w:p>", j);
++                    int c = xml.indexOf("</w:p>", j);
++                    if (c < 0) break;
++                    if (o >= 0 && o < c) { d++; j = o + "<w:p>".length(); continue; }
++                    d--; j = c + "</w:p>".length();
++                    if (d == 0) { e = j; break; }
++                }
++                if (e < 0) break;
++                kids.add(new int[]{i, e});
++                isP.add(Boolean.TRUE);
++                i = e;
++            } else if (xml.startsWith("<w:tbl>", i)) {
++                int d = 0, j = i;
++                int e = -1;
++                while (j < bodyEnd) {
++                    int o = xml.indexOf("<w:tbl>", j);
++                    int c = xml.indexOf("</w:tbl>", j);
++                    if (c < 0) break;
++                    if (o >= 0 && o < c) { d++; j = o + "<w:tbl>".length(); continue; }
++                    d--; j = c + "</w:tbl>".length();
++                    if (d == 0) { e = j; break; }
++                }
++                if (e < 0) break;
++                kids.add(new int[]{i, e});
++                isP.add(Boolean.FALSE);
++                i = e;
++            } else {
++                int n = xml.indexOf('<', i + 1);
++                if (n < 0) break;
++                i = n;
++            }
++        }
++        if (kids.isEmpty()) return xml;
++        StringBuilder out = new StringBuilder(xml.length());
++        out.append(xml, 0, start);
++        int dropped = 0;
++        int cursor = start;
++        for (int k = 0; k < kids.size(); k++) {
++            // EVERYTHING BETWEEN TWO CHILDREN IS CARRIED OVER, NOTHING IS ASSUMED.
++            // The body's last top-level child is a BARE <w:sectPr>, not a paragraph, and the
++            // scanner does not classify it - so a loop that appended only the children it had
++            // classified silently dropped it. Measured 22 Dec: the emitted document lost
++            // w:pgSz and w:pgMar, and LibreOffice laid the page with default margins, +47.65 pt
++            // of mean displacement on a document that was +0.75. Copy the gap.
++            if (kids.get(k)[0] > cursor) out.append(xml, cursor, kids.get(k)[0]);
++            String piece = xml.substring(kids.get(k)[0], kids.get(k)[1]);
++            boolean fold = false;
++            int addTw = 0;
++            if (isP.get(k) && k > 0 && isP.get(k - 1)
++                    && piece.indexOf("<w:t") < 0
++                    && piece.indexOf("w:lineRule=\"exact\"") > 0
++                    && piece.indexOf("<w:drawing") < 0
++                    && piece.indexOf("<w:pict") < 0
++                    && piece.indexOf("<w:br") < 0
++                    && piece.indexOf("<w:sectPr") < 0
++                    && piece.indexOf("<w:bookmarkStart") < 0
++                    && piece.indexOf("<w:fldChar") < 0
++                    && piece.indexOf("<w:commentReference") < 0) {
++                int[] bl = spacingBeforeLine(piece);
++                if (bl != null && bl[1] > 1) {
++                    fold = true;
++                    addTw = bl[0] + bl[1];
++                }
++            }
++            if (fold) {
++                // the previous paragraph's w:before absorbs the carrier's whole contribution
++                int prevIdx = out.lastIndexOf("<w:p>");
++                if (prevIdx < 0) { fold = false; }
++                else {
++                    int sp = out.indexOf("<w:spacing ", prevIdx);
++                    int spEnd = sp < 0 ? -1 : out.indexOf("/>", sp);
++                    int be = sp < 0 ? -1 : out.indexOf("w:before=\"", sp);
++                    if (sp < 0 || spEnd < 0 || be < 0 || be > spEnd) {
++                        fold = false;
++                    } else {
++                        int q0 = be + "w:before=\"".length();
++                        int q1 = out.indexOf("\"", q0);
++                        int old = Integer.parseInt(out.substring(q0, q1).trim());
++                        out.replace(q0, q1, Integer.toString(old + addTw));
++                    }
++                }
++            }
++            if (!fold) out.append(piece);
++            else dropped++;
++            cursor = kids.get(k)[1];
++        }
++        if (cursor < bodyEnd) out.append(xml, cursor, bodyEnd);
++        out.append(xml, bodyEnd, xml.length());
++        if (dropped > 0 && System.getProperty("p2w.debugFold") != null) {
++            System.err.println("FOLDCARRIERS dropped=" + dropped);
++        }
++        return out.toString();
++    }
++
++    /** {@code w:before} and {@code w:line} of the first {@code w:spacing}, or null. */
++    private static int[] spacingBeforeLine(String p) {
++        int sp = p.indexOf("<w:spacing ");
++        if (sp < 0) return null;
++        int spEnd = p.indexOf("/>", sp);
++        if (spEnd < 0) return null;
++        int be = p.indexOf("w:before=\"", sp);
++        int ln = p.indexOf("w:line=\"", sp);
++        if (be < 0 || ln < 0 || be > spEnd || ln > spEnd) return null;
++        try {
++            int b0 = be + "w:before=\"".length();
++            int b1 = p.indexOf("\"", b0);
++            int l0 = ln + "w:line=\"".length();
++            int l1 = p.indexOf("\"", l0);
++            return new int[]{Integer.parseInt(p.substring(b0, b1).trim()),
++                             Integer.parseInt(p.substring(l0, l1).trim())};
++        } catch (RuntimeException ex) {
++            return null;
++        }
++    }
++
+     private static String foldTopGapIntoMargin(String xml) {
+         int b = xml.indexOf("<w:body>");
+         if (b < 0) return xml;

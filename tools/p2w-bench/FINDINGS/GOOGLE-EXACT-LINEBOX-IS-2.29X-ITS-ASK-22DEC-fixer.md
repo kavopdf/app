@@ -176,3 +176,82 @@ steered by it was steering by the wrong number. §3 replaces it.
 
 `surgery.py` is not committed: it is a probe harness, and the probes it ran are recorded above as
 numbers, which is what has to survive.
+
+---
+
+## 8. The third arm — fold the carrier into the paragraph before it — WORKS, and is NOT landed
+
+This is the arm that follows from §3 and it is the first one in this class that is **neutral on the
+LibreOffice leg and an improvement on the Google leg at the same time**.
+
+**The construct.** A gap carrier's advance in LibreOffice, in twips, is exactly `before + line`
+(exact box). So
+
+    before(prev) += before(carrier) + line(carrier)      and delete the carrier
+
+preserves the LO advance **to the twip** — it is arithmetic, not a hope. Google's charge for the same
+pair falls by `1.288 * line`, because Google was charging the box at 2.288x and now charges nothing.
+
+**Measured, `.docx` edited by hand and then scored on both renderers through the real instruments:**
+
+| document | carriers folded | LO passed/total, before → after | Google `med_dy` |
+|:--|--:|:--|:--|
+| `02_stamp_rotated_15deg_upleft` | 2 (186 tw) | 40/42 → **40/42** | +28.18 → **+16.44** |
+| `68_journal_wide_table_spanning` | 1 (865 tw) | 40/42 → **40/42** | +67.5 → **+11.8** |
+| `360_restaurant_menu` | 2 (1021 tw) | 38/42 → **38/42** | +45.1 → **+30.1** |
+| `25_signature_block_underscores_txtpos` | 2 (413 tw) | 41/42 → **41/42** | +9.8 → **+7.5** |
+| `22_invoice_four_columns_txtpos` | 2 (106 tw) | 41/42 → **41/42** | +15.4 → **+12.8** |
+
+The failing-check list is **identical** on both legs for all five. `68_journal` moves 55.7 pt of
+median displacement, which is the 55.71 pt the arithmetic predicted from its 865 tw of carrier box.
+
+**It cannot spend the clean count.** Scanned over the whole corpus on 22 Dec: **130 of 244** documents
+carry a foldable carrier, and **0 of the 21** documents that pass every check in Google is one of
+them.
+
+**Built into the engine it reproduces the probe exactly** — Google 37/42, `med_dy` **+15.9**, LO
+median **+0.75**, unchanged. The patch is
+`tools/p2w-bench/PATCHES/fold-gap-carriers-22DEC-measured-not-landed.patch`.
+
+### Why it is not landed: the gate, and the gate is right
+
+    docx: 130 document(s) have NO measurement of the bytes this change produces:
+      02_stamp_rotated_15deg_upleft  its verdict is on document.xml 676fbcc4, this build emits e11fb248
+      ... and 118 more
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+The post-pass changes `word/document.xml` on 130 documents, so every one of their verdicts describes
+bytes the build no longer emits. Landing it means re-measuring those 130 on **both** legs — the
+LibreOffice leg through `gverify.py --lo`, the Google leg through `gone.py` — and the engine stamp
+moves as well, so the Google records of all 244 go stale at once. That is the correct price and this
+run did not have the slot left to pay it; reverting the engine and keeping the patch is the honest
+alternative, and it is what was done.
+
+**The next run's first job is to land this.** The measurement plan, in order:
+
+1. apply `PATCHES/fold-gap-carriers-22DEC-measured-not-landed.patch`
+2. `corpus-convert.py --force -j 6` (4.0 min measured on this pod)
+3. `gh release create fixfold --title ... && gh release upload fixfold out/*.docx` for the 130, then
+   `gone.py --tag fixfold --suffix fold22dec --stems-from <the 130>` — it writes the Google verdicts
+   as it lands each one, so a run cut off keeps what it measured
+4. `gverify.py --lo <name>` for the same 130
+5. `regress.py --check`
+
+### Two bugs found while building it, both worth knowing
+
+**A paragraph can contain a paragraph.** An anchored shape carries its text in a
+`wps:txbx → w:txbxContent → w:p` chain, so the first `</w:p>` after `<w:p>` is not the outer
+paragraph's. Matching it naively closed the outer paragraph inside the text box, left
+`w:txbxContent` unclosed, and `soffice` answered **"source file could not be loaded"**. Depth count.
+The document that found it is this one, whose stamp is exactly such a shape.
+
+**The body's last top-level child is a bare `<w:sectPr>`, not a paragraph.** A scanner that classifies
+paragraphs and tables and then appends only the children it classified silently dropped it: the
+emitted document lost `w:pgSz` and `w:pgMar`, LibreOffice laid the page on default margins, and the
+same document that reads **+0.75 pt** read **+47.65 pt**. Copy every byte between two children.
+Both bugs produced a document that looked structurally right and measured 10-30 points wrong, which
+is why the both-legs measurement before any commit is not a formality.
+
+**And one ordering rule.** The pass must run **after** `foldTopGapIntoMargin` and **after**
+`footPart`, never before. Run first, `footPart` stopped finding the foot paragraph and
+`word/footer1.xml` disappeared from the package — the page footer with it.
