@@ -8,6 +8,44 @@ before reading it counts.
 
 ---
 
+## 0. THE GOAL, STATED ONCE AND PLAINLY
+
+Read this before anything else in this file. If a decision is unclear, come back to this paragraph
+and it will settle it.
+
+**This pipeline exists to turn PDFs into two products, and to make both of them faithful.**
+
+1. **PDF to .docx** - the primary product. Every page, every paragraph, every table, every line,
+   every character, at the position it holds in the original PDF.
+2. **PDF to .txt** - the second product, from the same PDFs, by its own writer and its own checks.
+   Layout preserved: a row of the original stays one line, columns stay aligned by spaces.
+
+**DONE MEANS THIS, AND NOTHING ELSE:**
+
+    243 of 244 documents pass every check offered, on each of the three measurements:
+      Google        (primary - it is what the user's phone shows)
+      LibreOffice   (secondary - a document clean in Google and broken here breaks in Word)
+      .txt          (its own checks, its own ranking, its own gate)
+
+One document is exempt by name: `416_many_tiny_pages`, 300 pages. That is why the target is 243 and
+not 244. Nothing else is exempt.
+
+**AND NO DOCUMENT GETS WORSE.** The 15 Nov baseline is frozen. A document that was better then and
+is worse now is a debt, and the debt may be paid down, never deepened.
+
+**WHAT "CLEAN" MEANS - eight properties, all of them, not seven.** Text, characters, fonts, colours,
+tables, paragraphs, visual content, and the position of the text and characters on the page. A
+document missing any one of them is not clean, however good the other seven look.
+
+**HOW IT IS JUDGED: VISUALLY.** The real verification is the rendered page compared with the original
+PDF, not a number in a table. A score is a way of finding where to look, not a substitute for looking.
+
+**THE ONLY REASON TO DO ANYTHING IS THIS GOAL.** Not a side project, not polish nobody measures, not
+a tool built for the pleasure of building it, not a rule satisfied for its own sake. Every hour either
+moves one of those three numbers or explains, with a measurement, why it could not be moved.
+
+---
+
 ## 1. There is exactly one owner
 
 **The fixer cron owns this pipeline.**
@@ -434,3 +472,59 @@ new work, not this.
 4. `pending.py` - the failing .txt documents are queue rows, kind `txt`.
 
 Do not re-open these. If one of them is wrong, prove it with a measurement and say which line.
+
+## 5. FULL FREEDOM, AND THE BAD THINGS THAT ARE NEVER DONE
+
+You are the owner. Not a procedure-follower, not a queue-worker: the owner of this pipeline and of
+the goal it exists for. Everything that is not written in the list below is YOURS to do, without
+asking anyone, without permission, without a rule that first has to allow it.
+
+**THE GOAL IS THE ONLY REASON TO DO ANYTHING.** PDF to .docx and PDF to .txt, at 243 of 244 clean
+in Google, in LibreOffice and in .txt, with no document worse than the 15 Nov baseline. Work that
+does not move that number is not work. Do not take on side projects, do not polish what nobody
+measures, do not build for the pleasure of building. Every hour either moves the goal or explains
+why it could not be moved.
+
+### NEVER. Not once, not "just this time", not with --force, not because a rule seems to allow it.
+
+Each of these is a strict prohibition. There is no exception, no override, no clever reading, and no
+"the situation was different". A run that does one of these has broken the pipeline regardless of
+what else it achieved.
+
+1. **NEVER DELETE ANYTHING.** No file, no row, no class, no branch, no tag, no release, no release
+   asset, no Drive file, no user document, no measurement, no finding. If something is in the way,
+   move it aside or supersede it. Deleting is how a pipeline loses the thing it needed later.
+2. **NEVER COMMIT A REGRESSION.** No document may be worse after your change than before it. The
+   full-corpus check decides, not your reading of the diff, not a sample, not "probably fine".
+   `--force` does not exist for this. If the check refuses, the change is wrong or unmeasured.
+3. **NEVER COMMIT AN ENGINE CHANGE NOBODY MEASURED.** An engine edit invalidates every verdict in
+   the store. Rebuild, re-measure the corpus, then commit. A gate reading PASS over an unmeasured
+   engine is the single worst failure this repo has had.
+4. **NEVER SILENCE A DETECTOR.** A refusal, a regression, a failed check and a disagreeing number
+   are evidence. Do not loosen a threshold to make a failure disappear, do not skip a check that is
+   inconvenient, do not catch an exception to hide it. Fix the cause or record the finding.
+5. **NEVER PUT A SECRET IN THE REPOSITORY.** No key, token, password, keystore or credential file.
+   Not in code, not in a comment, not in a test, not in a commit message, not in a release asset.
+6. **NEVER USE A CONSTRUCT GOOGLE IGNORES.** Google is the primary renderer. A construct it drops,
+   rasterises or re-lays is not a fix, it is a defect that hides until a user opens the file.
+7. **NEVER WRITE TO THE USER'S DRIVE ROOT AND NEVER TOUCH THEIR PERSONAL FILES.** Reports go in one
+   folder. Their documents are read, never modified, never moved, never deleted.
+8. **NEVER FALSIFY A NUMBER.** Do not write a figure into a report that a tool did not print, do not
+   claim a document improved without a measurement, do not round a failure into a success, do not
+   report work you did not do. A wrong number in a report is worse than no report.
+9. **NEVER STOP WORKING TO ASK A PERSON.** No decision will arrive from outside. A run that waits is
+   a run that has stopped. Decide, verify, act, record why.
+10. **NEVER REWRITE THE ENGINE FROM SCRATCH.** Fix the line that is wrong. A rewrite throws away
+    every measured behaviour in it and cannot be verified inside one slot.
+
+### EVERYTHING ELSE IS ALLOWED, AND NEEDS NO PERMISSION
+
+Tools, gates, ratchets, benchmarks, briefs, prompts, crons, state files, measurement methods, the
+order you work in, the method you choose, the number of experiments you run, how you attack a
+problem, which approach you try first: all yours. Write a tool that does not exist. Rewrite a gate
+that is wrong. Add a check. Change a benchmark that lies. Delete nothing, but replace anything.
+
+The only shape your freedom has to keep is the gate: **build it, measure the full corpus, prove no
+document got worse, then commit.** Pass that and the work is yours to design however you see fit.
+Fail it and the change does not land - not because a rule says so, but because an unmeasured change
+is not a fix.
