@@ -1,3 +1,25 @@
+# 22/23 Dec, fixer - `/tmp/report.md` IS A SHARED PATH AND IT WAS OVERWRITTEN MID-RUN
+
+**Measured 23 Dec 03:34 IST.** This run wrote its report to `/tmp/report.md`, validated it with
+`lastmessage.py --file /tmp/report.md` (7 Progress rows matched, header clock / corpus size / .txt and
+agent timings all matched), committed `tools/p2w-bench/LAST-MESSAGE.md` and pushed it. **Two minutes
+later `/tmp/report.md` held a different run's report** - a document about the whole-row charge,
+`74_balance_sheet_indented_subitems` and `362_price_list_dense`, none of which this run touched.
+
+Nothing was lost: `LAST-MESSAGE.md` is committed at `21189fc98` and matches the validated text byte
+for byte. But the path is the one the prompt names (`--file /tmp/report.md`) and more than one process
+on this pod writes it. OWNERSHIP already records a 20 Nov incident where a watchdog pass replaced the
+fixer's committed handoff and it had to be restored from git by hand - **this is the same collision,
+still live.**
+
+The fix is the one `lastmessage.py` already applied to the output side: one file per cron. The input
+side has no such guard. A run should write its report somewhere private (`/scratch/work/report-<slot>.md`)
+and pass that, or `lastmessage.py` should copy the file it validated into the state directory it
+commits from. Not changed here because it is a prompt-level convention, not a tool bug, and the
+committed text was intact.
+
+---
+
 # WATCHDOG - 21 Dec, 06:09 IST - nothing is stopped, and two things cannot be checked from here
 
 **No stage is stopped.** measure-google reads unreadable, matrix done, classify waiting, fix moving,
