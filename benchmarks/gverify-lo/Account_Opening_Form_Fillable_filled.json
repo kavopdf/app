@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render": "/scratch/tmp/lo-one-xvizzg0c/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/tmp/lo-one-fxiuo6p8/Account_Opening_Form_Fillable_filled.pdf",
   "passed": 28,
   "total": 47,
   "failed": [
@@ -24,7 +24,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -500,7 +500,7 @@
     },
     "42_justification_edges": {
       "source": 20,
-      "render": 7,
+      "render": 6,
       "ok": false
     },
     "43_within_10pt_x": {
@@ -664,5 +664,5 @@
   "document": "Account_Opening_Form_Fillable_filled",
   "name": "Account_Opening_Form_Fillable_filled",
   "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
-  "render_file": "/scratch/tmp/lo-one-xvizzg0c/Account_Opening_Form_Fillable_filled.pdf"
+  "render_file": "/scratch/tmp/lo-one-fxiuo6p8/Account_Opening_Form_Fillable_filled.pdf"
 }

@@ -1,247 +1,271 @@
 {
- "at": "2026-12-18T08:55:53",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.4,
-  "med_dy": 7.3,
-  "n_out": 33,
-  "out_runs": [
-   {
-    "abs_pt": 42.94,
-    "dy": 42.94,
-    "size": 8.0,
-    "text": "Signature / Thumb impression of member"
-   },
-   {
-    "abs_pt": 42.72,
-    "dy": 42.72,
-    "size": 9.0,
-    "text": "I declare that the particulars given abo"
-   },
-   {
-    "abs_pt": 42.72,
-    "dy": 42.72,
-    "size": 9.0,
-    "text": "Place: Bengaluru"
-   },
-   {
-    "abs_pt": 42.72,
-    "dy": 42.72,
-    "size": 9.0,
-    "text": "Date: 12-08-2025"
-   },
-   {
-    "abs_pt": 42.58,
-    "dy": 42.58,
-    "size": 9.5,
-    "text": "Certificate of employer"
-   },
-   {
-    "abs_pt": 41.97,
-    "dy": 41.97,
-    "size": 9.5,
-    "text": "48,620.00"
-   },
-   {
-    "abs_pt": 41.95,
-    "dy": 41.95,
-    "size": 9.0,
-    "text": "Certified that the member has ceased to "
-   },
-   {
-    "abs_pt": 39.49,
-    "dy": 39.49,
-    "size": 9.5,
-    "text": "1 year, 0 months, 29 days"
-   },
-   {
-    "abs_pt": 37.01,
-    "dy": 37.01,
-    "size": 9.5,
-    "text": "No"
-   },
-   {
-    "abs_pt": 34.54,
-    "dy": 34.54,
-    "size": 9.5,
-    "text": "Resignation \u2014 Form 19 and Form 10C"
-   },
-   {
-    "abs_pt": 32.06,
-    "dy": 32.06,
-    "size": 9.5,
-    "text": "31-07-2025"
-   },
-   {
-    "abs_pt": 29.58,
-    "dy": 29.58,
-    "size": 9.5,
-    "text": "02-07-2024"
-   },
-   {
-    "abs_pt": 27.1,
-    "dy": 27.1,
-    "size": 9.5,
-    "text": "Nagar Urban Co-operative Bank, Basavanag"
-   },
-   {
-    "abs_pt": 24.63,
-    "dy": 24.63,
-    "size": 9.5,
-    "text": "NUCB0000189"
-   },
-   {
-    "abs_pt": 22.15,
-    "dy": 22.15,
-    "size": 9.5,
-    "text": "018922104471"
-   },
-   {
-    "abs_pt": 19.67,
-    "dy": 19.67,
-    "size": 9.5,
-    "text": "ABCPR4471K"
-   },
-   {
-    "abs_pt": 17.19,
-    "dy": 17.19,
-    "size": 9.5,
-    "text": "XXXX XXXX 4471"
-   },
-   {
-    "abs_pt": 14.72,
-    "dy": 14.72,
-    "size": 9.5,
-    "text": "KNBNG00447120000999"
-   },
-   {
-    "abs_pt": 12.24,
-    "dy": 12.24,
-    "size": 9.5,
-    "text": "101247884471"
-   },
-   {
-    "abs_pt": 9.76,
-    "dy": 9.76,
-    "size": 9.5,
-    "text": "Marital Status"
-   },
-   {
-    "abs_pt": 9.76,
-    "dy": 9.76,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 9.76,
-    "dy": 9.76,
-    "size": 9.5,
-    "text": "Unmarried"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": -9.28,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 8.06,
-    "dy": 8.06,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 7.28,
-    "dy": 7.28,
-    "size": 9.5,
-    "text": "Gender"
-   },
-   {
-    "abs_pt": 7.28,
-    "dy": 7.28,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 7.28,
-    "dy": 7.28,
-    "size": 9.5,
-    "text": "Female"
-   },
-   {
-    "abs_pt": 6.81,
-    "dy": -6.81,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 5.58,
-    "dy": 5.58,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 9.5,
-    "text": "Date of Birth"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 9.5,
-    "text": ":"
-   },
-   {
-    "abs_pt": 4.8,
-    "dy": 4.8,
-    "size": 9.5,
-    "text": "14-03-2004"
-   },
-   {
-    "abs_pt": 4.33,
-    "dy": -4.33,
-    "size": 9.5,
-    "text": ":"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 33,
-    "page": 1,
-    "runs": 48,
-    "worst_over_tolerance": 15.34,
-    "worst_pt": 42.94
-   }
-  ],
-  "runs_matched": 48,
-  "worst_dy": 42.9
- },
- "docxml": "40b52f0e8d0658bbde3f670e59a7191367e47606ae7aaa51a828c5da4a3f17cf",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/21_form_labels_x60_values_x300_txtpos.pdf",
+ "render": "google",
+ "passed": 40,
+ "total": 42,
  "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
   "43_within_10pt_x",
   "47_margins"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 21,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 66,
+   "render": 66,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "med_dy": -1.3,
+    "worst_dy": 2.3,
+    "med_dx": -0.4,
+    "bad_pages": [],
+    "runs_matched": 66,
+    "pages": [],
+    "n_out": 0,
+    "out_runs": []
+   }
+  },
+  "23_line_pitch": {
+   "source": 24.0,
+   "render": 24.0,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 36,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 21,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 21,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 73,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.0,
+   "render": 18,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 7692,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.0,
+   "worst_unregistered": 18,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 18,
+     "worst_pt": 129.4
+    }
+   ]
+  }
+ },
+ "document": "21_form_labels_x60_values_x300_txtpos",
  "name": "21_form_labels_x60_values_x300_txtpos",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 37,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/21_form_labels_x60_values_x300_txtpos.pdf",
+ "render_file": "/scratch/work/renders-live/21_form_labels_x60_values_x300_txtpos.pdf",
+ "docxml": "5a5f4d2cd20ee8b51324b7cb8f4848c10966108eac1ae615441b3206b6170a4a",
+ "want": 1,
+ "pages": 1
 }

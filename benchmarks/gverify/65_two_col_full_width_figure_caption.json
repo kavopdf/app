@@ -1,126 +1,351 @@
 {
- "at": "2026-12-19T04:20:31",
- "checks": "410325-1797651695",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 104.6,
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 155.41,
-    "dy": 155.41,
-    "size": 8.8,
-    "text": "forty trees. Yield was recorded for five"
-   },
-   {
-    "abs_pt": 146.27,
-    "dy": 146.27,
-    "size": 8.8,
-    "text": "replicated four times in a randomised bl"
-   },
-   {
-    "abs_pt": 137.11,
-    "dy": 137.11,
-    "size": 8.8,
-    "text": "cent, and removal of seventy five per ce"
-   },
-   {
-    "abs_pt": 127.96,
-    "dy": 127.96,
-    "size": 8.8,
-    "text": "twenty five per cent of the shade canopy"
-   },
-   {
-    "abs_pt": 118.8,
-    "dy": 118.8,
-    "size": 8.8,
-    "text": "Four treatments were compared: no shade "
-   },
-   {
-    "abs_pt": 109.65,
-    "dy": 109.65,
-    "size": 8.8,
-    "text": "plots from the third year onwards."
-   },
-   {
-    "abs_pt": 99.58,
-    "dy": 99.58,
-    "size": 8.8,
-    "text": "uniform age and planting material."
-   },
-   {
-    "abs_pt": 99.58,
-    "dy": 99.58,
-    "size": 8.8,
-    "text": "which rose sharply in the fifty and seve"
-   },
-   {
-    "abs_pt": 44.69,
-    "dy": 44.69,
-    "size": 9.5,
-    "text": "H. S. Prakash, K. R. Gowda and Ananya Ra"
-   },
-   {
-    "abs_pt": 33.77,
-    "dy": 33.77,
-    "size": 12.5,
-    "text": "Canopy management and yield in shaded ar"
-   },
-   {
-    "abs_pt": 21.02,
-    "dy": 21.02,
-    "size": 8.0,
-    "text": "Volume 41  \u2022  Number 2  \u2022  April to June"
-   },
-   {
-    "abs_pt": 11.1,
-    "dy": 11.1,
-    "size": 11.0,
-    "text": "JOURNAL OF PLANTATION SCIENCE"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 12,
-    "page": 1,
-    "runs": 12,
-    "worst_over_tolerance": 50.46,
-    "worst_pt": 155.41
-   }
-  ],
-  "runs_matched": 12,
-  "worst_dy": 155.4
- },
- "docxml": "bf7af182cec0abf97b6750464a2de612a3cb2aaea433bc39ea3bddc5bfcd91d8",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
+ "render": "google",
+ "passed": 34,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "23_line_pitch",
   "44_header_footer",
   "45_char_accuracy",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 535,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 74,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 7,
+   "render": 3,
+   "ok": false,
+   "detail": "the share of the text a colour carries moved: #000000 +13.2 %, #595959 -11.7 %"
+  },
+  "14_filled_shapes": {
+   "source": 387,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 47,
+   "render": 11,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 99.0,
+    "worst_dy": 144.8,
+    "med_dx": -0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 11,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 11,
+      "n_out": 11,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 144.78,
+      "worst_over_tolerance": 47.01
+     }
+    ],
+    "n_out": 11,
+    "out_runs": [
+     {
+      "abs_pt": 144.78,
+      "dy": 144.78,
+      "size": 8.8,
+      "text": "forty trees. Yield was recorded for five"
+     },
+     {
+      "abs_pt": 135.63,
+      "dy": 135.63,
+      "size": 8.8,
+      "text": "replicated four times in a randomised bl"
+     },
+     {
+      "abs_pt": 126.48,
+      "dy": 126.48,
+      "size": 8.8,
+      "text": "cent, and removal of seventy five per ce"
+     },
+     {
+      "abs_pt": 117.32,
+      "dy": 117.32,
+      "size": 8.8,
+      "text": "twenty five per cent of the shade canopy"
+     },
+     {
+      "abs_pt": 108.17,
+      "dy": 108.17,
+      "size": 8.8,
+      "text": "Four treatments were compared: no shade "
+     },
+     {
+      "abs_pt": 99.01,
+      "dy": 99.01,
+      "size": 8.8,
+      "text": "plots from the third year onwards."
+     },
+     {
+      "abs_pt": 88.7,
+      "dy": 88.7,
+      "size": 8.8,
+      "text": "which rose sharply in the fifty and seve"
+     },
+     {
+      "abs_pt": 44.69,
+      "dy": 44.69,
+      "size": 9.5,
+      "text": "H. S. Prakash, K. R. Gowda and Ananya Ra"
+     },
+     {
+      "abs_pt": 33.77,
+      "dy": 33.77,
+      "size": 12.5,
+      "text": "Canopy management and yield in shaded ar"
+     },
+     {
+      "abs_pt": 21.02,
+      "dy": 21.02,
+      "size": 8.0,
+      "text": "Volume 41  \u2022  Number 2  \u2022  April to June"
+     },
+     {
+      "abs_pt": 11.1,
+      "dy": 11.1,
+      "size": 11.0,
+      "text": "JOURNAL OF PLANTATION SCIENCE"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 74,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 91,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 2,
+   "ok": false
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 66,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 1,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 130391,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 15,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 1,
+   "render": 0,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 1,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "65_two_col_full_width_figure_caption",
  "name": "65_two_col_full_width_figure_caption",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "46770e54f61dc0928ac7a52a8527db04362c5694a1f8ac0fb62db418751fb789",
- "pages": 1,
- "passed": 33,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
+ "render_file": "/scratch/work/renders-live/65_two_col_full_width_figure_caption.pdf",
+ "docxml": "2633aa81d330f5eb3c955e4660f2f7a122aab7da0e8a23c1b6557e5d971c4fe8",
+ "want": 1,
+ "pages": 1
 }

@@ -1,280 +1,518 @@
 {
- "name": "74_balance_sheet_indented_subitems",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-20T05:09:12",
+ "source": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
+ "render": "google",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch"
+  "43_within_10pt_x"
  ],
- "want": 1,
- "pages": 1,
- "displacement": {
-  "med_dy": 18.0,
-  "worst_dy": 29.4,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 54,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 54,
-    "n_out": 49,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 29.35,
-    "worst_over_tolerance": 9.87
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 54,
+   "render": 53,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 11.2,
+    "worst_dy": 15.5,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 53,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 53,
+      "n_out": 44,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 15.51,
+      "worst_over_tolerance": 5.09
+     }
+    ],
+    "n_out": 44,
+    "out_runs": [
+     {
+      "abs_pt": 15.51,
+      "dy": 15.51,
+      "size": 8.7,
+      "text": "                 TOTAL"
+     },
+     {
+      "abs_pt": 15.51,
+      "dy": 15.51,
+      "size": 8.7,
+      "text": "1,09,65,610.00"
+     },
+     {
+      "abs_pt": 15.51,
+      "dy": 15.51,
+      "size": 8.7,
+      "text": "1,04,83,180.00"
+     },
+     {
+      "abs_pt": 12.31,
+      "dy": 12.31,
+      "size": 8.0,
+      "text": "Sub-items are indented by fixed amounts,"
+     },
+     {
+      "abs_pt": 12.31,
+      "dy": 12.31,
+      "size": 8.0,
+      "text": "that has no rule beside it. Indentation "
+     },
+     {
+      "abs_pt": 12.23,
+      "dy": 12.23,
+      "size": 8.5,
+      "text": "Chartered Accountants"
+     },
+     {
+      "abs_pt": 12.16,
+      "dy": 12.16,
+      "size": 8.7,
+      "text": "                 Provision for gratuity"
+     },
+     {
+      "abs_pt": 12.16,
+      "dy": 12.16,
+      "size": 8.7,
+      "text": "74,000.00"
+     },
+     {
+      "abs_pt": 12.16,
+      "dy": 12.16,
+      "size": 8.7,
+      "text": "57,600.00"
+     },
+     {
+      "abs_pt": 12.1,
+      "dy": 12.1,
+      "size": 9.0,
+      "text": "S. Prakash, Partner"
+     },
+     {
+      "abs_pt": 12.1,
+      "dy": 12.1,
+      "size": 9.0,
+      "text": "Vijaya Prakash and Associates"
+     },
+     {
+      "abs_pt": 12.1,
+      "dy": 12.1,
+      "size": 9.0,
+      "text": "As per our report of even date"
+     },
+     {
+      "abs_pt": 11.91,
+      "dy": 11.91,
+      "size": 8.7,
+      "text": "                 Provision for taxation"
+     },
+     {
+      "abs_pt": 11.91,
+      "dy": 11.91,
+      "size": 8.7,
+      "text": "2,10,000.00"
+     },
+     {
+      "abs_pt": 11.91,
+      "dy": 11.91,
+      "size": 8.7,
+      "text": "1,84,000.00"
+     },
+     {
+      "abs_pt": 11.69,
+      "dy": 11.69,
+      "size": 8.7,
+      "text": "                 Surplus in statement of"
+     },
+     {
+      "abs_pt": 11.69,
+      "dy": 11.69,
+      "size": 8.7,
+      "text": "34,86,410.00"
+     },
+     {
+      "abs_pt": 11.69,
+      "dy": 11.69,
+      "size": 8.7,
+      "text": "28,12,880.00"
+     },
+     {
+      "abs_pt": 11.66,
+      "dy": 11.66,
+      "size": 8.7,
+      "text": "        (c)  Short term provisions"
+     },
+     {
+      "abs_pt": 11.66,
+      "dy": 11.66,
+      "size": 8.7,
+      "text": "2,84,000.00"
+     },
+     {
+      "abs_pt": 11.66,
+      "dy": 11.66,
+      "size": 8.7,
+      "text": "2,41,600.00"
+     },
+     {
+      "abs_pt": 11.41,
+      "dy": 11.41,
+      "size": 8.7,
+      "text": "        (b)  Other current liabilities"
+     },
+     {
+      "abs_pt": 11.41,
+      "dy": 11.41,
+      "size": 8.7,
+      "text": "4,18,400.00"
+     },
+     {
+      "abs_pt": 11.41,
+      "dy": 11.41,
+      "size": 8.7,
+      "text": "3,92,100.00"
+     },
+     {
+      "abs_pt": 11.16,
+      "dy": 11.16,
+      "size": 8.7,
+      "text": "        (a)  Trade payables"
+     },
+     {
+      "abs_pt": 11.16,
+      "dy": 11.16,
+      "size": 8.7,
+      "text": "18,42,600.00"
+     },
+     {
+      "abs_pt": 11.16,
+      "dy": 11.16,
+      "size": 8.7,
+      "text": "16,84,200.00"
+     },
+     {
+      "abs_pt": 10.42,
+      "dy": 10.42,
+      "size": 8.7,
+      "text": "                 General reserve"
+     },
+     {
+      "abs_pt": 10.42,
+      "dy": 10.42,
+      "size": 8.7,
+      "text": "8,00,000.00"
+     },
+     {
+      "abs_pt": 10.42,
+      "dy": 10.42,
+      "size": 8.7,
+      "text": "8,00,000.00"
+     },
+     {
+      "abs_pt": 9.14,
+      "dy": 9.14,
+      "size": 8.7,
+      "text": "        (b)  Reserves and surplus"
+     },
+     {
+      "abs_pt": 9.14,
+      "dy": 9.14,
+      "size": 8.7,
+      "text": "42,86,410.00"
+     },
+     {
+      "abs_pt": 9.14,
+      "dy": 9.14,
+      "size": 8.7,
+      "text": "36,12,880.00"
+     },
+     {
+      "abs_pt": 8.28,
+      "dy": 8.28,
+      "size": 9.0,
+      "text": "2.  Non-current liabilities"
+     },
+     {
+      "abs_pt": 8.16,
+      "dy": 8.16,
+      "size": 8.7,
+      "text": "        (a)  Long term borrowings"
+     },
+     {
+      "abs_pt": 8.16,
+      "dy": 8.16,
+      "size": 8.7,
+      "text": "24,50,000.00"
+     },
+     {
+      "abs_pt": 8.16,
+      "dy": 8.16,
+      "size": 8.7,
+      "text": "28,90,000.00"
+     },
+     {
+      "abs_pt": 7.94,
+      "dy": 7.94,
+      "size": 8.7,
+      "text": "        (b)  Deferred tax liability"
+     },
+     {
+      "abs_pt": 7.94,
+      "dy": 7.94,
+      "size": 8.7,
+      "text": "1,84,200.00"
+     },
+     {
+      "abs_pt": 7.94,
+      "dy": 7.94,
+      "size": 8.7,
+      "text": "1,62,400.00"
+     }
+    ]
    }
-  ],
-  "n_out": 49,
-  "out_runs": [
-   {
-    "abs_pt": 29.35,
-    "dy": 29.35,
-    "size": 8.5,
-    "text": "Chartered Accountants"
-   },
-   {
-    "abs_pt": 28.41,
-    "dy": 28.41,
-    "size": 9.0,
-    "text": "S. Prakash, Partner"
-   },
-   {
-    "abs_pt": 28.41,
-    "dy": 28.41,
-    "size": 9.0,
-    "text": "Vijaya Prakash and Associates"
-   },
-   {
-    "abs_pt": 26.47,
-    "dy": 26.47,
-    "size": 8.7,
-    "text": "                 TOTAL"
-   },
-   {
-    "abs_pt": 26.47,
-    "dy": 26.47,
-    "size": 8.7,
-    "text": "1,09,65,610.00"
-   },
-   {
-    "abs_pt": 26.47,
-    "dy": 26.47,
-    "size": 8.7,
-    "text": "1,04,83,180.00"
-   },
-   {
-    "abs_pt": 25.33,
-    "dy": 25.33,
-    "size": 9.0,
-    "text": "For KAVERI TEXTILES"
-   },
-   {
-    "abs_pt": 25.33,
-    "dy": 25.33,
-    "size": 9.0,
-    "text": "As per our report of even date"
-   },
-   {
-    "abs_pt": 23.28,
-    "dy": 23.28,
-    "size": 8.0,
-    "text": "Sub-items are indented by fixed amounts,"
-   },
-   {
-    "abs_pt": 23.27,
-    "dy": 23.27,
-    "size": 8.0,
-    "text": "that has no rule beside it. Indentation "
-   },
-   {
-    "abs_pt": 23.12,
-    "dy": 23.12,
-    "size": 8.7,
-    "text": "                 Provision for gratuity"
-   },
-   {
-    "abs_pt": 23.12,
-    "dy": 23.12,
-    "size": 8.7,
-    "text": "74,000.00"
-   },
-   {
-    "abs_pt": 23.12,
-    "dy": 23.12,
-    "size": 8.7,
-    "text": "57,600.00"
-   },
-   {
-    "abs_pt": 22.87,
-    "dy": 22.87,
-    "size": 8.7,
-    "text": "                 Provision for taxation"
-   },
-   {
-    "abs_pt": 22.87,
-    "dy": 22.87,
-    "size": 8.7,
-    "text": "2,10,000.00"
-   },
-   {
-    "abs_pt": 22.87,
-    "dy": 22.87,
-    "size": 8.7,
-    "text": "1,84,000.00"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.7,
-    "text": "        (c)  Short term provisions"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.7,
-    "text": "2,84,000.00"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.7,
-    "text": "2,41,600.00"
-   },
-   {
-    "abs_pt": 22.37,
-    "dy": 22.37,
-    "size": 8.7,
-    "text": "        (b)  Other current liabilities"
-   },
-   {
-    "abs_pt": 22.37,
-    "dy": 22.37,
-    "size": 8.7,
-    "text": "4,18,400.00"
-   },
-   {
-    "abs_pt": 22.37,
-    "dy": 22.37,
-    "size": 8.7,
-    "text": "3,92,100.00"
-   },
-   {
-    "abs_pt": 22.12,
-    "dy": 22.12,
-    "size": 8.7,
-    "text": "        (a)  Trade payables"
-   },
-   {
-    "abs_pt": 22.12,
-    "dy": 22.12,
-    "size": 8.7,
-    "text": "18,42,600.00"
-   },
-   {
-    "abs_pt": 22.12,
-    "dy": 22.12,
-    "size": 8.7,
-    "text": "16,84,200.00"
-   },
-   {
-    "abs_pt": 18.79,
-    "dy": 18.79,
-    "size": 9.0,
-    "text": "3.  Current liabilities"
-   },
-   {
-    "abs_pt": 17.99,
-    "dy": 17.99,
-    "size": 8.7,
-    "text": "        (b)  Deferred tax liability"
-   },
-   {
-    "abs_pt": 17.99,
-    "dy": 17.99,
-    "size": 8.7,
-    "text": "1,84,200.00"
-   },
-   {
-    "abs_pt": 17.99,
-    "dy": 17.99,
-    "size": 8.7,
-    "text": "1,62,400.00"
-   },
-   {
-    "abs_pt": 15.34,
-    "dy": 15.34,
-    "size": 8.7,
-    "text": "                 Surplus in statement of"
-   },
-   {
-    "abs_pt": 15.34,
-    "dy": 15.34,
-    "size": 8.7,
-    "text": "34,86,410.00"
-   },
-   {
-    "abs_pt": 15.34,
-    "dy": 15.34,
-    "size": 8.7,
-    "text": "28,12,880.00"
-   },
-   {
-    "abs_pt": 14.56,
-    "dy": 14.56,
-    "size": 8.7,
-    "text": "        (a)  Long term borrowings"
-   },
-   {
-    "abs_pt": 14.56,
-    "dy": 14.56,
-    "size": 8.7,
-    "text": "24,50,000.00"
-   },
-   {
-    "abs_pt": 14.56,
-    "dy": 14.56,
-    "size": 8.7,
-    "text": "28,90,000.00"
-   },
-   {
-    "abs_pt": 14.07,
-    "dy": 14.07,
-    "size": 8.7,
-    "text": "                 General reserve"
-   },
-   {
-    "abs_pt": 14.07,
-    "dy": 14.07,
-    "size": 8.7,
-    "text": "8,00,000.00"
-   },
-   {
-    "abs_pt": 14.07,
-    "dy": 14.07,
-    "size": 8.7,
-    "text": "8,00,000.00"
-   },
-   {
-    "abs_pt": 12.8,
-    "dy": 12.8,
-    "size": 8.7,
-    "text": "        (b)  Reserves and surplus"
-   },
-   {
-    "abs_pt": 12.8,
-    "dy": 12.8,
-    "size": 8.7,
-    "text": "42,86,410.00"
+  },
+  "23_line_pitch": {
+   "source": 17.0,
+   "render": 18.3,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 96,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 2,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 724,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "docxml": "93b325c5f6249d8df665c479d0d5cbf97873126f747b132707e4a5f03309a24a",
- "engine": "a252139c6eb989ca",
- "checks_stamp": "sha1:5b05aab2fe0b34a9"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 2,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "74_balance_sheet_indented_subitems",
+ "name": "74_balance_sheet_indented_subitems",
+ "source_file": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
+ "render_file": "/scratch/work/renders-live/74_balance_sheet_indented_subitems.pdf",
+ "docxml": "bc0f25d9b20deff252040e700cb65a0fe50dd6415833243db2de6c4c2d2ca58f",
+ "want": 1,
+ "pages": 1
 }

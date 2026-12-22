@@ -1,281 +1,8 @@
 {
- "at": "2026-12-19T04:56:32",
- "checks": "410325-1797655943",
- "displacement": {
-  "bad_pages": [
-   0,
-   1
-  ],
-  "med_dx": -0.3,
-  "med_dy": -40.8,
-  "n_out": 81,
-  "out_runs": [
-   {
-    "abs_pt": 148.02,
-    "dy": 148.02,
-    "size": 8.9,
-    "text": "annotated by two annotators working inde"
-   },
-   {
-    "abs_pt": 138.85,
-    "dy": 138.85,
-    "size": 8.9,
-    "text": "collected from an internal conversion se"
-   },
-   {
-    "abs_pt": 129.67,
-    "dy": 129.67,
-    "size": 8.9,
-    "text": "spreads supplied by a publisher, and 215"
-   },
-   {
-    "abs_pt": 120.5,
-    "dy": 120.5,
-    "size": 8.9,
-    "text": "archive of IEEE conference proceedings, "
-   },
-   {
-    "abs_pt": 116.22,
-    "dy": -116.22,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 110.71,
-    "dy": 110.71,
-    "size": 8.9,
-    "text": "Our evaluation corpus is drawn from thre"
-   },
-   {
-    "abs_pt": 110.41,
-    "dy": 110.41,
-    "size": 9.2,
-    "text": "I. Introduction"
-   },
-   {
-    "abs_pt": 98.5,
-    "dy": 98.5,
-    "size": 8.6,
-    "text": "Index Terms\u2014"
-   },
-   {
-    "abs_pt": 97.1,
-    "dy": 97.1,
-    "size": 8.4,
-    "text": "document conversion, reading order, colu"
-   },
-   {
-    "abs_pt": 94.72,
-    "dy": -94.72,
-    "size": 7.4,
-    "text": "TR-2023-04, Document Engineering Group, "
-   },
-   {
-    "abs_pt": 91.44,
-    "dy": -91.44,
-    "size": 7.4,
-    "text": "[6] P. Nair, \"Line-level reordering for "
-   },
-   {
-    "abs_pt": 89.43,
-    "dy": 89.43,
-    "size": 8.4,
-    "text": "the method fails."
-   },
-   {
-    "abs_pt": 89.29,
-    "dy": -89.29,
-    "size": 7.4,
-    "text": "2002, pp. 188\u2013199."
-   },
-   {
-    "abs_pt": 86.01,
-    "dy": -86.01,
-    "size": 7.4,
-    "text": "[5] T. Breuel, \"Two geometric algorithms"
-   },
-   {
-    "abs_pt": 83.86,
-    "dy": -83.86,
-    "size": 7.4,
-    "text": "in Proc. ACL, 2021, pp. 88\u201397."
-   },
-   {
-    "abs_pt": 80.83,
-    "dy": 80.83,
-    "size": 8.4,
-    "text": "the number of pages requiring manual cor"
-   },
-   {
-    "abs_pt": 80.58,
-    "dy": -80.58,
-    "size": 7.4,
-    "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
-   },
-   {
-    "abs_pt": 78.43,
-    "dy": -78.43,
-    "size": 7.4,
-    "text": "2020."
-   },
-   {
-    "abs_pt": 74.69,
-    "dy": -74.69,
-    "size": 7.4,
-    "text": "scanned periodicals,\" Int. J. Document A"
-   },
-   {
-    "abs_pt": 72.23,
-    "dy": 72.23,
-    "size": 8.4,
-    "text": "documents the median line ordering accur"
-   },
-   {
-    "abs_pt": 72.04,
-    "dy": -72.04,
-    "size": 7.6,
-    "text": "TABLE I."
-   },
-   {
-    "abs_pt": 72.04,
-    "dy": -72.04,
-    "size": 7.6,
-    "text": " Line ordering accuracy by document clas"
-   },
-   {
-    "abs_pt": 71.41,
-    "dy": -71.41,
-    "size": 7.4,
-    "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
-   },
-   {
-    "abs_pt": 70.23,
-    "dy": -70.23,
-    "size": 8.9,
-    "text": "positive rate under three per cent on ou"
-   },
-   {
-    "abs_pt": 69.26,
-    "dy": -69.26,
-    "size": 7.4,
-    "text": "documents with complex layouts,\" in Proc"
-   },
-   {
-    "abs_pt": 68.6,
-    "dy": -68.6,
-    "size": 8.9,
-    "text": "the full text width before it will cut a"
-   },
-   {
-    "abs_pt": 66.97,
-    "dy": -66.97,
-    "size": 8.9,
-    "text": "whitespace run of at least 2.4 times the"
-   },
-   {
-    "abs_pt": 65.98,
-    "dy": -65.98,
-    "size": 7.4,
-    "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
-   },
-   {
-    "abs_pt": 65.35,
-    "dy": -65.35,
-    "size": 8.9,
-    "text": "have continued. In practice the detector"
-   },
-   {
-    "abs_pt": 63.83,
-    "dy": -63.83,
-    "size": 7.4,
-    "text": "112\u2013121."
-   },
-   {
-    "abs_pt": 63.72,
-    "dy": -63.72,
-    "size": 8.9,
-    "text": "detected reliably, and a false boundary "
-   },
-   {
-    "abs_pt": 63.63,
-    "dy": 63.63,
-    "size": 8.4,
-    "text": "column structure, removes the specific f"
-   },
-   {
-    "abs_pt": 62.1,
-    "dy": -62.1,
-    "size": 8.9,
-    "text": "The approach has an obvious cost: band b"
-   },
-   {
-    "abs_pt": 60.47,
-    "dy": -60.47,
-    "size": 8.9,
-    "text": "because the failure is now structural ra"
-   },
-   {
-    "abs_pt": 60.1,
-    "dy": -60.1,
-    "size": 7.4,
-    "text": "reading order,\" in Proc. ACM Symp. Docum"
-   },
-   {
-    "abs_pt": 58.84,
-    "dy": -58.84,
-    "size": 8.9,
-    "text": "the standard deviation of accuracy falls"
-   },
-   {
-    "abs_pt": 57.22,
-    "dy": -57.22,
-    "size": 8.9,
-    "text": "reduces variance: on the 39 pages with a"
-   },
-   {
-    "abs_pt": 56.81,
-    "dy": -56.81,
-    "size": 7.4,
-    "text": "[1] B. Lovegrove and D. Brailsford, \"A m"
-   },
-   {
-    "abs_pt": 55.59,
-    "dy": -55.59,
-    "size": 8.9,
-    "text": "two-column case with a spanning element."
-   },
-   {
-    "abs_pt": 55.3,
-    "dy": -55.3,
-    "size": 9.2,
-    "text": "References"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 18,
-    "page": 1,
-    "runs": 18,
-    "worst_over_tolerance": 47.52,
-    "worst_pt": 148.02
-   },
-   {
-    "budget": 4,
-    "every_run_out": true,
-    "n_out": 63,
-    "page": 2,
-    "runs": 63,
-    "worst_over_tolerance": 41.51,
-    "worst_pt": 116.22
-   }
-  ],
-  "runs_matched": 81,
-  "worst_dy": 148.0
- },
- "docxml": "d080d170804971e7e534ecba6ddc42a8475081007a76b677bc60ae1e45538a44",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
+ "render": "google",
+ "passed": 38,
+ "total": 47,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
@@ -287,18 +14,558 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 2505,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 52,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 1003120,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 134,
+   "render": 81,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 2,
+   "ok": false,
+   "detail": {
+    "med_dy": -40.8,
+    "worst_dy": 144.9,
+    "med_dx": -0.3,
+    "bad_pages": [
+     0,
+     1
+    ],
+    "runs_matched": 81,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 18,
+      "n_out": 18,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 144.94,
+      "worst_over_tolerance": 46.53
+     },
+     {
+      "page": 2,
+      "runs": 63,
+      "n_out": 63,
+      "budget": 4,
+      "every_run_out": true,
+      "worst_pt": 116.22,
+      "worst_over_tolerance": 41.51
+     }
+    ],
+    "n_out": 81,
+    "out_runs": [
+     {
+      "abs_pt": 144.94,
+      "dy": 144.94,
+      "size": 8.9,
+      "text": "annotated by two annotators working inde"
+     },
+     {
+      "abs_pt": 135.77,
+      "dy": 135.77,
+      "size": 8.9,
+      "text": "collected from an internal conversion se"
+     },
+     {
+      "abs_pt": 126.59,
+      "dy": 126.59,
+      "size": 8.9,
+      "text": "spreads supplied by a publisher, and 215"
+     },
+     {
+      "abs_pt": 117.42,
+      "dy": 117.42,
+      "size": 8.9,
+      "text": "archive of IEEE conference proceedings, "
+     },
+     {
+      "abs_pt": 116.22,
+      "dy": -116.22,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 108.44,
+      "dy": 108.44,
+      "size": 8.9,
+      "text": "Our evaluation corpus is drawn from thre"
+     },
+     {
+      "abs_pt": 108.14,
+      "dy": 108.14,
+      "size": 9.2,
+      "text": "I. Introduction"
+     },
+     {
+      "abs_pt": 98.5,
+      "dy": 98.5,
+      "size": 8.6,
+      "text": "Index Terms\u2014"
+     },
+     {
+      "abs_pt": 97.1,
+      "dy": 97.1,
+      "size": 8.4,
+      "text": "document conversion, reading order, colu"
+     },
+     {
+      "abs_pt": 94.72,
+      "dy": -94.72,
+      "size": 7.4,
+      "text": "TR-2023-04, Document Engineering Group, "
+     },
+     {
+      "abs_pt": 91.44,
+      "dy": -91.44,
+      "size": 7.4,
+      "text": "[6] P. Nair, \"Line-level reordering for "
+     },
+     {
+      "abs_pt": 89.43,
+      "dy": 89.43,
+      "size": 8.4,
+      "text": "the method fails."
+     },
+     {
+      "abs_pt": 89.29,
+      "dy": -89.29,
+      "size": 7.4,
+      "text": "2002, pp. 188\u2013199."
+     },
+     {
+      "abs_pt": 86.01,
+      "dy": -86.01,
+      "size": 7.4,
+      "text": "[5] T. Breuel, \"Two geometric algorithms"
+     },
+     {
+      "abs_pt": 83.86,
+      "dy": -83.86,
+      "size": 7.4,
+      "text": "in Proc. ACL, 2021, pp. 88\u201397."
+     },
+     {
+      "abs_pt": 80.83,
+      "dy": 80.83,
+      "size": 8.4,
+      "text": "the number of pages requiring manual cor"
+     },
+     {
+      "abs_pt": 80.58,
+      "dy": -80.58,
+      "size": 7.4,
+      "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
+     },
+     {
+      "abs_pt": 78.43,
+      "dy": -78.43,
+      "size": 7.4,
+      "text": "2020."
+     },
+     {
+      "abs_pt": 74.69,
+      "dy": -74.69,
+      "size": 7.4,
+      "text": "scanned periodicals,\" Int. J. Document A"
+     },
+     {
+      "abs_pt": 72.23,
+      "dy": 72.23,
+      "size": 8.4,
+      "text": "documents the median line ordering accur"
+     },
+     {
+      "abs_pt": 72.04,
+      "dy": -72.04,
+      "size": 7.6,
+      "text": "TABLE I."
+     },
+     {
+      "abs_pt": 72.04,
+      "dy": -72.04,
+      "size": 7.6,
+      "text": " Line ordering accuracy by document clas"
+     },
+     {
+      "abs_pt": 71.41,
+      "dy": -71.41,
+      "size": 7.4,
+      "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
+     },
+     {
+      "abs_pt": 70.23,
+      "dy": -70.23,
+      "size": 8.9,
+      "text": "positive rate under three per cent on ou"
+     },
+     {
+      "abs_pt": 69.26,
+      "dy": -69.26,
+      "size": 7.4,
+      "text": "documents with complex layouts,\" in Proc"
+     },
+     {
+      "abs_pt": 68.6,
+      "dy": -68.6,
+      "size": 8.9,
+      "text": "the full text width before it will cut a"
+     },
+     {
+      "abs_pt": 66.97,
+      "dy": -66.97,
+      "size": 8.9,
+      "text": "whitespace run of at least 2.4 times the"
+     },
+     {
+      "abs_pt": 65.98,
+      "dy": -65.98,
+      "size": 7.4,
+      "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+     },
+     {
+      "abs_pt": 65.35,
+      "dy": -65.35,
+      "size": 8.9,
+      "text": "have continued. In practice the detector"
+     },
+     {
+      "abs_pt": 63.83,
+      "dy": -63.83,
+      "size": 7.4,
+      "text": "112\u2013121."
+     },
+     {
+      "abs_pt": 63.72,
+      "dy": -63.72,
+      "size": 8.9,
+      "text": "detected reliably, and a false boundary "
+     },
+     {
+      "abs_pt": 63.63,
+      "dy": 63.63,
+      "size": 8.4,
+      "text": "column structure, removes the specific f"
+     },
+     {
+      "abs_pt": 62.1,
+      "dy": -62.1,
+      "size": 8.9,
+      "text": "The approach has an obvious cost: band b"
+     },
+     {
+      "abs_pt": 60.47,
+      "dy": -60.47,
+      "size": 8.9,
+      "text": "because the failure is now structural ra"
+     },
+     {
+      "abs_pt": 60.1,
+      "dy": -60.1,
+      "size": 7.4,
+      "text": "reading order,\" in Proc. ACM Symp. Docum"
+     },
+     {
+      "abs_pt": 58.84,
+      "dy": -58.84,
+      "size": 8.9,
+      "text": "the standard deviation of accuracy falls"
+     },
+     {
+      "abs_pt": 57.22,
+      "dy": -57.22,
+      "size": 8.9,
+      "text": "reduces variance: on the 39 pages with a"
+     },
+     {
+      "abs_pt": 56.81,
+      "dy": -56.81,
+      "size": 7.4,
+      "text": "[1] B. Lovegrove and D. Brailsford, \"A m"
+     },
+     {
+      "abs_pt": 55.59,
+      "dy": -55.59,
+      "size": 8.9,
+      "text": "two-column case with a spanning element."
+     },
+     {
+      "abs_pt": 55.3,
+      "dy": -55.3,
+      "size": 9.2,
+      "text": "References"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 12.4,
+   "render": 18.2,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 16,
+   "ok": false,
+   "detail": {
+    "wrap": 0,
+    "line_on_line": 16,
+    "anchored": 0
+   }
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 52,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 1,
+   "ok": false
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 54,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 1,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 148034,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    2
+   ],
+   "render": [
+    0,
+    2
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 24,
+   "render": 24,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 1,
+   "render": 0,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 1,
+   "margin_bad": [
+    {
+     "page": 1,
+     "source": 45,
+     "render": 126
+    }
+   ],
+   "indent_bad": []
+  }
+ },
+ "document": "academic-paper-ieee-2col-abstract",
  "name": "academic-paper-ieee-2col-abstract",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "35973d3f2bce861302e6d4b160c5bc0a33c974afea8531bf91b6ae1b56377626",
- "pages": 2,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 2
+ "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
+ "render_file": "/scratch/work/renders-live/academic-paper-ieee-2col-abstract.pdf",
+ "docxml": "dd19099b141f07fdfed1ea7df4ebb5abb92ec857a37c8b01a656643f75f9a2c7",
+ "want": 2,
+ "pages": 2
 }

@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "pageA-03",
-   "pageA-04"
-  ],
-  "attempts": 5,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797266079.9142616,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "21:51",
-  "started_ts": 1797265301.6221526,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - slot cleared by a force release",
-  "duration_min": 13.0
- },
- {
-  "agents": [
    "pageA-05",
    "nextA-01"
   ],
@@ -1097,5 +1078,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 20.9
+ },
+ {
+  "started_ts": 1797964125.045996,
+  "started": "23:58",
+  "ended_ts": 1797964238.017216,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 1.9
  }
 ]

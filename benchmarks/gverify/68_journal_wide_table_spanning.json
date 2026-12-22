@@ -1,280 +1,518 @@
 {
- "name": "68_journal_wide_table_spanning",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-20T05:09:06",
+ "source": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
+ "render": "google",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "want": 1,
- "pages": 1,
- "displacement": {
-  "med_dy": 67.5,
-  "worst_dy": 78.7,
-  "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 74,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 74,
-    "n_out": 68,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 78.7,
-    "worst_over_tolerance": 25.55
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 14,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 9538,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 74,
+   "render": 74,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 54.9,
+    "worst_dy": 55.9,
+    "med_dx": -0.4,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 74,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 74,
+      "n_out": 59,
+      "budget": 4,
+      "every_run_out": false,
+      "worst_pt": 55.94,
+      "worst_over_tolerance": 19.49
+     }
+    ],
+    "n_out": 59,
+    "out_runs": [
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "Indicator"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "2019-20"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "2020-21"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "2021-22"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "2022-23"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "2023-24"
+     },
+     {
+      "abs_pt": 55.94,
+      "dy": 55.94,
+      "size": 8.2,
+      "text": "CAGR"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "Procurement (lakh litres)"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "318.4"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "341.2"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "362.8"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "402.1"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "434.2"
+     },
+     {
+      "abs_pt": 55.69,
+      "dy": 55.69,
+      "size": 8.2,
+      "text": "8.1%"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "Functional societies"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "112"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "118"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "121"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "125"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "128"
+     },
+     {
+      "abs_pt": 55.44,
+      "dy": 55.44,
+      "size": 8.2,
+      "text": "3.4%"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "Member producers"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "21,480"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "22,910"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "24,110"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "25,860"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "27,412"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "6.3%"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "Societies in loss"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "17"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "15"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "13"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "11"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "9"
+     },
+     {
+      "abs_pt": 55.19,
+      "dy": 55.19,
+      "size": 8.2,
+      "text": "-14.6%"
+     },
+     {
+      "abs_pt": 54.94,
+      "dy": 54.94,
+      "size": 8.2,
+      "text": "Realisation per litre (Rs.)"
+     },
+     {
+      "abs_pt": 54.94,
+      "dy": 54.94,
+      "size": 8.2,
+      "text": "31.24"
+     },
+     {
+      "abs_pt": 54.94,
+      "dy": 54.94,
+      "size": 8.2,
+      "text": "32.86"
+     },
+     {
+      "abs_pt": 54.94,
+      "dy": 54.94,
+      "size": 8.2,
+      "text": "34.42"
+     },
+     {
+      "abs_pt": 54.94,
+      "dy": 54.94,
+      "size": 8.2,
+      "text": "36.10"
+     }
+    ]
    }
-  ],
-  "n_out": 68,
-  "out_runs": [
-   {
-    "abs_pt": 78.7,
-    "dy": 78.7,
-    "size": 8.8,
-    "text": "consecutive years."
-   },
-   {
-    "abs_pt": 78.14,
-    "dy": 78.14,
-    "size": 8.8,
-    "text": "in loss fell steadily, though nine socie"
-   },
-   {
-    "abs_pt": 78.14,
-    "dy": 78.14,
-    "size": 8.8,
-    "text": "both columns of the page."
-   },
-   {
-    "abs_pt": 74.83,
-    "dy": 74.83,
-    "size": 8.8,
-    "text": "average quantity supplied per member. Th"
-   },
-   {
-    "abs_pt": 74.83,
-    "dy": 74.83,
-    "size": 8.8,
-    "text": "change in the product mix towards cow mi"
-   },
-   {
-    "abs_pt": 71.52,
-    "dy": 71.52,
-    "size": 8.8,
-    "text": "of the growth in membership, indicating "
-   },
-   {
-    "abs_pt": 71.52,
-    "dy": 71.52,
-    "size": 8.8,
-    "text": "reflecting both the revision of the proc"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "Indicator"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "2019-20"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "2020-21"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "2021-22"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "2022-23"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "2023-24"
-   },
-   {
-    "abs_pt": 68.26,
-    "dy": 68.26,
-    "size": 8.2,
-    "text": "CAGR"
-   },
-   {
-    "abs_pt": 68.22,
-    "dy": 68.22,
-    "size": 8.8,
-    "text": "Procurement grew at a compound rate of 8"
-   },
-   {
-    "abs_pt": 68.22,
-    "dy": 68.22,
-    "size": 8.8,
-    "text": "Realisation per litre improved in every "
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "Procurement (lakh litres)"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "318.4"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "341.2"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "362.8"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "402.1"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "434.2"
-   },
-   {
-    "abs_pt": 68.01,
-    "dy": 68.01,
-    "size": 8.2,
-    "text": "8.1%"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "Functional societies"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "112"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "118"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "121"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "125"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "128"
-   },
-   {
-    "abs_pt": 67.76,
-    "dy": 67.76,
-    "size": 8.2,
-    "text": "3.4%"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "Member producers"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "21,480"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "22,910"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "24,110"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "25,860"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "27,412"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "6.3%"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "Societies in loss"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "17"
-   },
-   {
-    "abs_pt": 67.51,
-    "dy": 67.51,
-    "size": 8.2,
-    "text": "15"
+  },
+  "23_line_pitch": {
+   "source": 19.0,
+   "render": 18.8,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 7,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 14,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 81425,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 49,
+   "render": 7,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "docxml": "5fd2d47fc27b3e8a446044450e33ecab88743b2b8d311406792389a42c4e1af5",
- "engine": "a252139c6eb989ca",
- "checks_stamp": "sha1:5b05aab2fe0b34a9"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "68_journal_wide_table_spanning",
+ "name": "68_journal_wide_table_spanning",
+ "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
+ "render_file": "/scratch/work/renders-live/68_journal_wide_table_spanning.pdf",
+ "docxml": "525216fbed8a4900dfbf2d0eae8b53f4282016f8426c3dc054a50a30111c140e",
+ "want": 1,
+ "pages": 1
 }

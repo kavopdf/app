@@ -6354,7 +6354,36 @@ public final class DocxWriter {
                 // before a tab stop, so nothing moves on the page - but any reader that joins a
                 // paragraph's w:t elements (this project's own gate does) still sees two words
                 // instead of "Member NameAnanya Rangappa".
-                sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+                //
+                // AND THE RUN CARRIES THE TYPE IT SITS IN. A run with no w:rPr takes
+                // docDefaults (sz=22, 11 pt) and a line box is sized by its TALLEST run, so a
+                // bare separator run made every tabbed flow line 1.15 x 11 pt tall whatever the
+                // page drew it at, and the excess accumulated down the block. Measured 22 Dec
+                // 2026 on bank-statement-5-pages through the real Drive loop: the three
+                // account-header rows are drawn at an 11.00 pt pitch and each rendered 15.4 pt
+                // tall (dy -0.76 -> +3.70 -> +8.63 against the page, one step per row), while
+                // the table under them, whose cells carry no separator run, is out by a
+                // different and much smaller amount. The size is the run's OWN, taken from the
+                // field before the tab, so the box is the page's box and not a default one.
+                PdfToWord.Run sepLike = null;
+                for (PdfToWord.Run r : cols.get(i - 1).runs) {
+                    if (!r.text.isEmpty()) sepLike = r;
+                }
+                if (sepLike != null) {
+                    sb.append("<w:r><w:rPr>");
+                    if (sepLike.font != null && !sepLike.font.isEmpty()) {
+                        String face = esc(faceName(sepLike.font));
+                        sb.append("<w:rFonts w:ascii=\"").append(face)
+                                .append("\" w:hAnsi=\"").append(face)
+                                .append("\" w:cs=\"").append(face).append("\"/>");
+                    }
+                    int half = Math.max(2, Math.round(sepLike.sizePt * 2f));
+                    sb.append("<w:sz w:val=\"").append(half).append("\"/>")
+                            .append("<w:szCs w:val=\"").append(half).append("\"/></w:rPr>")
+                            .append("<w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+                } else {
+                    sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+                }
             }
             for (PdfToWord.Run run : cols.get(i).runs) {
                 if (run.text.isEmpty()) continue;

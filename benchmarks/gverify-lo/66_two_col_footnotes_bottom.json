@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render": "/scratch/tmp/lo-one-35m0q9l4/66_two_col_footnotes_bottom.pdf",
+  "render": "/scratch/tmp/lo-one-m3_j8lvi/66_two_col_footnotes_bottom.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -48,7 +48,7 @@
     },
     "17_matched_runs": {
       "source": 31,
-      "render": 15,
+      "render": 12,
       "ok": false
     },
     "18_displacement": {
@@ -57,55 +57,37 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 237.1,
+        "worst_dy": 259.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 15,
+        "runs_matched": 12,
         "pages": [
           {
             "page": 1,
-            "runs": 15,
-            "n_out": 4,
+            "runs": 12,
+            "n_out": 1,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 237.15,
-            "worst_over_tolerance": 77.0
+            "worst_pt": 259.65,
+            "worst_over_tolerance": 84.3
           }
         ],
-        "n_out": 4,
+        "n_out": 1,
         "out_runs": [
           {
-            "abs_pt": 237.15,
-            "dy": 237.15,
+            "abs_pt": 259.65,
+            "dy": 259.65,
             "size": 8.8,
             "text": "per cent of the samples below the minimu"
-          },
-          {
-            "abs_pt": 215.37,
-            "dy": 215.37,
-            "size": 8.8,
-            "text": "Two samples tested positive for starch a"
-          },
-          {
-            "abs_pt": 215.31,
-            "dy": 215.31,
-            "size": 8.8,
-            "text": "Fat content averaged 4.12 per cent, marg"
-          },
-          {
-            "abs_pt": 215.31,
-            "dy": 215.31,
-            "size": 8.8,
-            "text": "societies concerned have been asked to i"
           }
         ]
       }
     },
     "23_line_pitch": {
-      "source": 12.3,
-      "render": 12.3,
+      "source": 14.0,
+      "render": 14.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -296,5 +278,5 @@
   "document": "66_two_col_footnotes_bottom",
   "name": "66_two_col_footnotes_bottom",
   "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
-  "render_file": "/scratch/tmp/lo-one-35m0q9l4/66_two_col_footnotes_bottom.pdf"
+  "render_file": "/scratch/tmp/lo-one-m3_j8lvi/66_two_col_footnotes_bottom.pdf"
 }

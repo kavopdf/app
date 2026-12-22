@@ -1,12 +1,3 @@
-| 21 Dec 23:10 | fixer | slot claimed - fixer running |
-| 21 Dec 23:37 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (1/? moved) |
-| 22 Dec 01:02 | fixer | slot claimed - fixer running |
-| 22 Dec 01:14 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 22 Dec 01:19 | fixer | attempt 18_displacement -> reverted (1/? moved) |
-| 22 Dec 01:23 | fixer | slot FORCED released - no reason given |
-| 22 Dec 02:16 | fixer | slot claimed - fixer running |
-| 22 Dec 03:11 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (0/? moved) |
-| 22 Dec 03:37 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 22 Dec 03:37 | fixer | slot FORCED released - no reason given |
 | 22 Dec 01:59 | fixer | slot claimed - fixer running |
 | 22 Dec 02:44 | fixer | slot FORCED released - no reason given |
@@ -199,3 +190,11 @@
 | 22 Dec 22:48 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
 | 22 Dec 22:50 | fixer | slot FORCED released - no reason given |
 | 22 Dec 23:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:00 | fixer | slot claimed - fixer running |
+| 23 Dec 00:01 | fixer | slot claimed - fixer running |

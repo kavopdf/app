@@ -1,8 +1,6 @@
 {
- "name": "script-mixed-indian-07",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-22T13:04:15",
+ "source": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
+ "render": "google",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -12,152 +10,374 @@
   "18_displacement",
   "23_line_pitch"
  ],
- "want": 1,
- "pages": 1,
- "displacement": {
-  "med_dy": 114.4,
-  "worst_dy": 232.1,
-  "med_dx": -0.5,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
-    "n_out": 20,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 232.11,
-    "worst_over_tolerance": 73.69
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 29,
+   "render": 17,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 93.8,
+    "worst_dy": 231.0,
+    "med_dx": -0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 17,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 17,
+      "n_out": 17,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 231.0,
+      "worst_over_tolerance": 73.33
+     }
+    ],
+    "n_out": 17,
+    "out_runs": [
+     {
+      "abs_pt": 231.0,
+      "dy": 231.0,
+      "size": 9.0,
+      "text": "All four sections are set from one font "
+     },
+     {
+      "abs_pt": 213.84,
+      "dy": 213.84,
+      "size": 11.0,
+      "text": "\u09ac\u09be\u0982\u09b2\u09be"
+     },
+     {
+      "abs_pt": 200.34,
+      "dy": 200.34,
+      "size": 11.0,
+      "text": "\u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9."
+     },
+     {
+      "abs_pt": 187.35,
+      "dy": 187.35,
+      "size": 11.0,
+      "text": "\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bc6\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
+     },
+     {
+      "abs_pt": 174.36,
+      "dy": 174.36,
+      "size": 11.0,
+      "text": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0ba8\u0bbe\u0ba9\u0bcd\u0b95\u0bc1 \u0bae"
+     },
+     {
+      "abs_pt": 161.37,
+      "dy": 161.37,
+      "size": 11.0,
+      "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"
+     },
+     {
+      "abs_pt": 120.57,
+      "dy": 120.57,
+      "size": 11.0,
+      "text": "\u0939\u093f\u0902\u0926\u0940"
+     },
+     {
+      "abs_pt": 108.14,
+      "dy": 108.14,
+      "size": 11.0,
+      "text": "back from one font family to the next."
+     },
+     {
+      "abs_pt": 93.81,
+      "dy": 93.81,
+      "size": 11.0,
+      "text": "or column. The English passage checks La"
+     },
+     {
+      "abs_pt": 79.48,
+      "dy": 79.48,
+      "size": 11.0,
+      "text": "This single page carries four writing sy"
+     },
+     {
+      "abs_pt": 65.88,
+      "dy": 65.88,
+      "size": 8.5,
+      "text": "ENGLISH"
+     },
+     {
+      "abs_pt": 54.61,
+      "dy": 54.61,
+      "size": 9.5,
+      "text": "One sheet, four languages \u00b7 font fallbac"
+     },
+     {
+      "abs_pt": 40.77,
+      "dy": 40.77,
+      "size": 17.0,
+      "text": "-"
+     },
+     {
+      "abs_pt": 40.77,
+      "dy": 40.77,
+      "size": 17.0,
+      "text": " / "
+     },
+     {
+      "abs_pt": 40.77,
+      "dy": 40.77,
+      "size": 17.0,
+      "text": "script page"
+     },
+     {
+      "abs_pt": 40.77,
+      "dy": 40.77,
+      "size": 11.0,
+      "text": "\u092c\u0939\u0941\u092d\u093e\u0937\u0940 \u092a\u0943\u0937\u094d\u0920"
+     },
+     {
+      "abs_pt": 17.61,
+      "dy": 17.61,
+      "size": 17.0,
+      "text": "Multi"
+     }
+    ]
    }
-  ],
-  "n_out": 20,
-  "out_runs": [
-   {
-    "abs_pt": 232.11,
-    "dy": 232.11,
-    "size": 9.0,
-    "text": "All four sections are set from one font "
-   },
-   {
-    "abs_pt": 214.95,
-    "dy": 214.95,
-    "size": 11.0,
-    "text": "\u09ac\u09be\u0982\u09b2\u09be"
-   },
-   {
-    "abs_pt": 201.44,
-    "dy": 201.44,
-    "size": 11.0,
-    "text": "\u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9."
-   },
-   {
-    "abs_pt": 188.45,
-    "dy": 188.45,
-    "size": 11.0,
-    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd\u0baa\u0bcd"
-   },
-   {
-    "abs_pt": 188.45,
-    "dy": 188.45,
-    "size": 11.0,
-    "text": "\u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bbf\u0bb2\u0bcd"
-   },
-   {
-    "abs_pt": 188.45,
-    "dy": 188.45,
-    "size": 11.0,
-    "text": "\u0b8e\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
-   },
-   {
-    "abs_pt": 188.45,
-    "dy": 188.45,
-    "size": 11.0,
-    "text": "\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bc6\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
-   },
-   {
-    "abs_pt": 174.36,
-    "dy": 174.36,
-    "size": 11.0,
-    "text": "\u0b87\u0ba8\u0bcd\u0ba4\u0baa\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0ba8\u0bbe\u0ba9\u0bcd\u0b95\u0bc1 \u0bae"
-   },
-   {
-    "abs_pt": 161.37,
-    "dy": 161.37,
-    "size": 11.0,
-    "text": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"
-   },
-   {
-    "abs_pt": 120.57,
-    "dy": 120.57,
-    "size": 11.0,
-    "text": "\u0939\u093f\u0902\u0926\u0940"
-   },
-   {
-    "abs_pt": 108.14,
-    "dy": 108.14,
-    "size": 11.0,
-    "text": "back from one font family to the next."
-   },
-   {
-    "abs_pt": 93.81,
-    "dy": 93.81,
-    "size": 11.0,
-    "text": "or column. The English passage checks La"
-   },
-   {
-    "abs_pt": 79.48,
-    "dy": 79.48,
-    "size": 11.0,
-    "text": "This single page carries four writing sy"
-   },
-   {
-    "abs_pt": 65.88,
-    "dy": 65.88,
-    "size": 8.5,
-    "text": "ENGLISH"
-   },
-   {
-    "abs_pt": 54.61,
-    "dy": 54.61,
-    "size": 9.5,
-    "text": "One sheet, four languages \u00b7 font fallbac"
-   },
-   {
-    "abs_pt": 40.77,
-    "dy": 40.77,
-    "size": 17.0,
-    "text": "-"
-   },
-   {
-    "abs_pt": 40.77,
-    "dy": 40.77,
-    "size": 17.0,
-    "text": " / "
-   },
-   {
-    "abs_pt": 40.77,
-    "dy": 40.77,
-    "size": 17.0,
-    "text": "script page"
-   },
-   {
-    "abs_pt": 40.77,
-    "dy": 40.77,
-    "size": 11.0,
-    "text": "\u092c\u0939\u0941\u092d\u093e\u0937\u0940 \u092a\u0943\u0937\u094d\u0920"
-   },
-   {
-    "abs_pt": 17.61,
-    "dy": 17.61,
-    "size": 17.0,
-    "text": "Multi"
+  },
+  "23_line_pitch": {
+   "source": 25.5,
+   "render": 39.8,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 10,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 94,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 1,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 1078,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "docxml": "c46c049fd73858a162c2546681c993b13edc49cc83197240037ea88a6fdea9b7",
- "engine": "bd92cc904b0c3beb",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "script-mixed-indian-07",
+ "name": "script-mixed-indian-07",
+ "source_file": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
+ "render_file": "/scratch/work/renders-live/script-mixed-indian-07.pdf",
+ "docxml": "ce051aa599cedbfea741cac11f56eb7089ed50cc62a57ae033d2a5f27d932dc1",
+ "want": 1,
+ "pages": 1
 }

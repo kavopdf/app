@@ -1,178 +1,494 @@
 {
- "at": "2026-12-18T09:02:22",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": -3.3,
-  "n_out": 22,
-  "out_runs": [
-   {
-    "abs_pt": 5.81,
-    "dy": -5.81,
-    "size": 9.5,
-    "text": "register."
-   },
-   {
-    "abs_pt": 5.5,
-    "dy": -5.5,
-    "size": 9.5,
-    "text": "August 2026. The agency has been request"
-   },
-   {
-    "abs_pt": 5.2,
-    "dy": -5.2,
-    "size": 9.5,
-    "text": "being released after the defect liabilit"
-   },
-   {
-    "abs_pt": 5.04,
-    "dy": -5.04,
-    "size": 7.5,
-    "text": "Sanctioned cost"
-   },
-   {
-    "abs_pt": 4.94,
-    "dy": -4.94,
-    "size": 8.0,
-    "text": "31 August 2025"
-   },
-   {
-    "abs_pt": 4.9,
-    "dy": -4.9,
-    "size": 9.5,
-    "text": "The final bill of the contractor has bee"
-   },
-   {
-    "abs_pt": 4.69,
-    "dy": -4.69,
-    "size": 7.5,
-    "text": "Completion date"
-   },
-   {
-    "abs_pt": 4.62,
-    "dy": -4.62,
-    "size": 8.0,
-    "text": "Sri Vinayaka Constructions"
-   },
-   {
-    "abs_pt": 4.36,
-    "dy": -4.36,
-    "size": 7.5,
-    "text": "Contractor"
-   },
-   {
-    "abs_pt": 4.29,
-    "dy": -4.29,
-    "size": 8.0,
-    "text": "9"
-   },
-   {
-    "abs_pt": 4.03,
-    "dy": -4.03,
-    "size": 7.5,
-    "text": "Villages benefited"
-   },
-   {
-    "abs_pt": 3.97,
-    "dy": -3.97,
-    "size": 9.0,
-    "text": "Bengaluru, 08 September 2025"
-   },
-   {
-    "abs_pt": 3.96,
-    "dy": -3.96,
-    "size": 8.0,
-    "text": "1,420 hectares"
-   },
-   {
-    "abs_pt": 3.88,
-    "dy": -3.88,
-    "size": 9.5,
-    "text": "The rehabilitation of the Kunigal tank, "
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": -3.71,
-    "size": 7.5,
-    "text": "Command area"
-   },
-   {
-    "abs_pt": 3.64,
-    "dy": -3.64,
-    "size": 8.0,
-    "text": "Rs. 8,58,60,000"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": -3.63,
-    "size": 9.5,
-    "text": "Chief Engineer, KRUDA"
-   },
-   {
-    "abs_pt": 3.61,
-    "dy": -3.61,
-    "size": 9.5,
-    "text": "restored under the project is one thousa"
-   },
-   {
-    "abs_pt": 3.38,
-    "dy": -3.38,
-    "size": 7.5,
-    "text": "Final cost"
-   },
-   {
-    "abs_pt": 3.31,
-    "dy": -3.31,
-    "size": 8.0,
-    "text": "Rs. 8,42,00,000"
-   },
-   {
-    "abs_pt": 2.87,
-    "dy": -2.87,
-    "size": 8.0,
-    "text": "KRIDA/CE/2022-23/1188"
-   },
-   {
-    "abs_pt": 2.8,
-    "dy": -2.8,
-    "size": 7.5,
-    "text": "Note: this box is a sidebar beside the b"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 22,
-    "page": 1,
-    "runs": 41,
-    "worst_over_tolerance": 1.92,
-    "worst_pt": 5.81
-   }
-  ],
-  "runs_matched": 41,
-  "worst_dy": 5.8
- },
- "docxml": "b5cd03856ad5197e6f3e79d4c893389764ba04c1a1c7025377999d0192576bb1",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
+ "render": "google",
+ "passed": 40,
+ "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 4,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 32380,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 41,
+   "render": 41,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -7.3,
+    "worst_dy": 10.3,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 41,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 41,
+      "n_out": 36,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 10.29,
+      "worst_over_tolerance": 3.49
+     }
+    ],
+    "n_out": 36,
+    "out_runs": [
+     {
+      "abs_pt": 10.29,
+      "dy": -10.29,
+      "size": 9.5,
+      "text": "register."
+     },
+     {
+      "abs_pt": 9.99,
+      "dy": -9.99,
+      "size": 9.5,
+      "text": "August 2026. The agency has been request"
+     },
+     {
+      "abs_pt": 9.69,
+      "dy": -9.69,
+      "size": 9.5,
+      "text": "being released after the defect liabilit"
+     },
+     {
+      "abs_pt": 9.43,
+      "dy": -9.43,
+      "size": 8.0,
+      "text": "31 August 2025"
+     },
+     {
+      "abs_pt": 9.38,
+      "dy": -9.38,
+      "size": 9.5,
+      "text": "The final bill of the contractor has bee"
+     },
+     {
+      "abs_pt": 9.17,
+      "dy": -9.17,
+      "size": 7.5,
+      "text": "Completion date"
+     },
+     {
+      "abs_pt": 9.1,
+      "dy": -9.1,
+      "size": 8.0,
+      "text": "Sri Vinayaka Constructions"
+     },
+     {
+      "abs_pt": 8.98,
+      "dy": -8.98,
+      "size": 7.5,
+      "text": "Sanctioned cost"
+     },
+     {
+      "abs_pt": 8.85,
+      "dy": -8.85,
+      "size": 7.5,
+      "text": "Contractor"
+     },
+     {
+      "abs_pt": 8.78,
+      "dy": -8.78,
+      "size": 8.0,
+      "text": "9"
+     },
+     {
+      "abs_pt": 8.52,
+      "dy": -8.52,
+      "size": 7.5,
+      "text": "Villages benefited"
+     },
+     {
+      "abs_pt": 8.46,
+      "dy": -8.46,
+      "size": 9.0,
+      "text": "Bengaluru, 08 September 2025"
+     },
+     {
+      "abs_pt": 8.45,
+      "dy": -8.45,
+      "size": 8.0,
+      "text": "1,420 hectares"
+     },
+     {
+      "abs_pt": 8.19,
+      "dy": -8.19,
+      "size": 7.5,
+      "text": "Command area"
+     },
+     {
+      "abs_pt": 8.12,
+      "dy": -8.12,
+      "size": 8.0,
+      "text": "Rs. 8,58,60,000"
+     },
+     {
+      "abs_pt": 8.11,
+      "dy": -8.11,
+      "size": 9.5,
+      "text": "Chief Engineer, KRUDA"
+     },
+     {
+      "abs_pt": 7.87,
+      "dy": -7.87,
+      "size": 7.5,
+      "text": "Final cost"
+     },
+     {
+      "abs_pt": 7.8,
+      "dy": -7.8,
+      "size": 8.0,
+      "text": "Rs. 8,42,00,000"
+     },
+     {
+      "abs_pt": 7.59,
+      "dy": -7.59,
+      "size": 9.5,
+      "text": "management programme."
+     },
+     {
+      "abs_pt": 7.55,
+      "dy": -7.55,
+      "size": 9.5,
+      "text": "restored under the project is one thousa"
+     },
+     {
+      "abs_pt": 7.29,
+      "dy": -7.29,
+      "size": 9.5,
+      "text": "maintenance of the distributary channels"
+     },
+     {
+      "abs_pt": 7.28,
+      "dy": -7.28,
+      "size": 7.5,
+      "text": "Note: this box is a sidebar beside the b"
+     },
+     {
+      "abs_pt": 6.99,
+      "dy": -6.99,
+      "size": 9.5,
+      "text": "recorded in the 2019 survey. The ayacutd"
+     },
+     {
+      "abs_pt": 6.69,
+      "dy": -6.69,
+      "size": 9.5,
+      "text": "against an estimated capacity of thirty "
+     },
+     {
+      "abs_pt": 6.68,
+      "dy": -6.68,
+      "size": 8.0,
+      "text": "NABARD loan assistance"
+     },
+     {
+      "abs_pt": 6.38,
+      "dy": -6.38,
+      "size": 9.5,
+      "text": "The tank now holds twenty eight million "
+     },
+     {
+      "abs_pt": 6.27,
+      "dy": -6.27,
+      "size": 7.5,
+      "text": "Funding"
+     },
+     {
+      "abs_pt": 6.06,
+      "dy": -6.06,
+      "size": 8.0,
+      "text": "12 months"
+     },
+     {
+      "abs_pt": 5.65,
+      "dy": -5.65,
+      "size": 7.5,
+      "text": "Defect liability"
+     },
+     {
+      "abs_pt": 5.56,
+      "dy": -5.56,
+      "size": 9.5,
+      "text": "reconstruction of the waste weir and the"
+     },
+     {
+      "abs_pt": 5.37,
+      "dy": -5.37,
+      "size": 8.0,
+      "text": "KRIDA/CE/2022-23/1188"
+     },
+     {
+      "abs_pt": 4.23,
+      "dy": -4.23,
+      "size": 7.5,
+      "text": "Sanction order"
+     },
+     {
+      "abs_pt": 4.18,
+      "dy": -4.18,
+      "size": 9.5,
+      "text": "comprised the desilting of the tank bed,"
+     },
+     {
+      "abs_pt": 4.03,
+      "dy": -4.03,
+      "size": 9.5,
+      "text": "eight crore forty two lakh rupees, was c"
+     },
+     {
+      "abs_pt": 3.88,
+      "dy": -3.88,
+      "size": 9.5,
+      "text": "The rehabilitation of the Kunigal tank, "
+     },
+     {
+      "abs_pt": 3.28,
+      "dy": -3.28,
+      "size": 8.5,
+      "text": "PROJECT AT A GLANCE"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 11.0,
+   "render": 11.2,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 4,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 66235,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 19,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "55_sidebar_box_beside_body",
  "name": "55_sidebar_box_beside_body",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
+ "render_file": "/scratch/work/renders-live/55_sidebar_box_beside_body.pdf",
+ "docxml": "4f223ee380a478ee16de4046112e92974588fba78cfd3822c540760bf0b9c868",
+ "want": 1,
+ "pages": 1
 }

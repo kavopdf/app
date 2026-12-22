@@ -1,286 +1,543 @@
 {
- "at": "2026-12-18T08:56:19",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 28.2,
-  "n_out": 83,
-  "out_runs": [
-   {
-    "abs_pt": 88.97,
-    "dy": 88.97,
-    "size": 8.0,
-    "text": "L"
-   },
-   {
-    "abs_pt": 78.47,
-    "dy": 78.47,
-    "size": 8.0,
-    "text": "%"
-   },
-   {
-    "abs_pt": 47.72,
-    "dy": 47.72,
-    "size": 8.0,
-    "text": "%"
-   },
-   {
-    "abs_pt": 35.8,
-    "dy": 35.8,
-    "size": 7.0,
-    "text": "Remarks: Results relate only to the samp"
-   },
-   {
-    "abs_pt": 34.97,
-    "dy": 34.97,
-    "size": 8.0,
-    "text": "ESR"
-   },
-   {
-    "abs_pt": 34.97,
-    "dy": 34.97,
-    "size": 8.0,
-    "text": "28"
-   },
-   {
-    "abs_pt": 34.97,
-    "dy": 34.97,
-    "size": 8.0,
-    "text": "mm/hr"
-   },
-   {
-    "abs_pt": 34.97,
-    "dy": 34.97,
-    "size": 8.0,
-    "text": "0 - 20"
-   },
-   {
-    "abs_pt": 34.97,
-    "dy": 34.97,
-    "size": 8.0,
-    "text": "H"
-   },
-   {
-    "abs_pt": 34.8,
-    "dy": 34.8,
-    "size": 8.5,
-    "text": "correlate clinically. Peripheral smear a"
-   },
-   {
-    "abs_pt": 34.32,
-    "dy": 34.32,
-    "size": 8.5,
-    "text": "Microcytic hypochromic anaemia with a mi"
-   },
-   {
-    "abs_pt": 34.22,
-    "dy": 34.22,
-    "size": 8.0,
-    "text": "Platelet count"
-   },
-   {
-    "abs_pt": 34.22,
-    "dy": 34.22,
-    "size": 8.0,
-    "text": "2.4"
-   },
-   {
-    "abs_pt": 34.22,
-    "dy": 34.22,
-    "size": 8.0,
-    "text": "lakh/cu.mm"
-   },
-   {
-    "abs_pt": 34.22,
-    "dy": 34.22,
-    "size": 8.0,
-    "text": "1.5 - 4.1"
-   },
-   {
-    "abs_pt": 34.02,
-    "dy": 34.02,
-    "size": 9.0,
-    "text": "Interpretation"
-   },
-   {
-    "abs_pt": 33.47,
-    "dy": 33.47,
-    "size": 8.0,
-    "text": "Monocytes"
-   },
-   {
-    "abs_pt": 33.47,
-    "dy": 33.47,
-    "size": 8.0,
-    "text": "02"
-   },
-   {
-    "abs_pt": 33.47,
-    "dy": 33.47,
-    "size": 8.0,
-    "text": "02 - 10"
-   },
-   {
-    "abs_pt": 32.72,
-    "dy": 32.72,
-    "size": 8.0,
-    "text": "Eosinophils"
-   },
-   {
-    "abs_pt": 32.72,
-    "dy": 32.72,
-    "size": 8.0,
-    "text": "06"
-   },
-   {
-    "abs_pt": 32.72,
-    "dy": 32.72,
-    "size": 8.0,
-    "text": "01 - 06"
-   },
-   {
-    "abs_pt": 31.97,
-    "dy": 31.97,
-    "size": 8.0,
-    "text": "Lymphocytes"
-   },
-   {
-    "abs_pt": 31.97,
-    "dy": 31.97,
-    "size": 8.0,
-    "text": "24"
-   },
-   {
-    "abs_pt": 31.97,
-    "dy": 31.97,
-    "size": 8.0,
-    "text": "20 - 40"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 8.0,
-    "text": "Neutrophils"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 8.0,
-    "text": "68"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 8.0,
-    "text": "40 - 80"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 8.0,
-    "text": "Total leucocyte count"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 8.0,
-    "text": "9,800"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 8.0,
-    "text": "cells/cu.mm"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 8.0,
-    "text": "4,000 - 10,000"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 8.0,
-    "text": "MCHC"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 8.0,
-    "text": "32.3"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 8.0,
-    "text": "g/dL"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 8.0,
-    "text": "31.5 - 34.5"
-   },
-   {
-    "abs_pt": 28.97,
-    "dy": 28.97,
-    "size": 8.0,
-    "text": "MCH"
-   },
-   {
-    "abs_pt": 28.97,
-    "dy": 28.97,
-    "size": 8.0,
-    "text": "26.2"
-   },
-   {
-    "abs_pt": 28.97,
-    "dy": 28.97,
-    "size": 8.0,
-    "text": "pg"
-   },
-   {
-    "abs_pt": 28.97,
-    "dy": 28.97,
-    "size": 8.0,
-    "text": "27.0 - 32.0"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 83,
-    "page": 1,
-    "runs": 88,
-    "worst_over_tolerance": 31.78,
-    "worst_pt": 88.97
-   }
-  ],
-  "runs_matched": 88,
-  "worst_dy": 89.0
- },
- "docxml": "faab4072a08a23d03f00f56e8f54040a9c719631bd0bcbb9de46d5fd0db1fbd7",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
+ "render": "google",
+ "passed": 45,
+ "total": 47,
  "failed": [
   "18_displacement",
   "60_text_column_right_edge"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 108,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 8,
+   "render": 8,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 33184,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 88,
+   "render": 88,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 17.6,
+    "worst_dy": 68.6,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 88,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 88,
+      "n_out": 86,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 68.59,
+      "worst_over_tolerance": 24.5
+     }
+    ],
+    "n_out": 86,
+    "out_runs": [
+     {
+      "abs_pt": 68.59,
+      "dy": 68.59,
+      "size": 8.0,
+      "text": "%"
+     },
+     {
+      "abs_pt": 49.09,
+      "dy": 49.09,
+      "size": 8.0,
+      "text": "L"
+     },
+     {
+      "abs_pt": 30.72,
+      "dy": -30.72,
+      "size": 6.5,
+      "text": "H = above reference interval, L = below "
+     },
+     {
+      "abs_pt": 25.93,
+      "dy": 25.93,
+      "size": 7.0,
+      "text": "Remarks: Results relate only to the samp"
+     },
+     {
+      "abs_pt": 25.09,
+      "dy": 25.09,
+      "size": 8.0,
+      "text": "ESR"
+     },
+     {
+      "abs_pt": 25.09,
+      "dy": 25.09,
+      "size": 8.0,
+      "text": "28"
+     },
+     {
+      "abs_pt": 25.09,
+      "dy": 25.09,
+      "size": 8.0,
+      "text": "mm/hr"
+     },
+     {
+      "abs_pt": 25.09,
+      "dy": 25.09,
+      "size": 8.0,
+      "text": "0 - 20"
+     },
+     {
+      "abs_pt": 25.09,
+      "dy": 25.09,
+      "size": 8.0,
+      "text": "H"
+     },
+     {
+      "abs_pt": 24.93,
+      "dy": 24.93,
+      "size": 8.5,
+      "text": "correlate clinically. Peripheral smear a"
+     },
+     {
+      "abs_pt": 24.45,
+      "dy": 24.45,
+      "size": 8.5,
+      "text": "Microcytic hypochromic anaemia with a mi"
+     },
+     {
+      "abs_pt": 24.34,
+      "dy": 24.34,
+      "size": 8.0,
+      "text": "Platelet count"
+     },
+     {
+      "abs_pt": 24.34,
+      "dy": 24.34,
+      "size": 8.0,
+      "text": "2.4"
+     },
+     {
+      "abs_pt": 24.34,
+      "dy": 24.34,
+      "size": 8.0,
+      "text": "lakh/cu.mm"
+     },
+     {
+      "abs_pt": 24.34,
+      "dy": 24.34,
+      "size": 8.0,
+      "text": "1.5 - 4.1"
+     },
+     {
+      "abs_pt": 24.15,
+      "dy": 24.15,
+      "size": 9.0,
+      "text": "Interpretation"
+     },
+     {
+      "abs_pt": 23.59,
+      "dy": 23.59,
+      "size": 8.0,
+      "text": "Monocytes"
+     },
+     {
+      "abs_pt": 23.59,
+      "dy": 23.59,
+      "size": 8.0,
+      "text": "02"
+     },
+     {
+      "abs_pt": 23.59,
+      "dy": 23.59,
+      "size": 8.0,
+      "text": "02 - 10"
+     },
+     {
+      "abs_pt": 22.84,
+      "dy": 22.84,
+      "size": 8.0,
+      "text": "Eosinophils"
+     },
+     {
+      "abs_pt": 22.84,
+      "dy": 22.84,
+      "size": 8.0,
+      "text": "06"
+     },
+     {
+      "abs_pt": 22.84,
+      "dy": 22.84,
+      "size": 8.0,
+      "text": "01 - 06"
+     },
+     {
+      "abs_pt": 22.09,
+      "dy": 22.09,
+      "size": 8.0,
+      "text": "Lymphocytes"
+     },
+     {
+      "abs_pt": 22.09,
+      "dy": 22.09,
+      "size": 8.0,
+      "text": "24"
+     },
+     {
+      "abs_pt": 22.09,
+      "dy": 22.09,
+      "size": 8.0,
+      "text": "20 - 40"
+     },
+     {
+      "abs_pt": 21.34,
+      "dy": 21.34,
+      "size": 8.0,
+      "text": "Neutrophils"
+     },
+     {
+      "abs_pt": 21.34,
+      "dy": 21.34,
+      "size": 8.0,
+      "text": "68"
+     },
+     {
+      "abs_pt": 21.34,
+      "dy": 21.34,
+      "size": 8.0,
+      "text": "40 - 80"
+     },
+     {
+      "abs_pt": 20.59,
+      "dy": 20.59,
+      "size": 8.0,
+      "text": "Total leucocyte count"
+     },
+     {
+      "abs_pt": 20.59,
+      "dy": 20.59,
+      "size": 8.0,
+      "text": "9,800"
+     },
+     {
+      "abs_pt": 20.59,
+      "dy": 20.59,
+      "size": 8.0,
+      "text": "cells/cu.mm"
+     },
+     {
+      "abs_pt": 20.59,
+      "dy": 20.59,
+      "size": 8.0,
+      "text": "4,000 - 10,000"
+     },
+     {
+      "abs_pt": 19.84,
+      "dy": 19.84,
+      "size": 8.0,
+      "text": "MCHC"
+     },
+     {
+      "abs_pt": 19.84,
+      "dy": 19.84,
+      "size": 8.0,
+      "text": "32.3"
+     },
+     {
+      "abs_pt": 19.84,
+      "dy": 19.84,
+      "size": 8.0,
+      "text": "g/dL"
+     },
+     {
+      "abs_pt": 19.84,
+      "dy": 19.84,
+      "size": 8.0,
+      "text": "31.5 - 34.5"
+     },
+     {
+      "abs_pt": 19.09,
+      "dy": 19.09,
+      "size": 8.0,
+      "text": "MCH"
+     },
+     {
+      "abs_pt": 19.09,
+      "dy": 19.09,
+      "size": 8.0,
+      "text": "26.2"
+     },
+     {
+      "abs_pt": 19.09,
+      "dy": 19.09,
+      "size": 8.0,
+      "text": "pg"
+     },
+     {
+      "abs_pt": 19.09,
+      "dy": 19.09,
+      "size": 8.0,
+      "text": "27.0 - 32.0"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 15.0,
+   "render": 15.8,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 37,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 49,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 108,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 11,
+   "render": 11,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 147297,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 64,
+   "render": 64,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "301_lab_report_panel",
  "name": "301_lab_report_panel",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
+ "render_file": "/scratch/work/renders-live/301_lab_report_panel.pdf",
+ "docxml": "766f829d61cd50b4bacfb6e01d69513f9513d627f8f1164ced18fde46f4de46d",
+ "want": 1,
+ "pages": 1
 }

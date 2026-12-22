@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-ej46w76v/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-u6fk73_9/07_stamp_over_table.pdf",
   "passed": 37,
   "total": 42,
   "failed": [
@@ -10,7 +10,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -20,7 +20,7 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 30,
+      "render": 23,
       "ok": false
     },
     "05_chars_extra": {
@@ -91,28 +91,28 @@
             "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
           },
           {
-            "abs_pt": 43.81,
-            "dy": 43.81,
+            "abs_pt": 33.41,
+            "dy": 33.41,
             "size": 8.5,
             "text": "SGST @ 6%"
           },
           {
-            "abs_pt": 30.71,
-            "dy": 30.71,
+            "abs_pt": 20.31,
+            "dy": 20.31,
             "size": 8.5,
             "text": "16,867.20"
           },
           {
-            "abs_pt": 18.91,
-            "dy": 18.91,
-            "size": 8.5,
-            "text": "2,81,120.00"
-          },
-          {
-            "abs_pt": 18.91,
-            "dy": 18.91,
+            "abs_pt": 13.71,
+            "dy": 13.71,
             "size": 8.5,
             "text": "CGST @ 6%"
+          },
+          {
+            "abs_pt": 13.71,
+            "dy": 13.71,
+            "size": 8.5,
+            "text": "2,81,120.00"
           },
           {
             "abs_pt": 5.99,
@@ -319,7 +319,7 @@
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 97,
+      "render": 98,
       "ok": true
     },
     "46_text_crossing_rule": {
@@ -418,5 +418,5 @@
   "document": "07_stamp_over_table",
   "name": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-ej46w76v/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-u6fk73_9/07_stamp_over_table.pdf"
 }

@@ -9,14 +9,14 @@ Failing   191
 Refused   0
 Engine    a252139c
 Set aside 40 on another engine
-Measured  07:41 UTC (3453 min ago)
+Measured  07:41 UTC (3529 min ago)
 
-WARNING   the tree builds bd92cc90
+WARNING   the tree builds a2859838
           this store is from an older engine
 
 TXT
-Clean     233 of 244 measured
-Failing   11
+Clean     235 of 244 measured
+Failing   9
 
 Worst checks
   18_displacement  185

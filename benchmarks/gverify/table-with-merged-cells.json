@@ -1,279 +1,542 @@
 {
- "name": "table-with-merged-cells",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-21T13:06:00",
+ "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
+ "render": "google",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
- "want": 1,
- "pages": 1,
- "displacement": {
-  "med_dy": 15.5,
-  "worst_dy": 20.5,
-  "med_dx": 0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 87,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 87,
-    "n_out": 84,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 20.5,
-    "worst_over_tolerance": 8.13
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 18777,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 87,
+   "render": 87,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 15.5,
+    "worst_dy": 20.5,
+    "med_dx": 0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 87,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 87,
+      "n_out": 82,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 20.5,
+      "worst_over_tolerance": 8.13
+     }
+    ],
+    "n_out": 82,
+    "out_runs": [
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "Guwahati"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "22"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "22"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "24"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "24"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "1,16,16,000"
+     },
+     {
+      "abs_pt": 20.5,
+      "dy": 20.5,
+      "size": 7.2,
+      "text": "Transhipment hub"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "Howrah"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "56"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "56"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "60"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "64"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "3,04,32,000"
+     },
+     {
+      "abs_pt": 20.0,
+      "dy": 20.0,
+      "size": 7.2,
+      "text": "East"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "South"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "Chennai"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "118"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "124"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "124"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "132"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "6,48,72,000"
+     },
+     {
+      "abs_pt": 18.75,
+      "dy": 18.75,
+      "size": 7.2,
+      "text": "Second shift pending"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "North"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "Sonipat"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "96"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "96"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "104"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "112"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "5,42,88,000"
+     },
+     {
+      "abs_pt": 17.25,
+      "dy": 17.25,
+      "size": 7.2,
+      "text": "Peak season ramp"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "Surat"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "34"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "34"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "38"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "38"
+     },
+     {
+      "abs_pt": 16.75,
+      "dy": 16.75,
+      "size": 7.2,
+      "text": "1,72,44,000"
+     },
+     {
+      "abs_pt": 15.5,
+      "dy": 15.5,
+      "size": 7.2,
+      "text": "Bhiwandi"
+     },
+     {
+      "abs_pt": 15.5,
+      "dy": 15.5,
+      "size": 7.2,
+      "text": "142"
+     },
+     {
+      "abs_pt": 15.5,
+      "dy": 15.5,
+      "size": 7.2,
+      "text": "148"
+     },
+     {
+      "abs_pt": 15.5,
+      "dy": 15.5,
+      "size": 7.2,
+      "text": "156"
+     }
+    ]
    }
-  ],
-  "n_out": 84,
-  "out_runs": [
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "Guwahati"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "22"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "22"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "24"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "24"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "1,16,16,000"
-   },
-   {
-    "abs_pt": 20.5,
-    "dy": 20.5,
-    "size": 7.2,
-    "text": "Transhipment hub"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "Howrah"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "56"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "56"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "60"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "64"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "3,04,32,000"
-   },
-   {
-    "abs_pt": 20.0,
-    "dy": 20.0,
-    "size": 7.2,
-    "text": "East"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "South"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "Chennai"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "118"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "124"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "124"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "132"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "6,48,72,000"
-   },
-   {
-    "abs_pt": 18.75,
-    "dy": 18.75,
-    "size": 7.2,
-    "text": "Second shift pending"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "North"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "Sonipat"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "96"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "96"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "104"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "112"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "5,42,88,000"
-   },
-   {
-    "abs_pt": 17.25,
-    "dy": 17.25,
-    "size": 7.2,
-    "text": "Peak season ramp"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "Surat"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "34"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "34"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "38"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "38"
-   },
-   {
-    "abs_pt": 16.75,
-    "dy": 16.75,
-    "size": 7.2,
-    "text": "1,72,44,000"
-   },
-   {
-    "abs_pt": 15.5,
-    "dy": 15.5,
-    "size": 7.2,
-    "text": "Bhiwandi"
-   },
-   {
-    "abs_pt": 15.5,
-    "dy": 15.5,
-    "size": 7.2,
-    "text": "142"
-   },
-   {
-    "abs_pt": 15.5,
-    "dy": 15.5,
-    "size": 7.2,
-    "text": "148"
-   },
-   {
-    "abs_pt": 15.5,
-    "dy": 15.5,
-    "size": 7.2,
-    "text": "156"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 25.6,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 40,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.6,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 20302,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 76,
+   "render": 33,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "docxml": "16da66ff253d4227e86369fa1cee4fa500e7b431c9926840fbc73eb4add97470",
- "engine": "bd92cc904b0c3beb",
- "checks_stamp": "sha1:5b05aab2fe0b34a9"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.6,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "table-with-merged-cells",
+ "name": "table-with-merged-cells",
+ "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
+ "render_file": "/scratch/work/renders-live/table-with-merged-cells.pdf",
+ "docxml": "8a325c438c202c3e0359b53e321103e4fbdafdf443db6137c734942df88c4e28",
+ "want": 1,
+ "pages": 1
 }

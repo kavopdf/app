@@ -1,221 +1,352 @@
 {
- "at": "2026-12-18T08:56:10",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 5.0,
-  "n_out": 29,
-  "out_runs": [
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 8.5,
-    "text": "9,600.00"
-   },
-   {
-    "abs_pt": 13.85,
-    "dy": 13.85,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 13.83,
-    "dy": 13.83,
-    "size": 8.5,
-    "text": "begins before the previous cell has ende"
-   },
-   {
-    "abs_pt": 13.81,
-    "dy": 13.81,
-    "size": 8.5,
-    "text": "The description in column 2 is longer th"
-   },
-   {
-    "abs_pt": 13.72,
-    "dy": 13.72,
-    "size": 9.0,
-    "text": "For BHARAT AGENCIES"
-   },
-   {
-    "abs_pt": 13.72,
-    "dy": 13.72,
-    "size": 9.0,
-    "text": "Terms: 40% advance with order, 50% again"
-   },
-   {
-    "abs_pt": 13.72,
-    "dy": 13.72,
-    "size": 9.0,
-    "text": "Delivery: 21 days from receipt of advanc"
-   },
-   {
-    "abs_pt": 13.72,
-    "dy": 13.72,
-    "size": 9.0,
-    "text": "Warranty: 24 months from the date of com"
-   },
-   {
-    "abs_pt": 13.57,
-    "dy": 13.57,
-    "size": 9.5,
-    "text": "Total: Rs. 4,23,400.00   |   GST @ 18%: "
-   },
-   {
-    "abs_pt": 13.55,
-    "dy": 13.55,
-    "size": 8.5,
-    "text": "5"
-   },
-   {
-    "abs_pt": 12.62,
-    "dy": 12.62,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 12.62,
-    "dy": 12.62,
-    "size": 8.5,
-    "text": "Installation, testing and commissioning "
-   },
-   {
-    "abs_pt": 12.62,
-    "dy": 12.62,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 12.62,
-    "dy": 12.62,
-    "size": 8.5,
-    "text": "Job"
-   },
-   {
-    "abs_pt": 12.62,
-    "dy": 12.62,
-    "size": 8.5,
-    "text": "12,000.00"
-   },
-   {
-    "abs_pt": 12.07,
-    "dy": 12.07,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 12.07,
-    "dy": 12.07,
-    "size": 8.5,
-    "text": "Set"
-   },
-   {
-    "abs_pt": 12.07,
-    "dy": 12.07,
-    "size": 8.5,
-    "text": "17,000.00"
-   },
-   {
-    "abs_pt": 8.68,
-    "dy": 8.68,
-    "size": 8.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 8.68,
-    "dy": 8.68,
-    "size": 8.5,
-    "text": "Chemical earthing electrode with backfil"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": 5.01,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": 5.01,
-    "size": 8.5,
-    "text": "Change-over switch 63A, 4-pole, manual w"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": 5.01,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": 5.01,
-    "size": 8.5,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 5.01,
-    "dy": 5.01,
-    "size": 8.5,
-    "text": "16,800.00"
-   },
-   {
-    "abs_pt": 4.46,
-    "dy": 4.46,
-    "size": 8.5,
-    "text": "Diesel Generator 15 kVA, single phase, s"
-   },
-   {
-    "abs_pt": 4.46,
-    "dy": 4.46,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 4.46,
-    "dy": 4.46,
-    "size": 8.5,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 4.46,
-    "dy": 4.46,
-    "size": 8.5,
-    "text": "3,68,000.00"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 29,
-    "page": 1,
-    "runs": 42,
-    "worst_over_tolerance": 5.39,
-    "worst_pt": 16.03
-   }
-  ],
-  "runs_matched": 42,
-  "worst_dy": 16.0
- },
- "docxml": "204833316dba95257238736ccc2ae9509081abe9324ec4b1bb1f36560853ec19",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
+ "render": "google",
+ "passed": 38,
+ "total": 42,
  "failed": [
   "18_displacement",
+  "43_within_10pt_x",
   "47_margins",
-  "59_shape_anchor"
+  "60_text_column_right_edge"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 11,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 12120,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 45,
+   "render": 45,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 1.7,
+    "worst_dy": 4.1,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 45,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 45,
+      "n_out": 11,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 4.11,
+      "worst_over_tolerance": 1.38
+     }
+    ],
+    "n_out": 11,
+    "out_runs": [
+     {
+      "abs_pt": 4.11,
+      "dy": 4.11,
+      "size": 8.5,
+      "text": "Comprehensive annual maintenance contrac"
+     },
+     {
+      "abs_pt": 4.11,
+      "dy": 4.11,
+      "size": 8.5,
+      "text": "1"
+     },
+     {
+      "abs_pt": 4.11,
+      "dy": 4.11,
+      "size": 8.5,
+      "text": "Year"
+     },
+     {
+      "abs_pt": 4.11,
+      "dy": 4.11,
+      "size": 8.5,
+      "text": "9,600.00"
+     },
+     {
+      "abs_pt": 4.02,
+      "dy": 4.02,
+      "size": 8.5,
+      "text": "4"
+     },
+     {
+      "abs_pt": 4.02,
+      "dy": 4.02,
+      "size": 8.5,
+      "text": "Set"
+     },
+     {
+      "abs_pt": 4.02,
+      "dy": 4.02,
+      "size": 8.5,
+      "text": "17,000.00"
+     },
+     {
+      "abs_pt": 3.94,
+      "dy": 3.94,
+      "size": 8.5,
+      "text": "Diesel Generator 15 kVA, single phase, s"
+     },
+     {
+      "abs_pt": 3.94,
+      "dy": 3.94,
+      "size": 8.5,
+      "text": "2"
+     },
+     {
+      "abs_pt": 3.94,
+      "dy": 3.94,
+      "size": 8.5,
+      "text": "Nos"
+     },
+     {
+      "abs_pt": 3.94,
+      "dy": 3.94,
+      "size": 8.5,
+      "text": "3,68,000.00"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 19.0,
+   "render": 18.9,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 6,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 11,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 89,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 6,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 89308,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 30,
+   "render": 6,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 1,
+   "render": 0,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 6,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 6,
+     "worst_pt": 67.2
+    }
+   ]
+  }
+ },
+ "document": "28_value_overflows_cell_txtpos",
  "name": "28_value_overflows_cell_txtpos",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
+ "render_file": "/scratch/work/renders-live/28_value_overflows_cell_txtpos.pdf",
+ "docxml": "af1e3baf12459452d4278f9788382b7a9664c861885cb0481ab33c6435005832",
+ "want": 1,
+ "pages": 1
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-pxsi99b1/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-07x9nzdy/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -23,7 +23,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -157,8 +157,8 @@
             "n_out": 115,
             "budget": 6,
             "every_run_out": true,
-            "worst_pt": 191.01,
-            "worst_over_tolerance": 80.16
+            "worst_pt": 192.81,
+            "worst_over_tolerance": 80.92
           },
           {
             "page": 9,
@@ -431,7 +431,7 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 45,
+      "render": 49,
       "ok": false
     },
     "26_text_overlap": {
@@ -486,7 +486,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 19,
+      "render": 16,
       "ok": true
     },
     "37_super_subscript": {
@@ -683,5 +683,5 @@
   "document": "Prakashan_Print_Fidelity_Handbook",
   "name": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-pxsi99b1/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-07x9nzdy/Prakashan_Print_Fidelity_Handbook.pdf"
 }

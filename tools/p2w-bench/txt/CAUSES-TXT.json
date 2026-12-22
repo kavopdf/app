@@ -23,11 +23,9 @@
  "041122-Account_Opening_Form": {
   "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t06_encoding",
-  "failed": 1,
-  "failed_ids": [
-   "t06_encoding"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "04_stamp_180deg_upside_down": {
   "applicable": 10,
@@ -1117,11 +1115,9 @@
  "Account_Opening_Form_Fillable_filled": {
   "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t06_encoding",
-  "failed": 1,
-  "failed_ids": [
-   "t06_encoding"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "Prakashan_Print_Fidelity_Handbook": {
   "applicable": 11,

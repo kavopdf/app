@@ -1,285 +1,542 @@
 {
- "at": "2026-12-18T09:07:30",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": 0.2,
-  "med_dy": 11.0,
-  "n_out": 156,
-  "out_runs": [
-   {
-    "abs_pt": 158.68,
-    "dy": 158.68,
-    "size": 7.2,
-    "text": "Pass"
-   },
-   {
-    "abs_pt": 82.73,
-    "dy": -82.73,
-    "size": 6.4,
-    "text": "Consolidated statement of marks  \u00b7  Seat"
-   },
-   {
-    "abs_pt": 82.73,
-    "dy": -82.73,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 70.73,
-    "dy": 70.73,
-    "size": 7.2,
-    "text": "100"
-   },
-   {
-    "abs_pt": 53.33,
-    "dy": 53.33,
-    "size": 7.2,
-    "text": "A"
-   },
-   {
-    "abs_pt": 53.33,
-    "dy": 53.33,
-    "size": 7.2,
-    "text": "9"
-   },
-   {
-    "abs_pt": 34.43,
-    "dy": 34.43,
-    "size": 7.2,
-    "text": "2"
-   },
-   {
-    "abs_pt": 34.43,
-    "dy": 34.43,
-    "size": 7.2,
-    "text": "50"
-   },
-   {
-    "abs_pt": 33.93,
-    "dy": 33.93,
-    "size": 7.2,
-    "text": "3"
-   },
-   {
-    "abs_pt": 33.43,
-    "dy": 33.43,
-    "size": 7.2,
-    "text": "4"
-   },
-   {
-    "abs_pt": 28.38,
-    "dy": 28.38,
-    "size": 7.2,
-    "text": "9"
-   },
-   {
-    "abs_pt": 28.38,
-    "dy": 28.38,
-    "size": 7.2,
-    "text": "26"
-   },
-   {
-    "abs_pt": 28.38,
-    "dy": 28.38,
-    "size": 7.2,
-    "text": "500"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 7.2,
-    "text": "ME408"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 7.2,
-    "text": "Industrial visit and report"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 7.2,
-    "text": "2"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 7.2,
-    "text": "50"
-   },
-   {
-    "abs_pt": 16.53,
-    "dy": 16.53,
-    "size": 7.2,
-    "text": "42"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "ME406"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "Automobile Laboratory"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "44"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "ME407"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "Project and seminar"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "4"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "100"
-   },
-   {
-    "abs_pt": 16.03,
-    "dy": 16.03,
-    "size": 7.2,
-    "text": "87"
-   },
-   {
-    "abs_pt": 15.68,
-    "dy": 15.68,
-    "size": 6.6,
-    "text": "This statement is issued provisionally. "
-   },
-   {
-    "abs_pt": 15.6,
-    "dy": 15.6,
-    "size": 7.6,
-    "text": "Final result: PASS  \u00b7  Class: FIRST CLAS"
-   },
-   {
-    "abs_pt": 15.6,
-    "dy": 15.6,
-    "size": 7.0,
-    "text": "For Savitribai Phule Pune University"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "ME403"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "Industrial Engineering and Management"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "76"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "B+"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "8"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "ME404"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "Robotics and Automation"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "88"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "A"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "9"
-   },
-   {
-    "abs_pt": 15.53,
-    "dy": 15.53,
-    "size": 7.2,
-    "text": "ME405"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 9,
-    "every_run_out": false,
-    "n_out": 156,
-    "page": 1,
-    "runs": 164,
-    "worst_over_tolerance": 62.97,
-    "worst_pt": 158.68
-   }
-  ],
-  "runs_matched": 164,
-  "worst_dy": 158.7
- },
- "docxml": "7f4b88556d3f1e54a1dfe3a46921055c973dea8fec909775100321d05f8a4457",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
+ "render": "google",
+ "passed": 46,
+ "total": 47,
  "failed": [
   "18_displacement"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 5424,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 164,
+   "render": 164,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 15.6,
+    "worst_dy": 163.3,
+    "med_dx": 0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 164,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 164,
+      "n_out": 150,
+      "budget": 9,
+      "every_run_out": false,
+      "worst_pt": 163.26,
+      "worst_over_tolerance": 64.79
+     }
+    ],
+    "n_out": 150,
+    "out_runs": [
+     {
+      "abs_pt": 163.26,
+      "dy": 163.26,
+      "size": 7.2,
+      "text": "Pass"
+     },
+     {
+      "abs_pt": 94.71,
+      "dy": 94.71,
+      "size": 7.2,
+      "text": "A"
+     },
+     {
+      "abs_pt": 94.71,
+      "dy": 94.71,
+      "size": 7.2,
+      "text": "9"
+     },
+     {
+      "abs_pt": 82.73,
+      "dy": -82.73,
+      "size": 6.4,
+      "text": "Consolidated statement of marks  \u00b7  Seat"
+     },
+     {
+      "abs_pt": 82.73,
+      "dy": -82.73,
+      "size": 6.4,
+      "text": "Page 1 of 1"
+     },
+     {
+      "abs_pt": 76.31,
+      "dy": 76.31,
+      "size": 7.2,
+      "text": "2"
+     },
+     {
+      "abs_pt": 76.31,
+      "dy": 76.31,
+      "size": 7.2,
+      "text": "50"
+     },
+     {
+      "abs_pt": 75.31,
+      "dy": 75.31,
+      "size": 7.2,
+      "text": "100"
+     },
+     {
+      "abs_pt": 38.51,
+      "dy": 38.51,
+      "size": 7.2,
+      "text": "3"
+     },
+     {
+      "abs_pt": 38.01,
+      "dy": 38.01,
+      "size": 7.2,
+      "text": "4"
+     },
+     {
+      "abs_pt": 32.96,
+      "dy": 32.96,
+      "size": 7.2,
+      "text": "9"
+     },
+     {
+      "abs_pt": 32.96,
+      "dy": 32.96,
+      "size": 7.2,
+      "text": "26"
+     },
+     {
+      "abs_pt": 32.96,
+      "dy": 32.96,
+      "size": 7.2,
+      "text": "500"
+     },
+     {
+      "abs_pt": 21.11,
+      "dy": 21.11,
+      "size": 7.2,
+      "text": "ME408"
+     },
+     {
+      "abs_pt": 21.11,
+      "dy": 21.11,
+      "size": 7.2,
+      "text": "Industrial visit and report"
+     },
+     {
+      "abs_pt": 21.11,
+      "dy": 21.11,
+      "size": 7.2,
+      "text": "42"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "ME406"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "Automobile Laboratory"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "44"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "ME407"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "Project and seminar"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "4"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "100"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 7.2,
+      "text": "87"
+     },
+     {
+      "abs_pt": 20.27,
+      "dy": 20.27,
+      "size": 6.6,
+      "text": "This statement is issued provisionally. "
+     },
+     {
+      "abs_pt": 20.18,
+      "dy": 20.18,
+      "size": 7.6,
+      "text": "Final result: PASS  \u00b7  Class: FIRST CLAS"
+     },
+     {
+      "abs_pt": 20.18,
+      "dy": 20.18,
+      "size": 7.0,
+      "text": "For Savitribai Phule Pune University"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "ME403"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "Industrial Engineering and Management"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "76"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "B+"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "8"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "ME404"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "Robotics and Automation"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "88"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "ME405"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "Refrigeration Laboratory"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "46"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "A+"
+     },
+     {
+      "abs_pt": 20.11,
+      "dy": 20.11,
+      "size": 7.2,
+      "text": "10"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 18.4,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 1,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 6828,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 151,
+   "render": 147,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "marksheet-university-consolidated",
  "name": "marksheet-university-consolidated",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
+ "render_file": "/scratch/work/renders-live/marksheet-university-consolidated.pdf",
+ "docxml": "9ca702504181d88bcdfa88c28ef9efb4c5c23e919d1cef378cd43744a9a403bf",
+ "want": 1,
+ "pages": 1
 }

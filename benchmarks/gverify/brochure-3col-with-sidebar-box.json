@@ -1,287 +1,524 @@
 {
- "at": "2026-12-18T09:04:23",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": -7.6,
-  "n_out": 82,
-  "out_runs": [
-   {
-    "abs_pt": 47.46,
-    "dy": 47.46,
-    "size": 6.4,
-    "text": "Prices ex-works Pune, exclusive of GST."
-   },
-   {
-    "abs_pt": 46.43,
-    "dy": 46.43,
-    "size": 7.0,
-    "text": "Turnover"
-   },
-   {
-    "abs_pt": 46.43,
-    "dy": 46.43,
-    "size": 7.0,
-    "text": "Rs 124 cr"
-   },
-   {
-    "abs_pt": 41.06,
-    "dy": 41.06,
-    "size": 7.0,
-    "text": "Employees"
-   },
-   {
-    "abs_pt": 41.06,
-    "dy": 41.06,
-    "size": 7.0,
-    "text": "340"
-   },
-   {
-    "abs_pt": 35.68,
-    "dy": 35.68,
-    "size": 7.0,
-    "text": "Exports to"
-   },
-   {
-    "abs_pt": 35.68,
-    "dy": 35.68,
-    "size": 7.0,
-    "text": "9 countries"
-   },
-   {
-    "abs_pt": 30.3,
-    "dy": 30.3,
-    "size": 7.0,
-    "text": "Trade partners"
-   },
-   {
-    "abs_pt": 30.3,
-    "dy": 30.3,
-    "size": 7.0,
-    "text": "612"
-   },
-   {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.0,
-    "text": "Warranty rate"
-   },
-   {
-    "abs_pt": 24.92,
-    "dy": 24.92,
-    "size": 7.0,
-    "text": "0.4% of units"
-   },
-   {
-    "abs_pt": 19.54,
-    "dy": 19.54,
-    "size": 7.0,
-    "text": "Mills audited"
-   },
-   {
-    "abs_pt": 19.54,
-    "dy": 19.54,
-    "size": 7.0,
-    "text": "2, since 2011"
-   },
-   {
-    "abs_pt": 14.97,
-    "dy": -14.97,
-    "size": 8.8,
-    "text": "it, and we would rather not."
-   },
-   {
-    "abs_pt": 14.64,
-    "dy": -14.64,
-    "size": 8.8,
-    "text": "shops on the same street, we will hear a"
-   },
-   {
-    "abs_pt": 14.31,
-    "dy": -14.31,
-    "size": 8.8,
-    "text": "finds the same item at a different price"
-   },
-   {
-    "abs_pt": 14.17,
-    "dy": 14.17,
-    "size": 7.0,
-    "text": "Warranty"
-   },
-   {
-    "abs_pt": 14.17,
-    "dy": 14.17,
-    "size": 7.0,
-    "text": "10 years, body"
-   },
-   {
-    "abs_pt": 13.99,
-    "dy": -13.99,
-    "size": 8.8,
-    "text": "channel-specific promotions. If a custom"
-   },
-   {
-    "abs_pt": 13.66,
-    "dy": -13.66,
-    "size": 8.8,
-    "text": "for all of them, and we do not run"
-   },
-   {
-    "abs_pt": 13.34,
-    "dy": -13.34,
-    "size": 8.8,
-    "text": "chains. We keep the same margin structur"
-   },
-   {
-    "abs_pt": 13.01,
-    "dy": -13.01,
-    "size": 8.8,
-    "text": "hardware shops in district towns to nati"
-   },
-   {
-    "abs_pt": 12.68,
-    "dy": -12.68,
-    "size": 8.8,
-    "text": "Our retail partners range from single-co"
-   },
-   {
-    "abs_pt": 12.36,
-    "dy": -12.36,
-    "size": 8.8,
-    "text": "bought them in the nineties."
-   },
-   {
-    "abs_pt": 12.17,
-    "dy": -12.17,
-    "size": 8.8,
-    "text": "to your regional representative."
-   },
-   {
-    "abs_pt": 12.03,
-    "dy": -12.03,
-    "size": 8.8,
-    "text": "is the reason the tools are still in kit"
-   },
-   {
-    "abs_pt": 11.85,
-    "dy": -11.85,
-    "size": 8.8,
-    "text": "units, or for custom packaging, please s"
-   },
-   {
-    "abs_pt": 11.71,
-    "dy": -11.71,
-    "size": 8.8,
-    "text": "is where a tool fails first. It costs us"
-   },
-   {
-    "abs_pt": 11.52,
-    "dy": -11.52,
-    "size": 8.8,
-    "text": "March 2027. For orders above five hundre"
-   },
-   {
-    "abs_pt": 11.38,
-    "dy": -11.38,
-    "size": 8.8,
-    "text": "pressed, not welded, because a welded jo"
-   },
-   {
-    "abs_pt": 11.2,
-    "dy": -11.2,
-    "size": 8.8,
-    "text": "exclusive of GST, and are valid until 31"
-   },
-   {
-    "abs_pt": 11.06,
-    "dy": -11.06,
-    "size": 8.8,
-    "text": "audited annually since 2011. The handles"
-   },
-   {
-    "abs_pt": 10.87,
-    "dy": -10.87,
-    "size": 8.8,
-    "text": "trade prices. Prices are ex-works Pune,"
-   },
-   {
-    "abs_pt": 10.87,
-    "dy": -10.87,
-    "size": 8.8,
-    "text": "to accept."
-   },
-   {
-    "abs_pt": 10.73,
-    "dy": -10.73,
-    "size": 8.8,
-    "text": "mills in Gujarat, both of which we have"
-   },
-   {
-    "abs_pt": 10.54,
-    "dy": -10.54,
-    "size": 8.8,
-    "text": "This brochure lists the current range wi"
-   },
-   {
-    "abs_pt": 10.54,
-    "dy": -10.54,
-    "size": 8.8,
-    "text": "utilisation and the mix of business we c"
-   },
-   {
-    "abs_pt": 10.22,
-    "dy": -10.22,
-    "size": 8.8,
-    "text": "know how to do it honestly."
-   },
-   {
-    "abs_pt": 10.22,
-    "dy": -10.22,
-    "size": 8.8,
-    "text": "unglamorous work on procurement, plant"
-   },
-   {
-    "abs_pt": 9.97,
-    "dy": -9.97,
-    "size": 8.8,
-    "text": "food-grade stainless steel sourced from "
-   }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 82,
-    "page": 1,
-    "runs": 87,
-    "worst_over_tolerance": 21.19,
-    "worst_pt": 47.46
-   }
-  ],
-  "runs_matched": 87,
-  "worst_dy": 47.5
- },
- "docxml": "0ba753cc6c4b40714b8a37811793e2c8fa87829bda0038276405b5b34b74d9e3",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
+ "render": "google",
+ "passed": 39,
+ "total": 42,
  "failed": [
   "18_displacement",
   "26_text_overlap",
   "59_shape_anchor"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 16,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 8,
+   "render": 8,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 76009,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 88,
+   "render": 87,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -7.6,
+    "worst_dy": 15.0,
+    "med_dx": -0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 87,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 87,
+      "n_out": 83,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 14.97,
+      "worst_over_tolerance": 4.86
+     }
+    ],
+    "n_out": 83,
+    "out_runs": [
+     {
+      "abs_pt": 14.97,
+      "dy": -14.97,
+      "size": 8.8,
+      "text": "it, and we would rather not."
+     },
+     {
+      "abs_pt": 14.64,
+      "dy": -14.64,
+      "size": 8.8,
+      "text": "shops on the same street, we will hear a"
+     },
+     {
+      "abs_pt": 14.31,
+      "dy": -14.31,
+      "size": 8.8,
+      "text": "finds the same item at a different price"
+     },
+     {
+      "abs_pt": 13.99,
+      "dy": -13.99,
+      "size": 8.8,
+      "text": "channel-specific promotions. If a custom"
+     },
+     {
+      "abs_pt": 13.66,
+      "dy": -13.66,
+      "size": 8.8,
+      "text": "for all of them, and we do not run"
+     },
+     {
+      "abs_pt": 13.34,
+      "dy": -13.34,
+      "size": 8.8,
+      "text": "chains. We keep the same margin structur"
+     },
+     {
+      "abs_pt": 13.01,
+      "dy": -13.01,
+      "size": 8.8,
+      "text": "hardware shops in district towns to nati"
+     },
+     {
+      "abs_pt": 12.68,
+      "dy": -12.68,
+      "size": 8.8,
+      "text": "Our retail partners range from single-co"
+     },
+     {
+      "abs_pt": 12.36,
+      "dy": -12.36,
+      "size": 8.8,
+      "text": "bought them in the nineties."
+     },
+     {
+      "abs_pt": 12.17,
+      "dy": -12.17,
+      "size": 8.8,
+      "text": "to your regional representative."
+     },
+     {
+      "abs_pt": 12.03,
+      "dy": -12.03,
+      "size": 8.8,
+      "text": "is the reason the tools are still in kit"
+     },
+     {
+      "abs_pt": 11.85,
+      "dy": -11.85,
+      "size": 8.8,
+      "text": "units, or for custom packaging, please s"
+     },
+     {
+      "abs_pt": 11.71,
+      "dy": -11.71,
+      "size": 8.8,
+      "text": "is where a tool fails first. It costs us"
+     },
+     {
+      "abs_pt": 11.52,
+      "dy": -11.52,
+      "size": 8.8,
+      "text": "March 2027. For orders above five hundre"
+     },
+     {
+      "abs_pt": 11.38,
+      "dy": -11.38,
+      "size": 8.8,
+      "text": "pressed, not welded, because a welded jo"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": -11.2,
+      "size": 8.8,
+      "text": "exclusive of GST, and are valid until 31"
+     },
+     {
+      "abs_pt": 11.06,
+      "dy": -11.06,
+      "size": 8.8,
+      "text": "audited annually since 2011. The handles"
+     },
+     {
+      "abs_pt": 10.87,
+      "dy": -10.87,
+      "size": 8.8,
+      "text": "trade prices. Prices are ex-works Pune,"
+     },
+     {
+      "abs_pt": 10.87,
+      "dy": -10.87,
+      "size": 8.8,
+      "text": "to accept."
+     },
+     {
+      "abs_pt": 10.73,
+      "dy": -10.73,
+      "size": 8.8,
+      "text": "mills in Gujarat, both of which we have"
+     },
+     {
+      "abs_pt": 10.54,
+      "dy": -10.54,
+      "size": 8.8,
+      "text": "This brochure lists the current range wi"
+     },
+     {
+      "abs_pt": 10.54,
+      "dy": -10.54,
+      "size": 8.8,
+      "text": "utilisation and the mix of business we c"
+     },
+     {
+      "abs_pt": 10.22,
+      "dy": -10.22,
+      "size": 8.8,
+      "text": "know how to do it honestly."
+     },
+     {
+      "abs_pt": 10.22,
+      "dy": -10.22,
+      "size": 8.8,
+      "text": "unglamorous work on procurement, plant"
+     },
+     {
+      "abs_pt": 9.97,
+      "dy": -9.97,
+      "size": 8.8,
+      "text": "food-grade stainless steel sourced from "
+     },
+     {
+      "abs_pt": 9.89,
+      "dy": -9.89,
+      "size": 8.8,
+      "text": "build a company, and it is the only way "
+     },
+     {
+      "abs_pt": 9.89,
+      "dy": -9.89,
+      "size": 8.8,
+      "text": "any single initiative but of four years "
+     },
+     {
+      "abs_pt": 9.57,
+      "dy": -9.57,
+      "size": 8.8,
+      "text": "the talking in the kitchen. It is a slow"
+     },
+     {
+      "abs_pt": 9.57,
+      "dy": -9.57,
+      "size": 8.8,
+      "text": "company's history. This was not the resu"
+     },
+     {
+      "abs_pt": 9.24,
+      "dy": -9.24,
+      "size": 8.8,
+      "text": "on the tooling instead, and let the prod"
+     },
+     {
+      "abs_pt": 9.24,
+      "dy": -9.24,
+      "size": 8.8,
+      "text": "points to 16.1 per cent, the highest in "
+     },
+     {
+      "abs_pt": 8.91,
+      "dy": -8.91,
+      "size": 8.8,
+      "text": "spend what a television campaign would c"
+     },
+     {
+      "abs_pt": 8.91,
+      "dy": -8.91,
+      "size": 8.8,
+      "text": "EBITDA margin expanded by 180 basis"
+     },
+     {
+      "abs_pt": 8.59,
+      "dy": -8.59,
+      "size": 8.8,
+      "text": "Kastura does not advertise on television"
+     },
+     {
+      "abs_pt": 8.59,
+      "dy": -8.59,
+      "size": 8.8,
+      "text": "Revenue rose 9.4 per cent to 1,684 crore"
+     },
+     {
+      "abs_pt": 8.26,
+      "dy": -8.26,
+      "size": 8.8,
+      "text": "and the belief has not changed."
+     },
+     {
+      "abs_pt": 8.26,
+      "dy": -8.26,
+      "size": 8.8,
+      "text": "which is 0.4 per cent of the units sold."
+     },
+     {
+      "abs_pt": 8.26,
+      "dy": -8.26,
+      "size": 8.8,
+      "text": "than the reverse."
+     },
+     {
+      "abs_pt": 7.94,
+      "dy": -7.94,
+      "size": 8.8,
+      "text": "has grown to one hundred and forty items"
+     },
+     {
+      "abs_pt": 7.94,
+      "dy": -7.94,
+      "size": 8.8,
+      "text": "we replaced 1,240 units under warranty,"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 12.2,
+   "render": 11.9,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 5,
+   "ok": false,
+   "detail": {
+    "wrap": 1,
+    "line_on_line": 4,
+    "anchored": 0
+   }
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 12,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 16,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 78614,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 27,
+   "render": 1,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "brochure-3col-with-sidebar-box",
  "name": "brochure-3col-with-sidebar-box",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
+ "render_file": "/scratch/work/renders-live/brochure-3col-with-sidebar-box.pdf",
+ "docxml": "9890f0e1ff57bc9c94038150dfff58234700b9e6f8ca148844d3a0a6a6d3cb7f",
+ "want": 1,
+ "pages": 1
 }

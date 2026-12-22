@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/323_credit_card_statement.pdf",
-  "render": "/scratch/tmp/lo-one-odj_h4qq/323_credit_card_statement.pdf",
+  "render": "/scratch/tmp/lo-one-17672t25/323_credit_card_statement.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -9,7 +9,7 @@
     "60_text_column_right_edge",
     "66_table_cell_width"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -49,7 +49,7 @@
     },
     "17_matched_runs": {
       "source": 85,
-      "render": 84,
+      "render": 85,
       "ok": true
     },
     "18_displacement": {
@@ -63,19 +63,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 84,
+        "runs_matched": 85,
         "pages": [
           {
             "page": 1,
-            "runs": 84,
-            "n_out": 68,
+            "runs": 85,
+            "n_out": 69,
             "budget": 5,
             "every_run_out": false,
             "worst_pt": 14.45,
             "worst_over_tolerance": 5.5
           }
         ],
-        "n_out": 68,
+        "n_out": 69,
         "out_runs": [
           {
             "abs_pt": 14.45,
@@ -410,7 +410,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 95,
+      "render": 98,
       "ok": true
     },
     "44_header_footer": {
@@ -430,7 +430,7 @@
     },
     "47_margins": {
       "source": 0.5,
-      "render": 4,
+      "render": 2,
       "ok": false
     },
     "48_image_area": {
@@ -492,7 +492,7 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 1,
       "ok": false
     },
@@ -530,12 +530,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.5,
-      "worst_unregistered": 4,
+      "worst_unregistered": 2,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 4,
+          "unregistered": 2,
           "worst_pt": 455.9
         }
       ]
@@ -544,5 +544,5 @@
   "document": "323_credit_card_statement",
   "name": "323_credit_card_statement",
   "source_file": "/scratch/work/p2w/corpus/323_credit_card_statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-odj_h4qq/323_credit_card_statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-17672t25/323_credit_card_statement.pdf"
 }

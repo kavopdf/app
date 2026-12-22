@@ -1,271 +1,8 @@
 {
- "at": "2026-12-18T09:04:51",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.8,
-  "med_dy": 4.0,
-  "n_out": 81,
-  "out_runs": [
-   {
-    "abs_pt": 125.39,
-    "dy": 125.39,
-    "size": 8.0,
-    "text": "n"
-   },
-   {
-    "abs_pt": 72.58,
-    "dy": -72.58,
-    "size": 10.9,
-    "text": "\u03b5"
-   },
-   {
-    "abs_pt": 71.57,
-    "dy": 71.57,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 69.45,
-    "dy": 69.45,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 67.07,
-    "dy": 67.07,
-    "size": 10.9,
-    "text": "="
-   },
-   {
-    "abs_pt": 67.07,
-    "dy": 67.07,
-    "size": 10.9,
-    "text": "n"
-   },
-   {
-    "abs_pt": 67.07,
-    "dy": 67.07,
-    "size": 10.9,
-    "text": "."
-   },
-   {
-    "abs_pt": 67.07,
-    "dy": 67.07,
-    "size": 10.9,
-    "text": "(5)"
-   },
-   {
-    "abs_pt": 66.3,
-    "dy": 66.3,
-    "size": 10.9,
-    "text": "e"
-   },
-   {
-    "abs_pt": 63.69,
-    "dy": 63.69,
-    "size": 10.9,
-    "text": "r"
-   },
-   {
-    "abs_pt": 62.11,
-    "dy": 62.11,
-    "size": 10.9,
-    "text": "h"
-   },
-   {
-    "abs_pt": 62.08,
-    "dy": 62.08,
-    "size": 10.9,
-    "text": "8"
-   },
-   {
-    "abs_pt": 36.57,
-    "dy": 36.57,
-    "size": 10.9,
-    "text": "\u00b7"
-   },
-   {
-    "abs_pt": 36.57,
-    "dy": 36.57,
-    "size": 10.9,
-    "text": "(4)"
-   },
-   {
-    "abs_pt": 36.26,
-    "dy": -36.26,
-    "size": 8.0,
-    "text": "e"
-   },
-   {
-    "abs_pt": 27.62,
-    "dy": 27.62,
-    "size": 10.9,
-    "text": "1"
-   },
-   {
-    "abs_pt": 18.4,
-    "dy": 18.4,
-    "size": 8.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 16.32,
-    "dy": 16.32,
-    "size": 10.9,
-    "text": "\u03b5"
-   },
-   {
-    "abs_pt": 14.47,
-    "dy": 14.47,
-    "size": 8.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 12.52,
-    "dy": -12.52,
-    "size": 8.0,
-    "text": "n"
-   },
-   {
-    "abs_pt": 11.32,
-    "dy": 11.32,
-    "size": 10.9,
-    "text": "r"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "The"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "energy"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "n"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "-th"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "level"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "hydrogen"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "atom"
-   },
-   {
-    "abs_pt": 10.39,
-    "dy": 10.39,
-    "size": 10.9,
-    "text": "follows"
-   },
-   {
-    "abs_pt": 9.86,
-    "dy": 9.86,
-    "size": 8.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 9.68,
-    "dy": 9.68,
-    "size": 8.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 9.19,
-    "dy": -9.19,
-    "size": 10.9,
-    "text": "of"
-   },
-   {
-    "abs_pt": 9.19,
-    "dy": -9.19,
-    "size": 10.9,
-    "text": "the"
-   },
-   {
-    "abs_pt": 8.29,
-    "dy": 8.29,
-    "size": 10.9,
-    "text": "4"
-   },
-   {
-    "abs_pt": 8.13,
-    "dy": 8.13,
-    "size": 8.0,
-    "text": "\u2212"
-   },
-   {
-    "abs_pt": 8.13,
-    "dy": 8.13,
-    "size": 8.0,
-    "text": "11"
-   },
-   {
-    "abs_pt": 8.13,
-    "dy": 8.13,
-    "size": 8.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 8.13,
-    "dy": 8.13,
-    "size": 8.0,
-    "text": "\u2212"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 8,
-    "every_run_out": false,
-    "n_out": 81,
-    "page": 1,
-    "runs": 142,
-    "worst_over_tolerance": 44.78,
-    "worst_pt": 125.39
-   }
-  ],
-  "runs_matched": 142,
-  "worst_dy": 125.4
- },
- "docxml": "a482bd0bcda3c50aee47d3cb2eb3f6beb406e6e4cdcf2517fbcafb06b55b6f9a",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
+ "render": "google",
+ "passed": 35,
+ "total": 42,
  "failed": [
   "17_matched_runs",
   "18_displacement",
@@ -275,17 +12,518 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 6,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 204,
+   "render": 147,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 3.1,
+    "worst_dy": 124.3,
+    "med_dx": -1.0,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 147,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 147,
+      "n_out": 63,
+      "budget": 8,
+      "every_run_out": false,
+      "worst_pt": 124.26,
+      "worst_over_tolerance": 44.38
+     }
+    ],
+    "n_out": 63,
+    "out_runs": [
+     {
+      "abs_pt": 124.26,
+      "dy": 124.26,
+      "size": 8.0,
+      "text": "n"
+     },
+     {
+      "abs_pt": 73.65,
+      "dy": -73.65,
+      "size": 10.9,
+      "text": "\u03b5"
+     },
+     {
+      "abs_pt": 70.46,
+      "dy": 70.46,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 68.32,
+      "dy": 68.32,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 65.96,
+      "dy": 65.96,
+      "size": 10.9,
+      "text": "="
+     },
+     {
+      "abs_pt": 65.96,
+      "dy": 65.96,
+      "size": 10.9,
+      "text": "n"
+     },
+     {
+      "abs_pt": 65.96,
+      "dy": 65.96,
+      "size": 10.9,
+      "text": "."
+     },
+     {
+      "abs_pt": 65.96,
+      "dy": 65.96,
+      "size": 10.9,
+      "text": "(5)"
+     },
+     {
+      "abs_pt": 65.17,
+      "dy": 65.17,
+      "size": 10.9,
+      "text": "e"
+     },
+     {
+      "abs_pt": 62.56,
+      "dy": 62.56,
+      "size": 10.9,
+      "text": "r"
+     },
+     {
+      "abs_pt": 60.98,
+      "dy": 60.98,
+      "size": 10.9,
+      "text": "h"
+     },
+     {
+      "abs_pt": 60.95,
+      "dy": 60.95,
+      "size": 10.9,
+      "text": "8"
+     },
+     {
+      "abs_pt": 38.31,
+      "dy": 38.31,
+      "size": 8.0,
+      "text": "e"
+     },
+     {
+      "abs_pt": 35.44,
+      "dy": 35.44,
+      "size": 10.9,
+      "text": "\u00b7"
+     },
+     {
+      "abs_pt": 35.44,
+      "dy": 35.44,
+      "size": 10.9,
+      "text": "(4)"
+     },
+     {
+      "abs_pt": 26.49,
+      "dy": 26.49,
+      "size": 10.9,
+      "text": "1"
+     },
+     {
+      "abs_pt": 17.27,
+      "dy": 17.27,
+      "size": 8.0,
+      "text": "0"
+     },
+     {
+      "abs_pt": 15.19,
+      "dy": 15.19,
+      "size": 10.9,
+      "text": "\u03b5"
+     },
+     {
+      "abs_pt": 13.66,
+      "dy": -13.66,
+      "size": 8.0,
+      "text": "n"
+     },
+     {
+      "abs_pt": 13.38,
+      "dy": 13.38,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": 11.2,
+      "size": 10.9,
+      "text": "is"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": 11.2,
+      "size": 10.9,
+      "text": "the"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": 11.2,
+      "size": 10.9,
+      "text": "permittivity"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": 11.2,
+      "size": 10.9,
+      "text": "of"
+     },
+     {
+      "abs_pt": 11.2,
+      "dy": 11.2,
+      "size": 10.9,
+      "text": "free"
+     },
+     {
+      "abs_pt": 10.23,
+      "dy": 10.23,
+      "size": 10.9,
+      "text": "r"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "The"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "energy"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "of"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "the"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "n"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "-th"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "level"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "of"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "the"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "hydrogen"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "atom"
+     },
+     {
+      "abs_pt": 9.26,
+      "dy": 9.26,
+      "size": 10.9,
+      "text": "follows"
+     },
+     {
+      "abs_pt": 8.73,
+      "dy": 8.73,
+      "size": 8.0,
+      "text": "0"
+     },
+     {
+      "abs_pt": 8.59,
+      "dy": 8.59,
+      "size": 8.0,
+      "text": "0"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 4,
+   "render": 2,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 76,
+   "ok": false
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 2,
+   "render": 4,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    6,
+    14
+   ],
+   "render": 0,
+   "ok": false
+  },
+  "38_list_markers": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 6,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 83,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 2.9,
+   "render": 82,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 104,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 8,
+   "render": 8,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 1,
+   "render": 0,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 2.9,
+   "worst_unregistered": 82,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 82,
+     "worst_pt": 39.3
+    }
+   ]
+  }
+ },
+ "document": "eq-display-02",
  "name": "eq-display-02",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 35,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
+ "render_file": "/scratch/work/renders-live/eq-display-02.pdf",
+ "docxml": "7f13be3d0766afa4ff2d7fa5b3bb7790739d08d7b7327c7e9bfad5a89f00380b",
+ "want": 1,
+ "pages": 1
 }

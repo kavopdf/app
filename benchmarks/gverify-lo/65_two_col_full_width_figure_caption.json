@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render": "/scratch/tmp/lo-one-7qribcdq/65_two_col_full_width_figure_caption.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-4qr9wr27/65_two_col_full_width_figure_caption.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
     "17_matched_runs",
+    "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -47,27 +48,82 @@
     },
     "17_matched_runs": {
       "source": 47,
-      "render": 42,
+      "render": 40,
       "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.6,
+        "worst_dy": 11.3,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 42,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 40,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 40,
+            "n_out": 7,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 11.33,
+            "worst_over_tolerance": 3.68
+          }
+        ],
+        "n_out": 7,
+        "out_runs": [
+          {
+            "abs_pt": 11.33,
+            "dy": 11.33,
+            "size": 8.8,
+            "text": "plots from the third year onwards."
+          },
+          {
+            "abs_pt": 11.31,
+            "dy": 11.31,
+            "size": 8.8,
+            "text": "Four treatments were compared: no shade "
+          },
+          {
+            "abs_pt": 11.29,
+            "dy": 11.29,
+            "size": 8.8,
+            "text": "twenty five per cent of the shade canopy"
+          },
+          {
+            "abs_pt": 11.27,
+            "dy": 11.27,
+            "size": 8.8,
+            "text": "cent, and removal of seventy five per ce"
+          },
+          {
+            "abs_pt": 11.25,
+            "dy": 11.25,
+            "size": 8.8,
+            "text": "replicated four times in a randomised bl"
+          },
+          {
+            "abs_pt": 11.22,
+            "dy": 11.22,
+            "size": 8.8,
+            "text": "forty trees. Yield was recorded for five"
+          },
+          {
+            "abs_pt": 9.15,
+            "dy": 9.15,
+            "size": 8.8,
+            "text": "which rose sharply in the fifty and seve"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 10.8,
-      "render": 10.8,
+      "render": 10.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -155,7 +211,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "44_header_footer": {
@@ -175,7 +231,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "48_image_area": {
@@ -250,7 +306,7 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 1,
       "margin_bad": [],
       "indent_bad": []
     }
@@ -258,5 +314,5 @@
   "document": "65_two_col_full_width_figure_caption",
   "name": "65_two_col_full_width_figure_caption",
   "source_file": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-7qribcdq/65_two_col_full_width_figure_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-4qr9wr27/65_two_col_full_width_figure_caption.pdf"
 }

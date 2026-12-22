@@ -1,285 +1,416 @@
 {
- "at": "2026-12-18T09:08:02",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": 7.8,
-  "n_out": 58,
-  "out_runs": [
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "North \u2014 Sonipat"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "11,908"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "95.1"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "2.1"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "1.1"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "96.0"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Below"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Region"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Dispatches"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "On-time %"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Avg. days"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Returns %"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Target"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Status"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "West \u2014 Bhiwandi"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "18,412"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "97.4"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "1.6"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "0.8"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "96.0"
-   },
-   {
-    "abs_pt": 8.33,
-    "dy": 8.33,
-    "size": 7.4,
-    "text": "Above"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "East \u2014 Howrah"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "6,231"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "96.6"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "2.2"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "0.9"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "95.0"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "Above"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "South \u2014 Chennai"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "9,744"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "91.8"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "2.9"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "1.4"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "96.0"
-   },
-   {
-    "abs_pt": 8.08,
-    "dy": 8.08,
-    "size": 7.4,
-    "text": "Below"
-   },
-   {
-    "abs_pt": 7.83,
-    "dy": 7.83,
-    "size": 7.4,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 7.83,
-    "dy": 7.83,
-    "size": 7.4,
-    "text": "51,175"
-   },
-   {
-    "abs_pt": 7.83,
-    "dy": 7.83,
-    "size": 7.4,
-    "text": "95.9"
-   },
-   {
-    "abs_pt": 7.83,
-    "dy": 7.83,
-    "size": 7.4,
-    "text": "2.0"
-   },
-   {
-    "abs_pt": 7.83,
-    "dy": 7.83,
-    "size": 7.4,
-    "text": "1.0"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 58,
-    "page": 1,
-    "runs": 90,
-    "worst_over_tolerance": 3.22,
-    "worst_pt": 8.33
-   }
-  ],
-  "runs_matched": 90,
-  "worst_dy": 8.3
- },
- "docxml": "e78950e6e79415987ebec5029044e9532c0b93ab41897de7771a0494e95d04c8",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
+ "render": "google",
+ "passed": 46,
+ "total": 47,
  "failed": [
   "18_displacement"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 90,
+   "render": 90,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 1.7,
+    "worst_dy": 5.1,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 90,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 90,
+      "n_out": 19,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 5.09,
+      "worst_over_tolerance": 1.84
+     }
+    ],
+    "n_out": 19,
+    "out_runs": [
+     {
+      "abs_pt": 5.09,
+      "dy": -5.09,
+      "size": 20.0,
+      "text": "Quarterly Operations Review"
+     },
+     {
+      "abs_pt": 4.61,
+      "dy": -4.61,
+      "size": 9.0,
+      "text": "orders remain committed, and the full-ye"
+     },
+     {
+      "abs_pt": 4.5,
+      "dy": -4.5,
+      "size": 7.0,
+      "text": "Table 1. Service levels by region, Q2 FY"
+     },
+     {
+      "abs_pt": 4.46,
+      "dy": -4.46,
+      "size": 9.0,
+      "text": "quarter because the civil work took long"
+     },
+     {
+      "abs_pt": 4.31,
+      "dy": -4.31,
+      "size": 9.0,
+      "text": "press installations at Pune have been re"
+     },
+     {
+      "abs_pt": 4.16,
+      "dy": -4.16,
+      "size": 9.0,
+      "text": "budget of 95 crore. The shortfall is tim"
+     },
+     {
+      "abs_pt": 4.01,
+      "dy": -4.01,
+      "size": 9.0,
+      "text": "Capital expenditure for the half year st"
+     },
+     {
+      "abs_pt": 3.76,
+      "dy": -3.76,
+      "size": 9.0,
+      "text": "in line with forecast."
+     },
+     {
+      "abs_pt": 3.76,
+      "dy": -3.76,
+      "size": 9.0,
+      "text": "production."
+     },
+     {
+      "abs_pt": 3.65,
+      "dy": -3.65,
+      "size": 9.0,
+      "text": "benefit to appear from November. Raw mat"
+     },
+     {
+      "abs_pt": 3.54,
+      "dy": -3.54,
+      "size": 9.0,
+      "text": "We have renegotiated two of the four con"
+     },
+     {
+      "abs_pt": 3.43,
+      "dy": -3.43,
+      "size": 9.0,
+      "text": "western corridor rose sharply in August "
+     },
+     {
+      "abs_pt": 3.42,
+      "dy": -3.42,
+      "size": 9.0,
+      "text": "Operating margin came in at 14.2 per cen"
+     },
+     {
+      "abs_pt": 3.39,
+      "dy": -3.39,
+      "size": 9.0,
+      "text": "The quarter closed with revenue of 412 c"
+     },
+     {
+      "abs_pt": 3.31,
+      "dy": -3.31,
+      "size": 9.0,
+      "text": "plan. The shortfall is concentrated in f"
+     },
+     {
+      "abs_pt": 3.17,
+      "dy": -3.17,
+      "size": 9.0,
+      "text": "expect to persist into the third quarter"
+     },
+     {
+      "abs_pt": 3.17,
+      "dy": -3.17,
+      "size": 9.0,
+      "text": "Chennai hub, where the second shift has "
+     },
+     {
+      "abs_pt": 3.16,
+      "dy": -3.16,
+      "size": 6.8,
+      "text": "INTERNAL \u2014 NOT FOR CIRCULATION"
+     },
+     {
+      "abs_pt": 2.73,
+      "dy": -2.73,
+      "size": 7.6,
+      "text": "Q2 FY 2026-27  \u00b7  Prepared for the Manag"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 18.1,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 1532,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 48,
+   "render": 48,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "report-2col-table-spanning-both-columns",
  "name": "report-2col-table-spanning-both-columns",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
+ "render_file": "/scratch/work/renders-live/report-2col-table-spanning-both-columns.pdf",
+ "docxml": "9c87809d652b7f2504da116747ecff23fe52ffad64d4aaddd2da9d9ae2007592",
+ "want": 1,
+ "pages": 1
 }

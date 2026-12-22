@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render": "/scratch/tmp/lo-one-gyx9aop2/table-with-rotated-header.pdf",
+  "render": "/scratch/tmp/lo-one-6pf0j10g/table-with-rotated-header.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "a2859838ed96fca7",
+  "engine": "64b0ff96fafdab9b",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -280,5 +280,5 @@
   "document": "table-with-rotated-header",
   "name": "table-with-rotated-header",
   "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-gyx9aop2/table-with-rotated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-6pf0j10g/table-with-rotated-header.pdf"
 }

@@ -1,285 +1,542 @@
 {
- "at": "2026-12-18T09:05:56",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.2,
-  "med_dy": 31.3,
-  "n_out": 101,
-  "out_runs": [
-   {
-    "abs_pt": 105.95,
-    "dy": 105.95,
-    "size": 6.6,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 68.65,
-    "dy": 68.65,
-    "size": 6.6,
-    "text": "7318"
-   },
-   {
-    "abs_pt": 68.65,
-    "dy": 68.65,
-    "size": 6.6,
-    "text": "1,500"
-   },
-   {
-    "abs_pt": 68.65,
-    "dy": 68.65,
-    "size": 6.6,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 50.75,
-    "dy": 50.75,
-    "size": 6.6,
-    "text": "500"
-   },
-   {
-    "abs_pt": 41.23,
-    "dy": 41.23,
-    "size": 7.2,
-    "text": "Branch: Gurugram  \u00b7  MICR 110240011"
-   },
-   {
-    "abs_pt": 40.63,
-    "dy": 40.63,
-    "size": 7.0,
-    "text": "For Sunrise Industrial Fasteners Pvt. Lt"
-   },
-   {
-    "abs_pt": 40.42,
-    "dy": 40.42,
-    "size": 6.8,
-    "text": "goods described and that all particulars"
-   },
-   {
-    "abs_pt": 40.22,
-    "dy": 40.22,
-    "size": 7.2,
-    "text": "A/c no. 50200041234567  \u00b7  IFSC HDFC0000"
-   },
-   {
-    "abs_pt": 39.12,
-    "dy": 39.12,
-    "size": 7.2,
-    "text": "Payment terms: 30 days from invoice date"
-   },
-   {
-    "abs_pt": 37.95,
-    "dy": 37.95,
-    "size": 7.2,
-    "text": "R. Sharma"
-   },
-   {
-    "abs_pt": 37.73,
-    "dy": 37.73,
-    "size": 6.8,
-    "text": "Authorised signatory"
-   },
-   {
-    "abs_pt": 35.09,
-    "dy": 35.09,
-    "size": 7.2,
-    "text": "Bank: HDFC Bank, Sector 44, Gurugram"
-   },
-   {
-    "abs_pt": 35.09,
-    "dy": 35.09,
-    "size": 6.8,
-    "text": "We declare that this invoice shows the a"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "5"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "V-Belt A-42, wrapped"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "4010"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "214.50"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "1,07,250.00"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "9,652.50"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "9,652.50"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "1,26,555.00"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "2,95,575.00"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "26,601.75"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "26,601.75"
-   },
-   {
-    "abs_pt": 32.35,
-    "dy": 32.35,
-    "size": 6.6,
-    "text": "3,48,778.50"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "4"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "Bearing 6205 ZZ, sealed"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "8482"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "285.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "1,42,500.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "12,825.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "12,825.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "1,68,150.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "3"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "Hex Nut M10, galvanised, IS 1363"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "7.80"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "11,700.00"
-   },
-   {
-    "abs_pt": 31.85,
-    "dy": 31.85,
-    "size": 6.6,
-    "text": "1,053.00"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 6,
-    "every_run_out": false,
-    "n_out": 101,
-    "page": 1,
-    "runs": 106,
-    "worst_over_tolerance": 45.87,
-    "worst_pt": 105.95
-   }
-  ],
-  "runs_matched": 106,
-  "worst_dy": 106.0
- },
- "docxml": "30e31aca459563513a717eb0938cbb1d689ee54ad05a503a572309ce0c083f4b",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
+ "render": "google",
+ "passed": 46,
+ "total": 47,
  "failed": [
   "18_displacement"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 9,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 729,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 106,
+   "render": 106,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 23.7,
+    "worst_dy": 98.3,
+    "med_dx": -0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 106,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 106,
+      "n_out": 103,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 98.28,
+      "worst_over_tolerance": 42.55
+     }
+    ],
+    "n_out": 103,
+    "out_runs": [
+     {
+      "abs_pt": 98.28,
+      "dy": 98.28,
+      "size": 6.6,
+      "text": "Nos"
+     },
+     {
+      "abs_pt": 60.98,
+      "dy": 60.98,
+      "size": 6.6,
+      "text": "7318"
+     },
+     {
+      "abs_pt": 60.98,
+      "dy": 60.98,
+      "size": 6.6,
+      "text": "1,500"
+     },
+     {
+      "abs_pt": 56.42,
+      "dy": -56.42,
+      "size": 6.4,
+      "text": "Sunrise Industrial Fasteners Pvt. Ltd.  "
+     },
+     {
+      "abs_pt": 56.42,
+      "dy": -56.42,
+      "size": 6.4,
+      "text": "Page 1 of 1"
+     },
+     {
+      "abs_pt": 43.08,
+      "dy": 43.08,
+      "size": 6.6,
+      "text": "500"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "5"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "V-Belt A-42, wrapped"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "4010"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "214.50"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "1,07,250.00"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "9,652.50"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "9,652.50"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "1,26,555.00"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "Total"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "2,95,575.00"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "26,601.75"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "26,601.75"
+     },
+     {
+      "abs_pt": 24.68,
+      "dy": 24.68,
+      "size": 6.6,
+      "text": "3,48,778.50"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "4"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "Bearing 6205 ZZ, sealed"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "8482"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "285.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "1,42,500.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "12,825.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "12,825.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "1,68,150.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "3"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "Hex Nut M10, galvanised, IS 1363"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "7.80"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "11,700.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "1,053.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "1,053.00"
+     },
+     {
+      "abs_pt": 24.18,
+      "dy": 24.18,
+      "size": 6.6,
+      "text": "13,806.00"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "#"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "Description of goods"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "HSN"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "Qty"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "Unit"
+     },
+     {
+      "abs_pt": 23.68,
+      "dy": 23.68,
+      "size": 6.6,
+      "text": "Rate"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 18.4,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 68,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 9,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 10,
+   "render": 10,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.3,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 52010,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 89,
+   "render": 4,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.3,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "gst-invoice-3line-items",
  "name": "gst-invoice-3line-items",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
+ "render_file": "/scratch/work/renders-live/gst-invoice-3line-items.pdf",
+ "docxml": "8d845cf37a3a2c465eeaa9a2d9906ef7d8b714d58db2e8b8b788f29b2611c285",
+ "want": 1,
+ "pages": 1
 }

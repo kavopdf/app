@@ -1,447 +1,447 @@
 {
- "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
- "render": "/scratch/tmp/lo-one-ogqeb8b2/78_mixed_english_devanagari_line.pdf",
- "passed": 36,
- "total": 42,
- "failed": [
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "engine": "7cef7b3b4a2da27c",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 43,
-   "render": 31,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 14.3,
-    "worst_dy": 98.0,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 31,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 31,
-      "n_out": 27,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 98.0,
-      "worst_over_tolerance": 25.45
-     }
-    ],
-    "n_out": 27,
-    "out_runs": [
-     {
-      "abs_pt": 98.0,
-      "dy": 98.0,
-      "size": 11.0,
-      "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917, \u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941 \u096b\u096c\u0966"
-     },
-     {
-      "abs_pt": 96.3,
-      "dy": 96.3,
-      "size": 11.0,
-      "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
-     },
-     {
-      "abs_pt": 82.8,
-      "dy": 82.8,
-      "size": 11.0,
-      "text": "Translator"
-     },
-     {
-      "abs_pt": 79.2,
-      "dy": 79.2,
-      "size": 11.0,
-      "text": "\u092f\u0939 \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942\u0932 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0915\u0947 \u0905\u0928\u0941\u0930\u0942\u092a \u0939\u0948 \u0914\u0930 \u0907"
-     },
-     {
-      "abs_pt": 77.5,
-      "dy": 77.5,
-      "size": 11.0,
-      "text": "\u0918\u094b\u0937\u0923\u093e"
-     },
-     {
-      "abs_pt": 62.8,
-      "dy": 62.8,
-      "size": 11.0,
-      "text": ". "
-     },
-     {
-      "abs_pt": 59.1,
-      "dy": 59.1,
-      "size": 11.0,
-      "text": "translation Hindi"
-     },
-     {
-      "abs_pt": 59.1,
-      "dy": 59.1,
-      "size": 11.0,
-      "text": " \u092e\u0947\u0902\u0964"
-     },
-     {
-      "abs_pt": 48.2,
-      "dy": 48.2,
-      "size": 11.0,
-      "text": "Original document Kannada"
-     },
-     {
-      "abs_pt": 48.2,
-      "dy": 48.2,
-      "size": 11.0,
-      "text": " \u092e\u0947\u0902 \u0939\u0948, "
-     },
-     {
-      "abs_pt": 44.6,
-      "dy": 44.6,
-      "size": 11.0,
-      "text": "\u0926\u094b\u0928\u094b\u0902 \u092d\u093e\u0937\u093e\u0913\u0902 \u0915\u093e \u092e\u093f\u0936\u094d\u0930\u0923"
-     },
-     {
-      "abs_pt": 42.9,
-      "dy": 42.9,
-      "size": 11.0,
-      "text": "Certified copy"
-     },
-     {
-      "abs_pt": 42.9,
-      "dy": 42.9,
-      "size": 11.0,
-      "text": " \u091c\u093e\u0930\u0940 \u0915\u093f\u092f\u093e \u0917\u092f\u093e"
-     },
-     {
-      "abs_pt": 30.6,
-      "dy": 30.6,
-      "size": 11.0,
-      "text": "Rs"
-     },
-     {
-      "abs_pt": 23.1,
-      "dy": 23.1,
-      "size": 11.0,
-      "text": ": "
-     },
-     {
-      "abs_pt": 14.3,
-      "dy": 14.3,
-      "size": 11.0,
-      "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
-     },
-     {
-      "abs_pt": 14.2,
-      "dy": 14.2,
-      "size": 11.0,
-      "text": "Amount paid"
-     },
-     {
-      "abs_pt": 13.1,
-      "dy": -13.1,
-      "size": 11.0,
-      "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
-     },
-     {
-      "abs_pt": 11.4,
-      "dy": -11.4,
-      "size": 11.0,
-      "text": "\u092a\u093e\u0935\u0924\u0940 \u0938\u0902\u0916\u094d\u092f\u093e: \u0915\u0947\u091f\u0940\u092c\u0940/\u0968\u0966\u0968\u096b/\u096a\u096a\u096d\u0967"
-     },
-     {
-      "abs_pt": 9.7,
-      "dy": -9.7,
-      "size": 11.0,
-      "text": "\u0926\u093f\u0928\u093e\u0902\u0915: \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
-     },
-     {
-      "abs_pt": 8.0,
-      "dy": -8.0,
-      "size": 11.0,
-      "text": "\u0928\u093e\u092e: \u0905\u0928\u0928\u094d\u092f\u093e \u0930\u0902\u0917\u092a\u094d\u092a\u093e"
-     },
-     {
-      "abs_pt": 6.3,
-      "dy": -6.3,
-      "size": 11.0,
-      "text": "\u0935\u093f\u0935\u0930\u0923"
-     },
-     {
-      "abs_pt": 4.6,
-      "dy": -4.6,
-      "size": 11.0,
-      "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u0936\u0941\u0932\u094d\u0915 \u092c\u093e\u0930\u0939 \u092a\u0943\u0937\u094d\u0920 \u0915\u0947 \u0932\u093f\u090f \u0924\u0940\u0928 \u0939\u091c\u093e\u0930 "
-     },
-     {
-      "abs_pt": 4.1,
-      "dy": 4.1,
-      "size": 11.0,
-      "text": ". "
-     },
-     {
-      "abs_pt": 4.1,
-      "dy": 4.1,
-      "size": 11.0,
-      "text": "/2025/4471 "
-     },
-     {
-      "abs_pt": 4.1,
-      "dy": 4.1,
-      "size": 11.0,
-      "text": "Invoice No"
-     },
-     {
-      "abs_pt": 4.1,
-      "dy": 4.1,
-      "size": 11.0,
-      "text": "KTB"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 26.5,
-   "render": 28.2,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 90,
-   "ok": false
-  },
-  "44_header_footer": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.1,
-   "render": 4,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": "neither side carries an outline"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 4,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 4,
-     "worst_pt": 36.8
+  "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
+  "render": "/scratch/tmp/lo-one-w42ou9sm/78_mixed_english_devanagari_line.pdf",
+  "passed": 36,
+  "total": 42,
+  "failed": [
+    "17_matched_runs",
+    "18_displacement",
+    "23_line_pitch",
+    "43_within_10pt_x",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
+  "engine": "64b0ff96fafdab9b",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 43,
+      "render": 31,
+      "ok": false
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": 14.3,
+        "worst_dy": 98.0,
+        "med_dx": 0.1,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 31,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 31,
+            "n_out": 27,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 98.0,
+            "worst_over_tolerance": 25.45
+          }
+        ],
+        "n_out": 27,
+        "out_runs": [
+          {
+            "abs_pt": 98.0,
+            "dy": 98.0,
+            "size": 11.0,
+            "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917, \u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941 \u096b\u096c\u0966"
+          },
+          {
+            "abs_pt": 96.3,
+            "dy": 96.3,
+            "size": 11.0,
+            "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
+          },
+          {
+            "abs_pt": 82.8,
+            "dy": 82.8,
+            "size": 11.0,
+            "text": "Translator"
+          },
+          {
+            "abs_pt": 79.2,
+            "dy": 79.2,
+            "size": 11.0,
+            "text": "\u092f\u0939 \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942\u0932 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0915\u0947 \u0905\u0928\u0941\u0930\u0942\u092a \u0939\u0948 \u0914\u0930 \u0907"
+          },
+          {
+            "abs_pt": 77.5,
+            "dy": 77.5,
+            "size": 11.0,
+            "text": "\u0918\u094b\u0937\u0923\u093e"
+          },
+          {
+            "abs_pt": 62.8,
+            "dy": 62.8,
+            "size": 11.0,
+            "text": ". "
+          },
+          {
+            "abs_pt": 59.1,
+            "dy": 59.1,
+            "size": 11.0,
+            "text": "translation Hindi"
+          },
+          {
+            "abs_pt": 59.1,
+            "dy": 59.1,
+            "size": 11.0,
+            "text": " \u092e\u0947\u0902\u0964"
+          },
+          {
+            "abs_pt": 48.2,
+            "dy": 48.2,
+            "size": 11.0,
+            "text": "Original document Kannada"
+          },
+          {
+            "abs_pt": 48.2,
+            "dy": 48.2,
+            "size": 11.0,
+            "text": " \u092e\u0947\u0902 \u0939\u0948, "
+          },
+          {
+            "abs_pt": 44.6,
+            "dy": 44.6,
+            "size": 11.0,
+            "text": "\u0926\u094b\u0928\u094b\u0902 \u092d\u093e\u0937\u093e\u0913\u0902 \u0915\u093e \u092e\u093f\u0936\u094d\u0930\u0923"
+          },
+          {
+            "abs_pt": 42.9,
+            "dy": 42.9,
+            "size": 11.0,
+            "text": "Certified copy"
+          },
+          {
+            "abs_pt": 42.9,
+            "dy": 42.9,
+            "size": 11.0,
+            "text": " \u091c\u093e\u0930\u0940 \u0915\u093f\u092f\u093e \u0917\u092f\u093e"
+          },
+          {
+            "abs_pt": 30.6,
+            "dy": 30.6,
+            "size": 11.0,
+            "text": "Rs"
+          },
+          {
+            "abs_pt": 23.1,
+            "dy": 23.1,
+            "size": 11.0,
+            "text": ": "
+          },
+          {
+            "abs_pt": 14.3,
+            "dy": 14.3,
+            "size": 11.0,
+            "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
+          },
+          {
+            "abs_pt": 14.2,
+            "dy": 14.2,
+            "size": 11.0,
+            "text": "Amount paid"
+          },
+          {
+            "abs_pt": 13.1,
+            "dy": -13.1,
+            "size": 11.0,
+            "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
+          },
+          {
+            "abs_pt": 11.4,
+            "dy": -11.4,
+            "size": 11.0,
+            "text": "\u092a\u093e\u0935\u0924\u0940 \u0938\u0902\u0916\u094d\u092f\u093e: \u0915\u0947\u091f\u0940\u092c\u0940/\u0968\u0966\u0968\u096b/\u096a\u096a\u096d\u0967"
+          },
+          {
+            "abs_pt": 9.7,
+            "dy": -9.7,
+            "size": 11.0,
+            "text": "\u0926\u093f\u0928\u093e\u0902\u0915: \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
+          },
+          {
+            "abs_pt": 8.0,
+            "dy": -8.0,
+            "size": 11.0,
+            "text": "\u0928\u093e\u092e: \u0905\u0928\u0928\u094d\u092f\u093e \u0930\u0902\u0917\u092a\u094d\u092a\u093e"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": -6.3,
+            "size": 11.0,
+            "text": "\u0935\u093f\u0935\u0930\u0923"
+          },
+          {
+            "abs_pt": 4.6,
+            "dy": -4.6,
+            "size": 11.0,
+            "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u0936\u0941\u0932\u094d\u0915 \u092c\u093e\u0930\u0939 \u092a\u0943\u0937\u094d\u0920 \u0915\u0947 \u0932\u093f\u090f \u0924\u0940\u0928 \u0939\u091c\u093e\u0930 "
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": 4.1,
+            "size": 11.0,
+            "text": ". "
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": 4.1,
+            "size": 11.0,
+            "text": "/2025/4471 "
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": 4.1,
+            "size": 11.0,
+            "text": "Invoice No"
+          },
+          {
+            "abs_pt": 4.1,
+            "dy": 4.1,
+            "size": 11.0,
+            "text": "KTB"
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 26.5,
+      "render": 28.2,
+      "ok": false
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 90,
+      "ok": false
+    },
+    "44_header_footer": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.1,
+      "render": 4,
+      "ok": false
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": "neither side carries an outline"
+    },
+    "53_embedded_faces": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 1,
+      "render": 0,
+      "ok": false
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
     }
-   ]
-  }
- },
- "document": "78_mixed_english_devanagari_line",
- "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
- "render_file": "/scratch/tmp/lo-one-ogqeb8b2/78_mixed_english_devanagari_line.pdf",
- "docxml": "1286f08768a46f220a7b59a33ec9e30b068a2564ff5c47c6bbb63b41e7903370"
+  },
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 4,
+      "margin_bad": [],
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 4,
+          "worst_pt": 36.8
+        }
+      ]
+    }
+  },
+  "document": "78_mixed_english_devanagari_line",
+  "name": "78_mixed_english_devanagari_line",
+  "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
+  "render_file": "/scratch/tmp/lo-one-w42ou9sm/78_mixed_english_devanagari_line.pdf"
 }

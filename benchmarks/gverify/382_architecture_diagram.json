@@ -1,215 +1,446 @@
 {
- "at": "2026-12-18T08:59:56",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.1,
-  "med_dy": -54.0,
-  "n_out": 28,
-  "out_runs": [
-   {
-    "abs_pt": 60.19,
-    "dy": -60.19,
-    "size": 6.5,
-    "text": "Owner: Operations Analytics | Reviewed 1"
-   },
-   {
-    "abs_pt": 59.12,
-    "dy": -59.12,
-    "size": 5.5,
-    "text": "query"
-   },
-   {
-    "abs_pt": 58.61,
-    "dy": -58.61,
-    "size": 6.0,
-    "text": "SAP S/4HANA"
-   },
-   {
-    "abs_pt": 57.32,
-    "dy": -57.32,
-    "size": 6.0,
-    "text": "Trino"
-   },
-   {
-    "abs_pt": 56.68,
-    "dy": -56.68,
-    "size": 5.5,
-    "text": "clean"
-   },
-   {
-    "abs_pt": 56.24,
-    "dy": -56.24,
-    "size": 6.5,
-    "text": "Latency: ingestion 15 min, transforms ho"
-   },
-   {
-    "abs_pt": 55.74,
-    "dy": -55.74,
-    "size": 6.0,
-    "text": "Tableau"
-   },
-   {
-    "abs_pt": 55.74,
-    "dy": -55.74,
-    "size": 6.0,
-    "text": "FastAPI"
-   },
-   {
-    "abs_pt": 55.54,
-    "dy": -55.54,
-    "size": 7.0,
-    "text": "BI"
-   },
-   {
-    "abs_pt": 55.54,
-    "dy": -55.54,
-    "size": 7.0,
-    "text": "API"
-   },
-   {
-    "abs_pt": 55.51,
-    "dy": -55.51,
-    "size": 5.5,
-    "text": "JSON"
-   },
-   {
-    "abs_pt": 55.12,
-    "dy": -55.12,
-    "size": 5.5,
-    "text": "CDC"
-   },
-   {
-    "abs_pt": 54.46,
-    "dy": -54.46,
-    "size": 6.0,
-    "text": "Oracle 19c"
-   },
-   {
-    "abs_pt": 54.25,
-    "dy": -54.25,
-    "size": 7.0,
-    "text": "ERP"
-   },
-   {
-    "abs_pt": 54.03,
-    "dy": -54.03,
-    "size": 7.0,
-    "text": "SERVING"
-   },
-   {
-    "abs_pt": 53.93,
-    "dy": -53.93,
-    "size": 7.0,
-    "text": "INGESTION"
-   },
-   {
-    "abs_pt": 53.93,
-    "dy": -53.93,
-    "size": 7.0,
-    "text": "LAKE"
-   },
-   {
-    "abs_pt": 53.87,
-    "dy": -53.87,
-    "size": 5.5,
-    "text": "extract"
-   },
-   {
-    "abs_pt": 53.17,
-    "dy": -53.17,
-    "size": 6.0,
-    "text": "dbt 1.7"
-   },
-   {
-    "abs_pt": 53.12,
-    "dy": -53.12,
-    "size": 6.0,
-    "text": "PostgreSQL"
-   },
-   {
-    "abs_pt": 52.66,
-    "dy": -52.66,
-    "size": 5.5,
-    "text": "raw"
-   },
-   {
-    "abs_pt": 52.66,
-    "dy": -52.66,
-    "size": 5.5,
-    "text": "models"
-   },
-   {
-    "abs_pt": 52.24,
-    "dy": -52.24,
-    "size": 6.0,
-    "text": "Airflow 2.7"
-   },
-   {
-    "abs_pt": 52.24,
-    "dy": -52.24,
-    "size": 6.0,
-    "text": "S3 + Iceberg"
-   },
-   {
-    "abs_pt": 51.84,
-    "dy": -51.84,
-    "size": 5.5,
-    "text": "batch"
-   },
-   {
-    "abs_pt": 51.66,
-    "dy": -51.66,
-    "size": 7.0,
-    "text": "TMS"
-   },
-   {
-    "abs_pt": 50.09,
-    "dy": -50.09,
-    "size": 7.0,
-    "text": "WMS"
-   },
-   {
-    "abs_pt": 49.88,
-    "dy": -49.88,
-    "size": 7.0,
-    "text": "TRANSFORM"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 28,
-    "page": 1,
-    "runs": 29,
-    "worst_over_tolerance": 30.71,
-    "worst_pt": 60.19
-   }
-  ],
-  "runs_matched": 29,
-  "worst_dy": 60.2
- },
- "docxml": "e885296ea74cd2f17001a88444b4ead458a788d58372c63cfa864b2a96bb5e9e",
- "engine": "a252139c6eb989ca",
+ "source": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
+ "render": "google",
+ "passed": 40,
+ "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
+ "engine": "64b0ff96fafdab9b",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 34,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 44880,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 29,
+   "render": 29,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -55.8,
+    "worst_dy": 72.3,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 29,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 29,
+      "n_out": 28,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 72.3,
+      "worst_over_tolerance": 33.54
+     }
+    ],
+    "n_out": 28,
+    "out_runs": [
+     {
+      "abs_pt": 72.3,
+      "dy": -72.3,
+      "size": 6.5,
+      "text": "Owner: Operations Analytics | Reviewed 1"
+     },
+     {
+      "abs_pt": 68.35,
+      "dy": -68.35,
+      "size": 6.5,
+      "text": "Latency: ingestion 15 min, transforms ho"
+     },
+     {
+      "abs_pt": 67.1,
+      "dy": -67.1,
+      "size": 6.0,
+      "text": "Tableau"
+     },
+     {
+      "abs_pt": 67.1,
+      "dy": -67.1,
+      "size": 6.0,
+      "text": "FastAPI"
+     },
+     {
+      "abs_pt": 64.57,
+      "dy": -64.57,
+      "size": 5.5,
+      "text": "JSON"
+     },
+     {
+      "abs_pt": 63.32,
+      "dy": -63.32,
+      "size": 7.0,
+      "text": "BI"
+     },
+     {
+      "abs_pt": 63.32,
+      "dy": -63.32,
+      "size": 7.0,
+      "text": "API"
+     },
+     {
+      "abs_pt": 63.27,
+      "dy": -63.27,
+      "size": 5.5,
+      "text": "query"
+     },
+     {
+      "abs_pt": 62.76,
+      "dy": -62.76,
+      "size": 6.0,
+      "text": "SAP S/4HANA"
+     },
+     {
+      "abs_pt": 61.46,
+      "dy": -61.46,
+      "size": 6.0,
+      "text": "Trino"
+     },
+     {
+      "abs_pt": 58.39,
+      "dy": -58.39,
+      "size": 7.0,
+      "text": "ERP"
+     },
+     {
+      "abs_pt": 58.18,
+      "dy": -58.18,
+      "size": 7.0,
+      "text": "SERVING"
+     },
+     {
+      "abs_pt": 58.02,
+      "dy": -58.02,
+      "size": 5.5,
+      "text": "extract"
+     },
+     {
+      "abs_pt": 57.26,
+      "dy": -57.26,
+      "size": 6.0,
+      "text": "PostgreSQL"
+     },
+     {
+      "abs_pt": 55.77,
+      "dy": -55.77,
+      "size": 6.0,
+      "text": "Airflow 2.7"
+     },
+     {
+      "abs_pt": 55.77,
+      "dy": -55.77,
+      "size": 6.0,
+      "text": "S3 + Iceberg"
+     },
+     {
+      "abs_pt": 53.86,
+      "dy": -53.86,
+      "size": 5.5,
+      "text": "raw"
+     },
+     {
+      "abs_pt": 53.86,
+      "dy": -53.86,
+      "size": 5.5,
+      "text": "models"
+     },
+     {
+      "abs_pt": 53.45,
+      "dy": -53.45,
+      "size": 5.5,
+      "text": "batch"
+     },
+     {
+      "abs_pt": 52.86,
+      "dy": -52.86,
+      "size": 7.0,
+      "text": "TMS"
+     },
+     {
+      "abs_pt": 52.64,
+      "dy": -52.64,
+      "size": 7.0,
+      "text": "INGESTION"
+     },
+     {
+      "abs_pt": 52.64,
+      "dy": -52.64,
+      "size": 7.0,
+      "text": "LAKE"
+     },
+     {
+      "abs_pt": 51.76,
+      "dy": -51.76,
+      "size": 5.5,
+      "text": "clean"
+     },
+     {
+      "abs_pt": 50.19,
+      "dy": -50.19,
+      "size": 5.5,
+      "text": "CDC"
+     },
+     {
+      "abs_pt": 49.54,
+      "dy": -49.54,
+      "size": 6.0,
+      "text": "Oracle 19c"
+     },
+     {
+      "abs_pt": 48.24,
+      "dy": -48.24,
+      "size": 6.0,
+      "text": "dbt 1.7"
+     },
+     {
+      "abs_pt": 45.17,
+      "dy": -45.17,
+      "size": 7.0,
+      "text": "WMS"
+     },
+     {
+      "abs_pt": 44.95,
+      "dy": -44.95,
+      "size": 7.0,
+      "text": "TRANSFORM"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 44.0,
+   "render": 40.7,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 34,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 538820,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 5,
+   "ok": true,
+   "detail": "source has no outline; render adds 5 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    1,
+    0
+   ],
+   "render": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 29,
+   "render": 1,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "382_architecture_diagram",
  "name": "382_architecture_diagram",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "f4ecc49272a8adf3df834aff337c3ac96505fad6dc894624ea38c99d2c1e9b87",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "source_file": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
+ "render_file": "/scratch/work/renders-live/382_architecture_diagram.pdf",
+ "docxml": "608f7070627be7aeb9be026d09deb2fd8e747883a5709d475fee3240404d9e17",
+ "want": 1,
+ "pages": 1
 }
