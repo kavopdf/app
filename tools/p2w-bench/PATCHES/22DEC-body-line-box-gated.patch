@@ -1,0 +1,99 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c2307e5d5..e4aaaa0d3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -3495,6 +3495,11 @@ public final class DocxWriter {
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         String xml = sb.toString();
++        // THE BODY LINE BOX, GATED AND DEFAULT OFF. See googleLineBox(). It is applied BEFORE the
++        // single-page early return below, because the construct is not a page-top one: it is one
++        // paragraph at a time and every page has them. A paragraph whose placing gap cannot absorb
++        // the growth is left untouched, so the switch cannot push a line down.
++        if (System.getProperty("p2w.googlelinebox") != null) xml = googleLineBox(xml);
+         if (result.pages.size() != 1) return xml;
+         xml = foldTopGapIntoMargin(xml);
+         if (System.getProperty("p2w.nofootpart") == null) {
+@@ -3797,6 +3802,82 @@ public final class DocxWriter {
+         return head + tail;
+     }
+ 
++    /**
++     * THE BODY LINE BOX IS THE CONSTRUCT GOOGLE IGNORES, AND THIS IS THE REPAIR FOR IT.
++     *
++     * Every body paragraph is written with {@code w:line="13" w:lineRule="exact"} - a 13-twip
++     * (0.65 pt) line box - because each line is placed by its own absolute {@code w:before} and the
++     * box is meant to contribute nothing. LibreOffice honours {@code exact} and contributes nothing.
++     * Google does not: it lays its OWN line box, {@code GOOGLE_LINE_EM} = 1.18 em (the same law the
++     * cell branch above already pays for), and with the baseline at the box's foot a box that grows
++     * by D moves the baseline down by exactly D.
++     *
++     * MEASURED 22 DEC 2026, one document, both arms rendered through Google Docs in the same run
++     * (probes/22DEC-linebox, FINDINGS/22DEC-THE-BODY-LINE-BOX-IS-THE-CONSTRUCT-GOOGLE-IGNORES-...):
++     *
++     *     415_inline_images   BASE  1 page  40/42  fails 18_displacement, 54_image_dpi
++     *                         PROBE 1 page  41/42  fails 54_image_dpi
++     *     LibreOffice         41/42 on BOTH arms, the same failing check
++     *
++     * The repair is a PURE TRANSLATION and that is why it cannot cost LibreOffice anything: the box
++     * grows by D and the gap that places the line gives D back, so a renderer that honours
++     * {@code exact} does not move at all - proven on that document. It changes only the renderer
++     * that was ignoring the declaration.
++     *
++     * WHY IT IS OFF BY DEFAULT. It touches 8 002 paragraphs in 164 of the 244 documents, counted in
++     * the built corpus. One document's evidence does not authorise that width: it needs a
++     * whole-corpus Google pass, and a sample is not one. So the switch is {@code -Dp2w.googlelinebox=1}
++     * and the default build is byte-identical. The guard below is what makes the switch safe to turn
++     * on: a paragraph is translated ONLY when the gap that places it can absorb the growth in full.
++     * A gap smaller than D would leave part of the growth unabsorbed and push the line DOWN, which is
++     * worse than the status quo - so those paragraphs are left exactly as they are.
++     */
++    private static String googleLineBox(String xml) {
++        int b = xml.indexOf("<w:body>");
++        if (b < 0) return xml;
++        int bodyEnd = xml.indexOf("</w:body>", b);
++        if (bodyEnd < 0) return xml;
++        String body = xml.substring(b, bodyEnd);
++        StringBuilder out = new StringBuilder(body.length() + 64);
++        java.util.regex.Matcher pm = java.util.regex.Pattern
++                .compile("<w:p(?: [^>]*)?>.*?</w:p>", java.util.regex.Pattern.DOTALL).matcher(body);
++        int at = 0;
++        int moved = 0;
++        while (pm.find()) {
++            out.append(body, at, pm.start());
++            at = pm.end();
++            String para = pm.group();
++            java.util.regex.Matcher lm = java.util.regex.Pattern
++                    .compile("<w:spacing\\b[^>]*w:line=\"(\\d+)\"[^>]*w:lineRule=\"exact\"").matcher(para);
++            if (!lm.find()) { out.append(para); continue; }
++            int lineTw = Integer.parseInt(lm.group(1));
++            if (lineTw > 20) { out.append(para); continue; }
++            java.util.regex.Matcher sm = java.util.regex.Pattern
++                    .compile("<w:sz w:val=\"(\\d+)\"").matcher(para);
++            float szPt = sm.find() ? Integer.parseInt(sm.group(1)) / 2f : 11f;
++            int targetTw = (int) Math.round(GOOGLE_LINE_EM * szPt * TWIPS_PER_PT);
++            int dTw = targetTw - lineTw;
++            if (dTw <= 0) { out.append(para); continue; }
++            java.util.regex.Matcher bm = java.util.regex.Pattern
++                    .compile("<w:spacing\\b[^>]*w:before=\"(\\d+)\"").matcher(para);
++            if (!bm.find()) { out.append(para); continue; }
++            int beforeTw = Integer.parseInt(bm.group(1));
++            if (beforeTw < dTw) { out.append(para); continue; }   // the guard: cannot absorb it, leave it
++            String fixed = para.replaceFirst(
++                    "(<w:spacing\\b[^>]*w:line=\")" + lineTw + "(\")", "$1" + targetTw + "$2");
++            fixed = fixed.replaceFirst("(<w:spacing\\b[^>]*w:before=\")" + beforeTw + "(\")",
++                    "$1" + (beforeTw - dTw) + "$2");
++            if (!fixed.equals(para)) moved++;
++            out.append(fixed);
++        }
++        out.append(body, at, body.length());
++        if (moved == 0) return xml;
++        if (System.getProperty("p2w.debugFlow") != null) {
++            System.err.println("GOOGLELINEBOX moved=" + moved + " paragraphs");
++        }
++        return xml.substring(0, b) + out + xml.substring(bodyEnd);
++    }
++
+     /**
+      * One page's blocks, in the order the page drew them.
+      *

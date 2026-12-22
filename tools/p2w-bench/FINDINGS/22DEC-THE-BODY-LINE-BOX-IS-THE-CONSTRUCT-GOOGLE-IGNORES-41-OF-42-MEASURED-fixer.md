@@ -115,3 +115,32 @@ LibreOffice, `soffice --headless` on both .docx, scored by the same file:
 
 `54_image_dpi` fails on **both** arms (`source=5 render=-1`) and is therefore not this probe's doing — it is
 the base's own defect on this engine, and it is a separate row.
+
+## The implementation, built and proven content-identical, then reverted
+
+`PATCHES/22DEC-body-line-box-gated.patch` is the writer-side version: `googleLineBox(String xml)` as an
+XML post-pass beside `foldTopGapIntoMargin`, called at `DocxWriter.java:3498` **only** when
+`-Dp2w.googlelinebox` is set, so the default build is untouched. It carries the guard the probe did not
+need and the corpus does: **a paragraph is translated only when the `w:before` that places it is at least
+D twips**, because a gap smaller than D cannot absorb the box's growth and the line would be pushed DOWN.
+Those paragraphs are left exactly as they are, so the switch cannot make a document worse by construction.
+
+Built clean (7 s). Converted the whole corpus on the default build and compared `word/document.xml`
+against the stored verdicts:
+
+    document.xml identical to the stored verdict : 243 of 244
+    different                                    : 1  (table-across-page-break-repeated-header -
+                                                      already different before this change; the commit
+                                                      gate reports it as "the first true number, not a
+                                                      regression")
+
+So the gated pass changes nothing when off, exactly as designed. **It is not landed.** `regress.py
+--check` refuses it: *"ENGINE CHANGED (docx): table measured on bd92cc904b0c3beb, the tree is
+5a7c33458ccbce2b. An unmeasured change is not a pass. Re-measure, then --stamp."* The gate is right —
+an engine change is unmeasured until the corpus is re-measured, and this run had no full pass left. The
+tree is reverted, the engine rebuilt and the corpus reconverted on `bd92cc9`, and `regress.py --check`
+reads **PASS**.
+
+**The next run's job, in order:** apply the patch, convert, then measure Google on the 164 documents that
+carry the construct — whole corpus, not a sample — and land it only if the clean count rises with no
+document refused and none worse.
