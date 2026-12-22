@@ -224,3 +224,26 @@ So, in order:
 This run's contribution is therefore narrower than sections 1-5 imply: it confirms the duplicate with
 a second instrument (the .docx `tables[9]`/`tables[10]` pair and the .txt's 96-character surplus on
 page 10), and it records that the removal arm exists, works, and died on four hairline anchors.
+
+---
+
+## 7. A THIRD INSTANCE, MEASURED IN ONE COMMAND - `eq-matrix-05`
+
+The .txt half has three t12 failures. Per-page non-space character counts locate each:
+
+    Prakashan_Print_Fidelity_Handbook  page 10  src 1865  txt 1961  delta +96
+    eq-matrix-05                       page  1  src  419  txt  463  delta +44
+    script-telugu-03                   page  1  src  902  txt  893  delta  -9
+
+`eq-matrix-05` **gains** 44 characters on a single page - the same signature as page 10, and it is a
+matrix, which is a grid of rows. `script-telugu-03` **loses** 9 and is a different cause (it is one of
+the four Indic documents whose `dup_chars` census is non-empty, so check the loss before assuming a
+duplicate). The command is four lines and needs no build:
+
+    python3 -c "import sys,re; sys.path.insert(0,'tools/p2w-bench'); import verify_txt as V
+    pages=V._src_pages('<pdf>'); raw=open('<txt>',encoding='utf-8').read().split(chr(12))
+    [print(i+1, len(re.sub(r'\s','',''.join(l['text'] for l in pg['lines']))), len(re.sub(r'\s','',raw[i])))
+     for i,pg in enumerate(pages)]"
+
+So the row-ink duplicate is worth **two** documents, not one, and `eq-matrix-05` is the cheap second
+test: it is one page, so a fix can be measured on it in seconds before the full corpus.
