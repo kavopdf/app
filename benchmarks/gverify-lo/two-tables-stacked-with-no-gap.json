@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render": "/scratch/tmp/lo-one-g8uh6msc/two-tables-stacked-with-no-gap.pdf",
+  "render": "/scratch/tmp/lo-one-xgk9x9vf/two-tables-stacked-with-no-gap.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "e234e135e47aa493",
+  "engine": "bd92cc904b0c3beb",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,13 +53,20 @@
       "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 2.6,
+        "worst_dy": 4.1,
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 72,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 4.11,
+            "dy": -4.11,
+            "size": 7.0,
+            "text": "Packing supervised by: S. Kulkarni  \u00b7  c"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -280,5 +287,5 @@
   "document": "two-tables-stacked-with-no-gap",
   "name": "two-tables-stacked-with-no-gap",
   "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render_file": "/scratch/tmp/lo-one-g8uh6msc/two-tables-stacked-with-no-gap.pdf"
+  "render_file": "/scratch/tmp/lo-one-xgk9x9vf/two-tables-stacked-with-no-gap.pdf"
 }
