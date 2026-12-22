@@ -1,49 +1,37 @@
-# P2W gverify - Run Report
+# P2W Google Verify - Run Report
 
-**22 Dec 2026 · 08:27 IST**
+**22 Dec 2026 · 10:29 IST · stage fix**
 
-> A Google number with no LibreOffice partner says a document fails but not which construct.
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
 
-This run finished the Google side. Both documents the planner still listed were staged, converted in
-Docs, exported, collected, and their LibreOffice halves came with them, so nothing is left in the
-backlog on either renderer. The commit was refused once by the pre-commit gate on a stale row and
-landed under the named single-document acceptance; the two numbers and the document-bytes evidence
-are written into `BLOCKERS.md` rather than argued with here. Nothing in the engine was touched.
+This run took the one document the planner still listed as unmeasured, converted it to a Google Doc, exported the PDF, collected it and scored it - so the Google side of the corpus is now complete and the stage moved off measuring. The document fails the same two checks in both renderers, which is why the gate's displacement clause fired on a stale row rather than on a real regression; the reasoning and what would overturn it are written into BLOCKERS.md, and the capability table was regenerated from the committed results.
 
-## Where the pass stands
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
 | | |
-|---|---:|
-| Corpus documents | 244 |
-| Measured through Google | 244 of 244 |
-| Scored | 244 |
-| Refused on page count | 0 |
-| Pass every check offered | 21 |
-| Fail at least one | 223 |
-| Documents still to measure | 0 |
+|:--|--:|
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **21** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
 
-## Both renderers, same tree engine (bd92cc904b0c3beb)
+## Checks Google fails and LibreOffice does not
 
-| Renderer | Pairs on this engine | Pass every check offered |
-|---|---:|---:|
-| LibreOffice | 244 of 244 | 70 of 244 |
-| Google Docs | 244 of 244 | 21 of 244 |
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **217** | 146 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **60** | 16 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `17\_matched\_runs` | **53** | 17 |
+| `13\_text\_colours` | **33** | 1 |
+| `59\_shape\_anchor` | **77** | 50 |
+| `60\_text\_column\_right\_edge` | **56** | 35 |
 
-## Top five failing checks
+The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
 
-| Check | Documents failing |
-|---|---:|
-| 18\_displacement | 217 |
-| 59\_shape\_anchor | 78 |
-| 04\_chars\_missing | 61 |
-| 23\_line\_pitch | 60 |
-| 60\_text\_column\_right\_edge | 56 |
-
-## Stage and next
-
-`stage.py` reads **fix** (changed from measure-google this run): the measurement half is complete and
-223 documents still fail a check. `--lo-stale` found nothing stale, so the LibreOffice half needed no
-work. The capability table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` regenerates byte-identical from
-the committed results, so the matrix deliverable is current and this cron's measuring work is done.
-
-Next belongs to the fixer: one class at a time, `18_displacement` first at 217 documents.
