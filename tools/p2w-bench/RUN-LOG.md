@@ -1,5 +1,3 @@
-| 19 Dec 04:33 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/1 moved) |
-| 19 Dec 04:52 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/1 moved) |
 | 19 Dec 05:04 | fixer | slot claimed - fixer running |
 | 19 Dec 05:07 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/? moved) |
 | 19 Dec 05:08 | fixer | slot FORCED released - ONE attempt, fully measured, recorded (attempt 27 in ATTEMPTS.json, page-count:041122): found the untrimmed pieces root cause with a probe, built the fix, measured Google 12->12 and LO 9->9, then meas |
@@ -199,3 +197,4 @@
 | 22 Dec 08:14 | fixer | attempt 18_displacement -> lead (1/244 moved) |
 | 22 Dec 08:54 | fixer | slot claimed - fixer running |
 | 22 Dec 09:28 | fixer | slot FORCED released - no reason given |
+| 22 Dec 09:55 | fixer | slot claimed - fixer running |
