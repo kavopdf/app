@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 12:24 → running IST · 1h 57m**
+**22 Dec 2026 · slot 12:24 → 14:23 IST · 1h 59m**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Regression bisec, Google check sur - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (96 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -39,7 +39,7 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:52_one_cm_margin_wide_body` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -51,13 +51,62 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved, in this run's own words
+>
+> The table of attempts is not a diagnosis, so here is the diagnosis.
+>
+> **Nothing moved because the row-1 hypothesis was wrong, and it took the whole corpus to prove it.**
+>
+> Row 1 is a 0.01 share5 regression on `52_one_cm_margin_wide_body`. The commit that moved it
+> (`4ea28cc4c`, 11 Dec) put the page into the `autoPage` rewrite, which re-expresses every
+> paragraph's pitch as `w:line="240" w:lineRule="auto"` and removes `AUTO_LINE_EM * size` from
+> `w:before`. The source's own comment says the box removed must equal the advance the reader puts
+> back, and that `AUTO_LINE_EM * size` is only 240 twips near 10.4 pt. So the obvious repair is: make
+> the box 240.
+>
+> On that one document it is a perfect repair — share5 0.01 → 0.00, share1 31.04 → 1.37, median
+> 1.44 → 0.96, which are the document's own pre-regression numbers to the digit.
+>
+> On the corpus it is a catastrophe: 145 documents worse, 34 better, 63 unchanged. The worst is
+> `48_form_coloured_border_coloured_values` 0.00 → 100.00.
+>
+> The reason is a single misreading, and it is in the source as a comment: `w:lineRule="auto"` does
+> not mean 12 pt. It means the reader's own single line height for the face it substitutes — `r*size`,
+> which is exactly what `AUTO_LINE_EM` is an estimate of. A constant 240-twip box is exact only where
+> `r*size = 12 pt`. At 12 pt body text the box removed is 12 pt and the reader puts back 13.8 pt, so
+> every line on every rewritten page grows 1.8 pt and the error accumulates. 145 documents carry body
+> text above ~10.4 pt. The one document the attempt was aimed at sits at the size where the constant
+> happens to be right.
+>
+> **What that costs and what it buys.** It cost ~35 minutes of the run (patch, build, corpus
+> conversion, 243-document measurement). It buys the next run a ruled-out branch and a named cause:
+> the residual on this document is *not* the size of the box, and the comment at
+> `DocxWriter.java:373-382` that says "at 240 the identity `before + line/20` is exact for every size"
+> is false for the branch it sits in and should be corrected before anyone reasons from it again.
+>
+> **Why the attempt was affordable at all — and what changes for the next run.** The full-corpus
+> measurement is the price of landing anything, and it did not fit a run: `p2w.py` measures one
+> document at a time at ~19 s each, so 243 documents are ~77 minutes against a 300 s command cap.
+> Measured this run: 14 documents in 260 s sequentially, 114 in 245 s across three processes. So
+> `measure-parallel.py` landed, validated on 12 documents drawn at random from `RANKING.csv` with
+> their cached renders deleted (12 of 12 to the digit). The check that used to end a run as
+> "measured one document, could not afford the corpus, committed nothing" now costs about eight
+> minutes. That is the difference between attempts that can be falsified and attempts that are
+> argued.
+>
+> **What is NOT the reason nothing moved.** It was not a missing credential, a dead slot, a refusal,
+> or a gate. Stage A is finished — refusals are 0 on both renderers — the slot was free and was
+> claimed cleanly, and `regress.py --check` passes. The pipeline was healthy; the idea was wrong.
 
 ### The run before this one said
 
 >
 >
 >
+>
+>
+
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -72,21 +121,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Regression bisect on 52_one_cm_margin_wide_body` | Explore | 13:47 | - | not recorded |
-| `Google check survey across 244 documents` | Explore | 13:47 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:24 → running · 1h 57m |
+| Slot window | 12:24 → 14:23 · 1h 59m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 101 |
-| Longest silence | **19.5 min** — from 13:22:13, after `relay: 115 of 243 measured on the patched engine` |
-| Silences over 2 min | 15 |
-| Time with no tool call | **95 min of 113 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 66 |
+| Longest silence | **37.7 min** — from 13:44:57, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 9 |
+| Time with no tool call | **107 min of 119 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,10 +140,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#` |
-| build - compiling the engine | **24 min** | `#####` |
-| fix - diagnose and change the engine | **31 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| build - compiling the engine | **8 min** | `#` |
+| fix - diagnose and change the engine | **19 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 24m** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -110,9 +156,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 176. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 187. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 176 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 187 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

@@ -1,5 +1,4 @@
 | 19 Dec 06:30 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
-| 19 Dec 06:30 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 07:00 | fixer | attempt page-count:041122-Account_Opening_Form -> lead (1/? moved) |
 | 19 Dec 07:01 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
 | 19 Dec 07:17 | fixer | slot claimed - fixer running |
