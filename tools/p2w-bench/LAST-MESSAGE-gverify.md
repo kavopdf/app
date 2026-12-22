@@ -1,33 +1,26 @@
-# gverify - the Google side of the corpus is complete
+# gverify — 22 Dec 2026
 
-This run started in `measure-google` and finished it. `stage.py` now reads **`fix`**, which is not
-this cron's stage: the fixer takes it from here.
+**The Google side is complete.** `gverify.py --plan` reads 244 of 244 documents with a Google result, 0 to go. `gverify.py --report` reads 244 verified, 21 pass every check offered, 223 fail at least one, 0 refused (page count).
 
-| what | number |
+**The stage has moved.** `stage.py` now reads `fix` (changed from `measure-google`), with 223 documents still failing a check — not this cron's stage, so this run stops here. The LibreOffice half needed no catch-up: `--lo-stale` reads LibreOffice on it 244 of 244, re-measuring 0 of 0 stale.
+
+## Top five failing checks
+
+| check | documents |
 |---|---:|
-| documents measured through Google | 244 of 244 |
-| scored | 244 |
-| refused (page count) | 0 |
-| pass every check - Google Docs | 21 |
-| pass every check - LibreOffice | 70 |
-| fail at least one check | 223 |
+| 18\_displacement | 217 |
+| 59\_shape\_anchor | 78 |
+| 04\_chars\_missing | 61 |
+| 23\_line\_pitch | 60 |
+| 60\_text\_column\_right\_edge | 56 |
 
-Both halves are now on the engine in the tree: Google 244 of 244 pairs, LibreOffice 244 of 244 pairs.
-The one document this run added was `table-across-page-break-repeated-header`; nothing was refused on
-either renderer.
+## The two renderers, same documents
 
-## Top failing checks, both renderers
-
-| check | LibreOffice fails | Google fails |
+| renderer | pass every check offered | of documents |
 |---|---:|---:|
-| `18_displacement` | 147 | 217 |
-| `59_shape_anchor` | 50 | 77 |
-| `04_chars_missing` | 9 | 61 |
-| `23_line_pitch` | 17 | 60 |
-| `60_text_column_right_edge` | 36 | 56 |
+| Google Docs | 21 | 244 |
+| LibreOffice | 70 | 244 |
 
-Every check in that table is one Google fails more often than LibreOffice - a construct LibreOffice
-honours and Google does not. The full 42-check table is `benchmarks/GOOGLE-VS-LIBREOFFICE.md`; the
-committed results are `benchmarks/gverify/` and `benchmarks/gverify-lo/`, committed and pushed this run.
+## What this run did
 
-Engine code was not touched. The next action is the fixer's: one class, one measurement.
+Measured the documents still outstanding on the Google side — stage, upload, create, export, `--collect` — and committed `benchmarks/gverify/` and `benchmarks/gverify-lo/` to main. Engine code untouched.
