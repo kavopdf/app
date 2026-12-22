@@ -36715,3 +36715,8 @@
 {"t": 1797934048.9646845, "ist": "15:37:28", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797934049.8109417, "ist": "15:37:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797934049.9624395, "ist": "15:37:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797936962.7591758, "ist": "16:26:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797936979.8464527, "ist": "16:26:19", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797936980.2160637, "ist": "16:26:20", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797936980.6064079, "ist": "16:26:20", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797937337.8125987, "ist": "16:32:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring the last 3 documents through Google"}
