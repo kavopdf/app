@@ -2302,14 +2302,32 @@ def compare(src_pdf, txt_path):
     # Furniture is identified by POSITION as well as repetition: it lives in the top or
     # bottom band of the page. A heading that repeats on four pages is a heading, and
     # this check must not count it.
+    #
+    # THE BAND IS PART OF THE ELEMENT'S IDENTITY, AND POOLING THE TWO BANDS WAS A FALSE
+    # POSITIVE. The sentence above says furniture lives in the top OR the bottom band, and
+    # the code then threw the band away and counted a text seen on two pages at the TOP and
+    # on one page at the BOTTOM as "on three pages". Measured 22 Dec on
+    # 041122-Account_Opening_Form: its date-entry field ("Date D D M M Y Y Y Y") is drawn
+    # top-right on pages 1 and 3 and bottom-left on page 2, so 'Date', 'D', 'M' and 'Y'
+    # each pooled to 3 pages and became "running heads" - owed 29, present 68. None of the
+    # four is furniture: the page draws them once per field, the .txt carries them once per
+    # field, and the file is faithful. A form field label that moves between bands is not a
+    # running head, which is what the band test exists to say.
+    #
+    # Measured over all 244 documents with the two rules side by side: the verdict moves on
+    # exactly 2 documents, both of them this form pair, both from FAIL to not-applicable.
+    # No document goes from pass to fail. Every one of the 65 elements the corpus actually
+    # carries sits in one band on every page it appears on, with an x spread of 0.0 pt, so
+    # the band-split leaves them untouched.
     element_pages = {}
     for pg in pages:
         h = pg["height"] or 1.0
         for ln in pg["lines"]:
-            if not (ln["y"] <= h * FURNITURE_BAND
-                    or ln["y"] >= h * (1.0 - FURNITURE_BAND)):
+            _top = ln["y"] <= h * FURNITURE_BAND
+            _bot = ln["y"] >= h * (1.0 - FURNITURE_BAND)
+            if not (_top or _bot):
                 continue
-            _k = _furniture_key(ln["text"])
+            _k = (_furniture_key(ln["text"]), "T" if _top else "B")
             element_pages.setdefault(_k, {})
             element_pages[_k][pg["number"]] = element_pages[_k].get(pg["number"], 0) + 1
     # A key with no letter in it is not furniture. _furniture_key folds every digit to
@@ -2320,7 +2338,9 @@ def compare(src_pdf, txt_path):
     # does not. Removing an element removes its owed and its present by the same amount,
     # so this can never turn a pass into a fail.
     elements = {k: v for k, v in element_pages.items()
-                if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k)}
+                if len(v) >= FURNITURE_MIN_PAGES and any(ch.isalpha() for ch in k[0])}
+    # The distinct TEXTS, in a stable order, because the .txt is matched on text alone.
+    _element_texts = sorted({k[0] for k in elements})
     # THE ELEMENT IS FOUND INSIDE A LINE, NOT ONLY AS A WHOLE LINE.
     # A running foot and its page number are drawn on ONE baseline, so the row format
     # writes them on one line: "United Coffee Estates Company Limited  ·  Notice of AGM
@@ -2345,7 +2365,7 @@ def compare(src_pdf, txt_path):
         # for a foot the file carries once per page. Two elements drawn SIDE BY SIDE on one
         # row still both count, because neither span contains the other.
         _spans = []
-        for _k in elements:
+        for _k in _element_texts:
             if not _k:
                 continue
             _at = _f.find(" " + _k + " ")
@@ -2358,6 +2378,14 @@ def compare(src_pdf, txt_path):
             txt_furniture[_k] += 1
     owed = 0
     present = 0
+    # THE TEXT IS WHAT THE .txt IS MATCHED ON, AND THE BAND IS NOT. A key drawn in both
+    # bands owes both copies (below) but there is only one text in the file, so present is
+    # summed once per distinct text. Summing it once per (text, band) group counted the same
+    # lines twice and turned gst-invoice-multipage-item-table from 43/43 PASS into 43/51
+    # FAIL - a regression invented by the measurement, which is why this loop is written
+    # against _element_texts and not against `elements`.
+    for _text in _element_texts:
+        present += txt_furniture.get(_text, 0)
     for key, pgs in elements.items():
         # owed is counted PER DRAWN OCCURRENCE, not per page. A document that prints
         # "Page N of 4" twice on each page (top band and bottom band) owes 8 copies and
@@ -2371,7 +2399,6 @@ def compare(src_pdf, txt_path):
         # could only ever see missing furniture, never duplicated furniture - while its
         # stated meaning is "one copy of each running head per page it belongs to".
         # A falsifiability test duplicated every head three times and it still passed.
-        present += txt_furniture.get(key, 0)
     c["t09_page_furniture"] = (owed, present, present == owed, owed > 0)
 
     # ---- t10 page completeness ---------------------------------------------
