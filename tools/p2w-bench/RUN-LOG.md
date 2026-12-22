@@ -1,4 +1,3 @@
-| 19 Dec 05:41 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:44 | fixer | attempt 00_page_count -> lead (1/4 moved) |
 | 19 Dec 05:55 | fixer | slot claimed - fixer running |
 | 19 Dec 06:24 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -199,3 +198,4 @@
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:06 | fixer | slot FORCED released - no reason given |
+| 22 Dec 12:24 | fixer | slot claimed - fixer running |

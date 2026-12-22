@@ -1,17 +1,13 @@
 {
- "agents": [
-  "corpA-02",
-  "regrA-04",
-  "regrB-01"
- ],
- "attempts": 3,
- "class": "02_stamp_rotated_15deg_upleft",
- "docs_improved": 0,
- "ended": "12:06",
- "ended_ts": 1797921412.8211102,
+ "started_ts": 1797922459.910523,
+ "started": "12:24",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "11:20",
- "started_ts": 1797918659.5164206
+ "needs_human": 0
 }
