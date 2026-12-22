@@ -1,11 +1,3 @@
-| 22 Dec 20:06 | fixer | slot claimed - fixer running |
-| 22 Dec 20:06 | fixer | slot claimed - fixer running |
-| 22 Dec 20:06 | fixer | slot claimed - fixer running |
-| 22 Dec 20:06 | fixer | slot claimed - fixer running |
-| 22 Dec 20:09 | fixer | slot claimed - fixer running |
-| 22 Dec 20:10 | fixer | slot claimed - fixer running |
-| 22 Dec 20:10 | fixer | slot claimed - fixer running |
-| 22 Dec 20:10 | fixer | slot claimed - fixer running |
 | 22 Dec 20:10 | fixer | slot claimed - fixer running |
 | 22 Dec 20:10 | fixer | slot claimed - fixer running |
 | 22 Dec 20:10 | fixer | slot claimed - fixer running |
