@@ -2434,7 +2434,7 @@
   "state": "open"
  },
  "open:374_org_chart": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-22 01:07",
@@ -2452,10 +2452,15 @@
     "outcome": "reverted",
     "reason": "test",
     "total": null
+   },
+   {
+    "at": "2026-12-22 15:13",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "22 Dec 01:07",
-  "last_attempt": "2026-12-21T19:37Z",
+  "last_attempt": "2026-12-22T09:43Z",
   "last_engine": "ec8a8f768",
   "outcomes": [
    "reverted"
@@ -2464,7 +2469,8 @@
   "reasons": [
    "test"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
