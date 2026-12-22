@@ -15,7 +15,7 @@ Everything below the line is report.py's own output, unaltered.
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 21:17 → running IST · 49 min**
+**22 Dec 2026 · slot 21:17 → running IST · 50 min**
 
 
 ## Clean count
@@ -115,12 +115,12 @@ Everything below the line is report.py's own output, unaltered.
 
 | | |
 |:--|:--|
-| Slot window | 21:17 → running · 49 min |
+| Slot window | 21:17 → running · 50 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
+| Tool beats | 57 |
 | Longest silence | **33.9 min** — from 21:20:00, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **42 min of 48 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **42 min of 49 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,7 +128,7 @@ Everything below the line is report.py's own output, unaltered.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
 | fix - diagnose and change the engine | **33 min** | `################` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
@@ -183,29 +183,30 @@ What it measured: 115 of that document's 117 lines are within 2.9 pt of the sour
 `fitPage()` returns the 4385-tw gap unchanged, `spacing()` emits 4247 tw, and the FOOTERGAP arm's
 `shaveLastGap(3775)` takes it to **472 tw**.
 
-**The arm is right. The dose and the instrument are wrong.**
+## THE ROW IS THE 35.2 pt, AND THE SHAVE CANNOT FIX IT
 
-## THE DOSE, MEASURED IN GOOGLE'S OWN EXPORT
-
-The falsified build's Google export is kept (6 pages). It says how much the page actually overflowed:
+The falsified build's Google export is kept (6 pages). It is decisive:
 
 | | measured |
 |---|---:|
 | LO, last body line | 588.8 |
 | **Google, last body line** | **624.0** |
-| Google's real table growth | **35.2 pt** |
+| **Google's table growth vs the source** | **35.2 pt** |
 | the arm's charge `cellGrowTw` | 188.75 pt (3775 tw) |
 | `cellGrowPinnedTw` | 0 |
 
-All three disagree. Page 1 had 217.9 pt left and the foot needed its 213 pt gap plus its own line box -
-**it missed by a few points, not by 189.** On that page the two foot lines were pushed alone onto page
-2 at y 0.7 and 2.4, the classic one-line refusal.
+The foot is drawn at 811.41, so the gap is 187.4 pt plus a line box against a 841.89 pt sheet: the body
+must end near 629 and it ends at **624 - five points short**. The band floor is 757.7 and
+`18_displacement`'s tolerance on a 6.4 pt run is 4.48 pt, so there is **no foot position that clears
+both 44 and 18 on this page**. A shave of 3775 tw refused the page; a shave of zero refused it too.
 
-So attempt 2 is a **dose**, not a scope: give up only what the page lacks -
-`gap - (pageBudgetTw - flowBottomTw - footLineTw)`, about 15-20 pt of the 4247 here. That lands the
-foot near 795-805, inside the 0.90 band so 44_header_footer clears, and keeps the page at 5 in Google.
-Do not reuse `cellGrowTw` at any dose, and do not trust `cellGrowPinnedTw` until it is measured against
-a Google render.
+**So the arm is right, and no value of the shave clears this row.** The subject is the 35.2 pt: Google
+lays this 25-row table taller than the source, 25 cell paragraphs written `w:trHeight w:val="360"
+w:hRule="atLeast"` against an 18.4 pt source row pitch, where `googleLineExcessTw` charges 151 tw per
+cell paragraph against a measured 1.4 pt per row. `cellGrowTw` and `cellGrowPinnedTw` are both wrong
+about it by an order of magnitude in opposite directions, so neither can be a dose.
+
+Attempt 2 attacks the table's Google line box, not the shave.
 
 ## SUB-AGENTS: 2, AND WHAT EACH FOUND
 
@@ -231,7 +232,7 @@ a Google render.
 
 ## WHAT REMAINS
 
-180 pending rows. Row 1 is still row 1, with two attempts left and a measured next step: shave only the
-gap the page actually lacks, about 15-20 pt here instead of 3775 tw.
+180 pending rows. Row 1 is still row 1 with two attempts left, and the next attempt has a measured
+target: the 35.2 pt by which Google lays this table taller than the source.
 
 Full evidence: `FINDINGS/22DEC-THE-FOOTERGAP-ARM-IS-RIGHT-AND-THE-PINNED-GROWTH-IS-THE-BROKEN-INSTRUMENT-22DEC-fixer.md`.
