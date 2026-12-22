@@ -8481,3 +8481,53 @@ would have exited 3 and changed nothing. For the same reason `stage.py` on this 
 244 through Google at 03:06 UTC today; that disagreement is pod-local and the Google column of today's
 row comes from the committed verdict store, not from a measurement taken here. No verdict above changes
 and the instrument is not lying, it is blind on this pod by design.
+
+## 22 Dec 12:06 IST, watchdog — nothing stopped, and the day is producing keeps while the row stays flat
+
+Read from a fresh full clone. `health.py`: measure-google unreadable at 29 of 244 (1.6 h), matrix done at
+244 of 244 (1.6 h), classify waiting at 11.2 h, fix moving with 5 attempt(s) in 3 h (0.0 h), txt moving
+with 233 clean and 11 failing (1.6 h). `health.py --stalled` exits 0 - nothing is stopped.
+`round.py --phase`: fix.
+
+**No `cron` tool, so STEP 3 and STEP 4 A/B did not run.** The exact calls, ids copied from HEALTH-BRIEF's
+table this run, not from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40
+
+Nothing was paused, resumed, deleted or created. A paused or wedged cron is invisible to this watchdog and
+stays invisible; that is a missing tool, not a decision a person has to make.
+
+**STEP 2.** `progress.py` appended nothing: 2026-12-22 already carried a row from the 06:04 pass. Today
+against 2026-12-21: docx open 161 to 161, txt failing 11 to 11, google 244 to 244, google clean 21 to 21.
+docx open has read 161 on 2026-12-19, 20, 21 and 22 - four consecutive rows, 2026-12-18 was 157.
+
+**STEP 4 C did not apply** - the phase is fix, not done, so `round.py --reopen` had nothing to reopen.
+**STEP 4 D did not apply** - `status.py` reads the claim 2 min old with a beacon 2 min ago and the run
+doing `corpus-slice: 228 of 228 converted`, inside the 45-minute stale window, so no slot was
+force-released.
+
+**STEP 5, re-tested rather than repeated.** The tripwire written at 09:02 asked for the next row's
+`ATTEMPTS.json` to be checked for a kept document. Today's records: 19 reverted, 4 lead, 1 kept, 1
+refuted, and the kept one is an engine change at 10:13 - linebox tier 2, dead code since it was written,
+implemented so a paragraph whose `w:before` cannot pay raises its box and takes the surplus off
+`w:pgMar/@w:top` - with 7 checks moved. A later lead at 12:00 (`regression:02_stamp_rotated_15deg_upleft`,
+stamp angle written as `a:xfrm rot` instead of a `custGeom` parallelogram) moved 10 documents and lost
+none in Google. The run live now reports 3 attempts, 0 kept, 4.0 attempts/hour. So the column is flat
+because a document only enters it when it becomes fully clean, not because the fixer has stopped
+producing changes - the attempt clock is alive and today it produced a keep. Not parked; the tripwire
+stands unchanged and applies to the 2026-12-23 row.
+
+**What would overturn it.** A day with no kept change at all, or two consecutive passes with no attempt
+recorded, turns this into the approach being wrong, and the next watchdog parks the owning class with
+`classpick.py --exhaust "<what the day's attempts proved>"` and names the replacement - stop tuning
+per-document row arithmetic, take the whole-corpus gate result as the decision.
+
+**The instrument, checked rather than assumed.** measure-google reads unreadable, not stopped, because
+215 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod.
+`corpus-convert.py --status` here reports "corpus PDFs : 0 (none found)" and a COLD cache, so `--ensure`
+cannot build the corpus on this pod; that build is the gverify slot. No verdict above changes, and the
+Google column of today's row comes from the committed verdict store, not from a measurement taken here.
