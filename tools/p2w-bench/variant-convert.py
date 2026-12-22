@@ -5,6 +5,15 @@ ROOT = "/scratch/work/CS"
 WORK = os.path.join(ROOT, "tools", "engine-verify")
 CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:libs/bcutil.jar"
 PDF_DIR = "/scratch/work/p2w/corpus"
+# A FLAG IS NOT AN OUTPUT DIRECTORY. This tool took argv[1] as OUT and handed it to ConvertAll
+# with cwd=tools/engine-verify, so `variant-convert.py --help` - which selfcheck.py runs on EVERY
+# tool on every fixer run - converted all 244 documents into a directory literally named
+# tools/engine-verify/--help and exited 0, so selfcheck counted it as a healthy tool. A run then
+# committed the 488 junk files (bc0431fde) and every later selfcheck re-dirtied the tree with
+# them. A dash-prefixed token is a flag, never a path: answer it as help and write nothing.
+if len(sys.argv) > 1 and sys.argv[1].startswith("-"):
+    print("usage: variant-convert.py [OUT_DIR]   (engine -D flags go in P2W_PROPS)")
+    raise SystemExit(0)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/scratch/work/variant/out"
 JAVA = "/scratch/work/.p2w-jdk/jdk/bin/java"
 # THE FLAG IS PART OF THE ARM. An arm that cannot carry its own -D flags is not an arm: the
