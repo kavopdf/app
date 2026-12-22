@@ -145,3 +145,34 @@ and was not attempted here.
 No document became clean in Google this run. Two arms were built, converted and measured, and both
 were refuted on the secondary renderer before the primary could be measured. The row stays open at
 attempt 2 of 3.
+
+---
+
+## 9. Row 2, diagnosed but NOT attempted - the .txt half
+
+`pending.py` row 2 is `txt:Prakashan_Print_Fidelity_Handbook`, 2 of 3 attempts,
+`tools/p2w-bench/txt/RANKING-TXT.csv` line 162: 11 applicable, 7 passed, 4 failed -
+`t01_word_accuracy t03_symbols t07_symbol_counts t12_word_invention`.
+
+Measured by diffing the PDF text layer against the writer's `.txt` as word multisets:
+
+    pdf tokens 4005    txt tokens 4051
+    missing (pdf not txt)  70    extra (txt not pdf) 116
+
+**Almost all of that is tokenisation, not loss.** The PDF text layer keeps a combining mark inside
+the token (`నమ¬స్కారం`, `ನಮಸ್ಕಾರ`, `ਸ4ਤਿ`) where the writer splits it (`నమ` + `స్కారం`), and leader
+runs of dots come out at a different length. Two things are **real character loss**, and both are
+general:
+
+1. **U+00AC (NOT SIGN) is dropped.** The PDF contains it **2** times, the `.txt` **0**. It sits inside
+   Indic words in the text layer and the writer does not emit it. `NBSP` survives intact (38 of 38),
+   so this is specific to `U+00AC`, not to "non-ASCII".
+2. **Leader-dot runs are 2 characters short.** The eight longest runs in the PDF are 75, 72, 67, 66,
+   56, 56, 52, 39 characters; in the `.txt` they are **73, 70, 65, 64, 54, 54, 50, 37** - every one
+   exactly **2** short. Total dots are 783 in the PDF and 782 in the `.txt`, so the missing dots are
+   not simply dropped, they are moved: the run is re-derived rather than copied.
+
+This is a `.txt` writer defect (`TxtWriter.java`), **not** the docx engine, and it is not fixed here:
+a change to it needs the `.txt` rebuild plus `tools/p2w-bench/txt-gate/regress-txt-gate.sh` over all
+244, and this slot's remaining time went on the docx row and the three tool fixes. It is recorded so
+the next run starts from the two numbers above instead of re-deriving them.
