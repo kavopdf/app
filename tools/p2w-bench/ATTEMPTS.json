@@ -7135,6 +7135,39 @@
   "last_attempt": "2026-12-22T16:45Z",
   "state": "open"
  },
+ "txt:Prakashan_Print_Fidelity_Handbook": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-23 01:36",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-23 01:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
+    "total": 0
+   }
+  ],
+  "last": "23 Dec 01:36",
+  "last_attempt": "2026-12-22T20:06Z",
+  "last_engine": "d891234b6",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
+  "reasons": [
+   "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed."
+  ],
+  "state": "open"
+ },
  "txt:script-tamil-01": {
   "attempts": 1,
   "first_seen": null,
