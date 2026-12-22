@@ -23,3 +23,9 @@ checked. Attempting it inside this slot's remaining minutes would risk a regress
 corpus, which the non-negotiables forbid, so it is written down rather than rushed.
 
 Full evidence: `FINDINGS/22DEC-ROW1-364-IS-GOOGLE-ONLY-AND-NEITHER-CONSTRUCT-SERVES-BOTH-22DEC-fixer.md`.
+
+## Table (the release gate reads a row dated today whose `unresolved` cell starts with yes)
+
+| date | what I was doing | the obstacle | unresolved |
+|---|---|---|---|
+| 2026-12-22 | Stage B, rows 1 and 2 (`364_event_ticket`, `401_trifold_brochure`) | the hairline-`lineRule="exact"` class needs an engine change in what gets anchored, not a property; the four cheap levers are measured and spent, and landing a construct change inside the remaining minutes would risk a corpus-wide regression | yes |

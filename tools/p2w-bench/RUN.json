@@ -1,10 +1,19 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "what": "Google measurement lag - why gverify --report reads 0 measured on THIS engine + 21 carried, what --plan 0 --restamp does, which tool can re-stamp without Drive, and the cost",
+   "found": "deployed with no files and its sandbox had no clone, so it returned an empty filesystem rather than guessing; spent nothing but produced no finding"
+  },
+  {
+   "what": "the same question answered from the four Google tools passed to it (gverify.py, gpage.py, gcheck.py, gpage-local.py)",
+   "found": "split compares the record engine field to _engine_now() (gverify.py:1423-1426); --plan 0 --restamp only empties the done-set (gverify.py:456); only gcheck.py writes a verdict and it needs a Drive export (gcheck.py:150 -> gverify.py:815-816); making the 21 real costs 84 Drive calls ~2-3 min at --jobs 4; the zero-Drive --collect shortcut would stamp the tree engine onto older bytes, the misattribution gcheck.py:104-117 prevents"
+  }
+ ],
  "attempts": 3,
  "class": "open:364_event_ticket",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "22:50",
+ "ended_ts": 1797960055.7448442,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
