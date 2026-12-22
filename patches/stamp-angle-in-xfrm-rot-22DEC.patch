@@ -1,0 +1,115 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c2307e5d5..4027a05a8 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -483,6 +483,19 @@ public final class DocxWriter {
+      */
+     private static final float INK_MID_EM = 0.32f;
+ 
++    /**
++     * A rotated stamp box carries its angle in a:xfrm rot instead of drawing a tilted outline.
++     *
++     * <p>OPT-IN, -Dp2w.stampRot=1, and it stays opt-in until the LibreOffice leg can be carried
++     * with it. Measured 22 Dec 2026 on the corpus, Google first: 10 documents each gained
++     * 35_rotation and none lost a check (01, 02, 06, 07, 08, 09, 11, 13, 15, 43). LibreOffice:
++     * 9 gained it and 15_stamp_on_scanned_page went 41/42 -> 40/42 on the SAME engine, losing
++     * 43_within_10pt_x and 59_shape_anchor. That is a renderer split, not a defect in the arm:
++     * Google turns the box and LibreOffice does not, so one construct cannot place the text in
++     * both. See FINDINGS/22DEC-STAMP-ANGLE-IN-XFRM-ROT-22DEC-relay.md.
++     */
++    private static final boolean STAMP_ROT = System.getProperty("p2w.stampRot") != null;
++
+     /**
+      * Ceiling on the vertical gap one paragraph may ask for, in twips (120 pt).
+      *
+@@ -8315,6 +8328,59 @@ public final class DocxWriter {
+             ly[i] = py + (float) (L / 2.0 * uy) + INK_MID_EM * b.size * (1f - (float) ux);
+             lpt[i] = flowLinePt(-1f, b.size, 0f);
+         }
++        // A ROTATED STAMP BOX CARRIES THE ANGLE, INSTEAD OF DRAWING A TILTED OUTLINE.
++        //
++        // Measured 22 Dec 2026 on 02_stamp_rotated_15deg_upleft: the source draws 2 runs at
++        // 15.0 degrees, and the .docx this writer emitted carried 0 anchors with an angle -
++        // 35_rotation read kept 0 of 2. The tilt existed only as drawing: the outline is a
++        // custGeom parallelogram and the anchor's a:xfrm carried no rot at all, so the words
++        // came out level and the box did not say what the page drew. With the box written as
++        // the frame's OWN rectangle plus <a:xfrm rot=lineAngle>, the anchor carries the angle
++        // and Google renders the run turned; LibreOffice ignores a:xfrm rot on a text box
++        // (D-13/D-16), so the LO leg renders as it does today.
++        //
++        // The text is re-expressed in the frame's own axes, which is the part that has to be
++        // right: a box turned about its centre puts every run at R.(L - centre) from where the
++        // AABB path put it, so lx/ly are rotated into the frame here rather than left in page
++        // coordinates.
++        //
++        // TWO GUARDS, AND BOTH ARE MEASURED, NOT ASSUMED (22 Dec 2026, both renderers):
++        //
++        // 1. A QUARTER OR HALF TURN IS NOT THIS PATH. 03_stamp_vertical_90deg went 38/44 -> 36/44
++        //    on LibreOffice and 04_stamp_180deg_upside_down 39/42 -> 38/42: at those angles the
++        //    upright copy this writer can draw is what the old path already placed, and turning
++        //    the box moved it off its ink. Only a shallow tilt is taken here - |sin.cos| is zero
++        //    at 0/90/180/270 and 0.25 at 15 degrees, which is the population this is for.
++        // 2. NO RUN MAY START LEFT OF THE FRAME. w:ind cannot be negative, so a run the frame's
++        //    own axes put at a negative x is clamped to 0 and moves RIGHT - the mechanism that
++        //    cost 15_stamp_on_scanned_page 43_within_10pt_x and 59_shape_anchor on LibreOffice
++        //    (41/42 -> 40/42). Only the left edge is guarded: a stamp's ink overhanging the
++        //    frame on the right is ordinary, and guarding that took 01 and 02 - the two
++        //    documents this change was measured to fix - back to the old path.
++        boolean rotBox = STAMP_ROT && Math.abs(ux * uy) > 1e-3;
++        if (rotBox) {
++            for (int i = 0; i < n; i++) {
++                float dxp = lx[i] - frame.cx, dyp = ly[i] - frame.cy;
++                float fx = (float) (ux * dxp + uy * dyp) + frame.w / 2f;
++                float fy = (float) (-uy * dxp + ux * dyp) + frame.h / 2f;
++                if (fx < -0.01f) {
++                    rotBox = false;
++                    break;
++                }
++            }
++        }
++        float boxX, boxY, boxW, boxH, boxRot;
++        if (rotBox) {
++            for (int i = 0; i < n; i++) {
++                float dxp = lx[i] - frame.cx, dyp = ly[i] - frame.cy;
++                lx[i] = (float) (ux * dxp + uy * dyp) + frame.w / 2f;
++                ly[i] = (float) (-uy * dxp + ux * dyp) + frame.h / 2f;
++            }
++            bx0 = 0f; by0 = 0f;
++            boxX = frame.cx; boxY = frame.cy;
++            boxW = Math.max(0.1f, frame.w); boxH = Math.max(0.1f, frame.h);
++            boxRot = lineAngle;
++        } else {
+         // The box has to hold every run, and a centred run starts LEFT of the frame - so the
+         // box is the union of the frame and the runs, not the frame alone. An indent cannot be
+         // negative, so a box that only covered the frame would clamp the run back to its edge
+@@ -8328,7 +8394,9 @@ public final class DocxWriter {
+         }
+         for (int i = 0; i < n; i++) { lx[i] -= ux0; ly[i] -= uy0; }
+         bx0 = ux0; by0 = uy0;
+-        float bw = ux1 - ux0, bh = uy1 - uy0;
++        boxX = bx0; boxY = by0; boxW = ux1 - ux0; boxH = uy1 - uy0; boxRot = 0f;
++        }
++        float bw = boxW, bh = boxH;
+         Integer[] order = new Integer[n];
+         for (int i = 0; i < n; i++) order[i] = i;
+         final float[] sortKey = ly;
+@@ -8359,7 +8427,8 @@ public final class DocxWriter {
+         local.freeformClosed = false;
+         long cx = Math.max(1, Math.round(bw * EMU_PER_PT));
+         long cy = Math.max(1, Math.round(bh * EMU_PER_PT));
+-        String geomXml = geom(local, cx, cy);
++        String geomXml = rotBox
++                ? "<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom>" : geom(local, cx, cy);
+         long lw = Math.max(0, Math.round(frame.shape.lineWidthPt * EMU_PER_PT));
+         String lnXml = "<a:ln w=\"" + lw + "\"><a:solidFill><a:srgbClr val=\""
+                 + hex(frame.shape.lineRgb) + "\">" + alphaXml(frame.shape.lineAlpha)
+@@ -8399,7 +8468,8 @@ public final class DocxWriter {
+         // attaches to the page's FIRST paragraph - the stamp costs the flow nothing at all and
+         // cannot be the thing that spills.
+         StringBuilder box = new StringBuilder(2048);
+-        anchorShape(box, ctx, bx0, by0, 0f, 0f, bw, bh, 0f,
++        anchorShape(box, ctx, boxX, boxY,
++                rotBox ? boxW / 2f : 0f, rotBox ? boxH / 2f : 0f, bw, bh, boxRot,
+                 geomXml, lnXml, inner.toString(), 0f, 0f);
+         int runAt = box.indexOf("<w:r>");
+         int runEnd = box.lastIndexOf("</w:r>");

@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "00_pLibreOffice refusal root causes-01",
-   "00_pAccount form page surplus-01"
-  ],
-  "attempts": 2,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797190470.605839,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "00:08",
-  "started_ts": 1797187096.6385386,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - slot cleared by a force release",
-  "duration_min": 56.2
- },
- {
-  "agents": [
    "pageA-06",
    "pageB-05"
   ],
@@ -1107,5 +1088,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 32.2
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "18_displacement",
+  "counted": [
+   [
+    "18_displacement",
+    7
+   ]
+  ],
+  "docs_improved": 7,
+  "ended": "(never)",
+  "ended_ts": 1797915823.0316265,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "09:54",
+  "started_ts": 1797913498.501175,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 38.7
  }
 ]
