@@ -36377,3 +36377,4 @@
 {"t": 1797920431.8274982, "ist": "11:50:31", "ev": "beat", "d": "rebuilding corpus on the default (opt-in) engine, then the gate"}
 {"t": 1797920495.819159, "ist": "11:51:35", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797920514.1792655, "ist": "11:51:54", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797920521.2269456, "ist": "11:52:01", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
