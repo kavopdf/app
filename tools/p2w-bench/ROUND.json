@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797956919.3709674
   },
-  "fixer_doing": "p2w.py: scoring 343_air_waybill (8 in this pass)",
-  "fixer_doing_since": 1797959610.6048906,
+  "fixer_doing": "p2w.py: scoring 34_monospace_document (10 in this pass)",
+  "fixer_doing_since": 1797959621.6032872,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797959610.604891,
+  "fixer_last_beat": 1797959621.6032877,
   "fixer_started": 1797956919.3709674,
   "history": [
     {
