@@ -160,3 +160,25 @@ and returned at `:51`, before any line this patch touches. The `NEW step.py` lin
 clock, not a break - which is itself the next tool's worth of work: `TIMEOUT` is below the real
 answer time of at least five tools (`step.py` 29.0 s, plus `audit.py`, `prove_audit.py`,
 `variant-convert.py`, `verify_toolbox.py`, all in the timeout class on every run).
+
+### Experiment D - the same box, applied per row with the room clamp, to all 152 cell paragraphs
+
+Experiment B was a blunt edit (no per-row clamp, `w:before` floored at 0 only). This is the arm as
+`DocxWriter.java:10374-10420` would actually apply it, with `GOOGLE_LINE_EM` at the measured 1.43 em:
+for every cell paragraph, `box = 200 tw`, `before = clamp(before - 0.8*(200 - box_old), 0,
+trHeight - 200)`. Baseline-preserving in LibreOffice by construction (`before + 0.8*box` is
+unchanged) and row-preserving (`before + box` stays under `trHeight`).
+
+| | pages | checks | share@5px | median disp | 44_header_footer | 23_line_pitch |
+|---|---|---|---|---|---|---|
+| HEAD | 2 | **45/47** | **63.39 %** | 8.16 pt | 8 / 4 FAIL | pass |
+| D: per-row box, clamped | 2 | **45/47** | **69.28 %** | **6.72 pt** | 8 / **5** FAIL | **pass** |
+
+**Verdict: better on two axes, worse on the one the ratchet ranks by.** It keeps `23_line_pitch`
+(which the blunt form lost), moves the median displacement 8.16 -> 6.72 pt and buys one honoured
+band line, but `share@5px` rises 5.9 points. `regress.py` refuses a document whose share5 rises, so
+this is not landable as it stands - but it is the first arm that pays the pitch without losing a
+check, and the next run should tune the box from 200 tw down rather than from 1.18 em up.
+
+That is four arms on row 1 in this slot, all measured in Google through `probe.py`, all recorded
+above with their numbers.
