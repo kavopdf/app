@@ -1,28 +1,37 @@
-**Google verification — the corpus is now measured on both renderers**
+# P2W Google Verify - Run Report
 
-244 of 244 documents carry a Google result: 244 scored, 0 refused on page count. The LibreOffice half was the backlog and it is closed — LibreOffice is now 244 of 244 on the engine in the tree, so every document finally has the pair that names a construct.
+**23 Dec 2026 · 01:30 IST · stage fix**
 
-| | documents |
-|---|---:|
-| measured through Google | 244 |
-| pass every check offered | 21 |
-| fail at least one check | 223 |
-| refused (page count) | 0 |
-| Google, current on this engine | 244 of 244 |
-| LibreOffice, current on this engine | 244 of 244 |
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 26 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
 
-The five checks that cost the most documents, and what LibreOffice does with the same construct:
+*This run measured the last document the Google side was missing, `very-long-single-column-table`, and its LibreOffice partner in the same pass - both halves now stand on the engine in the tree, so every corpus document carries a pair and the stage has moved off measurement.*
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18_displacement` | 217 | 147 |
-| `59_shape_anchor` | 77 | 50 |
-| `04_chars_missing` | 61 | 9 |
-| `23_line_pitch` | 60 | 17 |
-| `60_text_column_right_edge` | 56 | 36 |
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
-Every one of the five is stricter in Google, and the gap on `04_chars_missing` (61 against 9) and `23_line_pitch` (60 against 17) is the same story the brief already records: Google drops what the engine emits as absolute placement and keeps the flow.
+| | |
+|:--|--:|
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **26** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
 
-The capability table `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from the complete pair set and committed with the results.
+## Checks Google fails and LibreOffice does not
 
-**Stage: fix.** Not my stage — measuring is finished, and 223 documents still fail a check. The classifier and the fixer take it from here; the class to start with is `18_displacement`.
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **213** | 148 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **62** | 17 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `17\_matched\_runs` | **57** | 18 |
+| `13\_text\_colours` | **34** | 1 |
+| `59\_shape\_anchor` | **74** | 50 |
+| `60\_text\_column\_right\_edge` | **56** | 36 |
+
+The first row is the class to take: `18\_displacement`, 213 documents in Google against 148 in LibreOffice.
+
