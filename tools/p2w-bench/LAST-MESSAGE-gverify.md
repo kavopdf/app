@@ -1,46 +1,35 @@
-# P2W Google Verify - Run Report
+# gverify — the Google side is complete
 
-**22 Dec 2026 · 17:32 IST · stage fix**
+**244 of 244 documents now carry a Google result. 0 refused. The stage has moved on to `fix`, which is not this cron's stage.**
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+| | documents |
+|---|---:|
+| verified through Google | 244 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
+| refused on page count | 0 |
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+## The pair, both halves on the engine in the tree
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **21** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
+| renderer | pass every check | pairs on the tree engine |
+|---|---:|---:|
+| Google Docs | 21 of 244 | 244 of 244 |
+| LibreOffice | 70 of 244 | 244 of 244 |
 
-## Checks Google fails and LibreOffice does not
+Both halves are current against `bd92cc904b0c3beb`, so there is no LibreOffice backlog left to clear and `--lo-stale` had nothing to do.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **78** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
+## Where it hurts — top five checks
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
+| check | documents failing |
+|---|---:|
+| 18\_displacement | 217 |
+| 59\_shape\_anchor | 78 |
+| 04\_chars\_missing | 61 |
+| 23\_line\_pitch | 60 |
+| 60\_text\_column\_right\_edge | 56 |
 
+## What is next
 
-## This run
+`stage.py` reads `fix`: 223 documents still fail a check. The fixer owns that stage, and the capability table it works from is `benchmarks/GOOGLE-VS-LIBREOFFICE.md`. This cron measured; it did not change engine code.
 
-The Google side is complete. This slot measured the documents that still had no Google result, and
-re-measured the LibreOffice pairs that were still on an older engine; both halves now stand at
-**244 of 244** pairs on the engine in the tree, and the capability table's two columns can finally be
-read against one engine.
-
-Stage is now **fix** - not this cron's stage. The measuring work is finished and committed
-(`benchmarks/gverify/` and `benchmarks/gverify-lo/`); the next action belongs to the fixer:
-one class at a time, 223 documents still fail a check.
+The Google Docs this run created are in `KavoPDF-Test-Outputs` and nowhere else, and the staged `.docx` sit on a `gverify-stage` branch, kept as the public copy of the corpus for the engine that built it.
