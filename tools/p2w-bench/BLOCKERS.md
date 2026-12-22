@@ -8377,3 +8377,49 @@ per-document fit — and the `w:line` reduction scoped to body and tables, not t
 **Anyone picking this up does not need to re-measure anything above.** The five arms, their numbers
 and the per-row decomposition are all in that file. Build the formula, run the full-corpus gate, and
 the document is one arm from 42/42.
+
+## 22 Dec, watchdog — nothing stopped, the headline row is flat, and this watchdog has no `cron` tool
+
+Read from a fresh pod at 06:04 IST. `health.py`: measure-google unreadable at 28 of 244, matrix done at
+244 of 244, classify waiting at 5.2 h, fix moving with 7 attempt(s) in 3 h, txt moving with 233 clean and
+11 failing. `health.py --stalled` exits 0. `round.py --phase` says fix, round 1 of 3.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B could not run, and did not run. The exact calls I would have made, in the brief's order:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40
+
+No pause, resume, delete or create was issued: nothing was stopped, and the slot is not a zombie.
+`status.py` reads the fixer claim at 16 min old with a beacon 16 min ago, well inside the 45-minute stale
+window, so STEP 4 D did not apply either and no slot was force-released. That is a missing tool, not a
+decision a person has to make: a paused or wedged cron is invisible to this watchdog and would stay
+invisible.
+
+**The row that did not move.** `progress.py` appended 2026-12-22: docx open 161 of 243, txt failing 11 of
+244, google 244 with 21 clean. Against 2026-12-21 that is 161 to 161, 11 to 11 and 21 to 21 — no change
+on any column. The fixer's attempt count beside it is 7 attempt(s) in 3 h (`health.py`), and the live run
+reports 2 attempt(s) with 0 kept (`status.py`). docx open has read 161 since 2026-12-19, so this is the
+fourth row at the same value.
+
+**Why that is not yet a stall to park (STEP 5).** The fixer is neither idle nor guessing. The relay's
+entry above records `regression:22_invoice_four_columns_txtpos` at n_out 22 against a budget of 4, med_dy
+15.4 to 2.6, worst 42.5 to 7.8, with the remaining 18 runs decomposed into two scoping questions and the
+per-row formula written out in
+`FINDINGS/22-INVOICE-THE-DRIFT-IS-IN-THE-TABLE-AND-IT-IS-VERTICAL-ONLY-22DEC-relay.md`. The attempt clock
+is alive and the next step is designed, so the class is neither unwinnable with what the engine can emit
+nor being approached the wrong way.
+
+**What would overturn that.** Two consecutive passes with no attempt recorded at all, or a full day in
+which no attempt is kept, turns this from moving into not-winnable on this approach, and the next
+watchdog parks the class with `classpick.py --exhaust "<what the day's attempts proved>"` rather than
+repeating this paragraph.
+
+**The instrument is honest but half-blind here.** measure-google reads unreadable, not stopped, because
+216 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod — a corpus not
+built here. `corpus-convert.py --ensure` is the fix; it is a long parallel build, past this slot's limit
+and the gverify cron's job, and it changes no verdict above. The Google column of today's row comes from
+the committed verdict store, not from a measurement taken on this pod.

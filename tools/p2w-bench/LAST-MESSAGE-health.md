@@ -1,67 +1,31 @@
-# P2W Watchdog - Run Report
+# Pipeline watchdog, 22 Dec
 
-**22 Dec 2026 · 03:11 IST**
+Nothing is stopped. health.py --stalled exits 0 and the round phase is fix.
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+## The five stages
 
-## Stages
+measure-google: unreadable, 28 of 244, age 0.5 h. most verdicts hash a word/document.xml whose .docx is not built on this pod, so the row cannot be compared to the engine here. That is an unbuilt corpus, not a stopped stage.
 
+matrix: done, 244 of 244, age 0.5 h. 234 of 244 carry the engine in the tree.
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | unreadable | 28 of 244 | 0.6 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.6 h |
-| classify | waiting |  | 2.3 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 233 clean, 11 failing | 0.4 h |
+classify: waiting, 5.2 h. It waits on the matrix, which is correct.
 
-## Trend
+fix: moving, 7 attempt(s) in 3 h, age 0.3 h.
 
-| | 2026-12-20 | 2026-12-21 | |
-|:--|--:|--:|:--|
-| Google clean | 21 | **21** | no change |
-| Google measured | 244 | **244** | no change |
-| .docx open | 161 | **161** | no change |
-| .txt failing | 11 | **11** | no change |
+txt: moving, 233 clean of 244, 11 failing, age 0.5 h.
 
-## Round
+## The trend, the only thing that says whether the work is landing
 
-round.py --phase says **fix**. classify reads `waiting`, not stopped: the class table is behind the
-results, which is where it belongs while the fixer is working.
+Today's row: docx open 161, txt failing 11 of 244, google 244 with 21 clean. Against yesterday every column is unchanged: 161 to 161, 11 to 11, 21 to 21. The row is committed.
 
-## What this pass did
+## The round
 
-* Read health.py, health.py --stalled, status.py, progress.py and round.py --phase. Nothing is stopped.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be
-  compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod
-  that has one. That row is an instrument gap, not a stop.
-* progress.py: today's row already existed, so nothing was appended and there is nothing to commit
-  from the trend step. Every tracked column is flat against the previous row.
-* The documents table was STALE; docs-rank.py rebuilt it and it is committed with this pass. An
-  instrument repair, not a measurement.
-* **STEP 4 D was not run.** status.py reports the fixer WORKING on a beacon minutes old with a live
-  claim, so the slot is held by a run that is alive. Releasing a live run's slot would corrupt the
-  attempt in flight, so --release-fixer --force was not used.
-* **STEP 4 C was not run.** The phase is `fix`, not `done`, so --reopen does not apply.
+round.py --phase prints fix, the first of three rounds. No slot was force-released, and none needed to be: the fixer's claim and beacon both sit well inside the stale window, so the slot is held by a live run.
 
-## This watchdog has no cron tool
+## The cron layer
 
-STEP 3 and STEP 4 A and B cannot run here, and that is a missing tool, not a decision waiting on a
-person. The calls I would have made, with ids read from HEALTH-BRIEF's table, are cron list, then for
-a zombie run cron delete and cron create with the same name, schedule and prompt, and for a stale
-next fire time cron pause then cron resume. Nothing on this pass needed one: no stage is stopped and
-the slot is live. If a stage does stop, no run of this cron can restart it, and the two fixer crons
-sharing one slot are the only recovery left.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls I would have made are cron(action="list"), then cron(action="runs", cron_id=...) against the fixer and its relay. None was made, and nothing was paused, resumed, deleted or recreated. The exact ids and call shape are in BLOCKERS.md. That is a missing tool, not a decision a person has to make, and a wedged cron would stay invisible to me.
 
-## The decision on the flat columns
+## The decision
 
-The four tracked columns have not moved against the previous row, and .txt failing has stood at 11 for
-eleven days. The decision recorded in the 2026-12-21 09:10 row stands, and this pass found nothing to
-overturn it: those 11 documents carry one to a few failed checks each across Indic script, equation,
-pleading and form documents, so they are not one parkable class, and the two documents the fixer keeps
-re-attempting are measured against committed marks from an engine the tree does not build.
-
-The pipeline is nonetheless moving: the relay row above this one records Stage A closed today with
-Google refusals at zero, and round.py --phase agrees the phase is `fix`. What would overturn the decision is a
-corpus re-proved on this pod where regress.py --check agrees with the committed marks and the same
-attempt then still moves nothing - that would make the construct wrong rather than the instrument.
+The flat row is recorded in BLOCKERS.md with the fixer's attempt count beside it. I did not park the class: the fixer is working a named class with a written-out arm and an attempt clock that is alive. What would overturn that, and what the next watchdog does when it does, is written there too.
