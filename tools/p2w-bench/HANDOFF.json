@@ -376,10 +376,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "23:02",
-   "text": "agent deployed: pending-list leverage analysis / Explore - ranked the 177 pending rows by failing check and named the rows that fail only 1"
-  },
-  {
    "at": "23:37",
    "text": "attempt 1 on regression:041122-Account_Opening_Form -> reverted"
   },
@@ -613,6 +609,10 @@
   },
   {
    "at": "03:20",
+   "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"
+  },
+  {
+   "at": "03:21",
    "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"
   }
  ],

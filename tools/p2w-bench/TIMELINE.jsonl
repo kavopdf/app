@@ -2187,3 +2187,8 @@
 {"t": 1797976245.817858, "ist": "03:20:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797976250.3032799, "ist": "03:20:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797976254.7726355, "ist": "03:20:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797976268.9366057, "ist": "03:21:08", "ev": "attempt", "d": "open:401_trifold_brochure -> reverted"}
+{"t": 1797976268.9598157, "ist": "03:21:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797976268.9803765, "ist": "03:21:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797976273.4488592, "ist": "03:21:13", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797976285.562582, "ist": "03:21:25", "ev": "beat", "d": "two arms built and refuted on LO; finding written; running selfcheck"}

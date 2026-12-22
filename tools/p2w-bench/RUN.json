@@ -1,12 +1,11 @@
 {
- "agents": [],
- "attempts": 3,
- "class": "open:401_trifold_brochure",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797974929.2852569,
+ "started": "02:58",
+ "window_for_claim": 1797974929.2852569,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 3,
  "kept": 0,
- "started": "02:14",
- "started_ts": 1797972268.297573,
- "window_for_claim": 1797972268.297573
+ "agents": [],
+ "docs_improved": 0
 }

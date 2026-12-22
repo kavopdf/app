@@ -1,6 +1,3 @@
-- 22 Dec 16:39 fixer released with 1 agent(s), fewer than the two the brief requires.
-| 22 Dec 16:40 | fixer | slot FORCED released - no reason given |
-| 22 Dec 17:20 | fixer | slot claimed - fixer running |
 | 22 Dec 17:48 | fixer | attempt open:balance-sheet-and-profit-loss -> reverted (1/1 moved) |
 - 22 Dec 17:34 fixer released with 1 agent(s), fewer than the two the brief requires.
 | 22 Dec 17:36 | fixer | slot FORCED released - no reason given |
@@ -199,3 +196,5 @@
 | 23 Dec 01:43 | fixer | slot claimed - fixer running |
 | 23 Dec 01:43 | fixer | slot claimed - fixer running |
 - 23 Dec 03:08 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 23 Dec 03:20 | fixer | attempt open:401_trifold_brochure -> reverted (0/1 moved) |
+| 23 Dec 03:21 | fixer | attempt open:401_trifold_brochure -> reverted (0/1 moved) |
