@@ -2377,3 +2377,4 @@
 {"t": 1797981101.1320405, "ist": "04:41:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797981101.2909842, "ist": "04:41:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797979813.7135112, "ist": "04:20:13", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
+{"t": 1797983162.1767156, "ist": "05:16:02", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
