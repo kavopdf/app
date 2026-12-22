@@ -8532,3 +8532,58 @@ per-document row arithmetic, take the whole-corpus gate result as the decision.
 `corpus-convert.py --status` here reports "corpus PDFs : 0 (none found)" and a COLD cache, so `--ensure`
 cannot build the corpus on this pod; that build is the gverify slot. No verdict above changes, and the
 Google column of today's row comes from the committed verdict store, not from a measurement taken here.
+
+## 22 Dec 15:03 IST, watchdog — nothing stopped, fourth flat row, and the documents table rebuilt
+
+Read from a fresh full clone. `health.py`: measure-google unreadable at 29 of 244 (2.5 h, 215 verdicts
+unbuilt on this pod), matrix done at 244 of 244 (2.5 h, 234 of them on the engine in the tree), classify
+waiting at 14.2 h, fix moving with 3 attempt(s) in 3 h (0.7 h), txt moving with 233 clean and 11 failing
+(4.6 h). `health.py --stalled` exits 0 - nothing is stopped. `round.py --phase`: fix.
+
+**No `cron` tool, so STEP 3 and STEP 4 A/B did not run.** The exact calls, ids copied from HEALTH-BRIEF's
+table this run, not from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40
+
+Nothing was paused, resumed, deleted or created. A paused or wedged cron cannot be seen or moved by this
+watchdog, and that stays true until it is given the tool. That is a missing tool, not a decision a person
+has to make.
+
+**STEP 2.** `progress.py` appended nothing: 2026-12-22 already carried a row from the 06:04 pass. Today
+against 2026-12-21: docx open 161 to 161, txt failing 11 to 11, google 244 to 244, google clean 21 to 21.
+docx open has now read 161 on four consecutive rows (19, 20, 21, 22 Dec); 18 Dec read 157.
+
+**STEP 4 C did not apply** - the phase is fix, not done, so `round.py --reopen` had nothing to reopen.
+**STEP 4 D did not apply** - `status.py` reads WORKING, claim 6 min old, beacon 6 min ago, the run doing
+"corpus-slice: 4 of 4 converted", so no slot was force-released.
+
+**The instrument was the one thing that was actually broken, and it was fixed.** `health.py` reported
+"documents table: STALE - run docs-rank.py to rebuild it". That table is a build product of
+`benchmarks/gverify/*.json` and is never edited by hand, so this run regenerated it: 193 failing, 13
+clean, 0 refused, 38 stale. `health.py` now reads "documents table: up to date". No verdict changed.
+
+**STEP 5, re-tested rather than repeated.** Today's `ATTEMPTS.json` carries 28 records: 21 reverted, 5
+lead, 1 refuted, 1 kept. The kept one is an engine change at 10:13 on 18_displacement that moved 7 checks,
+and a lead at 12:00 (02_stamp_rotated_15deg_upleft, stamp angle written as `a:xfrm rot` rather than a
+`custGeom` parallelogram) moved 10 documents and lost none in Google. Since the 12:06 pass there have been
+3 attempts - 13:42 reverted with 1 moved, 14:09 reverted, 14:15 lead - and no keep. So the attempt clock is
+alive and the column is flat because a document only enters it when it becomes fully clean, not because the
+fixer has stopped.
+
+**The decision, on the evidence:** not parked this pass. Three days of a flat docx-open column is a real
+stall, but it is a stall of the outcome, not of the stage, and today produced a keep and a ten-document
+lead inside the same window. **What would overturn it:** the 2026-12-23 row still reading 161 with no
+kept change on the day, or two consecutive passes with no attempt recorded. Either one makes this the
+approach being wrong rather than slow, and the pass that sees it parks the owning class with
+`classpick.py --exhaust "<what the day's attempts proved>"` and names the replacement - stop tuning
+per-document row arithmetic and take the whole-corpus gate result as the decision.
+
+**The pod is blind to measure-google by design.** 215 of 244 verdicts carry a `word/document.xml` hash
+whose `.docx` is not on this pod; `corpus-convert.py --status` here reports no corpus PDFs and a cold
+cache, so `--ensure` cannot build it and that build belongs to the gverify slot. The Google column of
+today's row comes from the committed verdict store - gverify committed 244 of 244 through Google at 07:07
+UTC today - not from a measurement taken here. No verdict above changes.
