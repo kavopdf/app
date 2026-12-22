@@ -2201,3 +2201,21 @@
 {"t": 1797950381.2052796, "ist": "20:09:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797950399.6261399, "ist": "20:09:59", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797950399.6742342, "ist": "20:09:59", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1797950406.0181751, "ist": "20:10:06", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1797950406.041881, "ist": "20:10:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797950406.0713263, "ist": "20:10:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950573.1693804, "ist": "20:12:53", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1797950573.1951969, "ist": "20:12:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797950598.7920728, "ist": "20:13:18", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1797950599.6833303, "ist": "20:13:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950604.2681255, "ist": "20:13:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950609.2794254, "ist": "20:13:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950613.955859, "ist": "20:13:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950618.550487, "ist": "20:13:38", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797950624.2778356, "ist": "20:13:44", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1797950628.2252133, "ist": "20:13:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797950628.2455108, "ist": "20:13:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950635.1585262, "ist": "20:13:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950693.4960456, "ist": "20:14:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797950711.9399269, "ist": "20:15:11", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797950712.0100274, "ist": "20:15:12", "ev": "beat", "d": "claimed, gathering work"}

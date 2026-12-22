@@ -1,11 +1,3 @@
-| 20 Dec 04:35 | fixer | attempt regression:mutual-fund-statement -> lead (0/? moved) |
-| 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> lead (1/? moved) |
-| 20 Dec 04:39 | fixer | attempt regression:mutual-fund-statement -> reverted (0/? moved) |
-| 20 Dec 05:23 | fixer | slot claimed - fixer running |
-| 20 Dec 05:28 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:29 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:35 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 05:37 | fixer | slot FORCED released - row 1 worked to 4 of 5 attempts with three engine arms and three byte arms, all measured on both renderers, none landed; the remaining defect cannot be fixed by an engine rule safe for the corpus (mut |
 | 20 Dec 05:55 | fixer | slot claimed - fixer running |
 | 20 Dec 08:24 | fixer | slot claimed - fixer running |
 | 20 Dec 08:30 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
@@ -199,3 +191,11 @@
 | 22 Dec 20:06 | fixer | slot claimed - fixer running |
 | 22 Dec 20:06 | fixer | slot claimed - fixer running |
 | 22 Dec 20:09 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:10 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
