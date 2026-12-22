@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 14:59 |
+| started | 16:05 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:13` agent landed: regr / A -> FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md
 - `04:47` attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)
 - `04:49` attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 - `04:52` agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `15:08` attempt 3 on open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved)
 - `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
+- `16:24` attempt 3 on open:form16-part-b -> reverted (0/47 moved)
 
 ## Where the rest of the state lives
 

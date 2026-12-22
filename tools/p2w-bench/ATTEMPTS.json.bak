@@ -2516,15 +2516,39 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:form16-part-b": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-22 15:19",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-22 15:19",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "diagnosis, no change kept: the running foot lands 134.8 pt high on both pages (source 811.4, ours 676.6 of a 841.9 pt sheet). -Dp2w.traceLines says the writer placed it at y=816.38 with before=6580; the bytes carry before=3882 w:line=240 auto; a probe at flowRow's spacing() call prints squeeze=1.000 and wouldWrite=6442 on BOTH passes, so the 3882 is written by neither of them - the ratio 0.611 was a red herring. Ruled out by measurement: fitPage's gap-clamp branch (p2w.debugFit instrumented, never fired); the auto rewrite as the mover (-Dp2w.keepauto=0 renders the foot at 676.6 identically); and the AUTO_LINE_EM-vs-240 identity repair (autoBox=advance with autoScopeOk's single-page gate lifted makes it WORSE: foot 643.0, model 13769 vs 14491). -Dp2w.debugFlow gives the three numbers that do not sit together: exact=16329 (fits budget 16836), Google=18501 (83.2 pt over), auto=14491 (91.9 pt UNDER exact). Full record: FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md - next move is to print the foot's before inside the autoPage rewrite's own emitter (candidate: the spacing() call at line 7303).",
+    "total": 1
    }
   ],
+  "last": "22 Dec 15:19",
   "last_attempt": "2026-12-22T09:49Z",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "diagnosis, no change kept: the running foot lands 134.8 pt high on both pages (source 811.4, ours 676.6 of a 841.9 pt sheet) and -Dp2w.traceLines says the writer placed it at y=816.38 with before=6580, while the bytes carry before=3882 w:line=240 auto. 3882 = 4020+9-147 at size 6.4, so spacing() received beforeTw=4020 and 4020/6580 = 0.611 is a page squeeze applied to the gap but not to the trace. Ruled out by measurement: fitPage's gap-clamp branch (instrumented with p2w.debugFit, never fired on this document) and the auto rewrite being the mover (-Dp2w.keepauto=0 re-renders the foot at 676.6, identical). FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md names the one-line next probe.",
+  "reasons": [
+   "diagnosis, no change kept: the running foot lands 134.8 pt high on both pages (source 811.4, ours 676.6 of a 841.9 pt sheet) and -Dp2w.traceLines says the writer placed it at y=816.38 with before=6580, while the bytes carry before=3882 w:line=240 auto. 3882 = 4020+9-147 at size 6.4, so spacing() received beforeTw=4020 and 4020/6580 = 0.611 is a page squeeze applied to the gap but not to the trace. Ruled out by measurement: fitPage's gap-clamp branch (instrumented with p2w.debugFit, never fired on this document) and the auto rewrite being the mover (-Dp2w.keepauto=0 re-renders the foot at 676.6, identical). FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md names the one-line next probe."
+  ],
   "state": "open"
  },
  "open:one-page-rotated-180-degrees": {

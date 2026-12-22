@@ -1,27 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 4c64aff61 attempt: regression:22_invoice_four_columns_txtpos -> reverted (0 of 1)
-date:   2026-12-22T00:12Z
+commit: 12e9a2f95 fixer 22 Dec: the page-top gap in the section margin is measured and REFUTED on the primary renderer
+date:   2026-12-22T11:05Z
 
-  engine fingerprint : dec6e8a7e46bcff6
-  scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on bd92cc904b0c3beb, the tree is dd15440d6dba2c19
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine bd92cc904b0c3beb, the tree is dd15440d6dba2c19 - a list from another build names a different set of documents)
-               a rise is judged as a regression, as before
-  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine bd92cc904b0c3beb / document.xml 20c50434, which this
-        build does not emit - the new number is the first true one, not a regression
-  google-leg : 243 of 244 results carry the engine in the tree, 1 do not
-  lo-leg     : 10 of 244 results carry the engine in the tree, 234 do not
-  docx: no document got worse, and no new one joined the debt
-  docx: 170 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
-  txt : no document worse than baseline
-  debt ratchet: 170 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt ratchet: no document joined or deepened the debt
-
-  google-safe : no construct Google ignores has spread
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 2 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/ROUND.json                           line 11
+    tools/p2w-bench/TRACE.md                             line 9
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

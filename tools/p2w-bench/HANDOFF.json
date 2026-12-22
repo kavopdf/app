@@ -386,10 +386,6 @@
  "notes": [
   {
    "at": "13:40",
-   "text": "agent deployed: 18_displacement / Explore - where the residual displacement sits on three of the 47 after the rowgap arm, an"
-  },
-  {
-   "at": "13:40",
    "text": "agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c"
   },
   {
@@ -623,6 +619,10 @@
   {
    "at": "15:19",
    "text": "attempt 2 on open:form16-part-b -> reverted (0/1 moved)"
+  },
+  {
+   "at": "16:24",
+   "text": "attempt 3 on open:form16-part-b -> reverted (0/47 moved)"
   }
  ],
  "plan": "",

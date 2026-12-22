@@ -36769,3 +36769,7 @@
 {"t": 1797936830.7632244, "ist": "16:23:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797936835.2767978, "ist": "16:23:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797936839.8037748, "ist": "16:23:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797936850.5543256, "ist": "16:24:10", "ev": "attempt", "d": "open:form16-part-b -> reverted"}
+{"t": 1797936850.5751033, "ist": "16:24:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797936850.5956225, "ist": "16:24:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797936855.108791, "ist": "16:24:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}
