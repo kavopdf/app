@@ -2595,3 +2595,4 @@
 {"t": 1797960913.949546, "ist": "23:05:13", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (12 in this pass)"}
 {"t": 1797960985.1294594, "ist": "23:06:25", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (2 in this pass)"}
 {"t": 1797961000.3765118, "ist": "23:06:40", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (4 in this pass)"}
+{"t": 1797961017.6329772, "ist": "23:06:57", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
