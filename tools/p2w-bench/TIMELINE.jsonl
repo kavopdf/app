@@ -36546,3 +36546,4 @@
 {"t": 1797923283.1566107, "ist": "12:38:03", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
 {"t": 1797923293.8347661, "ist": "12:38:13", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1797923790.6921892, "ist": "12:46:30", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797923806.900928, "ist": "12:46:46", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
