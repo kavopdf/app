@@ -131,3 +131,38 @@ committed, so re-add them:
 Attempts 1 of 3. Engine builds are 8 s; a full corpus convert is 4.1-4.6 min at `-j 4`; the Google
 leg for five documents is one `gh release create` + five uploads + one `gcheck.py` call, about 60 s.
 There is no excuse for reasoning about this class without measuring both renderers.
+
+---
+
+## 7. THE DOSE, MEASURED IN GOOGLE'S OWN EXPORT - read this before attempt 2
+
+The falsified build's Google export is kept at
+`/scratch/work/p2w/gverify/gd/bank-statement-5-pages.refused.pdf` (6 pages). It says exactly how much
+the page overflowed by, and it turns this row from "the arm is wrong" into a dose.
+
+| | measured |
+|---|---:|
+| LO, last body line | 588.8 |
+| **Google, last body line** | **624.0** |
+| Google's real table growth on this page | **35.2 pt** |
+| the arm's charge, `cellGrowTw` | **188.75 pt** (3775 tw) |
+| `cellGrowPinnedTw` | **0** |
+
+**All three numbers disagree, and that is the whole row.** The charge over-states Google's real growth
+by 5.4x; the pinned term says there is none. Neither is the number the arm needs.
+
+And the overflow is tiny. On page 1 of that export the body ends at **624.0** and the foot row did not
+fit, so Google broke the page and put the two foot lines alone on page 2 at y 0.7 and 2.4 - a page
+carrying one line, which is the classic refusal shape. Page 1 had `841.89 - 624.0 = 217.9 pt` left and
+the foot needed its 213 pt gap plus its own line box. **It missed by a few points, not by 189.**
+
+**So attempt 2 is a dose, not a scope:** give up only what the page actually lacks. The measured
+quantities are already in the engine at that point - `ctx.footBottomPt` / `ctx.lastLinePt` give the
+flow's real bottom, `pageBudgetTw` the sheet - so the gap the foot may keep is
+`pageBudgetTw - flowBottomTw - footLineTw`, and the shave is `gap - that`, not `cellGrowTw`. On this
+page that is about 15-20 pt out of 4247, which lands the foot near 795-805 (inside the 0.90 band, so
+44_header_footer clears) and leaves the page at 5 in Google.
+
+**Do not reuse `cellGrowTw` at any dose, and do not trust `cellGrowPinnedTw` until it is measured
+against a Google render.** Both were measured wrong on this page today: 188.75 and 0 against a true
+35.2.

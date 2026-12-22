@@ -15,7 +15,7 @@ Everything below the line is report.py's own output, unaltered.
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 21:17 → running IST · 46 min**
+**22 Dec 2026 · slot 21:17 → running IST · 49 min**
 
 
 ## Clean count
@@ -28,12 +28,12 @@ Everything below the line is report.py's own output, unaltered.
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
 | 2 checks from clean | 49 documents |
-| 3 or more | 127 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9785** of 10637 (92.0%) on 244 documents |
-| Check-instances still failing | **852** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -41,13 +41,14 @@ Everything below the line is report.py's own output, unaltered.
 |:--|:--|
 | **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 44_hA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 153 restamped row(s): 153 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (104 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (104 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **21** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **21** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -92,18 +93,6 @@ Everything below the line is report.py's own output, unaltered.
 > Nothing landed because landing it would have traded a scored check on the secondary renderer for a
 > refusal on the primary one, and Google is primary.
 
-### The run before this one said
-
->
->
->
->
->
->
->
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -126,12 +115,12 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 21:17 → running · 46 min |
+| Slot window | 21:17 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 55 |
 | Longest silence | **33.9 min** — from 21:20:00, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **39 min of 45 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **42 min of 48 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,8 +128,8 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| fix - diagnose and change the engine | **33 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| fix - diagnose and change the engine | **33 min** | `################` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
 
@@ -154,9 +143,9 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 180. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 179. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 180 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 179 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -185,32 +174,50 @@ Queue row 1, `open:bank-statement-5-pages`, attempt **1 of 3**, recorded `revert
 
 **A patch in hand: one. It did not land, and that is a finding, not a success.**
 
-The change cleared the scored check on the secondary renderer and added a refusal on the primary one,
-so it was reverted in full. `regress.py --check` PASS after the revert; the engine in the tree is
+It cleared the scored check on the secondary renderer and added a refusal on the primary one, so it was
+reverted in full. `regress.py --check` PASS after the revert; the engine in the tree is
 `bd92cc904b0c3beb`, unchanged, and the corpus was reconverted 244 of 244 on it.
 
-What it proved, in numbers: 115 of that document's 117 lines are within 2.9 pt of the source. The
-running foot is **196.11 pt** high. The page draws a **219.69 pt** gap to it; the engine measures the
-pitch correctly, `fitPage()` returns the 4385-tw gap unchanged, `spacing()` emits 4247 tw, and the
-FOOTERGAP arm's `shaveLastGap(3775)` takes it to **472 tw**. Restoring the gap cleared
-44_header_footer in LibreOffice and put the page over the sheet in Google.
+What it measured: 115 of that document's 117 lines are within 2.9 pt of the source. The running foot is
+**196.11 pt** high. The page draws a **219.69 pt** gap to it; the engine measures the pitch correctly,
+`fitPage()` returns the 4385-tw gap unchanged, `spacing()` emits 4247 tw, and the FOOTERGAP arm's
+`shaveLastGap(3775)` takes it to **472 tw**.
 
-**So the arm is right and the instrument is wrong:** `cellGrowPinnedTw` reads **0** on a page where
-Google demonstrably applies about **189 pt** of table growth. It is computed as if the renderer were
-LibreOffice, which absorbs the `atLeast` slack into the row. That is the row, named for the next run.
+**The arm is right. The dose and the instrument are wrong.**
+
+## THE DOSE, MEASURED IN GOOGLE'S OWN EXPORT
+
+The falsified build's Google export is kept (6 pages). It says how much the page actually overflowed:
+
+| | measured |
+|---|---:|
+| LO, last body line | 588.8 |
+| **Google, last body line** | **624.0** |
+| Google's real table growth | **35.2 pt** |
+| the arm's charge `cellGrowTw` | 188.75 pt (3775 tw) |
+| `cellGrowPinnedTw` | 0 |
+
+All three disagree. Page 1 had 217.9 pt left and the foot needed its 213 pt gap plus its own line box -
+**it missed by a few points, not by 189.** On that page the two foot lines were pushed alone onto page
+2 at y 0.7 and 2.4, the classic one-line refusal.
+
+So attempt 2 is a **dose**, not a scope: give up only what the page lacks -
+`gap - (pageBudgetTw - flowBottomTw - footLineTw)`, about 15-20 pt of the 4247 here. That lands the
+foot near 795-805, inside the 0.90 band so 44_header_footer clears, and keeps the page at 5 in Google.
+Do not reuse `cellGrowTw` at any dose, and do not trust `cellGrowPinnedTw` until it is measured against
+a Google render.
 
 ## SUB-AGENTS: 2, AND WHAT EACH FOUND
 
-1. `44_hA-01` - is 44_header_footer a true positive on this document? **Yes.** It read the check's
-   deciding lines and the source PDF's margin bands itself: the source really carries 9 header lines
-   (y 45.60-81.57) and 2 footer lines (y 811.41) repeated on all 5 pages, and the check's rule picks
-   up exactly that. It also reproduced the miss independently - 10 of 55 band lines, the two foot
-   lines on each page, 196.1 pt high.
+1. `44_hA-01` - is 44_header_footer a true positive here? **Yes.** It read the check's deciding lines
+   and the source PDF's margin bands itself: the source carries 9 header lines (y 45.60-81.57) and 2
+   footer lines (y 811.41) repeated on all 5 pages, and the check's rule picks up exactly that. It also
+   reproduced the miss independently - 10 of 55 band lines, the two foot lines per page, 196.1 pt high.
 2. `18_dB-01` - which term inside `fitPage()` turns a 4385-tw gap into 472? **None of them.** It
    instrumented `fitPage()` and printed every input: 4385 in, 4385 out, room 4645. The reduction is
    `spacing()`'s box term plus the FOOTERGAP arm's `shaveLastGap(3775)`. It also found that
-   `-Dp2w.noshave=1` does not gate that arm. This corrected my own reading and is why the finding
-   names the right function.
+   `-Dp2w.noshave=1` does not gate that arm. This corrected my own reading and is why the finding names
+   the right function.
 
 ## MEASUREMENT HEALTH
 
@@ -224,9 +231,7 @@ LibreOffice, which absorbs the `atLeast` slack into the row. That is the row, na
 
 ## WHAT REMAINS
 
-180 pending rows. Row 1 is still row 1, with two attempts left and a named next step: measure
-`cellGrowPinnedTw` against Google's own render of the table instead of against the `atLeast` slack.
-Do not spend an attempt on the shave dose, on `fitPage` or on `GAP_CAP_TW` - all three were measured
-this run and none of them moves this line.
+180 pending rows. Row 1 is still row 1, with two attempts left and a measured next step: shave only the
+gap the page actually lacks, about 15-20 pt here instead of 3775 tw.
 
 Full evidence: `FINDINGS/22DEC-THE-FOOTERGAP-ARM-IS-RIGHT-AND-THE-PINNED-GROWTH-IS-THE-BROKEN-INSTRUMENT-22DEC-fixer.md`.
