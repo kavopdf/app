@@ -106,3 +106,29 @@ A run that takes this row again should start from `PAGE_POSITION_ON_ANCHOR`, not
     java -Dp2w.debugAnchorSite=1 -cp $CP ConvertAll <shard> <out>
     git checkout -- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
     python3 tools/p2w-bench/regress.py --check             # PASS
+
+## And the arm that finding pointed at: the cascade is what holds Google at 10 pages
+
+`PAGE_POSITION_ON_ANCHOR` is read from a system property, so this needed no build — the same source,
+the same engine, one JVM flag (`-Dp2w.pagepos=0`), measured in both renderers:
+
+| build | text boxes in `document.xml` | chars inside drawings | Google export | LibreOffice |
+|:--|--:|--:|:--|:--|
+| HEAD (`pagepos` default on) | 349 | 12,042 | **10 pages, 11,693 chars** | 10 pages, 23,430 chars |
+| `-Dp2w.pagepos=0` | 250 | 8,516 | **19 pages, 15,972 chars** | — |
+
+Turning the cascade off does buy text — 4,279 characters Google can now read — and it costs **nine
+extra pages**. The source has 10 pages. That is a page-count refusal, which STAGE A says must stay
+at zero on both renderers, so this arm cannot land however many characters it recovers.
+
+**The trade is now measured, and it is the opposite of what the previous paragraph guessed.** The
+positioning cascade is not the accident that loses 12,023 characters; it is what keeps Google's import
+at the source's page count. A page whose flow has run out of room is placed, and placement is what
+Google reproduces as ten pages. Flowing it back out gives Google a document it paginates itself, and
+it paginates it into nineteen.
+
+So the row is not closable by any flag. What would close it is a construct that carries the text of a
+placed line in a form Google both reads AND keeps at the page's own y — a table cell or a body
+paragraph is read but reflows, an anchored box is placed but not read. Nothing measured so far is
+both, and that is the honest state of this row: three attempts spent, a mechanism named, and the two
+ways out of it measured as dead.
