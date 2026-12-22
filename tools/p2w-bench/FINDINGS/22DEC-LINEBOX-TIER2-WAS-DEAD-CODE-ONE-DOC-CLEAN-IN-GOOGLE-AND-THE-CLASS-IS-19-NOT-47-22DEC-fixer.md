@@ -122,11 +122,45 @@ paragraphs the pass can reach on each:
                                                    341_shipping_manifest, ...
     of the 19, cleared by this arm         1      (415_inline_images)
 
-The 28 that carry no exact line box fail 18_displacement for a different reason. Their
-`w:before`/`w:line` pairs are absent entirely (`313_power_of_attorney`: zero
-`w:before=.. w:line=.. w:lineRule="exact"` matches; `315_gazette_notification`: one, and it is the
-`w:line="1"` hairline). So the line box cannot be the whole of `18_displacement`, and a run that
-spends a corpus Google pass on it lands one document.
+The 28 that carry no exact line box fail 18_displacement for a different reason, and the census of
+why splits them into two populations that a future run must not confuse:
+
+**(a) 15 documents carry essentially no exact line box at all.** `313_power_of_attorney`,
+`334_patent_document`, `46_chart_coloured_labels_body_text`, `310_court_judgment`,
+`321_auditors_report`, `53_single_space_body_15_headings`, `31_times_body_arial_headings` and
+`checkbox-mixed-07` have **zero** `w:line ... w:lineRule="exact"` boxes; `27_two_column_left_short_txtpos`
+has 4, `annual-review-2col-uneven-columns` 3, `63_three_column_brochure` 1, `legal-pleading-us-01` 3,
+`61_two_col_abstract_spanning` 1, `315_gazette_notification` 1. The emitter is not writing the
+construct on these at all, so there is nothing for the pass to raise.
+
+**(b) 13 documents carry many boxes and almost all of them are ALREADY at or above Google's floor:**
+
+| document | boxes | at or above floor |
+|:--|--:|--:|
+| `341_shipping_manifest` | 301 | 300 |
+| `362_price_list_dense` | 261 | 255 |
+| `table-with-no-header-row` | 209 | 208 |
+| `bus-timetable-station-left-times-right` | 166 | 165 |
+| `marksheet-university-consolidated` | 154 | 151 |
+| `mobile-bill` | 104 | 101 |
+| `landscape-page-inside-portrait-document` | 91 | 88 |
+| `320_balance_sheet_statutory` | 81 | 64 |
+| `325_demat_holdings_statement` | 74 | 72 |
+| `invoice-line-items-qty-rate-amount` | 73 | 60 |
+| `report-2col-table-spanning-both-columns` | 50 | 48 |
+| `303_discharge_summary` | 22 | 20 |
+| `370_offer_letter` | 18 | 17 |
+
+On these the line box is **already correct** and the pass is inert by construction - diagnosed on
+`table-with-no-header-row` paragraph by paragraph: 208 of its 209 boxes are `L >= F`, 5 paragraphs
+carry no exact box and 1 carries no text, so **0 paragraphs are the defect**. Its 18_displacement
+(`med_dy 11.1, worst_dy 371.7, n_out 196 of 215 matched runs`) is therefore not this construct, and
+neither is the equivalent number on the other twelve. They are the table-row family, where the last
+measured near-miss (ATTEMPTS 22 Dec 01:19) took `table-with-no-header-row` from `n_out 196` to `4 of
+budget 11` and then hit a 211 pt run that is the page footer emitted as the last BODY paragraph.
+
+So the line box cannot be the whole of `18_displacement`, and a run that spends a corpus Google pass
+on it lands one document.
 
 ## What this run did not do
 
