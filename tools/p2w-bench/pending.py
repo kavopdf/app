@@ -196,7 +196,14 @@ def _apply_skip(items):
     """
     _sk = _skipped_ids()
     if not _sk:
-        return items, 0
+        # THREE VALUES, BECAUSE EVERY OTHER RETURN IN THIS FUNCTION GIVES THREE AND THE
+        # TEXT PATH UNPACKS THREE (pending.py:1808: `items, _n_skipped, _n_spent = ...`).
+        # This line gave two, so pending.py - the tool that DEFINES THE WORK - raised
+        # "ValueError: not enough values to unpack (expected 3, got 2)" the moment the skip
+        # list was empty, which is exactly the state at the end of Stage B when the queue is
+        # cleared and Stage C has to start. Reproduced 22 Dec by stubbing _skipped_ids to the
+        # empty set. The JSON path (pending.py:1756) was safe because it slices [:2].
+        return items, 0, 0
     # A REFUSAL IS NOT A PASS, AND IT IS NOT A SKIP EITHER.
     #
     # OWNERSHIP.md 4.1: while Google or LibreOffice refuses a document, the only row a run may take

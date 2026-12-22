@@ -712,6 +712,7 @@ def _pending():
     #
     # A missing or unreadable snapshot is NOT a finished queue - it falls through to the live list,
     # because a watermark nobody took must not read as "nothing owed".
+    _live = list(items)          # before the snapshot cut: the queue pending.py prints
     try:
         import snapshot as _snap
         _ss = _snap.status()
@@ -727,7 +728,16 @@ def _pending():
         else:
             act.append(it)
     head = " | ".join("%s %s" % (i.get("kind"), i.get("who")) for i in act[:3])
-    return len(act), dec, head
+    # THE WHOLE QUEUE, NOT ONLY THE SNAPSHOT'S SLICE, AND IT IS RETURNED SO THE REFUSAL CAN SAY IT.
+    #
+    # Measured 22 Dec: pending.py printed "PENDING (167) - this is the work" while this gate said
+    # "26 item(s) you can take", and the gap read as a counter bug in two tools that share one
+    # queue. It is not a bug: snapshot.status() shows 68 frozen, 26 still open, 141 DEFERRED (rows
+    # added after the 07 Dec snapshot), and the filter above deliberately drops the 141. Both
+    # numbers are right about their own question - but a refusal that prints 26 and never the 167
+    # is a number that does not describe the thing it is printed against, and every run since
+    # 07 Dec has had to re-derive that. Printing both costs one integer.
+    return len(act), dec, head, len(_live)
 
 
 def decide():
@@ -769,7 +779,7 @@ def decide():
     #
     # So the gate counts only items from the last STALE_DAYS days. Older ones are still printed by
     # pending.py and still in BLOCKERS.md - they are reported, not obeyed.
-    _np, _nd, _nw = _pending()
+    _np, _nd, _nw, _ntot = _pending()
     # A BLOCKER ON ONE CLASS DOES NOT STOP ANOTHER. Measured 25 Nov: 6 kept attempts landed in a
     # day, three times the previous best, and the clean count did not move - the attempts were
     # spread across classes that cannot finish a document while the six that can sat behind a gate
@@ -789,7 +799,7 @@ def decide():
             % (_r["google"], _r["google_tree"], _r["google_rows"], _r["google_tree_refused"],
                _r["lo"], _r["lo_rows"], _r["lo_tree"])), rot
 
-    _np, _nd, _nw = _pending()
+    _np, _nd, _nw, _ntot = _pending()
 
     # PENDING FIRST, AND IT IS A REFUSAL, NOT A WARNING.
     #
@@ -800,9 +810,10 @@ def decide():
     # class with 68 items outstanding. skip.py now gives every row its limit, so the gate can be hard
     # again, and it is.
     if _np > 0:
-        return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
+        return None, ("PENDING FIRST: %d item(s) you can take. Take them in the order pending.py "
                           "gives - nothing new starts until that list prints zero. (%d more need a "
-                          "decision and do not block you.)" % (_np, _nd)), rot
+                          "decision and do not block you; the live queue pending.py prints is %d, "
+                          "the rest are rows added after the snapshot.)" % (_np, _nd, _ntot)), rot
     _blocked = _pending_classes()
     fmt = rot.get("next") or "docx"
     if fmt not in ("docx", "txt"):
@@ -883,11 +894,12 @@ def main(argv):
                   "[page-count]. Pending rows and new classes wait for it."
                   % (_r["google"], _r["google_tree"], _r["google_rows"], _r["lo"], _r["lo_rows"]))
             print("")
-        _np, _nd, _nw = _pending()
+        _np, _nd, _nw, _ntot = _pending()
         if _np > 0:
-            print("refused: PENDING FIRST: %d item(s) you can close - take them in the order "
+            print("refused: PENDING FIRST: %d item(s) you can take - take them in the order "
                   "pending.py gives before any new class. (%d more need a decision and do not block "
-                  "you.) %s" % (_np, _nd, _nw))
+                  "you; the live queue pending.py prints is %d, the rest are rows added after the "
+                  "snapshot.) %s" % (_np, _nd, _ntot, _nw))
             print("")
             print("The leverage table below is what each check is WORTH, not permission to take one.")
             print("")
