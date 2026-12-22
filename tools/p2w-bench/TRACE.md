@@ -6,9 +6,6 @@
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:48 | fixer | build-engine | started |
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:57 | fixer | build-engine | started |
-| 22 Dec 22:57 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 22:57 | fixer | build-engine | started |
 | 22 Dec 22:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:57 | fixer | build-engine | started |
 | 22 Dec 22:57 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +403,6 @@
 | 23 Dec 03:36 | ? | build-engine | engine unchanged, compile skipped |
 | 23 Dec 03:36 | ? | build-engine | started |
 | 23 Dec 03:36 | ? | build-engine | engine unchanged, compile skipped |
+| 23 Dec 03:56 | fixer | claim | fixer claimed the slot |
+| 23 Dec 04:00 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 23 Dec 04:00 | fixer | claim | fixer claimed the slot |

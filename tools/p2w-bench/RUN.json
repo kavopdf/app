@@ -1,14 +1,13 @@
 {
- "started_ts": 1797974929.2852569,
- "started": "02:58",
- "window_for_claim": 1797974929.2852569,
- "ended_ts": 1797977062.5582185,
- "ended": "03:34",
- "attempts": 3,
+ "started_ts": 1797978399.785191,
+ "started": "03:56",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "agents": [
-  "Pending 165 vs 27",
-  "Trifold vertical drift"
- ],
- "docs_improved": 0
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
