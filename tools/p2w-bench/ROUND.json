@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797881153.8083186,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "08:35",
-        "claim": 1797906289.373808,
-        "result": "",
-        "role": "",
-        "title": "adversarial review of the body line box claim: refuted the explanation and the patch, measurement stands"
-      },
-      {
-        "at": "08:35",
-        "claim": 1797906289.373808,
-        "result": "",
-        "role": "",
-        "title": "regression cluster bisect: 84 regressions attributed to two 27 Nov commits, cell-fill and the pitch rung, both still live at HEAD"
-      }
-    ],
-    "agents_for_claim": 1797906289.373808
+    "agents": [],
+    "agents_for_claim": 1797909887.1873412
   },
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797908219.574574,
-  "fixer_started": 0,
+  "fixer_started": 1797909887.1873412,
   "history": [
     {
       "at": "2026-12-04 22:08",
