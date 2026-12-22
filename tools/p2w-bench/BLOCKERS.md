@@ -8532,3 +8532,60 @@ per-document row arithmetic, take the whole-corpus gate result as the decision.
 `corpus-convert.py --status` here reports "corpus PDFs : 0 (none found)" and a COLD cache, so `--ensure`
 cannot build the corpus on this pod; that build is the gverify slot. No verdict above changes, and the
 Google column of today's row comes from the committed verdict store, not from a measurement taken here.
+
+## 22 Dec 18:0x IST, watchdog — nothing stopped, the row is flat again, and the documents table was stale
+
+Read from a fresh full clone, pulled to the tip. `health.py`: measure-google unreadable at 31 of 244
+(0.3 h), matrix done at 244 of 244 (0.3 h), classify waiting at 17.1 h, fix moving with 8 attempt(s) in
+3 h (0.3 h), txt moving with 233 clean and 11 failing (0.5 h). `health.py --stalled` exits 0 - nothing is
+stopped.
+
+**No `cron` tool, so STEP 3 and STEP 4 A/B did not run.** The exact calls, ids copied from HEALTH-BRIEF's
+table this run, not from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")   # classifier :40
+
+Nothing was paused, resumed, deleted or created. A paused or wedged cron is invisible to this watchdog and
+stays invisible; that is a missing tool, not a decision a person has to make.
+
+**STEP 2.** `progress.py` appended nothing - 2026-12-22 already carried a row from an earlier pass. Today
+against 2026-12-21: docx open 161 to 161, txt failing 11 to 11, google 244 to 244, google clean 21 to 21.
+docx open has read 161 on 2026-12-19, 20, 21 and 22; 2026-12-18 was 157. The fixer's attempt count beside
+that flat row: 8 attempt(s) in the last 3 h, and `ATTEMPTS.json` carries 36 records dated today - 29
+reverted, 5 lead, 1 kept, 1 refuted - the kept one at 10:13 moving 7 checks with 1 completed, the newest
+at 17:48 reverted after moving 1. So the column is flat while attempts are being made and one was kept;
+it is not a stopped fixer.
+
+**STEP 4 C did not apply** - `round.py --phase` says fix, not done, and `round.py --reopen` refused with
+"the phase is fix, not done - there is nothing to reopen."
+
+**STEP 4 D did not apply.** `status.py` reads the claim 15 min old, the beacon 15 min ago, and the live run
+doing "corpus-slice: 20 of 177 converted" for 20 min inside the 45-minute stale window, with 1 attempt
+recorded in its 43 minutes. A slot held by a live run is not a slot held by a dead one, so no
+`--release-fixer --force` was run.
+
+**The documents table was stale and was rebuilt.** `health.py` reported "documents table: STALE", and
+`docs-rank.py --check` exited 1 with "STALE, regenerate it - the store has moved since this file was
+written". `docs-rank.py` then wrote benchmarks/DOCS-RANKING-GOOGLE.md - 191 failing, 13 clean, 0 refused,
+40 stale - and `health.py` now reports "documents table: up to date". No verdict in this entry changed;
+the table is the ranking that names which documents are one check from clean, and a stale one is a wrong
+one.
+
+**STEP 5, re-tested.** docx open has been 161 for four consecutive rows and .txt failing has stood at 11
+since 2026-12-06. The decision recorded on 2026-12-21 stands and today adds no reason to overturn it: the
+.txt column is 11 documents carrying 1 to 4 failed checks each, not one class to park, and the fixer
+produced a kept engine change today. Not parked, and no class was exhausted.
+
+**What would overturn it.** A day with no kept change at all, or two consecutive passes with no attempt
+recorded, turns this into the approach being wrong, and the next watchdog parks the owning class with
+`classpick.py --exhaust "<what the day's attempts proved>"` and names the replacement.
+
+**The instrument, checked rather than assumed.** measure-google reads unreadable, not stopped, because
+213 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod. That is a corpus
+that is not built here, not a stage that stopped; the live run is converting the corpus slice now. The
+Google column of today's row comes from the committed verdict store, not from a measurement taken on this
+pod. No verdict above changes.

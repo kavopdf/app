@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     194
+    failing at least one     191
     not scored (page count)  0
-    on another engine        37   <- their verdict is not this engine's
+    on another engine        40   <- their verdict is not this engine's
     of which clean           8   <- no failing check on their own engine
         hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, hand-note-stamp-04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08
     engine                   a252139c6eb989ca
@@ -20,10 +20,10 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 42 |
-| 2 | 43 |
+| 2 | 42 |
 | 3 | 41 |
 | 4 | 17 |
-| 5 | 14 |
+| 5 | 13 |
 | 6 | 8 |
 | 7 | 11 |
 | 8 | 3 |
@@ -31,7 +31,6 @@ A document with one check left is finished outright by one class fix. This is th
 | 10 | 2 |
 | 11 | 4 |
 | 12 | 2 |
-| 19 | 1 |
 
 ## Every failing document, cheapest first
 
@@ -113,7 +112,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `72_bank_statement_no_rules_right_amounts` | **2** | `18_displacement`, `23_line_pitch` |
 | `74_balance_sheet_indented_subitems` | **2** | `18_displacement`, `23_line_pitch` |
 | `79_inr_indian_digit_grouping_table` | **2** | `18_displacement`, `59_shape_anchor` |
-| `balance-sheet-and-profit-loss` | **2** | `18_displacement`, `44_header_footer` |
 | `boq-tender-bill-of-quantities` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `checkbox-acroform-08` | **2** | `18_displacement`, `51_field_values` |
 | `checkbox-ticked-06` | **2** | `18_displacement`, `59_shape_anchor` |
@@ -181,7 +179,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **4** | `17_matched_runs`, `18_displacement`, `47_margins`, `53_embedded_faces` |
 | `product-catalogue-code-left-price-right` | **4** | `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `01_stamp_rotated_15deg_upright` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
-| `02_stamp_rotated_15deg_upleft` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
 | `06_rect_paid_stamp_red_transparent` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
 | `11_stamp_with_signature_image` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation`, `45_char_accuracy` |
 | `21_form_labels_x60_values_x300_txtpos` | **5** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
@@ -230,7 +227,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `eq-mixed-06` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `322_mutual_fund_factsheet` | **12** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-integral-04` | **12** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
-| `Prakashan_Print_Fidelity_Handbook` | **19** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `25_invisible_text`, `26_text_overlap`, `32_stroke_lines`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `52_outline`, `53_embedded_faces`, `59_shape_anchor`, `60_text_column_right_edge` |
 
 ## Clean
 
@@ -254,6 +250,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
+| `02_stamp_rotated_15deg_upleft` | `bd92cc904b0c3beb` |
 | `041122-Account_Opening_Form` | `bd92cc904b0c3beb` |
 | `305_vaccination_certificate` | `bd92cc904b0c3beb` |
 | `311_fir_police_form` | `bd92cc904b0c3beb` |
@@ -264,6 +261,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `351_omr_answer_sheet` | `bd92cc904b0c3beb` |
 | `381_incident_report_timeline` | `bd92cc904b0c3beb` |
 | `Account_Opening_Form_Fillable_filled` | `bd92cc904b0c3beb` |
+| `balance-sheet-and-profit-loss` | `bd92cc904b0c3beb` |
 | `balance-sheet-two-columns-of-figures` | `52aee07e3fb0f26f` |
 | `gst-invoice-horizontal-rules-only` | `bd92cc904b0c3beb` |
 | `hand-note-mixed-03` | `52aee07e3fb0f26f` |
@@ -271,6 +269,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `hand-note-ruled-01` | `52aee07e3fb0f26f` |
 | `hand-note-stamp-04` | `52aee07e3fb0f26f` |
 | `legal-pleading-us-01` | `bd92cc904b0c3beb` |
+| `Prakashan_Print_Fidelity_Handbook` | `bd92cc904b0c3beb` |
 | `scan-form-clean-05` | `52aee07e3fb0f26f` |
 | `scan-form-shadow-06` | `52aee07e3fb0f26f` |
 | `scan-receipt-07` | `52aee07e3fb0f26f` |
