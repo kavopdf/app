@@ -1259,6 +1259,48 @@ def collect():
             "why": "a scanned page has no text layer, and the .txt half cannot score what it cannot "
                    "read. OCR, then re-measure."})
 
+    # 0f. THE .txt DOCUMENTS THAT ARE FAILING RIGHT NOW, AS WORK THE QUEUE ACTUALLY HANDS OUT.
+    #
+    # The .txt half has its own complete mechanism - its own ranking, its own defect classes, its own
+    # ratchet, its own engine stamp, its own gate - and NONE of it reached this queue. Measured
+    # 22 Dec: pending.py carried `txt-baseline` (one row saying the baseline is a mirror) and
+    # `txt-unmeasured` (the 8 scanned pages), and not one of the 11 documents that are failing on
+    # .txt today. `_txt_regressions()` cannot list them either: it reports a RISE against the
+    # baseline, and the baseline on disk is still a byte-identical mirror of the ranking, so it
+    # returns "mirror" and no rows at all.
+    #
+    # So a run that finished the docx list and the txt-baseline row would find an empty queue and
+    # report "nothing pending" while 11 documents were failing on the product's second half. The
+    # user's words, 22 Dec: "poora tool pdf to docx and pdf to txt ke liye bna hai". A half with no
+    # rows is a half nobody works.
+    #
+    # These are the documents, not a class: the queue's job is to say WHICH document to open. The
+    # checks that failed travel with the row so the run does not have to guess.
+    _txt_failing = []
+    try:
+        import csv as _csv_t
+        for _r in _csv_t.DictReader(open(TXT_RANK, encoding="utf-8")):
+            _f = (_r.get("failed_ids") or "").strip()
+            if _f in ("", "-"):
+                continue
+            try:
+                if int(_r.get("applicable") or 0) == 0:
+                    continue      # unmeasured, not failing - txt-unmeasured above owns it
+            except Exception:
+                pass
+            _txt_failing.append({"doc": _r.get("document") or "", "failed": _f})
+    except Exception:
+        _txt_failing = []
+    _txt_failing.sort(key=lambda d: d["doc"])
+    for _tf in _txt_failing:
+        if not _tf["doc"]:
+            continue
+        items.append({
+            "kind": "txt", "who": _tf["doc"],
+            "what": "the .txt half of this document fails %s" % _tf["failed"],
+            "why": "measured in txt/RANKING-TXT.csv by the .txt half's own checks. Work the .txt "
+                   "writer, not the docx engine: this row is the .txt product."})
+
     # 1. What the last run said to do first.
     h = _load(HANDOFF, {})
     _next = (h.get("next") or "").strip()

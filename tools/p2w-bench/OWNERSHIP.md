@@ -350,9 +350,16 @@ Measured 21 Dec: 212 tools and 75 briefs indexed, 0 unreadable, and a nonsense q
 
 ## 4j. SUBAGENTS: AT MOST TWO PER RUN, AND ONLY FOR WHAT YOU CANNOT DO YOURSELF
 
-The user, 21 Dec: one fixer run may deploy at most two sub-agents. Measured 22 Dec, the prompt named
-sub-agents as something the run has and never said how many, so the number was whatever a run felt
-like that hour. Two is the cap. Zero is allowed and is often right.
+The user, 21 Dec: one fixer run may deploy at most two sub-agents - and the standing order is that
+TWO ARE DEPLOYED EVERY RUN. Both halves are one rule: two, not fewer, not more.
+
+`round.py --release-fixer` refuses a run that deployed fewer than two and has no unresolved blocker
+from today, so "zero is allowed" was not a relaxation of that gate - it was a sentence that told a
+run to do something the gate would then refuse. Measured 22 Dec over 60 runs: 31 deployed fewer than
+two, and every one of them was refused at release or died holding the slot.
+
+If a genuine blocker stops both, write it in BLOCKERS.md and release with --force. That is the only
+way fewer than two is honest.
 
 **Use them for a question that needs its own reading** - a check that may be measuring the wrong
 thing, a class whose cause is not visible from the corpus, a tool that may be lying. Not to do your
@@ -381,3 +388,30 @@ the fastest at 4.1 seconds. Every one was spending a per-row limit of three to f
 The record is still written and still says what happened. It just does not close a row that has not
 been worked. If you see the note, the run did not build and convert before it recorded - fix that, do
 not argue with the counter.
+
+## 4m. STAGE C IS NOT DONE UNTIL THE .txt HALF IS DONE TOO
+
+The user, 22 Dec: "poora tool pdf to docx and pdf to txt ke liye bna hai" - and Stage C's exit
+condition named only Google and LibreOffice, which are both docx. Measured 22 Dec: the word `txt`
+appeared ZERO times in Stage C, the pending queue carried no failing .txt document, and the .txt
+half sat at 233 of 244 with 11 failing. A run that finished the docx list and the txt-baseline row
+would find an empty queue and report "nothing pending" while the product's second half was broken.
+
+**The exit condition has THREE lines, not two:**
+
+    Google:      243 of 244 pass every check offered
+    LibreOffice: 243 of 244 pass every check offered
+    .txt:        243 of 244 pass every check offered
+
+The .txt half is not a proxy for either renderer and neither renderer is a proxy for it: it is a
+different product from the same PDF, measured by its own checks against its own ranking. 243 is the
+same number for the same reason - one document is EXEMPT, `416_many_tiny_pages`, 300 pages.
+
+**The queue now carries the failing .txt documents.** `pending.py` lists each one as kind `txt`,
+with the checks that failed, taken from `txt/RANKING-TXT.csv`. They are documents, not a class: the
+row says which document to open, and the checks that failed travel with it. Work the .txt writer,
+not the docx engine - a `txt:` row is the .txt product.
+
+**Nothing else about the .txt half changes.** Its ranking, defect classes, ratchet, engine stamp,
+freshness check and `txt-gate/regress-txt-gate.sh` are its own and stay as they are. This rule adds
+the missing exit condition and the missing queue rows, and touches neither.

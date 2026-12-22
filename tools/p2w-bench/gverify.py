@@ -431,7 +431,7 @@ def _was_clean():
     return out
 
 
-def plan(n):
+def plan(n, restamp=False):
     """The next documents that have no Google result yet, oldest work first.
 
     THE DENOMINATOR WAS WHATEVER THIS POD HAD BUILT, AND IT SAID SO IN SILENCE.
@@ -444,7 +444,16 @@ def plan(n):
     user refused to have.
     """
     built = _names()
-    done = _done()
+    # `--restamp` MEASURES EVERY DOCUMENT ON THE ENGINE IN THE TREE, INCLUDING THE ONES WHOSE BYTES
+    # ALREADY MATCH. `_record_current()` treats a row whose word/document.xml hash is the one this
+    # build emits as current even when its engine stamp is older - right for "is this verdict still
+    # true of these bytes", wrong for "has this document been measured on the code in the tree".
+    #
+    # Measured 22 Dec: 29 of 244 Google rows carried the tree engine and 215 were current by bytes
+    # only. The 21 clean documents were therefore 0 measured on the tree engine and 21 carried from
+    # older ones, and no tool said so. The user's instruction is that nothing is guessed: a full
+    # pass on the current engine is now one flag away, 244 documents in 22-37 minutes.
+    done = set() if restamp else _done()
     try:
         corpus = sorted(f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf"))
     except Exception:
@@ -1006,7 +1015,7 @@ def _write(name, rec):
         json.dump(rec, f, indent=1)
 
 
-def lo_stale(limit=40):
+def lo_stale(limit=40, restamp=False):
     """Re-measure the LibreOffice half of documents whose result is not on the engine in the tree.
 
     WHY THIS EXISTS. `collect_lo` writes one result per document and then refuses to write it again,
@@ -1035,7 +1044,7 @@ def lo_stale(limit=40):
                 d = json.load(open(p, encoding="utf-8"))
             except Exception:
                 d = {}
-            if _record_current(n, d):
+            if not restamp and _record_current(n, d):
                 continue
         todo.append(n)
     batch = todo[:limit] if limit and limit > 0 else todo
@@ -1389,6 +1398,45 @@ def report():
           " (the rest are current because their word/document.xml is the hash this build emits -"
           " the same document, not the same code)"
           % (_g_stamp, len(done), _lo_stamp, _lo_all))
+    # THE CLEAN COUNT SPLIT BY WHAT IT WAS MEASURED ON, WHICH IS THE NUMBER THAT WAS MISSING.
+    #
+    # Measured 22 Dec: the report said "21 pass every check offered" and a reader took that as 21
+    # documents measured on the code in the tree. It was 0 on the tree engine and 21 carried from
+    # older ones, because _record_current() accepts a row whose bytes match. The user's words: "yeh
+    # number pichle kai engine ka addition hai". A clean count that does not say which engine
+    # produced it is the same disease as every other number in this file.
+    def _clean_split(pattern, label):
+        on = carried = 0
+        try:
+            files = glob.glob(os.path.join(ROOT, pattern))
+        except Exception:
+            return None
+        for f in files:
+            try:
+                d = json.load(open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            if str(d.get("name") or d.get("document") or "").startswith("."):
+                continue
+            if d.get("status") == "page_count_refused" or d.get("failed"):
+                continue
+            if _same_engine(d.get("engine"), _engine_now()):
+                on += 1
+            else:
+                carried += 1
+        return label, on, carried
+
+    for _lab, _pat in (("google", os.path.join("benchmarks", "gverify", "*.json")),
+                       ("libreoffice", os.path.join("benchmarks", "gverify-lo", "*.json"))):
+        _r = _clean_split(_pat, _lab)
+        if _r is None:
+            continue
+        _lab, _on, _car = _r
+        print("    CLEAN on %-11s %d measured on THIS engine + %d carried from older engines = %d"
+              % (_lab, _on, _car, _on + _car))
+    if True:
+        pass
+
     if _g_on != len(done) or _lo_on != _lo_all:
         print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
               " comparison across engines, and the table cannot say which code produced which row")
@@ -1608,6 +1656,9 @@ def report():
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", type=int)
+    ap.add_argument("--restamp", action="store_true",
+                    help="with --plan: measure every document on the engine in the tree, including "
+                         "the ones whose bytes already match")
     ap.add_argument("--stage")
     ap.add_argument("--collect", nargs=2)
     ap.add_argument("--lo", help="measure the LibreOffice side of one document")
@@ -1678,7 +1729,7 @@ def main(argv):
                         timeout=60, capture_output=True, text=True)
             except Exception:
                 pass
-        rc = plan(a.plan)
+        rc = plan(a.plan, restamp=a.restamp)
         return rc
     if a.stage:   return stage(a.stage)
     if a.collect: return collect(*a.collect)
@@ -1686,7 +1737,7 @@ def main(argv):
         print(collect_lo(a.lo))
         return 0
     if a.lo_stale is not None:
-        return lo_stale(a.lo_stale)
+        return lo_stale(a.lo_stale, restamp=a.restamp)
     if a.matrix:  return matrix()
     if a.report:  return report()
     ap.print_help()
