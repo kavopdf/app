@@ -2597,7 +2597,7 @@
   "status": "OPEN"
  },
  "open:table-across-page-break-repeated-header": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2623,20 +2623,40 @@
     "moved": 0,
     "outcome": "measured",
     "reason": "The one document on a clean tree whose stored verdict names bytes no build emits (Google row docxml 20c50434; HEAD's manifest and this build both say d677f6a8). Re-measured the LibreOffice leg on the current bytes: 45/47 before and after, failing 18_displacement and 44_header_footer - the verdict is unchanged, so this document was never mis-scored, its row was merely written by a build that no longer exists. The row now carries its own name (the writer fix in this run) so the byte test can find it. The GOOGLE row is still stale and needs a real Google render, which is the :20 gverify cron's job, not a slot's."
+   },
+   {
+    "at": "2026-12-22 17:06",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FOOTERGAP pinned-charge gate (cellGrowTw=0 unless cellGrowPinnedTw*4>=cellGrowTw, DocxWriter.java:2784): LO 45/47 -> 47/47 on this document and 45/47 -> 46/47 on bank-statement-5-pages, but the gate's own share5 went UP on 7 of the 13 documents whose bytes move (purchase-order 18.44 -> 51.43, form16-part-b 3.74 -> 33.85, boq-tender 2.01 -> 31.51, balance-sheet 2.79 -> 22.60, mutual-fund 19.50 -> 24.23, electricity-bill 28.83 -> 34.63, insurance-policy-schedule 3.65 -> 9.71); reverted, no document gets worse",
+    "total": 47
    }
   ],
-  "last": null,
+  "last": "22 Dec 17:06",
   "last_attempt": "2026-12-21T15:40Z",
-  "last_engine": "f8e22bf28",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 47,
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
-  "reason": "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count",
+  "reason": "FOOTERGAP pinned-charge gate (cellGrowTw=0 unless cellGrowPinnedTw*4>=cellGrowTw, DocxWriter.java:2784): LO 45/47 -> 47/47 on this document and 45/47 -> 46/47 on bank-statement-5-pages, but the gate's own share5 went UP on 7 of the 13 documents whose bytes move (purchase-order 18.44 -> 51.43, form16-part-b 3.74 -> 33.85, boq-tender 2.01 -> 31.51, balance-sheet 2.79 -> 22.60, mutual-fund 19.50 -> 24.23, electricity-bill 28.83 -> 34.63, insurance-policy-schedule 3.65 -> 9.71); reverted, no document gets worse",
   "reasons": [
-   "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count"
+   "page-fit gated on its own measurement (see FINDINGS/19DEC-PAGE-FIT-IS-GATED-ON-ITS-OWN-MEASUREMENT-19DEC-relay.md): the pass is undone where it makes share5 worse; Google page count re-measured on the gated bytes and unchanged at the source count",
+   "FOOTERGAP pinned-charge gate (cellGrowTw=0 unless cellGrowPinnedTw*4>=cellGrowTw, DocxWriter.java:2784): LO 45/47 -> 47/47 on this document and 45/47 -> 46/47 on bank-statement-5-pages, but the gate's own share5 went UP on 7 of the 13 documents whose bytes move (purchase-order 18.44 -> 51.43, form16-part-b 3.74 -> 33.85, boq-tender 2.01 -> 31.51, balance-sheet 2.79 -> 22.60, mutual-fund 19.50 -> 24.23, electricity-bill 28.83 -> 34.63, insurance-policy-schedule 3.65 -> 9.71); reverted, no document gets worse"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "22 Dec 17:06",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:very-long-single-column-table": {
   "attempts": 3,

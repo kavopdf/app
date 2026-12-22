@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-21i75a4c/bank-statement-5-pages.pdf",
+  "render": "/scratch/tmp/lo-one-1v23qutb/bank-statement-5-pages.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -454,6 +454,7 @@
     }
   },
   "document": "bank-statement-5-pages",
+  "name": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-21i75a4c/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-1v23qutb/bank-statement-5-pages.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render": "/scratch/tmp/lo-one-jigdlom5/insurance-policy-schedule.pdf",
+  "render": "/scratch/tmp/lo-one-haew3z_s/insurance-policy-schedule.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "bd92cc904b0c3beb",
+  "engine": "e234e135e47aa493",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.5,
-        "worst_dy": 181.0,
+        "med_dy": -1.9,
+        "worst_dy": 7.1,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,102 +68,102 @@
             "n_out": 14,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 180.97,
-            "worst_over_tolerance": 80.79
+            "worst_pt": 7.11,
+            "worst_over_tolerance": 2.99
           }
         ],
         "n_out": 14,
         "out_runs": [
           {
-            "abs_pt": 180.97,
-            "dy": -180.97,
-            "size": 6.4,
-            "text": "Policy SGI/FIRE/2026/441182  \u00b7  Sahyadri"
-          },
-          {
-            "abs_pt": 180.97,
-            "dy": -180.97,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 5.81,
-            "dy": -5.81,
+            "abs_pt": 7.11,
+            "dy": -7.11,
             "size": 6.8,
             "text": "Underwriting department"
           },
           {
-            "abs_pt": 5.61,
-            "dy": -5.61,
+            "abs_pt": 6.81,
+            "dy": -6.81,
             "size": 7.2,
             "text": "Authorised signatory"
           },
           {
-            "abs_pt": 5.31,
-            "dy": -5.31,
+            "abs_pt": 6.41,
+            "dy": -6.41,
             "size": 7.0,
             "text": "For Sahyadri General Insurance Co. Ltd."
           },
           {
-            "abs_pt": 5.21,
-            "dy": -5.21,
+            "abs_pt": 6.31,
+            "dy": -6.31,
             "size": 6.6,
             "text": "Note: this schedule must be read with th"
           },
           {
-            "abs_pt": 3.81,
-            "dy": -3.81,
+            "abs_pt": 4.81,
+            "dy": -4.81,
             "size": 7.2,
             "text": "Net premium payable"
           },
           {
-            "abs_pt": 3.81,
-            "dy": -3.81,
+            "abs_pt": 4.81,
+            "dy": -4.81,
             "size": 7.2,
             "text": "76,072.20"
           },
           {
-            "abs_pt": 3.31,
-            "dy": -3.31,
+            "abs_pt": 4.31,
+            "dy": -4.31,
             "size": 7.2,
             "text": "Less: no claim bonus for FY 2025-26"
           },
           {
-            "abs_pt": 3.31,
-            "dy": -3.31,
+            "abs_pt": 4.31,
+            "dy": -4.31,
             "size": 7.2,
             "text": "(2,150.00)"
           },
           {
-            "abs_pt": 3.21,
-            "dy": -3.21,
-            "size": 6.8,
-            "text": "Table 1. Covers, sums insured and deduct"
-          },
-          {
-            "abs_pt": 3.11,
-            "dy": -3.11,
+            "abs_pt": 3.91,
+            "dy": -3.91,
             "size": 6.8,
             "text": "Table 2. Premium computation"
           },
           {
-            "abs_pt": 2.81,
-            "dy": -2.81,
+            "abs_pt": 3.71,
+            "dy": -3.71,
             "size": 7.2,
             "text": "Add: GST at 18 per cent"
           },
           {
-            "abs_pt": 2.81,
-            "dy": -2.81,
+            "abs_pt": 3.71,
+            "dy": -3.71,
             "size": 7.2,
             "text": "11,932.20"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": -3.51,
+            "size": 6.8,
+            "text": "Table 1. Covers, sums insured and deduct"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.2,
+            "text": "Add: terrorism cover premium"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.2,
+            "text": "2,900.00"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.4,
+      "render": 18.3,
       "ok": true
     },
     "25_invisible_text": {
@@ -377,6 +377,7 @@
     }
   },
   "document": "insurance-policy-schedule",
+  "name": "insurance-policy-schedule",
   "source_file": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render_file": "/scratch/tmp/lo-one-jigdlom5/insurance-policy-schedule.pdf"
+  "render_file": "/scratch/tmp/lo-one-haew3z_s/insurance-policy-schedule.pdf"
 }
