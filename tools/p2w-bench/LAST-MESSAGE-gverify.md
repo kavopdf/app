@@ -1,29 +1,35 @@
-# gverify - 22 Dec 2026
+# Google verification — the corpus is fully measured
 
-The Google side is complete. 244 verified, 21 pass every check offered, 223 fail at least one, 0 refused on page count. This run measured the last 3 documents through Google, and `--collect` measured their LibreOffice side in the same pass, so both halves stand at 244 of 244 current against the engine in the tree (bd92cc904b0c3beb). All three fail `04\_chars\_missing`, `18\_displacement` and `45\_char\_accuracy` on Google; two of them also fail `60\_text\_column\_right\_edge`.
+**244 of 244 documents now carry a Google result.** The last 3 were measured this run, so the Google leg is complete and the stage has moved on from `measure-google`.
 
-## The pair
-
-| | pass every check | documents |
-|---|---:|---:|
-| Google Docs | 21 | 244 |
-| LibreOffice | 70 | 244 |
-
-## What fails, and how widely
-
-| check | documents |
+| | |
 |---|---:|
-| 18\_displacement | 217 |
-| 59\_shape\_anchor | 78 |
-| 04\_chars\_missing | 61 |
-| 23\_line\_pitch | 60 |
-| 60\_text\_column\_right\_edge | 56 |
-| 17\_matched\_runs | 53 |
-| 47\_margins | 46 |
-| 45\_char\_accuracy | 45 |
+| corpus | 244 documents |
+| measured through Google | 244 of 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
+| LibreOffice pairs passing | 70 of 244 |
+| Google pairs passing | 21 of 244 |
+
+Both halves sit on the engine in the tree, 244 of 244 pairs each, so the two columns are the same source measured twice and the difference is the renderer.
+
+## What fails, and who is stricter
+
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 147 | 217 |
+| `59_shape_anchor` | 50 | 78 |
+| `04_chars_missing` | 9 | 61 |
+| `23_line_pitch` | 17 | 60 |
+| `60_text_column_right_edge` | 36 | 56 |
+| `17_matched_runs` | 18 | 53 |
+
+Google is the stricter renderer on 21 checks; LibreOffice on 5; 13 checks the two agree on. The two constructs LibreOffice honours and Google drops outright are `31_pages_lost_their_text` (1 document) and `34b_span_colour_match` (1 document).
 
 ## Stage
 
-`stage.py` reads **fix** - changed from measure-google by this run's results. 223 documents still fail a check. That is the fixer's stage, not this one; measuring is finished and the matrix is already current, so this run stops here.
+`stage.py` reports **fix** (changed from measure-google): 244 documents measured, 223 still fail a check, next is to fix one class at a time.
 
-Committed: `benchmarks/gverify/` and `benchmarks/gverify-lo/`, 244 results each.
+**Not my stage — fix.** The measurement this cron owns is finished; the results are committed under `benchmarks/gverify/` and `benchmarks/gverify-lo/`, and the fixer cron takes it from here.
