@@ -1,4 +1,3 @@
-| 21 Dec 21:13 | fixer | slot claimed - fixer running |
 | 21 Dec 21:16 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:21 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
 | 21 Dec 21:33 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
