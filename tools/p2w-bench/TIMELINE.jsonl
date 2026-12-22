@@ -2539,3 +2539,4 @@
 {"t": 1797960059.0492373, "ist": "22:50:59", "ev": "beat", "d": "p2w.py: scoring 601_fillable_admission_form (8 in this pass)"}
 {"t": 1797960070.4099493, "ist": "22:51:10", "ev": "beat", "d": "p2w.py: scoring 61_two_col_abstract_spanning (10 in this pass)"}
 {"t": 1797960081.60314, "ist": "22:51:21", "ev": "beat", "d": "p2w.py: scoring 63_three_column_brochure (12 in this pass)"}
+{"t": 1797960098.8508162, "ist": "22:51:38", "ev": "beat", "d": "p2w.py: scoring 65_two_col_full_width_figure (2 in this pass)"}
