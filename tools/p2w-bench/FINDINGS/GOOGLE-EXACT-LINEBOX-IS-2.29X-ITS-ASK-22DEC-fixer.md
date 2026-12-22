@@ -255,3 +255,18 @@ is why the both-legs measurement before any commit is not a formality.
 **And one ordering rule.** The pass must run **after** `foldTopGapIntoMargin` and **after**
 `footPart`, never before. Run first, `footPart` stopped finding the foot paragraph and
 `word/footer1.xml` disappeared from the package — the page footer with it.
+
+### The size limitation does not bind this patch
+
+§3 measured the 2.288 coefficient at `w:sz=2` and said not to use it at another size. That limit does
+not matter here: **a gap carrier is always `w:sz=2`.** The writer emits the carrier as an empty
+paragraph whose paragraph mark is 1 pt, so every carrier in the corpus is measured at the one size the
+coefficient was taken at. The fold arm does not need the curve, only the single point — which is why it
+could be built and measured on the same day the law was found.
+
+Where the coefficient WOULD be needed at another size is the cell paragraphs (`w:sz=17`,
+`w:line="201" exact`). They are not the same question: inside a table cell the row height is a
+declaration with `hRule="atLeast"` and Google clamps to it — measured on this document, the eleven
+rows declared 340 tw are laid at 345 tw each (its 15-twip staircase, `laidTw()`), not at
+`2.288 * 201/20 = 23.0` pt. So the 2.288 law is a **body-flow** law. Whether it also applies to a cell
+whose content is taller than its declaration was not measured.
