@@ -2463,3 +2463,8 @@
 {"t": 1797957939.8247757, "ist": "22:15:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797958088.0160236, "ist": "22:18:08", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797958091.3736985, "ist": "22:18:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797958265.0841835, "ist": "22:21:05", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797958265.1099641, "ist": "22:21:05", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 22 min, found dead, no beat"}
+{"t": 1797958265.1382337, "ist": "22:21:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797958265.1624107, "ist": "22:21:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797958332.8228886, "ist": "22:22:12", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
