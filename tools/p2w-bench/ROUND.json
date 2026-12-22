@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797956919.3709674
   },
-  "fixer_doing": "p2w.py: scoring payslip-label-left-amount-ri (4 in this pass)",
-  "fixer_doing_since": 1797960562.9825764,
+  "fixer_doing": "p2w.py: scoring price-list-2col-dense-right- (6 in this pass)",
+  "fixer_doing_since": 1797960575.0660095,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797960562.9825768,
+  "fixer_last_beat": 1797960575.06601,
   "fixer_started": 1797956919.3709674,
   "history": [
     {
