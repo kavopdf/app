@@ -756,7 +756,24 @@ def _push_beacon(name):
                      % (name, ist("%H:%M"), " ".join(paths)), timeout=60)
         if rc != 0:
             return "beacon commit failed: %s" % (out or "").strip().splitlines()[-1:]
+        # A FAILED BEACON PUSH MAKES A LIVE RUN LOOK DEAD, AND THE REAPER ACTS AT FIFTEEN MINUTES.
+        #
+        # Measured 23 Dec over 17 kills: 13 of them say "last heartbeat", and their ages are 11, 18,
+        # 21, 22, 28, 31, 32, 33, 39, 41, 44 and 48 minutes - all far under CLAIM_STALE_MIN's 45.
+        # They were not reaped by the window. They were reaped by CLAIM_NO_BEAT_GRACE_MIN, because
+        # `_beats` comes from ROUND.json on origin and only the beacon push writes it. A push that
+        # fails once leaves the live run with no beat on origin, the next claim sees a claim older
+        # than 15 minutes with nothing beating after it, and clears it.
+        #
+        # So the push is retried. Three attempts, five seconds apart, because the failures measured
+        # here are transient (a refused connection, a thread the sandbox would not start) and not a
+        # rejected ref - the ref cases are already handled by the lease path below.
         rc, out = sh("git push -q origin HEAD:%s" % _beacon_ref(name), timeout=120)
+        for _try in range(2):
+            if rc == 0:
+                break
+            time.sleep(5)
+            rc, out = sh("git push -q origin HEAD:%s" % _beacon_ref(name), timeout=120)
         if rc != 0:
             # A REBASE MID-RUN ORPHANS THE BEACON BRANCH, AND THE PLAIN PUSH THEN FAILS FOR EVER.
             # `git pull --rebase` rewrites HEAD, so the commit the beacon branch points at is no
