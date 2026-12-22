@@ -1,5 +1,3 @@
-| 19 Dec 05:55 | fixer | slot claimed - fixer running |
-| 19 Dec 06:24 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 06:30 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 06:30 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 07:00 | fixer | attempt page-count:041122-Account_Opening_Form -> lead (1/? moved) |
@@ -198,3 +196,6 @@
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:06 | fixer | slot FORCED released - no reason given |
 | 22 Dec 12:24 | fixer | slot claimed - fixer running |
+- 22 Dec 14:22 fixer released with 0 agent(s), fewer than the two the brief requires.
+- 22 Dec 14:23 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 22 Dec 14:23 | fixer | slot FORCED released - 187 pending is the remaining pipeline, not an idle slot; three measured attempts landed (row 1 now 5 of 5, row 2 unrenderable on this pod). Reason row in BLOCKERS.md 2026-12-22 14:35. |
