@@ -34,7 +34,7 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Pending 165 vs 2, Trifold vertical - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:39 (109 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -62,6 +62,8 @@ the primary renderer and the worse of the two, so 26 is the number that matters.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -285,6 +287,9 @@ non-ASCII), and the eight longest leader-dot runs are 75/72/67/66/56/56/52/39 in
 the run is re-derived rather than copied. That is `TxtWriter.java`, not the docx engine, and it is not
 fixed here: it needs the `.txt` rebuild plus `txt-gate/regress-txt-gate.sh` over all 244.
 
-**Disagreement in this report, resolved this run:** `report.py` flagged the charter as stale - it said
-8 clean over 161 scored documents where the stores say 8 clean over 164. Ran `charter.py --write`; the
+**Two disagreements in this report, both resolved in this run.** `report.py` flagged the charter as
+stale - it said 8 clean over 161 scored documents where the stores say 8 clean over 164; ran
+`charter.py --write`. It then flagged that 2 sub-agents were recorded but no FINDINGS filename carried
+their ids; wrote `FINDINGS/Pending 165 vs 27 + Trifold verti - SUBAGENT-FINDINGS-22DEC-fixer.md` with
+both agents' results, including the two claims of theirs that did not survive re-measurement. The
 self-check row now reads *every field agrees with its second source*.

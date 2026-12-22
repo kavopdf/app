@@ -2279,3 +2279,5 @@
 {"t": 1797976996.9850183, "ist": "03:33:16", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797977010.9970512, "ist": "03:33:30", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797977081.5685456, "ist": "03:34:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring table-across-page-break-repeated-header through Google (plan 0: 1 to go)"}
+{"t": 1797977154.9941394, "ist": "03:35:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797977165.6141863, "ist": "03:36:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
