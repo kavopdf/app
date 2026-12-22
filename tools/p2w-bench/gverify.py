@@ -489,7 +489,23 @@ def plan(n):
                   % (len(still), len(corpus), ", ".join(still[:6])))
         else:
             print("  all %d corpus documents are built" % len(corpus))
-    for x in todo[:n]:
+    # `--plan 0` MEANS THE WHOLE CORPUS, AND THERE IS NO OTHER CAP.
+    #
+    # Measured 22 Dec from this file's own timestamps: a Google round-trip is 5.5-9.1 seconds per
+    # document (median 9.1, best session 46 documents in 4.1 minutes). The whole corpus is therefore
+    # 22-37 minutes and 244 x 3 = 732 Drive calls against an allowance of ~1000 per 100 s - between
+    # 3 and 5 percent of it. The limit does not reach this corpus, so a per-run cap is not protecting
+    # anything; it was a guess in this docstring ("twenty documents per run is comfortable") that
+    # became a number nobody measured. At 60 a run, 244 documents take five hourly runs - five hours
+    # - and the engine changes inside that window, which is why the store kept going stale.
+    #
+    # No number is written here, because the corpus size is not a constant. `n <= 0` means all of
+    # `todo`, whatever its length.
+    batch = todo if (n is None or n <= 0) else todo[:n]
+    if len(batch) < len(todo):
+        print("  PLANNING %d of %d remaining - pass --plan 0 to cover the whole corpus in one run"
+              % (len(batch), len(todo)))
+    for x in batch:
         print(x)
     return 0
 
@@ -1602,7 +1618,10 @@ def main(argv):
     ap.add_argument("--matrix", action="store_true")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args(argv)
-    if a.plan:
+    # `--plan 0` IS A REAL REQUEST: the whole corpus. `if a.plan:` read 0 as "not asked" and fell
+    # through to the help text, so the one value that means "no cap" was the one value that did
+    # nothing. Measured 22 Dec, the first run of this change printed usage instead of a plan.
+    if a.plan is not None:
         # THE .TXT HALF RUNS FIRST, AND THE ORDER IS NOT ARBITRARY.
         # docx commits per document - --collect writes each verdict as it lands - so a pass cut off at
         # 35 of 60 loses nothing; the cron's own prompt says so. txt_rank.py does not: it writes

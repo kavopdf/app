@@ -572,3 +572,31 @@ only one that can be gathered: push the .docx to a branch, then one program with
 **`GOOGLEDRIVE_DOWNLOAD_FILE` names the artifact without the .pdf suffix** (`<name>-2`), so a
 caller that selects the artifact by `endswith(".pdf")` finds nothing and collects nothing. Take the
 first artifact with a `workspace_path`; the mime type is on the artifact itself.
+
+## NO CAP: THE WHOLE CORPUS IN ONE PASS, THE WAY LIBREOFFICE ALREADY WORKS
+
+    python3 tools/p2w-bench/gverify.py --plan 0
+
+`--plan 0` means every remaining document, whatever the corpus size. No number is written into this
+brief, because the corpus size is not a constant.
+
+**Measured 22 Dec from this repo's own timestamps - not an estimate:**
+
+  - a Google round-trip is 5.5 to 9.1 seconds per document (median 9.1; the best session did 46
+    documents in 4.1 minutes)
+  - the whole corpus is therefore 22 to 37 minutes
+  - each document is three Drive calls, so 244 documents is 732 calls
+  - the allowance is ~1000 requests per 100 s, and 732 calls over 22-37 minutes is 33 to 55 calls per
+    100 s - between three and five percent of it
+
+**So there is no limit here to respect.** The old numbers were guesses that became policy: twenty,
+then sixty, each costing hours of a corpus that fits in half an hour. At sixty a run, 244 documents
+took five hourly runs - five hours - and the engine changed inside that window, which is exactly why
+the store kept going stale while every run reported success.
+
+Take the whole plan. Every run commits what it finished, so a run that is cut off loses nothing.
+
+**ON 403 OR 429 (`userRateLimitExceeded`, `quotaExceeded`): wait 60 s, retry that one document
+ONCE. If it fails again record it SKIPPED - never PASS.** Do not stop the pass; one document is not
+the corpus. This was written in `gverify.py`'s docstring for weeks and never implemented, so this
+line is the only place it is said.
