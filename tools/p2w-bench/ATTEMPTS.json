@@ -5786,25 +5786,9 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:52_one_cm_margin_wide_body": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
-   {
-    "at": "22 Dec 05:57",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 1
-   },
-   {
-    "at": "22 Dec 05:57",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 1
-   },
    {
     "at": "2026-12-22 05:57",
     "changed": {
@@ -5842,6 +5826,30 @@
     "outcome": "reverted",
     "reason": "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box.",
     "total": 145
+   },
+   {
+    "at": "2026-12-22 14:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Probe: -Dp2w.autoFirst=0, i.e. drop the page-first correction at DocxWriter.java:400-401, the one term in the auto branch that does not cancel. Measured on 52_one_cm_margin_wide_body: share5 0.01, share1 31.04, median 1.44 pt - identical to HEAD to the digit, so the term is not contributing on this page and is not the residual. Ruled out; nothing to land.",
+    "total": 1
+   },
+   {
+    "at": "2026-12-22 14:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Probe: drop cellUnpaidTw from the page-over test at DocxWriter.java:2699, so a page whose FLOW fits stays on the exact line model. It FIXES the row - 52_one_cm_margin_wide_body share5 0.01 -> 0.00, share1 31.04 -> 1.37, median 1.44 -> 0.96, its pre-regression numbers - and it is not landable as it stands: 370_offer_letter, the document 4ea28cc4c was landed for, goes 6.14 -> 8.58 (+2.44 share5). A 0.01 gain traded for a 2.44 loss is not a fix. The term is load-bearing for 370 and damaging for 52; the boundary lies between them, not at either end. Uncommitted arm, so a lead.",
+    "total": 1
    }
   ],
   "last": "22 Dec 13:42",
