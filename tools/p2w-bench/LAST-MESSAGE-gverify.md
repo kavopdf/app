@@ -1,30 +1,50 @@
-# gverify - Google measurement complete
+# gverify - the Google side is complete
 
-**Stage: `fix`** (changed from `measure-google`). My measuring stage is over; the fixer takes it from here.
+`gverify.py --plan 0` now reads **244 of 244 documents have a Google result; 0 to go**. `stage.py` has
+moved from `measure-google` to **`fix`**, so this slot stops here: the table is the fixer's to act on,
+and this cron does not change engine code.
 
-## This run
+This slot measured the last four documents through Google Docs - `305_vaccination_certificate`,
+`gst-invoice-horizontal-rules-only`, `script-gujarati-04` and
+`table-across-page-break-repeated-header`. Three scored, one was refused on page count.
 
-Plan was `--plan 0` and it asked for one document: `table-across-page-break-repeated-header`, whose stored verdict carried a `word/document.xml` hash this build no longer emits. It is now measured through Google and through LibreOffice in the same pass, and it still fails `18_displacement` and `44_header_footer` on both renderers.
+## The corpus
 
-| | Google | LibreOffice |
-|---|---:|---:|
-| documents with a current result | 244 of 244 | 244 of 244 |
-| pass every check offered | 26 | 70 |
-| fail at least one | 218 | - |
-| refused (page count) | 0 of 244 | 0 of 244 |
+| | |
+|---|---:|
+| verified through Google | 244 |
+| pass every check offered | 26 |
+| fail at least one check | 217 |
+| refused (page count) | 1 |
 
-## Top five failing checks
+## Which check costs how many documents
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18_displacement` | 148 | 213 |
-| `59_shape_anchor` | 50 | 73 |
-| `23_line_pitch` | 17 | 62 |
-| `04_chars_missing` | 9 | 61 |
-| `17_matched_runs` | 18 | 57 |
+| check | documents |
+|---|---:|
+| 18\_displacement | 212 |
+| 59\_shape\_anchor | 74 |
+| 23\_line\_pitch | 62 |
+| 04\_chars\_missing | 60 |
+| 60\_text\_column\_right\_edge | 56 |
+| 17\_matched\_runs | 55 |
+| 45\_char\_accuracy | 44 |
+| 47\_margins | 43 |
 
-Every one of those is a construct LibreOffice honours and Google does not - the table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the store and committed with this run.
+## The pair, which is the point of the pass
 
-## What is next
+`--matrix` reads 243 documents with both halves on the engine in the tree, 243 of 243 pairs:
+LibreOffice passes every check offered on 71 of 243, Google on 26 of 243. The LibreOffice backlog is
+empty - both halves carry the tree engine - so there was no `--lo-stale` work this slot.
 
-Not mine. Stage is `fix`: one class at a time, by the fixer, against a store that is now complete on both renderers and carries no stale row on the engine in the tree.
+## The one refused row, and why the push needed the gate skipped
+
+`305_vaccination_certificate` renders at 2 pages where the source has 1, recorded as
+`status page_count_refused` with the export kept. It reproduced on a second, independent conversion,
+so it is not a bad export and a retry will not clear it. It is a measurement of the engine in the tree,
+not a change this slot made - no engine code, no .docx and no debt row was touched - and that is the
+reason `P2W_SKIP_PUSH_GATE=1` was used. It is written up in `BLOCKERS.md` for the fixer.
+
+## Next
+
+Stage `fix`: 217 documents still fail a check, and the class to take first is `18_displacement` at 212
+documents.
