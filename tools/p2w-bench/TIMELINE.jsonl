@@ -2074,3 +2074,4 @@
 {"t": 1797968308.9694517, "ist": "01:08:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797968313.547939, "ist": "01:08:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797968313.5690064, "ist": "01:08:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797969575.6667354, "ist": "01:29:35", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring very-long-single-column-table through Google (last of corpus)"}
