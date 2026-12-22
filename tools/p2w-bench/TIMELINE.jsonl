@@ -2381,3 +2381,12 @@
 {"t": 1797983180.674116, "ist": "05:16:20", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
 {"t": 1797983190.7595546, "ist": "05:16:30", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1797983200.6410909, "ist": "05:16:40", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797983411.3140721, "ist": "05:20:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983416.124094, "ist": "05:20:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983420.696688, "ist": "05:20:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983425.743253, "ist": "05:20:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983430.325817, "ist": "05:20:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983443.1557376, "ist": "05:20:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983452.5659456, "ist": "05:20:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983465.7620246, "ist": "05:21:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983885.0436664, "ist": "05:28:05", "ev": "beat", "d": "txt census landed: 3 docs clean (235->238)"}
