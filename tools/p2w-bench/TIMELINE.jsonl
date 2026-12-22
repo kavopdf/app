@@ -2510,3 +2510,4 @@
 {"t": 1797959690.0928154, "ist": "22:44:50", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (6 in this pass)"}
 {"t": 1797959701.4173145, "ist": "22:45:01", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (8 in this pass)"}
 {"t": 1797959712.3578637, "ist": "22:45:12", "ev": "beat", "d": "p2w.py: scoring 364_event_ticket (10 in this pass)"}
+{"t": 1797959723.9053745, "ist": "22:45:23", "ev": "beat", "d": "p2w.py: scoring 36_embedded_subset_font (12 in this pass)"}
