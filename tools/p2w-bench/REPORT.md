@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 16:05 → running IST · 34 min**
+**22 Dec 2026 · slot 16:05 → 16:40 IST · 35 min**
 
 
 ## Clean count
@@ -29,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (98 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (99 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -49,6 +49,61 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
+>
+>
+> **Row 1 of the pending list, `open:table-across-page-break-repeated-header`, and I spent its last
+> attempt on the wrong leg of it — then found the right leg and did not have the slot left to take it.**
+>
+> The row fails three checks in Google (`18_displacement`, `44_header_footer`, `59_shape_anchor`) and two
+> in LibreOffice (`18_displacement`, `44_header_footer`). A sub-agent traced the LibreOffice half to the
+> FOOTERGAP arm: on this document the page's own model prints `pinned=0 cellGrow=3171`, so the arm gives
+> away a charge no renderer applies, and it pays it out of the only gap the page has — the foot line —
+> which lands 158 pt high. The proposed change gated that shave on the pinned charge, using the quarter
+> test the same line already carries.
+>
+> **Attempt 1, quarter form — reverted.** At the check level it is a fix: LibreOffice 45/47 → **47/47**
+> on this document, 45/47 → **46/47** on `bank-statement-5-pages`, and no document's failing set grows
+> across the 13 documents whose `word/document.xml` moves. At the pixel score `regress.py` gates on it is
+> a regression: **7 of those 13 get worse** — `purchase-order` 18.44 → 51.43, `form16-part-b` 3.74 →
+> 33.85, `boq-tender-bill-of-quantities` 2.01 → 31.51, `balance-sheet-and-profit-loss` 2.79 → 22.60,
+> `mutual-fund-statement` 19.50 → 24.23, `electricity-bill` 28.83 → 34.63, `insurance-policy-schedule`
+> 3.65 → 9.71.
+>
+> **Attempt 2, the narrower form (skip the shave only where nothing at all is pinned) — reverted.** 12 of
+> the 13 unchanged, `mutual-fund-statement` alone worse, 19.50 → 24.23.
+>
+> I checked the instrument before I believed it, because a number that does not describe the thing it is
+> printed against is this pipeline's recurring failure: the same HEAD bytes measured in two separate
+> `measure1.py` runs gave share5 identical to the digit on all 13, and the `.docx` each run scored was
+> hash-checked against the bytes it claimed to score (`before13/` carries HEAD's `word/document.xml`,
+> `measure1/out/` carries the patched build's). The two runs agree; the two builds do not.
+>
+> **What the refutation actually says.** Not "this document cannot be fixed" — that the FOOTERGAP shave
+> and the pixel score are coupled: the shave is paying a real displacement somewhere on the page even
+> where the twip it is charged is invented, and switching it off moves a third of the page's ink on six
+> documents. Any future arm on this row has to pay the foot line back from something other than
+> `cellGrowTw` — the page's own bottom slack, or a source anchor — not by turning the shave off.
+>
+> **And the leg I attacked was not the one that decides the row.** Google fails `18_displacement` here on
+> a different mechanism: the stored Google row (44/47, engine `bd92cc904b0c`, 22 Dec 07:06) shows pages 2
+> and 3 shifted a uniform −39.06 pt at the **top** while page 1 is not — the page-top `w:before` Google
+> drops, recorded in `FINDINGS/18_displacement-page-top-before-DROPPED-105000-f1x.md` and repaired by a
+> per-page `w:pgMar w:top` in `…-page-top-gap-sectmargin-PROVEN-075600-f1x.md` (37/42 → 40/42, cleared
+> 27/44/59). That is the arm this row needed. I found it after the attempt was spent, which is the cost
+> of not reading the Google record before choosing the arm.
+>
+> **Two things the pipeline did to this run, both its own defects.** The `:50` run held the slot at 16:20
+> with a heartbeat 59 minutes old and no commit since, so I force-released and claimed at 16:44 — and it
+> was alive: it committed an attempt at 16:54 and released at 17:10. **The stale-heartbeat reaper took a
+> working run's slot.** A claim that never beats should not read as live, and a live run should beat
+> before it works. Then a second run claimed the slot at 16:56 while my claim was live and my
+> `--heartbeat` pushes were rejected from 16:52 on; I did not fight it and released nothing.
+>
+>
 > Nothing moved because the one arm I built was refuted by measurement on the primary renderer, and
 > that is the right outcome — but it means the clean count did not move.
 >
@@ -96,9 +151,8 @@
 > product — `corpus-convert.py --force -j 6` is 1.7 minutes for 244 documents and a 23-document Google
 > measurement is one `gh release create` plus one `gcheck.py` call, so the 07 Dec rule that "92
 > documents is not a sample" is now answerable inside a single slot.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved, in this run's own words
 >
 > Nothing moved because both rows I took were at their third and last attempt, and the arms I brought
@@ -314,8 +368,10 @@
 > Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -338,12 +394,12 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 16:05 → running · 34 min |
+| Slot window | 16:05 → 16:40 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
+| Tool beats | 38 |
 | Longest silence | **16.3 min** — from 16:07:17, after `attempt.py: recording an attempt` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **28 min of 33 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 35 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -355,9 +411,9 @@ Accounts share 20% of their significant words - a different account (the cut is 
 | fix - diagnose and change the engine | **16 min** | `############` |
 | measure or build - a conversion, screen or compile writes no beacon | **6 min** | `####` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `##` |
+| other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 21 min, last heartbeat`
 - `open:form16-part-b -> reverted`
@@ -374,7 +430,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 182. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 184. Read from the store by this report, not from HANDOFF.
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (181). THE LEAD THAT CLOSED THIS RUN: FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md. The running foot on form16-part-b lands 134.8 pt high and the cause is now measured to the twip: -Dp2w.debugFlow prints FOOTERGAP grow=2560 gave=2560 (page 1) and grow=2400 gave=2400 (page 2); shaveLastGap subtracts that growth from the foot's w:before (6580-2560=4020, 4020+9-147=3882 = the bytes exactly; page 2: 6348-2400=3948, +9-147=3810 = the bytes exactly). The table's growth charge is paid out of the foot's gap, and the renderer does not grow the table, so the foot loses 128 pt it did not owe - 44_header_footer fails in BOTH renderers on this document. FIRST THING TO FIX: the -Dp2w.shaveExcess=1 arm I wrote did not reach the value the shave reads (its own print still said grow=2560), so the arm is UNTESTED not refuted - find why the property does not land before re-testing. The question the arm answers: is the 2560 tw charge real in Google, when AUTOPAGE google=18501 is only 2172 tw above exact? If the charge is over-stated by 388 tw, bound the shave by the measured excess and measure the foot's y and page count in both renderers. 44_header_footer is 30 documents and this is very likely its mechanism. Two other rows were exhausted this run with measured refutations: Prakashan (behindDoc inert in Google, 11,693 chars both legs; 361/402 anchors are the ctx.positioned cascade; pagepos=0 buys 4,279 chars and costs 9 pages) and 374_org_chart (row-growth removes a visible collision and makes 18_displacement worse, 16 -> 20 runs out).
 
