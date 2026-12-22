@@ -141,3 +141,44 @@ in cluster order with the data that already reaches it?* Answer, with the eviden
 AND order the welded segment's text by Unicode cluster (moving a pre-base matra after its base) in
 `textOf`, which fixes both products because both read that string — and keep `script-bengali-02` as
 the acceptance test, since it is the document that fails when only the guard is applied.
+
+## Second arm, same run: the cluster repair does not rescue Bengali, and the reason is not order
+
+The guard plus `textOf.baseAfterMark` (a combining mark that begins a cluster is moved after the base
+it precedes) was built and measured on the same nine documents:
+
+| document | HEAD | guard only | guard + repair |
+|:--|--:|--:|--:|
+| `script-tamil-01` | 62.0 | 73.6 | 73.6 |
+| `script-bengali-02` | 96.3 | 79.9 | **79.9** |
+| `script-malayalam-06` | 70.0 | 70.9 | 70.9 |
+| `script-kannada-05` | 75.2 | 75.2 | 75.2 |
+| `Prakashan_Print_Fidelity_Handbook` | 98.3 | 98.2 | 98.2 |
+
+The repair **does** fire — `ৃবিদ্যালয়ের` becomes `বৃিদ্যালয়ের`, base first — and Bengali does not
+move, because order was not the defect. The `.txt` says what is:
+
+    বৃিদ্যালয়ের বার্ষিক সাংস্কতিক উৎসব          <- 'সাংস্কৃতিক' lost its ৃ, and ৃ appears after বৃ
+    · সাংস্কতিক কমিটিৃশিক্ষাবর্ষ ২০২৬            <- the lost ৃ has landed inside another word
+
+The marks are **orphans**: cut away from the base they belong to and re-attached to a different
+word. One `ৃ` is missing from `সাংস্কৃতিক` and an extra one stands between two other words.
+
+## And they do not come from the cut
+
+The guard was then widened from zero-width to character level (`endsInMark` / `startsWithMark`, so an
+`Mc` mark with an advance counts too). **Not one number moved** — all nine documents identical to the
+guard-only column. A cut in `toLines` that had been doing this would have changed when the test
+changed. It did not.
+
+So the orphan marks are attached **after** `toLines`, in `attachMarks` (`PdfToWord.java:4621`) or the
+`buildPara` tail join (`PdfToWord.java:6166-6170`) — the two places that exist precisely to put a
+mark back with its base.
+
+## What the next run must do, revised
+
+Start from `attachMarks` and the `buildPara` tail join, not from `toLines`. The mark-edge guard is
+still worth having (it is `+11.6` on Tamil on its own) but it cannot be landed alone, and the second
+half is not an ordering pass — it is finding why a mark whose base is on the same baseline is
+attached to the wrong word. `script-bengali-02` remains the acceptance test; it is the document that
+falls when the guard is applied and does not recover when order is fixed.
