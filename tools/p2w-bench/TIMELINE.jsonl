@@ -2463,3 +2463,8 @@
 {"t": 1797957939.8247757, "ist": "22:15:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797958088.0160236, "ist": "22:18:08", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797958091.3736985, "ist": "22:18:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797958101.729377, "ist": "22:18:21", "ev": "attempt", "d": "t09_page_furniture -> kept"}
+{"t": 1797958101.7559805, "ist": "22:18:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797958101.7838864, "ist": "22:18:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797958106.2958012, "ist": "22:18:26", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797959093.5977805, "ist": "22:34:53", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}

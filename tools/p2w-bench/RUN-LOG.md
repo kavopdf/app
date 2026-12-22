@@ -1,5 +1,3 @@
-| 21 Dec 13:43 | fixer | attempt 18_displacement -> reverted (0/47 moved) |
-| 21 Dec 13:43 | fixer | attempt 18_displacement -> lead (0/47 moved) |
 | 21 Dec 13:45 | fixer | slot FORCED released - no reason given |
 | 21 Dec 14:21 | fixer | slot claimed - fixer running |
 | 21 Dec 14:44 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved) |
@@ -198,3 +196,5 @@
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:18 | fixer | slot claimed - fixer running |
+| 22 Dec 22:18 | fixer | attempt t09_page_furniture -> kept (2/2 moved) |
