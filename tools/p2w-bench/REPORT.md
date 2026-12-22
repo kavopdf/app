@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 01:19 → running IST · 22 min**
+**23 Dec 2026 · slot 01:19 → running IST · 24 min**
 
 
 ## Clean count
@@ -117,12 +117,20 @@
 >
 > This run also corrected its own record: the eq-matrix-05 attempt reason carried before/after numbers
 > that were copied from another row. The true statement is that the patch did not fire.
+>
+> AND THE DIAGNOSTIC LANDED, WHICH IS THE RUN'S MOST USEFUL OUTPUT. Instrumenting `if k != total` on
+> eq-matrix-05 gave "NAMED-DEBUG OK k=419 total=419 replaced=8": the ordinals DO align and the arm DOES
+> run, it substitutes 8 characters and never sees the 44 bars, because the loop does
+> `if ch.isspace(): continue` and **chr(12) is whitespace in Python**. The bar glyph arrives in the
+> declaration as U+000C, so the substitution skips it entirely. That one line is the next run's target,
+> and the change must keep the layout's own spaces skipped while not skipping a control character that
+> stands for a drawn glyph.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 01:33** |
+| Measured | **2026-12-23 01:43** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -140,12 +148,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:19 → running · 22 min |
+| Slot window | 01:19 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 68 |
 | Longest silence | **7.8 min** — from 01:21:44, after `claimed, gathering work` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 21 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 23 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -153,8 +161,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 01:19 → running IST · 21 min**
+**23 Dec 2026 · slot 01:19 → running IST · 24 min**
 
 
 ## Clean count
@@ -28,7 +28,7 @@
 | **Self-check** | **1 disagreement(s)** - gverify engines: 3 engines over the 83 row(s) that are not this tree's document: a252139c6eb989ca=69, 52aee07e3fb0f26f=8, bd92cc904b0c3beb=6 vs those rows are a sum across builds; 161 row(s) are the tree's document (0 by the byte proof, the rest on the engine stamp because the document is not built on this pod) |
 | Restamp proof | 57 restamped row(s): 0 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows; 57 are on another engine with no build here to compare against, so the byte proof cannot run on this pod and they are counted stale on the engine rule |
 | Queued for re-measure | gverify-lo: 9 row(s) on an older engine, queued for re-measure (235 current: 0 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (107 h ago); gate watermark: 23 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -114,12 +114,20 @@
 >
 > This run also corrected its own record: the eq-matrix-05 attempt reason carried before/after numbers
 > that were copied from another row. The true statement is that the patch did not fire.
+>
+> AND THE DIAGNOSTIC LANDED, WHICH IS THE RUN'S MOST USEFUL OUTPUT. Instrumenting `if k != total` on
+> eq-matrix-05 gave "NAMED-DEBUG OK k=419 total=419 replaced=8": the ordinals DO align and the arm DOES
+> run, it substitutes 8 characters and never sees the 44 bars, because the loop does
+> `if ch.isspace(): continue` and **chr(12) is whitespace in Python**. The bar glyph arrives in the
+> declaration as U+000C, so the substitution skips it entirely. That one line is the next run's target,
+> and the change must keep the layout's own spaces skipped while not skipping a control character that
+> stands for a drawn glyph.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 01:33** |
+| Measured | **2026-12-23 01:43** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -137,12 +145,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:19 → running · 21 min |
+| Slot window | 01:19 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 68 |
 | Longest silence | **7.8 min** — from 01:21:44, after `claimed, gathering work` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 21 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 23 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,8 +158,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
@@ -226,10 +234,15 @@ The surplus counter says the 44 characters are all U+2223, and the source side h
 **44 form feeds** instead (`chr(12)` x44 in `glyph_truth`'s text, no U+2223 anywhere). `SNOMHW+CMEX10`
 names code 12 `vextendsingle` (U+2223) and its `/ToUnicode` omits the code, so pymupdf prints the code
 as a character - and code 12 is U+000C, the page separator the .txt format uses. PDFBox names the
-glyph correctly, so both products carry the bars and the source does not. This document is one page,
-so t11 abstains and nothing breaks visibly; a multi-page document drawing these bars would have form
-feeds injected mid-text. The widened `_named_spans` arm did not fire - it stops at
-`_apply_named_codes`' `if k != total` ordinal check, which is the one line to instrument next.
+glyph correctly, so both products carry the bars and the source does not.
+
+This run then instrumented the substitution to find out why it never fires, and the answer is not
+`k != total`: with `P2W_DEBUG_NAMED=1` the arm reports **`NAMED-DEBUG OK k=419 total=419 replaced=8`**.
+The ordinals align and the arm runs - it substitutes 8 characters and never sees the 44 bars, because
+the loop does `if ch.isspace(): continue` and **`chr(12)` is whitespace in Python**. The bar glyph
+arrives in the declaration as U+000C, so the substitution skips it entirely. **That single line is
+the next run's target**, and the change must keep the layout's own spaces skipped while not skipping a
+control character that stands for a drawn glyph.
 
 ### Row 2 - `eq-inline-01`: stacked inline fractions
 
@@ -239,10 +252,11 @@ layout class, not a character class, and not attempted this run.
 
 ## Next run, in order
 
-1. `PdfToWord`: take the 18 Dec row-ink dedupe again and find why it emitted four extra hairline
+1. `verify_txt._apply_named_codes`: make the whitespace skip not swallow a control character that is
+   a code the face NAMES. `eq-matrix-05` is one page and one command to measure; `eq-inline-01` and
+   the rest of the `eq-*` family almost certainly share the cause.
+2. `PdfToWord`: take the 18 Dec row-ink dedupe again and find why it emitted four extra hairline
    anchors (signature `3168000x6350 EMU`). Measure `t12`, not pages.
-2. `verify_txt._apply_named_codes`: instrument `if k != total` on `eq-matrix-05` - one line, and it
-   decides whether the named-code arm can ever reach a span whose declaration and trace disagree.
 3. Then the empty-`/ToUnicode` measurement defect on Prakashan, corpus-wide. Do not land a
    count-based or naive-ordinal removal; both are measured above and both make t01 and t12 worse.
 
@@ -273,9 +287,10 @@ after verifying the engine diff between the two is empty.
 ## Honest summary
 
 No document became clean and no refusal count moved, because there was no refusal to move: both
-renderers are at zero and the work is the pending list. Three attempts were made and all three were
-reverted with numbers, on two rows. What the run produced is three located defects - a duplicated
-table in the primary .docx product with its prior art and its exact blocker, a face whose empty
-`/ToUnicode` charges one fault four times, and 44 form feeds standing in for 44 determinant bars - each
-with the command that reproduces it, so the next run narrows instead of rebuilding. This run also
-corrected one of its own claims and one of its own attempt records when the measurement refuted them.
+renderers are at zero and the work is the pending list. Three attempts were made, all three reverted
+with numbers, on two rows. What the run produced is three located defects plus one decisive
+diagnostic - a duplicated table in the primary .docx product with its prior art and its exact
+blocker; a face whose empty `/ToUnicode` charges one fault four times; and 44 form feeds standing in
+for 44 determinant bars, with the one line that makes them invisible to the repair. Each carries the
+command that reproduces it, so the next run narrows instead of rebuilding. This run also corrected one
+of its own claims and one of its own attempt records when the measurement refuted them.
