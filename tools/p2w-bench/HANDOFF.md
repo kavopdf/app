@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regr-02 | regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt |  |  | 07:38 |  | running |  |
-| debtA-01 | debt | A | read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25 | 08:31 | 09:02 | running |  |
 | 18_dB-01 | 18_dis | B | asked for the construct gate the reverted spacer arm needs: is there a | 08:40 | 10:30 | running |  |
 | 075p-01 | 075pt ramp survey (Explore): 9 of 244 documents show a constant 0.75 pt row step, 31 show sub-point row drift, so a grid-snapped trHeight can help at most those 9 |  |  | 09:43 |  | running |  |
 | OCR -01 | OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 |  |  | 09:43 |  | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 18diB-01 | 18di | B | is the 18_displacement population instrument-artefact or real damage,  | 04:13 | 04:08 | running |  |
 | regrbisect which commit moved the score, read-only-01 | regression:041122-Account_Opening_Form | bisect which commit moved the score, read-only | git archaeology over 105 RANKING revisions and 149 engine commits; nam | 04:52 | 23:05 | running |  |
 | regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01 | regression:22_invoice_four_columns_txtpos | audit DEBT-JUSTIFIED.json for expired grounds, read-only | found 151 entries are free text with no ground field; 50 lean on a Goo | 04:52 | 23:44 | running |  |
+| read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01 | read-only-01 | 18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites | completed | 05:52 | 05:22 | running |  |
+| readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01 | read-only-02 | pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts | completed | 05:52 | 05:26 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:06` agent landed: Explore / 6W8WYNMFV09VFV8XHVVGVB6JK6 -> FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md
-- `21:06` agent landed: Explore / 5PG5FY0T7Y9BE8AFDQ08K21FD8 -> FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md
 - `21:16` attempt 1 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
 - `21:21` attempt 2 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
 - `21:33` attempt 4 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:53` attempt 3 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 - `04:55` attempt 4 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 - `05:43` attempt 5 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
+- `05:52` agent deployed: read-only-01 / 18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites - completed
+- `05:52` agent deployed: read-only-02 / pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts - completed
 
 ## Where the rest of the state lives
 

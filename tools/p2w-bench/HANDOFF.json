@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "regr-02",
-   "class": "regrC-01: asked to split the 47 one-check 18_displacement documents into mechanisms - returned no measurement, its sandbox had no copy of the repo or the store; the run did the analysis itself instead (FINDINGS/21DEC-18DISPLACEMENT-IS-47-DOCUMENTS-AND-74-PERCENT-ARE-A-ROW-HEIGHT-21DEC-fixer.md, tools/p2w-bench/18DEC-18dis-one-check-47.csv): 35 of the 47 carry a table and w:trHeight, 0 carry wps:txbx, med_dy +10.10 pt",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "07:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T07:38"
-  },
-  {
-   "id": "debtA-01",
-   "class": "debt",
-   "angle": "A",
-   "question": "read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 moved the eleven debt rows; returned that they were published at f8e22bf28, not caused by it",
-   "expected": "09:02",
-   "deployed": "08:31",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T08:31"
-  },
-  {
    "id": "18_dB-01",
    "class": "18_dis",
    "angle": "B",
@@ -268,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-22T04:52"
+  },
+  {
+   "id": "read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01",
+   "class": "read-only-01",
+   "angle": "18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites",
+   "question": "completed",
+   "expected": "05:22",
+   "deployed": "05:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T05:52"
+  },
+  {
+   "id": "readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01",
+   "class": "read-only-02",
+   "angle": "pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts",
+   "question": "completed",
+   "expected": "05:26",
+   "deployed": "05:52",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T05:52"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -384,14 +384,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 177 item(s) you can close - run pending.py and take them in its order before the class below. Row 1 regression:payslip-label-left-amount-right is at 3 of 5 attempts. DO NOT build a charge: this run measured that the band needs 1640 twips (82 pt) and the engine charges 3153 (157.65 pt), and 82 pt is the model's own flow error, not the renderer's growth. Build the SOURCE ANCHOR instead - before' = sourceY - flowY for the page's last flow paragraph, refusing rather than clamping when that would exceed the sheet. The single probe that decides it is in section 6b of FINDINGS/20DEC-ROW1-PAYSLIP-THE-FOOT-BAND-IS-82PT-HIGH-AND-THE-PAGE-HAS-ROOM-20DEC-relay.md: put the anchor's computed gap in the tree's docx and render it in BOTH renderers, recording each residual beside each renderer's (rendered table bottom - flow y). If they differ by the same ~23 pt the two table bottoms do, no charge function can ever close it and the arm must be reported as a renderer split, not fitted away. Also: -Dp2w.autoEm=1.10 is now CLOSED on the Google leg (38/42, med_dy 6.5 -> 7.1) - do not spend the 185-document page-count pass on it. pending.py now deepens a shallow clone itself; the queue is 194, not 243.",
  "next_class": "payslip-label-left-amount-right",
  "notes": [
-  {
-   "at": "07:39",
-   "text": "attempt 29 on 18_displacement -> lead (0/47 moved)"
-  },
-  {
-   "at": "08:31",
-   "text": "agent deployed: debt / A - read the 20DEC debt finding and bisect which of a0fb1c6ac/edb810976/25fe506b0 mo"
-  },
   {
    "at": "08:40",
    "text": "agent deployed: 18_dis / B - asked for the construct gate the reverted spacer arm needs: is there a general p"
@@ -623,6 +615,14 @@
   {
    "at": "05:43",
    "text": "attempt 5 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)"
+  },
+  {
+   "at": "05:52",
+   "text": "agent deployed: read-only-01 / 18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites - completed"
+  },
+  {
+   "at": "05:52",
+   "text": "agent deployed: read-only-02 / pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts - completed"
   }
  ],
  "plan": "",
