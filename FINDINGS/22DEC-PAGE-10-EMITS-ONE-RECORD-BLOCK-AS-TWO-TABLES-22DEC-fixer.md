@@ -227,23 +227,30 @@ page 10), and it records that the removal arm exists, works, and died on four ha
 
 ---
 
-## 7. A THIRD INSTANCE, MEASURED IN ONE COMMAND - `eq-matrix-05`
+## 7. CORRECTED - `eq-matrix-05` IS *NOT* A THIRD INSTANCE. IT IS THE DETERMINANT BARS.
 
-The .txt half has three t12 failures. Per-page non-space character counts locate each:
+This section first claimed `eq-matrix-05` was a third instance of the extra-copy family because it
+gains 44 characters on page 1. **That claim is wrong and the same instrument refutes it.** The
+surplus is not spread over letters, it is one character:
 
-    Prakashan_Print_Fidelity_Handbook  page 10  src 1865  txt 1961  delta +96
-    eq-matrix-05                       page  1  src  419  txt  463  delta +44
-    script-telugu-03                   page  1  src  902  txt  893  delta  -9
+    surplus 46 :  '\u2223' (DIVIDES, the vertical determinant bar) +44,  '[' +1,  ']' +1
+    deficit  2 :  U+0015, U+0014  (control characters, which t01 already excludes by design)
 
-`eq-matrix-05` **gains** 44 characters on a single page - the same signature as page 10, and it is a
-matrix, which is a grid of rows. `script-telugu-03` **loses** 9 and is a different cause (it is one of
-the four Indic documents whose `dup_chars` census is non-empty, so check the loss before assuming a
-duplicate). The command is four lines and needs no build:
+So `eq-matrix-05`'s t12 failure is 44 vertical bars written where the page drew fewer of them - a
+determinant's bars re-emitted, most likely one pair per row of the matrix rather than one pair for the
+matrix. That is a different and much narrower defect than page 10's, and a run that fixes one will not
+fix the other.
 
-    python3 -c "import sys,re; sys.path.insert(0,'tools/p2w-bench'); import verify_txt as V
-    pages=V._src_pages('<pdf>'); raw=open('<txt>',encoding='utf-8').read().split(chr(12))
-    [print(i+1, len(re.sub(r'\s','',''.join(l['text'] for l in pg['lines']))), len(re.sub(r'\s','',raw[i])))
-     for i,pg in enumerate(pages)]"
+    Prakashan_Print_Fidelity_Handbook  page 10  +96 chars, spread over letters -> a duplicated BLOCK
+    eq-matrix-05                       page  1  +44 chars, all U+2223          -> duplicated BARS
+    script-telugu-03                   page  1  -9 chars                        -> a DEFICIT, different again
 
-So the row-ink duplicate is worth **two** documents, not one, and `eq-matrix-05` is the cheap second
-test: it is one page, so a fix can be measured on it in seconds before the full corpus.
+**Lesson, and it is the one this file exists for:** a per-page character delta tells you WHERE the
+surplus is and says nothing about WHAT it is. Two documents with the same delta can be two unrelated
+defects. Always print the surplus counter before naming the cause:
+
+    python3 -c "import sys; sys.path.insert(0,'tools/p2w-bench'); import verify_txt as V
+    from collections import Counter
+    tt,_=V.glyph_truth('<pdf>'); tx=chr(10).join(V._txt_lines('<txt>'))
+    sc=Counter(c for c in tt if not c.isspace()); tc=Counter(c for c in tx if not c.isspace())
+    print(sum((tc-sc).values()), (tc-sc).most_common(8))"
