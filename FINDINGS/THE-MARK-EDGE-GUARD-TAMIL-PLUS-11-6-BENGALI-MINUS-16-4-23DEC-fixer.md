@@ -106,3 +106,38 @@ fails when only the first half is done, so it is the acceptance test for the sec
 
 The engine is reverted to HEAD; `git diff app/` is empty. Nothing was committed to the engine. The
 `.txt` artefacts in `/scratch/work/p2w/out` are the HEAD build.
+
+## The second half, specified from the code (sub-agent, same run)
+
+Two sub-agents were deployed this run. The second was asked only this: *can the .txt emit Indic text
+in cluster order with the data that already reaches it?* Answer, with the evidence it returned:
+
+* **The glyph list is not x-sorted — it is baseline-sorted and stable, and `orderRuns` sorts only at
+  RUN granularity.** `PdfToWord.java:4371-4381` sorts by `a.y` with the comment *"Sorting by x here
+  interleaved them"*, and `PdfToWord.java:3986-3994` sorts runs by `a.get(0).x` and never touches the
+  glyphs inside a run. So a shaper that draws a pre-base matra before its base leaves
+  mark-then-base in the list.
+* **`textOf` concatenates `Glyph.text` in list order and never reorders an Indic line.**
+  `PdfToWord.java:5011-5067`; the only post-pass is `logicalOrder`, which returns the string
+  untouched unless the line is RTL-dominant (`PdfToWord.java:10770`).
+* **By the time `TxtWriter` runs, the glyphs are gone.** `Para` has `List<String> lines`,
+  `List<Float> lineX/lineY/lineSize` and `List<Run>` of strings (`PdfToWord.java:155-183`); `Line`
+  still holds `List<Glyph>` (`PdfToWord.java:3849`) but no `Line` reaches the writer. `TxtWriter`
+  reads only `para.lines` + `lineX` (`TxtWriter.java:1319-1323`).
+* **A pre-base swap is a pure, length-preserving string transform**, so it can live in
+  `TxtWriter.appendPara` at `TxtWriter.java:1319` without moving a single column.
+* **But that would fix only the .txt.** The .docx runs are built from the same glyph order
+  (`runsOf(Line)`, `PdfToWord.java:6263`, appends `g.text` per glyph), so the Word output keeps the
+  mark first.
+* **There IS already cluster machinery in `PdfToWord` and none in `TxtWriter`:** `combiningMark`
+  (`3937`), `isCombiningMark` (`10745`), `startsWithCombiningMark` (`6213`), `mergeClusterTails`
+  (`910`) and the `buildPara` box-level tail join (`6166-6170`). `TxtWriter.java` has no `cluster`,
+  `combining`, `virama` or `grapheme` reference at all.
+* The smallest thing that would carry the fact across the boundary: a `List<String> linesCluster`
+  parallel to `lines`, populated in `buildPara` beside `p.lines.add(tt)` (`PdfToWord.java:6064`),
+  and copied in `Para.copyForWrite` (`218-221`).
+
+**So the next attempt is now a specified change, not a hunt:** add the mark-edge guard to `toLines`
+AND order the welded segment's text by Unicode cluster (moving a pre-base matra after its base) in
+`textOf`, which fixes both products because both read that string — and keep `script-bengali-02` as
+the acceptance test, since it is the document that fails when only the guard is applied.
