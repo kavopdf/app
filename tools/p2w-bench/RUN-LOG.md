@@ -1,4 +1,3 @@
-| 21 Dec 11:23 | fixer | slot FORCED released - no reason given |
 | 21 Dec 11:23 | fixer | slot claimed - fixer running |
 | 21 Dec 11:28 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
 | 21 Dec 11:30 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
