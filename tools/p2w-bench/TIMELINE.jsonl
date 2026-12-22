@@ -2120,3 +2120,5 @@
 {"t": 1797970026.2790942, "ist": "01:37:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797970051.1340582, "ist": "01:37:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797970056.245513, "ist": "01:37:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797970155.6755044, "ist": "01:39:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797970168.9596207, "ist": "01:39:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

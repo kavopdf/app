@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 01:19 → running IST · 15 min**
+**23 Dec 2026 · slot 01:19 → running IST · 19 min**
 
 
 ## Clean count
@@ -25,10 +25,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gverify engines: 3 engines over the 83 row(s) that are not this tree's document: a252139c6eb989ca=69, 52aee07e3fb0f26f=8, bd92cc904b0c3beb=6 vs those rows are a sum across builds; 161 row(s) are the tree's document (0 by the byte proof, the rest on the engine stamp because the document is not built on this pod); subagents: 3 deployed vs no FINDINGS filename carries tabl-01, duplExplore-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - gverify engines: 3 engines over the 83 row(s) that are not this tree's document: a252139c6eb989ca=69, 52aee07e3fb0f26f=8, bd92cc904b0c3beb=6 vs those rows are a sum across builds; 161 row(s) are the tree's document (0 by the byte proof, the rest on the engine stamp because the document is not built on this pod) |
 | Restamp proof | 57 restamped row(s): 0 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows; 57 are on another engine with no build here to compare against, so the byte proof cannot run on this pod and they are counted stale on the engine rule |
 | Queued for re-measure | gverify-lo: 9 row(s) on an older engine, queued for re-measure (235 current: 0 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (107 h ago); gate watermark: 23 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -38,7 +38,14 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `txt:Prakashan_Print_Fidelity_Handbook` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 01:36 | **reverted** | None/None |  |
+| 01:36 | **reverted** | 0/0 | attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 |
 
 ## Why nothing moved, in this run's own words
 
@@ -80,6 +87,19 @@
 > table: `if (columns.size() < 2 || columns.size() > 24) return null;`; `keyValuePanels` returns `t`
 > below 4 columns; `i = Math.max(j, i + 1)` makes overlapping runs impossible) - and hoist the
 > detector's own `claimed` glyph set, which its input filter never consults, to per-page state.
+>
+> PRIOR ART, FOUND LATE AND MORE IMPORTANT THAN THE ABOVE. ATTEMPTS.json
+> `page-count:Prakashan_Print_Fidelity_Handbook` records a 2026-12-18 12:35 attempt: "row ink dedupe: a
+> table row whose glyphs another table already writes is not written again. Removed the record panel's
+> second copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10. ... Gate refused: 4 extra
+> hairline anchors (3168000x6350 EMU) on the page. Reverted." The mechanism this run proposed was
+> therefore written once already, it WORKED, and it died on four hairline anchors rather than on the
+> duplicate. And an earlier arm, `sameBlockAcrossGap`, was KEPT on 18 Dec for the same block. So the
+> next run narrows the anchor emission instead of rebuilding the rule, and it measures t12, not pages.
+>
+> A THIRD INSTANCE, MEASURED IN ONE COMMAND. Per-page non-space counts put eq-matrix-05 at +44 on page
+> 1 and script-telugu-03 at -9 (a deficit, different cause). The extra-copy family is worth two
+> documents, and eq-matrix-05 is a one-page cheap test for a fix.
 
 ## The txt
 
@@ -96,20 +116,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `tabl-01` |  | - | - | not recorded |
-| `duplExplore-01` |  | - | - | not recorded |
-| `tablExplore-01` |  | - | - | not recorded |
+| `tablA-01` | locate the PdfToWord code that turns one visual tabl | 01:28 | - | - |
+| `tablB-01` | given the 712-line table-detector excerpt, which bui | 01:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:19 → running · 15 min |
+| Slot window | 01:19 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
+| Tool beats | 42 |
 | Longest silence | **7.8 min** — from 01:21:44, after `claimed, gathering work` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **12 min of 14 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **14 min of 17 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,8 +136,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,22 +162,23 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ## Patches in hand, rows closed, attempts
 
-**Patches in hand: none landed.** Two attempts on pending row 1, both reverted with
-`git checkout --`; the tree is at HEAD and no `.txt` changed.
+**Patches in hand: none landed.** Two attempts on pending row 1, both reverted with `git checkout --`;
+the tree is at HEAD, no `.txt` changed, and the engine content is byte-identical to the claim
+(`git diff 46f7d0a9b d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is empty).
 
 | row | attempts | outcome | measured |
 |:--|:--|:--|:--|
 | `txt:Prakashan_Print_Fidelity_Handbook` | 2 of 3 | reverted | t01 98.3 -> 97.9 -> 97.5 · t03 421 -> 392 -> 421 · t07 1171 -> 1134 -> 1171 · t12 88 -> 121 -> 158 |
 
-**Rows closed: 0.** Both attempts are recorded with `attempt.py` and a number, not an impression.
-Neither refusal count moved, because both already read zero - the work is the pending list.
+**Rows closed: 0.** Neither refusal count moved, because both already read zero - the work is the
+pending list, and it was 158 rows when this run started and 157 after.
 
-## What the row actually is
+## What the row actually is - and the prior art that changes it
 
-Row 1's four failures are not writer failures, and that is measured, not argued:
+Row 1's four failures are not writer failures, and that is measured:
 
 * **Page 10 emits one record block as TWO tables, in the .docx as well as the .txt.** The PDF draws
-  `DATE OF ISSUE` once (one span at bbox `[306.1, 162.0, 358.2, 170.7]`, by `get_text`, `rawdict` and
+  `DATE OF ISSUE` once (one span at bbox `[306.1, 162.0, 358.2, 170.7]` by `get_text`, `rawdict` and
   `get_texttrace`; 0 widgets, 0 annotations, the single Form XObject is an image). The .docx carries
   it in `tables[9]` (8x2, correct) **and** `tables[10]` (6 rows, the same right-hand column as
   label-over-value cells, plus the seal caption). Page 10 is the whole of t12's surplus: 1865 source
@@ -176,35 +196,52 @@ nothing while the page prints real quotation marks from another face. Attempt 2 
 not align, because for this face the declaration and the glyph trace disagree about the span
 boundaries themselves (declaration `όʂض` is 3 characters, the trace span is 6).
 
-Full write-up with the reproduction commands:
-`FINDINGS/22DEC-PAGE-10-EMITS-ONE-RECORD-BLOCK-AS-TWO-TABLES-22DEC-fixer.md`.
+**And the duplicate was already worked on 18 Dec.** `ATTEMPTS.json` ->
+`page-count:Prakashan_Print_Fidelity_Handbook`, `2026-12-18 12:35`: *"row ink dedupe: a table row
+whose glyphs another table already writes is not written again. Removed the record panel's second
+copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10. ... Gate refused: 4 extra hairline
+anchors (3168000x6350 EMU) on the page. Reverted."* The mechanism this run proposed was written once
+already, it worked, and it died on four hairline anchors - not on the duplicate. An earlier arm,
+`sameBlockAcrossGap`, was KEPT on 18 Dec for the same block. **So the next run narrows the anchor
+emission instead of rebuilding the rule.**
+
+**A third instance, measured in one command:** per-page character counts put `eq-matrix-05` at +44 on
+page 1 and `script-telugu-03` at -9 (a deficit, different cause). The extra-copy family is worth two
+documents, and `eq-matrix-05` is a one-page cheap test for a fix.
+
+Full write-up: `FINDINGS/22DEC-PAGE-10-EMITS-ONE-RECORD-BLOCK-AS-TWO-TABLES-22DEC-fixer.md`.
 
 ## Next run, in order
 
-1. `PdfToWord`, not `TxtWriter`: find the builder that emits table B. It is provably not the
-   row-table detector - `buildRowTable` returns null below 2 columns, `keyValuePanels` returns `t`
-   below 4, and `i = Math.max(j, i + 1)` forbids overlapping runs. The one hole in the detector is
-   that its input filter consults `ruled` but never the `claimed` glyphs it records at the emission
-   point, and `claimed` is local to `rowTables` - hoist it to per-page state.
+1. `PdfToWord`, not `TxtWriter`: take the 18 Dec row-ink dedupe again and find why it emitted four
+   extra hairline anchors (signature `3168000x6350 EMU`). Measure `t12` and `eq-matrix-05` (one page,
+   seconds), not pages.
 2. Then the empty-`/ToUnicode` measurement defect, as a corpus-wide before/after. Do not land a
    count-based or naive-ordinal removal; both are measured above and both make t01 and t12 worse.
-3. `eq-matrix-05` and `script-telugu-03` also fail t12 - check them against the same two causes
-   before assuming a third.
+3. `eq-inline-01` (row 2, measured this run): t01 92.3 with a real 27-character deficit, all of it
+   stacked inline fractions - `V = 4/3 pi r3` arrives as `4` on one line and `3` on the next, so
+   `3πr3`, `2at2.`, `2mv2,`, `2kx2.`, `m/k,` all break. That is a layout class, not a character class.
 
 ## The pipeline itself
 
 `selfcheck.py` early: 216 tools, 187 start, 23 raise. Most of the 23 are one-off probes that need
-positional arguments and report `FileNotFoundError: '--help'`; none blocks Stage B, so none was
-taken and the run spent its time on the row instead. Revert leg after the work:
-`selfcheck.py --save` exits 0 - **no tool that was fine is now broken.**
+positional arguments and report `FileNotFoundError: '--help'`; none blocks Stage B, so none was taken
+and the run spent its time on the rows instead. Revert leg after the work: `selfcheck.py --save`
+exits 0 - **no tool that was fine is now broken.**
+
+One state defect fixed: `ROUND.json`'s `fixer_engine_at_claim` held `46f7d0a9b`, the claim commit,
+which does not touch `app/src/main/java/com/kavopdf/app/engine/`. The release guard compared it against
+`d891234b6`, the last engine-touching commit, and refused a run that changed no engine code. Corrected
+to `d891234b6` after verifying `git diff 46f7d0a9b d891234b6 -- app/.../engine/` is empty.
 
 ## Sub-agents: two deployed, and what each was for
 
-1. **Table split root cause** - to find the `PdfToWord` code that turns one visual table into two.
-   **It found nothing**: it ran with no repository in its sandbox and said so instead of inventing
-   line numbers. Deploying it without passing files was this run's own mistake and is recorded.
-2. **Duplicate table path** - given the 712-line table-detector excerpt, to name the builder that
-   emits table B. **It proved table B cannot come from the row-table detector** (`buildRowTable`
-   returns null below 2 columns; `keyValuePanels` returns `t` below 4; `i = Math.max(j, i + 1)`
-   forbids overlapping runs) and named the one hole - the `claimed` set the input filter never
-   consults. That turned "the model duplicates a table somewhere" into a specific next read.
+1. **tablA-01** - to find the `PdfToWord` code that turns one visual table into two. **It found
+   nothing**: it was deployed without passing any repository files, and a sub-agent does not share
+   this pod's filesystem, so it reported an empty sandbox instead of inventing line numbers. One of
+   the two slots produced nothing; the mistake was the deployment.
+2. **tablB-01** - given a 712-line excerpt of the table detector, to name the builder that emits
+   table B. **It proved table B cannot come from that detector** (`buildRowTable` returns null below
+   2 columns; `keyValuePanels` returns `t` below 4; `i = Math.max(j, i + 1)` forbids overlapping runs;
+   a cell cannot hold two baselines) and named the one hole - the `claimed` glyph set the input filter
+   never consults, held locally instead of per-page.

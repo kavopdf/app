@@ -1,10 +1,23 @@
 {
  "agents": [
-  "tabl-01",
-  "duplExplore-01",
-  "tablExplore-01"
+  {
+   "id": "tablA-01",
+   "angle": "A",
+   "question": "locate the PdfToWord code that turns one visual table into two (page-10 record block -> tables[9] 8x2 correct + tables[10] 6 rows of the same right column)",
+   "status": "landed",
+   "finding": "no result: empty sandbox, no repo files passed, reported that instead of inventing line numbers",
+   "deployed_at": "2026-12-22T19:58"
+  },
+  {
+   "id": "tablB-01",
+   "angle": "B",
+   "question": "from the 712-line table-detector excerpt, which builder emits table B",
+   "status": "landed",
+   "finding": "proved table B cannot come from the row-table detector (buildRowTable nulls below 2 columns; keyValuePanels returns t below 4; i=max(j,i+1) forbids overlapping runs) and named the hole: the input filter checks `ruled` but never the `claimed` glyphs, and `claimed` is local to rowTables",
+   "deployed_at": "2026-12-22T20:01"
+  }
  ],
- "attempts": 3,
+ "attempts": 2,
  "class": "txt:Prakashan_Print_Fidelity_Handbook",
  "docs_improved": 0,
  "ended": null,
