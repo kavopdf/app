@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 01:19 → running IST · 19 min**
+**23 Dec 2026 · slot 01:19 → running IST · 22 min**
 
 
 ## Clean count
@@ -31,7 +31,7 @@
 | **Self-check** | **1 disagreement(s)** - gverify engines: 3 engines over the 83 row(s) that are not this tree's document: a252139c6eb989ca=69, 52aee07e3fb0f26f=8, bd92cc904b0c3beb=6 vs those rows are a sum across builds; 161 row(s) are the tree's document (0 by the byte proof, the rest on the engine stamp because the document is not built on this pod) |
 | Restamp proof | 57 restamped row(s): 0 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows; 57 are on another engine with no build here to compare against, so the byte proof cannot run on this pod and they are counted stale on the engine rule |
 | Queued for re-measure | gverify-lo: 9 row(s) on an older engine, queued for re-measure (235 current: 0 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (107 h ago); gate watermark: 23 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,7 +41,7 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `txt:Prakashan_Print_Fidelity_Handbook` by hand instead |
+| The rotation says | `18_displacement` - the run chose `txt:eq-matrix-05` by hand instead |
 
 ## What was tried
 
@@ -49,6 +49,7 @@
 |--:|:--|--:|:--|
 | 01:36 | **reverted** | None/None |  |
 | 01:36 | **reverted** | 0/0 | attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 |
+| 01:40 | **reverted** | 0/0 | t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended t |
 
 ## Why nothing moved, in this run's own words
 
@@ -103,6 +104,19 @@
 > A THIRD INSTANCE, MEASURED IN ONE COMMAND. Per-page non-space counts put eq-matrix-05 at +44 on page
 > 1 and script-telugu-03 at -9 (a deficit, different cause). The extra-copy family is worth two
 > documents, and eq-matrix-05 is a one-page cheap test for a fix.
+>
+> AND A THIRD ATTEMPT, ON ROW 4, WHICH PRODUCED A DIAGNOSIS RATHER THAN A PATCH. `eq-matrix-05` fails
+> t07/t12 by 44 characters. The surplus counter says they are all U+2223, the determinant bars, and
+> glyph_truth's source text contains **44 form feeds** and no bar at all: SNOMHW+CMEX10 names code 12
+> `vextendsingle` (U+2223) and its /ToUnicode omits the code, so pymupdf prints the code as a character
+> and code 12 is U+000C. PDFBox names the glyph correctly, which is why both products carry the bars and
+> the source does not. That is the worst instance of this fallback found so far, because the fallback
+> character is the page separator the .txt format uses. Widening the `_named_spans` arm to fire on it
+> changed nothing at all - the numbers were identical before and after - so it stops at
+> `_apply_named_codes`' `if k != total` ordinal check. The next run instruments that line first.
+>
+> This run also corrected its own record: the eq-matrix-05 attempt reason carried before/after numbers
+> that were copied from another row. The true statement is that the patch did not fire.
 
 ## The txt
 
@@ -126,12 +140,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:19 → running · 19 min |
+| Slot window | 01:19 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 52 |
 | Longest silence | **7.8 min** — from 01:21:44, after `claimed, gathering work` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **14 min of 17 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **16 min of 21 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,8 +153,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
