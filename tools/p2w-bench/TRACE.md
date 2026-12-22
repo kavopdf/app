@@ -6,10 +6,6 @@
 | 22 Dec 13:02 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 13:05 | fixer | build-engine | started |
 | 22 Dec 13:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 21:13 | ? | build-engine | started |
-| 22 Dec 21:13 | ? | build-engine | engine unchanged, compile skipped |
-| 22 Dec 21:13 | ? | build-engine | started |
-| 22 Dec 21:13 | ? | build-engine | engine unchanged, compile skipped |
 | 22 Dec 21:58 | fixer | claim | fixer claimed the slot |
 | 22 Dec 21:58 | fixer | stale-claim | fixer slot was stale (58 min) - the previous run ended without releasing it |
 | 22 Dec 22:00 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
@@ -402,6 +398,10 @@
 | 22 Dec 22:51 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:51 | fixer | build-engine | started |
 | 22 Dec 22:51 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:52 | fixer | build-engine | started |
+| 22 Dec 22:52 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:52 | fixer | build-engine | started |
+| 22 Dec 22:52 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:52 | fixer | build-engine | started |
 | 22 Dec 22:52 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:52 | fixer | build-engine | started |
