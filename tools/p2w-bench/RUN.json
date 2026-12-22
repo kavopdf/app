@@ -2,6 +2,12 @@
  "agents": [],
  "attempts": 2,
  "class": "18_displacement",
+ "counted": [
+  [
+   "18_displacement",
+   7
+  ]
+ ],
  "docs_improved": 7,
  "ended": null,
  "ended_ts": null,
@@ -9,11 +15,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "09:54",
- "started_ts": 1797913498.501175,
- "counted": [
-  [
-   "18_displacement",
-   7
-  ]
- ]
+ "started_ts": 1797913498.501175
 }
