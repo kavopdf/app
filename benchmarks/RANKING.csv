@@ -1,6 +1,6 @@
 rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p90_pt,max_pt,text_recall,chars_missing,worst_page,pages,colour_share,coloured_px,tone_share,order_share,font_share,renderer
-1,Account_Opening_Form_Fillable_filled,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.63,148,8,9,0.00,520618,39.68,78.95,100.00,lo-7.4.7.2-c2cb43f9c758a342
-2,041122-Account_Opening_Form,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.64,144,8,9,0.00,520621,39.68,79.14,100.00,lo-7.4.7.2-c2cb43f9c758a342
+1,Account_Opening_Form_Fillable_filled,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.63,146,8,9,0.00,520618,39.68,78.95,100.00,lo-7.4.7.2-c2cb43f9c758a342
+2,041122-Account_Opening_Form,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.64,142,8,9,0.00,520621,39.68,79.14,100.00,lo-7.4.7.2-c2cb43f9c758a342
 3,66_two_col_footnotes_bottom,content-loss,content-missing-partly-replaced,84.07,80.05,78.95,78.06,77.75,18.24,37.92,44.64,100.0,0,1,1,93.57,7618,73.71,25.26,100.00,lo-7.4.7.2-c2cb43f9c758a342
 4,itr-computation-with-slab-table,content-loss,content-missing-partly-replaced,89.44,85.58,83.18,77.77,63.26,10.08,48.48,77.76,100.0,0,1,1,,0,61.12,95.50,100.00,lo-7.4.7.2-c2cb43f9c758a342
 5,77_arabic_rtl_document,content-loss,content-missing-partly-replaced,88.11,83.21,79.88,73.12,62.01,10.08,26.88,42.72,100.0,0,1,1,,0,57.13,83.50,100.00,lo-7.4.7.2-c2cb43f9c758a342

@@ -1,6 +1,6 @@
 document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,docx_images,src_drawings,docx_tables,docx_cells,src_annots,src_images_any,signal,dx_pt,dy_pt,explains,moved_gt20
-Account_Opening_Form_Fillable_filled,content-missing-nothing-in-its-place,99.02,929.76,8,9,48936,45897,1,1,2534,28,699,0,1,none-identified,0.0,-15.0,0.0,65.0
-041122-Account_Opening_Form,content-missing-nothing-in-its-place,99.02,929.76,8,9,48837,45655,1,1,2534,26,659,0,1,none-identified,0.0,-15.1,0.0,66.0
+Account_Opening_Form_Fillable_filled,content-missing-nothing-in-its-place,99.02,929.76,8,9,48936,46051,1,1,2534,28,699,0,1,none-identified,0.0,-15.0,0.0,65.0
+041122-Account_Opening_Form,content-missing-nothing-in-its-place,99.02,929.76,8,9,48837,45804,1,1,2534,26,659,0,1,none-identified,0.0,-15.1,0.0,66.0
 66_two_col_footnotes_bottom,content-missing-partly-replaced,78.06,44.64,1,1,1802,1325,0,0,4,0,0,0,0,text-missing,0.0,0.0,0.0,30.0
 itr-computation-with-slab-table,content-missing-partly-replaced,77.77,77.76,1,1,2041,1881,0,0,61,4,130,0,0,none-identified,0.0,-43.2,7.0,13.0
 77_arabic_rtl_document,content-missing-partly-replaced,73.12,42.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,32.2,20.0,1.0

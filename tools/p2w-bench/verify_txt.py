@@ -435,6 +435,185 @@ def _unnameable_codes(doc, xref):
     return codes
 
 
+# ---- LIGATURE IDENTITY FROM THE GLYPH PROGRAM -----------------------------------
+#
+# A Type0 font whose /ToUnicode answers U+FFFD has said, in the file's own words, that
+# the CODE has no Unicode. For the Latin ligatures that is true of the code and false of
+# the glyph: the page draws ff, fi, fl, ffi or ffl, and both a reader and this verifier
+# were showing a replacement character for it. Measured 22 Dec on
+# 041122-Account_Opening_Form: 127 of them, so the .txt read "Please �ll up" where
+# the page prints "fill up".
+#
+# THE WIDTH CANNOT DECIDE IT and this is the measurement that says so: fi(552) sits 10
+# units from fl(542) and ffi(882) sits 10 from ffl(872), so a nearest-width rule answers
+# two of the four wrongly - it gives fl for the code that is fi and ffl for the one that
+# is ffi. The OUTLINE decides it, because each letter of the ligature contributes one
+# stem at the baseline and the ink above a stem names the letter:
+#
+#     two intervals on a ray through the stem  -> i   (stem stops at the x-height, dot
+#                                                     floats above it)
+#     one interval reaching the ascender       -> l
+#     one interval stopping at the x-height    -> f   (the stem runs into the top arc)
+#
+# Both numbers are read from the font's own f and l glyphs, so nothing is tuned to one
+# document. The writer resolves the same four codes by the same rule from the same glyph
+# program (PdfToWord.ligatureThroughGlyphs), which is what keeps the two sides agreeing
+# on "f"+"i" instead of on U+FFFD.
+_LIG_CACHE = {}
+
+
+def _glyph_edges(glyf, gname):
+    """Every contour of a glyph as straight segments, in font units, composites resolved."""
+    coords, end_pts, _flags = glyf[gname].getCoordinates(glyf)
+    pts = list(coords)
+    out = []
+    start = 0
+    for end in end_pts:
+        n = end - start + 1
+        if n >= 2:
+            for i in range(n):
+                a = start + i
+                b = start + ((i + 1) % n)
+                out.append((pts[a][0], pts[a][1], pts[b][0], pts[b][1]))
+        start = end + 1
+    return out
+
+
+def _ink_runs(edges, y):
+    """Ink runs on a horizontal line, as (x0, x1) pairs, left to right."""
+    xs = []
+    for (x1, y1, x2, y2) in edges:
+        if (y1 > y) != (y2 > y):
+            dy = y2 - y1
+            if dy:
+                xs.append(x1 + (y - y1) * (x2 - x1) / dy)
+    xs.sort()
+    return [(xs[i], xs[i + 1]) for i in range(0, len(xs) - 1, 2)]
+
+
+def _ink_on_ray(edges, x):
+    """Ink intervals along a vertical ray, as (yBottom, yTop) pairs, bottom to top."""
+    ys = []
+    for (x1, y1, x2, y2) in edges:
+        if (x1 > x) != (x2 > x):
+            dx = x2 - x1
+            if dx:
+                ys.append(y1 + (x - x1) * (y2 - y1) / dx)
+    ys.sort()
+    return [(ys[i], ys[i + 1]) for i in range(0, len(ys) - 1, 2)]
+
+
+def _stem_signature(edges, run):
+    """(intervals on the ray through the stem, top of the lowest interval)."""
+    iv = _ink_on_ray(edges, run[0] + 0.1 * (run[1] - run[0]))
+    return len(iv), (iv[0][1] if iv else 0.0)
+
+
+def _ligature_map(doc, font_xref, codes):
+    """{code: "ff"|"fi"|"fl"|"ffi"|"ffl"} for the codes this font maps to U+FFFD.
+
+    A code whose outline does not read as a composition of f, i and l is left out of the
+    map and keeps U+FFFD: the rule names what it can prove and admits the rest.
+    """
+    key = (id(doc), font_xref)
+    if key in _LIG_CACHE:
+        return _LIG_CACHE[key]
+    out = {}
+    _LIG_CACHE[key] = out
+    try:
+        from fontTools.ttLib import TTFont
+        import io as _io
+        # the embedded program, through the descendant font's descriptor
+        fd = doc.xref_get_key(font_xref, "DescendantFonts")
+        desc_xref = None
+        m = re.match(r"\s*\[?\s*(\d+)\s+\d+\s+R", fd[1] or "") if fd[0] in ("xref", "array") else None
+        if m:
+            desc_xref = int(m.group(1))
+            # the key may point at the ARRAY ("[ 134 0 R ]"), not at the CIDFont
+            try:
+                obj = doc.xref_object(desc_xref) or ""
+            except Exception:
+                obj = ""
+            if obj.strip().startswith("["):
+                m2 = re.search(r"(\d+)\s+\d+\s+R", obj)
+                if m2:
+                    desc_xref = int(m2.group(1))
+        fd_xref = None
+        for cand in (desc_xref, font_xref):
+            if cand is None:
+                continue
+            k = doc.xref_get_key(cand, "FontDescriptor")
+            m = re.match(r"\s*(\d+)\s+\d+\s+R", k[1] or "")
+            if m:
+                fd_xref = int(m.group(1))
+                break
+        if fd_xref is None:
+            return out
+        k = doc.xref_get_key(fd_xref, "FontFile2")
+        m = re.match(r"\s*(\d+)\s+\d+\s+R", k[1] or "")
+        if not m:
+            return out
+        raw = doc.xref_stream(int(m.group(1)))
+        if not raw:
+            return out
+        ttf = TTFont(_io.BytesIO(raw))
+        glyf = ttf["glyf"]
+        order = ttf.getGlyphOrder()
+        # the f, i and l anchors, through this font's own ToUnicode
+        anchors = {}
+        k = doc.xref_get_key(font_xref, "ToUnicode")
+        m = re.match(r"\s*(\d+)\s+\d+\s+R", k[1] or "")
+        if m:
+            body = doc.xref_stream(int(m.group(1)))
+            body = (body or b"").decode("latin-1", "replace")
+            for blk in re.findall(r"beginbfchar(.*?)endbfchar", body, re.S):
+                for src, dst in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
+                    if len(dst) == 4:
+                        ch = chr(int(dst, 16))
+                        if ch in ("f", "i", "l"):
+                            anchors.setdefault(ch, int(src, 16))
+        if "f" not in anchors or "l" not in anchors:
+            return out
+        # /CIDToGIDMap is /Identity on every font this rule is for, so the code is the gid.
+        e_f = _glyph_edges(glyf, order[anchors["f"]])
+        e_l = _glyph_edges(glyf, order[anchors["l"]])
+        top_l = max(max(s[1], s[3]) for s in e_l) if e_l else 0
+        if top_l <= 0:
+            return out
+        y_scan = 0.03 * top_l
+        r_f, r_l = _ink_runs(e_f, y_scan), _ink_runs(e_l, y_scan)
+        if len(r_f) != 1 or len(r_l) != 1:
+            return out
+        top_f = _stem_signature(e_f, r_f[0])[1]
+        top_l = _stem_signature(e_l, r_l[0])[1]
+        if top_l <= top_f:
+            return out
+        threshold = 0.5 * (top_f + top_l)
+        for code in codes:
+            if code <= 0 or code >= len(order):
+                continue
+            e = _glyph_edges(glyf, order[code])
+            runs = _ink_runs(e, y_scan)
+            if len(runs) < 2 or len(runs) > 3:
+                continue
+            letters = []
+            for run in runs:
+                k_n, top = _stem_signature(e, run)
+                if k_n == 2:
+                    letters.append("i")
+                elif k_n == 1:
+                    letters.append("l" if top >= threshold else "f")
+                else:
+                    letters = []
+                    break
+            word = "".join(letters)
+            if word in ("ff", "fi", "fl", "ffi", "ffl"):
+                out[code] = word
+    except Exception:
+        return out
+    return out
+
+
 def _single_byte_code(ch, encoding):
     """The code a declared character stood for, under a single-byte encoding.
 
@@ -982,11 +1161,23 @@ def glyph_truth(path):
                         u, gid = c[0], (c[1] if len(c) > 1 else None)
                         if gid in unnameable and (u == 0 or u == 0xFFFD):
                             drawn[gid] = drawn.get(gid, 0) + 1
+                # A code the rule CAN name is replaced by the letters the page drew, not
+                # by U+FFFD - the writer does the same, from the same glyph program, so the
+                # two sides agree on "f"+"i" and the .txt can be read. A code it cannot
+                # name keeps U+FFFD, which is the honest character for it.
+                lig_by_gid = {}
+                for _name, _f in fonts.items():
+                    _codes = unnamed_by.get(_name)
+                    if _codes:
+                        for _c, _w in _ligature_map(d, _f[0], sorted(_codes)).items():
+                            lig_by_gid.setdefault(_c, _w)
                 for u, n in drawn.items():
                     ch = chr(u)
                     if declared_page.count(ch) == n:
-                        declared_page = declared_page.replace(ch, "\ufffd")
+                        declared_page = declared_page.replace(ch, lig_by_gid.get(u, "\ufffd"))
                         stats["unnameable"] += n
+                        if u in lig_by_gid:
+                            stats["ligature"] = stats.get("ligature", 0) + n
             # THE LAYOUT IS THE DECLARATION'S; ONLY THE CHARACTERS ARE THE GLYPHS'.
             #
             # A span's declared text and its glyph-decoded text are the same length - one

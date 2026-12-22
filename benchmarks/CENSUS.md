@@ -115,8 +115,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| Account_Opening_Form_Fillable_fill | 99.02 | 8 | 1 | 1 | 48936 | 45897 | 2534 | 699 |
-| 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 45655 | 2534 | 659 |
+| Account_Opening_Form_Fillable_fill | 99.02 | 8 | 1 | 1 | 48936 | 46051 | 2534 | 699 |
+| 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 45804 | 2534 | 659 |
 | itr-computation-with-slab-table | 77.77 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 77_arabic_rtl_document | 73.12 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | legal-indian-court-03 | 71.5 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |

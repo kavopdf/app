@@ -2235,6 +2235,28 @@ public final class PdfToWord {
                 String again = decodeThroughFont(tp, f0);
                 if (again != null && !isJunk(again)) u = again;
             }
+            // A LIGATURE THE FONT DECLINES TO NAME, RESOLVED FROM THE GLYPH ITSELF.
+            //
+            // A Type0 font whose /ToUnicode maps a code to U+FFFD has told the reader, in
+            // the file's own words, that the code has no Unicode. For the Latin ligatures
+            // that statement is true of the CODE and false of the GLYPH: the page draws
+            // ff, fi, fl, ffi or ffl and the reader is shown a replacement box. Measured
+            // on 041122-Account_Opening_Form: 127 of them, so the .txt reads
+            // "Please \uFFFDll up" where the page prints "fill up", and "For o\uFFFDce use
+            // only" where it prints "office" - 2 of the 244 documents, 127 glyphs each.
+            //
+            // The identity is recoverable, and NOT from the width: fi(552) sits 10 units
+            // from fl(542) and ffi(882) sits 10 from ffl(872), so a width rule answers two
+            // of the four wrongly. It is recoverable from the outline, because each letter
+            // contributes one stem at the baseline and the last letter of the ligature can
+            // be told apart by the ink above its own stem: 'i' has a detached dot (two ink
+            // intervals on a vertical ray), 'l' is a plain rectangle to the ascender, and
+            // 'f' stops at the x-height and merges into an arc. Both thresholds are read
+            // from this font's own f, i and l glyphs, so nothing is tuned to one file.
+            if (f0 != null && "\uFFFD".equals(u)) {
+                String lig = ligatureThroughGlyphs(tp, f0);
+                if (lig != null) u = lig;
+            }
             if (u == null || u.isEmpty()) return;
             Glyph g = new Glyph();
             g.text = u;
@@ -2970,6 +2992,182 @@ public final class PdfToWord {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    // ---- ligature identity from the glyph program ------------------------------------
+    //
+    // The signature of one letter, read from its own outline: the ink intervals along a
+    // vertical ray through the middle of the stem at the baseline, and the top of the
+    // LOWEST of those intervals. 'i' gives two (the stem stops at the x-height and the dot
+    // floats above it), 'l' gives one reaching the ascender, 'f' gives one stopping at the
+    // x-height because its stem runs into the top arc.
+    private static final class LigSig {
+        int runs;        // ink runs at the scan line = the number of letters
+        int rayInts;     // intervals on the ray through the LAST stem
+        double rayTop;   // top of the lowest interval on that ray
+    }
+
+    /** f/i/l anchors for one font: the scan line and the f/l threshold, read from its own glyphs. */
+    private static final class LigFont {
+        double yScan = -1;
+        double threshold = -1;
+        boolean tried;
+    }
+
+    private static final java.util.Map<PDFont, LigFont> LIG_FONTS =
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<PDFont, LigFont>());
+
+    private static List<double[]> glyphEdges(com.tom_roush.fontbox.ttf.GlyphDescription gd) {
+        List<double[]> e = new ArrayList<>();
+        int nc = gd.getContourCount();
+        int start = 0;
+        for (int c = 0; c < nc; c++) {
+            int end = gd.getEndPtOfContours(c);
+            int n = end - start + 1;
+            if (n < 2) { start = end + 1; continue; }
+            for (int i = 0; i < n; i++) {
+                int a = start + i, b = start + ((i + 1) % n);
+                e.add(new double[]{gd.getXCoordinate(a), gd.getYCoordinate(a),
+                                   gd.getXCoordinate(b), gd.getYCoordinate(b)});
+            }
+            start = end + 1;
+        }
+        return e;
+    }
+
+    /** Ink runs on a horizontal line at y, as (xStart, xEnd) pairs, left to right. */
+    private static List<double[]> inkRuns(List<double[]> edges, double y) {
+        List<Double> xs = new ArrayList<>();
+        for (double[] s : edges) {
+            if ((s[1] > y) != (s[3] > y)) {
+                double dy = s[3] - s[1];
+                if (dy != 0) xs.add(s[0] + (y - s[1]) * (s[2] - s[0]) / dy);
+            }
+        }
+        java.util.Collections.sort(xs);
+        List<double[]> out = new ArrayList<>();
+        for (int i = 0; i + 1 < xs.size(); i += 2) out.add(new double[]{xs.get(i), xs.get(i + 1)});
+        return out;
+    }
+
+    /** Ink intervals along a vertical ray at x, as (yBottom, yTop) pairs, bottom to top. */
+    private static List<double[]> inkOnRay(List<double[]> edges, double x) {
+        List<Double> ys = new ArrayList<>();
+        for (double[] s : edges) {
+            if ((s[0] > x) != (s[2] > x)) {
+                double dx = s[2] - s[0];
+                if (dx != 0) ys.add(s[1] + (x - s[0]) * (s[3] - s[1]) / dx);
+            }
+        }
+        java.util.Collections.sort(ys);
+        List<double[]> out = new ArrayList<>();
+        for (int i = 0; i + 1 < ys.size(); i += 2) out.add(new double[]{ys.get(i), ys.get(i + 1)});
+        return out;
+    }
+
+    /** The signature of one stem: how many ink intervals a ray through its middle meets. */
+    private static LigSig stemSig(List<double[]> edges, double[] run) {
+        LigSig s = new LigSig();
+        s.rayInts = inkOnRay(edges, run[0] + 0.1 * (run[1] - run[0])).size();
+        List<double[]> ys = inkOnRay(edges, run[0] + 0.1 * (run[1] - run[0]));
+        s.rayTop = ys.isEmpty() ? 0 : ys.get(0)[1];
+        return s;
+    }
+
+    /**
+     * The letters of a ligature glyph, read from the glyph program, or null when this is
+     * not a Latin f/i/l ligature the rule can name.
+     */
+    private static String ligatureThroughGlyphs(TextPosition tp, PDFont font) {
+        try {
+            if (!(font instanceof com.tom_roush.pdfbox.pdmodel.font.PDType0Font)) return null;
+            com.tom_roush.pdfbox.pdmodel.font.PDCIDFont d =
+                    ((com.tom_roush.pdfbox.pdmodel.font.PDType0Font) font).getDescendantFont();
+            if (!(d instanceof com.tom_roush.pdfbox.pdmodel.font.PDCIDFontType2)) return null;
+            com.tom_roush.pdfbox.pdmodel.font.PDCIDFontType2 c2 =
+                    (com.tom_roush.pdfbox.pdmodel.font.PDCIDFontType2) d;
+            com.tom_roush.fontbox.ttf.TrueTypeFont ttf = c2.getTrueTypeFont();
+            if (ttf == null) return null;
+            int[] codes = tp.getCharacterCodes();
+            if (codes == null || codes.length != 1) return null;
+            LigFont lf = ligFont(font, c2, ttf);
+            if (lf == null || lf.yScan <= 0) return null;
+            int gid = c2.codeToGID(codes[0]);
+            if (gid <= 0) return null;
+            com.tom_roush.fontbox.ttf.GlyphDescription gd =
+                    ttf.getGlyph().getGlyph(gid).getDescription();
+            if (gd == null) return null;
+            gd.resolve();
+            List<double[]> edges = glyphEdges(gd);
+            List<double[]> runs = inkRuns(edges, lf.yScan);
+            if (runs.size() < 2 || runs.size() > 3) return null;
+            StringBuilder sb = new StringBuilder();
+            for (double[] r : runs) {
+                LigSig s = stemSig(edges, r);
+                if (s.rayInts == 2) sb.append('i');
+                else if (s.rayInts == 1) sb.append(s.rayTop >= lf.threshold ? 'l' : 'f');
+                else return null;
+            }
+            String out = sb.toString();
+            // ONLY A LIGATURE THIS RULE CAN NAME. A composition of anything but f/i/l, or a
+            // shape whose letters do not add up to a real Latin ligature, stays U+FFFD.
+            if (!("ff".equals(out) || "fi".equals(out) || "fl".equals(out)
+                    || "ffi".equals(out) || "ffl".equals(out))) return null;
+            return out;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** The f/i/l anchors of a font, measured once per font and cached. */
+    private static LigFont ligFont(PDFont font,
+                                   com.tom_roush.pdfbox.pdmodel.font.PDCIDFontType2 c2,
+                                   com.tom_roush.fontbox.ttf.TrueTypeFont ttf) {
+        LigFont lf = LIG_FONTS.get(font);
+        if (lf != null) return lf.tried ? lf : null;
+        lf = new LigFont();
+        lf.tried = true;
+        try {
+            com.tom_roush.fontbox.ttf.GlyphDescription gF = null, gI = null, gL = null;
+            for (int code = 0; code < 0x10000 && (gF == null || gI == null || gL == null); code++) {
+                String u;
+                try {
+                    u = font.toUnicode(code);
+                } catch (Throwable t) {
+                    continue;
+                }
+                if (u == null || u.length() != 1) continue;
+                char ch = u.charAt(0);
+                if (ch != 'f' && ch != 'i' && ch != 'l') continue;
+                int gid = c2.codeToGID(code);
+                if (gid <= 0) continue;
+                com.tom_roush.fontbox.ttf.GlyphDescription gd =
+                        ttf.getGlyph().getGlyph(gid).getDescription();
+                if (gd == null) continue;
+                gd.resolve();
+                if (ch == 'f') gF = gd; else if (ch == 'i') gI = gd; else gL = gd;
+            }
+            if (gF == null || gL == null) { LIG_FONTS.put(font, lf); return null; }
+            // THE SCAN LINE is 3 % of the ascender above the baseline: inside every stem and
+            // clear of the baseline overshoot. It is the 'l' glyph's own height, so it does
+            // not depend on the units this font happens to use.
+            List<double[]> eL = glyphEdges(gL);
+            double top = 0;
+            for (double[] e : eL) top = Math.max(top, Math.max(e[1], e[3]));
+            lf.yScan = 0.03 * top;
+            List<double[]> rF = inkRuns(glyphEdges(gF), lf.yScan);
+            List<double[]> rL = inkRuns(eL, lf.yScan);
+            if (rF.size() != 1 || rL.size() != 1) { LIG_FONTS.put(font, lf); return null; }
+            double topF = stemSig(glyphEdges(gF), rF.get(0)).rayTop;
+            double topL = stemSig(eL, rL.get(0)).rayTop;
+            if (topL <= topF) { LIG_FONTS.put(font, lf); return null; }
+            lf.threshold = 0.5 * (topF + topL);
+        } catch (Throwable t) {
+            LIG_FONTS.put(font, lf);
+            return null;
+        }
+        LIG_FONTS.put(font, lf);
+        return lf;
     }
 
     /** Every answer a page's form fields hold, in page order. */
