@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797964125.045996
   },
-  "fixer_doing": "landed separator-rPr fix + drive-sweep; Google clean 21->26",
-  "fixer_doing_since": 1797967307.2358656,
   "fixer_engine_at_claim": "d891234b6",
   "fixer_last_beat": 1797968301.3925986,
-  "fixer_started": 1797964125.045996,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
