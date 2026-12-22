@@ -2455,3 +2455,9 @@
 {"t": 1797957633.2012837, "ist": "22:10:33", "ev": "beat", "d": "corpus-slice: 40 of 47 converted"}
 {"t": 1797957643.2011483, "ist": "22:10:43", "ev": "beat", "d": "corpus-slice: 47 of 47 converted"}
 {"t": 1797957904.7314563, "ist": "22:15:04", "ev": "beat", "d": "t09 band-split landed, measuring + committing"}
+{"t": 1797957917.4345264, "ist": "22:15:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797957922.0691264, "ist": "22:15:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797957923.9897447, "ist": "22:15:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797957924.0555995, "ist": "22:15:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797957928.565889, "ist": "22:15:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797957939.8247757, "ist": "22:15:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
