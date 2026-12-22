@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dExplore-01 | 18_displacement | Explore | where the residual displacement sits on three of the 47 after the rowg | 13:40 | 13:20 | running |  |
 | 18_dExplore-02 | 18_displacement | Explore | rank all 47 by how far each is from passing 18_displacement, and name  | 13:40 | 13:25 | running |  |
 | acco-01 | account-form-size |  |  | 14:50 |  | running |  |
 | Accopage-fit-01 | Account_Opening_Form_Fillable_filled | page-fit | can the drawn size come from the text matrix's scaleY while the line p | 16:53 | a unified diff that writes w:sz only, with the measurement that proves the page count holds | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | corpA-02 | corpus-build | A | how to build the converted corpus on a fresh pod from cold, and the ve | 12:02 | 11:23 | running |  |
 | regrA-04 | regression:02_stamp_rotated_15deg_upleft | A | every attempt already recorded on this row, what 35_rotation measures, | 12:02 | 11:26 | running |  |
 | regrB-01 | regression:02_stamp_rotated_15deg_upleft | B | landed: the stamp angle written in a:xfrm rot - 10 docs +35_rotation i | 12:02 | 12:00 | running |  |
+| 18_dExplore-03 | 18_displacement | Explore | is 18_displacement (216 documents) a real rendering defect or a measur | 16:38 | 11:01 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:47` attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)
 - `04:49` attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 - `04:52` agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4
 - `04:52` agent deployed: regression:22_invoice_four_columns_txtpos / audit DEBT-JUSTIFIED.json for expired grounds, read-only - found 151 entries are free text with no ground field; 50 lean on a Google page-c
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:08` attempt 3 on open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved)
 - `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
 - `16:24` attempt 3 on open:form16-part-b -> reverted (0/47 moved)
+- `16:38` agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti
 
 ## Where the rest of the state lives
 

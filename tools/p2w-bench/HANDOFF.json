@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dExplore-01",
-   "class": "18_displacement",
-   "angle": "Explore",
-   "question": "where the residual displacement sits on three of the 47 after the rowgap arm, and which worst runs are pairing artifacts",
-   "expected": "13:20",
-   "deployed": "13:40",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T13:40"
-  },
-  {
    "id": "18_dExplore-02",
    "class": "18_displacement",
    "angle": "Explore",
@@ -268,6 +257,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-22T12:02"
+  },
+  {
+   "id": "18_dExplore-03",
+   "class": "18_displacement",
+   "angle": "Explore",
+   "question": "is 18_displacement (216 documents) a real rendering defect or a measurement artifact - read the check and run it on a sample",
+   "expected": "11:01",
+   "deployed": "16:38",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T16:38"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -384,10 +384,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST (181). THE LEAD THAT CLOSED THIS RUN: FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md. The running foot on form16-part-b lands 134.8 pt high and the cause is now measured to the twip: -Dp2w.debugFlow prints FOOTERGAP grow=2560 gave=2560 (page 1) and grow=2400 gave=2400 (page 2); shaveLastGap subtracts that growth from the foot's w:before (6580-2560=4020, 4020+9-147=3882 = the bytes exactly; page 2: 6348-2400=3948, +9-147=3810 = the bytes exactly). The table's growth charge is paid out of the foot's gap, and the renderer does not grow the table, so the foot loses 128 pt it did not owe - 44_header_footer fails in BOTH renderers on this document. FIRST THING TO FIX: the -Dp2w.shaveExcess=1 arm I wrote did not reach the value the shave reads (its own print still said grow=2560), so the arm is UNTESTED not refuted - find why the property does not land before re-testing. The question the arm answers: is the 2560 tw charge real in Google, when AUTOPAGE google=18501 is only 2172 tw above exact? If the charge is over-stated by 388 tw, bound the shave by the measured excess and measure the foot's y and page count in both renderers. 44_header_footer is 30 documents and this is very likely its mechanism. Two other rows were exhausted this run with measured refutations: Prakashan (behindDoc inert in Google, 11,693 chars both legs; 361/402 anchors are the ctx.positioned cascade; pagepos=0 buys 4,279 chars and costs 9 pages) and 374_org_chart (row-growth removes a visible collision and makes 18_displacement worse, 16 -> 20 runs out).",
  "next_class": "form16-part-b",
  "notes": [
-  {
-   "at": "13:40",
-   "text": "agent deployed: 18_displacement / Explore - rank all 47 by how far each is from passing 18_displacement, and name the five c"
-  },
   {
    "at": "13:43",
    "text": "attempt 32 on 18_displacement -> reverted (0/47 moved)"
@@ -623,6 +619,10 @@
   {
    "at": "16:24",
    "text": "attempt 3 on open:form16-part-b -> reverted (0/47 moved)"
+  },
+  {
+   "at": "16:38",
+   "text": "agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti"
   }
  ],
  "plan": "",

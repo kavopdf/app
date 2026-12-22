@@ -1,6 +1,8 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "18_dExplore-03"
+ ],
+ "attempts": 1,
  "class": "open:form16-part-b",
  "docs_improved": 0,
  "ended": null,

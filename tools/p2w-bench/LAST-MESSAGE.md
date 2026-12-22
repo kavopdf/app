@@ -1,6 +1,28 @@
+# P2W Fixer - run report
+
+**22 Dec 2026 · slot 16:05 → running IST · 33 min**
+
+**STAGE B - pending zero, so nothing new starts.** Both refusal counts read zero, the page-count stage
+is closed, and the pending list is the work. Google refused **0 of 244**; LibreOffice refused **0 of
+244**. Clean: **21 in Google** of 244 and **70 in LibreOffice** of 244.
+
+**No patch was in hand** - no `agentfix-*` release carried a `.patch`. **One arm was built, measured and
+refuted, so no engine change landed.** It is committed at
+`tools/p2w-bench/FINDINGS/22DEC-THE-PAGE-TOP-GAP-IN-THE-MARGIN-CHARGES-A-GAP-GOOGLE-GAVE-FREE-fixer.md`.
+
+**One attempt, on `open:form16-part-b` (row 1 of the pending list), attempt 3 of 3**, recorded
+`reverted`, moved 0 of 47. **Zero rows closed** - pending went 183 -> 182 only because that row is now
+at its attempt limit.
+
+**One sub-agent deployed and it returned no finding**: its sandbox has no clone of this repository and
+the GitHub App does not cover it, so it could not read the check's source and stopped rather than guess.
+No second agent was spent.
+
+---
+
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 14:58 → running IST · 29 min**
+**22 Dec 2026 · slot 16:05 → running IST · 33 min**
 
 
 ## Clean count
@@ -26,8 +48,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (97 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (98 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,13 +64,59 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:08 | **reverted** | None/None |  |
-| 15:08 | **reverted** | 0/1 | behindDoc="1"->"0" on the 349 text-bearing floating text boxes (DocxWriter.anchorShape:8684), one character, built and measured in BOTH renderers: Google export 10 pages / 11,693 chars BEFORE and 10 pages / 11,693 chars AFTER (identical to the character); LibreOffice 23,430 -> 23,424 chars, 10 pages |
-| 15:13 | **reverted** | None/None |  |
-| 15:19 | **reverted** | None/None |  |
-| 15:19 | **reverted** | 0/1 | diagnosis, no change kept: the running foot lands 134.8 pt high on both pages (source 811.4, ours 676.6 of a 841.9 pt sheet). -Dp2w.traceLines says the writer placed it at y=816.38 with before=6580; the bytes carry before=3882 w:line=240 auto; a probe at flowRow's spacing() call prints squeeze=1.000 |
+| 16:24 | **reverted** | 0/47 | ROW 1 OF THE PENDING LIST, ITS 18_displacement LEG. Attempt 3 of 3 on this row. THE ARM: foldTopGapPerSection - every page ends with its own section carrying that page's top gap as w:pgMar w:top, and the page's first w:before is set to 0. This is the construct the 22 Nov finding PROVED on bank-state |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the one arm I built was refuted by measurement on the primary renderer, and
+> that is the right outcome — but it means the clean count did not move.
+>
+> **The row: `open:form16-part-b`, row 1 of the pending list, attempt 3 of 3.** Its `diagnose.py`
+> attribution names `w:before-after-pagebreak` as the cause of its `18_displacement`, and the 22 Nov
+> finding had proved the construct that fixes exactly that: the page's top gap belongs in `w:pgMar
+> w:top`, not in `w:before`, because Google DROPS `w:before` at a page top. That finding proved it on
+> `bank-statement-5-pages` (37 → 40/42) and never landed it, because one `w:pgMar w:top` is a section
+> property and a multi-page document would have every later page inherit it. So the arm was to give
+> every page its own section: `foldTopGapPerSection`.
+>
+> It was built, the whole corpus was converted, and the blast radius was measured before anything was
+> claimed: 23 of 244 `document.xml` changed, 221 byte-identical, and **zero single-page documents
+> changed** — so none of the 21 clean documents could move. That is as tight a falsification set as a
+> change gets.
+>
+> Then all 23 were measured through Google Docs. Six gained a check and one became CLEAN
+> (`57_centred_title_page_left_body_pages` 40/42 → 42/42). And eight lost their page count: three
+> gained pages and four collapsed. Google refusals went 0 → 8. A document that was fine is now
+> refused, on the renderer the user actually opens, so the arm cannot land at any dose.
+>
+> **Why, and it is the half the 22 Nov finding did not have.** Google drops `w:before` at a page top,
+> which means every multi-page document today gets that page's whole top gap FREE — `gap` points of
+> room it should not have. The engine's pagination has been tuned against that free room. Charging the
+> gap in the margin takes the free room back, the pages are already full, and they overflow. The fold
+> is correct and insufficient: step 3 of that finding — subtract the same twips from `ctx.budgetTw`
+> and from the height `pageFits()` is asked about — is the whole of the next attempt, and nothing less
+> will land.
+>
+> **A second defect the measurement found, which is worth more than the arm.** Widening the fold also
+> un-gated `footPart`, because both sat behind the same `result.pages.size() != 1` early return. That
+> is what cost the four COLLAPSING documents (5 → 1, 300 → 32, 3 → 1, 2 → 1), not the fold. The two
+> jobs are now stated separately in the code with the eight measured page counts beside them, so the
+> next run cannot trip the same wire.
+>
+> **And the row itself did not move.** `form16-part-b` was 45/47 before and 45/47 after, the same two
+> checks. Its recorded displacement is `med_dy -6.8`, not the uniform ~-55 pt page shift this construct
+> addresses — the 22 Nov finding already drew that line, and this run's measurement confirms it:
+> `18_displacement` is 216 documents wide, and the multi-page page-shift subset of it is reachable by
+> the section-margin construct while the dense single-page table body is not.
+>
+> So the honest summary is: one mechanism named precisely, one arm refuted with before-and-after
+> numbers on all 23 documents it touched, a second latent defect found and written down, no document
+> made worse, and nothing landed. The measurement that makes the next attempt cheap is the run's other
+> product — `corpus-convert.py --force -j 6` is 1.7 minutes for 244 documents and a 23-document Google
+> measurement is one `gh release create` plus one `gcheck.py` call, so the 07 Dec rule that "92
+> documents is not a sample" is now answerable inside a single slot.
+
+### The run before this one said
 
 > # Why nothing moved, in this run's own words
 >
@@ -86,9 +154,8 @@
 > both renderers, no document made worse, and nothing landed. The lesson the next run should take is in
 > `HANDOFF.md` — on a table, declare the row height Google honours instead of growing the rows to fit
 > the text, and probe the foot's 68 pt against the top row's 2.6 pt before touching any line box.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved, in this run's own words
 >
 > Nothing moved because both rows I took were at their third and last attempt, and the arms I brought
@@ -264,14 +331,16 @@
 > Accounts share 55% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 54% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 10:28** |
+| Measured | **2026-12-22 16:33** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -280,18 +349,20 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dExplore-03` | is 18_displacement (216 documents) a real rendering  | 16:38 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:58 → running · 29 min |
+| Slot window | 16:05 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 53 |
-| Longest silence | **7.2 min** — from 15:00:57, after `STAGE B row 1 Prakashan: building engine to measure Google before/afte` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **17 min of 28 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **16.3 min** — from 16:07:17, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **28 min of 33 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -299,9 +370,17 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| fix - diagnose and change the engine | **16 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `####` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 21 min, last heartbeat`
+- `open:form16-part-b -> reverted`
+- `heartbeat from a run that does not hold fixer: gverify: measuring the last 3 documents through Google`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -314,7 +393,7 @@ Accounts share 54% of their significant words - **the same blocker, named twice*
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 183. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 182. Read from the store by this report, not from HANDOFF.
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (181). THE LEAD THAT CLOSED THIS RUN: FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md. The running foot on form16-part-b lands 134.8 pt high and the cause is now measured to the twip: -Dp2w.debugFlow prints FOOTERGAP grow=2560 gave=2560 (page 1) and grow=2400 gave=2400 (page 2); shaveLastGap subtracts that growth from the foot's w:before (6580-2560=4020, 4020+9-147=3882 = the bytes exactly; page 2: 6348-2400=3948, +9-147=3810 = the bytes exactly). The table's growth charge is paid out of the foot's gap, and the renderer does not grow the table, so the foot loses 128 pt it did not owe - 44_header_footer fails in BOTH renderers on this document. FIRST THING TO FIX: the -Dp2w.shaveExcess=1 arm I wrote did not reach the value the shave reads (its own print still said grow=2560), so the arm is UNTESTED not refuted - find why the property does not land before re-testing. The question the arm answers: is the 2560 tw charge real in Google, when AUTOPAGE google=18501 is only 2172 tw above exact? If the charge is over-stated by 388 tw, bound the shave by the measured excess and measure the foot's y and page count in both renderers. 44_header_footer is 30 documents and this is very likely its mechanism. Two other rows were exhausted this run with measured refutations: Prakashan (behindDoc inert in Google, 11,693 chars both legs; 361/402 anchors are the ctx.positioned cascade; pagepos=0 buys 4,279 chars and costs 9 pages) and 374_org_chart (row-growth removes a visible collision and makes 18_displacement worse, 16 -> 20 runs out).
 
@@ -324,3 +403,19 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+---
+
+## What the next run should do, first
+
+1. Rebuild `foldTopGapPerSection` from the finding, this time **with step 3**: record the per-page gap
+   in `ctx` during the page write, subtract it from `ctx.budgetTw` and from the `ph` that `pageFits`
+   is asked about, and keep `footPart` gated separately at one page.
+2. Convert, confirm the changed set is still 23 of 244, and Google-measure all 23 - `gcheck.py` with
+   `--stems-from` does that in about three minutes at `--jobs 4`.
+3. **Kills it:** any document still refused. **Confirms it:** the six gains hold, the eight refusals are
+   gone, and `57_centred_title_page_left_body_pages` stays 42/42.
+
+The instrument is cheap now and that is this run's other product: `corpus-convert.py --force -j 6` is
+**1.7 minutes** for all 244 documents and `regress.py --check` is seconds, so the 07 Dec rule that "92
+documents is not a sample" is answerable inside a single slot - measure all of them.
