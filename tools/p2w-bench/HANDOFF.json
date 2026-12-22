@@ -386,10 +386,6 @@
  "notes": [
   {
    "at": "13:43",
-   "text": "attempt 32 on 18_displacement -> reverted (0/47 moved)"
-  },
-  {
-   "at": "13:43",
    "text": "attempt 33 on 18_displacement -> lead (0/47 moved)"
   },
   {
@@ -623,6 +619,10 @@
   {
    "at": "16:38",
    "text": "agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti"
+  },
+  {
+   "at": "17:48",
+   "text": "attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)"
   }
  ],
  "plan": "",

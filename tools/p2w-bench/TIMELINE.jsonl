@@ -36846,3 +36846,7 @@
 {"t": 1797941874.8133323, "ist": "17:47:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797941879.229645, "ist": "17:47:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797941883.6628542, "ist": "17:48:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797941894.077284, "ist": "17:48:14", "ev": "attempt", "d": "open:balance-sheet-and-profit-loss -> reverted"}
+{"t": 1797941894.0964396, "ist": "17:48:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797941894.116503, "ist": "17:48:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797941898.5461533, "ist": "17:48:18", "ev": "beat", "d": "classrow.py: refreshing the class file"}

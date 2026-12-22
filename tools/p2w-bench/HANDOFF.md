@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:49` attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
 - `04:52` agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4
 - `04:52` agent deployed: regression:22_invoice_four_columns_txtpos / audit DEBT-JUSTIFIED.json for expired grounds, read-only - found 151 entries are free text with no ground field; 50 lean on a Google page-c
 - `04:53` attempt 3 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
 - `16:24` attempt 3 on open:form16-part-b -> reverted (0/47 moved)
 - `16:38` agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti
+- `17:48` attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)
 
 ## Where the rest of the state lives
 

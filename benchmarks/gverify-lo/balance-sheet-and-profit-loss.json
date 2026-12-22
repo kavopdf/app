@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-lui5zgkl/balance-sheet-and-profit-loss.pdf",
+  "render": "/scratch/tmp/lo-one-eagz1fsd/balance-sheet-and-profit-loss.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "e234e135e47aa493",
+  "engine": "bd92cc904b0c3beb",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,268 +52,104 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
+      "render": 2,
       "ok": false,
       "detail": {
-        "med_dy": -1.3,
-        "worst_dy": 69.7,
+        "med_dy": -0.6,
+        "worst_dy": 203.1,
         "med_dx": 0.6,
         "bad_pages": [
+          0,
           1
         ],
         "runs_matched": 173,
         "pages": [
           {
-            "page": 2,
-            "runs": 88,
-            "n_out": 49,
+            "page": 1,
+            "runs": 85,
+            "n_out": 3,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 69.67,
-            "worst_over_tolerance": 31.1
+            "worst_pt": 203.07,
+            "worst_over_tolerance": 90.66
+          },
+          {
+            "page": 2,
+            "runs": 88,
+            "n_out": 8,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 179.37,
+            "worst_over_tolerance": 80.08
           }
         ],
-        "n_out": 49,
+        "n_out": 11,
         "out_runs": [
           {
-            "abs_pt": 69.67,
-            "dy": -69.67,
+            "abs_pt": 203.07,
+            "dy": -203.07,
             "size": 6.4,
             "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
           },
           {
-            "abs_pt": 69.67,
-            "dy": -69.67,
+            "abs_pt": 203.07,
+            "dy": -203.07,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 179.37,
+            "dy": -179.37,
+            "size": 6.4,
+            "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+          },
+          {
+            "abs_pt": 179.37,
+            "dy": -179.37,
             "size": 6.4,
             "text": "Page 2 of 2"
           },
           {
-            "abs_pt": 7.31,
-            "dy": -7.31,
+            "abs_pt": 3.01,
+            "dy": -3.01,
             "size": 6.6,
             "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
           },
           {
-            "abs_pt": 7.31,
-            "dy": -7.31,
+            "abs_pt": 3.01,
+            "dy": -3.01,
             "size": 6.6,
             "text": "A. Kulkarni, Managing Director  \u00b7  S. De"
           },
           {
-            "abs_pt": 7.21,
-            "dy": -7.21,
+            "abs_pt": 2.91,
+            "dy": -2.91,
             "size": 7.0,
             "text": "For S. Krishnan & Associates"
           },
           {
-            "abs_pt": 7.21,
-            "dy": -7.21,
+            "abs_pt": 2.91,
+            "dy": -2.91,
             "size": 7.0,
             "text": "For and on behalf of the Board"
           },
           {
-            "abs_pt": 6.91,
-            "dy": -6.91,
+            "abs_pt": 2.81,
+            "dy": -2.81,
             "size": 6.8,
             "text": "As per our report of even date attached."
           },
           {
-            "abs_pt": 6.41,
-            "dy": -6.41,
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 6.6,
+            "text": "Significant accounting policies and note"
+          },
+          {
+            "abs_pt": 2.51,
+            "dy": -2.51,
             "size": 6.6,
             "text": "The accompanying notes are an integral p"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "X.  Earnings per equity share (Rs)"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "24"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "32.87"
-          },
-          {
-            "abs_pt": 4.91,
-            "dy": -4.91,
-            "size": 7.2,
-            "text": "18.41"
-          },
-          {
-            "abs_pt": 4.71,
-            "dy": -4.71,
-            "size": 7.2,
-            "text": "IX.  Total comprehensive income"
-          },
-          {
-            "abs_pt": 4.71,
-            "dy": -4.71,
-            "size": 7.2,
-            "text": "604.06"
-          },
-          {
-            "abs_pt": 4.71,
-            "dy": -4.71,
-            "size": 7.2,
-            "text": "323.22"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "VIII.  Other comprehensive income"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "12.44"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "(8.20)"
-          },
-          {
-            "abs_pt": 4.31,
-            "dy": -4.31,
-            "size": 7.2,
-            "text": "VII.  Profit for the year"
-          },
-          {
-            "abs_pt": 4.31,
-            "dy": -4.31,
-            "size": 7.2,
-            "text": "591.62"
-          },
-          {
-            "abs_pt": 4.31,
-            "dy": -4.31,
-            "size": 7.2,
-            "text": "331.42"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": -4.11,
-            "size": 7.2,
-            "text": "    Total tax expense"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": -4.11,
-            "size": 7.2,
-            "text": "211.78"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": -4.11,
-            "size": 7.2,
-            "text": "114.44"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": -3.91,
-            "size": 7.2,
-            "text": "    (b) Deferred tax"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": -3.91,
-            "size": 7.2,
-            "text": "24"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": -3.91,
-            "size": 7.2,
-            "text": "7.78"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": -3.91,
-            "size": 7.2,
-            "text": "2.44"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": -3.71,
-            "size": 7.2,
-            "text": "    (a) Current tax"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": -3.71,
-            "size": 7.2,
-            "text": "24"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": -3.71,
-            "size": 7.2,
-            "text": "204.00"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": -3.71,
-            "size": 7.2,
-            "text": "112.00"
-          },
-          {
-            "abs_pt": 3.51,
-            "dy": -3.51,
-            "size": 7.2,
-            "text": "VI.  Tax expense"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "Table 2. Statement of profit and loss"
-          },
-          {
-            "abs_pt": 3.31,
-            "dy": -3.31,
-            "size": 7.2,
-            "text": "V.  Profit before tax"
-          },
-          {
-            "abs_pt": 3.31,
-            "dy": -3.31,
-            "size": 7.2,
-            "text": "803.40"
-          },
-          {
-            "abs_pt": 3.31,
-            "dy": -3.31,
-            "size": 7.2,
-            "text": "445.86"
-          },
-          {
-            "abs_pt": 3.11,
-            "dy": -3.11,
-            "size": 7.2,
-            "text": "    Total expenses"
-          },
-          {
-            "abs_pt": 3.11,
-            "dy": -3.11,
-            "size": 7.2,
-            "text": "7,695.64"
-          },
-          {
-            "abs_pt": 3.11,
-            "dy": -3.11,
-            "size": 7.2,
-            "text": "7,316.66"
           }
         ]
       }
@@ -413,7 +249,7 @@
     },
     "44_header_footer": {
       "source": 8,
-      "render": 6,
+      "render": 4,
       "ok": false
     },
     "45_char_accuracy": {
@@ -536,5 +372,5 @@
   "document": "balance-sheet-and-profit-loss",
   "name": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-lui5zgkl/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-eagz1fsd/balance-sheet-and-profit-loss.pdf"
 }
