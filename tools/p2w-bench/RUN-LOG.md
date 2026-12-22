@@ -1,4 +1,3 @@
-| 19 Dec 11:12 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:13 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:32 | fixer | attempt 00_page_count -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 22 Dec 17:48 | fixer | attempt open:balance-sheet-and-profit-loss -> reverted (1/1 moved) |
 - 22 Dec 17:34 fixer released with 1 agent(s), fewer than the two the brief requires.
 | 22 Dec 17:36 | fixer | slot FORCED released - no reason given |
+| 22 Dec 18:54 | fixer | slot claimed - fixer running |
