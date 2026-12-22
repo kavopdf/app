@@ -6,28 +6,6 @@
 | 22 Dec 13:02 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 13:05 | fixer | build-engine | started |
 | 22 Dec 13:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:24 | fixer | build-engine | started |
-| 22 Dec 16:24 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:24 | fixer | attempt | open:form16-part-b -> reverted (0/47 moved) |
-| 22 Dec 16:24 | fixer | build-engine | started |
-| 22 Dec 16:24 | fixer | build-engine | engine built in 7s |
-| 22 Dec 16:24 | fixer | build-engine | started |
-| 22 Dec 16:24 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:28 | fixer | build-engine | started |
-| 22 Dec 16:28 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:29 | fixer | build-engine | started |
-| 22 Dec 16:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:29 | fixer | build-engine | started |
-| 22 Dec 16:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:29 | fixer | build-engine | started |
-| 22 Dec 16:29 | fixer | build-engine | engine built in 7s |
-| 22 Dec 16:34 | fixer | build-engine | started |
-| 22 Dec 16:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:35 | fixer | build-engine | started |
-| 22 Dec 16:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:35 | fixer | build-engine | started |
-| 22 Dec 16:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 16:35 | fixer | build-engine | started |
 | 22 Dec 16:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 16:35 | fixer | build-engine | started |
 | 22 Dec 16:35 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +384,25 @@
 | 22 Dec 22:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:36 | fixer | build-engine | started |
 | 22 Dec 22:36 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:40 | fixer | build-engine | started |
+| 22 Dec 22:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:40 | fixer | build-engine | started |
+| 22 Dec 22:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:40 | fixer | attempt | open:364_event_ticket -> reverted (0/42 moved) |
+| 22 Dec 22:40 | fixer | build-engine | started |
+| 22 Dec 22:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:40 | fixer | build-engine | started |
+| 22 Dec 22:40 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:40 | fixer | attempt | open:364_event_ticket -> reverted (0/42 moved) |
+| 22 Dec 22:41 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 22 Dec 22:42 | fixer | build-engine | started |
+| 22 Dec 22:42 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:42 | fixer | build-engine | started |
+| 22 Dec 22:42 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:42 | fixer | claim | fixer claimed the slot |
+| 22 Dec 22:43 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 22 Dec 22:44 | fixer | build-engine | started |
+| 22 Dec 22:44 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:44 | fixer | build-engine | started |
+| 22 Dec 22:44 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 22:44 | fixer | claim | fixer claimed the slot |

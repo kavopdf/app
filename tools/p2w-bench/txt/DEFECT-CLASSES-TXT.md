@@ -15,7 +15,6 @@ serves every document under it.
 | `t07_symbol_counts` | each symbol arrives as many times as the page drew it | 6 | OPEN | 2% |
 | `t12_word_invention` | the .txt carries no character the source never drew | 3 | OPEN | 1% |
 | `t06_encoding` | the bytes decode as the UTF-8 the writer declares | 2 | OPEN | 1% |
-| `t09_page_furniture` | one copy of each running head per page it belongs to | 2 | OPEN | 1% |
 | `t03_symbols` | every character the page DRAWS survives, read from the glyphs | 1 | OPEN | 0% |
 | `t08_line_order` | lines arrive in the order the page drew them | 1 | OPEN | 0% |
 
@@ -34,8 +33,8 @@ structure checks, and they hold the largest block of .txt failures.
 
 | document | class | failed | failing checks | vs baseline |
 |---|---|---:|---|---|
-| `041122-Account_Opening_Form` | `t06_encoding + t09_page_furniture` | 2/10 | `t06_encoding`, `t09_page_furniture` | was 2 |
-| `Account_Opening_Form_Fillable_filled` | `t06_encoding + t09_page_furniture` | 2/10 | `t06_encoding`, `t09_page_furniture` | was 2 |
+| `041122-Account_Opening_Form` | `t06_encoding` | 1/9 | `t06_encoding` | was 2 |
+| `Account_Opening_Form_Fillable_filled` | `t06_encoding` | 1/9 | `t06_encoding` | was 2 |
 | `Prakashan_Print_Fidelity_Handbook` | `4 checks` | 4/11 | `t01_word_accuracy`, `t03_symbols`, `t07_symbol_counts`, `t12_word_invention` | was 4 |
 | `eq-inline-01` | `t01_word_accuracy` | 1/9 | `t01_word_accuracy` | was 5 |
 | `eq-matrix-05` | `t07_symbol_counts + t12_word_invention` | 2/8 | `t07_symbol_counts`, `t12_word_invention` | was 3 |

@@ -877,3 +877,5 @@
 {"at": "2026-12-22 16:24", "attempt": 3, "class": "open:form16-part-b", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-22 17:06", "attempt": 3, "class": "open:table-across-page-break-repeated-header", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-22 17:48", "attempt": 1, "class": "open:balance-sheet-and-profit-loss", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-22 22:40", "attempt": 2, "class": "open:364_event_ticket", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-22 22:40", "attempt": 2, "class": "open:364_event_ticket", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

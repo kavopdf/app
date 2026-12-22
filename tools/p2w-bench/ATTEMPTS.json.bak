@@ -2428,9 +2428,34 @@
   "status": "LANDED"
  },
  "open:364_event_ticket": {
-  "attempts": 1,
-  "history": [],
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-22 22:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row.",
+    "total": 42
+   }
+  ],
+  "last": "22 Dec 22:40",
   "last_attempt": "2026-12-08T21:55Z",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 42,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row.",
+  "reasons": [
+   "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row."
+  ],
   "state": "open"
  },
  "open:374_org_chart": {
@@ -2514,6 +2539,84 @@
   "skipped_at": "22 Dec 15:08",
   "state": "skipped",
   "why": "reached 3 attempts without closing (skip.py limit)"
+ },
+ "open:balance-sheet-and-profit-loss": {
+  "attempts": 3,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 17:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap.",
+    "total": 1
+   },
+   {
+    "at": "2026-12-22 19:13",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-22 20:51",
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 pt) was shaved out of a footer gap the page could afford; emitted w:before 4668 -> 530. Built the one-token fix (autoTw > pageBudgetTw): footer w:before 530 -> 3128, footer position 604.5 -> 734.4 pt against the source's 811.4, page count 2 -> 2, page 2 unchanged (autoOver true there). regress.py --check refused on 26 documents with no Google verdict on the new bytes plus 325_demat_holdings_statement w:before-any 81 vs 80; gverify.py --lo-stale closed 40 of 234 and the slot had no time for the rest, so the tree was restored to HEAD. Finding: FINDINGS/22DEC-FOOTER-SHAVE-CHARGES-THE-GROWTH-TWICE-22DEC-fixer.md. Not re-trying attempt 1's pinned-growth discriminator: it bought 130 pt and cost 23_line_pitch.",
+    "total": 2
+   }
+  ],
+  "last": "22 Dec 17:48",
+  "last_attempt": "2026-12-22T15:21Z",
+  "last_engine": "ec8a8f768",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
+  "reason": "Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 pt) was shaved out of a footer gap the page could afford; emitted w:before 4668 -> 530. Built the one-token fix (autoTw > pageBudgetTw): footer w:before 530 -> 3128, footer position 604.5 -> 734.4 pt against the source's 811.4, page count 2 -> 2, page 2 unchanged (autoOver true there). regress.py --check refused on 26 documents with no Google verdict on the new bytes plus 325_demat_holdings_statement w:before-any 81 vs 80; gverify.py --lo-stale closed 40 of 234 and the slot had no time for the rest, so the tree was restored to HEAD. Finding: FINDINGS/22DEC-FOOTER-SHAVE-CHARGES-THE-GROWTH-TWICE-22DEC-fixer.md. Not re-trying attempt 1's pinned-growth discriminator: it bought 130 pt and cost 23_line_pitch.",
+  "reasons": [
+   "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap."
+  ],
+  "requeues": 0,
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing"
+ },
+ "open:bank-statement-5-pages": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 21:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+    "total": null
+   }
+  ],
+  "last": "22 Dec 21:54",
+  "last_engine": "ec8a8f768",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+  "reasons": [
+   "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "open:form16-part-b": {
   "attempts": 3,
@@ -6820,6 +6923,47 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "t09_page_furniture": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "22 Dec 22:15",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 2,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 2
+   },
+   {
+    "at": "2026-12-22 22:18",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged.",
+    "total": 2
+   }
+  ],
+  "last": "22 Dec 22:18",
+  "last_engine": "ec8a8f768",
+  "last_moved": 2,
+  "last_moved_from": "google",
+  "last_total": 2,
+  "outcomes": [
+   "kept"
+  ],
+  "pending_moved": 2,
+  "reason": "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged.",
+  "reasons": [
+   "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "t16_columns": {
   "attempts": 3,
   "history": [
@@ -6889,5 +7033,17 @@
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
+ },
+ "txt:041122-Account_Opening_Form": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-22 22:15",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-22T16:45Z",
+  "state": "open"
  }
 }

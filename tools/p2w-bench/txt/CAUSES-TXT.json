@@ -21,13 +21,12 @@
   "failed_ids": []
  },
  "041122-Account_Opening_Form": {
-  "applicable": 10,
+  "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t06_encoding + t09_page_furniture",
-  "failed": 2,
+  "cause": "t06_encoding",
+  "failed": 1,
   "failed_ids": [
-   "t06_encoding",
-   "t09_page_furniture"
+   "t06_encoding"
   ]
  },
  "04_stamp_180deg_upside_down": {
@@ -1116,13 +1115,12 @@
   "failed_ids": []
  },
  "Account_Opening_Form_Fillable_filled": {
-  "applicable": 10,
+  "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t06_encoding + t09_page_furniture",
-  "failed": 2,
+  "cause": "t06_encoding",
+  "failed": 1,
   "failed_ids": [
-   "t06_encoding",
-   "t09_page_furniture"
+   "t06_encoding"
   ]
  },
  "Prakashan_Print_Fidelity_Handbook": {
