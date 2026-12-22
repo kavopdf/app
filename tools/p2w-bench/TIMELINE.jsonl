@@ -2739,3 +2739,11 @@
 {"t": 1797964134.4348009, "ist": "23:58:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797964134.455856, "ist": "23:58:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797964143.5504336, "ist": "23:59:03", "ev": "beat", "d": "read OWNERSHIP, reading live numbers"}
+{"t": 1797964800.0051441, "ist": "00:10:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964810.8481438, "ist": "00:10:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964810.881364, "ist": "00:10:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964821.7831757, "ist": "00:10:21", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964896.0670426, "ist": "00:11:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964906.702902, "ist": "00:11:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964906.7354126, "ist": "00:11:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797964917.426382, "ist": "00:11:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
