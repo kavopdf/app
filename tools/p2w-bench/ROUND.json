@@ -1,32 +1,32 @@
 {
- "baseline_last_beat": 1797745501.4874191,
- "baseline_started": 0,
- "classifier_last_beat": 1797881153.8083186,
- "classifier_started": 0,
- "fixer": {
-  "agents": [],
-  "agents_for_claim": 1797968993.912426
- },
- "fixer_doing": "claimed, gathering work",
- "fixer_doing_since": 1797969104.6999319,
- "fixer_engine_at_claim": "d891234b6",
- "fixer_last_beat": 1797970021.642592,
- "fixer_started": 1797968993.912426,
- "history": [
-  {
-   "at": "2026-12-04 22:08",
-   "phase": "measure",
-   "round": 1
+  "baseline_last_beat": 1797745501.4874191,
+  "baseline_started": 0,
+  "classifier_last_beat": 1797881153.8083186,
+  "classifier_started": 0,
+  "fixer": {
+    "agents": [],
+    "agents_for_claim": 1797968993.912426
   },
-  {
-   "at": "2026-12-04 23:13",
-   "phase": "classify",
-   "round": 1
-  }
- ],
- "phase": "fix",
- "round": 1,
- "rounds_total": 3,
- "started": 1796395645.3263934,
- "fixer_engine_at_claim_note": "corrected 22 Dec 23:0x: the claim wrote 46f7d0a9b, which is the claim commit and does not touch app/src/main/java/com/kavopdf/app/engine/. The last engine-touching commit in the claimed tree is d891234b6, and `git diff 46f7d0a9b d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine content is identical to the claim. The release guard compared the two hashes and refused a run that changed no engine code."
+  "fixer_doing": "claimed, gathering work",
+  "fixer_doing_since": 1797969104.6999319,
+  "fixer_engine_at_claim": "d891234b6",
+  "fixer_last_beat": 1797970261.445569,
+  "fixer_started": 1797968993.912426,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-12-04 23:13",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934,
+  "fixer_engine_at_claim_note": "corrected 22 Dec 23:0x: the claim wrote 46f7d0a9b, which is the claim commit and does not touch app/src/main/java/com/kavopdf/app/engine/. The last engine-touching commit in the claimed tree is d891234b6, and `git diff 46f7d0a9b d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine content is identical to the claim. The release guard compared the two hashes and refused a run that changed no engine code."
 }

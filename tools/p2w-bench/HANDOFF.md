@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 ## What happened, most recent last
 
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
-- `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `15:08` attempt 3 on open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved)
 - `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
 - `16:24` attempt 3 on open:form16-part-b -> reverted (0/47 moved)
@@ -90,6 +89,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:34` agent deployed: duplicate-table-path / Explore - which builder emits table B from the right-hand column of the page-10 record blo
 - `01:34` agent deployed: table-split-root-cause / Explore - locate the PdfToWord code that turns one visual table into two
 - `01:37` attempt 2 on txt:Prakashan_Print_Fidelity_Handbook -> reverted
+- `01:41` attempt 1 on txt:eq-matrix-05 -> reverted
 
 ## Where the rest of the state lives
 

@@ -227,30 +227,61 @@ page 10), and it records that the removal arm exists, works, and died on four ha
 
 ---
 
-## 7. CORRECTED - `eq-matrix-05` IS *NOT* A THIRD INSTANCE. IT IS THE DETERMINANT BARS.
+## 7. CORRECTED TWICE - `eq-matrix-05` IS 44 FORM FEEDS IN THE SOURCE SIDE, NOT A DUPLICATE
 
-This section first claimed `eq-matrix-05` was a third instance of the extra-copy family because it
-gains 44 characters on page 1. **That claim is wrong and the same instrument refutes it.** The
-surplus is not spread over letters, it is one character:
+### 7a. The claim that it was a third instance of the page-10 family: WRONG
 
-    surplus 46 :  '\u2223' (DIVIDES, the vertical determinant bar) +44,  '[' +1,  ']' +1
+It gains 44 characters on page 1, which looked like page 10's signature. The surplus counter refutes
+it - the surplus is one character, not a spread over letters:
+
+    surplus 46 :  U+2223 (DIVIDES, the determinant bar) +44,  '[' +1,  ']' +1
     deficit  2 :  U+0015, U+0014  (control characters, which t01 already excludes by design)
 
-So `eq-matrix-05`'s t12 failure is 44 vertical bars written where the page drew fewer of them - a
-determinant's bars re-emitted, most likely one pair per row of the matrix rather than one pair for the
-matrix. That is a different and much narrower defect than page 10's, and a run that fixes one will not
-fix the other.
+### 7b. What it actually is, and it is exact
 
-    Prakashan_Print_Fidelity_Handbook  page 10  +96 chars, spread over letters -> a duplicated BLOCK
-    eq-matrix-05                       page  1  +44 chars, all U+2223          -> duplicated BARS
-    script-telugu-03                   page  1  -9 chars                        -> a DEFICIT, different again
+The page draws 44 vertical bars. The source side holds **none** of them and holds 44 FORM FEEDS
+instead:
 
-**Lesson, and it is the one this file exists for:** a per-page character delta tells you WHERE the
-surplus is and says nothing about WHAT it is. Two documents with the same delta can be two unrelated
-defects. Always print the surplus counter before naming the cause:
+    glyph_truth text  : chr(12) appears 44 times
+    non-ASCII in source: '·', '×', '−', U+F8EE, U+F8F0, U+F8F9, U+F8FB   <- no U+2223 at all
+    the .txt          : U+2223 appears 44 times
+    stats             : glyphs 464, declared 464, from_glyphs 0, from_names 8, unnameable 0
+
+The bars are drawn in `SNOMHW+CMEX10`, whose own encoding names code 12 `vextendsingle` (U+2223) and
+whose `/ToUnicode` omits the code, so pymupdf falls back to printing **the code as a character** - and
+code 12 is U+000C, a form feed. PDFBox names the same glyph correctly from the same glyph program,
+which is why both products carry the bars and the source side does not.
+
+**This is the most dangerous instance of the code-as-character fallback found so far, because the
+fallback character is the page separator.** `eq-matrix-05` is a single page, so t11 abstains
+(`src 0, app False`) and nothing breaks visibly - but a multi-page document drawing these bars would
+have form feeds injected into the middle of its text, which is exactly the character the .txt format
+uses to mark a page boundary.
+
+### 7c. The repair that was tried, and why it did not fire
+
+The `_named_spans` arm in `glyph_truth` already substitutes a code through the font's own encoding,
+but only when the extractor answered `0` or `U+FFFD`. The arm was widened to fire when the printed
+character is a code the face names. **Measured: the numbers did not move at all** - t07 14/58 and
+t12 629/46 before and after, byte for byte. So the widened condition never reached this span:
+`_apply_named_codes` returns `declared_page, 0` when its ordinal sum disagrees with the page
+(`if k != total`), and that is where it stops. **The next run should instrument `k != total` on this
+document first** - that is a one-line diagnostic, not a guess.
+
+**A correction to this run's own record:** `ATTEMPTS.json` -> `txt:eq-matrix-05` carries the reason
+"t07 source 419->14, t12 44->46, t02 abstains at 17.2 %" as if those were before/after numbers. They
+were not: 14/58 and 629/46 are the HEAD numbers and the patched run returned the same values. The
+419 was carried over from the Prakashan row by mistake. The true statement is the one above: the patch
+did not fire.
+
+### 7d. The lesson this file exists for
+
+A per-page character delta says WHERE the surplus is and nothing about WHAT it is. Print the surplus
+counter and the control characters before naming a cause:
 
     python3 -c "import sys; sys.path.insert(0,'tools/p2w-bench'); import verify_txt as V
     from collections import Counter
-    tt,_=V.glyph_truth('<pdf>'); tx=chr(10).join(V._txt_lines('<txt>'))
+    tt,st=V.glyph_truth('<pdf>'); tx=chr(10).join(V._txt_lines('<txt>'))
     sc=Counter(c for c in tt if not c.isspace()); tc=Counter(c for c in tx if not c.isspace())
-    print(sum((tc-sc).values()), (tc-sc).most_common(8))"
+    print('surplus', (tc-sc).most_common(6), 'deficit', (sc-tc).most_common(6))
+    print('form feeds in source:', tt.count(chr(12)))"

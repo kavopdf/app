@@ -885,3 +885,4 @@
 {"at": "2026-12-23 00:52", "attempt": 3, "class": "open:bank-statement-5-pages", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 01:08", "attempt": 1, "class": "txt:script-tamil-01", "outcome": "error", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 01:36", "attempt": 2, "class": "txt:Prakashan_Print_Fidelity_Handbook", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-23 01:40", "attempt": 1, "class": "txt:eq-matrix-05", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

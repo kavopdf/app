@@ -2128,3 +2128,7 @@
 {"t": 1797970249.8946626, "ist": "01:40:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797970254.6333838, "ist": "01:40:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797970254.664992, "ist": "01:40:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797970261.4454827, "ist": "01:41:01", "ev": "attempt", "d": "txt:eq-matrix-05 -> reverted"}
+{"t": 1797970261.4710658, "ist": "01:41:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797970261.4930956, "ist": "01:41:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797970266.1304903, "ist": "01:41:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
