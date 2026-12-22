@@ -1,11 +1,20 @@
 {
- "agents": [],
+ "agents": [
+  "openA-03",
+  "openB-01"
+ ],
  "attempts": 2,
- "class": "",
- "docs_improved": 0,
+ "class": "open:bank-statement-5-pages",
+ "counted": [
+  [
+   "open:bank-statement-5-pages",
+   1
+  ]
+ ],
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "23:58",

@@ -2428,7 +2428,7 @@
   "status": "LANDED"
  },
  "open:364_event_ticket": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-22 22:40",
@@ -2453,9 +2453,21 @@
     "outcome": "reverted",
     "reason": "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse.",
     "total": 42
+   },
+   {
+    "at": "2026-12-22 22:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is).",
+    "total": 42
    }
   ],
-  "last": "22 Dec 22:40",
+  "last": "22 Dec 22:48",
   "last_attempt": "2026-12-08T21:55Z",
   "last_engine": "ec8a8f768",
   "last_moved": 0,
@@ -2463,15 +2475,19 @@
   "last_total": 42,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse.",
+  "reason": "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is).",
   "reasons": [
    "anchorkeep=0 REFUTED before any Google call: converted document.xml is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes, 88 anchors). The engine census reports zeroGapAnchored=0 on this page, so no anchored box here is in the zero-gap class the property governs and p2w.anchorkeep has no reach. Distinct from the three line-box arms already spent on this row.",
-   "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse."
+   "lineRule=auto REFUTED on the LibreOffice leg, the secondary gate that must not get worse: soffice render compared block-by-block to the source PDF is within 1.6 pt at HEAD (exact hairlines) and moves to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.) under auto. The arm trades LO correctness for an unmeasured Google gain, so no Drive call was spent. Settles the class: exact is right for LO and wrong for Google, auto the reverse.",
+   "lineRule=auto with the em swept, 1.15/1.18/1.20: the LO residual is not an autoEm calibration error. soffice block deltas vs the source PDF are 1.15 -> -13.4, 1.18 -> -14.9, 1.20 -> -15.8 at ATTENDEE; all worse than HEAD's <=1.6 pt and monotone, so no em value rescues the construct for LibreOffice. auto is dead on this row at every em and the exact hairline is what keeps LO right; the only route left is to stop emitting 22 hairline flow paragraphs (anchor the text, as the frame already is)."
   ],
-  "state": "open",
-  "suspect": 1
+  "skipped_at": "22 Dec 22:48",
+  "state": "skipped",
+  "suspect": 1,
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:374_org_chart": {
   "attempts": 3,
@@ -2605,7 +2621,7 @@
   "why": "reached 3 attempts without closing"
  },
  "open:bank-statement-5-pages": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2619,9 +2635,15 @@
     "outcome": "reverted",
     "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
     "total": null
+   },
+   {
+    "at": "2026-12-23 00:52",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "22 Dec 21:54",
+  "last_attempt": "2026-12-22T19:22Z",
   "last_engine": "ec8a8f768",
   "outcomes": [
    "reverted"
@@ -2631,6 +2653,7 @@
    "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "open:form16-part-b": {
@@ -6889,6 +6912,38 @@
   "reasons": [
    "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
    "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "t06_encoding": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 23:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "ligature: a /ToUnicode FFFD on an f/i/l ligature is named from the glyph program"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals.",
+    "total": 2
+   }
+  ],
+  "last": "22 Dec 23:09",
+  "last_engine": "55341e022",
+  "last_moved": 2,
+  "last_moved_from": "google",
+  "last_total": 2,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals.",
+  "reasons": [
+   "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals."
   ],
   "requeues": 0,
   "status": "OPEN"

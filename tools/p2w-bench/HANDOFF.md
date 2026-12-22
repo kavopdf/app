@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 176 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 168 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| Accosliver-01 | Account_Opening_Form_Fillable_filled | sliver | why is the table heading emitted twice, one copy into a 456-twip colum | 16:53 | the code path that writes one page object's text into two cells | running |  |
-| Expl6W8WYNMFV09VFV8XHVVGVB6JK6-01 | Explore | 6W8WYNMFV09VFV8XHVVGVB6JK6 | the source row pitch for the 47 one-check documents, measured | 21:06 | 22:52 | landed | FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md |
 | Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01 | Explore | 5PG5FY0T7Y9BE8AFDQ08K21FD8 | every reader that takes a document name from a JSON field | 21:06 | 22:58 | landed | FINDINGS/21DEC-THE-LO-STORE-HAS-NO-NAME-FIELD-AND-ONE-READER-DIED-ON-IT-21DEC-explore.md |
 | pendExplore-01 | pending-list leverage analysis | Explore | ranked the 177 pending rows by failing check and named the rows that f | 23:02 | 22:30 | running |  |
 | 18_dA-01 | 18_displacement | A | root cause of 18_displacement: 217/244 fail, 47 fail only it; three ca | 01:22 | 01:09 | running |  |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | openA-01 | open:balance-sheet-and-profit-loss | A | which engine code places the header band, the body table start and the | 17:50 | 17:26 | landed | FINDINGS/22DEC-ROW1-THREE-NEGATIVE-ARMS-AND-SELFCHECK-EXIT3-22DEC-fixer.md |
 | openA-02 | open:balance-sheet-and-profit-loss | A | which XML construct makes Google lay a taller table row than the write | 19:39 | 14:20 | running |  |
 | txtB-01 | txt | B | inventory of the 11 failing .txt documents | 19:40 | 14:35 | landed | tools/p2w-bench/txt/RANKING-TXT.csv |
+| openA-03 | open:bank-statement-5-pages | A | is 18_displacement measuring displacement or matching | 01:05 | 00:55 | landed | FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md |
+| openB-01 | open:bank-statement-5-pages | B | what trHeight schedule tracks an arbitrary pitch in both renderers | 01:05 | 00:55 | landed | FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:14` attempt 40 on 18_displacement -> lead (1/244 moved)
-- `09:27` agent deployed: dead-ends / A - what has already been refuted on the top 25 pending rows
-- `09:27` agent deployed: regression-rows / A - are the top 8 [regression] rows real damage or instrument
-- `09:28` agent landed: dead-ends / A -> FINDINGS/22DEC-DEAD-ENDS-BRIEF-WHAT-IS-ALREADY-REFUTED-ON-THE-TOP-25-PENDING-ROWS-22DEC-agent.md
-- `09:28` agent landed: regression-rows / A -> FINDINGS/22DEC-PENDING-REGRESSION-FIRST8-VERDICT-22DEC-agent.md
 - `10:13` attempt 41 on 18_displacement -> kept
 - `10:31` attempt 42 on 18_displacement -> reverted
 - `12:00` attempt 5 on regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved)
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:40` agent landed: txt / B -> tools/p2w-bench/txt/RANKING-TXT.csv
 - `22:18` attempt 1 on t09_page_furniture -> kept (2/2 moved)
 - `23:09` attempt 1 on t06_encoding -> kept (2/2 moved)
+- `00:52` attempt 3 on open:bank-statement-5-pages -> kept (1/1 moved)
+- `01:05` agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching
+- `01:05` agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers
+- `01:05` agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md
+- `01:05` agent landed: open:bank-statement-5-pages / B -> FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md
 
 ## Where the rest of the state lives
 

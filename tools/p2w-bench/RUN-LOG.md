@@ -1,27 +1,3 @@
-| 22 Dec 03:37 | fixer | slot FORCED released - no reason given |
-| 22 Dec 01:59 | fixer | slot claimed - fixer running |
-| 22 Dec 02:44 | fixer | slot FORCED released - no reason given |
-| 22 Dec 02:46 | fixer | slot FORCED released - no reason given |
-| 22 Dec 03:05 | fixer | slot claimed - fixer running |
-| 22 Dec 03:59 | fixer | slot claimed - fixer running |
-| 22 Dec 04:10 | fixer | attempt 18_displacement -> reverted (0/243 moved) |
-| 22 Dec 04:26 | fixer | slot claimed - fixer running |
-| 22 Dec 04:47 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (0/1 moved) |
-| 22 Dec 04:49 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
-| 22 Dec 04:53 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
-| 22 Dec 04:55 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
-| 22 Dec 05:16 | fixer | slot claimed - fixer running |
-| 22 Dec 05:43 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
-| 22 Dec 06:12 | fixer | slot FORCED released - no reason given |
-| 22 Dec 07:05 | fixer | slot claimed - fixer running |
-| 22 Dec 07:54 | fixer | slot claimed - fixer running |
-| 22 Dec 08:14 | fixer | attempt 18_displacement -> lead (1/244 moved) |
-| 22 Dec 08:54 | fixer | slot claimed - fixer running |
-| 22 Dec 09:28 | fixer | slot FORCED released - no reason given |
-| 22 Dec 09:55 | fixer | slot claimed - fixer running |
-| 22 Dec 10:13 | fixer | attempt 18_displacement -> kept (7/? moved) |
-| 22 Dec 10:31 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 22 Dec 11:21 | fixer | slot claimed - fixer running |
 | 22 Dec 12:00 | fixer | attempt regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved) |
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
 | 22 Dec 12:04 | fixer | attempt 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved) |
@@ -198,3 +174,28 @@
 | 23 Dec 00:00 | fixer | slot claimed - fixer running |
 | 23 Dec 00:00 | fixer | slot claimed - fixer running |
 | 23 Dec 00:01 | fixer | slot claimed - fixer running |
+| 23 Dec 00:52 | fixer | attempt open:bank-statement-5-pages -> kept (1/1 moved) |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:58 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 00:59 | fixer | slot claimed - fixer running |
+| 23 Dec 01:00 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:01 | fixer | slot claimed - fixer running |
+| 23 Dec 01:02 | fixer | slot claimed - fixer running |
