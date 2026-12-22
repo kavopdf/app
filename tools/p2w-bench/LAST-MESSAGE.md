@@ -74,7 +74,7 @@ Evidence: `FINDINGS/22DEC-FOOTERGAP-PAYS-A-GROWTH-THAT-IS-NOT-THERE-AND-THE-FOOT
 | | |
 |---|---|
 | Stage | **B** — both refusal counts 0, `pending.py` is the work |
-| Rows taken | **1** (`open:balance-sheet-and-profit-loss`), attempt 1 of 3, row now at attempt 2 of 3 |
+| Rows taken | **1** (`open:balance-sheet-and-profit-loss`) — attempt 1 (the arm) and attempt 2 (the diagnosis) |
 | Rows closed | **0** |
 | Attempts | **1**, recorded `reverted`, moved 0 of 47, Google 0 |
 | Patches in hand / landed | 0 / 0 |
@@ -87,7 +87,7 @@ Evidence: `FINDINGS/22DEC-FOOTERGAP-PAYS-A-GROWTH-THAT-IS-NOT-THERE-AND-THE-FOOT
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 16:33** |
+| Measured | **2026-12-22 17:30** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -126,9 +126,28 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 - `open:form16-part-b -> reverted`
 - `heartbeat from a run that does not hold fixer: gverify: measuring the last 3 documents through Google`
 
+## Second step on the same row: the answer the last run asked for
+
+The 21 Dec handoff asked the next run to say whether this row's residual is **lines or pitch**. It cost
+one Drive round trip (`gcheck.py --tag fix22dec-bsp-diagnose --suffix bspdiag1 --keep`) and no engine
+change, and the answer is neither:
+
+| | source | Google |
+|---|---|---|
+| text lines, whole document | **173** | **173** |
+| page 1 dy, top line → last body line | — | **-1.0 → +27.9** |
+| page 2 dy, top line → last body line | — | **-39.9 → -11.5** |
+| page 1 / page 2 footer at y 811.4 | — | **-175.6 / -181.6** |
+
+The line count is identical and every body line is within 28 pt. **The whole catastrophic run is the
+footer**, and the row is three mechanisms, not one: the foot at -180 pt (the shave, refuted above), the
+continuation page's 40 pt dropped top gap, and 0.35 pt a line of loose pitch. That is why attempt 1
+cleared 120 of the 184 pt and still failed — a gap shave cannot fix a page whose pitch is loose, and
+paying the gap without the pitch makes the page overrun and engages the AUTO rewrite, which is where
+`23_line_pitch` came from.
+
 ## What remains
 
-184 pending rows in `pending.py`'s order. Row 1's next attempt is stated in the finding: compare the
-Google render's per-paragraph line count and pitch against the source's on this document and say
-whether the 64 pt residual is lines or pitch **before** touching another gap. Google 21 of 244 clean,
-LibreOffice 70 of 244; both need 243.
+184 pending rows in `pending.py`'s order; row 1 is at attempt 3 of 3 with all three of its mechanisms
+now separated and measured, and `HANDOFF.md` says to pay them in the order pitch → top gap → foot.
+Google 21 of 244 clean, LibreOffice 70 of 244; both need 243.
