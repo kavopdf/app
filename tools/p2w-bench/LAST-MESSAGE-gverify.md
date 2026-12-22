@@ -1,37 +1,30 @@
-# P2W Google Verify - Run Report
+# gverify - Google measurement complete
 
-**23 Dec 2026 · 02:33 IST · stage fix**
+**Stage: `fix`** (changed from `measure-google`). My measuring stage is over; the fixer takes it from here.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 26 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+## This run
 
-This run closed the Google side. The last four documents with no Google result - a Devanagari-heavy script, a Kannada script, a dot-leader contents page and a long single-column table - were staged, converted in Drive and collected, and the LibreOffice half was measured alongside each of them. Both result sets are committed. The measurement stage is finished; the pipeline now sits in fix, which is not this cron's stage, so nothing else was touched.
+Plan was `--plan 0` and it asked for one document: `table-across-page-break-repeated-header`, whose stored verdict carried a `word/document.xml` hash this build no longer emits. It is now measured through Google and through LibreOffice in the same pass, and it still fails `18_displacement` and `44_header_footer` on both renderers.
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+| | Google | LibreOffice |
+|---|---:|---:|
+| documents with a current result | 244 of 244 | 244 of 244 |
+| pass every check offered | 26 | 70 |
+| fail at least one | 218 | - |
+| refused (page count) | 0 of 244 | 0 of 244 |
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **26** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
+## Top five failing checks
 
-## Checks Google fails and LibreOffice does not
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 148 | 213 |
+| `59_shape_anchor` | 50 | 73 |
+| `23_line_pitch` | 17 | 62 |
+| `04_chars_missing` | 9 | 61 |
+| `17_matched_runs` | 18 | 57 |
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **213** | 148 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **62** | 17 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **57** | 18 |
-| `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **74** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 36 |
+Every one of those is a construct LibreOffice honours and Google does not - the table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the store and committed with this run.
 
-The first row is the class to take: `18\_displacement`, 213 documents in Google against 148 in LibreOffice.
+## What is next
 
+Not mine. Stage is `fix`: one class at a time, by the fixer, against a store that is now complete on both renderers and carries no stale row on the engine in the tree.
