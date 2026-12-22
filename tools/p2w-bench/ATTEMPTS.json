@@ -2515,6 +2515,38 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "open:balance-sheet-and-profit-loss": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 17:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap.",
+    "total": 1
+   }
+  ],
+  "last": "22 Dec 17:48",
+  "last_engine": "ec8a8f768",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap.",
+  "reasons": [
+   "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "open:form16-part-b": {
   "attempts": 3,
   "history": [
