@@ -8590,3 +8590,52 @@ recorded, turns this into the approach being wrong, and the next watchdog parks 
 that is not built here, not a stage that stopped; the live run is converting the corpus slice now. The
 Google column of today's row comes from the committed verdict store, not from a measurement taken on this
 pod. No verdict above changes.
+
+---
+
+## 22 Dec 21:0x IST, watchdog — nothing stopped, the row is flat again, and this watchdog still has no `cron` tool
+
+**STEP 1.** `health.py`: measure-google unreadable (31 of 244), matrix done (244 of 244), classify
+waiting, fix moving (2 attempt(s) in 3 h), txt moving (233 clean, 11 failing). `health.py --stalled`
+prints "nothing is stopped", and the documents table is up to date.
+
+**STEP 2.** `progress.py` appended nothing - 2026-12-22 already carried a row from an earlier pass.
+Today against 2026-12-21: docx open 161 to 161, txt failing 11 to 11, google 244 to 244, google clean
+21 to 21. docx open has read 161 on 2026-12-19, 20, 21 and 22. The fixer's attempt count beside that
+flat row: `health.py` reports 2 attempt(s) in the last 3 h, and `ATTEMPTS.json` carries 38 records dated
+today - 31 reverted, 5 lead, 1 kept, 1 refuted - the kept one at 10:13 on `18_displacement`, moving 7
+checks with 1 completed. So the column is flat while attempts are being made and one was kept; it is not
+a stopped fixer.
+
+**STEP 4 C did not apply.** `round.py --phase` says fix, not done; `round.py --reopen` refused with
+"the phase is fix, not done - there is nothing to reopen."
+
+**STEP 4 D did not apply.** `status.py` reads WORKING, beacon 2 min ago, claim 2 min old, the live run
+started 20:02 and doing "corpus-slice: 10 of 63 converted". A slot held by a live run is not a slot held
+by a dead one, so no `--release-fixer --force` was run.
+
+**NO `cron` TOOL.** This run's declared tool list carries no `cron` operation - it is `skill_view`,
+`tool_search`, `todo`, `translate_text`, `bash`, `run_program`, `read_file`, `write_file`, `patch`,
+`search_files`, `verify_requirements`, `view_image`, `web_search`, `web_get_contents`, `delegate_task`,
+`manage_subagents`, `describe_tools`, `tool_call`. So a paused cron or a zombie run cannot be moved by
+automation, and STEP 3 and STEP 4 A/B are not executable from here. The exact calls it would have made,
+had a stage read stopped and a run been confirmed wedged past an hour with `ended_at` null and the slot
+free: `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`, then
+`cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` and
+`cron(action="create", name="p2w fixer", schedule="50 * * * *", prompt=<the fixer prompt>)`, then the new
+id written into HEALTH-BRIEF's table and into the watchdog prompt. No stage read stopped this pass, so no
+such call was needed on the evidence; the gap is the missing tool, not a decision a person has to make.
+
+**STEP 5.** docx open has been 161 for four consecutive rows and .txt failing has stood at 11 since
+2026-12-06. The decision recorded on 2026-12-21 stands and today adds no reason to overturn it: the .txt
+column is 11 documents carrying 1 to 4 failed checks each, not one class to park, and the fixer produced
+a kept engine change today. Not parked, and no class was exhausted.
+
+**What would overturn it.** A day with no kept change at all, or two consecutive passes with no attempt
+recorded, turns this into the approach being wrong; the next watchdog then parks the owning class with
+`classpick.py --exhaust "<what the day's attempts proved>"` and names the replacement.
+
+**The instrument, checked rather than assumed.** measure-google reads unreadable, not stopped, because
+213 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not on this pod. That is a corpus
+that is not built here, not a stage that stopped. The Google column of today's row comes from the
+committed verdict store, not from a measurement taken on this pod.

@@ -1,21 +1,21 @@
 # P2W Watchdog - Run Report
 
-**22 Dec 2026 · 18:04 IST**
+**22 Dec 2026 · 21:03 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
-Nothing needed moving this pass. The fixer is live and producing attempts, the slot is held by a running pass rather than a dead one, and the phase is still fix, so there was nothing to reopen or force-release. Two things were not what they first looked: the documents ranking table was stale against the store and was rebuilt, and this watchdog has no cron tool, so a paused or wedged cron cannot be moved by automation here - the exact calls it would have made are written into BLOCKERS.md beside the flat row and the fixer's attempt count.
+What this pass did: read the stage table and the stall check, which name nothing stopped; found today's trend row already appended and unchanged against the previous day, and wrote that flatness with the fixer's attempt count into BLOCKERS.md; tried the reopen, which refused because the phase is fix; and found the fixer's slot held by a live, beating run, so no release was made. One thing is missing that no evidence can supply: this watchdog's tool list carries no cron operation, so a paused cron or a zombie run cannot be moved from here. Nothing was paused, resumed, deleted or created.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 31 of 244 | 0.3 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.3 h |
-| classify | waiting |  | 17.1 h |
-| fix | moving | 8 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 0.5 h |
+| measure-google | unreadable | 31 of 244 | 0.5 h |
+| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.5 h |
+| classify | waiting |  | 1.4 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.0 h |
+| txt | moving | 233 clean, 11 failing | 1.4 h |
 
 ## Trend
 
