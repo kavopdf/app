@@ -1,17 +1,22 @@
-# FIXER RUN — 22 Dec 2026, slot 20:02 -> running IST
+# FIXER RUN - 22 Dec 2026 · slot 21:17 → running IST
 
-## STAGE: B (pending zero). Both refusal counts are zero, so stage A is closed.
+## STAGE
 
-| | count |
-|---|---|
-| **Google refused (page count)** | **0 of 244** |
-| **LibreOffice refused (page count)** | **0 of 244** |
-| Google clean (pass every check offered) | **21 of 244** |
-| LibreOffice clean (pass every check offered) | **70 of 244** |
-| Pending rows at the start | **181** |
+**Stage B - the pending list.** Both refusal counts read 0 at the start and 0 at the end, so Stage A is
+closed and the queue is the work: Google refused **0 of 244**, LibreOffice refused **0 of 244**,
+pending **180**.
 
-Google is the number that matters and it is quoted first. Both refusal counts read 0, which is
-what put this run in stage B rather than stage A.
+Everything below the line is report.py's own output, unaltered.
+
+---
+
+# Fixer report - 2026-12-22 21:17
+
+```
+# P2W Fixer - Run Report
+
+**22 Dec 2026 · slot 21:17 → running IST · 46 min**
+
 
 ## Clean count
 
@@ -34,9 +39,9 @@ what put this run in stage B rather than stage A.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 44_hA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 153 restamped row(s): 153 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (103 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (104 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -52,11 +57,40 @@ what put this run in stage B rather than stage A.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:51 | **reverted** | 0/2 | Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 p |
+| 21:54 | **reverted** | 0/None | Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The row was worked and the change was falsified, not skipped.
+>
+> `open:bank-statement-5-pages` fails 4 Google checks and 2 LibreOffice checks. Measured in
+> LibreOffice, 115 of its 117 lines sit within 2.9 pt of the source. The whole of the row is one line:
+> the running foot lands 196.11 pt above where the page draws it (source 811.41, render 615.30).
+>
+> The gap the page draws to that foot is 219.69 pt = 4394 twips. The engine measures the pitch
+> correctly (`ROW2 pitch=219.69`), writes `beforeTw=4385`, and `fitPage()` hands it back unchanged at
+> 4385 tw - the page has 4645 tw of room. `spacing()` emits 4247 tw. Then the FOOTERGAP arm calls
+> `shaveLastGap(pg, 3775)` and the foot's gap becomes 472 tw.
+>
+> So the change tried was: the debt that arm pays is the growth the renderer actually applies
+> (`cellGrowPinnedTw`), not the charge the writer makes (`cellGrowTw`). On this page the engine prints
+> `pinned=0` against `grow=3775`, so the debt is zero and the shave should not fire.
+>
+> It worked exactly as designed on the secondary renderer: 44_header_footer cleared, 45/47 -> 46/47,
+> the foot moved from 196.11 pt out to 10.9 pt out, and two documents improved with three neutral and
+> none worse on the LibreOffice leg.
+>
+> Then Google answered. bank-statement-5-pages went from 5 pages to 6 - `page_count_refused` - and
+> table-across-page-break-repeated-header from 3 to 4. Restoring the gap puts the page over the sheet.
+>
+> That is the diagnosis, and it is the opposite of the one the row was carrying: **the FOOTERGAP arm is
+> right.** Giving up the foot's gap is what keeps the page at its source page count. The defect is that
+> `cellGrowPinnedTw` reads 0 on a page where Google demonstrably applies about 189 pt of table growth -
+> it is being measured as if the renderer were LibreOffice, which absorbs the `atLeast` slack into the
+> row while Google lays its own line box.
+>
+> Nothing landed because landing it would have traded a scored check on the secondary renderer for a
+> refusal on the primary one, and Google is primary.
 
 ### The run before this one said
 
@@ -65,12 +99,16 @@ what put this run in stage B rather than stage A.
 >
 >
 >
+>
+>
+
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 19:37** |
+| Measured | **2026-12-22 22:01** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -79,18 +117,21 @@ what put this run in stage B rather than stage A.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `44_hA-01` | is the check a true positive on bank-statement-5-pag | 22:03 | 22:03 | not recorded |
+| `18_dB-01` | which term inside fitPage turns a 4385-tw gap into 4 | 22:03 | 22:03 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:02 → running · 1h 08m |
+| Slot window | 21:17 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 170 |
-| Longest silence | **12.7 min** — from 20:36:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **36 min of 68 = 53%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **33.9 min** — from 21:20:00, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 45 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,10 +139,9 @@ what put this run in stage B rather than stage A.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **34 min** | `###########` |
-| build - compiling the engine | **10 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `######` |
-| record - attempt, handoff, class rows | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| fix - diagnose and change the engine | **33 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -129,101 +169,64 @@ Written by report.py from committed files only. Every number above is read from
 ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
 and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
-
 ---
 
-## WHAT LANDED
+## WHAT I WORKED
 
-**1. The pending row was worked and closed.** `open:balance-sheet-and-profit-loss` was pending
-row 1, attempt 3 of 3. It is now at 3 of 3 and skipped.
-
-**2. `tools/p2w-bench/selfcheck.py` — the stage D detector now finishes.** Serial, it was killed
-at 240 s and again at 300 s and printed no table at all, so the question "which of my own tools
-are broken?" returned silence, and silence reads as "none".
+Queue row 1, `open:bank-statement-5-pages`, attempt **1 of 3**, recorded `reverted`.
 
 | | before | after |
 |---|---|---|
-| wall clock | killed at 240 s, then at 300 s | **136–151 s** |
-| output | none | 215 tools, 185 start, 20 raise, 10 slow |
-| tools called broken | 25 | **20** |
-| newly broken | — | **none** |
+| LO, bank-statement-5-pages | 45/47, failing 18_displacement + 44_header_footer | **46/47**, failing 18 only |
+| LO, table-across-page-break-repeated-header | 45/47, failing 18 + 44 | **46/47**, failing 18 only |
+| LO, 3 other moved documents | 45 / 43 / 43 | 45 / 43 / 43 - neutral |
+| **Google, bank-statement-5-pages** | **ok, 5 pages** | **page_count_refused, 6 pages** |
+| **Google, table-across-page-break-repeated-header** | **ok, 3 pages** | **page_count_refused, 4 pages** |
 
-A timeout is now its own state, SLOW, and is not judged. At 25 s the old rule flagged
-`pending.py`, `classpick.py`, `report.py`, `txt_rank.py`, `unmeasured.py` and seven more — every
-one a live tool that does its work before it parses `--help`. `pending.py` is the list stage B
-works from; it answers in under a second when asked properly.
+**A patch in hand: one. It did not land, and that is a finding, not a success.**
 
-**3. The finding that the row's patch rests on.** `FINDINGS/22DEC-FOOTER-SHAVE-CHARGES-THE-GROWTH-TWICE-22DEC-fixer.md`.
+The change cleared the scored check on the secondary renderer and added a refusal on the primary one,
+so it was reverted in full. `regress.py --check` PASS after the revert; the engine in the tree is
+`bd92cc904b0c3beb`, unchanged, and the corpus was reconverted 244 of 244 on it.
 
-## THE ATTEMPT ON ROW 1 — measured, not landed
+What it proved, in numbers: 115 of that document's 117 lines are within 2.9 pt of the source. The
+running foot is **196.11 pt** high. The page draws a **219.69 pt** gap to it; the engine measures the
+pitch correctly, `fitPage()` returns the 4385-tw gap unchanged, `spacing()` emits 4247 tw, and the
+FOOTERGAP arm's `shaveLastGap(3775)` takes it to **472 tw**. Restoring the gap cleared
+44_header_footer in LibreOffice and put the page over the sheet in Google.
 
-`18_displacement` and `44_header_footer` fail on 45 of 47 checks. The two worst runs in the whole
-document are its two footer lines, at **-178.36 pt** in Google.
+**So the arm is right and the instrument is wrong:** `cellGrowPinnedTw` reads **0** on a page where
+Google demonstrably applies about **189 pt** of table growth. It is computed as if the renderer were
+LibreOffice, which absorbs the `atLeast` slack into the row. That is the row, named for the next run.
 
-Cause, measured with `-Dp2w.traceLines` and `-Dp2w.debugFlow=1`:
+## SUB-AGENTS: 2, AND WHAT EACH FOUND
 
-```
-page 1  auto=16707  grow=4000  budget=16836  autoOver=false  sumOver=true
-page 2  auto=16963  grow=3520  budget=16836  autoOver=true   sumOver=true
-```
+1. `44_hA-01` - is 44_header_footer a true positive on this document? **Yes.** It read the check's
+   deciding lines and the source PDF's margin bands itself: the source really carries 9 header lines
+   (y 45.60-81.57) and 2 footer lines (y 811.41) repeated on all 5 pages, and the check's rule picks
+   up exactly that. It also reproduced the miss independently - 10 of 55 band lines, the two foot
+   lines on each page, 196.1 pt high.
+2. `18_dB-01` - which term inside `fitPage()` turns a 4385-tw gap into 472? **None of them.** It
+   instrumented `fitPage()` and printed every input: 4385 in, 4385 out, room 4645. The reduction is
+   `spacing()`'s box term plus the FOOTERGAP arm's `shaveLastGap(3775)`. It also found that
+   `-Dp2w.noshave=1` does not gate that arm. This corrected my own reading and is why the finding
+   names the right function.
 
-`autoTw` is `spacingTw()` of the page **as rewritten**, and the rewrite is the pass that charges
-the table's growth into the flow — so the growth is already in the sum. The guard
-`autoTw + cellGrowTw > pageBudgetTw` adds it a second time and fires on page 1, which fits its
-paper by 129 twips. It shaves 4000 twips (200 pt) out of a footer gap the page could afford:
-emitted `w:before` falls 4668 → 530.
+## MEASUREMENT HEALTH
 
-The one-token fix (`autoTw > pageBudgetTw`) was built and measured on this document:
-
-| | HEAD | patch |
-|---|---|---|
-| footer `w:before`, page 1 | 530 | **3128** |
-| footer position, page 1 | 604.5 pt | **734.4 pt** (source draws 811.4) |
-| page count | 2 | **2** |
-
-**It was not committed.** `regress.py --check` refused: 26 documents carry no Google verdict on
-the new bytes, and `325_demat_holdings_statement` reads `w:before-any` 81 against the mark's 80.
-`gverify.py --lo-stale 40` re-measured forty of the stale LibreOffice rows and the slot had no time for the rest. The tree
-was restored to HEAD. A patch that cannot be committed this run is a finding, not a claim.
-
-The previous attempt on this row (22 Dec 17:48, the pinned-growth discriminator) is **not** worth
-re-trying: it bought 130 pt of footer geometry and lost `23_line_pitch`.
-
-## SUB-AGENTS: 2
-
-1. **Footer-shave audit** — independently confirmed the double count from the same numbers and
-   found the second half this run had not: page 2 overruns by only **127 twips** and the shave
-   gives up **3520**, so the same arm is over-shaving a page that genuinely overruns. That is the
-   next change, on its own.
-2. **Probe false-positive audit** — of 21 tracebacks from `selfcheck.py`, 12 are the flag taken
-   as a positional argument, 3 are genuine defects, 6 cannot be decided from the exception alone.
-   That is why the 20-tool list still needs a probe rule, not a bigger list.
+| | |
+|---|---|
+| Engine in the tree | `bd92cc904b0c3beb` - the same engine the run started on |
+| Google leg measured this run | 5 documents through Drive, release `fixer-22dec-pinned-debt`, suffix `pd1` |
+| LibreOffice leg measured this run | 5 documents |
+| Self-check | 20 tools BROKEN, **0 newly broken**; no `tools/**.py` was modified, so the revert leg has nothing to undo |
+| `regress.py --check` | **PASS** |
 
 ## WHAT REMAINS
 
-- Stage B: the pending list is the work, and this run closed one row of it - `open:balance-sheet-and-profit-loss`. `pending.py` prints the live count; do not carry it forward from this report.
-- Stage C: not started, and it cannot start until stage B prints zero.
-- Google 21 of 244, LibreOffice 70 of 244. The target is 243 on each, plus 243 on `.txt`.
-- The footer-shave patch needs a Google measurement on the 26 documents it moves before it can
-  land. That is the first thing the next run should do.
+180 pending rows. Row 1 is still row 1, with two attempts left and a named next step: measure
+`cellGrowPinnedTw` against Google's own render of the table instead of against the `atLeast` slack.
+Do not spend an attempt on the shave dose, on `fitPage` or on `GAP_CAP_TW` - all three were measured
+this run and none of them moves this line.
 
-## A TRAP THIS RUN FELL INTO, AND WHAT IT TEACHES
-
-Part-way through, this clone became **shallow** and `pending.py` printed **227** instead of the true count: the regression-proxy needs history and `git log` could only see the tip. It said so -
-"git history is not readable in this clone, so the proxy split did not run" - and its own
-`git fetch --unshallow` guard had failed because a stale `.git/index.lock` was in the way.
-`git fetch --unshallow` by hand restored it and the list went back to its true count. Any run that sees a
-pending count jump by ~47 rows should read that note before believing the number.
-
-## SECOND DEFECT FOUND
-
-The corpus conversion writes its 244 converted documents into `tools/engine-verify/--help/` — a
-directory literally named `--help`. Verified: `corpus-convert.py --force -j 6` marked all 488
-files in it modified. It is tracked in git because `round.py --claim-fixer` commits with
-`git add -A` and swept it in. That is also why `checkbody.py`, `gpage-ink.py`, `pgcensus.py` and
-`pgfloor.py` answer `IsADirectoryError: Is a directory: '--help'` — the flag is being taken as an
-output path. Running `selfcheck.py` therefore rewrites those 488 files as a side effect.
-
-## RUN LENGTH
-
-Claimed 20:02, released 21:40 IST. **98 minutes**, 3 commits, 1 pushed finding, 1 pushed tool fix.
+Full evidence: `FINDINGS/22DEC-THE-FOOTERGAP-ARM-IS-RIGHT-AND-THE-PINNED-GROWTH-IS-THE-BROKEN-INSTRUMENT-22DEC-fixer.md`.

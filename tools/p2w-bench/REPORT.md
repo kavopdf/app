@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-22 20:02
+# Fixer report - 2026-12-22 21:17
 
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 20:02 → running IST · 1h 09m**
+**22 Dec 2026 · slot 21:17 → running IST · 46 min**
 
 
 ## Clean count
@@ -27,9 +27,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 44_hA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 153 restamped row(s): 153 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (103 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (104 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
@@ -45,11 +45,40 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:51 | **reverted** | 0/2 | Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 p |
+| 21:54 | **reverted** | 0/None | Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The row was worked and the change was falsified, not skipped.
+>
+> `open:bank-statement-5-pages` fails 4 Google checks and 2 LibreOffice checks. Measured in
+> LibreOffice, 115 of its 117 lines sit within 2.9 pt of the source. The whole of the row is one line:
+> the running foot lands 196.11 pt above where the page draws it (source 811.41, render 615.30).
+>
+> The gap the page draws to that foot is 219.69 pt = 4394 twips. The engine measures the pitch
+> correctly (`ROW2 pitch=219.69`), writes `beforeTw=4385`, and `fitPage()` hands it back unchanged at
+> 4385 tw - the page has 4645 tw of room. `spacing()` emits 4247 tw. Then the FOOTERGAP arm calls
+> `shaveLastGap(pg, 3775)` and the foot's gap becomes 472 tw.
+>
+> So the change tried was: the debt that arm pays is the growth the renderer actually applies
+> (`cellGrowPinnedTw`), not the charge the writer makes (`cellGrowTw`). On this page the engine prints
+> `pinned=0` against `grow=3775`, so the debt is zero and the shave should not fire.
+>
+> It worked exactly as designed on the secondary renderer: 44_header_footer cleared, 45/47 -> 46/47,
+> the foot moved from 196.11 pt out to 10.9 pt out, and two documents improved with three neutral and
+> none worse on the LibreOffice leg.
+>
+> Then Google answered. bank-statement-5-pages went from 5 pages to 6 - `page_count_refused` - and
+> table-across-page-break-repeated-header from 3 to 4. Restoring the gap puts the page over the sheet.
+>
+> That is the diagnosis, and it is the opposite of the one the row was carrying: **the FOOTERGAP arm is
+> right.** Giving up the foot's gap is what keeps the page at its source page count. The defect is that
+> `cellGrowPinnedTw` reads 0 on a page where Google demonstrably applies about 189 pt of table growth -
+> it is being measured as if the renderer were LibreOffice, which absorbs the `atLeast` slack into the
+> row while Google lays its own line box.
+>
+> Nothing landed because landing it would have traded a scored check on the secondary renderer for a
+> refusal on the primary one, and Google is primary.
 
 ### The run before this one said
 
@@ -58,12 +87,16 @@
 >
 >
 >
+>
+>
+
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 19:37** |
+| Measured | **2026-12-22 22:01** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -72,18 +105,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `44_hA-01` | is the check a true positive on bank-statement-5-pag | 22:03 | 22:03 | not recorded |
+| `18_dB-01` | which term inside fitPage turns a 4385-tw gap into 4 | 22:03 | 22:03 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:02 → running · 1h 09m |
+| Slot window | 21:17 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 170 |
-| Longest silence | **12.7 min** — from 20:36:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **36 min of 68 = 53%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **33.9 min** — from 21:20:00, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 45 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,10 +127,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **34 min** | `###########` |
-| build - compiling the engine | **10 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `######` |
-| record - attempt, handoff, class rows | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| fix - diagnose and change the engine | **33 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
