@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 22:21 → running IST · 28 min**
+**22 Dec 2026 · slot 22:21 → 22:50 IST · 29 min**
 
 
 ## Clean count
@@ -82,75 +82,6 @@
 > Rushing it inside the remaining minutes of this slot would risk a regression across the corpus, which
 > the non-negotiables forbid, so it is written up in BLOCKERS.md and the finding instead.
 
-### The run before this one said
-
-> Row 1 `364_event_ticket` (Google 37/42, LO 41/42) was worked and both arms were falsified by
-> measurement, not skipped.
->
-> The document is one A4 page, `w:pgMar w:top="1550"`, 22 top-level flow paragraphs and 88 anchored
-> drawings. Every flow paragraph is `w:lineRule="exact"` with a hairline `w:line` (1-13 twips) and the
-> pitch carried in `w:before`.
->
-> The measurement that decides the row: render the HEAD docx with `soffice` and compare text blocks to
-> the source PDF, and LibreOffice is correct to within 1.6 pt on every block. Google displaces the same
-> document 85.9 pt median, 245.3 pt worst, and the error GROWS DOWN THE PAGE (+95 near the top, +245 at
-> the ticket number). That is cumulative, not a fixed offset: Google does not implement
-> `lineRule="exact"`, so each of the 22 hairline paragraphs advances by more than the pitch the PDF
-> drew and the error sums.
->
-> Arm 1, `-Dp2w.anchorkeep=0`: the 88 anchors made it look live, but the converted `word/document.xml`
-> is byte-identical to HEAD (sha256 3c32945383192769, 67135 bytes) because the engine's census reports
-> `zeroGapAnchored=0` on this page - no anchored box is in the class the property governs. A property
-> that leaves the document byte-identical cannot move a check.
->
-> Arm 2, `-Dp2w.lineRule=auto`: the transform does change the document (67121 bytes), but rendered in
-> LibreOffice the same blocks move from within 1.6 pt to -13.4 pt (ATTENDEE) and -13.3 pt (TICKET NO.).
-> LibreOffice is the secondary gate and a document that gets worse there is not landable, so no Google
-> call was spent on it.
->
-> So the row is a complement: `exact` is right for LibreOffice and wrong for Google, `auto` the
-> reverse. No `w:line`/`w:lineRule` pair serves both, which is why three line-box arms before this run
-> and these two all failed on the same row. The remaining route is not a line construct at all: the flow
-> must stop being 22 hairline paragraphs - either the text is anchored the way the frame already is, or
-> the pitch is paid in `w:before` alone with `w:line` inside Google's 0.069 em floor at every size on
-> the page. Neither was attempted here; this run spent its attempts proving the two cheap arms dead.
->
->
-> The row was worked and the change was falsified, not skipped.
->
-> `open:bank-statement-5-pages` fails 4 Google checks and 2 LibreOffice checks. Measured in
-> LibreOffice, 115 of its 117 lines sit within 2.9 pt of the source. The whole of the row is one line:
-> the running foot lands 196.11 pt above where the page draws it (source 811.41, render 615.30).
->
-> The gap the page draws to that foot is 219.69 pt = 4394 twips. The engine measures the pitch
-> correctly (`ROW2 pitch=219.69`), writes `beforeTw=4385`, and `fitPage()` hands it back unchanged at
-> 4385 tw - the page has 4645 tw of room. `spacing()` emits 4247 tw. Then the FOOTERGAP arm calls
-> `shaveLastGap(pg, 3775)` and the foot's gap becomes 472 tw.
->
-> So the change tried was: the debt that arm pays is the growth the renderer actually applies
-> (`cellGrowPinnedTw`), not the charge the writer makes (`cellGrowTw`). On this page the engine prints
-> `pinned=0` against `grow=3775`, so the debt is zero and the shave should not fire.
->
-> It worked exactly as designed on the secondary renderer: 44_header_footer cleared, 45/47 -> 46/47,
-> the foot moved from 196.11 pt out to 10.9 pt out, and two documents improved with three neutral and
-> none worse on the LibreOffice leg.
->
-> Then Google answered. bank-statement-5-pages went from 5 pages to 6 - `page_count_refused` - and
-> table-across-page-break-repeated-header from 3 to 4. Restoring the gap puts the page over the sheet.
->
-> That is the diagnosis, and it is the opposite of the one the row was carrying: **the FOOTERGAP arm is
-> right.** Giving up the foot's gap is what keeps the page at its source page count. The defect is that
-> `cellGrowPinnedTw` reads 0 on a page where Google demonstrably applies about 189 pt of table growth -
-> it is being measured as if the renderer were LibreOffice, which absorbs the `atLeast` slack into the
-> row while Google lays its own line box.
->
-> Nothing landed because landing it would have traded a scored check on the secondary renderer for a
-> refusal on the primary one, and Google is primary.
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
-
-Accounts share 27% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -170,12 +101,12 @@ Accounts share 27% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 22:21 → running · 28 min |
+| Slot window | 22:21 → 22:50 · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
+| Tool beats | 76 |
 | Longest silence | **9.9 min** — from 22:30:04, after `corpus-slice: 42 of 42 converted` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **16 min of 27 = 58%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 29 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
