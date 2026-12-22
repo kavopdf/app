@@ -1,4 +1,3 @@
-| 21 Dec 07:03 | fixer | slot claimed - fixer running |
 | 21 Dec 07:32 | fixer | attempt regression:14_stamp_chars_positioned_td -> reverted (13/21 moved) |
 | 21 Dec 07:39 | fixer | attempt 18_displacement -> lead (0/47 moved) |
 | 21 Dec 07:40 | fixer | slot FORCED released - two genuine attempts recorded (row 1 reverted with 67 documents measured on two full-corpus passes; the 18_displacement class split as a lead, 0 of 47 moved); the third would be a double-count or a ru |
@@ -198,3 +197,5 @@
 | 22 Dec 20:36 | fixer | slot claimed - fixer running |
 | 22 Dec 20:36 | fixer | slot claimed - fixer running |
 | 22 Dec 21:04 | fixer | slot claimed - fixer running |
+- 22 Dec 21:12 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 22 Dec 21:13 | fixer | slot FORCED released - no reason given |
