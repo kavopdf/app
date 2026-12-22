@@ -198,3 +198,4 @@
 - 22 Dec 22:47 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 22 Dec 22:48 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
 | 22 Dec 22:50 | fixer | slot FORCED released - no reason given |
+| 22 Dec 23:58 | fixer | slot claimed - fixer running |
