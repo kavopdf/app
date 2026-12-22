@@ -1,11 +1,3 @@
-| 19 Dec 14:18 | fixer | slot claimed - fixer running |
-| 19 Dec 14:18 | fixer | slot claimed - fixer running |
-| 19 Dec 14:29 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
-| 19 Dec 14:33 | fixer | attempt regression:350_question_paper -> reverted (0/42 moved) |
-| 19 Dec 14:38 | fixer | slot claimed - fixer running |
-| 19 Dec 14:47 | fixer | attempt regression:350_question_paper -> reverted (0/? moved) |
-| 19 Dec 14:50 | fixer | attempt regression:33_sans_nondefault_body -> lead (0/42 moved) |
-| 19 Dec 15:01 | fixer | slot claimed - fixer running |
 | 19 Dec 16:20 | fixer | slot claimed - fixer running |
 | 19 Dec 17:24 | fixer | attempt regression:eq-fraction-03 -> reverted (0/4 moved) |
 | 19 Dec 18:00 | fixer | slot claimed - fixer running |
@@ -199,3 +191,11 @@
 | 22 Dec 19:07 | fixer | slot claimed - fixer running |
 | 22 Dec 19:07 | fixer | slot claimed - fixer running |
 | 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:24 | fixer | slot claimed - fixer running |
+| 22 Dec 19:27 | fixer | slot claimed - fixer running |
