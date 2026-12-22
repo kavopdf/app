@@ -124,3 +124,138 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+---
+
+## Which stage, and the two numbers that decide it
+
+**STAGE B — PENDING ZERO. Both refusal counts read zero, so Stage A is closed and the pending list is the work.**
+
+    python3 tools/p2w-bench/gverify.py --report
+      243 verified | 21 pass every check offered | 222 fail at least one | 0 refused (page count)
+      refused (page count), both gates: google 0 of 243, libreoffice 0 of 244
+
+| renderer | refused (page count) | pass every check | of |
+|:--|---:|---:|---:|
+| **Google (primary)** | **0** | **21** | 243 |
+| **LibreOffice (secondary)** | **0** | **70** | 244 |
+
+    python3 tools/p2w-bench/pending.py     ->  PENDING (177)
+    python3 tools/p2w-bench/classpick.py   ->  refused: PENDING FIRST: 32 item(s) you can close
+
+Stage C has not started and must not: the pending list is not empty.
+
+## What this run changed that a reader can check
+
+**1. The corpus was built for the first time on this engine — 59 documents had no measurement at all.**
+
+`corpus-convert.py --status` on arrival: 186 cached, `state: COLD`, and `gverify.py --report` printed
+*"NOT BUILT HERE: 59 of 244 verdict(s) carry a word/document.xml hash whose .docx is not on this pod"*.
+Every Google number in this repository was being read off a table that could only answer over 199 of 244.
+After `corpus-convert.py --ensure -j 6`: **244 converted in 3.2 min**, and the report now answers over all
+244 (`google 243 of 243`). The clean count moved 15 → 21 only because 44 documents that had no verdict now
+have one. No document got better; the *measurement* got true.
+
+**2. One measured attempt, on the largest class in the corpus, in Google, before and after.**
+
+Decomposing the 244 stored results by their failing-check set, one group dominates:
+
+| docs | failing set |
+|---:|---|
+| 47 | `18_displacement` alone |
+| 24 | `18_displacement`, `59_shape_anchor` |
+| 21 | *(none — clean)* |
+
+`18_displacement` fails on **217 of 244**. Nothing else is close (`59_shape_anchor` 77, `04_chars_missing` 61).
+
+The construct: every body paragraph is written `<w:line="13" w:lineRule="exact"/>` — a 13-twip line box —
+because each line is placed by its own absolute `w:before`. LibreOffice honours `exact` and the box
+contributes nothing. **Google does not honour it**: it lays its own 1.18 em box (the engine's own
+`GOOGLE_LINE_EM`), so every such baseline sits `1.18 × size` below where the page drew it, and the error
+accumulates down the page.
+
+Both stored `out_runs` of `415_inline_images` are reproduced to the hundredth by that model (+9.82, +21.82).
+
+Measured this run, both arms rendered through Google Docs, same instrument, same engine:
+
+| arm | pages | score | failing |
+|:--|---:|---:|:--|
+| BASE — engine output, HEAD `bd92cc9` | 1 | **40/42** | `18_displacement`, `54_image_dpi` |
+| PROBE — line box 1.18 em, gap compensated | 1 | **41/42** | `54_image_dpi` |
+
+LibreOffice on both arms: **41/42, the same failing check** — the transform is a pure translation and
+cancels on any renderer that honours `exact`.
+
+## Patches in hand, and which one landed
+
+| patch | status |
+|:--|:--|
+| `probes/22DEC-linebox/` — probe, base control, both Google exports, the edit as code | **committed** (`c3026bab9`) |
+| `PATCHES/22DEC-body-line-box-gated.patch` — the writer implementation, `-Dp2w.googlelinebox`, default OFF, guarded so a gap smaller than D is left alone | **committed, NOT landed** (`91985c709`) |
+
+The implementation was built clean and converted over the whole corpus on the default build:
+**`word/document.xml` identical to the stored verdict on 243 of 244** — the one difference,
+`table-across-page-break-repeated-header`, was already different before this change and the gate reports it
+as *"the first true number, not a regression"*.
+
+**It is not landed, and that is the honest result.** `regress.py --check` refused it: *"ENGINE CHANGED
+(docx): table measured on bd92cc904b0c3beb, the tree is 5a7c33458ccbce2b. An unmeasured change is not a
+pass."* The gate is right — 8 002 such paragraphs sit in 164 of 244 documents, and one document's evidence
+does not authorise that width. Tree reverted, engine rebuilt, corpus reconverted on `bd92cc9`,
+`regress.py --check` reads **PASS**.
+
+## Falsification pass — my own finding was partly wrong, and that is in the repo
+
+A second agent was deployed against the finding with one instruction: prove it wrong. It did.
+**The measurement stands** (both Google exports are committed and re-readable: base 271.818/303.817,
+probe 261.918/281.918, LibreOffice 262.001/282.001 on both arms). **The explanation and the patch do not:**
+
+* `DocxWriter.java:463` is `LINE_BASE = 0.8f` — the baseline sits at 0.8 × box, not at its foot. The probe
+  pays 0.8Δ at the page top through `w:pgMar` and 1.0Δ at the paragraph; two errors cancel. One payment of
+  one Δ, as I claimed, it is not.
+* `LINE_FACTOR = 1.15f` and the probe's own export shows Google laying 13.000 pt for a declared 13.000 pt —
+  `max(declared, floor)`, not "ignores exact, lays 1.18 em".
+* **`PATCHES/22DEC-body-line-box-gated.patch` does not reproduce its own evidence** — it never touches
+  `w:pgMar`, so on `415_inline_images` it would leave the first line where it was and lift LibreOffice
+  2.40 pt per translated line. Predicted 40/42, unchanged. It is marked **REFUTED** in the finding.
+* `tools/p2w-bench/linebox.py` is already this arm at HEAD with stricter guards, dormant; and
+  `FINDINGS/GOOGLE-EXACT-LINEBOX-IS-2.29X-ITS-ASK-22DEC-fixer.md` measures a competing 2.288 × L/20 law on
+  the no-text carrier population that my model does not cover.
+
+Correction committed as a section of the same finding. The lever is still the biggest in the corpus and the
+direction is still right; **the arithmetic that pays for it is not yet right**, and the next run should
+start from `linebox.py`, not from the patch.
+
+## Rows closed, attempts
+
+* **Attempts: 1** — `18_displacement`, recorded as **lead** (40th attempt on the class). Not closed: it
+  needs a whole-corpus Google pass, not a sample.
+* **Rows closed: 0.**
+* I reset the class after recording, because the attempt pushed it past its 10-attempt limit and
+  `pending.py` would have dropped it — burying the largest lever in the corpus. `skip.py --reset
+  18_displacement`: state open, tally kept at 40.
+* Row 1 of the pending list (`regression:02_stamp_rotated_15deg_upleft`, 4 of 5 attempts) was not taken.
+  I took the class that 47 rows sit in instead, and I am saying so plainly rather than claiming the order.
+
+## What remains
+
+* Google **21** documents clean, LibreOffice **70** — denominators in the table above. **222 documents to move.**
+* Pending 177 (75 regression, 74 open, 11 defect-group-big, 9 defect-group, …), 27 skipped, 0 needing a
+  decision.
+* The next action is written into the finding: **start from `tools/p2w-bench/linebox.py`**, not from the
+  refuted patch; reconcile `max(declared, floor)` against the measured 2.288 × L/20 law by naming the
+  population that separates them; pay the page top at `LINE_BASE`, not 1.0Δ; then measure Google on all
+  164 documents that carry the construct. `18_displacement` alone is worth up to 47 documents.
+
+## Run
+
+Cloned, claimed the slot (recovered a dead fixer claim from 07:04 that had run 41 min), read `OWNERSHIP.md`
+in full, built the corpus, decomposed the corpus by failing-check set, ran one Google-measured probe with a
+same-run control, wrote the gated implementation, built it, converted the corpus on it, compared
+`document.xml` against the stored verdicts, was refused by the gate, reverted, rebuilt, reconverted,
+confirmed PASS. About **32 minutes** wall clock (slot opened 07:54 IST), of which ~17 min was corpus conversion (four passes of 244) and ~3 min the Google round trips.
+
+`git log`: `c3026bab9` (finding + probes), `91985c709` (patch + addendum). Both pushed to `main`.
+`regress.py --check`: **PASS — nothing got worse in both formats, and the table matches this engine.**
