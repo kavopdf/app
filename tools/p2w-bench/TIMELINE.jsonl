@@ -36560,3 +36560,4 @@
 {"t": 1797924386.8536952, "ist": "12:56:26", "ev": "beat", "d": "p2w.py: scoring 11_stamp_with_signature_imag (2 in this pass)"}
 {"t": 1797924393.9807756, "ist": "12:56:33", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (6 in this pass)"}
 {"t": 1797924396.9157696, "ist": "12:56:36", "ev": "beat", "d": "p2w.py: scoring 14_stamp_chars_positioned_td (4 in this pass)"}
+{"t": 1797924639.7556334, "ist": "13:00:39", "ev": "beat", "d": "relay: autoBox=240 landed in DocxWriter, rebuilding engine"}
