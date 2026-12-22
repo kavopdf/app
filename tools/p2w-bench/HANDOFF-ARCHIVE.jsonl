@@ -1869,3 +1869,4 @@
 {"_list": "agents", "_entry": {"id": "075p-01", "class": "075pt ramp survey (Explore): 9 of 244 documents show a constant 0.75 pt row step, 31 show sub-point row drift, so a grid-snapped trHeight can help at most those 9", "angle": "", "question": "", "expected": "", "deployed": "09:43", "status": "running", "finding": "", "deployed_at": "2026-12-21T09:43"}}
 {"_list": "notes", "_entry": {"at": "09:43", "text": "agent deployed: OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 /  - "}}
 {"_list": "notes", "_entry": {"at": "10:36", "text": "attempt 30 on 18_displacement -> reverted (0/47 moved)"}}
+{"_list": "notes", "_entry": {"at": "11:28", "text": "attempt 4 on regression:07_stamp_over_table -> reverted"}}

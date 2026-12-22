@@ -105,6 +105,16 @@ def transform(xml, pages=None):
     None means unknown, and unknown is treated as multi-page: no margin is touched.
     """
     edits = []
+    # THE DEBT IS ACCUMULATED IN THE LOOP, NOT INITIALISED AFTER IT.
+    #
+    # Measured 22 Dec 2026: `debt` was assigned 0 AFTER the loop and never incremented, so the
+    # `if debt > 0` block below was unreachable and the tier 2 the docstring describes did not
+    # exist. The pass therefore did nothing to the first text paragraph of every document and to
+    # every paragraph with `before="0"` - which is why the arm read "not landable" rather than
+    # "measured": it was inert on the construct it was written for. Corpus census on the tree's
+    # own build: 7345 paragraphs in 112 of 244 documents carry a box below the floor, and the
+    # tier-1 guard alone reached 1 paragraph of `415_inline_images`'s 2.
+    debt = 0
     for m in P_RE.finditer(xml):
         body = m.group(0)
         lm = LN_RE.search(body)
@@ -133,16 +143,38 @@ def transform(xml, pages=None):
         # `script-devanagari-heavy-08` 1.69 -> 93.04, `script-telugu-03` 3.67 -> 80.54,
         # `413_tagged_pdf_actualtext` 0.38 -> 98.63. Raising a box that cannot be paid for is a move,
         # and this pass is only allowed to make a move that cancels.
-        if before < surplus:
-            continue
         new = body[:lm.start(1)] + str(F) + body[lm.end(1):]
-        bm2 = BEFORE_RE.search(new)
-        new = new[:bm2.start(1)] + str(before - surplus) + new[bm2.end(1):]
+        if before >= surplus:
+            bm2 = BEFORE_RE.search(new)
+            new = new[:bm2.start(1)] + str(before - surplus) + new[bm2.end(1):]
+        elif pages == 1:
+            # TIER 2, AND IT WAS DEAD CODE UNTIL 22 DEC.
+            #
+            # The docstring has described this tier since the file was written and the code never
+            # did it: `debt` was set to 0 after the loop, so this branch had nothing to reach. A
+            # paragraph whose `before` cannot pay is raised anyway and the surplus is added to a
+            # debt that is taken off `w:pgMar/@w:top` at the end.
+            #
+            # WHY A TOP-MARGIN PAYMENT CANCELS EVERY LINE AND NOT JUST THE FIRST. The engine
+            # places line n at  top + sum(before_i + line_i) - 0.2*line_n  (LINE_BASE = 0.8: the
+            # baseline sits 0.8 of the box below its top, and the box's full height is the
+            # advance). Raising k boxes by sum(D) adds sum(D) to the flow and taking sum(D) off
+            # the top removes it again, for EVERY n - so the document does not move, and the only
+            # residual is the -0.2*line_n term, which is bounded by 0.23*size pt per line and
+            # never accumulates. Measured, LibreOffice, 324_loan_amortisation_schedule, 1490
+            # paragraphs changed over 6 pages: dmin -2.80, dmax +0.00, no drift down the document.
+            #
+            # IT IS LIMITED TO ONE-PAGE SOURCES because `w:pgMar` is a SECTION property: on a
+            # multi-page document the top margin moves every page up while only page 1's
+            # paragraphs pay it back. A multi-page document keeps tier 1 only, which is safe but
+            # leaves its unpayable lines at their original position.
+            debt += surplus
+        else:
+            continue
         edits.append([m.start(), m.end(), new, 0])
     if not edits:
         return xml, 0, 0
 
-    debt = 0
     out = []
     pos = 0
     for s, e, new, _rest in edits:

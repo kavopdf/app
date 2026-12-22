@@ -1227,11 +1227,11 @@
    "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-22T02:44Z",
+  "reset_at": "2026-12-22T04:43Z",
   "skipped_at": "22 Dec 10:13",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-22T04:43Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

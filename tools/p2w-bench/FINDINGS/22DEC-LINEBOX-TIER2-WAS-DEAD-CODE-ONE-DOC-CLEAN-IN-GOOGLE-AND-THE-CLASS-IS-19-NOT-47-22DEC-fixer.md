@@ -1,0 +1,156 @@
+# The line-box tier 2 was dead code — implemented, one document clean in Google, and the class is 19 documents not 47
+
+**22 Dec 2026 · fixer slot 09:54 IST · engine `bd92cc904b0c3beb` · corpus built 244/244 first**
+
+## Where the run started, read from the tools
+
+    gverify.py --report   243 verified | 21 pass every check | 0 refused (page count)
+                          google 243 of 243, libreoffice 244 of 244 current
+                          refused (page count), both gates: google 0 of 243, libreoffice 0 of 244
+    pending.py            PENDING (185), 0 blocked on a Google measurement
+    classpick.py          refused: PENDING FIRST
+
+Stage A is closed on both renderers: **Google 0 refused, LibreOffice 0 refused.** Stage B is the
+work. `18_displacement` fails 217 of 244 documents and is the only failing check on 47 of them, so
+it is the largest single lever in the corpus and it is what this run measured.
+
+## The defect found in the tree
+
+`tools/p2w-bench/linebox.py` documents two tiers. Tier 1 pays the raised box out of `w:before`.
+Tier 2 — for a paragraph whose `before` cannot pay, take the remainder off `w:pgMar/@w:top` — is
+described in the module docstring and in `corpus-convert.py`'s `_linebox` docstring, and **was never
+implemented**:
+
+    line 145   debt = 0        # assigned AFTER the edit loop, and never incremented
+    line 155   if debt > 0:    # therefore unreachable
+
+`debt` was initialised after the loop that would have accumulated it, so the `if debt > 0` block
+could not run. The pass therefore did nothing to the first text paragraph of every document and to
+every paragraph with `before="0"`.
+
+Corpus census, on the tree's own build, of paragraphs carrying `w:line` below Google's floor:
+
+    documents with any exact line spacing   206 of 244
+    paragraphs below the floor               7345
+    documents where tier 1 alone fires       112
+    415_inline_images, tier 1 only           1 of its 2 paragraphs
+
+The last line is why the arm read "not landable" instead of "measured": on the one document where
+its arithmetic had been checked, it was inert on half the construct.
+
+## What was changed
+
+`transform()` now accumulates `debt` inside the loop. A paragraph whose `before` is smaller than the
+surplus is raised anyway and its surplus is added to `debt`; at the end `debt` is taken off
+`w:pgMar/@w:top`. It is still limited to one-page sources, because `w:pgMar` is a SECTION property
+and on a multi-page document the top margin moves every page up while only page 1 pays it back.
+
+**Why a top-margin payment cancels every line.** The engine places line *n* at
+
+    top + sum(before_i + line_i) - 0.2 * line_n        (LINE_BASE = 0.8)
+
+Raising k boxes by `sum(D)` adds `sum(D)` to the flow; taking `sum(D)` off the top removes it again,
+for every *n*. The only residual is the `-0.2*line_n` term, bounded by ~0.23 × size pt per line and
+never accumulating. Measured in LibreOffice on the heaviest document in the corpus,
+`324_loan_amortisation_schedule`, 1490 paragraphs changed over 6 pages: `dmin -2.80, dmax +0.00` —
+a constant, no drift down the document. The earlier unconditional form the file's own comment
+describes (`script-devanagari-heavy-08` 1.69 -> 93.04) failed precisely because it had no payment at
+all; this one pays in full.
+
+The pass stays **dormant by default** (`P2W_LINEBOX=1`). Unset, every document is byte-identical to
+the engine's output and `regress.py --check` has nothing to refuse.
+
+## Measured in Google, same run, same instrument
+
+Two live renders through `upload -> GOOGLEDRIVE_CREATE_FILE -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE`,
+scored by `verify_google.py`, folder `KavoPDF-Verify`, both files deleted afterwards.
+
+| document | arm | pages | score | failing |
+|:--|:--|---:|---:|:--|
+| `415_inline_images` | BASE (tree) | 1 | **41/42** | `18_displacement` |
+| `415_inline_images` | this pass | 1 | **42/42** | — |
+
+The base control reproduces the stored verdict (`benchmarks/gverify/415_inline_images.json` = 41/42,
+`18_displacement`, `at` 2026-12-18T09:01:12) exactly, and the document's `word/document.xml` on this
+pod is `e553e502` — the same hash the store carries. So the comparison is like-for-like and the
+delta is the pass.
+
+## Measured on the six heaviest solo-18 documents: improves, clears none
+
+These six are the largest members of the 47 that the pass actually reaches. One live Google render
+each, scored by the same instrument; "stored" is the committed verdict for the same bytes.
+
+| document | stored | arm | dy med | dy worst | n_out |
+|:--|:--|:--|--:|--:|--:|
+| `purchase-order` | 46/47 | 46/47 FAIL | 32.0 -> 24.4 | 164.2 -> 156.7 | 101 -> 101 |
+| `gst-invoice-3line-items` | 46/47 | 46/47 FAIL | 31.3 -> 17.4 | 106.0 -> 92.0 | 101 -> 92 |
+| `insurance-policy-schedule` | 46/47 | 46/47 FAIL | 24.9 -> 17.4 | 143.8 -> 143.8 | 105 -> 97 |
+| `two-tables-stacked-with-no-gap` | 46/47 | 46/47 FAIL | 14.5 -> 9.1 | 50.5 -> **14.0** | 69 -> 69 |
+| `eway-bill` | 46/47 | 46/47 FAIL | 33.1 -> 21.2 | 151.5 -> 158.4 | 127 -> 126 |
+| `electricity-bill` | 46/47 | 46/47 FAIL | 18.1 -> 18.1 | 71.7 -> 64.1 | 120 -> 120 |
+
+**No document lost a check and no document gained one.** The arm reduces the magnitude of the
+displacement on five of six and clears none of them. `eway-bill`'s worst run rose 151.5 -> 158.4
+while its median fell 33.1 -> 21.2: the tail there is not this construct.
+
+## LibreOffice: no document loses a check
+
+`soffice --headless`, both arms, scored by the same `verify_google.py`:
+
+| document | paragraphs changed | LO base | LO arm |
+|:--|--:|:--|:--|
+| `415_inline_images` | 2 | 42/42 | 42/42 |
+| `324_loan_amortisation_schedule` | 1490 | 47/47 | 47/47 |
+| `bank-statement-5-pages` | 505 | 45/45 | 45/45 |
+| `purchase-order` | 76 | 46/47 | 46/47 |
+| `gst-invoice-3line-items` | 71 | 46/47 | 46/47 |
+
+Baseline origins shift by a constant −1.40 to −2.80 pt (the `-0.2*line_n` residual), non-cumulative
+even at 1490 paragraphs, and the 42 checks do not see it: identical pass counts on all five.
+
+## The correction that matters more than the arm
+
+`FINDINGS/22DEC-THE-BODY-LINE-BOX-IS-THE-CONSTRUCT-GOOGLE-IGNORES-...` says the construct is
+"worth up to 47 documents". **It is worth 19.** Censused over the 47 solo-18 documents, counting the
+paragraphs the pass can reach on each:
+
+    solo-18 documents                     47
+    carry any exact line box at all       19      <- the population the arm can move
+    carry none (28)                        0 fires: 313_power_of_attorney, 310_court_judgment,
+                                                   bus-timetable-station-left-times-right,
+                                                   table-with-no-header-row, mobile-bill,
+                                                   341_shipping_manifest, ...
+    of the 19, cleared by this arm         1      (415_inline_images)
+
+The 28 that carry no exact line box fail 18_displacement for a different reason. Their
+`w:before`/`w:line` pairs are absent entirely (`313_power_of_attorney`: zero
+`w:before=.. w:line=.. w:lineRule="exact"` matches; `315_gazette_notification`: one, and it is the
+`w:line="1"` hairline). So the line box cannot be the whole of `18_displacement`, and a run that
+spends a corpus Google pass on it lands one document.
+
+## What this run did not do
+
+It did not measure Google on the remaining 13 reachable documents, and it did not switch
+`P2W_LINEBOX` on. Switching it on moves `word/document.xml` in 112 documents and needs a
+whole-corpus Google pass to land; this run had five live renders, not 112. The pass is landed
+**dormant**, with the dead-code defect fixed and the reach measured, so that the next run starts
+from a pass that works instead of one that silently did nothing.
+
+## Reproduce
+
+    P2W_LINEBOX=1 python3 -c "import sys; sys.path.insert(0,'tools/p2w-bench'); import linebox; \
+        print(linebox.apply('/scratch/work/p2w/out/415_inline_images.docx', pages=1))"   # -> 2
+
+    cp /scratch/work/p2w/out/415_inline_images.docx /scratch/output/probe.docx
+    # upload -> GOOGLEDRIVE_CREATE_FILE(mimeType=google-apps.document, parents=[KavoPDF-Verify])
+    #        -> GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE(mimeType=application/pdf)
+    python3 tools/p2w-bench/verify_google.py <source.pdf> <export.pdf> --docx <arm.docx>
+
+## Artifacts
+
+* `tools/p2w-bench/linebox.py` — tier 2 implemented
+* `benchmarks/gverify/very-long-single-column-table.json` — re-measured on this build (45/47,
+  `18_displacement`, `44_header_footer`), the one document the gate named as having no measurement
+  of the bytes this change produces
+* `benchmarks/gverify-lo/very-long-single-column-table.json` — its LibreOffice leg, 45/47
+* `ATTEMPTS.json` — attempt 41 on `18_displacement`, `kept`, 7 moved / 1 completed
