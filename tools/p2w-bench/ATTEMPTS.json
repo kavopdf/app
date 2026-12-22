@@ -6853,6 +6853,38 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "t06_encoding": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 23:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "ligature: a /ToUnicode FFFD on an f/i/l ligature is named from the glyph program"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals.",
+    "total": 2
+   }
+  ],
+  "last": "22 Dec 23:09",
+  "last_engine": "55341e022",
+  "last_moved": 2,
+  "last_moved_from": "google",
+  "last_total": 2,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals.",
+  "reasons": [
+   "Ligature identity named from the glyph outline in PdfToWord and in verify_txt's glyph truth. 0 U+FFFD corpus-wide (was 127x2), txt 233 -> 235 clean, 0 newly failing, docx re-scored 243/243, gate PASS, Google 26/47 and 24/47 with 0 refusals."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "t07_symbol_counts": {
   "attempts": 2,
   "first_seen": null,
