@@ -161,3 +161,38 @@ paragraph) rather than reasoning from the total.
 
 Both the gate lift and the flag were reverted; the engine was rebuilt; `regress.py --check` passed on
 the full corpus afterwards. Nothing was landed.
+
+## SOLVED — the foot's gap is paid to the table's growth, and the arithmetic closes to the twip
+
+`-Dp2w.debugFlow=1` also prints the footer-gap shave, and the two lines are the whole story:
+
+    FOOTERGAP grow=2560 gave=2560 auto=14491 budget=16836      page 1
+    FOOTERGAP grow=2400 gave=2400 auto=14883 budget=16836      page 2
+
+`shaveLastGap(pg, cellGrowTw)` rewrites the page buffer's last `w:before` — the running foot's gap —
+by the table growth the writer has charged, and that is why nothing traced it: it is a TEXTUAL edit
+of the page's bytes after both `spacing()` calls have run.
+
+The chain closes to the twip, on both pages:
+
+    page 1:  before 6580 − gave 2560 = 4020 ;  4020 + 9 − 147 = 3882   = the file's w:before
+    page 2:  before 6348 − gave 2400 = 3948 ;  3948 + 9 − 147 = 3810   = the file's w:before
+
+and the render then puts the foot 134.8 pt high, which is 2560 tw = 128.0 pt plus the box difference.
+
+**So the defect is a renderer split, and it is now named.** The table is charged 2560 tw (128 pt) of
+growth on page 1 and 2400 tw (120 pt) on page 2; the engine pays that debt out of the one gap big
+enough to hold it, the running foot's; and the renderer that receives the file does NOT grow the
+table, because the rows we declare are honoured. The foot therefore loses 128 pt it did not owe, on
+both pages, in LibreOffice and in Google alike — `44_header_footer` fails on both.
+
+The question the next run has to answer with a measurement, not with a preference: is that 2560 tw of
+growth real in GOOGLE? The engine's own `AUTOPAGE google=18501` says Google lays the page 2,172 tw
+taller than the exact model, so on this document some growth is real — but 2,172 ≠ 2,560, and the
+shave pays the whole charge rather than the measured excess. The probe: build with the shave paying
+`google − exact` (2,172 on page 1) instead of `cellGrowTw` (2,560), render both, and read the foot's y
+and the page count in each. If Google keeps 2 pages and the foot comes back within tolerance, the
+charge is over-stated by 388 tw and the shave should be bounded by the measured excess.
+
+Nothing was landed. Both probes were reverted, the engine rebuilt, `regress.py --check` passed on the
+full corpus.

@@ -1,4 +1,3 @@
-| 19 Dec 08:08 | fixer | attempt 00_page_count -> kept (2/244 moved) |
 | 19 Dec 06:58 | fixer | slot claimed - fixer running |
 | 19 Dec 07:22 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 19 Dec 07:35 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +197,4 @@
 | 22 Dec 15:08 | fixer | attempt open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved) |
 - 22 Dec 15:16 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 22 Dec 15:19 | fixer | attempt open:form16-part-b -> reverted (0/1 moved) |
+- 22 Dec 15:25 fixer released with 0 agent(s), fewer than the two the brief requires.
