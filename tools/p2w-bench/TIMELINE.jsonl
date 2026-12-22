@@ -2480,3 +2480,4 @@
 {"t": 1797959228.2022948, "ist": "22:37:08", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1797959239.660095, "ist": "22:37:19", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
 {"t": 1797959250.95812, "ist": "22:37:30", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797959272.7260625, "ist": "22:37:52", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
