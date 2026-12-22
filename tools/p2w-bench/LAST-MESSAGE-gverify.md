@@ -1,35 +1,46 @@
-# Google verification — the corpus is fully measured
+# P2W Google Verify - Run Report
 
-**244 of 244 documents now carry a Google result.** The last 3 were measured this run, so the Google leg is complete and the stage has moved on from `measure-google`.
+**22 Dec 2026 · 17:32 IST · stage fix**
+
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
 | | |
-|---|---:|
-| corpus | 244 documents |
-| measured through Google | 244 of 244 |
-| scored | 244 |
-| refused (page count) | 0 |
-| pass every check offered | 21 |
-| fail at least one check | 223 |
-| LibreOffice pairs passing | 70 of 244 |
-| Google pairs passing | 21 of 244 |
+|:--|--:|
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **21** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
 
-Both halves sit on the engine in the tree, 244 of 244 pairs each, so the two columns are the same source measured twice and the difference is the renderer.
+## Checks Google fails and LibreOffice does not
 
-## What fails, and who is stricter
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **217** | 146 |
+| `04\_chars\_missing` | **61** | 9 |
+| `23\_line\_pitch` | **60** | 16 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `17\_matched\_runs` | **53** | 17 |
+| `13\_text\_colours` | **33** | 1 |
+| `59\_shape\_anchor` | **78** | 50 |
+| `60\_text\_column\_right\_edge` | **56** | 35 |
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18_displacement` | 147 | 217 |
-| `59_shape_anchor` | 50 | 78 |
-| `04_chars_missing` | 9 | 61 |
-| `23_line_pitch` | 17 | 60 |
-| `60_text_column_right_edge` | 36 | 56 |
-| `17_matched_runs` | 18 | 53 |
+The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
 
-Google is the stricter renderer on 21 checks; LibreOffice on 5; 13 checks the two agree on. The two constructs LibreOffice honours and Google drops outright are `31_pages_lost_their_text` (1 document) and `34b_span_colour_match` (1 document).
 
-## Stage
+## This run
 
-`stage.py` reports **fix** (changed from measure-google): 244 documents measured, 223 still fail a check, next is to fix one class at a time.
+The Google side is complete. This slot measured the documents that still had no Google result, and
+re-measured the LibreOffice pairs that were still on an older engine; both halves now stand at
+**244 of 244** pairs on the engine in the tree, and the capability table's two columns can finally be
+read against one engine.
 
-**Not my stage — fix.** The measurement this cron owns is finished; the results are committed under `benchmarks/gverify/` and `benchmarks/gverify-lo/`, and the fixer cron takes it from here.
+Stage is now **fix** - not this cron's stage. The measuring work is finished and committed
+(`benchmarks/gverify/` and `benchmarks/gverify-lo/`); the next action belongs to the fixer:
+one class at a time, 223 documents still fail a check.
