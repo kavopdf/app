@@ -2548,3 +2548,4 @@
 {"t": 1797960177.2886617, "ist": "22:52:57", "ev": "beat", "d": "p2w.py: scoring 77_arabic_rtl_document (2 in this pass)"}
 {"t": 1797960233.9747732, "ist": "22:53:53", "ev": "beat", "d": "score-slice: slice 1 starting, 97 to go"}
 {"t": 1797960258.551014, "ist": "22:54:18", "ev": "beat", "d": "p2w.py: scoring 79_inr_indian_digit_grouping (2 in this pass)"}
+{"t": 1797960270.0540624, "ist": "22:54:30", "ev": "beat", "d": "p2w.py: scoring admission-form-labels-left-b (4 in this pass)"}
