@@ -1,54 +1,49 @@
-# P2W Google Verify - Run Report
+# P2W gverify - Run Report
 
-**22 Dec 2026 · 06:31 IST · stage fix**
+**22 Dec 2026 · 08:27 IST**
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 21 of the 244 scored; LibreOffice on 70 of the 244 pairs measured on the same engine.
+> A Google number with no LibreOffice partner says a document fails but not which construct.
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+This run finished the Google side. Both documents the planner still listed were staged, converted in
+Docs, exported, collected, and their LibreOffice halves came with them, so nothing is left in the
+backlog on either renderer. The commit was refused once by the pre-commit gate on a stale row and
+landed under the named single-document acceptance; the two numbers and the document-bytes evidence
+are written into `BLOCKERS.md` rather than argued with here. Nothing in the engine was touched.
+
+## Where the pass stands
 
 | | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **21** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **70** of 244 |
+|---|---:|
+| Corpus documents | 244 |
+| Measured through Google | 244 of 244 |
+| Scored | 244 |
+| Refused on page count | 0 |
+| Pass every check offered | 21 |
+| Fail at least one | 223 |
+| Documents still to measure | 0 |
 
-## Checks Google fails and LibreOffice does not
+## Both renderers, same tree engine (bd92cc904b0c3beb)
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **217** | 146 |
-| `04\_chars\_missing` | **61** | 9 |
-| `23\_line\_pitch` | **60** | 16 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **77** | 50 |
-| `60\_text\_column\_right\_edge` | **56** | 35 |
+| Renderer | Pairs on this engine | Pass every check offered |
+|---|---:|---:|
+| LibreOffice | 244 of 244 | 70 of 244 |
+| Google Docs | 244 of 244 | 21 of 244 |
 
-The first row is the class to take: `18\_displacement`, 217 documents in Google against 146 in LibreOffice.
+## Top five failing checks
 
+| Check | Documents failing |
+|---|---:|
+| 18\_displacement | 217 |
+| 59\_shape\_anchor | 78 |
+| 04\_chars\_missing | 61 |
+| 23\_line\_pitch | 60 |
+| 60\_text\_column\_right\_edge | 56 |
 
-## This run
+## Stage and next
 
-The stage at the start was `measure-google` with one document left, and the whole of this slot went on
-that one: `table-across-page-break-repeated-header`. It was staged, uploaded, created as a Google Doc,
-exported and collected, and it now carries a Google result like every other document. The Google side
-reads 244 of 244, 0 refused.
+`stage.py` reads **fix** (changed from measure-google this run): the measurement half is complete and
+223 documents still fail a check. `--lo-stale` found nothing stale, so the LibreOffice half needed no
+work. The capability table in `benchmarks/GOOGLE-VS-LIBREOFFICE.md` regenerates byte-identical from
+the committed results, so the matrix deliverable is current and this cron's measuring work is done.
 
-The LibreOffice half needed nothing: `--lo-stale` printed 244 of 244 on the engine in the tree and 0 of
-0 stale, so there was no pair to fill.
-
-`stage.py` now reads `fix`. Measuring is finished, so this cron's work in the pipeline is done and the
-next stage belongs to the fixer - not my stage - fix. No engine code was touched.
-
-One thing to know about the commit: `regress.py --check` refused it. The document's committed result
-carried an older engine, so re-measuring it on the engine in the tree moved one already-failing check's
-run budget without buying a check, and the checker counts that as a regression. That is the refusal this
-repository has recorded before, and the commit landed by the route BLOCKERS.md records for it, with a
-row written there this run.
+Next belongs to the fixer: one class at a time, `18_displacement` first at 217 documents.
