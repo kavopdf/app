@@ -36322,3 +36322,17 @@
 {"t": 1797915704.4677136, "ist": "10:31:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797915709.0508049, "ist": "10:31:49", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797915823.0313761, "ist": "10:33:43", "ev": "beat", "d": "linebox tier2: refuted at corpus scale (29/244 LO lose a check), landed behind P2W_LINEBOX_TIER2; diagnosing the 28 unreachable solo-18 docs"}
+{"t": 1797915829.9983137, "ist": "10:33:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915834.6765192, "ist": "10:33:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915839.2968771, "ist": "10:33:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915843.8990507, "ist": "10:34:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915848.8063405, "ist": "10:34:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915853.3893764, "ist": "10:34:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797915908.2432747, "ist": "10:35:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797915919.2606544, "ist": "10:35:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797915954.2452486, "ist": "10:35:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797915965.1312962, "ist": "10:36:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797915969.0165238, "ist": "10:36:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797915979.9410853, "ist": "10:36:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797915983.733855, "ist": "10:36:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797915994.6654174, "ist": "10:36:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

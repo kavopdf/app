@@ -3,8 +3,9 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 09:54 → running IST · 12 min**
+**22 Dec 2026 · slot 09:54 → running IST · 41 min**
 
+> **7 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -15,13 +16,13 @@
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **47** documents - one class fix finishes each outright |
-| 2 checks from clean | 48 documents |
-| 3 or more | 127 documents |
+| 2 checks from clean | 49 documents |
+| 3 or more | 126 documents |
 
 ## Progress
 
-| Check-instances passing | **9740** of 10590 (92.0%) on 243 documents |
-| Check-instances still failing | **850** |
+| Check-instances passing | **9741** of 10590 (92.0%) on 243 documents |
+| Check-instances still failing | **849** |
 | Kept attempts vs documents clean | **18** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -30,7 +31,7 @@
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 28 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 29 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 154 restamped row(s): 154 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:19 (92 h ago); gate watermark: 24 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **7** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -40,14 +41,51 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 10:13 | **kept** | 7/None | linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a |
+| 10:31 | **reverted** | 0/None | attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_tex |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why no document became clean in Google this run
+>
+> `415_inline_images` DID become clean in Google - 41/42 FAIL (`18_displacement`) to 42/42 PASS,
+> measured in the same run with a base control that reproduces the stored verdict exactly. It is not
+> in the clean count because the pass that did it is dormant by default and the corpus was not
+> rebuilt with it on: turning it on moves `word/document.xml` in 112 of 244 documents, and that
+> needs a whole-corpus Google pass this run did not have.
+>
+> The reason the arm was not landed is a measurement, not a missing lever. This run implemented the
+> tier-2 payment that `linebox.py` documented and never coded, added the top-margin ceiling that
+> implementation turned out to need, and then measured the whole corpus in LibreOffice - not a
+> sample: **29 of 244 documents lose a check and 7 gain one, net -29.** `table-with-rotated-header`
+> 47 -> 45, `23_timetable_grid_txtpos` 47 -> 45, `318_court_summons_form` 47 -> 45,
+> `legal-lineno-table-04` 44 -> 42, `08_two_overlapping_stamps` 40 -> 38. One clean Google document
+> bought with 29 checks in the renderer the user opens as a Word proxy is the trade `regress.py`
+> exists to refuse.
+>
+> So the arm is landed behind its own switch (`P2W_LINEBOX_TIER2`, off even when `P2W_LINEBOX` is on)
+> rather than reverted, so the next run starts from the number instead of re-deriving it, and so a
+> run that switches the pass on does not silently inherit a -29.
+>
+> And the class is smaller than the last handoff said. Of the 47 documents that fail `18_displacement`
+> and nothing else, **19 carry the construct at all** - the other 28 either have no exact line box in
+> the document (15) or have one that is already at or above Google's floor (13: `341_shipping_manifest`
+> 300 of 301, `table-with-no-header-row` 208 of 209, `bus-timetable` 165 of 166). Diagnosed paragraph
+> by paragraph on `table-with-no-header-row`: 0 of its 209 paragraphs are the defect. Its displacement
+> is the table-row family, not the line box.
+>
+> That is why nothing moved in the count: the largest lever in the corpus is now measured to be one
+> document wide in this construct, and its repair costs the secondary renderer 29 documents.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > No document became clean this run, and the reason is not that the lever was missing — it is that the
@@ -72,11 +110,13 @@
 > defect with a switch and a guard. It did not land it, because landing it needs a measurement this run
 > could not finish.
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-22 05:34** |
+| Measured | **2026-12-22 10:28** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -91,12 +131,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:54 → running · 12 min |
+| Slot window | 09:54 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
-| Longest silence | **2.5 min** — from 09:58:20, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 6 = 38%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **13.8 min** — from 10:13:23, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **32 min of 39 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -104,9 +144,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#######` |
-| build - compiling the engine | **2 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| build - compiling the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `18_displacement -> kept`
+- `heartbeat from a run that does not hold fixer: gverify: whole remaining corpus through Google`
+- `18_displacement -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
