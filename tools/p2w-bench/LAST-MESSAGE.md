@@ -3,114 +3,63 @@
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 18:54 → running IST · 45 min**
+**22 Dec 2026 · slot 18:54 → running IST · 49 min**
 
 ## This run, in its own words
 
-**Stage: B.** Both refusal counts are zero, so the pending list is the work.
+**Stage B.** Google refused **0 of 243**, LibreOffice refused **0 of 244** - both read from
+`gverify.py --report` in this run, not carried. So `pending.py` is the work: **183 rows**, 153
+closeable by a patch, 0 blocked on a Google measurement, 30 with no verdict. `classpick.py` refuses
+a new class ("PENDING FIRST: 31 item(s) you can close").
 
-| gate | refused (page count) | clean, pass every check offered |
-|---|---|---|
-| **Google (primary)** | **0 of 243** | **21 of 243** |
-| **LibreOffice (secondary)** | **0 of 244** | **70 of 244** |
+**One patch landed** (`selfcheck.py:64`): a non-zero exit that *answered* is a working tool. The rule
+forgave exit 1 and 2 only, and this pipeline's own gates refuse with **exit 3**, so `ratchet.py`
+(the regression rule), `classpick.py` (the class gate) and `txt_rank.py` were reported BROKEN on
+every run. Measured: rc 3 with 2076 / 187 / 536 bytes of prose on stdout and no traceback. After:
+`FIXED classpick.py, ratchet.py, txt_rank.py`, with 22 real tracebacks and timeouts still reported.
+`regress.py --check` PASS before the commit. Proven not to be a weakened detector with three
+synthetic tools: silent `sys.exit(3)` still BROKEN, a raise still BROKEN, an answered exit 3 working.
 
-Read from `gverify.py --report` in this run. The Google figure is the tool's own split: "CLEAN on
-google 0 measured on THIS engine + 21 carried from older engines = 21"; LibreOffice is "63 measured
-on THIS engine + 7 carried from older engines = 70". Neither number is carried from a note.
+**No row closed.** Row 1 `open:balance-sheet-and-profit-loss` is at **attempt 2 of 3**, 45/47 in
+Google, failing `18_displacement` and `44_header_footer`. Four arms were built and measured through
+`probe.py` against a **kept Google export** (16 s each, reproducing the stored verdict exactly):
 
-**Pending: 183 rows** (`pending.py`) - 153 closeable by a patch, 0 blocked on a Google measurement,
-30 with no verdict, plus 33 skipped by the skip rule and 55 closed by a measurement.
-`classpick.py` refuses a new class: "PENDING FIRST: 31 item(s) you can close."
+| arm | pages | checks | share@5px | median disp | verdict |
+|---|---|---|---|---|---|
+| HEAD | 2 | 45/47 | 63.39 % | 8.16 pt | - |
+| A give the footer its gap back | **3** | 41/47 | **100.00 %** | - | worse - the FOOTERGAP shave is **necessary** |
+| B box 1.18 -> 1.43 em, blunt | 2 | 44/47 | 68.26 % | - | worse - loses `23_line_pitch` |
+| C double the top gap | 2 | 45/47 | - | - | no effect - the top gap is not the defect |
+| D per-row box, clamped, 152 cells | 2 | 45/47 | 69.28 % | **6.72 pt** | better on two axes, share5 up 5.9 - not landable |
 
-**.txt half, measured today** (`txt_rank.py --all`): **233 clean of 244, 11 failing.**
-Failing checks: `t01_word_accuracy` 5, `t07_symbol_counts` 4, `t06_encoding` 2,
-`t09_page_furniture` 2, `t12_word_invention` 2, `t03_symbols` 1, `t08_line_order` 1.
-`RATCHET-TXT.json` is stamped under a different check set (`6e5ba198cf36` against live
-`0172190e0a42`, 12 checks), so the .txt ratchet is currently comparing nothing.
+Arm A is the one that matters for every later run: the 183 pt footer displacement is the **price**
+the engine pays to keep `01_page_count` at 2. Any run that "fixes" the footer by giving the gap back
+is a Stage A regression. Arm D is the first that pays the pitch and keeps `23_line_pitch`; the next
+run should tune the box **down** from 200 tw, not up from 1.18 em.
 
----
+**.txt, measured today** (`txt_rank.py --all`): **233 clean of 244, 11 failing**, `t01_word_accuracy`
+5, `t07_symbol_counts` 4, `t06_encoding` 2, `t09_page_furniture` 2, `t12_word_invention` 2,
+`t03_symbols` 1, `t08_line_order` 1. `RATCHET-TXT.json` is stamped under a different check set
+(`6e5ba198cf36` against live `0172190e0a42`, 12 checks) so the .txt ratchet is comparing **nothing**;
+`txt_rank.py --ratchet` refuses to replace the marks without a reason, and resetting a guard that
+catches .txt regressions without a measurement proving the universe moved would be silencing a
+detector, so it was left refused and recorded instead. `restamp_txt.py --report` still works:
+"244 scored | 0 newly clean, 0 newly failing, 244 unchanged".
 
-## Patches in hand: one, and it landed
+**Subagents: two deployed.** (1) *"Google table row pitch"* found the mechanism and the constant:
+Google lays a **10.00 pt** cell line box at `w:sz="14"`/`14.4` where `GOOGLE_LINE_EM = 1.18`
+(`DocxWriter.java:254`) predicts 8.5 pt, and `hRule="atLeast"` lets the taller box become the row's
+pitch; it also corrected a fact I had wrong (the cell paragraphs are `w:line="10"
+w:lineRule="exact"`, a 0.5 pt hairline, not `lineRule="auto"`). (2) *".txt half inventory"* returned
+nothing - its sandbox was empty and it said so instead of inventing numbers; I did that inventory
+myself with `txt_rank.py --all`.
 
-`tools/p2w-bench/selfcheck.py:64` - a non-zero exit that **answered** is a working tool.
+**Revert leg: no revert, and why.** `selfcheck.py --save` names one `NEW`, `step.py`. It is a clock,
+not a break: `step.py --help` answers with a usage line and exit 0 in **29.0 s** against
+`TIMEOUT = 25`, and the timeout is raised at `selfcheck.py:48` and returned at `:51`, before any line
+the patch touches. Reverting would restore the exit-3 defect to clear a false positive. That
+`TIMEOUT` is below the answer time of at least five tools is left as the next run's work.
 
-The rule forgave exit 1 and 2 only. This pipeline's own gates refuse with **exit 3**, so the
-regression rule and the class gate were reported BROKEN on every run. Measured on this clone with
-`--help` on each - rc / stdout bytes / stderr bytes:
-
-| tool | rc | out | err | raises |
-|---|---|---|---|---|
-| `classpick.py` | 3 | 0 | 187 | no |
-| `ratchet.py` | 3 | 2076 | 0 | no |
-| `txt_rank.py` | 3 | 536 | 0 | no |
-
-**After:** `FIXED classpick.py, ratchet.py, txt_rank.py`. 22 real tracebacks and 25 s timeouts still
-reported. The detector is not weakened - a tool that raises still fails on its traceback, a tool
-that dies silently still fails.
-
-`regress.py --check` **PASS** before the commit: both formats, no document worse, debt ratchet
-170 frozen and unchanged, google-safe unchanged. Committed `35d626eb2`, pushed.
-
-**Revert leg, and why there is no revert.** `selfcheck.py --save` names one `NEW`: `step.py`. It is
-a timeout, not a regression, and it is not this change: the timeout is raised at `selfcheck.py:48`
-and returned at `:51`, before any line the patch touches. Measured directly - `step.py --help`
-answers with a usage line and exit 0 in **29.0 s**, against `TIMEOUT = 25`. Reverting would restore
-the exit-3 defect to clear a false positive. `TIMEOUT` being below the real answer time of at least
-five tools is left as work for the next run.
-
-## Rows closed: none
-
-Row 1 `open:balance-sheet-and-profit-loss` went to **attempt 2 of 3** (`skip.py --attempt`). It is
-not closed: an attempt only closes a row by landing or by proving it cannot, and three arms are now
-ruled out with numbers but the fourth has not been measured.
-
-Google scores it **45/47**, failing `18_displacement` and `44_header_footer` on the engine in the
-tree (`bd92cc904b0c3beb`). Per-line y against a **kept Google export**: the header lines above the
-table are correct to within 1.0 pt; the table drifts +12 to +18 pt on page 1 and -11 to -22 pt on
-page 2; the footer `Orbit Polymers ... / Page 2 of 2` is at 628.1 against the source's 811.4, **-183.3 pt**.
-
-Three arms, each built and measured in Google through `probe.py` (16 s per measurement, and it
-reproduces the stored verdict exactly):
-
-| arm | pages | checks | share@5px | verdict |
-|---|---|---|---|---|
-| HEAD | 2 | 45/47 | 63.39 % | - |
-| A: give the footer its gap back (undo the FOOTERGAP shave) | **3** | 41/47 | **100.00 %** | **worse - the shave is necessary** |
-| B: declare the box Google lays (1.18 -> 1.43 em on 75 cell paragraphs) | 2 | 44/47 | 68.26 % | **worse - loses `23_line_pitch` 18.4/20.4** |
-| C: double the top gap (777 -> 1554 tw) | 2 | 45/47 | - | no effect - the top gap is not the defect |
-
-Arm A is the finding that matters: the 183 pt footer displacement is the **price** the engine pays
-to keep `01_page_count` at 2, and removing it makes the document three pages with half its runs
-unpaired. Any later run that "fixes" the footer by giving the gap back is a Stage A regression.
-
-## What remains
-
-1. Row 1, attempt 3. The residual is ~+0.3 pt per row of Google row pitch, accumulating to +17 pt
-   over table 1. Its cause is named and real - Google lays a **10.00 pt** cell line box at `w:sz="14"`
-   where `GOOGLE_LINE_EM = 1.18` predicts 8.5 pt, and `hRule="atLeast"` lets the taller box become
-   the pitch. The arm that could reach it (`DocxWriter.java:10374-10420`) misses firing by one twip
-   (`cellBeforeTw + googleBoxTw` 360 against `rowHeightTw` 360). Closing it needs a per-face
-   measurement of the box, not another constant.
-2. The .txt half: 11 documents, and the .txt ratchet comparing nothing.
-3. `selfcheck.py TIMEOUT = 25` is below the answer time of at least five tools (`step.py` 29.0 s).
-
-## Subagents: two deployed
-
-1. **"Google table row pitch"** - found the mechanism and the constant. Google's cell line box on
-   this document is **10.00 pt** at `w:sz="14"`/`14.4` (1.43 em) against the engine's
-   `GOOGLE_LINE_EM = 1.18` (`DocxWriter.java:254`), which is why the writer charges 8 pt/row of
-   excess while ~1.0-1.25 pt/row actually accumulates - `trHeight` absorbs the rest. It also
-   corrected a fact I had wrong: the cell paragraphs are `w:line="10" w:lineRule="exact"`
-   (a 0.5 pt hairline), not `lineRule="auto"`. Table 1: Google spans 476.00 pt over 25 rows
-   against a 459.00 pt declaration, +17.00 pt.
-2. **".txt half inventory"** - returned nothing. Its sandbox was empty (no clone, no corpus, no
-   tools), and it reported that honestly instead of inventing numbers. I did the inventory myself:
-   the figures in the .txt section above are from `txt_rank.py --all` in this run.
-
-## Run time
-
-44 minutes at the checkpoint, and the work above was already committed and pushed at that point.
-The slot was released after this report.
 
 ---
 
@@ -162,6 +111,7 @@ The slot was released after this report.
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -185,12 +135,12 @@ The slot was released after this report.
 
 | | |
 |:--|:--|
-| Slot window | 18:54 → running · 45 min |
+| Slot window | 18:54 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 125 |
+| Tool beats | 127 |
 | Longest silence | **8.5 min** — from 19:13:13, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **23 min of 45 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **23 min of 47 = 50%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
