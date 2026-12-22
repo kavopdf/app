@@ -9,9 +9,9 @@ Failing   191
 Refused   0
 Engine    a252139c
 Set aside 40 on another engine
-Measured  07:41 UTC (3266 min ago)
+Measured  07:41 UTC (3326 min ago)
 
-WARNING   the tree builds bd92cc90
+WARNING   the tree builds 6953256c
           this store is from an older engine
 
 TXT

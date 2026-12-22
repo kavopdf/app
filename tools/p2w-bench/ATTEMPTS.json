@@ -2516,7 +2516,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:balance-sheet-and-profit-loss": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2535,24 +2535,34 @@
     "at": "2026-12-22 19:13",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-22 20:51",
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 pt) was shaved out of a footer gap the page could afford; emitted w:before 4668 -> 530. Built the one-token fix (autoTw > pageBudgetTw): footer w:before 530 -> 3128, footer position 604.5 -> 734.4 pt against the source's 811.4, page count 2 -> 2, page 2 unchanged (autoOver true there). regress.py --check refused on 26 documents with no Google verdict on the new bytes plus 325_demat_holdings_statement w:before-any 81 vs 80; gverify.py --lo-stale closed 40 of 234 and the slot had no time for the rest, so the tree was restored to HEAD. Finding: FINDINGS/22DEC-FOOTER-SHAVE-CHARGES-THE-GROWTH-TWICE-22DEC-fixer.md. Not re-trying attempt 1's pinned-growth discriminator: it bought 130 pt and cost 23_line_pitch.",
+    "total": 2
    }
   ],
   "last": "22 Dec 17:48",
-  "last_attempt": "2026-12-22T13:43Z",
+  "last_attempt": "2026-12-22T15:21Z",
   "last_engine": "ec8a8f768",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap.",
+  "reason": "Guard double-counts the table growth: autoTw is spacingTw() of the page AS REWRITTEN and already contains cellGrowTw, so 'autoTw + cellGrowTw > pageBudgetTw' fires on a page that fits. Measured -Dp2w.debugFlow=1: page 1 auto=16707 grow=4000 budget=16836 autoOver=false sumOver=true, so 4000 tw (200 pt) was shaved out of a footer gap the page could afford; emitted w:before 4668 -> 530. Built the one-token fix (autoTw > pageBudgetTw): footer w:before 530 -> 3128, footer position 604.5 -> 734.4 pt against the source's 811.4, page count 2 -> 2, page 2 unchanged (autoOver true there). regress.py --check refused on 26 documents with no Google verdict on the new bytes plus 325_demat_holdings_statement w:before-any 81 vs 80; gverify.py --lo-stale closed 40 of 234 and the slot had no time for the rest, so the tree was restored to HEAD. Finding: FINDINGS/22DEC-FOOTER-SHAVE-CHARGES-THE-GROWTH-TWICE-22DEC-fixer.md. Not re-trying attempt 1's pinned-growth discriminator: it bought 130 pt and cost 23_line_pitch.",
   "reasons": [
    "The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, footer dy -184.09 pt; AFTER 44/47, med_dy -8.0, footer dy -42.49/-63.87 pt. The geometry improves 130 pt and the document LOSES one check (23_line_pitch, median paired gap > 1.0 pt), so it is reverted: no document gets worse. Residual 42 pt is googleExtraTw=1250 on body lines, which fitPage spends out of the footer gap."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing"
  },
  "open:form16-part-b": {
   "attempts": 3,
