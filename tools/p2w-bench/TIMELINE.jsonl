@@ -2585,3 +2585,4 @@
 {"t": 1797960717.8901792, "ist": "23:01:57", "ev": "beat", "d": "p2w.py: scoring table-with-no-header-row (6 in this pass)"}
 {"t": 1797960729.619149, "ist": "23:02:09", "ev": "beat", "d": "p2w.py: scoring text-held-twice-shadow-text (8 in this pass)"}
 {"t": 1797960740.9480412, "ist": "23:02:20", "ev": "beat", "d": "p2w.py: scoring 12_stamp_across_page_break (10 in this pass)"}
+{"t": 1797960753.6768842, "ist": "23:02:33", "ev": "beat", "d": "p2w.py: scoring 57_centred_title_page_left_b (12 in this pass)"}
