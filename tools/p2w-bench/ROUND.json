@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797964125.045996
   },
-  "fixer_doing": "read OWNERSHIP, reading live numbers",
-  "fixer_doing_since": 1797961088.7705894,
+  "fixer_doing": "landed separator-rPr fix + drive-sweep; Google clean 21->26",
+  "fixer_doing_since": 1797967307.2358656,
   "fixer_engine_at_claim": "55341e022",
-  "fixer_last_beat": 1797961151.4679296,
+  "fixer_last_beat": 1797967307.235866,
   "fixer_started": 1797964125.045996,
   "history": [
     {
