@@ -2154,3 +2154,10 @@
 {"t": 1797970489.9029546, "ist": "01:44:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797970563.412851, "ist": "01:46:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797970563.4516573, "ist": "01:46:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797972013.5358937, "ist": "02:10:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797972029.2222354, "ist": "02:10:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797972029.5943573, "ist": "02:10:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797972029.9957078, "ist": "02:10:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797972219.6834652, "ist": "02:13:39", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797972247.2212074, "ist": "02:14:07", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797972302.9789102, "ist": "02:15:02", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}

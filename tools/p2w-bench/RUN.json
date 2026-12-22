@@ -1,30 +1,11 @@
 {
- "agents": [
-  {
-   "angle": "A",
-   "deployed_at": "2026-12-22T19:58",
-   "finding": "no result: empty sandbox, no repo files passed, reported that instead of inventing line numbers",
-   "id": "tablA-01",
-   "question": "locate the PdfToWord code that turns one visual table into two (page-10 record block -> tables[9] 8x2 correct + tables[10] 6 rows of the same right column)",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "deployed_at": "2026-12-22T20:01",
-   "finding": "proved table B cannot come from the row-table detector (buildRowTable nulls below 2 columns; keyValuePanels returns t below 4; i=max(j,i+1) forbids overlapping runs) and named the hole: the input filter checks `ruled` but never the `claimed` glyphs, and `claimed` is local to rowTables",
-   "id": "tablB-01",
-   "question": "from the 712-line table-detector excerpt, which builder emits table B",
-   "status": "landed"
-  }
- ],
- "attempts": 4,
- "class": "txt:eq-matrix-05",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797972268.297573,
+ "started": "02:14",
+ "window_for_claim": 1797972268.297573,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "01:19",
- "started_ts": 1797968993.912426
+ "agents": [],
+ "docs_improved": 0
 }
