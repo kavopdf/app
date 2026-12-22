@@ -1,17 +1,3 @@
-| 20 Dec 21:46 | fixer | slot FORCED released - 2 attempts recorded: one arm (p2w.lineFloor=1, 63 documents measured in Google, 9 worse / 11 refused / 6 better) refuted and reverted, plus one stale-verdict re-measure. The third attempt slot went to |
-| 20 Dec 23:01 | fixer | slot claimed - fixer running |
-| 21 Dec 00:22 | fixer | slot claimed - fixer running |
-| 21 Dec 00:28 | fixer | attempt regression:80_gstin_pan_cin_ifsc_table -> reverted (0/6 moved) |
-| 21 Dec 00:52 | fixer | slot FORCED released - no reason given |
-| 21 Dec 01:01 | fixer | slot claimed - fixer running |
-| 21 Dec 03:01 | fixer | slot claimed - fixer running |
-| 21 Dec 03:02 | fixer | attempt open:very-long-single-column-table -> reverted (0/? moved) |
-| 21 Dec 03:11 | fixer | attempt open:very-long-single-column-table -> reverted (0/? moved) |
-| 21 Dec 04:04 | fixer | slot claimed - fixer running |
-| 21 Dec 04:04 | fixer | slot claimed - fixer running |
-| 21 Dec 04:11 | fixer | attempt regression:14_stamp_chars_positioned_td -> lead |
-| 21 Dec 04:26 | fixer | attempt regression:14_stamp_chars_positioned_td -> reverted |
-| 21 Dec 04:35 | fixer | slot FORCED released - no reason given |
 | 21 Dec 04:59 | fixer | slot claimed - fixer running |
 | 21 Dec 07:03 | fixer | slot claimed - fixer running |
 | 21 Dec 07:32 | fixer | attempt regression:14_stamp_chars_positioned_td -> reverted (13/21 moved) |
@@ -198,3 +184,17 @@
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:29 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |
+| 22 Dec 20:36 | fixer | slot claimed - fixer running |

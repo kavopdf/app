@@ -2264,3 +2264,58 @@
 {"t": 1797951456.1322563, "ist": "20:27:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797951456.6118214, "ist": "20:27:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797951465.9820495, "ist": "20:27:45", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797951474.6236231, "ist": "20:27:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951476.1413198, "ist": "20:27:56", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797951542.7288105, "ist": "20:29:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951548.1019208, "ist": "20:29:08", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797951581.2449527, "ist": "20:29:41", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797951582.2295215, "ist": "20:29:42", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797951583.3688636, "ist": "20:29:43", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797951660.3801007, "ist": "20:31:00", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1797951661.0893946, "ist": "20:31:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797951663.1923745, "ist": "20:31:03", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1797951667.5120826, "ist": "20:31:07", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797951669.0321696, "ist": "20:31:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951671.9924364, "ist": "20:31:11", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1797951672.6945987, "ist": "20:31:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797951675.3950336, "ist": "20:31:15", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1797951680.3458288, "ist": "20:31:20", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797951681.7150743, "ist": "20:31:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951684.9763763, "ist": "20:31:24", "ev": "beat", "d": "corpus-slice: 10 of 211 converted"}
+{"t": 1797951690.0411713, "ist": "20:31:30", "ev": "beat", "d": "corpus-slice: 20 of 211 converted"}
+{"t": 1797951696.3192742, "ist": "20:31:36", "ev": "beat", "d": "corpus-slice: 30 of 211 converted"}
+{"t": 1797951698.2034307, "ist": "20:31:38", "ev": "beat", "d": "corpus-slice: 40 of 211 converted"}
+{"t": 1797951701.459363, "ist": "20:31:41", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1797951717.3682697, "ist": "20:31:57", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1797951725.8976834, "ist": "20:32:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797951727.08656, "ist": "20:32:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951788.9210758, "ist": "20:33:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951789.3249264, "ist": "20:33:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797951790.6668305, "ist": "20:33:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951832.736722, "ist": "20:33:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951956.7218702, "ist": "20:35:56", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1797951956.9499857, "ist": "20:35:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797951957.3598187, "ist": "20:35:57", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1797951958.0495772, "ist": "20:35:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797951958.1819057, "ist": "20:35:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951964.2684975, "ist": "20:36:04", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1797951971.106382, "ist": "20:36:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797951971.213896, "ist": "20:36:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797951979.079858, "ist": "20:36:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797952001.2689064, "ist": "20:36:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797952764.1052063, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 10 of 110 converted"}
+{"t": 1797952764.2655263, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 20 of 110 converted"}
+{"t": 1797952764.3760939, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 30 of 110 converted"}
+{"t": 1797952764.492218, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 40 of 110 converted"}
+{"t": 1797952764.610691, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 50 of 110 converted"}
+{"t": 1797952764.7194426, "ist": "20:49:24", "ev": "beat", "d": "corpus-slice: 60 of 110 converted"}
+{"t": 1797952769.441522, "ist": "20:49:29", "ev": "beat", "d": "corpus-slice: 70 of 110 converted"}
+{"t": 1797952769.5488446, "ist": "20:49:29", "ev": "beat", "d": "corpus-slice: 80 of 110 converted"}
+{"t": 1797952769.6212099, "ist": "20:49:29", "ev": "beat", "d": "corpus-slice: 90 of 110 converted"}
+{"t": 1797952769.678671, "ist": "20:49:29", "ev": "beat", "d": "corpus-slice: 100 of 110 converted"}
+{"t": 1797952769.742651, "ist": "20:49:29", "ev": "beat", "d": "corpus-slice: 110 of 110 converted"}
+{"t": 1797952886.4180973, "ist": "20:51:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797952922.9838116, "ist": "20:52:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797952923.0214322, "ist": "20:52:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797952936.4101295, "ist": "20:52:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797952992.9135678, "ist": "20:53:12", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
