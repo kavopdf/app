@@ -1,33 +1,3 @@
-| 20 Dec 05:55 | fixer | slot claimed - fixer running |
-| 20 Dec 08:24 | fixer | slot claimed - fixer running |
-| 20 Dec 08:30 | fixer | attempt regression:payslip-label-left-amount-right -> reverted (0/38 moved) |
-| 20 Dec 08:35 | fixer | slot FORCED released - no reason given |
-| 20 Dec 08:55 | fixer | slot claimed - fixer running |
-| 20 Dec 10:04 | fixer | attempt 18_displacement -> kept (1/56 moved) |
-| 20 Dec 10:32 | fixer | slot FORCED released - no reason given |
-| 20 Dec 10:56 | classifier | slot claimed - classifier running |
-| 20 Dec 11:00 | fixer | slot claimed - fixer running |
-| 20 Dec 11:34 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 20 Dec 11:51 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 20 Dec 11:51 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 20 Dec 11:51 | fixer | attempt 18_displacement -> reverted (0/? moved) |
-| 20 Dec 11:52 | fixer | slot FORCED released - no reason given |
-| 20 Dec 12:18 | fixer | slot claimed - fixer running |
-| 20 Dec 13:03 | fixer | slot claimed - fixer running |
-| 20 Dec 14:25 | fixer | slot FORCED released - no reason given |
-| 20 Dec 14:25 | fixer | slot claimed - fixer running |
-| 20 Dec 15:07 | fixer | attempt regression:table-across-page-break-repeated-header -> reverted (0/1 moved) |
-| 20 Dec 15:20 | fixer | slot FORCED released - no reason given |
-| 20 Dec 16:03 | fixer | slot claimed - fixer running |
-| 20 Dec 18:04 | fixer | slot FORCED released - watchdog: fixer run claimed 11:29 UTC and never beaconed; last beat 11:09 UTC, 63 min past the 45-min window, status.py LIKELY DEAD |
-| 20 Dec 18:18 | fixer | slot claimed - fixer running |
-| 20 Dec 18:33 | fixer | attempt regression:table-across-page-break-repeated-header -> reverted (0/1 moved) |
-| 20 Dec 19:19 | fixer | slot FORCED released - no reason given |
-| 20 Dec 19:59 | fixer | slot claimed - fixer running |
-| 20 Dec 20:10 | fixer | attempt regression:06_rect_paid_stamp_red_transparent -> lead (0/42 moved) |
-| 20 Dec 20:21 | fixer | slot FORCED released - no reason given |
-| 20 Dec 20:58 | fixer | slot claimed - fixer running |
-| 20 Dec 21:30 | fixer | attempt 06_rect_paid_stamp_red_transparent -> reverted (0/63 moved) |
 | 20 Dec 21:46 | fixer | slot FORCED released - 2 attempts recorded: one arm (p2w.lineFloor=1, 63 documents measured in Google, 9 worse / 11 refused / 6 better) refuted and reverted, plus one stale-verdict re-measure. The third attempt slot went to |
 | 20 Dec 23:01 | fixer | slot claimed - fixer running |
 | 21 Dec 00:22 | fixer | slot claimed - fixer running |
@@ -199,3 +169,32 @@
 | 22 Dec 20:10 | fixer | slot claimed - fixer running |
 | 22 Dec 20:10 | fixer | slot claimed - fixer running |
 | 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:15 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:17 | fixer | slot claimed - fixer running |
+| 22 Dec 20:19 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:22 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
+| 22 Dec 20:24 | fixer | slot claimed - fixer running |
