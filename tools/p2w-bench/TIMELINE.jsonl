@@ -2468,3 +2468,4 @@
 {"t": 1797958101.7838864, "ist": "22:18:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797958106.2958012, "ist": "22:18:26", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797959093.5977805, "ist": "22:34:53", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
+{"t": 1797959117.3623197, "ist": "22:35:17", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
