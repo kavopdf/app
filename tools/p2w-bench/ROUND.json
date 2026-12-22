@@ -4,34 +4,12 @@
   "classifier_last_beat": 1797881153.8083186,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "07:48",
-        "claim": 1797903260.0595891,
-        "result": "Corrected the row's premise: 04_chars_missing, 13_text_colours and 35_rotation fail on EVERY dated record from 25 Nov to 20 Dec, so they are standing defects and the in-window regression is 18_displacement + 59_shape_anchor. Ranked ad7004ec6 (10 Dec) highest, 8fb4f503 (27 Nov) and 21aa6c2e2 (15 Dec) behind it, with a discriminating test each.",
-        "role": "general-purpose",
-        "title": "Regression history bisect"
-      },
-      {
-        "at": "07:48",
-        "claim": 1797903260.0595891,
-        "result": "Ranked the 47 documents that fail only 18_displacement by the points that must be removed to pass: 4 need under 1 pt, 9 under 5, 18 under 10, 25 need 20+ and 11 need 100+ up to 532. Saved as FINDINGS/18-DISPLACEMENT-ONLY-RANKED-22DEC.csv.",
-        "role": "general-purpose",
-        "title": "18-only distance ranking"
-      },
-      {
-        "at": "07:48",
-        "claim": 1797903260.0595891,
-        "result": "Located the 35_rotation defect: stampBox (DocxWriter.java:8216-8413) bakes the angle into sheared custGeom vertices and passes rotDeg=0f to anchorShape at 8402; the angle is available as lineAngle and used only for placement. Adding a:xfrm rot would rotate twice, and the engine's own comment at 8680-8683 says LibreOffice ignores it on a text box.",
-        "role": "general-purpose",
-        "title": "Rotation mechanism audit"
-      }
-    ],
-    "agents_for_claim": 1797903260.0595891
+    "agents": [],
+    "agents_for_claim": 1797906289.373808
   },
   "fixer_engine_at_claim": "ec8a8f768",
   "fixer_last_beat": 1797905721.5944946,
-  "fixer_started": 0,
+  "fixer_started": 1797906289.373808,
   "history": [
     {
       "at": "2026-12-04 22:08",
