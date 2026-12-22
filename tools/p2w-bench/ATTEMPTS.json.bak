@@ -715,6 +715,18 @@
     "outcome": "reverted",
     "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
     "total": 244
+   },
+   {
+    "at": "2026-12-22 12:04",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted.",
+    "total": 244
    }
   ],
   "last": "22 Dec 12:04",
@@ -723,14 +735,17 @@
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+  "reason": "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted.",
   "reasons": [
-   "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only."
+   "ARM 2 (stamp angle in a:xfrm rot), refuted guard: every run must fit the frame's own rectangle. Built and measured: 7 of the 12 gains fell back to the old path - 01, 02, 03, 04, 11, 15 and one of 08's four runs - because a stamp's ink legitimately overhangs its frame. Narrowed to the left edge only.",
+   "ARM 3 (stamp angle in a:xfrm rot), refuted guard: the frame's outline must be a rectangle. Built and measured: 10 of the 12 documents fell back to the old path - nearly every stamp frame here is a merged freeform - so the guard excluded the population it was meant to protect. Reverted."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "status": "OPEN",
+  "suspect": 1
  },
  "04_chars_missing": {
   "attempts": 2,
@@ -2452,15 +2467,20 @@
   "state": "open"
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-19 23:51",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-22 15:08",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-19T18:21Z",
+  "last_attempt": "2026-12-22T09:38Z",
   "state": "open"
  },
  "open:one-page-rotated-180-degrees": {
@@ -5771,25 +5791,9 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:52_one_cm_margin_wide_body": {
-  "attempts": 2,
+  "attempts": 5,
   "first_seen": null,
   "history": [
-   {
-    "at": "22 Dec 05:57",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 1
-   },
-   {
-    "at": "22 Dec 05:57",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 1
-   },
    {
     "at": "2026-12-22 05:57",
     "changed": {
@@ -5815,21 +5819,59 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "fold the one gap carrier into the paragraph before it (59 tw of exact box removed, 3.80 pt of Google height by the 1.288 law), hand-edited .docx scored on both legs. Google med_dy 8.0 -> 4.2 exactly as predicted and worst_dy 10.33 -> 9.8; n_out 26 -> 27, still 40/42, still 18_displacement and 59_shape_anchor. LibreOffice 42/42 before and after. So the fold removes the BLOCK and the page still fails on its tail run: 9.8 pt is 2.9x the 3.15 pt tolerance of a 9 pt run and the tail clause needs 2x. Same result as 73_marksheet and 362_price_list_dense - 18_displacement is two defects, not one."
+   },
+   {
+    "at": "2026-12-22 13:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box.",
+    "total": 145
+   },
+   {
+    "at": "2026-12-22 14:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Probe: -Dp2w.autoFirst=0, i.e. drop the page-first correction at DocxWriter.java:400-401, the one term in the auto branch that does not cancel. Measured on 52_one_cm_margin_wide_body: share5 0.01, share1 31.04, median 1.44 pt - identical to HEAD to the digit, so the term is not contributing on this page and is not the residual. Ruled out; nothing to land.",
+    "total": 1
+   },
+   {
+    "at": "2026-12-22 14:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Probe: drop cellUnpaidTw from the page-over test at DocxWriter.java:2699, so a page whose FLOW fits stays on the exact line model. It FIXES the row - 52_one_cm_margin_wide_body share5 0.01 -> 0.00, share1 31.04 -> 1.37, median 1.44 -> 0.96, its pre-regression numbers - and it is not landable as it stands: 370_offer_letter, the document 4ea28cc4c was landed for, goes 6.14 -> 8.58 (+2.44 share5). A 0.01 gain traded for a 2.44 loss is not a fix. The term is load-bearing for 370 and damaging for 52; the boundary lies between them, not at either end. Uncommitted arm, so a lead.",
+    "total": 1
    }
   ],
-  "last": "22 Dec 05:57",
+  "last": "22 Dec 13:42",
   "last_attempt": "2026-12-22T02:19Z",
-  "last_engine": "ec8a8f768+99f0692a03",
-  "last_moved": 0,
-  "last_moved_from": "google",
-  "last_total": 1,
+  "last_engine": "ec8a8f768",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 145,
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "The fold carrier arm removes the block offset (med_dy 8.0 -> 4.2, exactly the 1.288*59/20 = 3.80 pt predicted) and does not clear the page, because the worst run sits at 9.8 pt against a 2x tail clause of 6.3 pt. Not landed: the gate refuses an engine change whose 130 affected documents have no measurement of the bytes it emits.",
+  "reason": "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box.",
   "reasons": [
-   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt)."
+   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+   "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box."
   ],
   "requeues": 0,
   "state": "open",

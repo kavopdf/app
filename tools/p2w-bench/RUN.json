@@ -1,11 +1,13 @@
 {
- "started_ts": 1797931697.0504565,
- "started": "14:58",
- "window_for_claim": 1797931697.0504565,
- "ended_ts": null,
- "ended": null,
- "attempts": 0,
- "kept": 0,
  "agents": [],
- "docs_improved": 0
+ "attempts": 3,
+ "class": "open:Prakashan_Print_Fidelity_Handbook",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "14:58",
+ "started_ts": 1797931697.0504565
 }

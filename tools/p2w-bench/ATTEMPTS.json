@@ -2467,16 +2467,47 @@
   "state": "open"
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-19 23:51",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-22 15:08",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-22 15:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "behindDoc=\"1\"->\"0\" on the 349 text-bearing floating text boxes (DocxWriter.anchorShape:8684), one character, built and measured in BOTH renderers: Google export 10 pages / 11,693 chars BEFORE and 10 pages / 11,693 chars AFTER (identical to the character); LibreOffice 23,430 -> 23,424 chars, 10 pages both. Google drops the text of the anchored shape whatever its z-order, so behindDoc/allowOverlap/layoutInCell/relativeFrom are all refuted as the mechanism. ATTRIBUTION MEASURED with -Dp2w.debugAnchorSite=1: 361 of the 402 anchored boxes on this document come from DocxWriter.para:5697, the ctx.positioned cascade, not from any gap rule - only 7 boxes are zero-gap anchors and 10 are the wide-gap rule. The next arm is PAGE_POSITION_ON_ANCHOR (see FINDINGS/22DEC-PRAKASHAN-BEHINDDOC-IS-NOT-THE-MECHANISM-361-OF-402-ANCHORS-ARE-THE-POSITIONING-CASCADE-22DEC-fixer.md).",
+    "total": 1
    }
   ],
-  "last_attempt": "2026-12-19T18:21Z",
-  "state": "open"
+  "last": "22 Dec 15:08",
+  "last_attempt": "2026-12-22T09:38Z",
+  "last_engine": "ec8a8f768",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "behindDoc=\"1\"->\"0\" on the 349 text-bearing floating text boxes (DocxWriter.anchorShape:8684), one character, built and measured in BOTH renderers: Google export 10 pages / 11,693 chars BEFORE and 10 pages / 11,693 chars AFTER (identical to the character); LibreOffice 23,430 -> 23,424 chars, 10 pages both. Google drops the text of the anchored shape whatever its z-order, so behindDoc/allowOverlap/layoutInCell/relativeFrom are all refuted as the mechanism. ATTRIBUTION MEASURED with -Dp2w.debugAnchorSite=1: 361 of the 402 anchored boxes on this document come from DocxWriter.para:5697, the ctx.positioned cascade, not from any gap rule - only 7 boxes are zero-gap anchors and 10 are the wide-gap rule. The next arm is PAGE_POSITION_ON_ANCHOR (see FINDINGS/22DEC-PRAKASHAN-BEHINDDOC-IS-NOT-THE-MECHANISM-361-OF-402-ANCHORS-ARE-THE-POSITIONING-CASCADE-22DEC-fixer.md).",
+  "reasons": [
+   "behindDoc=\"1\"->\"0\" on the 349 text-bearing floating text boxes (DocxWriter.anchorShape:8684), one character, built and measured in BOTH renderers: Google export 10 pages / 11,693 chars BEFORE and 10 pages / 11,693 chars AFTER (identical to the character); LibreOffice 23,430 -> 23,424 chars, 10 pages both. Google drops the text of the anchored shape whatever its z-order, so behindDoc/allowOverlap/layoutInCell/relativeFrom are all refuted as the mechanism. ATTRIBUTION MEASURED with -Dp2w.debugAnchorSite=1: 361 of the 402 anchored boxes on this document come from DocxWriter.para:5697, the ctx.positioned cascade, not from any gap rule - only 7 boxes are zero-gap anchors and 10 are the wide-gap rule. The next arm is PAGE_POSITION_ON_ANCHOR (see FINDINGS/22DEC-PRAKASHAN-BEHINDDOC-IS-NOT-THE-MECHANISM-361-OF-402-ANCHORS-ARE-THE-POSITIONING-CASCADE-22DEC-fixer.md)."
+  ],
+  "skipped_at": "22 Dec 15:08",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "open:one-page-rotated-180-degrees": {
   "attempts": 1,

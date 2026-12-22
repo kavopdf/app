@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-cs5cxhku/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-t174b_0g/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -681,6 +681,7 @@
     }
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
+  "name": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-cs5cxhku/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-t174b_0g/Prakashan_Print_Fidelity_Handbook.pdf"
 }

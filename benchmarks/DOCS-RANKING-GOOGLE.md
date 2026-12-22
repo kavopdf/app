@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     193
+    failing at least one     194
     not scored (page count)  0
-    on another engine        38   <- their verdict is not this engine's
+    on another engine        37   <- their verdict is not this engine's
     of which clean           8   <- no failing check on their own engine
         hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, hand-note-stamp-04, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08
     engine                   a252139c6eb989ca
@@ -23,7 +23,7 @@ A document with one check left is finished outright by one class fix. This is th
 | 2 | 43 |
 | 3 | 41 |
 | 4 | 17 |
-| 5 | 13 |
+| 5 | 14 |
 | 6 | 8 |
 | 7 | 11 |
 | 8 | 3 |
@@ -181,6 +181,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **4** | `17_matched_runs`, `18_displacement`, `47_margins`, `53_embedded_faces` |
 | `product-catalogue-code-left-price-right` | **4** | `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `01_stamp_rotated_15deg_upright` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
+| `02_stamp_rotated_15deg_upleft` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
 | `06_rect_paid_stamp_red_transparent` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
 | `11_stamp_with_signature_image` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation`, `45_char_accuracy` |
 | `21_form_labels_x60_values_x300_txtpos` | **5** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
@@ -253,7 +254,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
-| `02_stamp_rotated_15deg_upleft` | `bd92cc904b0c3beb` |
 | `041122-Account_Opening_Form` | `bd92cc904b0c3beb` |
 | `305_vaccination_certificate` | `bd92cc904b0c3beb` |
 | `311_fir_police_form` | `bd92cc904b0c3beb` |

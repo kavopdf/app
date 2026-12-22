@@ -36628,11 +36628,24 @@
 {"t": 1797931680.553611, "ist": "14:58:00", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797931729.580874, "ist": "14:58:49", "ev": "beat", "d": "corpus-slice: 10 of 10 converted"}
 {"t": 1797931740.6117926, "ist": "14:59:00", "ev": "beat", "d": "corpus-slice: 4 of 4 converted"}
-{"t": 1797932247.8631797, "ist": "15:07:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932258.537669, "ist": "15:07:38", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932258.5733736, "ist": "15:07:38", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932269.1406953, "ist": "15:07:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932272.6062279, "ist": "15:07:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932283.2806025, "ist": "15:08:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932283.3146186, "ist": "15:08:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
-{"t": 1797932293.9671996, "ist": "15:08:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797931749.3835907, "ist": "14:59:09", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797931749.4019387, "ist": "14:59:09", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat"}
+{"t": 1797931749.449286, "ist": "14:59:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797931749.490256, "ist": "14:59:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931761.2314165, "ist": "14:59:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931765.894611, "ist": "14:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931770.382901, "ist": "14:59:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931775.357407, "ist": "14:59:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931779.8919098, "ist": "14:59:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931801.9433987, "ist": "15:00:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797931808.5637841, "ist": "15:00:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797931857.9525704, "ist": "15:00:57", "ev": "beat", "d": "STAGE B row 1 Prakashan: building engine to measure Google before/after the behindDoc arm"}
+{"t": 1797932290.6125152, "ist": "15:08:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797932295.2247267, "ist": "15:08:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797932295.2610908, "ist": "15:08:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797932299.7601583, "ist": "15:08:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797932304.2683272, "ist": "15:08:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797932315.1572623, "ist": "15:08:35", "ev": "attempt", "d": "open:Prakashan_Print_Fidelity_Handbook -> reverted"}
+{"t": 1797932315.1811821, "ist": "15:08:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797932315.2059827, "ist": "15:08:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797932319.7755234, "ist": "15:08:39", "ev": "beat", "d": "classrow.py: refreshing the class file"}
