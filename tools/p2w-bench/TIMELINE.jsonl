@@ -2528,3 +2528,4 @@
 {"t": 1797959895.256873, "ist": "22:48:15", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (6 in this pass)"}
 {"t": 1797959943.9396698, "ist": "22:49:03", "ev": "beat", "d": "score-slice: slice 1 starting, 135 to go"}
 {"t": 1797959956.9305732, "ist": "22:49:16", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (2 in this pass)"}
+{"t": 1797959968.0330462, "ist": "22:49:28", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (4 in this pass)"}
