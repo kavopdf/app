@@ -1229,11 +1229,11 @@
    "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2)."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-22T04:43Z",
+  "reset_at": "2026-12-22T05:01Z",
   "skipped_at": "22 Dec 10:31",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-22T05:01Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

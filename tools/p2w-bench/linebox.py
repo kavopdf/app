@@ -70,6 +70,12 @@ USAGE
 
     P2W_LINEBOX=1 python3 tools/p2w-bench/linebox.py <docx> [<docx> ...]
     python3 -c "import linebox; print(linebox.apply(d, pages=1))"
+
+    P2W_LINEBOX_TIER2=1   ALSO raise a paragraph whose `before` cannot pay, taking the debt off
+                          `w:pgMar/@w:top`. TIER 2 IS REFUTED AT CORPUS SCALE - see
+                          `tier2_enabled()`: 29 of 244 LibreOffice documents lose a check against 7
+                          that gain one. It is off unless this second switch is set, so
+                          `P2W_LINEBOX=1` alone is tier 1 only, which is HEAD's behaviour.
 """
 import io
 import os
@@ -98,12 +104,33 @@ def floor_tw(size_hp):
     return int(round(F_FACTOR * size_hp))
 
 
-def transform(xml, pages=None):
+def tier2_enabled():
+    """Tier 2 is a SECOND switch, off even when the pass is on.
+
+    MEASURED 22 DEC 2026, FULL CORPUS, AND IT IS WHY THIS SWITCH EXISTS. With tier 2 on,
+    LibreOffice was rendered twice for all 244 documents and scored by `verify_google.py`: **29 of
+    244 documents LOSE a check and 7 gain one - a net -29.** The losses are not rounding:
+    `table-with-rotated-header` 47 -> 45 (`18_displacement`, `46_text_crossing_rule`, 121
+    paragraphs), `23_timetable_grid_txtpos` 47 -> 45, `legal-lineno-table-04` 44 -> 42,
+    `newsletter-3col-header-footer` 39 -> 37, `08_two_overlapping_stamps` 40 -> 38.
+
+    Tier 1 alone is HEAD's behaviour and is unchanged by that number: this switch makes
+    `P2W_LINEBOX=1` behave exactly as it did before the tier-2 code existed, so a dormant tool is
+    never more dangerous than the one it replaces. The extension stays available, and stays
+    measurable, without being a change any existing caller gets.
+    """
+    return os.environ.get("P2W_LINEBOX_TIER2", "0") == "1"
+
+
+def transform(xml, pages=None, tier2=None):
     """Returns (new_xml, n_changed, debt_tw).
 
     `pages` is the SOURCE page count; tier 2 (the top-margin debt) runs only when it is exactly 1.
     None means unknown, and unknown is treated as multi-page: no margin is touched.
+    `tier2` defaults to `tier2_enabled()`; passing False gives HEAD's tier-1-only behaviour.
     """
+    if tier2 is None:
+        tier2 = tier2_enabled()
     edits = []
     # THE DEBT IS ACCUMULATED IN THE LOOP, NOT INITIALISED AFTER IT.
     #
@@ -115,6 +142,27 @@ def transform(xml, pages=None):
     # own build: 7345 paragraphs in 112 of 244 documents carry a box below the floor, and the
     # tier-1 guard alone reached 1 paragraph of `415_inline_images`'s 2.
     debt = 0
+    # HOW MUCH TOP MARGIN THERE IS TO PAY WITH, READ BEFORE ANY EDIT.
+    #
+    # Measured 22 Dec 2026, corpus census: 118 single-page documents fire the pass, and on EIGHT of
+    # them the tier-2 debt exceeds `w:pgMar/@w:top` outright - `eq-matrix-05` wants 10451 tw of
+    # payment against 1649 tw of margin, `76_devanagari_table` 3753 against 1322,
+    # `323_credit_card_statement` 886 against 390, and `15_stamp_on_scanned_page` /
+    # `401_trifold_brochure` / `itr-computation-with-slab-table` have `w:top="0"` and no margin at
+    # all. Without a ceiling the payment is clamped at 0 and the unpayable surplus is passed on to
+    # everything below the paragraph - the exact failure the tier-1 comment above records for
+    # `script-devanagari-heavy-08` (1.69 -> 93.04), reintroduced through the tier-2 door.
+    #
+    # A CEILING IS SAFE TO APPLY PARTIALLY. The top reduction cancels for EVERY line below it, so
+    # accepting a paragraph and refusing a later one leaves the accepted ones where they were and
+    # the refused ones where they were: nothing moves either way. Only an accepted paragraph whose
+    # payment cannot be made moves anything.
+    margin = 0
+    if tier2 and pages == 1:
+        _pm = PGMAR_RE.search(xml)
+        _tm = TOP_RE.search(_pm.group(1)) if _pm else None
+        if _tm:
+            margin = max(0, int(_tm.group(1)))
     for m in P_RE.finditer(xml):
         body = m.group(0)
         lm = LN_RE.search(body)
@@ -147,7 +195,7 @@ def transform(xml, pages=None):
         if before >= surplus:
             bm2 = BEFORE_RE.search(new)
             new = new[:bm2.start(1)] + str(before - surplus) + new[bm2.end(1):]
-        elif pages == 1:
+        elif tier2 and pages == 1:
             # TIER 2, AND IT WAS DEAD CODE UNTIL 22 DEC.
             #
             # The docstring has described this tier since the file was written and the code never
@@ -169,6 +217,11 @@ def transform(xml, pages=None):
             # paragraphs pay it back. A multi-page document keeps tier 1 only, which is safe but
             # leaves its unpayable lines at their original position.
             debt += surplus
+            if debt > margin:
+                # IT WOULD OWE MORE THAN THE PAGE HAS. Undo the acceptance and stop taking tier-2
+                # paragraphs for this document; tier 1 above is unaffected and already applied.
+                debt -= surplus
+                continue
         else:
             continue
         edits.append([m.start(), m.end(), new, 0])

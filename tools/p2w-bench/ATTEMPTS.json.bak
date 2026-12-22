@@ -885,21 +885,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 40,
+  "attempts": 41,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-08 21:15",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a table's negative top gap is charged to its first row"
-    },
-    "completed": null,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules ",
-    "total": 243
-   },
    {
     "at": "2026-12-08 22:50",
     "changed": {
@@ -1127,9 +1115,21 @@
     "outcome": "lead",
     "reason": "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
     "total": 244
+   },
+   {
+    "at": "2026-12-22 10:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 1,
+    "moved": 7,
+    "outcome": "kept",
+    "reason": "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box.",
+    "total": null
    }
   ],
-  "last": "22 Dec 08:14",
+  "last": "22 Dec 10:13",
   "last_engine": "ec8a8f768",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -1175,13 +1175,14 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
+  "reason": "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1222,14 +1223,15 @@
    "insideH -> w:pBdr removes the 0.75pt/row charge (pitch 19.15->18.40 = source, 26 rules still drawn) but clears no document: the table top is a separate pre-existing +5.91pt (HEAD and arm both first baseline 103.03 vs source 97.12), so n_out 196->212",
    "two-part arm measured: insideH->pBdr (drift) + spacer before 172->55 (table top) takes table-with-no-header-row from n_out 196 to 4 of budget 11, med_dy 11.1 -> -1.2; still fails on a 211pt run that is the page footer emitted as the last BODY paragraph (no word/footer1.xml in the package), which neither table fix can move",
    "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
-   "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass."
+   "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
+   "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-22T02:44Z",
-  "skipped_at": "22 Dec 08:14",
+  "reset_at": "2026-12-22T04:43Z",
+  "skipped_at": "22 Dec 10:13",
   "state": "open",
   "status": "PARKED",
-  "why": "re-opened 2026-12-22T02:44Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-22T04:43Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,

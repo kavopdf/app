@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:19` attempt 38 on 18_displacement -> reverted
 - `01:22` agent deployed: 18_displacement / A - root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate en
 - `01:22` agent deployed: measurement / B - the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, g
 - `02:44` agent deployed: 041122 page count / A - does a page-count-neutral variant of the tmScale size fix exist - reproduced 9->
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:28` agent landed: dead-ends / A -> FINDINGS/22DEC-DEAD-ENDS-BRIEF-WHAT-IS-ALREADY-REFUTED-ON-THE-TOP-25-PENDING-ROWS-22DEC-agent.md
 - `09:28` agent landed: regression-rows / A -> FINDINGS/22DEC-PENDING-REGRESSION-FIRST8-VERDICT-22DEC-agent.md
 - `10:13` attempt 41 on 18_displacement -> kept
+- `10:31` attempt 42 on 18_displacement -> reverted
 
 ## Where the rest of the state lives
 

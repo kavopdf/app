@@ -1870,3 +1870,4 @@
 {"_list": "notes", "_entry": {"at": "09:43", "text": "agent deployed: OCR sidecar diagnosis (Explore): the 8 scans build empty because tesserocr is not provisioned on the --ensure path; exact fix at corpus-convert.py:1056 /  - "}}
 {"_list": "notes", "_entry": {"at": "10:36", "text": "attempt 30 on 18_displacement -> reverted (0/47 moved)"}}
 {"_list": "notes", "_entry": {"at": "11:28", "text": "attempt 4 on regression:07_stamp_over_table -> reverted"}}
+{"_list": "notes", "_entry": {"at": "11:30", "text": "attempt 5 on regression:07_stamp_over_table -> reverted"}}

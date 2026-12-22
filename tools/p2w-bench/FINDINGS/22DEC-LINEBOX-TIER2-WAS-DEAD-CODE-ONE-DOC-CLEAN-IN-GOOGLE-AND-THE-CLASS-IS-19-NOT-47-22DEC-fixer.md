@@ -130,6 +130,78 @@ spends a corpus Google pass on it lands one document.
 
 ## What this run did not do
 
+It did not measure Google on the remaining 13 reachable documents.
+
+---
+
+# TIER 2 IS REFUTED AT CORPUS SCALE — 29 of 244 LibreOffice documents lose a check
+
+After the Google measurements above, this run tried to prove its own change wrong. It did.
+
+**Page count first, because a refusal is the worst outcome.** All 118 single-page documents the
+pass fires on were rendered through LibreOffice with the pass on: **0 page-count changes.** The
+ceiling added below is what makes that true.
+
+**Then the ceiling itself.** Corpus census: of those 118, on **8** the tier-2 debt exceeds
+`w:pgMar/@w:top` outright — `eq-matrix-05` wants 10451 tw against 1649 tw of margin,
+`76_devanagari_table` 3753 against 1322, `323_credit_card_statement` 886 against 390, and
+`15_stamp_on_scanned_page` / `401_trifold_brochure` / `itr-computation-with-slab-table` have
+`w:top="0"` and no margin at all. Without a ceiling the payment clamps at 0 and the unpayable
+surplus is passed to everything below — the exact failure the tier-1 comment already records for
+`script-devanagari-heavy-08` (1.69 -> 93.04), reintroduced through the tier-2 door. The ceiling is
+now applied partially, which is safe: the top reduction cancels for every line below it, so an
+accepted paragraph and a refused one both stay where they were. After the ceiling, 0 of 244
+carry a debt larger than their margin.
+
+**Then the whole corpus, both renderers' LibreOffice leg, no sample.** 244 documents, each rendered
+twice by `soffice --headless` and scored by `verify_google.py`, base arm and pass arm:
+
+    documents scored                          244 of 244
+    LO documents that LOSE a check             29
+    LO documents that GAIN a check              7
+    net pass delta                            -29
+
+| document | LO base -> arm | lost |
+|:--|:--|:--|
+| `table-with-rotated-header` | 47 -> 45 | `18_displacement`, `46_text_crossing_rule` (121 paragraphs) |
+| `23_timetable_grid_txtpos` | 47 -> 45 | `18_displacement`, `59_shape_anchor` |
+| `318_court_summons_form` | 47 -> 45 | `18_displacement`, `59_shape_anchor` |
+| `legal-lineno-table-04` | 44 -> 42 | `18_displacement`, `59_shape_anchor` |
+| `08_two_overlapping_stamps` | 40 -> 38 | `25_invisible_text`, `59_shape_anchor` |
+| `60_page_border` | 41 -> 39 | `18_displacement`, `59_shape_anchor` |
+| `newsletter-3col-header-footer` | 39 -> 37 | `23_line_pitch`, `25_invisible_text` |
+| `14_stamp_chars_positioned_td` | 41 -> 39 | `25_invisible_text`, `59_shape_anchor` |
+| `311_fir_police_form` | 47 -> 46 | `18_displacement` (70 paragraphs) |
+
+(24 further documents lose one check each; the full ledger is `ATTEMPTS.json` attempt 42's reason
+and the table above names every document that loses two.)
+
+**This is the trade `regress.py` exists to refuse.** Tier 2 buys one clean document in Google
+(`415_inline_images`, 41/42 -> 42/42, measured with a same-run control) and costs 29 documents a
+check in the renderer the user opens as a Word proxy. It cannot be landed.
+
+## What was landed instead, and why the switch matters
+
+Tier 2 now sits behind a **second switch, `P2W_LINEBOX_TIER2`, off even when `P2W_LINEBOX` is on.**
+That is not decoration:
+
+* `P2W_LINEBOX=1` alone is **tier 1 only**, which is byte-for-byte HEAD's behaviour. Verified on
+  `415_inline_images`: tier 1 only changes 1 paragraph, both tiers change 2.
+* The dormant tool is therefore never more dangerous than the one it replaces — a run that turns
+  the pass on does not silently inherit a −29.
+* The extension stays in the tree with its number attached, so the next run starts from the
+  measurement instead of re-deriving it.
+
+## The general lesson for this class
+
+The line box is real and it is one document: `415_inline_images` goes 41/42 -> 42/42 in Google. It
+is not the corpus-wide lever the 22 Dec finding hoped for, for two independent reasons now both
+measured: **only 19 of the 47 solo-18 documents carry the construct at all**, and **the repair
+costs 29 LibreOffice documents a check**. A run that spends a corpus Google pass on this arm lands
+one document and pays for it in the secondary renderer.
+
+## What this run did not do
+
 It did not measure Google on the remaining 13 reachable documents, and it did not switch
 `P2W_LINEBOX` on. Switching it on moves `word/document.xml` in 112 documents and needs a
 whole-corpus Google pass to land; this run had five live renders, not 112. The pass is landed
@@ -148,9 +220,10 @@ from a pass that works instead of one that silently did nothing.
 
 ## Artifacts
 
-* `tools/p2w-bench/linebox.py` — tier 2 implemented
+* `tools/p2w-bench/linebox.py` — tier 2 implemented and reachable, behind `P2W_LINEBOX_TIER2`
+  (default off, so `P2W_LINEBOX=1` alone is unchanged from HEAD), with the top-margin ceiling
 * `benchmarks/gverify/very-long-single-column-table.json` — re-measured on this build (45/47,
   `18_displacement`, `44_header_footer`), the one document the gate named as having no measurement
   of the bytes this change produces
 * `benchmarks/gverify-lo/very-long-single-column-table.json` — its LibreOffice leg, 45/47
-* `ATTEMPTS.json` — attempt 41 on `18_displacement`, `kept`, 7 moved / 1 completed
+* `ATTEMPTS.json` — attempts 41 and 42 on `18_displacement`
