@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-23 02:58
+# Fixer report - 2026-12-23 03:56
 
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 02:58 → 03:34 IST · 35 min**
+**23 Dec 2026 · slot 03:56 → running IST · 23 min**
 
 
 ## Clean count
@@ -16,12 +16,12 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **45** documents - one class fix finishes each outright |
 | 2 checks from clean | 47 documents |
-| 3 or more | 126 documents |
+| 3 or more | 125 documents |
 
 ## Progress
 
-| Check-instances passing | **9787** of 10638 (92.0%) on 244 documents |
-| Check-instances still failing | **851** |
+| Check-instances passing | **9743** of 10591 (92.0%) on 243 documents |
+| Check-instances still failing | **848** |
 | Kept attempts vs documents clean | **22** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -29,13 +29,14 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-18T08:55:39 (109 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (110 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **26** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **26** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -45,16 +46,52 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:20 | **reverted** | None/None |  |
-| 03:20 | **reverted** | 0/1 | ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO  |
-| 03:20 | **reverted** | 0/1 | ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substi |
+| 04:13 | **reverted** | None/None | attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Pr |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage B, refusals zero on both renderers, and the four Indic documents that fail `t01_word_accuracy`
+> together with `t07_symbol_counts` were the target: `script-tamil-01` 62.0, `script-bengali-02` 96.3,
+> `script-kannada-05` 75.2, `script-malayalam-06` 70.0. One extractor defect would explain all four, so
+> it was worth an attempt. Two arms were built and measured and both were reverted.
+>
+> **Arm 1 — the mark-edge guard in `PdfToWord.toLines`.** A combining mark has no glyph box: the page
+> gives it a zero advance and draws it inside its cluster, so the next glyph's origin lands a whole
+> advance past the mark's x. All three cut tests read that as a 6-7 pt gap (past the 6 pt floor of
+> `outlier`) or, when the mark sits before the end of its base, as a negative gap - `overlap`.
+> Instrumented behind `-Dp2w.debugCuts`, `script-tamil-01` cuts 142 times and 80 of those have a
+> zero-width glyph on one side. The guard (no cut when either side is zero-advance) was built,
+> converted and scored with `verify_txt.py`: Tamil 62.0 -> 73.6 with its paragraph count falling
+> 41 -> 16, Malayalam 70.0 -> 70.9, Kannada and `eq-inline-01` unchanged, Prakashan 98.3 -> 98.2, and
+> **Bengali 96.3 -> 79.9**. Plus eleven point six on one document and minus sixteen point four on
+> another is not a fix.
+>
+> **Arm 2 — the guard plus a cluster-start repair in `textOf`.** `baseAfterMark` moves a combining mark
+> that begins a cluster after the base it precedes. It fires - `ৃবিদ্যালয়ের` becomes `বৃিদ্যালয়ের`,
+> base first - and **Bengali does not move: still 79.9**. So order was not the defect.
+>
+> What the `.txt` shows instead: `সাংস্কৃতিক` loses its `ৃ` and a stray `ৃ` lands inside a different
+> word, `কমিটিৃশিক্ষাবর্ষ`. The marks are **orphans** - cut away from the base they belong to and
+> attached to the wrong word. And they are not cut in `toLines`: the guard was widened from zero-width
+> to character level (`endsInMark` / `startsWithMark`, so an `Mc` mark with an advance counts too) and
+> **not one number moved**, all nine documents identical. A cut that had been doing this would have
+> changed when the test changed. So the orphans are attached later, in `attachMarks`
+> (`PdfToWord.java:4621`) or the `buildPara` tail join (`6166-6170`) - the two places that exist
+> precisely to put a mark back with its base.
+>
+> That is where the next attempt starts, and `script-bengali-02` is its acceptance test, because it is
+> the document that falls when the guard is applied and does not recover when order is fixed. The
+> engine is reverted; `git diff app/` is empty; `regress.py --check` PASS on the restored tree.
+>
+> Row 1 of the queue, `401_trifold_brochure` (`04_chars_missing`, `17_matched_runs`, `18_displacement`,
+> `23_line_pitch`), was not attempted this run. That is the gap in this slot: the queue's own first row
+> was left for the Indic family, which the gate's watermark admits as spare-time work
+> (`snapshot.py:19-20`).
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -134,11 +171,13 @@
 > and the change must keep the layout's own spaces skipped while not skipping a control character that
 > stands for a drawn glyph.
 
+Accounts share 10% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 03:32** |
+| Measured | **2026-12-23 04:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
@@ -147,21 +186,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Pending 165 vs 27` | Explore | 03:29 | - | not recorded |
-| `Trifold vertical drift` | Explore | 03:29 | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → 03:34 · 35 min |
+| Slot window | 03:56 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 75 |
-| Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
+| Tool beats | 82 |
+| Longest silence | **7.7 min** — from 04:09:07, after `corpus-slice: 16 of 16 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **5 min of 17 = 30%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 21 = 48%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,16 +205,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `###########` |
-| fix - diagnose and change the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `open:401_trifold_brochure -> reverted`
-- `two arms built and refuted on LO; finding written; running selfcheck`
-- `fixer released (forced)`
+| setup - claim, housekeeping, reading the gate | **9 min** | `##########` |
+| build - compiling the engine | **4 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -191,9 +220,9 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 167. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 166. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 167 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 166 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
