@@ -1,3 +1,29 @@
+## Fixer 22 Dec · slot 12:24 -> released IST · STAGE B · Google 0 refused, LibreOffice 0 refused · 21 of 244 clean on Google, 70 of 244 on LibreOffice
+
+**Stage A is finished. Refusals are zero on both renderers** — `gverify.py --report` prints `refused (page count), both gates: google 0 of 244, libreoffice 0 of 244`, and all 244 rows carry a page number, so none of them is merely unmeasured. That is the gate the user put first, and it is closed.
+
+So the work is Stage B, the pending list, and `pending.py` prints **177** — not zero, so no new class was taken and `classpick.py` refused every one: *"PENDING FIRST: 32 item(s) you can close."*
+
+**Clean, side by side, Google first:** Google Docs **21 of 244** pass every check offered; LibreOffice **70 of 244**. Both on the engine in the tree (`bd92cc904b0c3beb`). The 49 documents LibreOffice calls fine and Google does not are why Google is the number that matters.
+
+**Three attempts on row 1, all measured, none landable** — `regression:52_one_cm_margin_wide_body`, share5 0.00 -> 0.01, moved by `4ea28cc4c` putting the page into the `autoPage` rewrite. The row now stands at **5 of 5 attempts**.
+
+* **Attempt 3, the box** (`boxTw = 240`): fixes the row — share5 0.01 -> 0.00, share1 31.04 -> 1.37, median 1.44 -> 0.96 pt, its pre-regression numbers to the digit — and breaks the corpus: 243 measured, **145 worse, 34 better, 63 same**, `48_form_coloured_border_coloured_values` 0.00 -> 100.00. Cause: `w:lineRule="auto"` advances by the FACE's line height `r*size`, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted.
+* **Attempt 4, the page-first correction** (`-Dp2w.autoFirst=0`): identical numbers on the row to the digit. Ruled out.
+* **Attempt 5, the term that puts the page in the rewrite** (drop `cellUnpaidTw` at `DocxWriter.java:2699`): **fixes the row** (0.01 -> 0.00, share1 31.04 -> 1.37) and is still not landable — `370_offer_letter`, one of the two documents `4ea28cc4c` was landed for, goes **6.14 -> 8.58**. A 0.01 gain for a 2.44 loss is not a fix. Recorded as a lead: the term is the lever and both ends are now measured, so the next run must find a scope between the two documents, not switch it off.
+
+Every engine change reverted. Tree at `bd92cc904b0c3beb`, corpus rebuilt and stamped for it, `regress.py --check` **PASS**.
+
+**What landed: a full-corpus check that finally fits a run.** `tools/p2w-bench/measure-parallel.py` shards `measure_doc` and writes `p2w.py`'s own `DIST/<doc>.json`, so `rank()`, `gate.py`, `regress.py` and `pending.py` read it unchanged. Measured **14 documents in 260 s sequentially against 114 in 245 s at `-j 3`**; the corpus in **~8 minutes instead of ~77**. Validated on 12 documents drawn at random from `RANKING.csv` with cached renders deleted: **12 of 12 to the digit**, and the four worst rows of the 145-row regression reproduced exactly when re-checked sequentially.
+
+**Patches in hand: 1** (the tool, `4035fe7b4`, pushed). **Engine patches landed: 0. Rows closed: 0. Attempts: 3.** **Documents worse in the tree: 0.**
+
+**What remains:** 177 pending, 148 closeable by a patch, 0 blocked on a Google measurement. Row 1 is out of attempts with three branches ruled out and one measured boundary. Row 2 `Prakashan_Print_Fidelity_Handbook` has no measurement at all — `soffice` returns no render for it twice on a fresh profile on every engine — so it is a MEASURE-ERROR row, not a pass. `charter.py --write` was run because the charter every run reads first was stale.
+
+**Run took 1h 59m** — claimed 12:24, released 14:23.
+
+---
+
 # P2W Fixer - Run Report
 
 **22 Dec 2026 · slot 12:24 → 14:23 IST · 1h 59m**
