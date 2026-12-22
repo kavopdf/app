@@ -196,3 +196,20 @@ charge is over-stated by 388 tw and the shave should be bounded by the measured 
 
 Nothing was landed. Both probes were reverted, the engine rebuilt, `regress.py --check` passed on the
 full corpus.
+
+## The bounded-shave arm, and why it is inconclusive rather than refuted
+
+A `-Dp2w.shaveExcess=1` arm was built that caps the charge at the page's actual excess
+(`min(cellGrowTw, autoTw + cellGrowTw − pageBudgetTw)` = 215 tw, not 2,560). It changed nothing:
+
+    FOOTERGAP grow=2560 gave=2560        (the arm's own print, still the full charge)
+    LibreOffice: 2 pages, foot 676.6     (identical to HEAD)
+
+The `grow=` in the shave's own print is still 2,560, so the property did not reach the value the
+print reads. That is a build/property-plumbing question, not a measurement of the idea — **the arm is
+untested, not refuted**, and it should not be read as either. The next run should confirm the flag is
+read at the site it patches before drawing any conclusion from it (the engine has several
+`ctx.cellGrowTw` reads and a scoped copy).
+
+Everything the run did land is the diagnosis above: the shave, its two numbers, and the arithmetic
+that closes to the twip on both pages.
