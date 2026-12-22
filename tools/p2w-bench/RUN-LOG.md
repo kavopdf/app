@@ -1,5 +1,3 @@
-| 19 Dec 07:01 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
-| 19 Dec 07:17 | fixer | slot claimed - fixer running |
 | 19 Dec 08:08 | fixer | attempt 00_page_count -> kept (2/244 moved) |
 | 19 Dec 06:58 | fixer | slot claimed - fixer running |
 | 19 Dec 07:22 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
@@ -198,3 +196,5 @@
 | 22 Dec 14:23 | fixer | slot FORCED released - 187 pending is the remaining pipeline, not an idle slot; three measured attempts landed (row 1 now 5 of 5, row 2 unrenderable on this pod). Reason row in BLOCKERS.md 2026-12-22 14:35. |
 | 22 Dec 14:59 | fixer | slot claimed - fixer running |
 | 22 Dec 15:08 | fixer | attempt open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved) |
+- 22 Dec 15:16 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 22 Dec 15:19 | fixer | attempt open:form16-part-b -> reverted (0/1 moved) |

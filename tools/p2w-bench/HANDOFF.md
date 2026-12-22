@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (183, none taken from the class ranking). Two rows were exhausted this run with measured refutations, both worth reading before touching either mechanism: (1) FINDINGS/22DEC-PRAKASHAN-BEHINDDOC-IS-NOT-THE-MECHANISM-361-OF-402-ANCHORS-ARE-THE-POSITIONING-CASCADE-22DEC-fixer.md - behindDoc z-order is inert in Google (export 11,693 chars identical), 361 of 402 anchored boxes are the ctx.positioned cascade at DocxWriter.para:5697, and turning the cascade off (-Dp2w.pagepos=0) buys 4,279 chars and costs 9 extra pages (19 vs 10), i.e. the cascade is what holds the source page count. (2) FINDINGS/22DEC-374-ORG-CHART-THE-ROW-GROWTH-REPAIR-REMOVES-A-COLLISION-AND-MAKES-THE-CHECK-WORSE-22DEC-fixer.md - growing the rows to fit the cell text fixes a visible collision and makes 18_displacement worse (16 -> 20 runs out). Next arm on that document is the OPPOSITE sign: declare w:trHeight = sum(before + natural box) so Google stops growing the table, and measure the foot dy (68 pt now) against the top row's 2.6 pt.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST (182). Third row diagnosed this run, not fixed - READ FINDINGS/22DEC-FORM16-PART-B-THE-FOOT-LANDS-135PT-HIGH-AND-THE-TRACE-DOES-NOT-DESCRIBE-THE-BYTES-22DEC-fixer.md FIRST, it is the sharpest lead in the repo right now: on form16-part-b the running foot lands 134.8 pt high (source 811.4, ours 676.6 of a 841.9 pt sheet), -Dp2w.traceLines reports the writer placed it at y=816.38 with before=6580, and the bytes carry before=3882 w:line=240 auto - 3882 = 4020+9-147 at size 6.4, so spacing() got beforeTw=4020 and 4020/6580 = 0.611 is a page squeeze applied to the gap but not to the trace. fitPage's gap clamp was instrumented (p2w.debugFit) and never fired; -Dp2w.keepauto=0 renders the foot at 676.6 identically, so the auto rewrite is not the mover. The probe is one line: print ctx.squeeze, beforeTw entering flowRow, and beforeTw at the spacing() call for the 'Form 16 Part B' paragraph. 44_header_footer is 30 documents and this is very likely its mechanism. ALSO: two other rows were exhausted with measured refutations this run (Prakashan behindDoc/cascade; 374_org_chart row-growth).
 
 ## Agents deployed and not yet accounted for
 
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:13` agent deployed: 18di / B - is the 18_displacement population instrument-artefact or real damage, per row, w
 - `04:13` agent landed: regr / A -> FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md
 - `04:47` attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)
 - `04:49` attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `12:04` attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)
 - `15:08` attempt 3 on open:Prakashan_Print_Fidelity_Handbook -> reverted (0/1 moved)
+- `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 
