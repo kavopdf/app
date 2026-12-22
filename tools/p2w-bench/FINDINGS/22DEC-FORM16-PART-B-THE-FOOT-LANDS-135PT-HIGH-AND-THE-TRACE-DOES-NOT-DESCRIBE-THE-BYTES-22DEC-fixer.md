@@ -135,3 +135,29 @@ The probe for the next run, in order: (1) run this document with `-Dp2w.autoBox=
 ~16329 instead of 14491, the identity is the whole of it; (2) if it does, render it and measure the
 foot's y in both renderers before landing anything, because the gate is there for a measured reason
 (the comment cites Prakashan going 10 → 11 sheets in LibreOffice) and this document is 2 pages, not 1.
+
+## The identity repair was tested on this document, and it is REFUTED
+
+The obvious arm from the paragraph above is `-Dp2w.autoBox=advance` (make the box removed from
+`w:before` exactly the 240 twips `w:line="240"` puts back) with `autoScopeOk()`'s single-page gate
+lifted for the measurement only. Built, converted, rendered, both numbers read:
+
+| build | `AUTOPAGE auto=` (page 1) | LibreOffice foot top, page 1 | source |
+|:--|--:|--:|--:|
+| HEAD | 14491 tw (724.6 pt) | 676.6 pt | 811.4 pt |
+| `autoBox=advance`, gate lifted | **13769 tw (688.5 pt)** | **643.0 pt** | 811.4 pt |
+
+**REFUTED, and in the opposite direction to the prediction.** The identity repair makes the model
+1,000 twips *shorter* still (14491 → 13769) and moves the foot *further* up (676.6 → 643.0). So the
+auto model's 1,838-twip shortfall against the exact model is not the `AUTO_LINE_EM × size` versus 240
+mismatch the comment names, and `boxTw = 240` is not the missing term.
+
+What the pair of numbers does establish is that the foot's position on this page is a monotone
+function of the auto model's own total: shrink the model and the foot rises, by roughly a third of
+the shrink. That is the signature of a gap being recomputed against a shorter page, not of a fixed
+clamp — and it means the next run should print the foot's `before` inside the autoPage rewrite itself
+(the emitter at line 7303 is the candidate: it is the only other `spacing(` call that can carry this
+paragraph) rather than reasoning from the total.
+
+Both the gate lift and the flag were reverted; the engine was rebuilt; `regress.py --check` passed on
+the full corpus afterwards. Nothing was landed.
