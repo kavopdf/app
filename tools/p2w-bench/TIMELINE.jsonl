@@ -2767,3 +2767,8 @@
 {"t": 1797964285.3249898, "ist": "00:01:25", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797964294.3947246, "ist": "00:01:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797967307.235768, "ist": "00:51:47", "ev": "beat", "d": "landed separator-rPr fix + drive-sweep; Google clean 21->26"}
+{"t": 1797967340.3206892, "ist": "00:52:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797967344.8154233, "ist": "00:52:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797967344.8487759, "ist": "00:52:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797967349.329134, "ist": "00:52:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797967353.7310612, "ist": "00:52:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
