@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797956919.3709674
   },
-  "fixer_doing": "p2w.py: scoring 413_tagged_pdf_actualtext (6 in this pass)",
-  "fixer_doing_since": 1797959895.2569199,
+  "fixer_doing": "score-slice: slice 1 starting, 135 to go",
+  "fixer_doing_since": 1797959943.9399364,
   "fixer_engine_at_claim": "ec8a8f768",
-  "fixer_last_beat": 1797959895.2569203,
+  "fixer_last_beat": 1797959943.939937,
   "fixer_started": 1797956919.3709674,
   "history": [
     {
