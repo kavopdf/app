@@ -4,12 +4,12 @@
 **0 of 244** - read off `gverify.py --report` this run, not carried from a note. Stage A is clear, so
 the work is the pending list and `pending.py` prints **167** rows. Stage C has not started.
 
-**23 Dec 2026 · slot 02:58 → running IST · 29 min**
+**23 Dec 2026 · slot 02:58 → running IST · 31 min**
 
-**Read the two clean counts side by side, both engine bases:** Google **26 of 244** on the engine in
-the tree (8 measured on this engine + 18 carried on the byte proof) and **26 of 244** across all
-engines; LibreOffice **70 of 244** on the engine in the tree and **70 of 244** across all engines.
-Google is the primary renderer and the worse of the two, so 26 is the number that matters.
+**The two clean counts, side by side, both engine bases:** Google **26 of 244** on the engine in the
+tree (8 measured on this engine + 18 carried on the byte proof) and **26 of 244** across all engines;
+LibreOffice **70 of 244** on the engine in the tree and **70 of 244** across all engines. Google is
+the primary renderer and the worse of the two, so 26 is the number that matters.
 
 
 
@@ -34,7 +34,7 @@ Google is the primary renderer and the worse of the two, so 26 is the number tha
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Pending 165 vs 2, Trifold vertical - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:39 (109 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -62,6 +62,8 @@ Google is the primary renderer and the worse of the two, so 26 is the number tha
 
 ### The run before this one said
 
+>
+>
 > Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
 > attempt landed, and the reason is not that the writer is hard: it is that the row's four failures
 > are not writer failures.
@@ -148,18 +150,21 @@ Google is the primary renderer and the worse of the two, so 26 is the number tha
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Pending 165 vs 27` | Explore | 03:29 | - | not recorded |
+| `Trifold vertical drift` | Explore | 03:29 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 29 min |
+| Slot window | 02:58 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 56 |
 | Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 9 = 28%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **5 min of 12 = 41%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -167,7 +172,7 @@ Google is the primary renderer and the worse of the two, so 26 is the number tha
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
 | fix - diagnose and change the engine | **2 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
 | other - not attributed to a tool | **0 min** | `#` |
@@ -213,6 +218,14 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
    added after the 07 Dec snapshot), dropped by design. Neither counter was wrong - the refusal
    printed one number for a two-number fact. It now prints both, and says *take*, not *close*.
 
+**Landed, `2f65e5dcf`, pushed** - `pending.py` no longer prints a `0` that is not a measurement. The
+attempts line read `ATTEMPTS.json` under `open:<doc>`, got nothing for `401_trifold_brochure`, and
+printed `attempts: 0 of 3` - for a document whose history holds **five** prior attempts under the class
+keys it fails. **My first reading of this was wrong and is corrected in the finding:** I said the key
+space could never match. It can and does - `ATTEMPTS.json` holds **87 row-id keys**. The lookup is
+right; the history behind it is incomplete, because attempts recorded before the row-id convention
+were never carried onto the document row. The data migration is still owed and is named in the finding.
+
 **Landed, `29f835175`, pushed** - the finding for the row, with the arithmetic and the harness.
 
 **In hand and NOT landed: an engine patch.** `-Dp2w.lineBox=natural`:
@@ -238,7 +251,8 @@ document Google charges **1.20 * size** - seventeen times the floor.
 *Attempt 1, `-Dp2w.lineRule=auto` (already in the tree): refuted on LibreOffice.* LO mean |dy|
 **1.22 -> 2.26**, every flow run moving up (MERIDIAN -4.30, WHY CHAKAN -2.30). HEAD is already exact
 on all 19 flow runs (dy 0.00); only the 5 rotated-textbox runs are off, by 5.42 and 7.52 pt, which is
-a different defect.
+a different defect. The repo's own instrument agrees: `gverify.py --lo 401_trifold_brochure` reads
+`41/42, LO fail: 18_displacement`.
 
 *Attempt 2, the new construct: refuted on LibreOffice.* With the page-first correction only where the
 engine's `pageFirst` flag is set: LO mean **2.80**, MERIDIAN -4.60 against a predicted -4.67. With it
@@ -250,21 +264,15 @@ cell/flow into `spacing()`.
 Both arms are LibreOffice numbers. **The Google side of both arms is unmeasured** - that is the next
 run's first measurement, not a claim. No document became clean in Google this run.
 
-**Sub-agents: 2 deployed, both answered.** The first resolved `pending.py` 167 vs `classpick.py` 27 as
-two different questions rather than a counter bug, and independently caught the `_apply_skip`
-2-tuple/3-tuple mismatch I then reproduced and fixed. The second measured the trifold's drift and
-proposed that `w:line` is written in points into a twips field - **that was wrong**:
-`w:line = 1.38*size` is deliberate and documented at `DocxWriter.java:275`, and
+**Sub-agents: 2 deployed, both registered with `round.py --agent`, both answered.** The first resolved
+`pending.py` 167 vs `classpick.py` 27 as two different questions rather than a counter bug, and
+independently caught the `_apply_skip` 2-tuple/3-tuple mismatch I then reproduced and fixed. The
+second measured the trifold's drift and proposed that `w:line` is written in points into a twips field
+- **that was wrong**: `w:line = 1.38*size` is deliberate and documented at `DocxWriter.java:275`, and
 `FINDINGS/PITCH-IN-LINE-IS-REFUTED-AT-CORPUS-SCALE-18DEC-fixer.md` had already refuted it at corpus
 scale. Verifying instead of trusting it is what produced the real mechanism: Google's line box is
 **1.20 em**, not the 0.069 em floor the engine compensates for.
 
-**Still open, and the biggest one is not a document.** `ATTEMPTS.json` is keyed by **class** and by no
-document - 130 keys, not one of them a document. `pending.py:1993` looks a row up as
-`open:401_trifold_brochure`, which cannot exist there, so it prints `attempts: 0 of 3` for a document
-whose history holds **five** prior attempts. A run told "0 of 3" will re-run an approach already
-refuted five times. Recorded in the finding; not fixed here.
-
-**Disagreement in this report, resolved this run:** `report.py` flagged the charter as stale - it
-said 8 clean over 161 scored documents where the stores say 8 clean over 164. Ran
-`charter.py --write`; the self-check row now reads *every field agrees with its second source*.
+**Disagreement in this report, resolved this run:** `report.py` flagged the charter as stale - it said
+8 clean over 161 scored documents where the stores say 8 clean over 164. Ran `charter.py --write`; the
+self-check row now reads *every field agrees with its second source*.

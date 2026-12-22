@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 02:58 → running IST · 29 min**
+**23 Dec 2026 · slot 02:58 → running IST · 31 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Pending 165 vs 2, Trifold vertical - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:39 (109 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 > Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
 > attempt landed, and the reason is not that the writer is hard: it is that the row's four failures
 > are not writer failures.
@@ -141,18 +143,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Pending 165 vs 27` | Explore | 03:29 | - | not recorded |
+| `Trifold vertical drift` | Explore | 03:29 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 29 min |
+| Slot window | 02:58 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 56 |
 | Longest silence | **2.7 min** — from 03:17:15, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 9 = 28%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **5 min of 12 = 41%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,7 +165,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#########` |
 | fix - diagnose and change the engine | **2 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#########` |
 | other - not attributed to a tool | **0 min** | `#` |
