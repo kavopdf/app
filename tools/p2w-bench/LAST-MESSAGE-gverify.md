@@ -1,26 +1,28 @@
-# gverify — 22 Dec 2026
+**Google verification — the corpus is now measured on both renderers**
 
-**The Google side is complete.** `gverify.py --plan` reads 244 of 244 documents with a Google result, 0 to go. `gverify.py --report` reads 244 verified, 21 pass every check offered, 223 fail at least one, 0 refused (page count).
+244 of 244 documents carry a Google result: 244 scored, 0 refused on page count. The LibreOffice half was the backlog and it is closed — LibreOffice is now 244 of 244 on the engine in the tree, so every document finally has the pair that names a construct.
 
-**The stage has moved.** `stage.py` now reads `fix` (changed from `measure-google`), with 223 documents still failing a check — not this cron's stage, so this run stops here. The LibreOffice half needed no catch-up: `--lo-stale` reads LibreOffice on it 244 of 244, re-measuring 0 of 0 stale.
-
-## Top five failing checks
-
-| check | documents |
+| | documents |
 |---|---:|
-| 18\_displacement | 217 |
-| 59\_shape\_anchor | 78 |
-| 04\_chars\_missing | 61 |
-| 23\_line\_pitch | 60 |
-| 60\_text\_column\_right\_edge | 56 |
+| measured through Google | 244 |
+| pass every check offered | 21 |
+| fail at least one check | 223 |
+| refused (page count) | 0 |
+| Google, current on this engine | 244 of 244 |
+| LibreOffice, current on this engine | 244 of 244 |
 
-## The two renderers, same documents
+The five checks that cost the most documents, and what LibreOffice does with the same construct:
 
-| renderer | pass every check offered | of documents |
+| check | Google fails | LibreOffice fails |
 |---|---:|---:|
-| Google Docs | 21 | 244 |
-| LibreOffice | 70 | 244 |
+| `18_displacement` | 217 | 147 |
+| `59_shape_anchor` | 77 | 50 |
+| `04_chars_missing` | 61 | 9 |
+| `23_line_pitch` | 60 | 17 |
+| `60_text_column_right_edge` | 56 | 36 |
 
-## What this run did
+Every one of the five is stricter in Google, and the gap on `04_chars_missing` (61 against 9) and `23_line_pitch` (60 against 17) is the same story the brief already records: Google drops what the engine emits as absolute placement and keeps the flow.
 
-Measured the documents still outstanding on the Google side — stage, upload, create, export, `--collect` — and committed `benchmarks/gverify/` and `benchmarks/gverify-lo/` to main. Engine code untouched.
+The capability table `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from the complete pair set and committed with the results.
+
+**Stage: fix.** Not my stage — measuring is finished, and 223 documents still fail a check. The classifier and the fixer take it from here; the class to start with is `18_displacement`.

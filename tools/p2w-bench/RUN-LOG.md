@@ -1,25 +1,3 @@
-| 21 Dec 14:21 | fixer | slot claimed - fixer running |
-| 21 Dec 14:44 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved) |
-| 21 Dec 15:34 | fixer | slot claimed - fixer running |
-| 21 Dec 15:35 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> lead |
-| 21 Dec 16:27 | fixer | attempt regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved) |
-| 21 Dec 16:54 | fixer | slot FORCED released - relay 21 Dec: one patch landed (ec8a8f768) and two attempts spent on row 1; 180 pending rows remain, which no single run closes. Releasing to write the checked report and the two findings |
-| 21 Dec 17:02 | fixer | slot claimed - fixer running |
-| 21 Dec 18:18 | fixer | slot claimed - fixer running |
-| 21 Dec 18:36 | fixer | attempt regression:351_omr_answer_sheet -> reverted (0/6 moved) |
-| 21 Dec 19:54 | classifier | slot claimed - classifier running |
-| 21 Dec 19:30 | fixer | slot claimed - fixer running |
-| 21 Dec 19:57 | fixer | attempt 18_displacement -> reverted (8/61 moved) |
-| 21 Dec 20:02 | fixer | attempt 18_displacement -> reverted (0/5 moved) |
-| 21 Dec 20:02 | fixer | attempt 18_displacement -> reverted (0/61 moved) |
-| 21 Dec 20:04 | fixer | slot FORCED released - no reason given |
-| 21 Dec 21:13 | fixer | slot claimed - fixer running |
-| 21 Dec 21:16 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
-| 21 Dec 21:21 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
-| 21 Dec 21:33 | fixer | attempt regression:05_round_company_seal_curved_text -> reverted (0/42 moved) |
-| 21 Dec 21:35 | fixer | slot FORCED released - 4 measured attempts on pending row 1, all reverted with numbers; no subagents deployed - the shared slot was released to this run 23 minutes in, and the four Drive measurements on 05 (each a build, a  |
-| 21 Dec 21:55 | fixer | slot claimed - fixer running |
-| 21 Dec 23:02 | fixer | slot FORCED released - no reason given |
 | 21 Dec 23:10 | fixer | slot claimed - fixer running |
 | 21 Dec 23:37 | fixer | attempt regression:041122-Account_Opening_Form -> reverted (1/? moved) |
 | 22 Dec 01:02 | fixer | slot claimed - fixer running |
