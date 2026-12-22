@@ -2495,3 +2495,4 @@
 {"t": 1797959472.2340117, "ist": "22:41:12", "ev": "beat", "d": "score-slice: slice 1 starting, 197 to go"}
 {"t": 1797959485.430875, "ist": "22:41:25", "ev": "beat", "d": "p2w.py: scoring 321_auditors_report (2 in this pass)"}
 {"t": 1797959496.7328582, "ist": "22:41:36", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (4 in this pass)"}
+{"t": 1797959507.7538252, "ist": "22:41:47", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (6 in this pass)"}
