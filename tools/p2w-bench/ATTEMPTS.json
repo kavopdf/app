@@ -5651,6 +5651,57 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
+ "regression:52_one_cm_margin_wide_body": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "22 Dec 05:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 1
+   },
+   {
+    "at": "22 Dec 05:57",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 1
+   },
+   {
+    "at": "2026-12-22 05:57",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+    "total": 1
+   }
+  ],
+  "last": "22 Dec 05:57",
+  "last_engine": "ec8a8f768+99f0692a03",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "lead"
+  ],
+  "pending_moved": 1,
+  "reason": "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt).",
+  "reasons": [
+   "cellbox on pending row 2 (uncommitted arm, so a lead not a moved count): Google line box r=1.15 paid out of w:before inside table cells, pitch invariant. Google med_dy 8.00 -> 6.17, worst 10.30 -> 8.10, 38 of 38 matched, page 1. Improves, does not clear (tolerance 3.15 pt)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "regression:59_landscape_mixed_portrait": {
   "attempts": 5,
   "history": [
