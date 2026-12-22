@@ -137,3 +137,26 @@ unchanged. This change touches no engine byte, so the corpus is untouched.
    is one tool's worth of work.
 3. `selfcheck.py` still times out at 25 s on five tools that legitimately need longer. A per-tool
    timeout, or a second pass at 120 s for the timeout class, would remove the last false positives.
+
+---
+
+## 4. TRYING TO PROVE THE SELFCHECK CHANGE WRONG
+
+Three synthetic tools written into `tools/p2w-bench/` and classified by `run_one()` directly:
+
+| synthetic tool | body | verdict |
+|---|---|---|
+| `silent_die.py` | `sys.exit(3)` | `(False, 'exit 3 with no message')` - **still BROKEN** |
+| `raises.py` | `raise ValueError("boom")` | `(False, 'ValueError: boom')` - **still BROKEN** |
+| `answers3.py` | `print("usage: x --a"); sys.exit(3)` | `(True, '')` - working |
+
+So the patch forgives exactly one thing: an exit code on a tool that answered. A tool that dies with
+no message and a tool that raises are both still reported. The three files were removed afterwards;
+nothing was committed from this test.
+
+**And `step.py` is not a regression.** `step.py --help` answers with a usage line and exit 0 in
+**29.0 s** against `selfcheck.py`'s `TIMEOUT = 25`, and the timeout is raised at `selfcheck.py:48`
+and returned at `:51`, before any line this patch touches. The `NEW step.py` line in `--save` is a
+clock, not a break - which is itself the next tool's worth of work: `TIMEOUT` is below the real
+answer time of at least five tools (`step.py` 29.0 s, plus `audit.py`, `prove_audit.py`,
+`variant-convert.py`, `verify_toolbox.py`, all in the timeout class on every run).
