@@ -1,17 +1,21 @@
 {
  "agents": [],
- "attempts": 3,
- "class": "t09_page_furniture",
+ "attempts": 4,
+ "class": "t06_encoding",
  "counted": [
   [
    "t09_page_furniture",
    2
+  ],
+  [
+   "t06_encoding",
+   2
   ]
  ],
- "docs_improved": 2,
+ "docs_improved": 4,
  "ended": null,
  "ended_ts": null,
- "kept": 1,
+ "kept": 2,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "21:58",

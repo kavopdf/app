@@ -6899,7 +6899,7 @@
   "status": "OPEN"
  },
  "t09_page_furniture": {
-  "attempts": 0,
+  "attempts": 1,
   "first_seen": null,
   "history": [
    {
@@ -6909,12 +6909,33 @@
     "pending_moved": 2,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 2
+   },
+   {
+    "at": "2026-12-22 22:18",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged.",
+    "total": 2
    }
   ],
-  "last": null,
-  "outcomes": [],
+  "last": "22 Dec 22:18",
+  "last_engine": "ec8a8f768",
+  "last_moved": 2,
+  "last_moved_from": "google",
+  "last_total": 2,
+  "outcomes": [
+   "kept"
+  ],
   "pending_moved": 2,
-  "reason": "",
+  "reason": "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged.",
+  "reasons": [
+   "verify_txt t09 grouped elements by folded text alone; band is now part of the identity. Restamp over 244: 2 newly clean on t09, 0 newly failing, 242 unchanged."
+  ],
   "requeues": 0,
   "status": "OPEN"
  },
