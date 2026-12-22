@@ -35965,3 +35965,13 @@
 {"t": 1797898311.9839044, "ist": "05:41:51", "ev": "beat", "d": "corpus-slice: 60 of 79 converted"}
 {"t": 1797898319.21822, "ist": "05:41:59", "ev": "beat", "d": "corpus-slice: 70 of 79 converted"}
 {"t": 1797898326.9187374, "ist": "05:42:06", "ev": "beat", "d": "corpus-slice: 79 of 79 converted"}
+{"t": 1797898354.9962604, "ist": "05:42:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797898356.7735965, "ist": "05:42:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797898356.8217854, "ist": "05:42:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797898361.3389766, "ist": "05:42:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797898365.816499, "ist": "05:42:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797898381.981848, "ist": "05:43:01", "ev": "attempt", "d": "regression:22_invoice_four_columns_txtpos -> reverted"}
+{"t": 1797898382.0028725, "ist": "05:43:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797898382.0229342, "ist": "05:43:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797898386.484405, "ist": "05:43:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797898411.2764792, "ist": "05:43:31", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}

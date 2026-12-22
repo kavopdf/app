@@ -1,13 +1,13 @@
 {
- "started_ts": 1797896788.1741195,
- "started": "05:16",
- "ended_ts": null,
- "ended": null,
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [],
+ "attempts": 2,
+ "class": "regression:22_invoice_four_columns_txtpos",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "05:16",
+ "started_ts": 1797896788.1741195
 }

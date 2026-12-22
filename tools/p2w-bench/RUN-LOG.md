@@ -1,4 +1,3 @@
-| 19 Dec 02:00 | fixer | slot claimed - fixer running |
 | 19 Dec 02:29 | fixer | slot claimed - fixer running |
 | 19 Dec 03:16 | fixer | slot claimed - fixer running |
 | 19 Dec 04:05 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/244 moved) |
@@ -198,3 +197,4 @@
 | 22 Dec 04:53 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
 | 22 Dec 04:55 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
 | 22 Dec 05:16 | fixer | slot claimed - fixer running |
+| 22 Dec 05:43 | fixer | attempt regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved) |
