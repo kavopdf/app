@@ -7,8 +7,6 @@
 | 22 Dec 13:05 | fixer | build-engine | started |
 | 22 Dec 13:05 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 15:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 15:01 | fixer | build-engine | started |
-| 22 Dec 15:01 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 15:04 | fixer | build-engine | started |
 | 22 Dec 15:04 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 15:05 | fixer | build-engine | started |
@@ -396,13 +394,15 @@
 | 22 Dec 19:27 | fixer | build-engine | started |
 | 22 Dec 19:27 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 19:27 | fixer | claim | fixer claimed the slot |
-| 22 Dec 19:31 | fixer | build-engine | started |
-| 22 Dec 19:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 19:31 | fixer | build-engine | started |
-| 22 Dec 19:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 19:31 | fixer | build-engine | started |
-| 22 Dec 19:31 | fixer | build-engine | engine unchanged, compile skipped |
-| 22 Dec 19:32 | fixer | build-engine | started |
-| 22 Dec 19:32 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 19:27 | fixer | build-engine | started |
+| 22 Dec 19:27 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 19:29 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 22 Dec 19:30 | fixer | build-engine | started |
+| 22 Dec 19:30 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 19:30 | fixer | build-engine | started |
+| 22 Dec 19:30 | fixer | build-engine | engine unchanged, compile skipped |
+| 22 Dec 19:30 | fixer | claim | fixer claimed the slot |
+| 22 Dec 19:30 | fixer | build-engine | started |
+| 22 Dec 19:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 19:32 | fixer | build-engine | started |
 | 22 Dec 19:32 | fixer | build-engine | engine unchanged, compile skipped |

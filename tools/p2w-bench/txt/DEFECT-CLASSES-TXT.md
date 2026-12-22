@@ -26,7 +26,7 @@ structure checks, and they hold the largest block of .txt failures.
 
 | check | what it means | documents | status | share |
 |---|---|---:|---|---:|
-| `t15_page_width` | structure check | 22 | OPEN | 9% |
+| `t15_page_width` | structure check | 21 | OPEN | 9% |
 | `t16_columns` | structure check | 7 | OPEN | 3% |
 | `t18_structure` | structure check | 2 | OPEN | 1% |
 

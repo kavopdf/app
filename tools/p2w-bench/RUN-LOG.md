@@ -1,11 +1,3 @@
-| 19 Dec 17:24 | fixer | attempt regression:eq-fraction-03 -> reverted (0/4 moved) |
-| 19 Dec 18:00 | fixer | slot claimed - fixer running |
-| 19 Dec 18:18 | fixer | slot claimed - fixer running |
-| 19 Dec 18:45 | fixer | attempt open:very-long-single-column-table -> kept (3/? moved) |
-| 19 Dec 18:46 | fixer | attempt open:table-across-page-break-repeated-header -> kept (1/? moved) |
-| 19 Dec 18:46 | fixer | attempt open:one-page-rotated-180-degrees -> kept (1/? moved) |
-| 19 Dec 19:25 | fixer | attempt regression:gst-invoice-multipage-item-table -> reverted (0/? moved) |
-| 19 Dec 19:26 | fixer | slot FORCED released - no reason given |
 | 19 Dec 20:06 | fixer | slot claimed - fixer running |
 | 19 Dec 20:53 | fixer | slot claimed - fixer running |
 | 19 Dec 20:53 | fixer | slot claimed - fixer running |
@@ -198,4 +190,11 @@
 | 22 Dec 19:24 | fixer | slot claimed - fixer running |
 | 22 Dec 19:24 | fixer | slot claimed - fixer running |
 | 22 Dec 19:27 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
+| 22 Dec 19:30 | fixer | slot claimed - fixer running |
 | 22 Dec 19:30 | fixer | slot claimed - fixer running |

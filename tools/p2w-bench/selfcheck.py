@@ -60,8 +60,26 @@ def run_one(name):
     # Nothing is wrong with them. A tool is broken when it raises - a traceback in its stderr - not
     # when it declines the flag we happened to pick. Exit 1 and 2 without a traceback are a usage
     # message, which is a working tool answering a bad argument.
+    # AND THE EXIT CODE IS NOT THE TEST, THE OUTPUT IS. The line above this one used to read
+    # `p.returncode in (1, 2)`, which is the same rule one exit code short: this pipeline's own
+    # gates refuse with exit 3, and three of them were therefore reported BROKEN on every run.
+    #
+    # Measured 22 Dec on this clone, `--help` on each, rc / bytes on stdout / bytes on stderr:
+    #   classpick.py  rc 3  0 / 187   "refused: PENDING FIRST: 31 item(s) you can close"
+    #   ratchet.py    rc 3  2076 / 0  a full report ending "re-measure the documents named above"
+    #   txt_rank.py   rc 3  536 / 0   a full report ending "re-measure the corpus, or reset"
+    # None of the three raises. Each answers, in prose, with the reason it will not run - which is
+    # exactly what the brief calls a working tool ("a tool that answers --help with a usage line").
+    # Ratchet is the regression rule and classpick is the gate that refuses a new class while
+    # pending work is open: a fixer that reads "ratchet.py BROKEN" in its own selfcheck cannot
+    # trust the gate it must pass before every commit, and the 22 false BROKENs around them are
+    # what makes the whole list something a run learns to skim.
+    #
+    # The detector is not weakened. A tool that raises still fails on its traceback, and a tool
+    # that dies with no output at all still fails on the branch below - only a tool that ANSWERED
+    # is forgiven the number it chose to answer with.
     _err = p.stderr or ""
-    if "Traceback (most recent call last)" not in _err and p.returncode in (1, 2):
+    if "Traceback (most recent call last)" not in _err and ((p.stdout or "") or _err):
         return True, ""
     err = _err.strip().splitlines()
     why = err[-1][:120] if err else "exit %d with no message" % p.returncode
