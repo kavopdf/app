@@ -2564,6 +2564,35 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing"
  },
+ "open:bank-statement-5-pages": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-22 21:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell that holds no text of its own takes no paragraphs - the untrimmed `pieces` "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+    "total": null
+   }
+  ],
+  "last": "22 Dec 21:54",
+  "last_engine": "ec8a8f768",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part.",
+  "reasons": [
+   "Pinned-debt scope on the FOOTERGAP arm. LO 45->46 (44_header_footer cleared) on bank-statement-5-pages and on table-across-page-break-repeated-header, neutral on 3 more. But Google: bank-statement-5-pages 5->6 pages REFUSED, table-across-page-break-repeated-header 3->4 REFUSED. A new refusal on the primary renderer, so reverted in full. What it proved: the arm is not the defect. cellGrowPinnedTw reads 0 on a page where Google applies ~189 pt of growth, so the pinned instrument is the broken part."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "open:form16-part-b": {
   "attempts": 3,
   "history": [
