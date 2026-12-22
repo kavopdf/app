@@ -4941,7 +4941,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:02_stamp_rotated_15deg_upleft": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -4957,9 +4957,15 @@
     "outcome": "lead",
     "reason": "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched.",
     "total": 1
+   },
+   {
+    "at": "2026-12-22 07:27",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "22 Dec 06:03",
+  "last_attempt": "2026-12-22T01:57Z",
   "last_engine": "ec8a8f768+99f0692a03",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -4972,6 +4978,7 @@
    "cellbox on pending row 1 (arm uncommitted, so a lead): Google med_dy 27.90 -> 24.45, worst 183.60 -> 27.56, 86 of 88 matched (2 missing is the pre-existing 04_chars_missing), page 1. Improves the displacement, does not clear, and leaves 04_chars_missing, 13_text_colours, 35_rotation, 59_shape_anchor untouched."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "regression:041122-Account_Opening_Form": {
