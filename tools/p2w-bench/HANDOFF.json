@@ -1,6 +1,29 @@
 {
  "agents": [
   {
+   "id": "Accosliver-01",
+   "class": "Account_Opening_Form_Fillable_filled",
+   "angle": "sliver",
+   "question": "why is the table heading emitted twice, one copy into a 456-twip column at 1 pt",
+   "expected": "the code path that writes one page object's text into two cells",
+   "deployed": "16:53",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-21T16:53"
+  },
+  {
+   "id": "Expl6W8WYNMFV09VFV8XHVVGVB6JK6-01",
+   "class": "Explore",
+   "angle": "6W8WYNMFV09VFV8XHVVGVB6JK6",
+   "question": "the source row pitch for the 47 one-check documents, measured",
+   "expected": "22:52",
+   "deployed": "21:06",
+   "status": "landed",
+   "finding": "FINDINGS/21DEC-ROW-HEIGHT-NEVER-OVERSHOOTS-THE-SOURCE-PITCH-MEASURED-47-21DEC-explore.md",
+   "deployed_at": "2026-12-21T21:06",
+   "landed_at": "2026-12-21T21:06"
+  },
+  {
    "id": "Expl5PG5FY0T7Y9BE8AFDQ08K21FD8-01",
    "class": "Explore",
    "angle": "5PG5FY0T7Y9BE8AFDQ08K21FD8",
@@ -247,33 +270,9 @@
    "finding": "tools/p2w-bench/txt/RANKING-TXT.csv",
    "deployed_at": "2026-12-22T19:40",
    "landed_at": "2026-12-22T19:40"
-  },
-  {
-   "id": "44_hA-01",
-   "class": "44_header_footer",
-   "angle": "A",
-   "question": "is the check a true positive on bank-statement-5-pages",
-   "expected": "22:05",
-   "deployed": "22:03",
-   "status": "landed",
-   "finding": "TRUE POSITIVE. Source really carries 9 header lines (y 45.60-81.57) and 2 footer lines (y 811.41) repeated on all 5 pages; the check's rule (repeat across >=2 pages, digits normalised) picks up exactly that. Reproduced the miss independently: 10 of 55 band lines, the two foot lines on each page, landing 196.1 pt high.",
-   "deployed_at": "2026-12-22T22:03",
-   "landed_at": "2026-12-22T22:03"
-  },
-  {
-   "id": "18_dB-01",
-   "class": "18_displacement",
-   "angle": "B",
-   "question": "which term inside fitPage turns a 4385-tw gap into 472",
-   "expected": "22:10",
-   "deployed": "22:03",
-   "status": "landed",
-   "finding": "CORRECTED MY READING: fitPage reduces nothing (4385 tw in, 4385 tw out; room 4645). spacing() emits 4247 = before + line - box(147), and the FOOTERGAP arm's shaveLastGap(3775) takes it to 472. Also: -Dp2w.noshave=1 does NOT gate that arm.",
-   "deployed_at": "2026-12-22T22:03",
-   "landed_at": "2026-12-22T22:03"
   }
  ],
- "context": "Stage B, row 1 open:bank-statement-5-pages, attempt 1 of 3 reverted. THE ROW IS THE 35.2 pt, NOT THE SHAVE. Measured in Google's own export (kept: p2w/gverify/gd/bank-statement-5-pages.refused.pdf): LO's last body line 588.8, GOOGLE's 624.0. Google lays this 25-row table 35.2 pt taller than the source. The foot is drawn at 811.41, so the gap is 187.4 pt + a line box against a 841.89 sheet: the body must end near 629 and it ends at 624 - 5 pt short. NO SHAVE VALUE FIXES IT: 3775 tw refused the page, zero refused it too, and the band floor is 757.7 while 18_displacement's tolerance is 4.48 pt, so no foot position clears both 44 and 18. Attempt 2 must attack the table's Google line box: 25 cell paragraphs written w:trHeight w:val=360 w:hRule=atLeast against an 18.4 pt source row pitch, where googleLineExcessTw charges 151 tw per cell paragraph and the measured growth is 1.4 pt per row. cellGrowTw (188.75 pt) and cellGrowPinnedTw (0) are both wrong about it by an order of magnitude in opposite directions - do not use either as a dose. fitPage returns the gap unchanged; GAP_CAP_TW is 20000 and pageFits is true on all 5 pages. Google instrument: gh release create + upload + gcheck.py --tag --suffix --stems-from, 5 docs ~60 s.",
+ "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
  "history": [
   {
    "at": "09:10",
@@ -384,9 +383,25 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 179 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 190 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
+  {
+   "at": "15:35",
+   "text": "attempt 3 on regression:Account_Opening_Form_Fillable_filled -> lead"
+  },
+  {
+   "at": "16:27",
+   "text": "attempt 4 on regression:Account_Opening_Form_Fillable_filled -> kept (1/244 moved)"
+  },
+  {
+   "at": "16:53",
+   "text": "agent deployed: Account_Opening_Form_Fillable_filled / page-fit - can the drawn size come from the text matrix's scaleY while the line pitch and p"
+  },
+  {
+   "at": "16:53",
+   "text": "agent deployed: Account_Opening_Form_Fillable_filled / sliver - why is the table heading emitted twice, one copy into a 456-twip column at 1 pt"
+  },
   {
    "at": "18:36",
    "text": "attempt 5 on regression:351_omr_answer_sheet -> reverted (0/6 moved)"
@@ -610,27 +625,11 @@
   {
    "at": "19:40",
    "text": "agent landed: txt / B -> tools/p2w-bench/txt/RANKING-TXT.csv"
-  },
-  {
-   "at": "22:03",
-   "text": "agent deployed: 44_header_footer / A - is the check a true positive on bank-statement-5-pages"
-  },
-  {
-   "at": "22:03",
-   "text": "agent deployed: 18_displacement / B - which term inside fitPage turns a 4385-tw gap into 472"
-  },
-  {
-   "at": "22:03",
-   "text": "agent landed: 44_hA-01 /  -> TRUE POSITIVE. Source really carries 9 header lines (y 45.60-81.57) and 2 footer lines (y 811.41) repeated on all 5 pages; the check's rule (repeat across >=2 pages, digits normalised) picks up exactly that. Reproduced the miss independently: 10 of 55 band lines, the two foot lines on each page, landing 196.1 pt high."
-  },
-  {
-   "at": "22:03",
-   "text": "agent landed: 18_dB-01 /  -> CORRECTED MY READING: fitPage reduces nothing (4385 tw in, 4385 tw out; room 4645). spacing() emits 4247 = before + line - box(147), and the FOOTERGAP arm's shaveLastGap(3775) takes it to 472. Also: -Dp2w.noshave=1 does NOT gate that arm."
   }
  ],
  "plan": "",
  "run": {
-  "started": "21:18",
+  "started": "21:58",
   "ended": null,
   "ended_how": null
  }

@@ -1,3 +1,9 @@
+| 21 Dec 11:23 | fixer | slot FORCED released - no reason given |
+| 21 Dec 11:23 | fixer | slot claimed - fixer running |
+| 21 Dec 11:28 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
+| 21 Dec 11:30 | fixer | attempt regression:07_stamp_over_table -> reverted (0/? moved) |
+| 21 Dec 11:53 | fixer | slot claimed - fixer running |
+| 21 Dec 11:53 | fixer | slot claimed - fixer running |
 | 21 Dec 12:20 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> reverted (0/42 moved) |
 | 21 Dec 12:32 | fixer | attempt regression:balance-sheet-two-columns-of-figures -> lead |
 | 21 Dec 12:34 | fixer | slot FORCED released - no reason given |
@@ -198,3 +204,11 @@
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
+| 22 Dec 22:00 | fixer | slot claimed - fixer running |
