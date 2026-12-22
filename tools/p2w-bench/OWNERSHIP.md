@@ -415,3 +415,22 @@ not the docx engine - a `txt:` row is the .txt product.
 **Nothing else about the .txt half changes.** Its ranking, defect classes, ratchet, engine stamp,
 freshness check and `txt-gate/regress-txt-gate.sh` are its own and stay as they are. This rule adds
 the missing exit condition and the missing queue rows, and touches neither.
+
+## 4n. LANDED, 22 DEC - DO NOT REDO THESE FOUR
+
+Committed as `7cf093e`. They are in the tree you clone; there is nothing to apply and no patch to
+fetch. A release tagged `agentfix-*` from 22 Dec was deleted after it landed, so if one appears it is
+new work, not this.
+
+1. `round.py` - the release deadlock. The attempts gate wanted 3 against a median of 2 (39 of 60
+   runs) and the agents gate wanted 2 against 31 of 60. Each refusal held the claim, so the next
+   hourly run skipped a free slot and it aged out 45 minutes after a 27-minute run. A run that
+   recorded nothing still cannot release; one or two real attempts releases and the shortfall goes
+   to RUN-LOG.md.
+2. `OWNERSHIP.md` 4j - it said zero agents was allowed while `round.py` refused fewer than two.
+   Both now say two.
+3. `gverify.py` - `--plan 0 --restamp` and `--lo-stale 0 --restamp` measure every document on the
+   engine in the tree, and `--report` prints the clean count split by what produced it.
+4. `pending.py` - the failing .txt documents are queue rows, kind `txt`.
+
+Do not re-open these. If one of them is wrong, prove it with a measurement and say which line.
