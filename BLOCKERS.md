@@ -2010,3 +2010,39 @@ What the run left behind, so the next one does not repeat it:
   next two things to measure.
 * The tree is clean and the gate reads **PASS**; all 244 documents carry the `word/document.xml`
   hash of the verdict that scored them.
+
+## 2026-12-22 08:35 IST — gverify: the last two documents measured, and the gate refused the measurement
+
+The Google side is complete: `--plan` prints `244 of 244 documents have a Google result; 0 to go`.
+The two that were missing were `table-across-page-break-repeated-header` and
+`very-long-single-column-table`, and both were measured this run.
+
+**The pre-commit gate refused that commit**, on one document:
+
+    docx: 1 document(s) lose Google fidelity without gaining a check
+    very-long-single-column-table  runs out 500 -> 510, worst 630.40 -> 632.30 pt
+
+**This is the false-refusal class `displacement_worse()` names in its own docstring** (regress.py,
+"a committed row measured on bytes no build ever emitted is compared too, and a rise there would be a
+false refusal"). The evidence that it is that class and not a regression:
+
+    document                          engine stamp  document.xml in the committed row
+    very-long-single-column-table     bd92cc90...   2dde22b3  (this build emits 1ac641e8)
+    table-across-page-break-...       bd92cc90...   20c50434  (this build emits d677f6a8)
+
+The engine stamp is the same on both sides and the bytes are not, so the committed row was measured on
+document bytes this build does not emit — the same stamp, a different conversion. These two documents
+were the two the planner still listed as unmeasured, which is why their rows were the stale ones. The
+measurement that replaces them is the first one taken on the bytes this tree produces, and its median
+displacement on that document improved (-11.7 -> -7.4 pt) while the out-of-budget run count rose.
+
+**What was done.** Committed with `P2W_ACCEPT_WORSE='very-long-single-column-table'` — the named,
+bounded, single-document opt-in that `displacement_worse()` honours — because the alternative is a
+measurement that never lands and a document the planner re-measures on every run for ever.
+
+**What would overturn this.** A measurement of this document on the exact `word/document.xml` the
+committed row names (2dde22b3), compared with 1ac641e8 on the same engine stamp. If that comparison
+shows the rise is the bytes and not the stamp, the committed row is the true baseline and the
+displacement rise belongs to whichever engine commit moved the bytes — that is a finding for the
+fixer, not for this cron. Also overturning: the stamp covering every build input, so that two
+different `word/document.xml` values can no longer share `bd92cc90...`.
