@@ -144,3 +144,48 @@ reads **PASS**.
 **The next run's job, in order:** apply the patch, convert, then measure Google on the 164 documents that
 carry the construct — whole corpus, not a sample — and land it only if the clean count rises with no
 document refused and none worse.
+
+---
+
+# CORRECTION, 22 Dec, after the falsification pass: the MEASUREMENT stands, the EXPLANATION and the PATCH do not
+
+A second agent was deployed against this finding with one instruction — prove it wrong. It did, on five
+points, and every one of them checks out against the tree. The corrections are recorded here because a
+finding whose arithmetic is wrong is worse than no finding: the next run would have spent a corpus pass
+on it.
+
+**What survives.** The two Google exports are committed and re-readable: base `271.818 / 303.817`,
+probe `261.918 / 281.918`, and LibreOffice `262.001 / 282.001` on both arms. The document moved onto
+the page's baselines in Google and did not move in LibreOffice. That is a fact about two PDFs.
+
+**What does not survive.**
+
+1. **"The baseline sits at the box foot" is REFUTED.** `DocxWriter.java:463` is `LINE_BASE = 0.8f`: the
+   baseline sits at **0.8 × box**, which is why LibreOffice reads `262.001 = 261.5 + 0.8 × 0.65`. My
+   `261.5 + 13.0 = 274.5` model is wrong; the PDF reads 271.818. The two deltas reproduce because two
+   errors cancel — the probe pays **0.8Δ at the page top** (through `w:pgMar`) and **1.0Δ at the
+   paragraph**. One payment of one Δ, as the finding claimed, it is not.
+2. **"Google ignores `exact` and lays 1.18 em" is REFUTED as stated.** `LINE_FACTOR = 1.15f`
+   (`DocxWriter.java:243`) and the probe's own export shows Google laying **13.000 pt for a declared
+   13.000 pt**, i.e. `max(declared, floor)`, not a fixed 1.18 em. `GOOGLE_LINE_EM`'s own comment says it
+   "is never written into the XML" — the patch writes it.
+3. **The patch does not reproduce its own evidence.** `googleLineBox` never mentions `w:pgMar`, so on
+   `415_inline_images` it translates the second paragraph and leaves the first where it was: predicted
+   **40/42, unchanged**, and a **2.40 pt LibreOffice lift** per translated line. `make_probe.py` is also
+   wrong — it emits `w:top="4983"`, not the probe's 5032, and moves LO 2.40 pt. **`PATCHES/22DEC-body-line-box-gated.patch`
+   is REFUTED. Do not apply it.** The probe artifacts are still true; the code that was supposed to
+   reproduce them is not.
+4. **There is already a better implementation of this arm, dormant, at HEAD:** `tools/p2w-bench/linebox.py`
+   (8 660 bytes), with guards this patch does not have — `max(sz)` not first `sz`, a text guard, and the
+   `LINE_BASE`-aware payment. Landing a weaker Java duplicate would split one arm into two.
+5. **A same-day finding measures a competing law**: `FINDINGS/GOOGLE-EXACT-LINEBOX-IS-2.29X-ITS-ASK-22DEC-fixer.md`
+   — Google delivers `w:line="L" exact` at **2.288 × L/20 pt** on the no-text carrier population. On that
+   population raising 13 → 260 tw adds ≈ 29.7 pt of advance against a 12.35 pt payment and pushes the line
+   **down ~15.9 pt**, past the 7.7 pt tail cap. The two laws are not reconciled, and the population that
+   separates them is exactly what a guard has to name.
+
+**So the honest state of this lever:** `18_displacement` is still the biggest thing in the corpus (217 of
+244, 47 alone), the construct is real and the repair direction is right, and **the arithmetic that pays for
+it is not yet right**. The next run should start from `linebox.py` — not from the patch committed here —
+reconcile the `max(declared, floor)` law against the 2.288× law by naming the population, and measure on
+the whole corpus.
