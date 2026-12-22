@@ -195,6 +195,11 @@ MAX_LINE_DRIFT = 1.5
 # half point PdfToWord.dedupe() uses (PdfToWord.java:3453, DUPLICATE_TOL = 0.5f).
 DUP_TOL = 0.5
 
+# A glyph that advances the pen by nothing occupies no horizontal space in the text layer.
+# Shaping engines emit one of these beside the real glyph they belong to, so the page draws
+# ONE character while the text layer carries TWO. See the second census in glyph_truth().
+ZERO_ADV_TOL = 0.05
+
 # Words that survive, as a share of the source's words.
 # THE BAR IS 99 %, NOT 98 %. A document is fixed only when it matches the original at 99 % or
 # better, and t01 was passing anything at or above 98 - so a .txt that lost one word in fifty was
@@ -1360,16 +1365,60 @@ def glyph_truth(path):
                 for _b in pg.get_text("rawdict").get("blocks", ()):
                     for _l in _b.get("lines", ()):
                         for _s in _l.get("spans", ()):
+                            _chars = _s.get("chars", ())
                             _pv = None
-                            for _c in _s.get("chars", ()):
+                            _counted = set()
+                            for _i, _c in enumerate(_chars):
                                 _ch = _c.get("c")
                                 if (_pv is not None and _ch and _ch == _pv[0]
                                         and abs(_c["origin"][0] - _pv[1]) < DUP_TOL
                                         and abs(_c["origin"][1] - _pv[2]) < DUP_TOL):
                                     _d = stats["dup_chars"]
                                     _d[_ch] = _d.get(_ch, 0) + 1
+                                    _counted.add(_i)
                                 else:
                                     _pv = (_ch, _c["origin"][0], _c["origin"][1])
+                            # A ZERO-ADVANCE GLYPH BESIDE ITS OWN TWIN IS ONE CHARACTER TOO.
+                            #
+                            # The same-point rule above cannot see this shape, because the
+                            # shaping engine puts the two copies at DIFFERENT origins: the
+                            # first advances the pen by nothing and the second carries the
+                            # ink. Measured 23 Dec on script-bengali-02, page 1: the layer
+                            # holds `\u099b` at x=424.70 with bbox 424.70-424.70 (width 0)
+                            # and again at x=428.99 with width 5.86. The rendered page draws
+                            # ONE `\u099b` - checked by rendering the crop at 12x - and the
+                            # .txt carries one, which is why t01 read 96.3 and t07 read
+                            # 733 against 728 for a .txt that lost nothing.
+                            #
+                            # The rule is narrow on purpose: the zero-advance glyph is
+                            # counted ONLY when the identical character sits beside it in
+                            # the SAME span carrying a real advance. A genuine loss cannot
+                            # hide here, because the copy that carries the ink stays in the
+                            # source census, so a .txt that dropped the visible character is
+                            # still charged for it. Measured over the corpus 23 Dec: 3
+                            # documents gain a subtraction (bengali 3 `\u099b` + 1 `\u09a4` + 1
+                            # `\u09b0`, malayalam 2 `\u0d24` + 1 `\u0d2a`, kannada 1 `\u0cc0`)
+                            # and no other document moves.
+                            for _i, _c in enumerate(_chars):
+                                if _i in _counted:
+                                    continue
+                                _ch = _c.get("c")
+                                if not _ch:
+                                    continue
+                                _bb = _c.get("bbox") or (0, 0, 0, 0)
+                                if (_bb[2] - _bb[0]) > ZERO_ADV_TOL:
+                                    continue
+                                for _j in (_i - 1, _i + 1):
+                                    if not (0 <= _j < len(_chars)):
+                                        continue
+                                    if _chars[_j].get("c") != _ch:
+                                        continue
+                                    _nb = _chars[_j].get("bbox") or (0, 0, 0, 0)
+                                    if (_nb[2] - _nb[0]) > ZERO_ADV_TOL:
+                                        _d = stats["dup_chars"]
+                                        _d[_ch] = _d.get(_ch, 0) + 1
+                                        _counted.add(_i)
+                                        break
             except Exception:
                 pass
             # Widget appearance streams: the filled values get_text() never reads.
