@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-jk5846ln/balance-sheet-and-profit-loss.pdf",
+  "render": "/scratch/tmp/lo-one-w3cstz71/balance-sheet-and-profit-loss.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -372,5 +372,5 @@
   "document": "balance-sheet-and-profit-loss",
   "name": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-jk5846ln/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-w3cstz71/balance-sheet-and-profit-loss.pdf"
 }

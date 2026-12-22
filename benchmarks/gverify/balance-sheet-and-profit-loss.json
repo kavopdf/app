@@ -1,296 +1,290 @@
 {
- "at": "2026-12-18T09:04:04",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0,
-   1
-  ],
-  "med_dx": -0.1,
-  "med_dy": -14.4,
-  "n_out": 168,
-  "out_runs": [
-   {
-    "abs_pt": 184.09,
-    "dy": -184.09,
-    "size": 6.4,
-    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-   },
-   {
-    "abs_pt": 184.09,
-    "dy": -184.09,
-    "size": 6.4,
-    "text": "Page 2 of 2"
-   },
-   {
-    "abs_pt": 178.12,
-    "dy": -178.12,
-    "size": 6.4,
-    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-   },
-   {
-    "abs_pt": 178.12,
-    "dy": -178.12,
-    "size": 6.4,
-    "text": "Page 1 of 2"
-   },
-   {
-    "abs_pt": 45.75,
-    "dy": -45.75,
-    "size": 7.2,
-    "text": "19"
-   },
-   {
-    "abs_pt": 41.6,
-    "dy": -41.6,
-    "size": 11.0,
-    "text": "Statement of Profit and Loss for the yea"
-   },
-   {
-    "abs_pt": 41.37,
-    "dy": -41.37,
-    "size": 12.0,
-    "text": "ORBIT POLYMERS PVT. LTD."
-   },
-   {
-    "abs_pt": 41.3,
-    "dy": -41.3,
-    "size": 6.8,
-    "text": "Table 2. Statement of profit and loss"
-   },
-   {
-    "abs_pt": 40.54,
-    "dy": -40.54,
-    "size": 6.4,
-    "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
-   },
-   {
-    "abs_pt": 39.25,
-    "dy": -39.25,
-    "size": 7.2,
-    "text": "24"
-   },
-   {
-    "abs_pt": 36.25,
-    "dy": -36.25,
-    "size": 7.2,
-    "text": "I.  Revenue from operations"
-   },
-   {
-    "abs_pt": 36.25,
-    "dy": -36.25,
-    "size": 7.2,
-    "text": "17"
-   },
-   {
-    "abs_pt": 36.25,
-    "dy": -36.25,
-    "size": 7.2,
-    "text": "8,412.60"
-   },
-   {
-    "abs_pt": 36.25,
-    "dy": -36.25,
-    "size": 7.2,
-    "text": "7,688.40"
-   },
-   {
-    "abs_pt": 34.99,
-    "dy": -34.99,
-    "size": 7.2,
-    "text": "III.  Total income"
-   },
-   {
-    "abs_pt": 34.99,
-    "dy": -34.99,
-    "size": 7.2,
-    "text": "8,499.04"
-   },
-   {
-    "abs_pt": 34.99,
-    "dy": -34.99,
-    "size": 7.2,
-    "text": "7,762.52"
-   },
-   {
-    "abs_pt": 32.99,
-    "dy": -32.99,
-    "size": 7.2,
-    "text": "    (b) Purchases of stock-in-trade"
-   },
-   {
-    "abs_pt": 32.99,
-    "dy": -32.99,
-    "size": 7.2,
-    "text": "412.44"
-   },
-   {
-    "abs_pt": 32.99,
-    "dy": -32.99,
-    "size": 7.2,
-    "text": "388.20"
-   },
-   {
-    "abs_pt": 31.74,
-    "dy": -31.74,
-    "size": 7.2,
-    "text": "    (d) Employee benefits expense"
-   },
-   {
-    "abs_pt": 31.74,
-    "dy": -31.74,
-    "size": 7.2,
-    "text": "21"
-   },
-   {
-    "abs_pt": 31.74,
-    "dy": -31.74,
-    "size": 7.2,
-    "text": "1,142.80"
-   },
-   {
-    "abs_pt": 31.74,
-    "dy": -31.74,
-    "size": 7.2,
-    "text": "1,048.66"
-   },
-   {
-    "abs_pt": 31.51,
-    "dy": 31.51,
-    "size": 7.2,
-    "text": "11"
-   },
-   {
-    "abs_pt": 30.59,
-    "dy": -30.59,
-    "size": 7.2,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 30.59,
-    "dy": -30.59,
-    "size": 7.2,
-    "text": "Note"
-   },
-   {
-    "abs_pt": 30.59,
-    "dy": -30.59,
-    "size": 7.2,
-    "text": "2025-26"
-   },
-   {
-    "abs_pt": 30.59,
-    "dy": -30.59,
-    "size": 7.2,
-    "text": "2024-25"
-   },
-   {
-    "abs_pt": 29.75,
-    "dy": -29.75,
-    "size": 7.2,
-    "text": "    (g) Other expenses"
-   },
-   {
-    "abs_pt": 29.75,
-    "dy": -29.75,
-    "size": 7.2,
-    "text": "23"
-   },
-   {
-    "abs_pt": 29.75,
-    "dy": -29.75,
-    "size": 7.2,
-    "text": "1,024.36"
-   },
-   {
-    "abs_pt": 29.75,
-    "dy": -29.75,
-    "size": 7.2,
-    "text": "948.72"
-   },
-   {
-    "abs_pt": 29.09,
-    "dy": -29.09,
-    "size": 7.2,
-    "text": "II.  Other income"
-   },
-   {
-    "abs_pt": 29.09,
-    "dy": -29.09,
-    "size": 7.2,
-    "text": "18"
-   },
-   {
-    "abs_pt": 29.09,
-    "dy": -29.09,
-    "size": 7.2,
-    "text": "86.44"
-   },
-   {
-    "abs_pt": 29.09,
-    "dy": -29.09,
-    "size": 7.2,
-    "text": "74.12"
-   },
-   {
-    "abs_pt": 28.5,
-    "dy": -28.5,
-    "size": 7.2,
-    "text": "V.  Profit before tax"
-   },
-   {
-    "abs_pt": 28.5,
-    "dy": -28.5,
-    "size": 7.2,
-    "text": "803.40"
-   },
-   {
-    "abs_pt": 28.5,
-    "dy": -28.5,
-    "size": 7.2,
-    "text": "445.86"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 81,
-    "page": 1,
-    "runs": 85,
-    "worst_over_tolerance": 79.52,
-    "worst_pt": 178.12
-   },
-   {
-    "budget": 5,
-    "every_run_out": true,
-    "n_out": 87,
-    "page": 2,
-    "runs": 87,
-    "worst_over_tolerance": 82.18,
-    "worst_pt": 184.09
-   }
-  ],
-  "runs_matched": 172,
-  "worst_dy": 184.1
- },
- "docxml": "d44306f0ca6cfc0af9ef4e45877b78e8c84eaa77e35291b59eb9077beb76afff",
- "engine": "a252139c6eb989ca",
+ "name": "balance-sheet-and-profit-loss",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-22T12:04:54",
+ "passed": 45,
+ "total": 47,
  "failed": [
   "18_displacement",
   "44_header_footer"
  ],
- "name": "balance-sheet-and-profit-loss",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 2 of 2 is true of this engine",
+ "want": 2,
  "pages": 2,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 2
+ "displacement": {
+  "med_dy": -8.6,
+  "worst_dy": 178.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 172,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 85,
+    "n_out": 82,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 172.39,
+    "worst_over_tolerance": 76.96
+   },
+   {
+    "page": 2,
+    "runs": 87,
+    "n_out": 86,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 178.36,
+    "worst_over_tolerance": 79.63
+   }
+  ],
+  "n_out": 168,
+  "out_runs": [
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Page 1 of 2"
+   },
+   {
+    "abs_pt": 40.01,
+    "dy": -40.01,
+    "size": 7.2,
+    "text": "19"
+   },
+   {
+    "abs_pt": 37.24,
+    "dy": 37.24,
+    "size": 7.2,
+    "text": "11"
+   },
+   {
+    "abs_pt": 37.04,
+    "dy": -37.04,
+    "size": 12.0,
+    "text": "ORBIT POLYMERS PVT. LTD."
+   },
+   {
+    "abs_pt": 35.87,
+    "dy": -35.87,
+    "size": 11.0,
+    "text": "Statement of Profit and Loss for the yea"
+   },
+   {
+    "abs_pt": 35.57,
+    "dy": -35.57,
+    "size": 6.8,
+    "text": "Table 2. Statement of profit and loss"
+   },
+   {
+    "abs_pt": 34.81,
+    "dy": -34.81,
+    "size": 6.4,
+    "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
+   },
+   {
+    "abs_pt": 33.51,
+    "dy": -33.51,
+    "size": 7.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "I.  Revenue from operations"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "17"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "8,412.60"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "7,688.40"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "    Total"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,398.33"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,077.19"
+   },
+   {
+    "abs_pt": 29.26,
+    "dy": -29.26,
+    "size": 7.2,
+    "text": "III.  Total income"
+   },
+   {
+    "abs_pt": 29.26,
+    "dy": -29.26,
+    "size": 7.2,
+    "text": "8,499.04"
+   },
+   {
+    "abs_pt": 29.26,
+    "dy": -29.26,
+    "size": 7.2,
+    "text": "7,762.52"
+   },
+   {
+    "abs_pt": 27.26,
+    "dy": -27.26,
+    "size": 7.2,
+    "text": "    (b) Purchases of stock-in-trade"
+   },
+   {
+    "abs_pt": 27.26,
+    "dy": -27.26,
+    "size": 7.2,
+    "text": "412.44"
+   },
+   {
+    "abs_pt": 27.26,
+    "dy": -27.26,
+    "size": 7.2,
+    "text": "388.20"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "    (a) Inventories"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "13"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,486.16"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,301.44"
+   },
+   {
+    "abs_pt": 26.49,
+    "dy": 26.49,
+    "size": 7.2,
+    "text": "2.  Current assets"
+   },
+   {
+    "abs_pt": 26.01,
+    "dy": -26.01,
+    "size": 7.2,
+    "text": "    (d) Employee benefits expense"
+   },
+   {
+    "abs_pt": 26.01,
+    "dy": -26.01,
+    "size": 7.2,
+    "text": "21"
+   },
+   {
+    "abs_pt": 26.01,
+    "dy": -26.01,
+    "size": 7.2,
+    "text": "1,142.80"
+   },
+   {
+    "abs_pt": 26.01,
+    "dy": -26.01,
+    "size": 7.2,
+    "text": "1,048.66"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Note"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "2025-26"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "2024-25"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "    (g) Other expenses"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "23"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "1,024.36"
+   }
+  ]
+ },
+ "docxml": "d44306f0ca6cfc0af9ef4e45877b78e8c84eaa77e35291b59eb9077beb76afff",
+ "engine": "bd92cc904b0c3beb",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }
