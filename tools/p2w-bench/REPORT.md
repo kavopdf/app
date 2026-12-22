@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-22 16:05
+# Fixer report - 2026-12-22 17:20
 
 ```
 # P2W Fixer - Run Report
 
-**22 Dec 2026 · slot 16:05 → 16:40 IST · 35 min**
+**22 Dec 2026 · slot 17:20 → running IST · 30 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - subagents: 1 deployed vs no FINDINGS filename carries openA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 30 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 31 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Restamp proof | 153 restamped row(s): 153 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-18T08:55:19 (99 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -39,17 +39,57 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `open:form16-part-b` by hand instead |
+| The rotation says | `18_displacement` - the run chose `open:balance-sheet-and-profit-loss` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:24 | **reverted** | 0/47 | ROW 1 OF THE PENDING LIST, ITS 18_displacement LEG. Attempt 3 of 3 on this row. THE ARM: foldTopGapPerSection - every page ends with its own section carrying that page's top gap as w:pgMar w:top, and the page's first w:before is set to 0. This is the construct the 22 Nov finding PROVED on bank-state |
+| 17:48 | **reverted** | 1/1 | The FOOTERGAP fallback (DocxWriter.java:2789 shaveLastGap) pays cellGrowTw without the pinned-growth discriminator the band arm above it applies, so a page whose growth is invented has its own footer gap taken anyway. Measured in Google through Drive on both builds: BEFORE 45/47, med_dy -14.4, foote |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the change was measured and then refused by the document itself, not by the
+> gate.
+>
+> The row's defect is not in the footer. `balance-sheet-and-profit-loss` renders at the right page
+> count in Google (2 -> 2) and 45 of 47 checks, and its two failures are one number: the footer lands
+> 184.09 pt above the y the page drew it at, on both pages.
+>
+> The engine's own instrumentation says where the 184 pt went. `-Dp2w.debugFlow=1
+> -Dp2w.debugBudget=1` reads, on page 1:
+>
+>     BUDGET written=16314 flow=16584 extra=1250 pinned=62 cellGrow=4000 budget=16836
+>     FOOTERGAP grow=4000 gave=4000 auto=12707
+>     FLOW page=1 flowTw=16584 budgetTw=16836 overTw=-252 needTw=16584 writtenTw=12707
+>
+> The page was UNDER its budget by 252 twips before anything was shaved, and it still gave up 4000
+> twips of its footer gap. The 4000 is a charge the engine invents: 25 rows of `w:trHeight
+> w:val="360" hRule="atLeast"` whose cell paragraphs declare `w:line="10"` at 7 pt, so
+> `googleLineExcessTw` charges Google's 8.05 pt box less the 10-twip exact line - about 151 twips a
+> row - for a row that cannot grow by it. `cellGrowPinnedTw` knows this and reads 62, i.e. 1.55
+> percent, which is the reading the code's own comment already calls "the growth is invented".
+>
+> The band arm reads that number (`pinned * 4 >= cellGrowTw`) and refused the charge. The fallback
+> twelve lines below it, `shaveLastGap`, did not read it, and took the 4000 twips anyway.
+>
+> So the fix looked certain, and the measurement refused it. With the fallback held to the same
+> discriminator, the footer moves 130 pt back towards its own y - dy -184.09 -> -42.49 on page 1 and
+> -63.87 on page 2, med_dy -14.4 -> -8.0, Google's page-1 ink 646.4 -> 776.3 against the source's
+> 817.8, page count 2 -> 2 - and the document goes **45/47 to 44/47**, because one gap moving from
+> -207 pt to -77 pt re-pairs which lines `23_line_pitch` groups into a column and pushes that median
+> past its 1.0 pt limit.
+>
+> A document that gets worse is not a fix, whatever the geometry says, so the engine went back to
+> HEAD and the corpus was reconverted. The 130 pt is real and the mechanism is proven; it is banked as
+> a finding and the row keeps its two remaining attempts.
+>
+> What the next attempt should not do: build another footer arm. The residual 42 pt is not the footer.
+> With the shave refused the page reads `flow=16584 budget=16836` - it fits - but `google=17564`, i.e.
+> `exact 16314` plus `extra 1250`, is 728 twips over, and `fitPage` spends those 728 out of the
+> footer's gap. `googleExtraTw` is the same kind of charge as `cellGrowTw`: a body-line box excess
+> billed to the page's height that Google is not applying here, since the body's own displacement is
+> med_dy -8.0. Ask the pinned question of `googleExtraTw` on body lines (DocxWriter.java:6337, :7301).
 
 ## The txt
 
@@ -66,18 +106,18 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_dExplore-03` | is 18_displacement (216 documents) a real rendering  | 16:38 | - | - |
+| `openA-01` | which engine code places the header band, the body t | 17:50 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:05 → 16:40 · 35 min |
+| Slot window | 17:20 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **16.3 min** — from 16:07:17, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **28 min of 35 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 45 |
+| Longest silence | **8.6 min** — from 17:20:49, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **18 min of 30 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,17 +125,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| fix - diagnose and change the engine | **16 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| build - compiling the engine | **3 min** | `###` |
+| fix - diagnose and change the engine | **5 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `#######` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
+| other - not attributed to a tool | **2 min** | `##` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 21 min, last heartbeat`
-- `open:form16-part-b -> reverted`
-- `heartbeat from a run that does not hold fixer: gverify: measuring the last 3 documents through Google`
+- `heartbeat from a run that does not hold fixer: gverify: measuring 3 remaining documents through Google`
+- `heartbeat from a run that does not hold fixer: gverify: LibreOffice backlog, 11 pairs not on the tree engine`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

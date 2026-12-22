@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dExplore-02",
-   "class": "18_displacement",
-   "angle": "Explore",
-   "question": "rank all 47 by how far each is from passing 18_displacement, and name the five closest",
-   "expected": "13:25",
-   "deployed": "13:40",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-21T13:40"
-  },
-  {
    "id": "acco-01",
    "class": "account-form-size",
    "angle": "",
@@ -268,6 +257,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-22T16:38"
+  },
+  {
+   "id": "openA-01",
+   "class": "open:balance-sheet-and-profit-loss",
+   "angle": "A",
+   "question": "which engine code places the header band, the body table start and the foot line, and what 18_displacement and 44_header_footer read - 476 lines, 58 file:line citations",
+   "expected": "17:26",
+   "deployed": "17:50",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-22T17:50"
   }
  ],
  "context": "19 Dec relay: STAGE A, Google 3 refused / LO 0 refused, 244 of 244 current on 76ea28c21e01ef34. The blank last page is a trailing spacer: -6 pt gives Google 12->11 on both forms with LO unchanged; -2 pt is NOT enough. cantSplit is inert in Google. Prakashan loses 60% of its text inside Google's import - not a height defect.",
@@ -381,13 +381,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 183 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 182 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "13:43",
-   "text": "attempt 33 on 18_displacement -> lead (0/47 moved)"
-  },
   {
    "at": "14:44",
    "text": "attempt 2 on regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved)"
@@ -623,6 +619,10 @@
   {
    "at": "17:48",
    "text": "attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)"
+  },
+  {
+   "at": "17:50",
+   "text": "agent deployed: open:balance-sheet-and-profit-loss / A - which engine code places the header band, the body table start and the foot line"
   }
  ],
  "plan": "",

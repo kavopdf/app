@@ -1,5 +1,3 @@
-| 19 Dec 10:30 | fixer | attempt 00_page_count -> reverted (0/3 moved) |
-| 19 Dec 11:00 | fixer | slot claimed - fixer running |
 | 19 Dec 11:12 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:13 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 19 Dec 11:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |

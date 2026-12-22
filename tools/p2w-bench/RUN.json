@@ -1,6 +1,8 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "openA-01"
+ ],
+ "attempts": 1,
  "class": "open:balance-sheet-and-profit-loss",
  "docs_improved": 0,
  "ended": null,
