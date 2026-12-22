@@ -73,3 +73,29 @@ why the foot alone carries a 135 pt error.
     java -Dp2w.debugFit=1        -cp $CP ConvertAll <shard> <out>   # no FITCLAMP line
     java -Dp2w.keepauto=0        -cp $CP ConvertAll <shard> <out>   # foot still 676.6
     soffice --headless --convert-to pdf form16-part-b.docx          # 2 pages, foot 676.6
+
+## The probe was run: neither traced pass writes the number in the file
+
+A temporary probe was installed at the one `spacing(...)` call `flowRow` uses (the paragraph's own
+spacing emitter), printing what reaches it, and reverted before commit. Same build, same document:
+
+    PROBEFOOT auto=false beforeTw=6580 lineTw=9 squeeze=1.000 boxTw=147 wouldWrite=6442 flowY=816.36 page=1
+    PROBEFOOT auto=true  beforeTw=6580 lineTw=9 squeeze=1.000 boxTw=147 wouldWrite=6442 flowY=816.36 page=1
+    PROBEFOOT auto=false beforeTw=6348 lineTw=9 squeeze=1.000 boxTw=147 wouldWrite=6210 flowY=816.41 page=2
+    PROBEFOOT auto=true  beforeTw=6348 lineTw=9 squeeze=1.000 boxTw=147 wouldWrite=6210 flowY=816.41 page=2
+
+`squeeze` is **1.000**, so the 0.611 ratio was a red herring. Both passes — exact and auto — carry
+beforeTw 6580 and would write **6442**. The file carries **3882**. The difference is 2560 twips,
+128 pt, and **no traced call produced it**.
+
+So the foot's paragraph is written by a third writer, after both of these ran, and that writer
+computes its gap from its own model: 3882 = 4020 + 9 − 147, so it believes the gap above the foot is
+4020 twips (201 pt) where the page drew 6580 (329 pt). The page is then re-emitted by that writer and
+the trace still shows the first pass's numbers, which is why the trace has been trustworthy-looking
+and wrong on this document.
+
+**The next run's first move is therefore not the probe above — it is to find the writer.** Grep for
+every place `pg.setLength(0)` or a page buffer is re-emitted, and for every second call of `spacing(`
+on a page after `ctx.autoPage` has been set (the candidate is the `flowFromBox` emitter at line 7303,
+which the autoPage rewrite may reach with a recomputed `beforeTw`). Whichever it is, it is the only
+code that can turn 6580 into 4020, and it is invisible to `-Dp2w.traceLines`.
