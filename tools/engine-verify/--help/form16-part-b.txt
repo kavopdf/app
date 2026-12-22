@@ -1,0 +1,76 @@
+          FORM 16                 Certificate under section 203 of the Income-tax Act, 1961 for tax deducted at source      PART B
+                                                                                                                        See rule 31(1)(b)
+
+          Name and address of the employer                                                              Certificate no. NPI/F16/2025-26/0447
+          Nirvaan Packaging Industries                                                                          Assessment year 2026-27
+                                                                                                           Period: 01.04.2025 to 31.03.2026
+          Gat No. 88, Chakan Industrial Area, Pune 410501
+          TAN: PNEN04412B  ·  PAN: AABCN4455K
+
+          Name and address of the employee
+          Sandeep Kulkarni
+          Flat 402, Shree Residency, Chakan, Pune 410501
+          PAN: AKPPK4421L  ·  Employee code NPI-2019-0447
+
+          Table 1. Details of salary paid and deductions
+           Sl.     Particulars                                                                     Amount (Rs)           Amount (Rs)
+            1      Gross salary
+                    (a) Salary as per provisions of section 17(1)                                   5,16,000.00
+                    (b) Value of perquisites under section 17(2)                                      24,000.00
+                    (c) Profits in lieu of salary under section 17(3)                                      0.00
+                    Total gross salary                                                                                    5,40,000.00
+            2      Less: allowances exempt under section 10
+                    (a) House rent allowance under section 10(13A)                                  1,03,200.00
+                    (b) Leave travel allowance                                                             0.00
+                    Total exempt allowances                                                                               1,03,200.00
+            3      Balance (1 – 2)                                                                                        4,36,800.00
+            4      Deductions under section 16
+                    (a) Standard deduction under section 16(ia)                                       50,000.00
+                    (b) Entertainment allowance under section 16(ii)                                       0.00
+                    (c) Professional tax under section 16(iii)                                         2,400.00
+            5      Income chargeable under the head Salaries                                                              3,84,400.00
+
+          Form 16 Part B  ·  Nirvaan Packaging Industries  ·  TAN PNEN04412B                                                Page 1 of 2
+
+          FORM 16                 Certificate under section 203 of the Income-tax Act, 1961 for tax deducted at source      PART B
+                                                                                                                        See rule 31(1)(b)
+
+          Employee: Sandeep Kulkarni  ·  PAN AKPPK4421L  ·  Form 16 Part B, continued
+          Table 2. Chapter VI-A deductions and tax computation
+           Sl.     Particulars                                                                     Eligible (Rs)         Allowed (Rs)
+            6      Deductions under Chapter VI-A
+                    (a) Section 80C — provident fund and life insurance                             1,50,000.00           1,50,000.00
+                    (b) Section 80CCD(1B) — national pension system                                   50,000.00             50,000.00
+                    (c) Section 80D — medical insurance                                               25,000.00             25,000.00
+                    (d) Section 80TTA — interest on savings accounts                                   9,800.00              9,800.00
+                    Total Chapter VI-A deductions                                                                         2,34,800.00
+            7      Total income (5 – 6)                                                                                   1,49,600.00
+            8      Tax on total income                                                                                           0.00
+            9      Rebate under section 87A                                                                                      0.00
+           10      Surcharge                                                                                                     0.00
+           11      Health and education cess at 4 per cent                                                                       0.00
+           12      Total tax payable                                                                                             0.00
+           13      Tax deducted at source during the year                                                                        0.00
+           14      Balance tax payable / (refundable)                                                                            0.00
+
+          Verification
+          I, A. Deshpande, do hereby certify that the information given above is correct and complete and that the amount of tax deducted at source is in accordance with the
+          provisions of the Income-tax Act, 1961.
+          Place: Pune
+          Date: 31 May 2026
+
+                                                                                                         For Nirvaan Packaging Industries
+                                                                                                      Authorised signatory  ·  TAN PNEN04412B
+
+          Note: this certificate is issued in respect of salary income only. Income from other sources, if any, has not been considered.
+
+
+
+
+
+
+
+
+
+
+          Form 16 Part B  ·  Nirvaan Packaging Industries  ·  TAN PNEN04412B                                                Page 2 of 2

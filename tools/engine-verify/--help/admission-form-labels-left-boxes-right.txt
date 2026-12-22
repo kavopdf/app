@@ -1,0 +1,32 @@
+                MERIDIAN INSTITUTE OF TECHNOLOGY                                                        FORM ADM-01
+           MI
+                Approved by AICTE  ·  Affiliated to VTU  ·  Belagavi 590014                        Academic year 2027-28
+         Application for admission to the first year
+         Please write in block letters. Fields marked * are mandatory.
+         1.  Full name of the applicant *
+         2.  Date of birth *  (DD / MM / YYYY)
+         3.  Gender *
+         4.  Category *  (GM / OBC / SC / ST)
+         5.  Nationality
+         6.  Aadhaar number
+         7.  Mobile number *
+         8.  E-mail address *
+         9.  Father’s name *
+         10.  Mother’s name *
+         11.  Permanent address *
+
+         12.  Qualifying examination *
+         13.  Board / university
+         14.  Year of passing *
+         15.  Aggregate marks obtained *
+         16.  Aggregate percentage *
+         17.  Physics / Chemistry / Mathematics marks
+         18.  Entrance examination  (KCET / COMEDK)
+         19.  Rank obtained
+         20.  Choice of branch *
+         21.  Hostel accommodation required  (Yes / No)
+         22.  Name of guardian and contact number
+         Declaration
+         I declare that the particulars furnished above are true and correct to the best of my knowledge, and that I have not been debarred from admission by any institution.
+         Office use only: application received on ____________  ·  fee receipt no. ____________
+          Signature of applicant                                                    Signature of parent / guardian

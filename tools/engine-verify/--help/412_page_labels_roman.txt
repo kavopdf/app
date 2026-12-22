@@ -1,0 +1,19 @@
+        Cover
+        This is physical page 1 of the file.
+        The PDF page labels give it a different, human-facing number.
+
+        Front matter 2
+        This is physical page 2 of the file.
+        The PDF page labels give it a different, human-facing number.
+
+        Front matter 3
+        This is physical page 3 of the file.
+        The PDF page labels give it a different, human-facing number.
+
+        Body page 1
+        This is physical page 4 of the file.
+        The PDF page labels give it a different, human-facing number.
+
+        Body page 2
+        This is physical page 5 of the file.
+        The PDF page labels give it a different, human-facing number.

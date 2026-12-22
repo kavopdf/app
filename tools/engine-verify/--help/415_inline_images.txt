@@ -1,0 +1,2 @@
+        The checkerboard above is an inline image - BI ... ID ... EI.
+        It has no object number and lives inside the content stream.

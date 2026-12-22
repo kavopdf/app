@@ -1,0 +1,12 @@
+        Invoice line item - corrugated carton 5-ply
+        Quantity 1,000   Rate 78.00   Amount 78,000.00
+
+
+        Invoice line item - corrugated carton 5-ply
+        Quantity 1,000   Rate 78.00   Amount 78,000.00
+
+
+        Invoice line item - corrugated carton 5-ply
+        Quantity 1,000   Rate 78.00   Amount 78,000.00
+
+        The three blocks above are one Form XObject drawn three times.

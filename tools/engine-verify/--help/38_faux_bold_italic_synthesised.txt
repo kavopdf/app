@@ -1,0 +1,34 @@
+          SRI VINAYAKA INSTITUTE OF TECHNOLOGY
+          Department of Civil Engineering  •  Kengeri Campus, Bengaluru 560 060
+
+          PROJECT REPORT — CIVIL
+          Study of self-compacting concrete using quarry dust as partial replacement
+          Submitted in partial fulfilment of the requirements for the degree of Bachelor of Engineering
+             Mix         Cement       Quarry dust     Fine aggregate  Water       Strength (MPa)
+             M1             420               0              760        186              38.4
+             M2             420             190              570        186              41.2
+             M3             420             380              380        186              43.8
+             M4             420             570              190        186              40.1
+
+          The mixes were prepared with a water to binder ratio of 0.44 and tested at twenty eight days. The workability was
+          measured by the slump flow test, and all mixes satisfied the EFNARC specification for self-compacting concrete.
+
+
+
+
+          Note on this file: bold and italic on this page are synthesised, not real faces.
+          The bold is a stroke drawn over the fill; the italic is a shear applied to the
+          text matrix. A Word file that names a real bold or italic face is not faithful here.
+
+          Guide: Dr. H. S. Prakash                         Head of Department: Dr. S. Vedavathi
+
+
+
+
+
+
+
+
+
+
+          SVIT Civil Engineering  •  Project report 2025  •  Faux bold and italic          Page 1

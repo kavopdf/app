@@ -1,0 +1,86 @@
+           Continued Fractions and Nested Ratios
+
+
+
+
+           Nested fractions are written with stacked bars whose length is set by the widest term in the
+
+           numerator and denominator. The  rst result is a two-level quotient of two sums of quotients:
+
+
+                                         a   c
+                                           +
+                                          b  d
+                                               = x                           (1)
+                                         e   g
+                                           −
+                                         f   h
+
+
+
+           A fraction placed inside the numerator of another fraction gives a three-level stack:
+
+
+                                          a
+
+                                          b
+                                               a
+                                          c
+                                             =                               (2)
+                                          d   bcd
+
+
+
+           The same depth appears in the denominator in the next expression, which is the reduced form
+                                     1
+           of the continued fraction     :
+                                     1
+                             1 +
+                                     1
+                                   1 +
+                                   1 + · · ·
+                                           a  ad
+                                            =                                (3)
+                                           b  bc
+
+                                           c
+
+                                           d
+
+
+
+           A mixed case combines a nested fraction with a product of simple fractions:
+
+
+                                         a c
+                                          ·
+                                               acf
+                                         b d
+                                             =                               (4)
+                                          e
+                                               bde
+
+                                          f
+
+
+
+           Finally, the general continued fraction with three convergents is
+
+
+                                            b
+                                             1      P
+                                    a
+                                      +           = 3                        (5)
+                                     0
+                                              b2    Q3
+                                        a
+                                          +
+                                         1
+                                                b3
+                                            a
+                                              +
+                                             2
+                                                a3
+
+
+           where each bar is drawn as a rule of the width of the larger of the two adjacent expressions.

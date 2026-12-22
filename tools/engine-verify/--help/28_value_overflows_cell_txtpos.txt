@@ -1,0 +1,38 @@
+           BHARAT AGENCIES
+           Godown 7, Yeshwanthpur APMC Yard, Bengaluru 560 022  •  GSTIN 29AACFB2214J1ZM
+           PROFORMA INVOICE — GENERATOR SET
+           Proforma No. BA/PI/2025/7712     Date: 12-09-2025
+           Buyer: Sree Balaji Electricals, No. 8, Gandhi Bazaar Main Road, Basavanagudi, Bengaluru 560 004
+
+             Sl  Description                                     Qty  Unit          Amount
+             1
+                 Diesel Generator 15 kVA, single phase, silent type, with AMF panel and acoustic enclosure
+                                                                   2  Nos        3,68,000.00
+             2   Change-over switch 63A, 4-pole, manual with enclosure
+                                                                   2  Nos          16,800.00
+             3   Chemical earthing electrode with backfill compound and accessories
+                                                                   4   Set         17,000.00
+             4   Installation, testing and commissioning at site   1  Job          12,000.00
+             5
+                 Comprehensive annual maintenance contract for the first year, including two preventive visits
+                                                                   1  Year          9,600.00
+           Total: Rs. 4,23,400.00   |   GST @ 18%: Rs. 76,212.00   |   Grand total: Rs. 4,99,612.00
+           The description in column 2 is longer than the column width by design; the amount in column 5
+           begins before the previous cell has ended, which is the failure mode this file tests.
+           Terms: 40% advance with order, 50% against proforma, 10% after commissioning.
+           Delivery: 21 days from receipt of advance.  Validity of this proforma: 30 days.
+           Warranty: 24 months from the date of commissioning or 2,000 running hours, whichever is earlier.
+           For BHARAT AGENCIES
+
+           Authorised Signatory
+
+
+
+
+
+
+
+
+
+
+           Bharat Agencies  •  Proforma BA/PI/2025/7712  •  Yeshwanthpur, Bengaluru                   Page 1

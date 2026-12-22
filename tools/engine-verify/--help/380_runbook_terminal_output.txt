@@ -1,0 +1,53 @@
+       RUNBOOK: WMS BATCH RECOVERY
+       Service: wms-loader | Owner: Operations Analytics | Rev 3
+
+       1. Check the loader status
+
+
+
+
+
+       2. Inspect the last log lines
+
+
+
+
+
+
+
+
+       3. Clear the conflicting rows
+
+
+
+
+
+       4. Restart the loader and verify
+
+
+
+
+       Escalation: if the batch fails again, page the on-call DBA and attach /var/log/wms/loader.log.
+         $ systemctl status wms-loader
+         Active: failed (Result: exit-code) since Mon 2024-03-18 03:12:44 IST
+         Process: 41207 ExecStart=/opt/wms/bin/loader --batch (code=exited)
+
+
+
+         2024-03-18T03:12:41+05:30 INFO  starting batch 7 of 12
+         2024-03-18T03:12:43+05:30 WARN  retry 1 of 3 for batch 7
+         2024-03-18T03:12:44+05:30 ERROR duplicate key value violates unique constraint "wh_pallet_pkey"
+         2024-03-18T03:12:44+05:30 ERROR   DETAIL: Key (pallet_id)=(PUN-044711) already exists.
+         2024-03-18T03:12:44+05:30 ERROR  batch 7 aborted after 3 attempts
+
+
+
+
+         psql -h wms-db -U loader -d wms -c "DELETE FROM wh_pallet
+         WHERE pallet_id = 'PUN-044711' AND batch_id = 7;"
+         -- expected: DELETE 1
+
+
+
+         $ systemctl restart wms-loader && tail -f /var/log/wms/loader.log
+         2024-03-18T03:19:02+05:30 INFO  batch 7 completed: 412 rows

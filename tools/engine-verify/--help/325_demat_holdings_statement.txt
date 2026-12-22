@@ -1,0 +1,22 @@
+       NSDL CONSOLIDATED ACCOUNT STATEMENT
+       DP ID IN300394 | Client ID 10447182 | As on 31-03-2024
+
+       HOLDER                                       PAN                               STATEMENT PERIOD
+       ANANYA RAO                                   ABCPR1234K                        01-01-2024 to 31-03-2024
+       ISIN                   Company                                     Qty    Face value      Market price           Value (INR)
+       INE040A01034           HDFC Bank Ltd                               120           1.00          1,448.20           1,73,784.00
+       INE002A01018           Reliance Industries                          85          10.00          2,872.40           2,44,154.00
+       INE009A01021           Infosys Ltd                                 150           5.00          1,512.30           2,26,845.00
+       INE467B01029           Tata Consultancy Services                    40           1.00          3,842.10           1,53,684.00
+       INE018A01030           Larsen & Toubro                              60           2.00          3,618.90           2,17,134.00
+       INE154A01025           ITC Ltd                                     300           1.00            428.60           1,28,580.00
+       INE669E01016           Vodafone Idea                             1,200          10.00             13.42             16,104.00
+
+       Total portfolio value                                                                                     11,60,285.00
+       TRANSACTIONS DURING THE PERIOD
+       Date             ISIN                      Type            Qty            Rate  Remarks
+       12-01-2024       INE040A01034               BUY             40         1,412.00 Settlement T+1
+       28-02-2024       INE669E01016              SELL            800            14.10 Settlement T+1
+       15-03-2024       INE009A01021               BUY             50         1,498.00 Settlement T+1
+
+       This statement is generated electronically and does not require a signature. Holdings are subject to reconciliation with the depository.

@@ -1,0 +1,72 @@
+         NIRVAAN PACKAGING INDUSTRIES                                                                              Page 1 of 3  ·  continued
+         Stock register, April to September 2026
+          Sl.   Item code  Description                     UOM    Opening qty  Received    Issued  Closing qty Rate (Rs)    Value (Rs)
+           1    NPI-1000   Kraft paper roll 120 GSM         Nos        3,328      1,579     1,320      3,587     206.51    7,40,751.37
+           2    NPI-1001   Corrugated sheet 5 ply           Nos        3,776        811       401      4,186     290.03   12,14,065.58
+           3    NPI-1002   BOPP tape 48 mm                  Nos          430      1,752       906      1,276     360.05    4,59,423.80
+           4    NPI-1003   Stretch film 23 micron           Nos          347      2,161       667      1,841      99.02    1,82,295.82
+           5    NPI-1004   Carton 5 ply 18x12x10            Nos        2,224      2,142       393      3,973     367.27   14,59,163.71
+           6    NPI-1005   Poly bag 12x16                   Nos        1,538      1,950       262      3,226     189.14    6,10,165.64
+           7    NPI-1006   Gum adhesive 25 kg               Nos        3,253        150     1,069      2,334     117.93    2,75,248.62
+           8    NPI-1007   Stitching wire 2.5 mm            Nos        1,241      1,830       965      2,106     369.32    7,77,787.92
+           9    NPI-1008   Strapping roll 12 mm             Nos        2,216      1,109     1,982      1,343      36.45      48,952.35
+          10    NPI-1009   Void fill paper 70 GSM           Nos        3,878        725     1,780      2,823     269.95    7,62,068.85
+          11    NPI-1010   Label roll 100x50                Nos          609        158       778        -11     122.81      -1,350.91
+          12    NPI-1011   Pallet 1200x1000                 Nos          924        872     1,873        -77      99.07      -7,628.39
+          13    NPI-1012   Kraft paper roll 120 GSM         Nos        1,665        522     1,799        388     106.70      41,399.60
+          14    NPI-1013   Corrugated sheet 5 ply           Nos        3,439        811       892      3,358     413.32   13,87,928.56
+          15    NPI-1014   BOPP tape 48 mm                  Nos        1,462      1,436       392      2,506     138.09    3,46,053.54
+          16    NPI-1015   Stretch film 23 micron           Nos        1,577      1,884     1,568      1,893     115.42    2,18,490.06
+          17    NPI-1016   Carton 5 ply 18x12x10            Nos        1,631        235     1,255        611      96.23      58,796.53
+          18    NPI-1017   Poly bag 12x16                   Nos        1,772      1,603     1,067      2,308     324.52    7,48,992.16
+          19    NPI-1018   Gum adhesive 25 kg               Nos        1,617      1,431       838      2,210      81.54    1,80,203.40
+          20    NPI-1019   Stitching wire 2.5 mm            Nos        2,476      1,429     1,815      2,090     156.74    3,27,586.60
+
+         Nirvaan Packaging Industries  ·  stock register  ·  page 1                                                         Page 1 of 3
+
+         NIRVAAN PACKAGING INDUSTRIES                                                                              Page 2 of 3  ·  continued
+         Stock register, April to September 2026
+         Continued from the previous page — the header row is repeated on every page.
+          Sl.   Item code  Description                     UOM    Opening qty  Received    Issued  Closing qty Rate (Rs)    Value (Rs)
+          21    NPI-1020   Strapping roll 12 mm             Nos        1,011      2,405       664      2,752      24.08      66,268.16
+          22    NPI-1021   Void fill paper 70 GSM           Nos        2,927      2,065       798      4,194     247.22   10,36,840.68
+          23    NPI-1022   Label roll 100x50                Nos        1,507        430       589      1,348     387.30    5,22,080.40
+          24    NPI-1023   Pallet 1200x1000                 Nos          891      1,031     1,769        153     257.02      39,324.06
+          25    NPI-1024   Kraft paper roll 120 GSM         Nos        2,245      1,238     1,339      2,144     279.76    5,99,805.44
+          26    NPI-1025   Corrugated sheet 5 ply           Nos        3,837        527     1,146      3,218      92.41    2,97,375.38
+          27    NPI-1026   BOPP tape 48 mm                  Nos        2,481      1,911       273      4,119     194.76    8,02,216.44
+          28    NPI-1027   Stretch film 23 micron           Nos        3,793         63       352      3,504     157.48    5,51,809.92
+          29    NPI-1028   Carton 5 ply 18x12x10            Nos        2,862      1,819       954      3,727     318.47   11,86,937.69
+          30    NPI-1029   Poly bag 12x16                   Nos          757        108     1,023       -158      58.70      -9,274.60
+          31    NPI-1030   Gum adhesive 25 kg               Nos        2,515        642     1,304      1,853      23.16      42,915.48
+          32    NPI-1031   Stitching wire 2.5 mm            Nos          452        358     1,016       -206     172.25     -35,483.50
+          33    NPI-1032   Strapping roll 12 mm             Nos        1,703        797     1,069      1,431     291.88    4,17,680.28
+          34    NPI-1033   Void fill paper 70 GSM           Nos        3,446        354       421      3,379     183.70    6,20,722.30
+          35    NPI-1034   Label roll 100x50                Nos          348      2,212       520      2,040     321.94    6,56,757.60
+          36    NPI-1035   Pallet 1200x1000                 Nos        2,246        997     1,608      1,635     279.47    4,56,933.45
+          37    NPI-1036   Kraft paper roll 120 GSM         Nos        3,681      1,928     1,927      3,682     260.64    9,59,676.48
+          38    NPI-1037   Corrugated sheet 5 ply           Nos          498        920       929        489     206.85    1,01,149.65
+          39    NPI-1038   BOPP tape 48 mm                  Nos        3,432        959       169      4,222     240.68   10,16,150.96
+          40    NPI-1039   Stretch film 23 micron           Nos          280        173       855       -402     406.54   -1,63,429.08
+
+         Nirvaan Packaging Industries  ·  stock register  ·  page 2                                                         Page 2 of 3
+
+         NIRVAAN PACKAGING INDUSTRIES                                                                              Page 3 of 3  ·  continued
+         Stock register, April to September 2026
+         Continued from the previous page — the header row is repeated on every page.
+          Sl.   Item code  Description                     UOM    Opening qty  Received    Issued  Closing qty Rate (Rs)    Value (Rs)
+          41    NPI-1040   Carton 5 ply 18x12x10            Nos          446      1,282     1,036        692     270.29    1,87,040.68
+          42    NPI-1041   Poly bag 12x16                   Nos        3,040      2,437     1,042      4,435     276.05   12,24,281.75
+
+         Closing stock value as on 30 September 2026: 2,04,08,174.43
+
+
+
+
+
+
+
+
+
+
+         Nirvaan Packaging Industries  ·  stock register  ·  page 3                                                         Page 3 of 3

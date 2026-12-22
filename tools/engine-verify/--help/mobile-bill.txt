@@ -1,0 +1,45 @@
+          VISTARA TELECOM                                                                                           TAX INVOICE
+          Postpaid services  ·  GSTIN 27AAFCV9911M1Z4  ·  CIN U64200MH2012PTC228841                         Invoice no. VT/MH/2026/10/77412
+           Mobile number          +91 98200 44112                                Bill period         01.10.2026 to 31.10.2026
+           Name                   SANDEEP KULKARNI                               Bill date           01 November 2026
+           Address                Flat 402, Shree Residency, Chakan, Pune 410501 Due date            18 November 2026
+           Plan                   Vistara Infinity 799                           Connection type     Postpaid  ·  eSIM
+           Circle                 Maharashtra and Goa                            Bill cycle          Cycle 1  ·  1st of month
+
+          Table 1. Usage summary
+           Service                          Included in plan             Used       Balance       Rate beyond plan      Charges (Rs)
+           Voice — outgoing                    Unlimited               412 min     Unlimited             —                      0.00
+           SMS — outgoing                     100 per day                  248     Unlimited             —                      0.00
+           Data — total                       3 GB per day            68.42 GB     Unlimited             —                      0.00
+           Data — night rollover              3 GB per day            12.10 GB     Unlimited             —                      0.00
+           International roaming (Nepal)      Not included              14 min        —               Rs 12/min               168.00
+           Value added services                   —                 3 subscribed      —              Rs 49/month              147.00
+           OTT subscription — Vistara Play      Included                 Active       —                  —                      0.00
+
+          Table 2. Bill details
+           Sl.     Particulars                                                                                Amount (Rs)
+            1      Monthly rental — Infinity 799                                                                    799.00
+            2      International roaming charges                                                                    168.00
+            3      Value added services                                                                             147.00
+            4      One-time charges — eSIM replacement                                                               50.00
+            5      Sub-total                                                                                      1,164.00
+            6      CGST at 9 per cent                                                                               104.76
+            7      SGST at 9 per cent                                                                               104.76
+            8      Total amount payable                                                                           1,373.52
+            9      Less: advance payment received                                                                 (500.00)
+           10      Net amount payable                                                                               873.52
+
+          Amount in words: Rupees Eight Hundred Seventy Four Only
+          SAC 998413  ·  This is a tax invoice under rule 46 of the CGST Rules, 2017. Payment by UPI, card or net banking.
+          For assistance call 198 from your Vistara number, or write to care@vistara.example.in.
+
+
+
+
+
+
+
+
+
+
+          Vistara Telecom  ·  +91 98200 44112  ·  invoice VT/MH/2026/10/77412                                               Page 1 of 1

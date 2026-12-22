@@ -1,0 +1,2 @@
+        Replacement text supplied by the ActualText key.
+        This second line has no ActualText and appears as written.

@@ -1,0 +1,56 @@
+                   TRINETRA CHEMICALS PVT. LTD.                                                                              TAX INVOICE
+            TC
+                   Plot 4, GIDC Ankleshwar, Bharuch 393002, Gujarat                                                      Invoice no. TCH/26-27/0311
+                   GSTIN 24AABCT9911Q1ZM  ·  PAN AABCT9911Q  ·  CIN U24100GJ2009PTC057812                                    Date 06 October 2026
+                                                                                                                  IRN generated on 06-10-2026 11:42
+           SUPPLIER                                     BILLED TO                                   E-INVOICE QR
+                                                                                                                Scan to verify
+           Trinetra Chemicals Pvt. Ltd.                 Anand Agro Exports
+                                                                                                                the invoice
+           Plot 4, GIDC Ankleshwar                      Gat 55, Niphad, Nashik 422303
+           Bharuch 393002, Gujarat                      Maharashtra                                             IRN 6a1f…c902
+           GSTIN 24AABCT9911Q1ZM                        GSTIN 27AAECA2233B1Z9
+           #    Description                                HSN        Batch        Qty (kg)      Rate        Taxable    IGST 18%          Total
+           1    Caustic soda flakes 99%, technical grade, IS 252
+                                                           2815       CSF/2610/14    2,000       47.57      95,140.00    17,125.20   1,12,265.20
+           2    Sodium hypochlorite 12% w/v, industrial    2828    SHY/2610/07         750      123.59      92,692.50    16,684.65   1,09,377.15
+           3    Hydrochloric acid 33%, commercial grade    2806    HCA/2609/22       1,000       84.04      84,040.00    15,127.20     99,167.20
+           4    Citric acid monohydrate, food grade        2918    CAM/2610/03       2,000      134.33    2,68,660.00    48,358.80   3,17,018.80
+           5    Sodium lauryl sulphate, powder             3402    SLS/2609/19         750      142.57    1,06,927.50    19,246.95   1,26,174.45
+           6    Caustic potash flakes 90%                  2815    CPF/2610/11       2,000      138.39    2,76,780.00    49,820.40   3,26,600.40
+                Total                                                                                     9,24,240.00  1,66,363.20  10,90,603.20
+
+          Amount in words: Rupees Ten Lakh Ninety Thousand Six Hundred Three Only
+
+          IGST is payable as inter-state supply. Reverse charge: No.
+
+
+
+
+
+
+
+
+
+
+          Bank: State Bank of India, Ankleshwar  ·  A/c 30214455667  ·  IFSC SBIN0001234
+          Terms: 45 days. Goods once sold will not be taken back. Subject to Bharuch jurisdiction.
+                                                                                                                     For Trinetra Chemicals Pvt. Ltd.
+
+
+
+
+
+                                                                                                                                         S. Iyer
+                                                                                                                               Authorised signatory
+
+
+
+
+
+
+
+
+
+
+          Trinetra Chemicals Pvt. Ltd.  ·  GSTIN 24AABCT9911Q1ZM                                                                      Page 1 of 1

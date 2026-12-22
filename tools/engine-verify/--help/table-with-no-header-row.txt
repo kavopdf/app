@@ -1,0 +1,42 @@
+         VASUDHA TRADERS                                                                      Vehicle MH-12-KT-4471  ·  driver R. Pawar
+         Vehicle log sheet — October 2026
+          01-10-2026    Chakan            Bhiwandi                   148          4,412        8.2         1,240   Diesel
+          02-10-2026    Bhiwandi          Chakan                     148          4,448        8.4         1,240   Diesel
+          03-10-2026    Chakan            Pune city                   42          4,488        4.1           480   Diesel
+          04-10-2026    Pune city         Chakan                      42          4,530        4.2           480   Diesel
+          06-10-2026    Chakan            Nashik                     196          4,721        9.6         1,840   Diesel
+          07-10-2026    Nashik            Chakan                     196          4,912        9.8         1,840   Diesel
+          08-10-2026    Chakan            Mumbai                     164          5,072        8.6         1,480   Diesel
+          09-10-2026    Mumbai            Chakan                     164          5,232        8.8         1,480   Diesel
+          10-10-2026    Chakan            Ahmednagar                 112          5,342        6.2           920   Diesel
+          11-10-2026    Ahmednagar        Chakan                     112          5,452        6.4           920   Diesel
+          13-10-2026    Chakan            Bhiwandi                   148          5,601        8.4         1,240   Diesel
+          14-10-2026    Bhiwandi          Chakan                     148          5,748        8.6         1,240   Diesel
+          15-10-2026    Chakan            Surat                      312          6,062       13.4         2,640   Diesel
+          16-10-2026    Surat             Chakan                     312          6,374       13.6         2,640   Diesel
+          17-10-2026    Chakan            Pune city                   42          6,414        4.0           480   Diesel
+          18-10-2026    Pune city         Chakan                      42          6,456        4.2           480   Diesel
+          20-10-2026    Chakan            Nashik                     196          6,648        9.8         1,840   Diesel
+          21-10-2026    Nashik            Chakan                     196          6,838        9.6         1,840   Diesel
+          22-10-2026    Chakan            Bhiwandi                   148          6,988        8.4         1,240   Diesel
+          23-10-2026    Bhiwandi          Chakan                     148          7,136        8.2         1,240   Diesel
+          24-10-2026    Chakan            Ahmednagar                 112          7,246        6.0           920   Diesel
+          25-10-2026    Ahmednagar        Chakan                     112          7,354        6.2           920   Diesel
+          27-10-2026    Chakan            Mumbai                     164          7,516        8.6         1,480   Diesel
+          28-10-2026    Mumbai            Chakan                     164          7,678        8.8         1,480   Diesel
+          29-10-2026    Chakan            Surat                      312          7,990       13.4         2,640   Diesel
+          30-10-2026    Surat             Chakan                     312          8,302       13.6         2,640   Diesel
+
+         Columns, in order: date, from, to, distance in km, odometer reading, hours, fuel in rupees, fuel type. There is no header row in this table.
+         Total distance for the month: 3,890 km  ·  total fuel: 31,480
+
+
+
+
+
+
+
+
+
+
+         Vehicle log sheet  ·  MH-12-KT-4471  ·  October 2026                                                       Page 1 of 1

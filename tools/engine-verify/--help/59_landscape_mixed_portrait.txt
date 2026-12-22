@@ -1,0 +1,81 @@
+          SRI VINAYAKA INSTITUTE OF TECHNOLOGY
+          Department of Civil Engineering  •  Kengeri Campus, Bengaluru 560 060
+
+
+          SITE VISIT REPORT — SEWAGE TREATMENT PLANT, KUNIGAL
+
+          A site visit was organised for the third semester students of civil engineering to the sewage treatment plant of the
+          Kunigal town municipal council on 06 September 2025. The plant, commissioned in 2021, is designed for a capacity of
+          four million litres per day and employs the sequential batch reactor process.
+
+
+
+
+
+          The students were shown the inlet chamber, the coarse and fine screens, the equalisation tank, the two reactor basins, the
+          decanting arrangement and the sludge drying beds. The plant engineer explained the aeration cycle, the decanting
+          sequence and the monitoring of the mixed liquor suspended solids. The treated water is used for irrigation of the
+          municipal garden adjoining the plant.
+
+
+
+
+
+
+
+
+          The visit concluded with a discussion on the operation and maintenance costs, which the engineer placed at eleven lakh
+          rupees a year, and on the difficulties faced in the segregation of industrial effluent entering the municipal sewer.
+
+
+
+
+
+
+
+          This page is portrait (A4). The following page is landscape (A4 rotated).
+
+
+          Faculty in charge: Dr. S. Vedavathi
+
+
+
+
+
+
+
+
+
+
+          SVIT Civil Engineering  •  Site visit report  •  Page 1 (portrait)               Page 1
+
+          SITE VISIT REPORT — ANNEXURE A: PROCESS FLOW AND MEASUREMENTS
+           Unit                 Dimensions                         Detention time   Design value      Observed
+           Inlet chamber        2.4 m x 1.8 m x 2.1 m                   18 min         15 min          17 min
+           Equalisation tank    9.0 m x 6.0 m x 3.5 m                    7.6 h            8 h           7.4 h
+           SBR basin 1          12.0 m x 8.0 m x 4.5 m                  11.2 h           10 h           11.0 h
+           SBR basin 2          12.0 m x 8.0 m x 4.5 m                  11.2 h           10 h           11.4 h
+           Sludge drying bed    6.0 m x 4.0 m (4 beds)                    —               —               —
+
+          The measured detention times are within the tolerance permitted by the Central Pollution Control Board guidelines for sequential batch reactors. The plant was operating at seventy eight per
+          cent of its design capacity on the day of the visit, and the outlet parameters were within the prescribed limits for pH, biochemical oxygen demand and total suspended solids.
+
+
+
+
+          This page is landscape; the page before it is portrait. A Word file that opens
+          with a single section orientation cannot represent this document.
+
+
+          Dr. S. Vedavathi                                                                                    Head of Department, Civil
+
+
+
+
+
+
+
+
+
+
+          SVIT Civil Engineering  •  Site visit report  •  Page 2 (landscape)                                                         Page 2

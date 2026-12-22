@@ -1,0 +1,53 @@
+           ANNEXURE B · EXTRACT OF THE BATCH CONTROL PROGRAM
+           System: payroll processing, nightly batch, release 4.2.1
+
+           0010  IDENTIFICATION DIVISION.
+           0020  PROGRAM-ID. PAYBATCH.
+           0030  ENVIRONMENT DIVISION.
+           0040  INPUT-OUTPUT SECTION.
+           0050  FILE-CONTROL.
+           0060      SELECT EMPLOYEE-FILE ASSIGN TO EMPMAST
+           0070          ORGANIZATION IS INDEXED
+           0080          ACCESS MODE IS SEQUENTIAL
+           0090          RECORD KEY IS EMP-CODE.
+           0100  DATA DIVISION.
+           0110  WORKING-STORAGE SECTION.
+           0120  01  WS-COUNTERS.
+           0130      05  WS-READ-COUNT      PIC 9(06) VALUE ZERO.
+           0140      05  WS-ERROR-COUNT     PIC 9(06) VALUE ZERO.
+           0150      05  WS-GROSS-TOTAL     PIC 9(11)V99 VALUE ZERO.
+           0160  PROCEDURE DIVISION.
+           0170      OPEN INPUT EMPLOYEE-FILE
+           0180      PERFORM UNTIL WS-END-OF-FILE
+           0190          READ EMPLOYEE-FILE
+           0200              AT END MOVE 'Y' TO WS-END-OF-FILE
+           0210              NOT AT END PERFORM 1000-PROCESS-EMPLOYEE
+           0220          END-READ
+           0230      END-PERFORM
+           0240      CLOSE EMPLOYEE-FILE
+           0250      DISPLAY 'RECORDS READ    : ' WS-READ-COUNT
+           0260      DISPLAY 'RECORDS IN ERROR: ' WS-ERROR-COUNT
+           0270      STOP RUN.
+           0280  1000-PROCESS-EMPLOYEE.
+           0290      ADD 1 TO WS-READ-COUNT
+           0300      IF EMP-BASIC NOT NUMERIC
+           0310          ADD 1 TO WS-ERROR-COUNT
+           0320          MOVE 'BASIC NOT NUMERIC' TO WS-ERROR-TEXT
+           0330      ELSE
+           0340          COMPUTE WS-GROSS = EMP-BASIC + EMP-DA + EMP-HRA
+           0350          ADD WS-GROSS TO WS-GROSS-TOTAL
+           0360      END-IF.
+
+           Note: the source is set in Courier throughout; column alignment is significant and
+           any proportional substitution will destroy the indentation of the nested statements.
+
+
+
+
+
+
+
+
+
+
+           Annexure B  ·  Batch control program  ·  Release 4.2.1                                   Page 1

@@ -1,0 +1,78 @@
+        SAHYADRI ELECTRICALS PVT. LTD.                                    Report no. SE/SIR/2026/0412  ·  12 October 2026
+
+        Site inspection report — Chakan substation
+
+        Prior work has approached the problem in two ways. Geometric methods sort blocks by a computed column index and then by vertical
+        position; they are fast and interpretable, but they fail whenever a spanning element interrupts the gutter. Learning-based methods predict the
+        ordering directly from layout features, and while they generalise better, they require training data that is expensive to produce and difficult
+        to audit.
+
+        The central difficulty is that the gutter is not always visible. A headline, a figure spanning both columns, or a full-width table will break the
+        vertical whitespace run that a column detector relies on. In our sample, 23 per cent of the two-column pages contained at least one such
+        element, and on those pages the median line ordering accuracy fell from 96.1 per cent to 71.4 per cent.
+
+        Our evaluation corpus is drawn from three sources: a public archive of IEEE conference proceedings, a set of 60 magazine spreads supplied
+        by a publisher, and 215 business documents collected from an internal conversion service. Ground truth was annotated by two annotators
+        working independently, with disagreements resolved by a third. Inter-annotator agreement on line order was 0.97 by Cohen’s kappa, which
+        we take as evidence that the task is well defined even where it is hard.
+        The schedule of measurements is set out on the following page, which is printed in landscape orientation.
+
+
+
+
+
+
+
+
+
+
+        SE/SIR/2026/0412  ·  page 1 of 3                                                        Page 1 of 3
+
+        SAHYADRI ELECTRICALS PVT. LTD.                                                                      SCHEDULE OF MEASUREMENTS  ·  LANDSCAPE PAGE
+         Sl. Location               Circuit      Cable size  Length (m) Voltage drop (V) Load (kW) Remarks
+          1  Main panel to LT room  Incomer 1    4C x 95 sq mm     42        1.8    120 Within limit
+          2  LT room to press shop  Feeder 2     4C x 70 sq mm     86        3.4     85 Within limit
+          3  LT room to machine shop Feeder 3    4C x 50 sq mm    112        4.9     62 Within limit
+          4  Machine shop to CNC bay Sub-feeder 3A 4C x 25 sq mm   48        2.2     28 Within limit
+          5  Press shop to compressor room Sub-feeder 2A 4C x 16 sq mm
+                                                                   64        3.1     15 Marginal
+          6  LT room to admin block Feeder 4     4C x 35 sq mm    138        6.2     34 Replace cable
+          7  Admin block to canteen Sub-feeder 4A 4C x 16 sq mm    52        2.6     12 Within limit
+          8  Yard lighting circuit  Feeder 5     3C x 10 sq mm    210        8.4      6 Replace cable
+          9  Fire pump circuit      Dedicated    4C x 25 sq mm     74        2.0     22 Within limit
+         10  DG back-up to main panel Incomer 2  4C x 120 sq mm    36        1.4    150 Within limit
+
+        Voltage drop is computed at full load on a 415 V three-phase supply. Circuits marked for replacement exceed the 5 per cent limit in IS 732.
+                                                                                                                                                   2
+
+        SAHYADRI ELECTRICALS PVT. LTD.                                             SE/SIR/2026/0412  ·  page 3 of 3
+
+        Observations and recommendations
+
+        We argue that the two families are complementary rather than competing. A geometric pass establishes a skeleton that is correct for the
+        large majority of pages, and a small number of learned exceptions can then be applied only where the skeleton is internally inconsistent.
+        This keeps the failure mode inspectable, which matters in production systems where an operator must explain why a document was
+        converted incorrectly.
+
+        None of these are addressed by the band model, and we do not claim otherwise. What the model does is remove one class of failure cleanly,
+        in a way that can be explained to an operator in a single sentence, and leave the remaining classes visible rather than tangled together. In a
+        production system that distinction matters more than the headline number.
+
+
+                                                                                   For Sahyadri Electricals Pvt. Ltd.
+
+
+
+                                                                                             K. Deshmukh
+                                                                          Licensed electrical contractor  ·  licence 4412/MH
+
+
+
+
+
+
+
+
+
+
+        SE/SIR/2026/0412  ·  page 3 of 3                                                        Page 3 of 3

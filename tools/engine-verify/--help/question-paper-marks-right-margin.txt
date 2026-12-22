@@ -1,0 +1,61 @@
+                       SANT TUKARAM INSTITUTE OF TECHNOLOGY, PUNE
+                                  (An autonomous institute affiliated to Savitribai Phule Pune University)
+
+                                END SEMESTER EXAMINATION — NOVEMBER 2026
+                                    B.E. (Mechanical Engineering) — Semester V
+
+          Subject: Manufacturing Technology (ME-502)                                      Time: 3 Hours
+          Date: 18 November 2026  ·  Session: 10:00 to 13:00                         Maximum Marks: 100
+          Instructions to candidates: answer all questions; figures to the right indicate full marks.
+                                                                                            Page 1 of 2
+
+          1. Define machinability. Discuss the four principal factors that influence the machinability of a ferrous alloy, with
+                                                                                                 (10)
+             reference to cutting tool life.
+          2. A cylindrical mild steel bar of 60 mm diameter is turned on a lathe at a spindle speed of 400 rpm with a feed of 0.2
+                                                                                                 (12)
+             mm per revolution and a depth of cut of 2 mm. Calculate the metal removal rate and the machining time for a 300 mm
+             length.
+          3. Explain the principle of a jig and a fixture. Sketch a drill jig for a component with two holes at 80 mm centre distance
+                                                                                                 (10)
+             and state how the jig ensures positional accuracy.
+          4. Answer any two of the following:                                                    (12)
+             (a) Compare TIG and MIG welding with respect to heat input, deposition rate and suitable plate thickness.
+                                                                                                  (6)
+             (b) Explain the causes of porosity in a shielded metal arc weld and the remedial measures for each.
+                                                                                                  (6)
+             (c) Describe the principle of resistance spot welding and the parameters that control nugget diameter.
+                                                                                                  (6)
+          5. Discuss the effect of rake angle and relief angle on tool wear. Explain how the crater wear and flank wear are
+                                                                                                 (10)
+             measured on a turning tool as per ISO 3685.
+          6. With a neat sketch, explain the working of a CNC machining centre. Differentiate between open loop and closed loop
+                                                                                                 (10)
+             control with examples.
+          7. Calculate the blank size required for drawing a cylindrical cup of 50 mm diameter and 60 mm height from a 1.5 mm
+                                                                                                 (12)
+             thick aluminium sheet. State the number of draws required and justify your answer.
+          8. Write short notes on any three of the following:                                     (9)
+             (a) Abrasive jet machining                                                           (3)
+             (b) Electro-chemical honing                                                          (3)
+             (c) Tool signature and its significance                                              (3)
+             (d) Six sigma in a machine shop                                                      (3)
+          9. Explain the concept of group technology. How does a cellular layout differ from a process layout,
+and what are the
+                                                                                                  (8)
+
+             consequences for work-in-progress inventory?
+          10. A batch of 500 components is to be produced. The set-up time is 45 minutes and the cycle time is 6.2 minutes.
+                                                                                                  (7)
+             Calculate the total time and the time per component, and comment on the effect of batch size.
+
+
+
+
+
+
+
+
+
+
+          *** End of question paper ***                                                   Total: 100 marks

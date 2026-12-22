@@ -1,13 +1,12 @@
 {
- "at": "2026-12-22T13:55:50Z",
+ "at": "2026-12-22T14:08:19Z",
  "broken": {
   "19DEC-segfit.py": "IndexError: list index out of range",
   "_assemble_report.py": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/mine.md'",
   "audit.py": "no answer to --help in 25s",
-  "audit_sim.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/sim-70g_qfgf/DEFECT-CLASSES.md'",
+  "audit_sim.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/tmp/sim-zfo290ek/DEFECT-CLASSES.md'",
   "checkbody.py": "IsADirectoryError: [Errno 21] Is a directory: '--help'",
   "classify.py": "TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'",
-  "classpick.py": "refused: PENDING FIRST: 31 item(s) you can close. Take them in the order pending.py gives - nothing new starts until tha",
   "compare_strokes.py": "IndexError: list index out of range",
   "dy.py": "IndexError: list index out of range",
   "edit-rowheight.py": "IndexError: list index out of range",
@@ -19,16 +18,15 @@
   "prefill.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/work/missing.txt'",
   "prove_audit.py": "no answer to --help in 25s",
   "raise-line-probe.py": "IndexError: list index out of range",
-  "ratchet.py": "exit 3 with no message",
   "rowheight.py": "IndexError: list index out of range",
+  "step.py": "no answer to --help in 25s",
   "tablecheck-mutations.py": "FileNotFoundError: [Errno 2] No such file or directory: '/scratch/work/run/fix/out1/two-tables-stacked-with-no-gap.docx'",
   "tail-check-probes.py": "KeyError: '42_alignment_mix'",
   "test_rank.py": "ValueError: invalid literal for int() with base 10: ''",
   "test_run_window.py": "AttributeError: 'NoneType' object has no attribute 'loader'",
-  "txt_rank.py": "exit 3 with no message",
   "variant-convert.py": "no answer to --help in 25s",
   "verify_toolbox.py": "no answer to --help in 25s"
  },
- "ok": 188,
+ "ok": 190,
  "total": 215
 }

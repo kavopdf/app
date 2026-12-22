@@ -1,0 +1,142 @@
+                       Text Line Ordering in Multi-Column PDF Documents:
+                                      A Band-Based Re-evaluation
+
+                                    Rohit Kulkarni, Shalini Menon, and Arindam Bose
+                            Department of Computer Science, Indian Institute of Technology, Powai, Mumbai 400076
+                                          {rohit.k, shalini.m, arindam.b}@iitb.ac.in
+
+                       The extraction of reading order from multi-column documents remains one of the least reliable steps in the
+               Abstract—
+                       conversion pipeline. We show that modelling the page as a sequence of horizontal bands, rather than a single
+                       column structure, removes the specific failure caused by elements that span the gutter. On a corpus of 215
+                       documents the median line ordering accuracy on two-column pages rises from 79.8 per cent to 96.4 per cent, and
+                       the number of pages requiring manual correction falls by three quarters. We also report the conditions under which
+                       the method fails.
+               Index Terms—document conversion, reading order, column detection, layout analysis, PDF text extraction.
+
+
+                          I. Introduction                 Our evaluation corpus is drawn from three sources: a public
+                                                         archive of IEEE conference proceedings, a set of 60 magazine
+                                                         spreads supplied by a publisher, and 215 business documents
+                                                         collected from an internal conversion service. Ground truth was
+                                                         annotated
+                                                                 by two annotators
+                                                                                working independently,
+                                                                                                   with
+          The extraction of reading order from multi-column documents
+        remains one of the least reliable steps in the conversion pipeline.
+        Contemporary engines segment the page into blocks with
+        reasonable accuracy, but the sequence in which those blocks are
+                                                         disagreements resolved by a third. Inter-annotator agreement on line
+                                                         order was 0.97 by Cohen’s kappa, which we take as evidence that
+                                                         the task is well defined even where it is hard.
+        emitted is still frequently wrong, and a single transposition is
+        enough to corrupt every downstream paragraph.
+          Prior work has approached the problem in two ways. Geometric
+                                                          None of these are addressed by the band model, and we do not
+                                                         claim otherwise. What the model does is remove one class of failure
+                                                         cleanly, in a way that can be explained to an operator in a single
+                                                         sentence, and leave the remaining classes visible rather than tangled
+                                                         together. In a production system that distinction matters more than
+                                                         the headline number.
+        methods sort blocks by a computed column index and then by
+        vertical position; they are fast and interpretable, but they fail
+        whenever a spanning element interrupts the gutter. Learning-based
+        methods predict the ordering directly from layout features, and
+        while they generalise better, they require training data that is
+        expensive to produce and difficult to audit.
+
+        A. The Gutter Problem
+          The central difficulty is that the gutter is not always visible. A
+        headline, a figure spanning both columns, or a full-width table will
+        break the vertical whitespace run that a column detector relies on. In
+        our sample, 23 per cent of the two-column pages contained at least
+        one such element, and on those pages the median line ordering
+        accuracy fell from 96.1 per cent to 71.4 per cent.
+          Error analysis shows three recurring patterns. The first is a
+        heading that is visually centred across the page but typeset as two
+        separate text objects, one per column, which no geometric method
+        can distinguish from ordinary body text. The second is a caption
+        placed beside rather than below its figure. The third is a footnote
+        block whose rule was drawn as a long thin rectangle rather than a
+        line, which defeats the separator detection entirely.
+          We argue that the two families are complementary rather than
+        competing. A geometric pass establishes a skeleton that is correct
+        for the large majority of pages, and a small number of learned
+        exceptions can then be applied only where the skeleton is internally
+        inconsistent. This keeps the failure mode inspectable, which matters
+        in production systems where an operator must explain why a
+        document was converted incorrectly.
+
+                           II. Method
+          We therefore model the page as a sequence of horizontal bands
+        rather than a single column structure. Within a band, columns are
+        detected independently; across bands, the reading order is the
+        natural top-to-bottom order of the bands themselves. A spanning
+        element simply terminates the current band and opens a new one,
+        which is exactly how a human reader resolves the ambiguity.
+
+
+
+
+
+
+                                                                                                     1
+
+        KULKARNI et al.: TEXT LINE ORDERING IN MULTI-COLUMN PDF JOURNAL OF DOCUMENT ENGINEERING, VOL. 41, NO. 2, 2026
+                           III. Results
+          Table I reports accuracy by document class. The improvement is
+        largest exactly where the baseline is weakest, which is the
+        two-column case with a spanning element. The band model also
+        reduces variance: on the 39 pages with a single spanning element
+        the standard deviation of accuracy falls from 18.2 to 4.1 points,
+        because the failure is now structural rather than incidental.
+          The approach has an obvious cost: band boundaries must be
+        detected reliably, and a false boundary splits a paragraph that should
+        have continued. In practice the detector is conservative, requiring a
+        whitespace run of at least 2.4 times the median inter-line gap across
+        the full text width before it will cut a band, which keeps the false
+        positive rate under three per cent on our validation set.
+
+        TABLE I. Line ordering accuracy by document class (per cent).
+           Document class    Pages   Baseline Band model
+          Two-column, no span 84        96.1    97.8
+         Two-column, one span 39        71.4    94.2
+           Two-column, two spans
+                              11        63.0    91.6
+           Three-column       26        74.9    93.1
+           Mixed / other      55        88.2    95.0
+
+                          IV. Conclusion
+          Treating the page as bands rather than columns makes the
+        spanning-element case a consequence of the model rather than an
+        exception to it. The remaining errors are concentrated in documents
+        where the band boundary itself is ambiguous, and those are the
+        cases we intend to address next.
+
+                           References
+          [1] B. Lovegrove and D. Brailsford, "A model for the extraction of logical
+          reading order," in Proc. ACM Symp. Document Engineering, 2019, pp.
+          112–121.
+          [2] A. Antonacopoulos et al., "ICDAR2017 competition on recognition of
+          documents with complex layouts," in Proc. ICDAR, 2017, pp. 1404–1413.
+          [3] S. Ray and P. Nair, "Geometric heuristics for column segmentation in
+          scanned periodicals," Int. J. Document Analysis, vol. 23, no. 4, pp. 511–529,
+          2020.
+          [4] M. Hasan and R. Ghosh, "Reading order as a sequence labelling problem,"
+          in Proc. ACL, 2021, pp. 88–97.
+          [5] T. Breuel, "Two geometric algorithms for layout analysis," in Proc. DAS,
+          2002, pp. 188–199.
+          [6] P. Nair, "Line-level reordering for mixed-layout PDFs," Tech. Rep.
+          TR-2023-04, Document Engineering Group, 2023.
+
+
+
+
+
+
+
+
+
+
+                                                                                                     2

@@ -1,0 +1,33 @@
+                            WAREHOUSING SERVICES AGREEMENT
+          This Agreement is made on 18 March 2024 between Shreeji Logistics Private Limited, a company
+          incorporated under the Companies Act, 2013, having its registered office at Plot 14, Chakan, Pune
+          (the “Service Provider”) and Meridian Consulting Private Limited, having its office at 14 Residency
+          Road, Bengaluru (the “Client”).
+          1. SERVICES
+          1.1 The Service Provider shall provide storage, handling, inventory management and dispatch
+          services at the facility described in Schedule A.
+          1.2 The service levels set out in Schedule B shall apply to each consignment.
+          2. CHARGES AND PAYMENT
+          2.1 The Client shall pay the charges set out in Schedule C. All amounts are exclusive of GST, which
+          shall be charged at the prevailing rate.
+          2.2 Invoices shall be raised monthly and paid within 30 days of receipt.
+          3. TERM AND TERMINATION
+          3.1 This Agreement commences on 1 April 2024 and continues for three years unless terminated
+          earlier by 90 days' written notice.
+          4. LIABILITY
+          4.1 The Service Provider's liability for loss or damage to goods shall be limited to INR 1,20,00,000
+          in the aggregate in any contract year, save in case of wilful misconduct.
+          SCHEDULE A - FACILITY
+          Warehouse at Survey No. 142/2, Chakan, Pune 410501, admeasuring 1,82,000 sq ft, with 12,400
+          pallet positions and four temperature-controlled bays.
+          SCHEDULE C - CHARGES
+               Service                                                 Unit       Rate (INR)
+               Storage                               per pallet position per month    412.00
+               Handling (inbound)                                  per pallet          85.00
+               Handling (outbound)                                 per pallet          92.00
+               Loading / unloading                                 per tonne        1,250.00
+
+          IN WITNESS WHEREOF the parties have executed this Agreement on the date first above written.
+          For Shreeji Logistics Pvt Ltd      For Meridian Consulting Pvt Ltd
+          _________________________      _________________________
+          Authorised Signatory      Authorised Signatory

@@ -1,0 +1,25 @@
+      CLINICAL STUDY PROTOCOL - SYNOPSIS
+      Protocol MER-2024-011 | Version 2.0 | 18 March 2024 | Confidential
+       Sponsor                    Meridian Clinical Research Pvt Ltd, Bengaluru
+       Title                      A randomised, double-blind, placebo-controlled study of MER-114 in moderate persistent asthma
+       Phase                      Phase II
+       Indication                 Bronchial asthma, moderate persistent
+       Primary objective          Change in pre-bronchodilator FEV1 from baseline to week 12
+       Secondary objectives       Exacerbation rate, ACQ-5 score, rescue inhaler use, safety and tolerability
+       Study design               Multicentre, randomised (1:1), double-blind, placebo-controlled, parallel group
+       Sample size                240 subjects (120 per arm), 12 sites in India
+       Duration                   12 weeks treatment plus 4 weeks follow-up
+       Inclusion criteria         Age 18-65 years; FEV1 60-80% predicted; documented asthma for at least 12 months
+       Exclusion criteria         Smoking within 6 months; other significant lung disease; clinically significant laboratory abnormality
+
+      SCHEDULE OF ASSESSMENTS
+       Visit                               V1       V2       V3      V4       V5       V6      EOT
+       Week                                -2       0        2        4        8        12      16
+       Informed consent                    X
+       Medical history                     X
+       Randomisation                                X
+       FEV1                                X        X        X        X        X        X        X
+       ACQ-5                               X        X        X        X        X        X        X
+       Haematology                         X                 X                 X        X
+       Adverse events                               X        X        X        X        X        X
+

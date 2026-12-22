@@ -1,0 +1,71 @@
+                           INDIAN JOURNAL OF AGRICULTURAL ECONOMICS
+                                  Volume 80  •  Number 3  •  July to September 2025  •  ISSN 0019-5014
+
+
+
+                            Irrigation and Crop Choice in Semi-Arid Karnataka:
+
+                        Evidence from Four Hundred Households in Kunigal Taluk
+
+                                         Ananya Rangappa and H. S. Prakash
+                                     Sri Vinayaka Institute of Technology, Bengaluru 560 060
+
+
+             Abstract
+             This paper examines the relationship between access to irrigation and crop choice in the semi-arid taluk of Kunigal, Tumakuru
+             district. Using a household survey of four hundred and twelve cultivators conducted between January and March 2025, we find
+             that households with access to canal irrigation devote a significantly larger share of their cropped area to commercial crops, but
+             that the effect is concentrated among households holding more than two hectares. For marginal holdings, irrigation access is
+             associated with a shift towards labour intensive vegetables rather than towards commercial crops.
+
+
+
+          The crop pattern of the taluk has changed materially over the last
+          two decades. Ragi, which occupied sixty one per cent of the
+          cropped area in 2001, accounted for only thirty eight per cent in
+          2024, while the area under vegetables and flowers has grown
+          from four per cent to nineteen per cent. The change coincides
+          with the extension of the canal network under the modernization
+          programme of 2009 and with the expansion of the Bengaluru
+          market for perishable produce, which is ninety kilometres away.
+
+          Existing literature offers two explanations for this shift. The first
+          emphasises price signals and the availability of market
+          infrastructure, and treats irrigation as a necessary but not a
+          sufficient condition. The second emphasises the risk profile of the
+          household and argues that irrigation reduces the variance of
+          yields enough to make commercial crops attractive even where
+          their mean return is not materially higher.
+
+
+
+
+
+
+
+
+
+
+          IJAE  •  Volume 80, Number 3  •  Abstract spans both columns, body runs in two
+                                                         Our data allow us to separate these explanations to some extent.
+                                                         We observe the irrigation status of each plot, the crop grown, the
+                                                         input use and the realised price, and we are able to control for the
+                                                         distance to the nearest regulated market. The results reported in
+                                                         the following section suggest that the second explanation carries
+                                                         more weight for small holdings.
+
+                                                         The survey design is described in section two. Section three
+                                                         presents the descriptive statistics, section four the regression
+                                                         results, and section five concludes with the implications for the
+                                                         design of irrigation subsidy in the district.
+
+
+
+
+
+
+
+
+
+
+                                                                                                Page 1

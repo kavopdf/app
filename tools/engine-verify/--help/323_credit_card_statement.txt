@@ -1,0 +1,32 @@
+      HDFC BANK CREDIT CARD STATEMENT
+      Card ending 4471 | Statement period 18-02-2024 to 17-03-2024 | Due date 06-04-2024
+      TOTAL AMOUNT DUE                      MINIMUM DUE                  CREDIT LIMIT             AVAILABLE
+      Rs. 42,318.40                         Rs. 2,116.00                 Rs. 5,00,000             Rs. 4,12,180
+       Date       Description                                      Category                    Amount (INR)
+       19-02      AMAZON PAY INDIA                                 Shopping                          4,218.00
+       21-02      SWIGGY BANGALORE                                 Food                                842.50
+       23-02      INDIAN OIL FUEL                                  Fuel                              3,120.00
+       25-02      NETFLIX SUBSCRIPTION                             Entertainment                       649.00
+       27-02      BIGBASKET GROCERY                                Groceries                         2,418.90
+       01-03      UBER INDIA                                       Transport                           412.00
+       03-03      APOLLO PHARMACY                                  Health                            1,284.00
+       05-03      MAKEMYTRIP                                       Travel                           18,420.00
+       09-03      AIRTEL POSTPAID                                  Utilities                           999.00
+       12-03      CROMA ELECTRONICS                                Shopping                          6,412.00
+       14-03      PAYMENT RECEIVED - THANK YOU                     Payment                         (2,000.00)
+       16-03      ZOMATO ORDER                                     Food                                542.00
+
+      REWARDS SUMMARY                                   SPEND BY CATEGORY
+                                                        Travel                                           18,420
+                                                        Shopping                                         10,630
+       Opening points                         1,240
+       Earned this cycle                        418
+       Redeemed                               (500)
+       Closing points                         1,158
+
+                                                        Fuel                                              3,120
+                                                        Groceries                                         2,419
+                                                        Health                                            1,284
+                                                        Other                                             3,445
+
+      Please pay before the due date to avoid late payment charges of up to 42% per annum. Payments made after 17:00 hrs may be credited the next working day.

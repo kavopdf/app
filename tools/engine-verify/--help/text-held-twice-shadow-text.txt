@@ -1,0 +1,51 @@
+        SUNRISE HARDWARE & TOOLS                                     Circular no. SH/PR/2026/11  ·  effective 01 November 2026
+
+        Price revision circular — November 2026
+
+        Revision of trade prices for fasteners and fittings
+        Revision of trade prices for fasteners and fittings
+
+
+        The extraction of reading order from multi-column documents remains one of the least reliable steps in the conversion pipeline.
+         The extraction of reading order from multi-column documents remains one of the least reliable steps in the conversion pipeline.
+        Contemporary engines segment the page into blocks with reasonable accuracy, but the sequence in which those blocks are emitted is still
+         Contemporary engines segment the page into blocks with reasonable accuracy, but the sequence in which those blocks are emitted is still
+        frequently wrong, and a single transposition is enough to corrupt every downstream paragraph.
+         frequently wrong, and a single transposition is enough to corrupt every downstream paragraph.
+
+
+        The prices in the table below supersede those in circular SH/PR/2026/09. Orders received before 01 November 2026 will be invoiced at the
+         The prices in the table below supersede those in circular SH/PR/2026/09. Orders received before 01 November 2026 will be invoiced at the
+        earlier rates, provided the goods are dispatched on or before 07 November 2026.
+         earlier rates, provided the goods are dispatched on or before 07 November 2026.
+         Item                                         Old trade price (Rs) New trade price (Rs) Change
+         MS Hex Bolt M10 x 60mm                                18.50             19.40      +4.9%
+         Hex Nut M10, galvanised                                7.80              8.15      +4.5%
+         SS Washer 12mm, SS 304                                 4.25              4.50      +5.9%
+         Bearing 6205 ZZ, sealed                              285.00            296.00      +3.9%
+         V-Belt A-42, wrapped                                 214.50            228.00      +6.3%
+         Cable Gland PG-16, nylon                              36.40             38.20      +4.9%
+
+        Internal note: do not circulate this revision to channel partners before 25 October 2026. The pricing team must confirm the landed cost of the SS
+        304 line before the circular is released.
+
+
+
+
+
+
+
+
+
+
+        Internal note: do not circulate this revision to channel partners before 25 October 2026. The pricing team must confirm the landed cost of the SS
+        304 line before the circular is released.
+        For Sunrise Hardware & Tools  ·  pricing desk
+
+
+
+
+
+
+
+        Circular SH/PR/2026/11  ·  Sunrise Hardware & Tools                                     Page 1 of 1

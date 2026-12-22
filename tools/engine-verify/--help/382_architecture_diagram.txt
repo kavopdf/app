@@ -1,0 +1,70 @@
+     WMS DATA PLATFORM - LOGICAL ARCHITECTURE
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                              TRANSFORM
+                      WMS
+                                                                                                                                                                 dbt 1.7
+                    Oracle 19c
+
+
+
+
+                                               CDC
+                                                                                                                                             clean
+
+
+
+
+
+
+                                                                  INGESTION                                        LAKE
+                      TMS                                                                      raw                                                                  models
+                                               batch
+                                                                    Airflow 2.7                                  S3 + Iceberg
+                    PostgreSQL
+
+
+
+
+
+
+                                               extract
+
+
+
+
+
+                                                                                                                                                                SERVING
+                      ERP
+                                                                                                                                                                  Trino
+                   SAP S/4HANA
+
+                                                                                                                                             query
+
+
+
+
+                                                                      API                                            BI
+                                                                                               JSON
+                                                                     FastAPI                                       Tableau
+
+
+
+
+
+
+
+
+
+
+     Latency: ingestion 15 min, transforms hourly, serving < 2 s p95
+
+     Owner: Operations Analytics | Reviewed 18-03-2024 | Diagram is illustrative, not to scale

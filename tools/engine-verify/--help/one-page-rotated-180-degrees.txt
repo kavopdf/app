@@ -1,0 +1,84 @@
+          ORBIT POLYMERS PVT. LTD.                                                           Audit no. IA/2026/07  ·  22 September 2026
+          Internal audit checklist — stores and dispatch
+           Sl.    Check point                                        Reference    Observation                    Status
+            1     Bin cards updated within 24 hours of receipt       SOP-04.2     Updated, 2 exceptions          Minor
+            2     GRN raised against purchase order                  SOP-04.4     Compliant                       OK
+            3     Rejected material segregated and tagged            SOP-05.1     Compliant                       OK
+            4     Stock verification at month end                    SOP-06.3     Done on 31.08.2026              OK
+            5     First in first out followed for batch control      SOP-06.5     Two batches out of sequence    Major
+            6     Dispatch documents matched with invoice            SOP-07.2     Compliant                       OK
+            7     Vehicle hygiene checklist filled                   SOP-07.4     Not filled for 4 loads         Minor
+            8     E-way bill generated before dispatch               SOP-07.6     Compliant                       OK
+            9     Fire extinguishers within validity                 SOP-09.1     Two expired                    Major
+           10     Housekeeping and aisle clearance                   SOP-09.3     Compliant                       OK
+
+          Auditor: S. Kulkarni, internal audit  ·  Reviewed by: A. Kulkarni, managing director
+
+
+
+
+
+
+          IA/2026/07  ·  page 1 of 2                                                                               Page 1 of 2
+
+                                                                                        ORBIT POLYMERS PVT. LTD.
+          Audit no. IA/2026/07  ·  page 2 of 2
+                                                                Internal audit checklist — production planning
+                                                                                                                        Sl.
+                                                                                                         Check point
+                                                       Reference
+                                         Observation
+              Status
+                                                                                                                        11
+                                                                                          Production plan released weekly
+                                                        SOP-11.1
+                                           Compliant
+                OK
+                                                                                                                        12
+                                                                                   Machine capacity loaded within 90 per cent
+                                                        SOP-11.3
+                          Loaded at 97 per cent in week 34
+               Major
+                                                                                                                        13
+                                                                                  Material availability confirmed before release
+                                                        SOP-11.5
+                                           Compliant
+                OK
+                                                                                                                        14
+                                                                                    Changeover time recorded for each batch
+                                                        SOP-12.2
+                                           Compliant
+                OK
+                                                                                                                        15
+                                                                                      Downtime reasons captured in the log
+                                                        SOP-12.4
+                                          Partly filled
+               Minor
+                                                                                                                        16
+                                                                                            Daily production meeting held
+                                                        SOP-12.6
+                                           Compliant
+                OK
+                                                                                                                        17
+                                                                                   Rejection analysis for the top three defects
+                                                        SOP-13.1
+                                           Compliant
+                OK
+                                                                                                                        18
+                                                                                          Operator training records current
+                                                        SOP-14.2
+                                        Three overdue
+               Minor
+                                                                                                                        19
+                                                                                       Calibration of gauges within schedule
+                                                        SOP-14.5
+                                           Compliant
+                OK
+                                                                                                                        20
+                                                                                     Corrective actions closed within 30 days
+                                                        SOP-15.1
+                          Two actions open beyond 30 days
+               Major
+                                                           This page was scanned upside down. Rotating it by 180 degrees restores the reading order.
+                                                                                                          IA/2026/07  ·  page 2 of 2
+          Page 2 of 2

@@ -1,0 +1,34 @@
+           SUNRISE FASTENERS PVT LTD
+           Quality Assurance Department
+           Plot 44, Peenya Industrial Area, Phase II, Bengaluru 560 058
+           GSTIN 29AABCS4821K1Z6
+
+                                             INSPECTION CERTIFICATE
+           Certificate No. QA/IC/2025/1147                            Date: 19-08-2025
+             Sl  Test parameter                     Specification             Observed            Result
+             1   Chemical composition (C, Mn, Si)   IS 1367 Part 3            Within limits       Pass
+             2   Proof load test                    8,300 N minimum           8,640 N             Pass
+             3   Hardness (HRB)                     70 to 100                 84                  Pass
+             4   Zinc coating thickness             45 microns minimum        52 microns          Pass
+             5   Thread gauge — GO / NO-GO          IS 4218                   Accepted            Pass
+             6   Salt spray corrosion               96 hours, no red rust     No red rust         Pass
+
+           Batch No. SF/HDG/2025/0821   |   Lot size 1,200 nos   |   Sample size 80 nos
+           The above lot is certified as conforming to the requirements of IS 1367 and is released for dispatch.
+           Inspector: K. Suresh Babu, QA Engineer
+           For SUNRISE FASTENERS PVT LTD
+
+           Quality Head
+                                                     QUALITY ASSURED
+
+
+
+
+
+
+
+
+
+
+           Inspection certificate QA/IC/2025/1147  •  Sunrise Fasteners Pvt Ltd                       Page 1
+                                                   SUNRISE FASTENERS

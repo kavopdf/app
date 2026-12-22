@@ -1,0 +1,45 @@
+      SAFETY DATA SHEET
+      SHRECLEAN HD-40 | Revision 4 | 18 March 2024 | According to GHS / IS 15947
+
+
+
+
+
+            !         F          C         N
+      1. IDENTIFICATION
+      Product name: SHRECLEAN HD-40. Recommended use: heavy-duty alkaline degreaser for industrial floors. Supplier: Shreeji
+      Chemicals Pvt Ltd, Pune 410501. Emergency telephone: +91 20 4123 8890.
+
+      2. HAZARD IDENTIFICATION
+      Causes severe skin burns and eye damage. Harmful if inhaled. Very toxic to aquatic life with long lasting effects. GHS signal word:
+      DANGER.
+
+      3. COMPOSITION
+      Sodium hydroxide (CAS 1310-73-2) 8-12%; 2-butoxyethanol (CAS 111-76-2) 5-8%; non-ionic surfactant (CAS 68439-46-3) 3-5%;
+      water to 100%.
+
+      4. FIRST AID MEASURES
+      Inhalation: move to fresh air. Skin contact: remove contaminated clothing and rinse with water for at least 15 minutes. Eye contact:
+      rinse cautiously for several minutes and remove contact lenses if present. Ingestion: do not induce vomiting; rinse mouth. In all
+      cases seek medical attention.
+
+      5. FIRE FIGHTING MEASURES
+      Use water spray, foam, dry powder or carbon dioxide. Do not use a direct water jet. Thermal decomposition may release irritating
+      gases.
+
+      6. ACCIDENTAL RELEASE MEASURES
+      Absorb with inert material, collect in a closed container, and prevent entry into drains or watercourses. Wear the personal
+      protective equipment listed in section 8.
+
+      7. HANDLING AND STORAGE
+      Store in a cool, well ventilated place, away from acids. Keep containers tightly closed. Do not store above 40 degrees C.
+
+      8. EXPOSURE CONTROLS
+      Wear chemical splash goggles, nitrile gloves and protective clothing. Local exhaust ventilation recommended. Occupational
+      exposure limit for sodium hydroxide: 2 mg/m3 (ceiling).
+      Component                   CAS no.         Concentration    Hazard class
+      Sodium hydroxide             1310-73-2      8 - 12%          Skin corr. 1A
+      2-Butoxyethanol               111-76-2       5 - 8%          Acute tox. 4
+      Non-ionic surfactant        68439-46-3       3 - 5%          Eye dam. 1
+
+      9-16: physical properties, stability, toxicological, ecological, disposal, transport and regulatory information available on request.

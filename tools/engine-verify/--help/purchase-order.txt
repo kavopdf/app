@@ -1,0 +1,60 @@
+                  KASTURA HOME PRODUCTS PVT. LTD.                                                           PURCHASE ORDER
+             K
+                  Gat No. 214, Chakan Industrial Area, Pune 410501, Maharashtra                                PO no. KHP/PO/26-27/0441
+                  GSTIN 27AAGCK8821M1Z4  ·  PAN AAGCK8821M                                                          Date 18 October 2026
+                                                                                                              Valid until 17 November 2026
+
+          VENDOR                                                                               Ship to: Chakan plant, Gat No. 214, Pune 410501
+          Sahyadri Electricals Pvt. Ltd.                                                           Payment terms: 30 days from date of receipt
+                                                                                                            Delivery: within 21 days of order
+          Plot 9, MIDC Ambad, Nashik 422010, Maharashtra
+          GSTIN 27AAECS9911P1ZW  ·  Contact: S. Pawar, +91 253 238 4411                        Mode of transport: vendor to arrange, freight paid
+           Sl.   Item code      Description                                   UOM          Qty      Rate (Rs) GST %      Amount (Rs)
+           1     KAS-EL-0101    MCB 32A, single pole, C-curve, 10 kA          Nos           240        268.00  18           64,320.00
+           2     KAS-EL-0102    MCB 63A, double pole, C-curve                 Nos           120        645.00  18           77,400.00
+           3     KAS-EL-0201    Copper lug 25 sq mm, crimping type            Nos           800         42.60  18           34,080.00
+           4     KAS-EL-0202    Cable gland PG-16, nylon, IP68                Nos         1,200         36.40  18           43,680.00
+           5     KAS-EL-0301    Terminal block, 6 sq mm, 12 way               Nos           300        128.00  18           38,400.00
+           6     KAS-EL-0302    Indicator lamp, 22 mm, 240 V, red             Nos           450         74.00  18           33,300.00
+           7     KAS-EL-0401    Push button, 22 mm, green, 1NO                Nos           450         92.00  18           41,400.00
+           8     KAS-EL-0402    Contactor 9A, 240 V AC coil                   Nos            60      1,240.00  18           74,400.00
+                                Sub-total                                                                                 4,06,980.00
+                                GST at 18 per cent                                                                          73,256.40
+                                Grand total                                                                               4,80,236.40
+
+          Amount in words: Rupees Four Lakh Eighty Thousand Two Hundred Thirty Six Only
+
+          Terms and conditions
+          1.  Goods must conform to the specification and the sample approved by our quality team.
+          2.  Each consignment must carry a test certificate and the batch number on the packing.
+          3.  Rejected material will be returned at the vendor’s cost and deducted from the bill.
+          4.  Delay beyond the delivery date attracts liquidated damages at 0.5 per cent per week.
+          5.  Invoice must quote this purchase order number, failing which payment will be held.
+
+
+
+
+
+
+
+
+
+
+                                                                                                        For Kastura Home Products Pvt. Ltd.
+
+
+
+
+                                                                                                                             M. Sathe
+                                                                                                                      Purchase manager
+
+
+
+
+
+
+
+
+
+
+          Purchase order KHP/PO/26-27/0441  ·  Kastura Home Products Pvt. Ltd.                                              Page 1 of 1

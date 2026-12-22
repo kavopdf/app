@@ -1,0 +1,2 @@
+        The blue bar above is drawn with a luminosity soft mask.
+        The text beside it is ordinary opaque text.

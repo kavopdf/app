@@ -1,0 +1,48 @@
+          DECCAN PRECISION WORKS LLP                                                              April 2026 to March 2027  ·  all figures in pieces
+          Monthly production and rejection report
+           Apr 2026        43,432    41,570       406      680        73     99.0    77.0        22.2          43.28
+           May 2026        57,802    57,193       443      641        73     99.2    73.7        25.9          50.96
+           Jun 2026        54,284    51,371       776      345        86     98.5    82.2        50.2          46.14
+           Jul 2026        54,200    52,907     1,539      196       120     97.1    69.5        53.9          50.28
+           Aug 2026        45,410    44,905       507      428        74     98.9    71.4        37.4          48.30
+           Sep 2026        44,657    42,216     1,192      262       179     97.2    79.1        54.5          46.03
+           Oct 2026        53,969    51,629     1,056      506       219     98.0    82.7        48.2          48.11
+           Nov 2026        55,237    54,170     1,351      395       161     97.5    67.7        40.3          44.35
+           Dec 2026        42,701    41,917     1,125      225       167     97.3    83.7        39.2          48.40
+           Jan 2027        43,691    41,387     1,118      193       292     97.3    76.6        30.0          46.03
+           Feb 2027        49,160    47,803     1,734      355       169     96.4    62.4        48.2          50.70
+           Mar 2027        52,164    49,705       585      418       159     98.8    64.1        23.3          55.04
+
+                                                                                                                            Remarks
+
+
+
+
+
+
+
+
+
+
+          Yield is computed as (produced − rejected) / produced. OEE is reported on the three-shift basis.
+
+
+
+
+
+
+
+
+
+
+          Deccan Precision Works LLP  ·  production report  ·  FY 2026-27                                                   Page 1 of 1
+                  Month
+                             Planned
+                                       Produced
+                                                Rejected
+                                                          Reworked
+                                                                    Scrapped
+                                                                             Yield %
+                                                                                      OEE %
+                                                                                                Downtime (hrs)
+                                                                                                             Cost per piece (Rs)

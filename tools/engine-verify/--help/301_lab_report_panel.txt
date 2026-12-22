@@ -1,0 +1,45 @@
+      METROPOLIS PATHOLOGY LAB
+      NABL accredited | Lab ID MH-4471 | Report no. MPL/2024/0318/4471
+
+
+      PATIENT                      AGE / SEX              REFERRED BY                     COLLECTED
+      ANANYA RAO                   34 / Female            Dr. Meera Krishnan              18/03/2024 07:42
+      SAMPLE                       BARCODE                REPORTED                        STATUS
+      EDTA whole blood             MPL03184471            18/03/2024 16:10                FINAL
+      Test                                         Result  Unit            Biological reference interval    Flag
+      Haemoglobin                                     10.8 g/dL               12.0 - 15.0                     L
+      Total RBC count                                 4.12 million/uL           3.8 - 4.8
+      PCV                                             33.4 %                  36.0 - 46.0                     L
+      MCV                                             81.1 fL                83.0 - 101.0                     L
+      MCH                                             26.2 pg                 27.0 - 32.0                     L
+      MCHC                                            32.3 g/dL               31.5 - 34.5
+      Total leucocyte count                          9,800 cells/cu.mm     4,000 - 10,000
+      Neutrophils                                       68 %                      40 - 80
+      Lymphocytes                                       24 %                      20 - 40
+      Eosinophils                                       06 %                      01 - 06
+      Monocytes                                         02 %                      02 - 10
+      Platelet count                                   2.4 lakh/cu.mm           1.5 - 4.1
+      ESR                                               28 mm/hr                   0 - 20                    H
+
+      Interpretation
+      Microcytic hypochromic anaemia with a mildly raised ESR. Findings are consistent with iron deficiency;
+      correlate clinically. Peripheral smear advised if symptoms persist.
+
+      Remarks: Results relate only to the sample received. Tested at Bengaluru laboratory.
+
+
+
+
+
+
+
+
+
+
+      Dr. S. Ramesh, MD (Pathology)
+      Consultant Pathologist - Reg. KMC/33120/2004
+                                                                               MPL03184471
+
+
+
+      H = above reference interval, L = below reference interval. Reference intervals are method and population dependent.

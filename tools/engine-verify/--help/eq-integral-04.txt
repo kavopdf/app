@@ -1,0 +1,79 @@
+           Integrals and Sums with Limits
+
+
+
+
+           The Gaussian integral over the whole real line is
+
+                                      ∫∞         √
+                                                   π
+                                             dx =
+                                          e−x2                               (1)
+                                                  2
+                                       0
+
+
+           with the lower limit set below the integral sign and the upper limit above it.
+
+
+
+           The standard area result for a quarter circle is
+
+                                    ∫R
+                                       √
+                                                   πR2
+                                         R2
+                                           − x2
+                                               dx =                          (2)
+                                                    4
+                                     0
+
+
+
+           An integral with both limits and a second integration is
+
+                                ∫ ∫             ∫∫
+                                 b  d
+
+                                     f(x, y) dy dx =
+                                                   f(x, y) dA                (3)
+                                a c               R
+
+
+
+           The sum of the  rst N squares is
+
+
+
+                                   ∑ N
+                                          N(N + 1)(2N + 1)
+                                     n2 =                                    (4)
+                                                6
+                                   n=1
+
+
+           and the geometric series is
+
+                                   ∑ ∞
+                                           1
+                                      rk
+                                        =     ,   |r| < 1.                   (5)
+                                          1 − r
+                                   k=0
+
+
+
+           A sum nested inside an integral appears in the Fourier coe cient:
+
+                                         ∫π
+                                       1
+                                   a                                         (6)
+                                     =      f(x) cos(nx) dx.
+                                    n
+                                       π
+                                          −π
+
+
+
+
+           In every case the limits are typeset above and below the operator, not to its right.

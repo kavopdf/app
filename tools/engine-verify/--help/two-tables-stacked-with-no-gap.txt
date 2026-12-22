@@ -1,0 +1,29 @@
+         DECCAN PRECISION WORKS LLP                                                            Invoice DPW/26-27/0418  ·  cartons 1 to 8
+         Packing list and weight statement
+            Carton   Contents                                       Qty         Net weight (kg)      Gross weight (kg)
+               1     MS Hex Bolt M10 x 60mm                         500                 18.40                 19.60
+               2     SS Washer 12mm, SS 304                         500                  6.25                  7.10
+               3     Hex Nut M10, galvanised                        500                  9.80                 10.65
+               4     Bearing 6205 ZZ, sealed                        100                 12.60                 13.40
+               5     V-Belt A-42, wrapped                            80                 14.20                 15.05
+               6     Gear Oil EP-90, 5 litre                         60                 14.10                 15.20
+               7     Hydraulic Hose 1/2 inch                        120                 11.40                 12.30
+               8     Pressure Gauge 0-16 bar                         40                 10.80                 11.75
+          Total cartons      Total quantity       Net weight (kg)          Gross weight (kg)  Volumetric weight (kg)
+               8                1,900                97.55                         105.05           112.40
+          Pallet count        Pallet type        Dimensions (mm)       Chargeable weight (kg)    Freight class
+               1           Wooden, ISPM 15       1200 x 1000 x 900                 112.40       LTL — class 70
+
+         The two tables above are separated by two points of white space only. The first table has a header row; the second does not.
+         Packing supervised by: S. Kulkarni  ·  checked by: R. Salunke  ·  14 October 2026
+
+
+
+
+
+
+
+
+
+
+         Packing list  ·  invoice DPW/26-27/0418                                                                    Page 1 of 1

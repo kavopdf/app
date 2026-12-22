@@ -1,0 +1,70 @@
+           Selected Standard Results
+
+
+
+           The following relations are quoted without proof and are used throughout the text.
+
+
+           The mass energy equivalence states that a rest mass m is equivalent to an energy given by
+
+
+                                          E = mc2                            (1)
+
+
+           where c = 2.998 × 108
+                           m s−1
+                                is the speed of light in vacuum.
+
+
+           The gravitational attraction between two point masses separated by a distance r is
+
+
+                                            G m m
+                                               1  2
+                                        F =                                  (2)
+                                              r2
+
+
+           with G = 6.674 × 10−11
+                            m3 kg−1
+                                   s−2.
+
+
+           The electric  eld of a point charge q at distance r in free space is
+
+
+                                               1
+                                                q
+                                        ⃗ E =    ˆr                          (3)
+                                            4πε
+                                               0
+                                               r2
+
+
+           where ε0
+                  is the permittivity of free space.
+
+
+           The energy of the n-th level of the hydrogen atom follows from
+                                            m e4  1
+                                       E = − n e ·                           (4)
+                                            8ε2h2 n2
+
+                                               0
+
+
+           and the corresponding orbital radius is
+
+
+                                            ε h2
+                                               0
+                                       rn
+                                          =      n2.                         (5)
+                                           πm e2
+                                              e
+
+
+
+           Equations (1) to (5) are numbered at the right margin so that each can be cited individually in
+
+           the text.

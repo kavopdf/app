@@ -1,0 +1,31 @@
+                                      SHREEJI LOGISTICS PRIVATE LIMITED
+                                              LEAVE APPLICATION FORM
+           Employee name                   Employee code
+           ANANYA RAO                      EMP-2291
+           Department                      Designation
+           Operations Analytics            Senior Data Engineer
+           Date of joining                 Reporting manager
+            12-04-2021                     R. Iyer
+
+          LEAVE DETAILS
+           Type of leave                   From                To                   Days
+           Earned                          22-04-2024          26-04-2024           5
+           Reason
+           Family function at native place; travel to Hyderabad.
+
+          DECLARATION
+          I declare that the particulars furnished above are true and that I will resume duty on the date following the last day of leave
+          applied for.
+
+           Employee signature                        Manager signature                         HR use
+
+
+
+
+
+
+
+
+
+
+          Form HR-04 rev 3 | Leave must be applied for at least 7 days in advance except in case of emergency.

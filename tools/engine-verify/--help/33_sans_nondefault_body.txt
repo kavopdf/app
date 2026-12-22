@@ -1,0 +1,40 @@
+         SIGNAL DESIGN NOTE — BENGALURU METRO PHASE III
+         Document No. BMR/SIG/DSN/2025/0447    Revision C    Issued 12 September 2025
+          SECTION 3 — INTERLOCKING BETWEEN POINT MACHINES AND SIGNALS
+
+         The interlocking logic for the terminal station shall ensure that a signal governing movement
+         over a trailing point is held at danger unless the point is detected in the normal or reverse
+         position, locked, and the track circuit in advance is clear. Detection shall be by means of the
+         point machine's internal contact, independent of the indication relay circuit.
+
+
+
+         3.1  Timing requirements
+          Parameter                     Requirement              Test method
+          Point detection to signal clearance not less than 3.0 s Stopwatch, 20 trials
+          Signal at danger to point release not more than 1.5 s  Event logger
+          Track circuit response        not more than 0.8 s      Shunt test, 0.15 ohm
+          Indication lamp proving       continuous               Visual, 8 hour soak
+          Failure to danger response    not more than 0.5 s      Power interruption test
+
+         Where the point machine is provided with a spring tail, the detection circuit shall be arranged
+         so that a loss of detection is treated as a failure to danger and not as an indeterminate state.
+         The design shall be submitted to the Chief Signal Engineer for approval before the factory
+         acceptance test is scheduled.
+
+
+
+         Typeset in DejaVu Sans; tables and captions in the same face at 9 pt.
+
+         Prepared by: K. Suresh Babu, Signal Engineer   Approved by: Chief Signal Engineer
+
+
+
+
+
+
+
+
+
+
+         BMR/SIG/DSN/2025/0447 Rev C  •  Bengaluru Metro Phase III                   Page 1

@@ -1,0 +1,33 @@
+                                                              PRICE LIST - APRIL 2024
+                                                      Effective 01-04-2024 | All rates in INR per unit, exclusive of GST
+        PACKAGING                                         HANDLING                                         SAFETY
+        PA-1000     Carton 1            219.50            HA-1100     Carton 1           317.83            SA-1200     Carton 1            485.27
+        PA-1001     Tape 2              866.82            HA-1101     Tape 2             628.34            SA-1201     Tape 2              468.62
+        PA-1002     Film 3              131.17            HA-1102     Film 3             457.87            SA-1202     Film 3               82.85
+        PA-1003     Pallet 4            640.24            HA-1103     Pallet 4           591.75            SA-1203     Pallet 4            814.83
+        PA-1004     Glove 5              94.96            HA-1104     Glove 5            813.21            SA-1204     Glove 5             466.53
+        PA-1005     Helmet 6            237.75            HA-1105     Helmet 6           531.75            SA-1205     Helmet 6            637.14
+        PA-1006     Label 7             899.23            HA-1106     Label 7            145.08            SA-1206     Label 7             213.56
+        PA-1007     Strap 8             204.27            HA-1107     Strap 8             76.65            SA-1207     Strap 8             234.62
+        PA-1008     Carton 9            584.84            HA-1108     Carton 9           852.53            SA-1208     Carton 9             30.49
+        PA-1009     Tape 10             424.04            HA-1109     Tape 10            450.03            SA-1209     Tape 10             322.04
+        PA-1010     Film 11             418.76            HA-1110     Film 11            190.59            SA-1210     Film 11             254.82
+        PA-1011     Pallet 12           455.58            HA-1111     Pallet 12          852.52            SA-1211     Pallet 12           392.59
+        PA-1012     Glove 13            189.16            HA-1112     Glove 13           529.49            SA-1212     Glove 13            351.69
+        PA-1013     Helmet 14           750.86            HA-1113     Helmet 14          661.47            SA-1213     Helmet 14           754.20
+        PA-1014     Label 15             98.82            HA-1114     Label 15           795.24            SA-1214     Label 15            804.49
+        PA-1015     Strap 16            226.08            HA-1115     Strap 16           271.37            SA-1215     Strap 16            174.22
+        PA-1016     Carton 17            37.59            HA-1116     Carton 17          333.89            SA-1216     Carton 17           368.71
+        PA-1017     Tape 18             254.76            HA-1117     Tape 18            792.71            SA-1217     Tape 18             166.24
+        PA-1018     Film 19             378.74            HA-1118     Film 19            138.78            SA-1218     Film 19             603.59
+        PA-1019     Pallet 20           813.82            HA-1119     Pallet 20          692.58            SA-1219     Pallet 20           877.86
+        PA-1020     Glove 21            353.59            HA-1120     Glove 21           105.90            SA-1220     Glove 21            197.59
+        PA-1021     Helmet 22           120.08            HA-1121     Helmet 22          627.36            SA-1221     Helmet 22           694.50
+        PA-1022     Label 23            247.35            HA-1122     Label 23           637.89            SA-1222     Label 23            284.04
+        PA-1023     Strap 24            892.61            HA-1123     Strap 24           856.00            SA-1223     Strap 24             31.63
+        PA-1024     Carton 25            75.52            HA-1124     Carton 25          762.27            SA-1224     Carton 25           692.58
+        PA-1025     Tape 26             565.75            HA-1125     Tape 26            463.19            SA-1225     Tape 26             320.80
+        PA-1026     Film 27             351.94            HA-1126     Film 27            193.93            SA-1226     Film 27             169.74
+        PA-1027     Pallet 28           601.54            HA-1127     Pallet 28          152.14            SA-1227     Pallet 28           403.33
+
+        Rates are subject to change without notice. Bulk discounts available above 500 units per order.

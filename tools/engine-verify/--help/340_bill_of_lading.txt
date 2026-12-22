@@ -1,0 +1,38 @@
+       BILL OF LADING                                                                                                      ORIGINAL
+       Shreeji Logistics Pvt Ltd - NVOCC  |  B/L No. SHJ/2024/00871
+      SHIPPER                                                         B/L NO.
+      SHREEJI LOGISTICS PVT LTD                                       SHJ/2024/00871
+
+       Plot 14, Chakan Industrial Area                                 Booking: 447112  |  Date: 18-03-2024
+       Pune 410501, India                                              Freight: PREPAID
+      CONSIGNEE                                                       NOTIFY PARTY
+      MERIDIAN CONSULTING PVT LTD                                     SAME AS CONSIGNEE
+
+       14 Residency Road
+       Bengaluru 560025, India
+      VESSEL / VOYAGE                                                 PORT OF LOADING      PORT OF DISCHARGE
+      MV SAGAR RATNA / 042E                                           NHAVA SHEVA          COLOMBO
+     Marks & nos.         No. of pkgs  Description of goods                            Gross wt (kg)  Meas. (cbm)
+     SHJ/4471/1-8          8 pallets   Corrugated cartons, general cargo                    4,260.00         18.40
+     SHJ/4471/9-12         4 pallets   Machine parts, non-hazardous                         2,180.00          6.20
+
+       Total: 12 packages  |  6,440.00 kg  |  24.60 cbm
+       SHIPPED on board the vessel named above in apparent good order and condition for carriage to the port of discharge. One original bill of lading must be
+       surrendered duly endorsed in exchange for the goods. In accepting this bill of lading the merchant expressly accepts and agrees to all its stipulations on both
+       pages, whether written, printed or stamped.
+
+
+      PLACE AND DATE OF ISSUE                 SIGNED FOR THE CARRIER                   NO. OF ORIGINALS
+      Pune, 18-03-2024                        Shreeji Logistics Pvt Ltd                THREE (3)
+                                              As agent only
+
+
+
+
+
+
+
+
+
+
+                                                                                               SHJ202400871

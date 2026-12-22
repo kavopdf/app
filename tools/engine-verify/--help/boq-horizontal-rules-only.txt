@@ -1,0 +1,44 @@
+         PUBLIC WORKS DEPARTMENT, PUNE                                                       SCHEDULE B — BILL OF QUANTITIES
+         Tender no. PWD/2026/118  ·  Work: Repairs and renovation of the district sports complex, Baramati
+         Bidder: ________________________________  ·  Date: ______________
+          Sl.     Description                                                      Unit           Qty        Rate (Rs)    Amount (Rs)
+          A       Dismantling and demolition
+          A.1     Dismantling of cement concrete flooring, 50 mm thick             Sqm             420          168.00       70,560.00
+          A.2     Removal of old plaster from walls and ceiling                    Sqm           1,240           92.00     1,14,080.00
+          A.3     Dismantling of damaged Mangalore tile roofing                    Sqm             680          145.00       98,600.00
+          A.4     Removal of debris to a distance of 5 km                          Cu.m             96          385.00       36,960.00
+          B       Civil works
+          B.1     Cement concrete 1:3:6 in flooring, 100 mm thick                  Cu.m             42        6,240.00     2,62,080.00
+          B.2     Reinforced cement concrete M20 for sunshades                     Cu.m             18        7,480.00     1,34,640.00
+          B.3     Brick masonry in CM 1:6 for parapet, 230 mm                      Cu.m             34        6,480.00     2,20,320.00
+          B.4     Plastering in CM 1:4, 12 mm thick, internal                      Sqm           1,240          285.00     3,53,400.00
+          B.5     Plastering in CM 1:4, 15 mm thick, external                      Sqm             680          342.00     2,32,560.00
+          B.6     Vitrified tile flooring 600 x 600 mm, premium                    Sqm             420        1,240.00     5,20,800.00
+          C       Roofing and waterproofing
+          C.1     Providing GI purlins and accessories for roofing                  Kg           2,860          128.00     3,66,080.00
+          C.2     Colour-coated GI sheet roofing, 0.5 mm, 25 year warranty         Sqm             680          785.00     5,33,800.00
+          C.3     Waterproofing treatment on terrace with APP membrane             Sqm             240        1,140.00     2,73,600.00
+          C.4     PVC rainwater downtake pipes, 110 mm                             Rmt             148          385.00       56,980.00
+          D       Electrical works
+          D.1     Providing and fixing LED flood lights, 150 W                     Nos              24        4,850.00     1,16,400.00
+          D.2     Providing and fixing LED high bay lights, 200 W                  Nos              18        6,280.00     1,13,040.00
+          D.3     Copper armoured cable, 4 core, 16 sq mm, laid in trench          Rmt             320          745.00     2,38,400.00
+          D.4     Distribution board, 8 way, with MCBs and enclosure               Nos               6        8,450.00       50,700.00
+          E       Sanitary and plumbing
+          E.1     Providing and fixing EWC with flush tank and seat cover          Nos              12        9,450.00     1,13,400.00
+          E.2     Wash basin with pedestal, CP fittings, 550 x 400 mm              Nos              14        6,280.00       87,920.00
+          E.3     CPVC water supply line, 25 mm, including fittings                Rmt             210          385.00       80,850.00
+                  Total of schedule B                                                                                     40,75,170.00
+         Total in words: Rupees Forty Lakh Seventy Five Thousand One Hundred Seventy Only
+         Signature of bidder: ____________________________    Seal: ________________
+
+
+
+
+
+
+
+
+
+
+         Tender PWD/2026/118  ·  Schedule B                                                                                 Page 1 of 1

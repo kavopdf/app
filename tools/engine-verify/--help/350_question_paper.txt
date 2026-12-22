@@ -1,0 +1,89 @@
+                                   VISVESVARAYA TECHNOLOGICAL UNIVERSITY
+                                        B.E. DEGREE EXAMINATION - SEMESTER IV (2023-24)
+                                       CS401 - DATABASE MANAGEMENT SYSTEMS
+
+      Time: 3 hours                                                                                     Max marks: 100
+      Note: Answer any FIVE full questions, choosing one full question from each module.
+
+      MODULE - 1
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      1a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      1b.                                                                                                          [08]
+          highest average salary.
+
+      1c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      2a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      2b.                                                                                                          [08]
+          highest average salary.
+
+      2c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+      MODULE - 2
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      3a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      3b.                                                                                                          [08]
+          highest average salary.
+
+      3c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      4a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      4b.                                                                                                          [08]
+          highest average salary.
+
+      4c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+      MODULE - 3
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      5a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      5b.                                                                                                          [08]
+          highest average salary.
+
+      5c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      6a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      6b.                                                                                                          [08]
+          highest average salary.
+
+      6c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+      MODULE - 4
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      7a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      7b.                                                                                                          [08]
+          highest average salary.
+
+      7c. Differentiate between a clustered and a non-clustered index.                                             [04]
+
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      8a.                                                                                                          [08]
+          schemas.
+          Write SQL queries for the following: (i) list students with a CGPA above 8.5; (ii) find the department with the
+      8b.                                                                                                          [08]
+          highest average salary.
+
+      8c. Differentiate between a clustered and a non-clustered index.
+                                                           * * * * *                                               [04]
+
+
+      MODULE - 5
+          Explain the concept of normalisation with a suitable example. Discuss 1NF, 2NF and 3NF with relation
+      9a.                                                                                                          [08]
+          schemas.

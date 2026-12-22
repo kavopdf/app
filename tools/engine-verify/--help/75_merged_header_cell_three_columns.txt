@@ -1,0 +1,28 @@
+           BENGALURU METROPOLITAN TRANSPORT CORPORATION
+           Central Office, K H Road, Shanthinagar, Bengaluru 560 027
+
+           DEPOT WISE PERFORMANCE — AUGUST 2025
+            Depot                                    SCHEDULED                Fleet held
+                                                                              Breakdowns
+                                          Services    Km operated Revenue (Rs. lakh)
+            Yeshwanthpur                       1,842     6,42,180     1,284.42        184          42
+            Jayanagar                          1,610     5,48,220     1,092.18        156          38
+            Shanthinagar                       1,484     4,98,640       986.44        142          51
+            Kengeri                            1,206     4,12,880       812.36        118          34
+            Hebbal                             1,318     4,48,120       884.62        126          47
+            Banashankari                       1,142     3,88,460       762.18        112          29
+
+           The header cell marked SCHEDULED spans three columns; the depot column and the last two columns
+           are merged vertically across the two header rows. Neither merge has a rule of its own to find.
+           Chief Traffic Manager
+
+
+
+
+
+
+
+
+
+
+           BMTC  •  Depot performance August 2025  •  Merged header cells                             Page 1

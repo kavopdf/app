@@ -1,0 +1,31 @@
+      INCIDENT REPORT - INC-2024-0117
+      Severity 2 | WMS dispatch delay | Status: closed
+
+
+      REPORTED BY                                DETECTED                           RESOLVED
+      R. Iyer (Operations)                       18-03-2024 03:12 IST               18-03-2024 05:40 IST
+      SUMMARY
+      Batch 7 of the nightly dispatch load aborted on a duplicate primary key, leaving 412 consignments unassigned. Dispatch
+      reports for three customers were delayed by up to two hours. No data was lost.
+
+      TIMELINE
+       Time (IST)     Event                                      Owner            Action
+       03:12          Loader failed on batch 7                   Automated        Alert raised to on-call
+       03:14          Alert acknowledged                         R. Iyer          Checked service status
+       03:26          Root cause identified                      R. Iyer          Duplicate pallet_id PUN-044711
+       03:41          Conflicting rows cleared                   R. Iyer          DELETE 1 row in wh_pallet
+       03:44          Loader restarted                           R. Iyer          Batch 7 completed: 412 rows
+       04:10          Backlog dispatched                         S. Bose          412 consignments released
+       05:40          Incident closed                            R. Iyer          Post-incident review scheduled
+
+      ROOT CAUSE
+      The upstream feed re-sent a consignment already loaded in an earlier batch. The loader had no idempotency key and failed
+      the whole batch on the first conflict.
+
+      ACTION ITEMS
+        #   Action                                                        Owner                  Due
+        1   Add ON CONFLICT DO NOTHING to the pallet insert               R. Iyer             29-03-2024
+        2   Reject duplicate consignment ids at the feed boundary         A. Bose             05-04-2024
+        3   Alert on any batch abort within 2 minutes                     T. Rao              22-03-2024
+
+      Distribution: Operations, Engineering, Customer Success. Next review: 25-03-2024.

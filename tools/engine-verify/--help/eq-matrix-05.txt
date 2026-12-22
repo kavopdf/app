@@ -1,0 +1,161 @@
+           Matrices and Determinants
+
+
+
+
+
+
+
+
+
+
+           A general 2 × 2 matrix with its entries in a square bracket is written
+
+
+
+
+
+
+
+
+                                           [      ]
+
+
+
+
+                                            a11
+                                                a12
+
+
+
+                                        A =                                  (1)
+
+
+
+                                            a21
+                                                a22
+
+
+
+
+
+
+
+
+
+
+           and its determinant is     ∣     ∣
+
+
+
+
+                                      ∣
+
+                                      a   a12
+                                            ∣
+
+
+
+
+
+                                det A =
+                                      ∣ 11  ∣
+
+                                             = a a  − a a .                  (2)
+
+                                      ∣     ∣     11
+                                                  22   12
+                                                         21
+
+
+                                      a21
+                                          a22
+
+
+
+
+
+
+
+
+
+
+           A numerical example of the same order is
+
+
+
+
+
+
+
+
+                                      [    ] [
+                                              ]  [ ]
+
+
+
+
+                                       2 −1  x     5
+
+
+
+                                               =    .                        (3)
+
+
+
+                                        3 4  y     7
+
+
+
+
+
+
+
+
+
+
+           For order three, the matrix and the determinant are
+                                                 ∣     ∣
+                                 1  2 3           ∣ 1 2 3 ∣
+                                                   ∣     ∣
+                          M =  0   4 5  , det M = ∣ 0
+                                                      4 5   ∣ = 22.          (4)
+                                                   ∣     ∣
+                                                   ∣     ∣
+                                 1  0 6            1  0 6
+
+           Expanding along the  rst row gives the cofactor form
+                                       ∣  ∣    ∣   ∣   ∣   ∣
+                                       ∣ 4 ∣ 5 ∣ 0 ∣ 5 ∣ 0 ∣ 4
+                              det M = 1 · ∣ ∣ − 2 · ∣ ∣ + 3 · ∣ ∣ .          (5)
+                                       ∣ 0 ∣ 6 ∣ 1 ∣ 6 ∣ 1 ∣ 0
+
+           The inverse of a non-singular matrix is
+
+
+
+
+
+
+
+
+                                            [         ]
+
+
+
+
+                                          1   a   −a
+                                                  22
+                                                    12
+
+
+                                   A−1
+                                      =                .                     (6)
+
+
+
+
+                                        det A
+                                             −a
+                                                  21
+                                                   a11

@@ -1,0 +1,46 @@
+     SHRIRAM MULTISPECIALITY HOSPITAL
+     Department of Radiodiagnosis  |  Bengaluru 560025
+
+     MRI BRAIN - PLAIN
+     PATIENT NAME                AGE / SEX       STUDY DATE          ACCESSION
+     ANANYA RAO                  34 / F          18-03-2024          RAD-2024-1187
+     REFERRING DOCTOR                            SEQUENCE
+     Dr. Meera Krishnan                          T1, T2, FLAIR, DWI
+
+     CLINICAL INDICATION
+     Recurrent headache for three months, no focal deficit.
+
+     TECHNIQUE
+       Multiplanar multisequential imaging of the brain was performed on a 1.5 T scanner. Contrast was not administered.
+
+     FINDINGS
+       The cerebral parenchyma shows normal grey-white differentiation. No area of restricted diffusion. The ventricular
+       system is normal in size and configuration. No midline shift. The basal ganglia and thalami are normal. The
+       cerebellum and brainstem are unremarkable. The sella is partially empty. Paranasal sinuses show mucosal thickening
+       in the left maxillary sinus.
+
+     IMPRESSION
+       1. No acute intracranial abnormality.
+       2. Left maxillary sinusitis.
+       3. Partially empty sella - incidental.
+
+     RECOMMENDATION
+       Clinical correlation with ENT opinion for sinusitis. No further imaging required at present.
+
+
+
+
+
+
+
+
+
+
+                                                                             Dr. A. Bhat, MD, DNB (Radiodiagnosis)
+                                                                                 Consultant Radiologist - Reg. KMC/28411/2001
+
+
+
+
+
+     This report is based on the images provided and is not a substitute for clinical examination.

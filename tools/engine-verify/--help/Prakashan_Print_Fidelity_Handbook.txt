@@ -1,0 +1,778 @@
+        PRAKASHAN PRESS · DOCUMENT STANDARDS DIVISION                                     EDITION 1.0 · NOVEMBER 2026
+
+        S P E C I M E N  &  R E F E R E N C E  V O L U M E
+
+
+        Print Fidelity
+
+        Handbook
+
+        A complete specimen of typography, tabular matter, data graphics, machine-readable
+        marks and official seals — set in ten pages.
+
+        नमस्ते · নমস্কার · வணக்கம் · నమ                                           ب ادا · Здравствуйте · Γεια σας · Bonjour
+                                                                                     آ
+                                   స్కారం · ನಮಸ ್ಕಾರ · നമസ്കാരം · નમસ્તે · ਸ ਤਿ ਸ੍ਰੀ ਅਕਾਲ · ନମସ୍କାର ·
+
+
+
+
+
+
+
+
+
+          PLATE I  ·  COLOUR-FIELD STUDY, PIGMENT ON RAG PAPER  ·  1600 × 700 PX  ·  300 DPI
+
+        This volume exists to be read and to be tested. Every page                       PFS-2026-ED1
+                                                                      DOCUMENT ID
+        carries the elements a real printed document needs —
+        running heads, folios, multi-column text, a merged table,
+        figures with captions, QR marks, bar codes and rubber
+                                                                      ISSUE              1.0 — first impression
+                                                                      EXTENT             10 pages, A4 (210 × 297 mm)
+                                                                      PAPER
+        stamps — so that a press, a scanner or a reviewer can                            90 gsm uncoated, matte
+        check them all in one sitting.                                CLASSIFICATION
+                                                                                         Confidential — specimen
+        Set on A4 at 9.1 pt on 13.8 pt in Noto Serif, with script fallbacks for four‐
+        teen writing systems; rules at 0.4, 0.5, 1 and 2.4 pt.
+        All figures, tables and registers in this handbook are illustrative sample data prepared
+        for typesetting tests. They describe no real organisation, account or person.
+                                                                      APPROVED           27 November 2026, 11:42 IST
+                                                                      CHECKSUM           9f2c…b41e
+          TYPE & GLYPHS                        DATA & TABLES                       CODES & SEALS
+          Three-column setting, drop capitals, an Seven figures, a merged register with row Five QR symbols, five bar codes,
+a checksum
+          inventory of currency, maths, dingbat and and column spans, and the rules that keep panel and three rubber stamps,
+each with its
+          Indic marks. Section 01.             both legible. Sections 02 and 03.   payload in type. Section 05.
+
+         Scan for register       ISBN 978-81-900000-0-7
+                                                                            APPROVED FOR PRESS
+
+        © 2026 Prakashan Press, Mumbai · Printed in India                                   PFS-2026-ED1 · 10 pages · Edition 1.0
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                 Contents and summary
+        F R O N T  M AT T E R
+
+        Contents and summary
+
+
+        CONTENTS                                                         AT A GLANCE
+
+           Typography and character coverage.
+                                             .....................................
+                                                                  .
+                                                                  3
+           Three-column setting, drop capitals, glyph inventory
+
+           Data graphics.
+                        .........................................................................
+                                                                  .
+                                                                  4
+                                                                            10                   18
+                                                                          PAGES                 LANGUAGES
+                                                                            07                   10
+                                                                          FIGURES               CODES & SEALS
+
+           Line, bar, donut, heat matrix, scatter and sparkline figures
+
+           Tabular matter .
+                          ......................................................................
+                                                                  .
+                                                                  5
+           A merged-header register with row and column spans
+
+           Plates and artwork.
+                              ................................................................
+                                                                  .
+                                                                  6
+           Reproductions with technical captions                          READING GUIDE
+
+           Machine-readable marks  .
+                                   ......................................................
+                                                                  .
+                                                                  7
+           QR symbols, bar codes, checksums and seals
+                                                                          Each page is self-contained: a running head above, a folio
+                                                                          below, and one theme that fills the sheet. Sections 03–10
+                                                                          may be read in any order. Cross-references appear as
+                                                                          § 04.2 and resolve to the figure numbers.
+           Multiscript setting.
+                             .................................................................
+                                                                  .
+                                                                  8
+           Eighteen languages across nine writing systems
+
+           Process and specification.
+                                   ......................................................
+                                                                  .
+                                                                  9
+           Workflow, formulas, source listing, checklist
+
+           Forms, seals and colophon.
+                                    ..................................................
+                                                                .
+                                                                 10
+           Record fields, signatures and production notes
+
+
+        EXECUTIVE SUMMARY
+              document is judged in the first four seconds, before a single
+              sentence is read. Weight, rhythm and the quiet alignment
+        A
+              of margins do that work. This handbook sets out the house
+        standard for every element that carries information: the type, the
+        table, the figure, the code on the package and the stamp on the
+        certificate. It is written for the people who sign off a proof at elev‐
+        en at night, and for the machine that will scan the same sheet a
+        year later.
+
+        Three constraints govern the design. First, one theme per page,
+        filled edge to edge, with no orphaned headings and no half-empty
+                                                                columns. Second, two families only — a serif for reading, a sans
+                                                                for labels — with the script faces allowed in only where the text it‐
+                                                                self changes writing system. Third,  four inks, each with a fixed
+                                                                job: navy for structure, teal for process, saffron for emphasis and
+                                                                crimson for official marks.
+
+                                                                Verification is built into the artefact. Page 07 carries five QR sym‐
+                                                                bols and five bar codes whose payloads are printed in plain text
+                                                                beside them, so a scanner test can be run without a lookup table.
+                                                                Page 10 repeats the identifier in three media — type, code and seal
+                                                                — so a mismatch is visible at a glance.
+
+
+           A proof is not finished when nothing more can be added. It is finished when nothing more can be removed
+           and the page still reads as a page.
+           HOUSE RULE 3 · STANDARDS DIVISION
+
+
+        RULES OF THE HOUSE
+        R-01 Running head. Title left, section right,
+                                             R-03 Minimum type. 7.6 pt tables, 6.8 pt
+                                                                                  R-05 Scripts. Native face, native digits, no
+        0.5 pt rule beneath; on every page.  captions, 6.2 pt code, 6.2 pt seals. faux bold, leading at 1.75.
+
+        R-02 Folio. Centred, bold, set as page / total.
+                                             R-04 Codes. Quiet zone of four modules;
+                                                                                  R-06 Seals. Single ink, never over live type;
+        Generated, never typed by hand.      payload printed beside every symbol. identifier repeated in the folio.
+
+        HOW THE SPECIMEN WAS BUILT
+        Structure first. Every page was written as
+                                             Then the furniture. Rules, folios, captions
+                                                                                  Then the checks. Page count, glyph cover‐
+        a self-contained block with its own head‐
+                                             and seals were added once the text had
+                                                                                  age, empty space and placeholders were
+        ing, so that a single sheet can be pulled,
+                                             settled, because furniture sized to unfin‐
+                                                                                  measured on the rendered file rather than
+        copied or re-issued without disturbing the
+                                             ished text always has to be redrawn. The
+                                                                                  guessed from the source. A page that meas‐
+        rest of the volume. The running head and
+                                             three marks of a settled page: no widowed
+                                                                                  ures under eighty per cent full is a page
+        the folio are the only elements that cross a
+                                             heading,  no  column  ending  in  a  single
+                                                                                  that needs another paragraph, not a larger
+        page boundary.                       word, no figure without a caption.   type size.
+
+
+
+                                                             2 / 10                             27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                       Typography and character coverage
+
+        S E C T I O N  0 1
+
+
+
+        Typography and character coverage
+
+
+
+
+        The measure is 182 mm, the type 9.1 pt, the leading 13.8 pt — a ratio of 1.52. Below, the same copy is set in
+
+        three columns, then two, then one, to show how the texture of a page changes without a word being
+
+        altered.
+
+
+        IN THREE COLUMNS
+
+             etting  a  page  is  an  exercise  in  re‐
+                                             separates the sections of a page at arm's
+                                                                                  letters; lining figures stand to attention in a
+
+
+        S
+             straint. The reader should never no‐
+                                             length.                              table.  A  tabular  set,  with  equal  widths,
+
+             tice the column rule, only that the eye                              keeps columns of money in vertical align‐
+                                             Justification  without  hyphenation  is  a
+        arrives at the end of a line without effort. A                            ment.
+                                             promise  the  compositor  cannot  keep.
+        measure of sixty to seventy characters does
+                                             Where the measure is short, ragged right is
+                                                                                  Emphasis is a scarce resource. One italic
+        that; wider and the return sweep falters,
+                                             the honest choice; where it is long, hyphen‐
+                                                                                  phrase per paragraph, one bold figure per
+        narrower and the rhythm breaks.
+                                             ation earns its keep and the ragged edge
+                                                                                  table, one colour per page — the discipline
+
+        Small capitals carry labels without shout‐
+                                             disappears into the gutter.          is not aesthetic but mechanical: it keeps the
+
+        ing. A heading set in caps at 7.6 pt with let‐                            reader's attention calibrated to what actu‐
+                                             Numerals deserve their own attention. Old-
+        terspacing of twelve hundredths of an em                                  ally matters.
+                                             style figures sit in the text like lowercase
+        sits quietly above its paragraph and still
+
+
+        Double and triple setting. Two-column matter suits parallel argu‐
+                                                                Where the two settings meet on one page, the gutter of the pair
+
+        ment, comparison and running text with side notes. Three-column
+                                                                aligns with the outer edge of the triple, so the page keeps a single
+
+        matter suits dense reference: glossaries, indexes, specimen invent‐
+                                                                vertical rhythm even though the text divides differently. This is the
+
+        ories. The rule between columns is drawn at 0.4 pt and never at
+                                                                trick that makes a specimen sheet read as one design rather than
+
+        the same weight as the rule above a heading, so the hierarchy of
+                                                                two.
+
+        lines stays legible at a glance.
+
+
+        RULES AND MARKS
+
+
+                                                                                           Half-and-half
+
+        Single, 2.4 pt              Double, 3 pt               Treble, 1 pt pair
+
+
+
+        CHARACTER INVENTORY
+
+
+         Class            Glyphs                                                       Coverage
+
+
+
+         Currency                                                                      11 marks, Latin & Indic
+                          ₹ € £ ¥ ¢ ₩ ₽ ₺ ₪ ₦ ₱
+
+
+
+         Mathematics                                                                   14 signs, Noto Sans Math
+                          ± × ÷ ≠ ≈ ≤ ≥ ∞ √ ∑ ∫ ∂ ∆ ∇ ∈ ∅
+
+
+
+         Greek                                                                         14 letters, both cases
+                          α β γ δ ε λ μ π σ φ ω Ω Δ
+
+
+
+         Arrows                                                                        10 arrows, four weights
+                          ← ↑ → ↓ ↔ ⇐ ⇒ ⇔ ⟶ ↺
+
+
+
+         Dingbats                                                                      13 marks, Noto Symbols
+                          ✓ ✗ ★ ☆ ☎ ✉ ⚑ ⚖ ⚙ § ¶ † ‡
+
+
+
+         Fractions                                                                     9 precomposed
+                          ½ ⅓ ¼ ¾ ⅔ ⅛ ⅜ ⅝ ⅞
+
+
+
+         Quotes                                                                        10 marks, EN & DE
+                          « » „ “ ” ‘ ’ – — … ‰
+
+
+
+         Devanagari digits                                                             10 native numerals
+                          ० १ २ ३ ४ ५ ६ ७ ८ ९
+
+
+
+         Accented Latin   à é î õ ü ç ñ š ž å ø æ œ ß                                  15 composites
+
+
+
+
+        Diacritics and ligatures in running text — naïve, café, façade, Ångström, Straße, œuvre, Coöperative, résumé, & R&D, 5 < 7 — set without substitution.
+
+        Footnote markers 1 and 2 are real superscripts. 1 Latin text, Noto Serif. 2 Indic text, Noto script faces.
+
+
+
+
+
+
+
+
+
+
+                                                            3 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                         Data graphics
+        S E C T I O N  0 2
+
+        Data graphics
+
+        Seven figures, each drawn from the same sample series so that the shapes can be compared across chart
+        types. Grids are horizontal only, spines are removed, and every axis carries a unit.
+
+
+
+
+
+
+
+
+
+
+        Fig. 2.1 — Monthly index, two series, area fill under Series A. Twelve points,
+                                                              Fig. 2.2 — Grouped bars by region, year on year. Five categories, two series.
+        Jan–Dec.
+
+
+
+
+
+
+
+
+
+
+        Fig. 2.3 — Coverage matrix, six segments by eight periods. Values printed in
+        cell.
+                                                              Fig. 2.4 — Correlation of two variables, ninety observations, least-squares
+                                                              line.
+
+
+
+
+
+
+        Fig. 2.5 — Composition, five parts, ring at 42 %.
+                                            Fig. 2.6 — Stage completion, labels outside the
+                                                                                Fig. 2.7 — Sparklines, twenty-four periods, no
+                                            bar.                                axes.
+        SOURCE TABLE FOR FIGURES 2.1 AND 2.2
+         Period                             Series A         Series B          Spread  Note
+         Q1 — Jan to Mar                        43.7             33.0             10.7 Baseline quarter
+         Q2 — Apr to Jun                        53.3             38.3             15.0 Spread widening
+         Q3 — Jul to Sep                        62.3             45.7             16.6 Peak gap
+         Q4 — Oct to Dec                        76.0             53.7             22.3 Extrapolated
+
+        All values are synthetic. Charts were rendered at 210 dpi; grids are horizontal only, spines are dropped, and every axis carries its unit.
+
+
+
+                                                            4 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                        Tabular matter
+        S E C T I O N  0 3
+
+        Tabular matter
+
+        A merged register: two header tiers, a spanning year group, a row-spanned region column, subtotals and
+        a grand total. Numbers are set tabular and ranged right; text is ranged left; the darkest fill marks the only
+        column the reader must act on.
+         Region          Unit                         Fiscal 2025                           Fiscal 2026
+                                             Output         Cost      Margin       Output         Cost       Margin
+         North           Delhi                12,480       8,410         32.6       14,905        9,120         38.8
+                         Jaipur                6,220       4,980         19.9        7,140        5,360         24.9
+                         Lucknow               5,905       4,610         21.9        6,880        5,040         26.7
+         North subtotal                       24,605      18,000         26.8       28,925       19,520         32.5
+         South           Chennai              11,340       7,960         29.8       13,020        8,740         32.9
+                         Kochi                 4,780       3,540         25.9        5,410        3,900         27.9
+                         Hyderabad             9,860       7,120         27.8       11,240        7,880         29.9
+         South subtotal                       25,980      18,620         28.3       29,670       20,520         30.8
+         East            Kolkata              10,410       7,880         24.3       11,760        8,540         27.4
+                         Bhubaneswar           3,940       3,010         23.6        4,520        3,360         25.7
+         East subtotal                        14,350      10,890         24.1       16,280       11,900         26.9
+         West            Mumbai               14,720      10,340         29.8       16,880       11,420         32.3
+                         Ahmedabad             7,310       5,480         25.0        8,240        6,010         27.1
+         West subtotal                        22,030      15,820         28.2       25,120       17,430         30.6
+         Grand total, all regions             86,965      63,330         27.2       99,995       69,370         30.6
+         Change, year on year                       + 8.4 % output                         + 15.0 % output
+
+        Margin is stated in percent of output and is computed per row, not averaged across rows; subtotals are sums of output and cost, with margin
+        recomputed at the subtotal level. All figures are illustrative.
+
+        KEY-VALUE REGISTER                                        READING A MERGED TABLE
+                                                                   1. Scan the two-tier header first; the darker tier carries the
+                                                                     year.
+                                                                   2. Follow the row-spanned region down; its sub-rows share one
+                                                                     label.
+                                                                   3.
+                                                                     Compare subtotals, never single cities, across years.
+         Attribute              Value
+         Register opened        02 January 2026
+         Register closed        30 September 2026
+         Entries                                            4,812
+         Rejected at audit                           17  (0.35 %)
+         Carried forward                            ₹ 1,24,80,600
+
+                                                                   4. Read the grand total last; it is the only bold rule on the page.
+
+
+
+
+        TABLE TYPES IN THIS EDITION
+        Register. Rows are records, columns are fields, last row is a total;
+                                                                Key and value. Two columns, no totals, at body size: for attributes
+        the region column is spanned so the eye holds one group at a time.
+                                                                read one at a time.
+
+
+                                                            5 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                     Plates and artwork
+        S E C T I O N  0 4
+
+        Plates and artwork
+
+
+        Five plates, reproduced at the sizes below. Each carries its process, its dimensions and its plate number, so
+        that a printer can match a proof against the sheet without consulting the text.
+
+
+
+
+
+
+
+
+
+
+        Plate II — Cool field with engraved arcs. Digital pigment print, 760 × 560 px, 300 dpi, four-colour process, uncoated stock; reproduced here at 182 × 70 mm,
+        cropped to the band.
+
+
+
+
+
+
+
+
+
+
+        Plate III — Teal wash, soft edge.
+                                   Plate IV — Saffron with crimson
+                                                             Plate V — Crimson wash, deep
+                                                                                        Plate VI — Halftone, 7 px screen,
+        Duotone, 88 × 60 mm.       fall-off. Highest coverage.
+                                                             shadow. Tritone.           two inks, 175 lpi.
+
+
+        PLATE SCHEDULE                                                  CAPTION STANDARD
+                                                                        A caption names the plate, describes what is visible,
+         Plate     Process                  Size, mm             dpi
+                                                                        then states process, dimensions and resolution. Never
+                                                                        more than three sentences. The plate number is bold;
+         I         Pigment, full colour      182 × 52            300
+                                                                        the description follows an em dash; the technical note
+                                                                        closes in the same sentence.
+         II        Pigment, full colour      182 × 70            300
+
+         III       Pigment, duotone           88 × 65            300
+                                                                          Checklist. Plate number · description · process · size in
+                                                                          millimetres · resolution · ink count.
+         IV        Pigment, full colour       88 × 65            300
+
+         V         Pigment, tritone           88 × 65            300
+
+         VI        Halftone, two inks         88 × 65          175 lpi
+
+        NOTES ON THE PLATES
+        The plates in this section were generated for the specimen, not
+                                                                When a plate is placed over text, the type is knocked out to paper
+        photographed from a press sheet, so no plate carries the grain of a
+                                                                white rather than set in white ink, and the plate is cropped to the
+        real screen. What they do carry is the property the section is
+                                                                band that keeps the image clear of the folio. Plate II shows the
+        about: a predictable tonal ramp. Each was built as a set of overlap‐
+                                                                crop: the original field is 760 × 560 px, the band is 182 × 70 mm,
+        ping colour fields with a controlled grain, then softened once, so
+                                                                and the top and bottom of the field are simply not printed.
+        that the mid-tones sit where a printer expects them and the high‐
+        light does not blow out at 300 dpi.
+
+
+
+
+                                                            6 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                Machine-readable marks
+        S E C T I O N  0 5
+        Machine-readable marks
+
+        Five QR symbols and five bar codes, each with its payload printed beside it, so a mark can be checked by
+        eye before it is checked by a scanner.
+        TWO-DIMENSIONAL SYMBOLS
+         QR-01 URL · ECC M · 33×33  QR-02 Wi-Fi · ECC M · 29×29 QR-03 vCard · ECC M · 37×37 QR-04 Text · ECC M · 41×41
+         press.prakashan.example/   WIFI:T:WPA;S:Prakashan-Press; BEGIN:VCARD … TEL:+91 22 4000 PFS-2026-ED1 | SHA256: 9f2c…
+         handbook/pfs-2026          P:specimen-2026           1234                       b41e
+
+        LINEAR SYMBOLOGIES
+
+
+        BC-01 Code 128 — PFS-2026-ED1-0001,
+                                         BC-02 EAN-13 — 9788190000007, fixed
+                                                                       BC-03 Code 39 — SPECIMEN2026,
+        variable length, full ASCII      13 digits, check digit 7      alphanumeric, no check digit
+                                                     Identifier           PFS-2026-ED1
+                                                     Digest               SHA-256 · 9f2c 41ab … b41e
+        BC-04 Interleaved 2 of 5 — 2026112701, even digit count
+                                                     Issued               2026-11-27 · 11:42:06 IST
+                                                     Valid until          2027-11-26
+                                                     Verify at            press.prakashan.example/verify
+        MARK REGISTER
+         Mark
+                   Symbology        Payload as printed                        Check                       Printed size
+         QR-01
+                   QR, ECC M        press.prakashan.example/handbook/pfs-2026 URL                          22 × 22 mm
+         QR-02
+                   QR, ECC M        WIFI:T:WPA;S:Prakashan-Press;P:specimen-2026
+                                                                              Network                      22 × 22 mm
+         QR-03
+                   QR, ECC M        VCARD · N:Press;Prakashan · TEL:+91 22 4000 1234
+                                                                              Contact                      22 × 22 mm
+         BC-01
+                   Code 128         PFS-2026-ED1-0001                         Serial                       52 × 14 mm
+         BC-02
+                   EAN-13           9788190000007                             Check digit 7                44 × 20 mm
+         BC-03
+                   Code 39          SPECIMEN2026                              Alphanumeric                 44 × 14 mm
+        SEALS IN USE
+                                                                                Struck in a single ink, never over live type. The
+                                                                                circular seal repeats the identifier printed in the
+                                                                                folio.
+
+
+                                                            7 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                                     Multiscript setting
+        S E C T I O N  0 6
+
+        Multiscript setting
+
+        Eighteen languages across nine writing systems, in native faces. Right-to-left scripts are shaped and
+        ordered by the engine; digits inside them stay left-to-right.
+          HINDI                              MARATHI                             SANSKRIT
+          नमस्ते                             नमस्कार                             नमो नमः
+          यह दस्तावेज़ अनेक लि पियां मं सुपिाठ्य है। हा दस्तऐवज अनेक लिपिींमध्ये वाचनीय आहे. सवर्वे भवन्तु सुखिनः, सवर्वे सन्
+तु नरामयाः।
+          हिन्दी · Devanagari · LTR          मराठी · Devanagari · LTR            संस्कृतम् · Devanagari · LTR
+          BENGALI                            TAMIL                               TELUGU
+          নমস্কার                            வணக்கம்                             నమ స్కారం
+          এই ন থিটি বহু লি পি তে পিাঠ যাগ্য। இந்த ஆவணம் பல எழுத்துருக்களில்      ఈ పత్రం అనేక లిపులలో స్పష్టంగా ఉంది.
+          বাংলা · Bengali · LTR              தளிவாக உள்ளது.                      తెలుగు · Telugu · LTR
+                                             தமிழ் · Tamil · LTR
+          KANNADA                            MALAYALAM                           GUJARATI
+          ನಮಸ ್ಕಾರ                           നമസ്കാരം                            નમસ્તે
+          ಈ ದ ಖಲೆಯು ಹಲವು ಲಿಪಿಗಳಲಿಲ್ಲಿ ಸ್ಪಷ್ಟವ ಗಿದೆ. ഈ രഖ പല ലിപികളിലും വ്യക്തമാണ്. આ દસ્તાવેજ ઘણી લિ પિઓમાં સ્પિષ્ટ છે.
+          ಕ ನ್ನಡ · Kannada · LTR             മലയാളം · Malayalam · LTR            ગુજ રા તી · Gujarati · LTR
+          PUNJABI                            ODIA                                URDU
+          ਸ ਤਿ ਸ੍ਰੀ ਅਕਾਲ                     ନମସ୍କାର                             اآ داب
+          ਇਹ ਦਸਤਿਾਵੇਜ਼ ਕਈ ਲਪੀਆਂ ਵੱਚ ਸਪਸ਼ਟ ਹੈ। ଏହି ଦଲିଲ ଅ ନକ ଲିପିର ସ୍ପଷ୍ଟ ଅଛି।    ض
+          ਪੰਜਾਬੀ · Gurmukhi · LTR            ଓଡ଼ିଆ · Odia · LTR                  س
+                                                                                 تضیہ د اوی ئی ر م اض طوط یں وا ح ہے۔
+                                                                                 ودرا · Nastaliq · RTL
+          ARABIC                             RUSSIAN                             GREEK
+          مرب ا                              Здравствуйте                        Γεια σας
+          تتدض ا وثیت ہ وا حہ بعدت ض طوط.ض   Этот документ читается на многих языках. Αυτό το έγγραφο είναι ευανάγνωστο.
+          ةيبرعلا · Naskh · RTL              Русский · Cyrillic · LTR            Ελληνικά · Greek · LTR
+          FRENCH                             GERMAN                              SPANISH
+          Bonjour                            Guten Tag                           Hola
+          Ce document reste lisible en plusieurs écritures. Dieses Dokument ist in vielen Schriften lesbar. Este documento es
+ legible en varias escrituras.
+          Français · Latin · LTR             Deutsch · Latin · LTR               Español · Latin · LTR
+
+        SCRIPT AND FACE REGISTER
+         Writing system                   Languages here             Face used                               Glyphs
+         Devanagari · LTR                 Hindi, Marathi, Sanskrit   Noto Sans Devanagari                        128
+         Bengali · LTR                    Bengali                    Noto Sans Bengali                            96
+         Tamil · LTR                      Tamil                      Noto Sans Tamil                              84
+         Telugu · LTR                     Telugu                     Noto Sans Telugu                             92
+         Kannada, Malayalam · LTR         Kannada, Malayalam         Noto Sans Kannada, Malayalam                182
+         Gujarati, Gurmukhi, Odia · LTR   Gujarati, Punjabi, Odia    Noto Sans Gujarati, Gurmukhi, Oriya         234
+         Arabic · RTL                     Urdu, Arabic               Noto Nastaliq Urdu, Noto Naskh Arabic       142
+         Cyrillic, Greek, Latin · LTR     Russian, Greek, French, German, Noto Serif                             212
+                                          Spanish
+
+        Leading is raised to 1.75 for the Indic cards and 2.1 for Nastaliq, so matras above and descenders below never touch. Odia is set at normal weight
+        throughout.
+
+
+                                                            8 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                               Process and specification
+        S E C T I O N  0 7
+
+        Process and specification
+
+
+        From manuscript to sealed sheet in five stages. Each stage has an owner, an output and a gate that must
+        be cleared before the next begins.
+
+          01 · Copy             02 · Set              03 · Proof             04 · Pre-press        05 · Seal
+          Manuscript,           Type, grid, columns,  First proof,           Imposition, codes,    Register, stamp,
+                            →                     →                     →                      →
+          permissions,          folio system.         corrections, sign-off. colour bar.           dispatch.
+          reference list.
+
+        FORMULAS USED IN THE SPECIFICATION
+
+
+
+
+
+
+
+
+
+
+          Standard deviation of the measured density; normal density for the tolerance band; a definite integral used in the ink-coverage estimate; and three
+          identities quoted for completeness.
+
+
+        SOURCE LISTING                                              PRE-PRESS CHECKLIST
+
+          # compose.py — one sheet, one theme
+          from sheet import Sheet, Rule, Figure
+
+          doc = Sheet("A4", margins=(17, 14, 15, 14))
+          doc.head(left="PRAKASHAN PRESS", right="PFS-2026-ED1")
+          doc.folio(centre="{page} / {pages}")
+                                                                     ✓      Item                               Limit
+                                                                     ✓      Bleed on all four edges            3 mm
+                                                                     ✓      Minimum type size                  6.8 pt
+                                                                     ✓      Total ink coverage                 300 %
+                                                                     ✓      QR quiet zone                     4 mod.
+                                                                     ✓      Image resolution                 300 dpi
+                                                                     ✗      Hairline rules below              0.25 pt
+                                                                     ✓      Overprint of black text            100 K
+
+          for n, section in enumerate(sections, 1):
+          doc.add(Rule(2.4, ink="navy"))
+          doc.add(section.body, cols=section.cols)
+              if section.figure:
+          doc.add(Figure(section.figure, cap=n))
+          doc.seal("approved", date="2026-11-27")
+          doc.write("PFS-2026-ED1.pdf")
+
+
+
+                                                                      Gate 04. No sheet leaves pre-press with a failed row in this
+                                                                      checklist. The last row is the one that fails most often: a 0.2 pt
+                                                                      rule vanishes on uncoated stock and reappears as a grey smear
+                                                                      on coated.
+
+        NOTES ON THE WORKFLOW
+        A gate is not a meeting. It is a single question with a yes or no an‐
+        swer, asked by one named person, recorded on the sheet. Gate 02
+        asks whether every heading is followed by at least two lines of
+        text; gate 03 asks whether every correction has been re-set and re-
+        proofed; gate 04 asks whether every code on the sheet scans at its
+        printed size.
+                                                                The five stages overlap by design. Copy arrives while the grid is
+                                                                being drawn, and pre-press begins while the last proof is still in
+                                                                the author's hands, because the alternative — a strictly serial flow
+                                                                — costs a week per title and finds the same errors a day later.
+
+
+
+
+
+                                                            9 / 10                              27 November 2026 ·11:42 IST
+
+        PRAKASHAN PRESS ·PRINT FIDELITY HANDBOOK                                              Forms, seals and colophon
+        S E C T I O N  0 8
+
+        Forms, seals and colophon
+
+        The record page. Fields are completed in the same type as the rest of the document, never in a script face;
+        the signature, the seal and the code all refer to the same identifier.
+        RECORD OF ISSUE
+        DOCUMENT TITLE                                          DATE OF ISSUE
+        Print Fidelity Handbook                                 27 November 2026
+        DOCUMENT IDENTIFIER                                     TIME, IST
+        PFS-2026-ED1                                            11:42
+        ISSUED TO                                               CLASSIFICATION
+        Central Registry, Mumbai                                Confidential — specimen
+        NUMBER OF COPIES                                        REVIEW DUE
+        250 — numbered 001 to 250                               26 November 2027
+
+                                                                DATE OF ISSUE
+                                                                27 November 2026
+                                                                TIME, IST
+                                                                11:42
+                                                                CLASSIFICATION
+                                                                Confidential — specimen
+                                                                REVIEW DUE
+                                                                26 November 2027
+                                                                        Seal. Circular, 41 mm, single ink, struck by hand. Se
+rial
+                                                                        embossed at the foot of the sheet.
+
+        AUTHORISATION
+
+
+
+
+
+        Standards Editor               Date
+        Prakashan Press, Mumbai        27 November 2026
+        Signed in ink on the original; void if the seal beside it is absent.
+
+        VERIFICATION BLOCK
+
+                            Scan to verify. The symbol resolves to press.prakashan.example/standards/2026/
+                            edition-1 and returns the digest 9f2c…b41e. A mismatch voids the copy.
+                            Serial PFS-2026-ED1-0001 · Copy 001 of 250 · Batch N-11 · Clerk 07
+
+
+                                                                                                     Registered
+
+        REVISION RECORD
+         Issue        Date                Change                                    Approved by               Pages
+         0.5          2026-10-28          Codes, seals and multiscript sections added Standards                    9
+         0.9          2026-11-18          Table spans corrected; folio system unified Pre-press                   10
+         1.0          2026-11-27          First impression, approved for press      Registry                      10
+
+        COLOPHON
+        Set in Noto Serif for text and Noto Sans for labels, with script faces by the
+                                                                Composed as structured pages and rendered to PDF; every folio, page count
+        Noto project: Devanagari, Bengali, Tamil, Telugu, Kannada, Malayalam, Gu‐
+                                                                and contents entry is generated by the layout engine, never typed. Charts
+        jarati, Gurmukhi, Oriya, Nastaliq Urdu and Naskh Arabic. Text 9.1 pt on
+                                                                were drawn at 210 dpi from synthetic series; the codes were generated from
+        13.8 pt; captions 6.9 pt; tables 7.2 to 7.6 pt.         the payloads printed beside them.
+        Four  inks  only:  navy  #12314F,  teal  #0E7C7B,  saffron  #D98324,  crimson
+                                                                This is a specimen: no figure in it measures anything but itself.
+        #A3232E, over a warm white #FBFAF7. Rules at 0.4, 0.5, 1 and 2.4 pt. Sheet
+        A4, 90 gsm uncoated, matte.
+        Prakashan Press · Document Standards Division · Mumbai 400001                 PFS-2026-ED1 · Edition 1.0 · End of document
+
+                                                            10 / 10                             27 November 2026 ·11:42 IST

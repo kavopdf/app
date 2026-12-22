@@ -1,0 +1,20 @@
+        Multi-
+               script page/
+                                बहुभाषी पृष्ठ
+        One sheet, four languages · font fallback test
+         ENGLISH
+         This single page carries four writing systems, one after another, without any change of page
+         or column. The English passage checks Latin shaping and the way the layout engine falls
+         back from one font family to the next.
+         हिंदी
+         यह पृष्ठ एक साथ चार लिपियों का परीक्षण करता है। इस अनुच्छेद में मात्राएँ और संयुक्ताक्षर दोनों हैं, जैसे कृष्ण, विद्यार्थी, प्रश्न
+         और श्रृंखला। हर पंक्ति के बाद अगली लिपि शुरू होती है।
+         தமிழ்
+         இந்தப்  பக்கத்தில்  நான்கு  மொழிகள்  ஒன்றன்  பின்  ஒன்றாக  இடம்பெறுகின்றன.
+         தமிழ்ப்     பகுதியில்     உயிர்மெய்     எழுத்துகளும்     கூட்டெழுத்துகளும்
+         பயன்படுத்தப்பட்டுள்ளன.
+         বাংলা
+         এই পৃষ্ঠায় একসঙ্গে চারটি ভাষা রয়েছে। বাংলা অংশে যুক্তাক্ষর ও মাত্রার ব্যবহার পরীক্ষা করা হয়,  যেমন
+         বিদ্যালয়, শিক্ষার্থী এবং স্বাধীনতা।
+
+        All four sections are set from one font stack. If the fallback works, no script should break across a line.

@@ -1,0 +1,38 @@
+           Geometric and Kinematic Relations in Elementary Mechanics
+
+
+           The area of the circle is A = πr2
+                                    and the circumference is C = 2πr, so the ratio A/C = r/2
+           depends only on the radius. For a sphere of the same radius the volume is V
+                                                                          and the
+                                                                    = 4
+                                                                       πr3
+                                                                      3
+           surface area is S = 4πr2.
+
+           A body moving with constant acceleration a satis es v = u + at, and the distance covered in
+           time t is s = ut +2
+                         1at2. Eliminating t between the two relations gives v2
+           convenient when the time is not measured directly.
+
+           The kinetic energy of a mass m moving at speed v is K = 1
+                                                     mv2, while the gravitational potential
+                                                    2
+           energy at height h is U = mgh with g = 9.81 m s−2
+                                                . The total mechanical energy E = K + U
+           is conserved when only gravity acts.
+
+           For a spring of sti ness k stretched by x, the restoring force is F = −kx and the stored energy
+           is U
+               = 1
+                                                                  √
+                  kx2. The period of small oscillations of the attached mass is T = 2π
+              s
+                 2
+           spring shortens the period and a heavier mass lengthens it.
+
+           In each of these expressions the symbols keep their usual meaning:
+                                                              r is a length, t a time,
+           m a mass and v a speed.
+                                Substituting numbers in consistent SI units gives results in the
+           corresponding SI unit.

@@ -1,0 +1,224 @@
+         HDFC BANK                                                                                        STATEMENT OF ACCOUNT
+                                                                                                 Statement of account generated on 03 November 2026
+         Account holder        NIRVAAN PACKAGING INDUSTRIES                                                Account no. 50100234567890
+         Address               Gat No. 88, Chakan Industrial Area, Pune 410501                         IFSC HDFC0000123  ·  Branch Chakan
+         Statement period      01 April 2026 to 31 August 2026                                          Currency INR  ·  Type Current account
+          Date        Narration                                                      Withdrawal (Dr)    Deposit (Cr)         Balance
+          13/07/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                                             1,11,680.72      13,56,501.27
+          05/04/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                                    2,55,493.83      16,11,995.10
+          23/08/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                                                2,35,618.07      18,47,613.17
+          14/08/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                4,33,106.67                       14,14,506.50
+          12/07/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                                         74,364.32      14,88,870.82
+          22/05/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                                         41,199.00      15,30,069.82
+          23/08/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                  2,25,935.18      17,56,005.00
+          13/04/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                                    2,04,961.07      19,60,966.07
+          12/08/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                               4,32,265.92                       15,28,700.15
+          20/07/2026  UPI/DR/412345678901/SWIGGY/YESB                                   1,04,771.45                       14,23,928.70
+          23/05/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       2,86,407.28      17,10,335.98
+          06/08/2026  CHQ PAID 441122/SUNRISE FASTENERS                                   54,035.67                       16,56,300.31
+          06/07/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                    40,335.13      16,96,635.44
+          14/04/2026  IMPS/DR/RAJESH KUMAR/501002345                                       4,212.11                       16,92,423.33
+          11/05/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                   4,32,135.72                       12,60,287.61
+          02/05/2026  RTGS DR/TRINETRA CHEMICALS/INV 0311                               1,94,846.38                       10,65,441.23
+          25/05/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                                    2,29,334.60      12,94,775.83
+          02/05/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       2,88,441.15      15,83,216.98
+          24/05/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                                   61,009.58      16,44,226.56
+          04/05/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                     86,503.38                       15,57,723.18
+          05/05/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                   2,40,335.40                       13,17,387.78
+          08/06/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                                                1,74,574.69      14,91,962.47
+          22/04/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                   2,81,753.88                       12,10,208.59
+          02/06/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            1,62,636.78                       10,47,571.81
+
+         Closing balance as on 31 August 2026: 10,19,750.34
+         This is a computer generated statement. Please report any discrepancy within 30 days of receipt.
+
+
+
+
+
+
+
+
+
+
+         HDFC Bank Ltd.  ·  A/c 50100234567890                                                                              Page 1 of 5
+
+         HDFC BANK                                                                                        STATEMENT OF ACCOUNT
+                                                                                                 Statement of account generated on 03 November 2026
+         Account holder        NIRVAAN PACKAGING INDUSTRIES                                                Account no. 50100234567890
+         Address               Gat No. 88, Chakan Industrial Area, Pune 410501                         IFSC HDFC0000123  ·  Branch Chakan
+         Statement period      01 April 2026 to 31 August 2026                                          Currency INR  ·  Type Current account
+          Date        Narration                                                      Withdrawal (Dr)    Deposit (Cr)         Balance
+          26/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                               1,79,012.31                        8,68,559.50
+          03/05/2026  UPI/DR/412345678901/SWIGGY/YESB                                                    3,46,814.32      12,15,373.82
+          13/07/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            3,14,598.85                        9,00,774.97
+          21/06/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                                                3,46,367.03      12,47,142.00
+          07/05/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                               3,61,095.74                        8,86,046.26
+          03/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                1,24,097.70      10,10,143.96
+          17/06/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                  3,78,655.69      13,88,799.65
+          18/05/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                   1,40,687.21                       12,48,112.44
+          22/08/2026  IMPS/DR/RAJESH KUMAR/501002345                                    3,26,039.01                        9,22,073.43
+          20/08/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                    94,554.81      10,16,628.24
+          11/05/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                   1,71,505.88                        8,45,122.36
+          10/05/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                  3,79,272.18      12,24,394.54
+          09/07/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       3,39,445.44      15,63,839.98
+          14/06/2026  CHQ PAID 441122/SUNRISE FASTENERS                                   55,250.94                       15,08,589.04
+          18/05/2026  UPI/DR/412345678901/SWIGGY/YESB                                   4,56,028.35                       10,52,560.69
+          24/05/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                                    2,14,009.90      12,66,570.59
+          07/06/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       2,00,956.60      14,67,527.19
+          18/08/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                  3,03,766.15      17,71,293.34
+          25/08/2026  UPI/DR/112233445566/JIO RECHARGE                                  3,55,223.62                       14,16,069.72
+          04/06/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                                                4,61,404.49      18,77,474.21
+          14/06/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                                    3,01,232.24      21,78,706.45
+          23/08/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                3,63,563.45                       18,15,143.00
+          28/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                1,28,207.71      19,43,350.71
+          11/05/2026  IMPS/DR/RAJESH KUMAR/501002345                                                     4,16,801.84      23,60,152.55
+
+         Closing balance as on 31 August 2026: 10,19,750.34
+         This is a computer generated statement. Please report any discrepancy within 30 days of receipt.
+
+
+
+
+
+
+
+
+
+
+         HDFC Bank Ltd.  ·  A/c 50100234567890                                                                              Page 2 of 5
+
+         HDFC BANK                                                                                        STATEMENT OF ACCOUNT
+                                                                                                 Statement of account generated on 03 November 2026
+         Account holder        NIRVAAN PACKAGING INDUSTRIES                                                Account no. 50100234567890
+         Address               Gat No. 88, Chakan Industrial Area, Pune 410501                         IFSC HDFC0000123  ·  Branch Chakan
+         Statement period      01 April 2026 to 31 August 2026                                          Currency INR  ·  Type Current account
+          Date        Narration                                                      Withdrawal (Dr)    Deposit (Cr)         Balance
+          23/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                3,43,648.44      27,03,800.99
+          12/06/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            2,75,519.56                       24,28,281.43
+          23/07/2026  IMPS/DR/RAJESH KUMAR/501002345                                                     4,49,829.63      28,78,111.06
+          16/08/2026  CHQ PAID 441122/SUNRISE FASTENERS                                                  2,29,435.09      31,07,546.15
+          06/04/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                   2,21,548.79                       28,85,997.36
+          01/04/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                                      36,021.00      29,22,018.36
+          21/04/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                                 1,33,256.27      30,55,274.63
+          01/08/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                     80,923.45                       29,74,351.18
+          19/04/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                               1,65,333.49                       28,09,017.69
+          08/08/2026  UPI/DR/112233445566/JIO RECHARGE                                  4,02,403.49                       24,06,614.20
+          02/07/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                                               57,564.57      24,64,178.77
+          06/06/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                                      35,303.82      24,99,482.59
+          07/08/2026  IMPS/DR/RAJESH KUMAR/501002345                                                     3,13,768.41      28,13,251.00
+          27/08/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                                                  55,840.78      28,69,091.78
+          05/05/2026  IMPS/DR/RAJESH KUMAR/501002345                                      17,330.82                       28,51,760.96
+          17/07/2026  IMPS/DR/RAJESH KUMAR/501002345                                    3,75,821.62                       24,75,939.34
+          08/08/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                                 2,93,905.14      27,69,844.48
+          11/04/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                                    2,10,191.37      29,80,035.85
+          10/05/2026  NEFT DR/EPFO/PF CONTRIBUTION                                      2,39,102.73                       27,40,933.12
+          17/04/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            3,27,895.34                       24,13,037.78
+          04/05/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                3,80,919.64                       20,32,118.14
+          28/04/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                      4,27,507.93                       16,04,610.21
+          06/07/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                   2,83,478.41                       13,21,131.80
+          19/07/2026  UPI/DR/412345678901/SWIGGY/YESB                                     77,499.18                       12,43,632.62
+
+         Closing balance as on 31 August 2026: 10,19,750.34
+         This is a computer generated statement. Please report any discrepancy within 30 days of receipt.
+
+
+
+
+
+
+
+
+
+
+         HDFC Bank Ltd.  ·  A/c 50100234567890                                                                              Page 3 of 5
+
+         HDFC BANK                                                                                        STATEMENT OF ACCOUNT
+                                                                                                 Statement of account generated on 03 November 2026
+         Account holder        NIRVAAN PACKAGING INDUSTRIES                                                Account no. 50100234567890
+         Address               Gat No. 88, Chakan Industrial Area, Pune 410501                         IFSC HDFC0000123  ·  Branch Chakan
+         Statement period      01 April 2026 to 31 August 2026                                          Currency INR  ·  Type Current account
+          Date        Narration                                                      Withdrawal (Dr)    Deposit (Cr)         Balance
+          01/06/2026  UPI/DR/112233445566/JIO RECHARGE                                                   1,40,313.96      13,83,946.58
+          16/07/2026  UPI/DR/112233445566/JIO RECHARGE                                  1,70,765.57                       12,13,181.01
+          20/06/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                      1,57,947.91                       10,55,233.10
+          27/04/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                2,93,515.46      13,48,748.56
+          18/05/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       3,66,930.91      17,15,679.47
+          10/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                               4,32,744.17                       12,82,935.30
+          08/05/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                     27,612.96                       12,55,322.34
+          08/06/2026  IMPS/DR/RAJESH KUMAR/501002345                                                       46,458.19      13,01,780.53
+          01/08/2026  UPI/DR/412345678901/SWIGGY/YESB                                                      64,544.89      13,66,325.42
+          06/06/2026  UPI/DR/412345678901/SWIGGY/YESB                                                    1,23,325.56      14,89,650.98
+          19/07/2026  IMPS/DR/RAJESH KUMAR/501002345                                    3,09,448.81                       11,80,202.17
+          17/07/2026  RTGS DR/TRINETRA CHEMICALS/INV 0311                               2,82,967.06                        8,97,235.11
+          11/07/2026  IMPS/DR/RAJESH KUMAR/501002345                                    2,94,448.26                        6,02,786.85
+          12/08/2026  IMPS/DR/RAJESH KUMAR/501002345                                    2,75,623.97                        3,27,162.88
+          07/04/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                4,35,130.46       7,62,293.34
+          06/05/2026  RTGS DR/TRINETRA CHEMICALS/INV 0311                                                1,20,368.95       8,82,662.29
+          27/06/2026  IMPS/DR/RAJESH KUMAR/501002345                                                     3,23,172.64      12,05,834.93
+          17/08/2026  NEFT CR/ANAND AGRO EXPORTS/INV 2214                               2,52,468.56                        9,53,366.37
+          22/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                 36,182.78                        9,17,183.59
+          09/06/2026  UPI/DR/112233445566/JIO RECHARGE                                                   2,38,690.61      11,55,874.20
+          04/04/2026  UPI/DR/412345678901/SWIGGY/YESB                                   1,52,318.93                       10,03,555.27
+          02/06/2026  IMPS/DR/RAJESH KUMAR/501002345                                    4,43,216.26                        5,60,339.01
+          09/04/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                  95,400.85                        4,64,938.16
+          12/04/2026  IMPS/DR/RAJESH KUMAR/501002345                                      69,586.96                        3,95,351.20
+
+         Closing balance as on 31 August 2026: 10,19,750.34
+         This is a computer generated statement. Please report any discrepancy within 30 days of receipt.
+
+
+
+
+
+
+
+
+
+
+         HDFC Bank Ltd.  ·  A/c 50100234567890                                                                              Page 4 of 5
+
+         HDFC BANK                                                                                        STATEMENT OF ACCOUNT
+                                                                                                 Statement of account generated on 03 November 2026
+         Account holder        NIRVAAN PACKAGING INDUSTRIES                                                Account no. 50100234567890
+         Address               Gat No. 88, Chakan Industrial Area, Pune 410501                         IFSC HDFC0000123  ·  Branch Chakan
+         Statement period      01 April 2026 to 31 August 2026                                          Currency INR  ·  Type Current account
+          Date        Narration                                                      Withdrawal (Dr)    Deposit (Cr)         Balance
+          10/08/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                     28,178.83                        3,67,172.37
+          01/06/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                              38,976.08                        3,28,196.29
+          28/07/2026  UPI/DR/412345678901/SWIGGY/YESB                                   1,53,651.38                        1,74,544.91
+          13/05/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                     36,938.25                        1,37,606.66
+          01/05/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            2,98,519.60                       -1,60,912.94
+          25/04/2026  CHQ PAID 441122/SUNRISE FASTENERS                                   56,031.69                       -2,16,944.63
+          14/04/2026  NEFT DR/EPFO/PF CONTRIBUTION                                                       3,49,348.50       1,32,403.87
+          16/07/2026  ATM CASH WDL/MUMBAI BANDRA/4412                                                    3,68,832.16       5,01,236.03
+          21/06/2026  ACH DR/HDFC LIFE INSURANCE/PREM                                                    3,88,319.19       8,89,555.22
+          09/08/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                              17,400.82                        8,72,154.40
+          09/06/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                4,20,810.41                        4,51,343.99
+          20/08/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                            3,19,777.07                        1,31,566.92
+          17/04/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                                   38,649.03       1,70,215.95
+          13/04/2026  NEFT DR/EPFO/PF CONTRIBUTION                                      2,37,967.91                         -67,751.96
+          26/07/2026  UPI/CR/987654321012/AMAZON PAY/UTIB                                                3,62,575.69       2,94,823.73
+          17/05/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                                 4,42,960.89       7,37,784.62
+          28/04/2026  SALARY CREDIT/BULK/NIRVAAN PACK                                   1,01,225.88                        6,36,558.74
+          19/06/2026  RTGS DR/TRINETRA CHEMICALS/INV 0311                                                1,63,467.32       8,00,026.06
+          20/04/2026  NEFT DR/EPFO/PF CONTRIBUTION                                      2,70,945.11                        5,29,080.95
+          21/05/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                      2,04,080.84                        3,25,000.11
+          22/08/2026  IMPS CR/MERIDIAN TEXTILES/INV 0907                                  59,572.43                        2,65,427.68
+          11/05/2026  GST PAYMENT/CGST/JUL 2026/CHALLAN 4412                                             4,76,796.70       7,42,224.38
+          01/07/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                                       1,38,772.41       8,80,996.79
+          27/05/2026  INT CR/SAVINGS ACCOUNT/QTRLY                                                       1,38,753.55      10,19,750.34
+
+         Closing balance as on 31 August 2026: 10,19,750.34
+         This is a computer generated statement. Please report any discrepancy within 30 days of receipt.
+
+
+
+
+
+
+
+
+
+
+         HDFC Bank Ltd.  ·  A/c 50100234567890                                                                              Page 5 of 5

@@ -1,0 +1,18 @@
+        ATTENDANCE REGISTER - MARCH 2024
+        Warehouse: Pune Chakan | Shift: General | 12 employees
+      Employee                      1     2    3    4    5    6    7    8     9   10    11   12   13   14   15   16   17    18   19   20   21   22   23   24    25   26   27   28   29   30    31    P     A      L
+      R. Iyer                       P    P    W     A    W    P    P    P     P    P    P    P    W    P    L     P    A    P    W    L    P    P     P    P    P    P    P    L     P    P    A    21     3      3
+      P. Nair                       W    P    W     P    P    P    P    W    A     P    P    P    P    P    W     P    P    A    P    L    A    P     P    A    P    A    P    P     L    P    W    19     5      2
+      S. Bose                       L    P     P    L    P    A    P    W     P    P   W     P    P    P    P    W     P    P    P    P    P    P     P    A    L    A    P    P     P    P    P    22     3      3
+      T. Rao                        A    P     P   W     P    P    P    P     L    P    A    P    P    P    P     P    P    P    P    P    L    W     P    A    P    P    P    P     P    P    P    24     3      2
+      A. Bose                       P    P     P    P    A    P    P    P     P    L    P    P    P    P    P     P    A    P    P    L    P    P     A    A    P    P    P    W     P   W     P    23     4      2
+      K. Menon                      P    A     A    P    P    W    P    P    W     P    P    P    P    L    P     P    P    A    W    P    P    P     A    P    P    W    P    P     P    A    P    21     5      1
+      S. Mehta                      P    P     P    P    P    P    P    A     L    L    P    P    P    P    L     P    P    P    L    A    P    P    W     P    L    P    P    P     P    P    P    23     2      5
+      M. Kulkarni                   P    A     P    P    P    P    P    P     P   W     A    P    L    L    P     P    A    L    W    P    L    P     P    P    P    P    P    W     P    P    W    20     3      4
+      D. Shetty                     P    P     P    P    W    W    W    P     P    P    P    P    P    L    P     P    P    P    W    L    P    P     P    P    P    P    P    P     P    P    P    25     0      2
+      V. Pillai                     P    P     P    A    P    A    P    P    A     P    P    L    A    P    P     P    P    P    P    A    P    A    W     P    W    P    P    A     L   W     P    19     7      2
+      N. Joshi                      P    P     P    P    P    W    P    P     P    P    P    A    P    P    P     P    P    P    P    P    W     L    P    P    L    P    P    P     P   W     P    25     1      2
+      H. Kaur                       W    L     P    P    P    L    W    P     P    P    P    P    P    P    P     P    P    P    P    P    A    P    W     P    P    P    P    P     P    A    P    24     2      2
+
+     P = present, A = absent, L = leave, W = weekly off. Register closed on 31-03-2024.
+     Verified by: ____________________   Warehouse manager

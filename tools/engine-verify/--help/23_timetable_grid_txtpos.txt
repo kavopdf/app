@@ -1,0 +1,22 @@
+           SRI VINAYAKA INSTITUTE OF TECHNOLOGY
+           Department of Computer Science and Engineering  •  Kengeri Campus, Bengaluru 560 060
+
+                                                  CLASS TIMETABLE — III SEMESTER B.E. (CSE), SECTION B
+                                                    With effect from 04 August 2025  •  Room No. CS-204  •  Class Advisor: Dr. H. S. Prakash
+            DAY               09:00-09:55        09:55-10:50       11:05-12:00       12:00-12:55        01:45-02:40       02:40-03:35        03:45-04:40
+            MON                  DS                DS                M-III             M-III               DE               LAB-A             LAB-A
+            TUE                 M-III              DS                 DE                CO                 CO               LAB-B             LAB-B
+            WED                  CO               M-III               DS                DE                M-III              OE                 OE
+            THU                  DE                CO                M-III              DS                 DS               LAB-C             LAB-C
+            FRI                  DS                DE                 CO               M-III               CO                OE                 OE
+            SAT                 M-III              DS                 DE                CO                 DS                —                  —
+
+           DS — Data Structures   |   M-III — Mathematics III   |   CO — Computer Organisation   |   DE — Digital Electronics
+           OE — Open Elective   |   LAB-A — Data Structures Lab   |   LAB-B — Digital Electronics Lab   |   LAB-C — C Programming Lab
+           Break: 10:50 to 11:05 and 12:55 to 01:45                                                                            Principal
+
+
+
+
+
+           SVIT CSE  •  Timetable III semester section B  •  2025-26 odd semester                                                                     Page 1

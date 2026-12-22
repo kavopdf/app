@@ -1,0 +1,54 @@
+                  SUNRISE INDUSTRIAL FASTENERS PVT. LTD.                                                            TAX INVOICE
+           SF
+                  Unit 7, Sector 14, Industrial Estate, Gurugram 122001, Haryana                                 Invoice no. SIF/26-27/2214
+                  GSTIN 06AASCS7788L1ZB  ·  PAN AASCS7788L  ·  CIN U28129HR2004PTC041229                       Invoice date 14 October 2026
+                                                                                                               Due date 13 November 2026
+           SUPPLIER                                 BILLED TO                                SHIPPED TO
+           Sunrise Industrial Fasteners Pvt. Ltd.   Meridian Textiles Ltd.                   Meridian Textiles Ltd. — Unit 3
+           Unit 7, Sector 14, Industrial Estate     Plot 14, GIDC Phase II, Vatva            Survey 118, Changodar, Sarkhej
+           Gurugram 122001, Haryana                 Ahmedabad 382445, Gujarat                Ahmedabad 382213, Gujarat
+           GSTIN 06AASCS7788L1ZB                    GSTIN 24AACCM4412K1ZP                    GSTIN 24AACCM4412K1ZP
+           State code 06 — Haryana                  State code 24 — Gujarat                  Place of supply: Gujarat (24)
+
+          #    Description of goods               HSN         Qty  Unit        Rate   Taxable value CGST 9%    SGST 9%          Total
+          1   MS Hex Bolt M10 x 60mm, zinc plated 7318      1,500  Nos        18.50       27,750.00  2,497.50   2,497.50     32,745.00
+          2    SS Washer 12mm, SS 304, DIN 125    7318      1,500  Nos         4.25        6,375.00    573.75     573.75      7,522.50
+          3    Hex Nut M10, galvanised, IS 1363   7318      1,500  Nos         7.80       11,700.00  1,053.00   1,053.00     13,806.00
+          4    Bearing 6205 ZZ, sealed            8482        500  Nos       285.00     1,42,500.00 12,825.00  12,825.00   1,68,150.00
+          5    V-Belt A-42, wrapped               4010        500  Nos       214.50     1,07,250.00  9,652.50   9,652.50   1,26,555.00
+               Total                                                                    2,95,575.00 26,601.75  26,601.75   3,48,778.50
+
+         Amount in words: Rupees Three Lakh Forty Eight Thousand Seven Hundred Seventy Eight Only
+
+         Tax payable on reverse charge: No  ·  Composition scheme: No  ·  E-way bill no. 3410 2288 4471
+
+
+
+
+
+
+
+
+
+
+           BANK DETAILS                                                        Declaration
+           Bank: HDFC Bank, Sector 44, Gurugram                                We declare that this invoice shows the actual price of the
+           A/c no. 50200041234567  ·  IFSC HDFC0000123                         goods described and that all particulars are true and correct.
+           Branch: Gurugram  ·  MICR 110240011
+                                                                                                      For Sunrise Industrial Fasteners Pvt. Ltd.
+           Payment terms: 30 days from invoice date
+
+
+
+
+                                                                                                                            R. Sharma
+                                                                                                                      Authorised signatory
+
+
+
+
+
+
+
+
+         Sunrise Industrial Fasteners Pvt. Ltd.  ·  GSTIN 06AASCS7788L1ZB                                                   Page 1 of 1

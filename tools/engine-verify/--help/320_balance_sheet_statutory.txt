@@ -1,0 +1,30 @@
+      SHREEJI LOGISTICS PRIVATE LIMITED
+      CIN U63030PN2011PTC140123  |  Balance sheet as at 31 March 2024  |  All amounts in INR
+                                               STATEMENT OF PROFIT AND LOSS
+       Particulars                                              Note              FY 2023-24            FY 2022-23
+       I. Revenue from operations                                12               1,68,20,450           1,42,80,110
+       II. Other income                                          13                  4,12,300              3,88,900
+       III. Total income                                                          1,72,32,750           1,46,69,010
+       IV. Expenses
+        Cost of materials consumed                               14                 94,10,220             82,41,110
+        Employee benefits expense                                15                 21,42,000             17,55,400
+        Depreciation and amortisation                            16                  6,84,110              5,92,300
+        Other expenses                                           17                  9,21,560              9,52,200
+        Total expenses                                                            1,31,57,890           1,15,41,010
+       V. Profit before tax                                                         40,74,860             31,28,000
+       VI. Tax expense                                           18                 10,26,145              7,88,056
+       VII. Profit for the year                                                     30,48,715             23,39,944
+       VIII. Other comprehensive income                                                     -                     -
+       IX. Total comprehensive income                                               30,48,715             23,39,944
+       X. Earnings per equity share (Rs.)                        19                    304.87                233.99
+
+      Notes to accounts (extract)
+       Note 12 - Revenue from operations
+       Warehousing services                                                       1,42,80,110
+       Handling and value added services                                            25,40,340
+       Less: discounts and rebates                                                 (1,20,000)
+       Total                                                                      1,68,20,450
+
+      As per our report of even date attached.
+      For R. Iyer & Associates, Chartered Accountants (FRN 004471N)                     For and on behalf of the Board
+      Sd/-  CA R. Iyer, Partner (M.No. 214471)                                          Sd/-  S. Mehta, Director (DIN 04471182)

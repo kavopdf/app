@@ -1,0 +1,162 @@
+           Mixed Notation:
+                             Inline, Display, Fractions, Greek Letters
+
+
+
+
+
+
+
+
+
+
+           This page collects every notation tested separately elsewhere.
+                                                         In running text we may write
+                                                            √
+
+
+           α + β = θ or λ = µ/σ, and a short inline fraction such as f = 12π
+                                                              k/m sits inside the line
+
+
+
+           without disturbing the leading.
+
+
+
+
+
+
+           A display equation with Greek letters and a fraction is
+
+
+
+
+                                          ( )
+
+
+                                           α         2πc
+
+                                  θ = arctan  ,   λ =   .                    (1)
+
+                                           β          ω
+
+
+
+
+
+
+
+
+
+           A nested fraction with symbols in every level is
+
+
+
+
+
+                                         α  γ
+
+                                           +
+
+                                         β   δ
+
+                                              = Λ.                           (2)
+                                         ε  η
+
+                                           −
+
+                                         ζ  θ
+
+
+
+
+
+
+
+
+
+           An integral and a sum with limits, both carrying Greek symbols, are
+
+
+
+
+
+                              ∫
+                               ∞             ∑ N
+                                        1           α (1 − αN
+                                                           )
+
+                                 e−λt
+                                    dt = ,      αk
+                                                  =         .                (3)
+
+                                        λ             1 − α
+                               0
+                                             k=1
+
+
+
+
+
+
+
+
+           A 2 × 2 and a 3 × 3 matrix complete the page:
+
+
+
+
+                                                          
+
+                                 [      ]         θ θ θ
+                                                  11  12  13
+
+                                  σ
+                                     σ
+                                   11
+                                       12
+
+                             Σ =         ,   Θ = θ
+                                                    θ   θ 
+                                                            .                (4)
+                                                  21  22  23
+
+                                  σ
+                                     σ
+                                   21
+                                       22
+
+                                                  θ
+                                                     θ
+                                                         θ
+                                                  31
+                                                      32
+                                                          33
+
+
+
+
+
+
+
+
+
+           Subscripts and superscripts appear together in α2i
+                                               and in the normalisation
+
+
+
+
+                                     ∑n
+
+
+                                         x
+                                           y
+                                          ij
+                                 ˆ
+                                 β = ∑ i=1   i,  j = 1, . . . , p.           (5)
+                                  j    n 2
+
+                                          x
+                                       i=1 ij

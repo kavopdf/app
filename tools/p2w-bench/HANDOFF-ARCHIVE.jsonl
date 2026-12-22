@@ -1888,3 +1888,9 @@
 {"_list": "notes", "_entry": {"at": "13:43", "text": "attempt 32 on 18_displacement -> reverted (0/47 moved)"}}
 {"_list": "notes", "_entry": {"at": "13:43", "text": "attempt 33 on 18_displacement -> lead (0/47 moved)"}}
 {"_list": "agents", "_entry": {"id": "18_dExplore-02", "class": "18_displacement", "angle": "Explore", "question": "rank all 47 by how far each is from passing 18_displacement, and name the five closest", "expected": "13:25", "deployed": "13:40", "status": "running", "finding": "", "deployed_at": "2026-12-21T13:40"}}
+{"_list": "notes", "_entry": {"at": "14:44", "text": "attempt 2 on regression:Account_Opening_Form_Fillable_filled -> reverted (2/2 moved)"}}
+{"_list": "agents", "_entry": {"id": "acco-01", "class": "account-form-size", "angle": "", "question": "", "expected": "", "deployed": "14:50", "status": "running", "finding": "", "deployed_at": "2026-12-21T14:50"}}
+{"_list": "notes", "_entry": {"at": "14:50", "text": "Explore subagent proved the drawn size is Tm scaleY vs PyMuPDF on 4 docs; engine reverted on a page-count refusal"}}
+{"_list": "agents", "_entry": {"id": "Accopage-fit-01", "class": "Account_Opening_Form_Fillable_filled", "angle": "page-fit", "question": "can the drawn size come from the text matrix's scaleY while the line pitch and page fit keep the geometry they have", "expected": "a unified diff that writes w:sz only, with the measurement that proves the page count holds", "deployed": "16:53", "status": "running", "finding": "", "deployed_at": "2026-12-21T16:53"}}
+{"_list": "notes", "_entry": {"at": "14:50", "text": "agent deployed: account-form-size /  - "}}
+{"_list": "notes", "_entry": {"at": "14:50", "text": "attempt recorded twice at 14:41 and 14:44 - the first attempt.py call was OOM-killed after it had written, the retry wrote again. Both rows are the same attempt on the same change; do not read them as two."}}

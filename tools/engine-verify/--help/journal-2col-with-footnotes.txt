@@ -1,0 +1,94 @@
+         JOURNAL OF DOCUMENT ENGINEERING
+
+         Gutter Detection Under Spanning Elements: A Practical Method
+         Shalini Menon and Arindam Bose
+         Received 12 February 2026; accepted 4 June 2026; published 30 September 2026
+
+         The central difficulty is that the gutter is not always visible. A
+         headline, a figure spanning both columns, or a full-width table will
+         break the vertical whitespace run that a column detector relies on.
+         In our sample, 23 per cent of the two-column pages contained at
+         least one such element, and on those pages the median line ordering
+         accuracy fell from 96.1 per cent to 71.4 per cent.1
+         We therefore model the page as a sequence of horizontal bands
+         rather than a single column structure. Within a band, columns are
+         detected independently; across bands, the reading order is the
+         natural top-to-bottom order of the bands themselves. A spanning
+         element simply terminates the current band and opens a new one,
+         which is exactly how a human reader resolves the ambiguity.
+         We argue that the two families are complementary rather than
+         competing. A geometric pass establishes a skeleton that is correct
+         for the large majority of pages, and a small number of learned
+         exceptions can then be applied only where the skeleton is internally
+         inconsistent. This keeps the failure mode inspectable, which
+         matters in production systems where an operator must explain why
+         a document was converted incorrectly.2
+         Error analysis shows three recurring patterns. The first is a heading
+         that is visually centred across the page but typeset as two separate
+         text objects, one per column, which no geometric method can
+         distinguish from ordinary body text. The second is a caption placed
+         beside rather than below its figure. The third is a footnote block
+         whose rule was drawn as a long thin rectangle rather than a line,
+         which defeats the separator detection entirely.
+         Our evaluation corpus is drawn from three sources: a public archive
+         of IEEE conference proceedings, a set of 60 magazine spreads
+         supplied by a publisher, and 215 business documents collected
+         from an internal conversion service. Ground truth was annotated by
+         two annotators
+                     working
+                            independently,
+                                        with
+                                            disagreements
+         resolved by a third. Inter-annotator agreement on line order was
+         0.97 by Cohen’s kappa, which we take as evidence that the task is
+         well defined even where it is hard.3
+         None of these are addressed by the band model, and we do not
+         claim otherwise. What the model does is remove one class of
+         failure cleanly, in a way that can be explained to an operator in a
+         single sentence, and leave the remaining classes visible rather than
+         tangled together. In a production system that distinction matters
+         more than the headline number.
+         The extraction of reading order from multi-column documents
+         remains one of the least reliable steps in the conversion pipeline.
+         Contemporary engines segment the page into blocks with
+         reasonable accuracy, but the sequence in which those blocks are
+         emitted is still frequently wrong, and a single transposition is
+         enough to corrupt every downstream paragraph.
+
+
+
+
+         1 In our sample of 215 documents, 49 pages contained at least one spanning element. The definition used here is any block whose width exceeds 1.4 times the detected column width.
+         2 The band boundary test is applied to the projection profile after removing figure and table regions, which are detected separately.
+         3 Code and the annotated sample are available from the corresponding author on request, subject to the licence of the source documents.
+                                                                                 VOL. 41, NO. 2, PP. 118–131, 2026
+
+
+
+
+
+                                                         Prior work has approached the problem in two ways. Geometric
+                                                         methods sort blocks by a computed column index and then by
+                                                         vertical position; they are fast and interpretable, but they fail
+                                                         whenever a spanning element interrupts the gutter. Learning-based
+                                                         methods predict the ordering directly from layout features, and
+                                                         while they generalise better, they require training data that is
+                                                         expensive to produce and difficult to audit.
+                                                         The approach has an obvious cost: band boundaries must be
+                                                         detected reliably, and a false boundary splits a paragraph that
+                                                         should have continued. In practice the detector is conservative,
+                                                         requiring a whitespace run of at least 2.4 times the median
+                                                         inter-line gap across the full text width before it will cut a band,
+                                                         which keeps the false positive rate under three per cent on our
+                                                         validation set.
+
+
+
+
+
+
+
+
+
+
+                                                                                                   118

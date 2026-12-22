@@ -1,0 +1,10 @@
+        Page 1 - rotated 180 degrees
+
+        This page is stored upright but the page dictionary says /Rotate 180.
+        A reader shows it upside down; the text layer is unchanged.
+        A converter that ignores /Rotate outputs an upright document - which is what the user wants.
+
+                                                          Page 2 - mirrored text
+                                          This page is mirrored with a negative horizontal scale.
+                                                          It reads correctly only in a mirror.
+                                                   The characters are stored in normal order.

@@ -1,0 +1,36 @@
+       PACKING LIST
+       Invoice SL/2024/00871 | B/L SHJ/2024/00871 | 18-03-2024
+
+
+
+       EXPORTER
+       SHREEJI LOGISTICS PVT LTD, Pune 410501
+       CONSIGNEE
+       MERIDIAN CONSULTING PVT LTD, Bengaluru 560025
+       Carton nos.      Description                              Qty/ctn    Total qty    Net wt (kg)    Gross wt (kg) Dimensions (cm)
+         1-40           Corrugated carton 5-ply                      25         1,000         480.00           512.00 60x40x40
+        41-72           Bubble wrap roll                              4           128          96.00           104.00 50x30x30
+        73-96           Stretch film roll                             6           144         216.00           228.00 45x45x25
+       97-108           Pallet, wooden 1200x1000                      1            12         288.00           300.00 120x100x15
+
+       Total: 108 cartons / 1,284 units / 1,080.00 kg net / 1,144.00 kg gross
+
+       MARKS AND NUMBERS                                      DECLARATION
+                                                              We hereby declare that the particulars given above are true and correct and
+                                                              that the goods are of Indian origin. The consignment contains no hazardous
+        SHJ/4471/1-108
+                                                              material.
+        PUNE -> BENGALURU
+        MADE IN INDIA
+
+
+
+
+
+
+
+
+
+
+       For Shreeji Logistics Pvt Ltd
+       Authorised signatory

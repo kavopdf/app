@@ -1,0 +1,29 @@
+        Shreeji Air Cargo                                                                                                        999  4471 8820
+        Member of IATA  |  AWB issued by                                                                                                         Air Waybill No.
+       Shipper's name and address                                                 Consignee's name and address
+       SHREEJI LOGISTICS PVT LTD, Plot 14, Chakan, Pune 410501, IN                MERIDIAN CONSULTING PVT LTD, 14 Residency Road, Bengaluru 560025, IN
+
+       Issuing carrier's agent                                                    Account no.
+       SHREEJI AIR CARGO, BOM                                                     ACC-447112
+
+       Airport of departure     Airport of destination   Currency
+                                                                         Declared value           Handling information
+       BOM                      CMB                      INR             42,00,000                PRIORITY CARGO - KEEP DRY
+              Pieces           Gross weight        Rate class                Chargeable wt                  Rate                    Charge
+                   12                  1,144.0          C                              1,144.0             182.50                 2,08,780.00
+
+        Prepaid: 2,08,780.00    Collect: 0.00    Other charges: 4,200.00
+        It is agreed that the goods described herein are accepted in apparent good order and condition (except as noted) for carriage SUBJECT TO THE CONDITIONS OF
+        CONTRACT ON THE REVERSE HEREOF. The shipper's attention is drawn to the notice concerning carriers' limitation of liability.
+                                                                                                                                Executed at BOM on 18-03-2024
+
+
+
+
+
+
+
+
+
+
+        999-4471-8820

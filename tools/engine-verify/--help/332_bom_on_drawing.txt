@@ -1,0 +1,21 @@
+     ASSEMBLY: RACK UPRIGHT FRAME - BILL OF MATERIALS
+                                                                               Item   Part no.          Description                       Material                 Qty      Unit wt (kg)
+                                                                                 1    RF-2201           Top tie beam                      MS 100x50x3               2               8.40
+                                                                                 2    RF-2202           Upright 2400 mm                   MS 80x40x2.5              8               6.20
+                                                                                 3    RF-2203           Horizontal bracing                MS 40x40x2               12               2.15
+                                                                                 4    RF-2204           Base plate 150x150x8              MS plate                  8               1.42
+                                                                                 5    RF-2205           Anchor bolt M16x150               GI                       32               0.18
+                                                                                 6    RF-2206           Beam end connector                MS 5 mm                  16               0.62
+
+                    1
+                                                                             Total assembly weight: 148.6 kg (excluding fasteners)
+                                                                             Surface treatment: hot dip galvanised to IS 4759, 80 micron minimum.
+                                                                             Notes: 1. All welds 5 mm fillet unless noted. 2. Tolerances to IS 2102. 3. Deburr all edges.
+                              2
+                                           3
+                                           4
+               5
+
+
+
+     WH/PUN/2024/044 rev A  |  sheet 1 of 1  |  scale 1:20

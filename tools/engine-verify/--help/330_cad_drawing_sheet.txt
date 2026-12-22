@@ -1,0 +1,22 @@
+      GENERAL ARRANGEMENT - GROUND FLOOR
+      Meridian Consulting Pvt Ltd | Structural and architectural package
+                                               19000                                                     19000
+                                                                                                                                                             N
+                                                                                                                                       30000
+
+                                                                            38000
+       Rev     Date           Description                            By
+       A       02-01-24       Issued for review                      SB
+       B       14-02-24       Column grid revised                    SB
+       C       18-03-24       Racking layout updated                 RI
+
+                                                                                                                                                                     PROJECT                     CHAKAN WAREHOUSE - PHASE II
+                                                                                                                                                                     DRAWING TITLE               GROUND FLOOR PLAN
+                                                                                                                                                                     DRAWING NO.                 WH/PUN/2024/011
+                                                                                                                                                                     REVISION                    C
+                                                                                                                                                                     SCALE                              1:200
+                                                                                                                                                                     DATE                          18-03-2024
+                                                                                                                                                                     DRAWN BY                    S. BOSE
+                                                                                                                                                                     CHECKED BY                  R. IYER
+
+      ALL DIMENSIONS IN MILLIMETRES UNLESS NOTED. DO NOT SCALE THIS DRAWING.

@@ -1,0 +1,39 @@
+      WMS API v2 - REFERENCE
+      Base URL https://api.shreeji.example/v2 | Auth: Bearer token
+
+
+      GET /warehouses/{id}/pallets
+      Returns the pallet positions for a warehouse, paginated.
+
+      PATH PARAMETERS
+       Name              Type           Required   Description
+       id                string            yes     Warehouse code, e.g. PUN-CHK
+       zone              string            no      Filter by zone: ambient, chilled, frozen
+       limit             integer           no      Page size, 1-500, default 100
+
+      RESPONSE FIELDS
+       Field                 Type         Description
+       pallet_id             string       Unique pallet identifier, 10 characters
+       capacity              integer      Maximum units storable
+       temperature           number       Target temperature in degrees C
+       occupied              boolean      Whether the position is currently in use
+
+      EXAMPLE REQUEST
+        curl -X GET "https://api.shreeji.example/v2/warehouses/PUN-CHK/pallets?zone=chilled&limit=50" \
+        -H "Authorization: Bearer $TOKEN"
+        -H "Accept: application/json"
+
+      EXAMPLE RESPONSE (200 OK)
+        {
+        "data": [
+        {"pallet_id": "PUN-044711", "capacity": 1200, "temperature": 4.0, "occupied": true},
+        {"pallet_id": "PUN-044712", "capacity": 1200, "temperature": 4.0, "occupied": false}
+        ],
+        "next_cursor": null
+        }
+      ERRORS
+       Code       Meaning
+       401        Missing or invalid bearer token
+       404        Warehouse not found
+       429        Rate limit exceeded: 600 requests per minute
+

@@ -1,0 +1,30 @@
+        CARGO MANIFEST - MV SAGAR RATNA / 042E
+        Nhava Sheva to Colombo | Sailed 18-03-2024 | 24 containers
+        S.No   Container no.           Size    Type    Seal no.      B/L no.              Packages       Gross wt       CBM   Commodity                       POL        POD
+          1    SHJ4471001               20'     HC     SL71001       SHJ/2024/0801               72        16,978      34.73  Corrugated cartons             INNSA      LKCMB
+          2    SHJ4471002               20'      GP    SL71002       SHJ/2024/0802              225        22,002      61.08  Corrugated cartons             INNSA      LKCMB
+          3    SHJ4471003               20'      RF    SL71003       SHJ/2024/0803              294        15,804      22.60  Machine parts                  INNSA      LKCMB
+          4    SHJ4471004               20'     HC     SL71004       SHJ/2024/0804              129         4,840      55.74  Cotton textiles                INNSA      LKCMB
+          5    SHJ4471005               40'      GP    SL71005       SHJ/2024/0805              104        14,153      23.38  Cotton textiles                INNSA      LKCMB
+          6    SHJ4471006               20'      RF    SL71006       SHJ/2024/0806              192        16,711      36.36  Machine parts                  INNSA      LKCMB
+          7    SHJ4471007               20'     HC     SL71007       SHJ/2024/0807              163         6,927      62.67  Frozen seafood                 INNSA      LKCMB
+          8    SHJ4471008               40'      GP    SL71008       SHJ/2024/0808              169        22,755      48.29  Cotton textiles                INNSA      LKCMB
+          9    SHJ4471009               20'     HC     SL71009       SHJ/2024/0809              236        23,625      23.29  Auto components                INNSA      LKCMB
+         10    SHJ4471010               20'      GP    SL71010       SHJ/2024/0810              176        12,508      54.76  Corrugated cartons             INNSA      LKCMB
+         11    SHJ4471011               20'      GP    SL71011       SHJ/2024/0811              256        13,189      37.13  Auto components                INNSA      LKCMB
+         12    SHJ4471012               40'      GP    SL71012       SHJ/2024/0812              364        10,408       9.99  Machine parts                  INNSA      LKCMB
+         13    SHJ4471013               40'     HC     SL71013       SHJ/2024/0813              114        15,659      32.16  Frozen seafood                 INNSA      LKCMB
+         14    SHJ4471014               40'      RF    SL71014       SHJ/2024/0814              305        10,511      60.26  Corrugated cartons             INNSA      LKCMB
+         15    SHJ4471015               20'      RF    SL71015       SHJ/2024/0815              137        13,092      51.91  Frozen seafood                 INNSA      LKCMB
+         16    SHJ4471016               20'      GP    SL71016       SHJ/2024/0816              189         9,817      23.46  Corrugated cartons             INNSA      LKCMB
+         17    SHJ4471017               20'     HC     SL71017       SHJ/2024/0817              377         6,706      59.76  Cotton textiles                INNSA      LKCMB
+         18    SHJ4471018               40'      GP    SL71018       SHJ/2024/0818              185        13,469      25.30  Machine parts                  INNSA      LKCMB
+         19    SHJ4471019               40'      RF    SL71019       SHJ/2024/0819              368         6,547      23.60  Machine parts                  INNSA      LKCMB
+         20    SHJ4471020               40'     HC     SL71020       SHJ/2024/0820               89        12,193      28.90  Machine parts                  INNSA      LKCMB
+         21    SHJ4471021               40'      RF    SL71021       SHJ/2024/0821               24        15,905       8.69  Machine parts                  INNSA      LKCMB
+         22    SHJ4471022               40'     HC     SL71022       SHJ/2024/0822              168        22,725      11.83  Machine parts                  INNSA      LKCMB
+         23    SHJ4471023               40'      GP    SL71023       SHJ/2024/0823               78         5,944       9.73  Machine parts                  INNSA      LKCMB
+         24    SHJ4471024               20'      RF    SL71024       SHJ/2024/0824               40        21,898      35.44  Machine parts                  INNSA      LKCMB
+
+      Total packages: 4,412   |   Total gross weight: 3,12,480 kg   |   Total volume: 842.60 CBM
+      This manifest is generated from the vessel loading system. Discrepancies must be reported within 24 hours of sailing.

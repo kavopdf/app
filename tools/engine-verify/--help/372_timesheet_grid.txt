@@ -1,0 +1,13 @@
+      TIMESHEET - MARCH 2024
+      Employee: ANANYA RAO (EMP-2291) | Department: Operations Analytics | Approver: R. Iyer
+       Project / Task                                      Mon 4          Tue 5          Wed 6          Thu 7           Fri 8         Sat 9         Sun 10         Total
+       PRJ-118 Warehouse data platform                       8              8             7.5             8              6              -              -            37.5
+       PRJ-124 GL reconciliation                             -              -             0.5             -              2              4              -             6.5
+       PRJ-131 Network consolidation                         -              -              -              -              -              -              3               3
+       Internal / training                                   -              -              -              -              -              -              -               0
+       Leave                                                 -              -              -              -              -              -              -               0
+       Total hours                                           8              8               8             8              8              4              3              47
+
+      Overtime claimed: 3.5 hrs (Sat) | Comp-off availed: 0 | Leave balance: 12.5 days
+      Employee signature: ______________________     Approver signature: ______________________
+      Note: hours are to be entered in increments of 0.5. A day with no chargeable hours must be marked as leave or holiday.

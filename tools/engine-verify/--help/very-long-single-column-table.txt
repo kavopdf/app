@@ -1,0 +1,127 @@
+           NIRVAAN PACKAGING INDUSTRIES                                                  Page 1 of 3  ·  96 records  ·  single column table
+           Attendance register — September 2026
+            Sl.   Employee name and code                                Days present   Days absent Remarks
+             1    RAMESH SALUNKE  (NPI-2000)                                     24             2 Leave
+             2    SUNITA PAWAR  (NPI-2001)                                       25             1 Leave
+             3    GANESH SHINDE  (NPI-2002)                                      24             2 Leave
+             4    MANGAL JADHAV  (NPI-2003)                                      23             3 Leave
+             5    VIJAY MORE  (NPI-2004)                                         25             1 Leave
+             6    ANITA KALE  (NPI-2005)                                         23             3 Leave
+             7    DATTATRAY GHOLAP  (NPI-2006)                                   24             2 Leave
+             8    SHRADDHA JOSHI  (NPI-2007)                                     25             1 Leave
+             9    SANTOSH WAGH  (NPI-2008)                                       25             1 Leave
+            10    PRIYA DESHMUKH  (NPI-2009)                                     23             3 Leave
+            11    NITIN BHOSALE  (NPI-2010)                                      26             0 Full attendance
+            12    KOMAL SATHE  (NPI-2011)                                        23             3 Leave
+            13    RAMESH SALUNKE  (NPI-2012)                                     22             4 Leave
+            14    SUNITA PAWAR  (NPI-2013)                                       24             2 Leave
+            15    GANESH SHINDE  (NPI-2014)                                      22             4 Leave
+            16    MANGAL JADHAV  (NPI-2015)                                      24             2 Leave
+            17    VIJAY MORE  (NPI-2016)                                         22             4 Leave
+            18    ANITA KALE  (NPI-2017)                                         26             0 Full attendance
+            19    DATTATRAY GHOLAP  (NPI-2018)                                   22             4 Leave
+            20    SHRADDHA JOSHI  (NPI-2019)                                     26             0 Full attendance
+            21    SANTOSH WAGH  (NPI-2020)                                       23             3 Leave
+            22    PRIYA DESHMUKH  (NPI-2021)                                     26             0 Full attendance
+            23    NITIN BHOSALE  (NPI-2022)                                      24             2 Leave
+            24    KOMAL SATHE  (NPI-2023)                                        26             0 Full attendance
+            25    RAMESH SALUNKE  (NPI-2024)                                     22             4 Leave
+            26    SUNITA PAWAR  (NPI-2025)                                       26             0 Full attendance
+            27    GANESH SHINDE  (NPI-2026)                                      26             0 Full attendance
+            28    MANGAL JADHAV  (NPI-2027)                                      22             4 Leave
+            29    VIJAY MORE  (NPI-2028)                                         22             4 Leave
+            30    ANITA KALE  (NPI-2029)                                         26             0 Full attendance
+            31    DATTATRAY GHOLAP  (NPI-2030)                                   23             3 Leave
+            32    SHRADDHA JOSHI  (NPI-2031)                                     26             0 Full attendance
+            33    SANTOSH WAGH  (NPI-2032)                                       23             3 Leave
+            34    PRIYA DESHMUKH  (NPI-2033)                                     26             0 Full attendance
+
+           One row per employee per month. The table has no subtotals; totals are drawn on the last page.
+
+
+           Attendance register, September 2026  ·  page 1                                                         Page 1 of 3
+
+           NIRVAAN PACKAGING INDUSTRIES                                                  Page 2 of 3  ·  96 records  ·  single column table
+           Attendance register — September 2026
+            Sl.   Employee name and code                                Days present   Days absent Remarks
+            35    NITIN BHOSALE  (NPI-2034)                                      26             0 Full attendance
+            36    KOMAL SATHE  (NPI-2035)                                        23             3 Leave
+            37    RAMESH SALUNKE  (NPI-2036)                                     26             0 Full attendance
+            38    SUNITA PAWAR  (NPI-2037)                                       25             1 Leave
+            39    GANESH SHINDE  (NPI-2038)                                      22             4 Leave
+            40    MANGAL JADHAV  (NPI-2039)                                      23             3 Leave
+            41    VIJAY MORE  (NPI-2040)                                         23             3 Leave
+            42    ANITA KALE  (NPI-2041)                                         25             1 Leave
+            43    DATTATRAY GHOLAP  (NPI-2042)                                   26             0 Full attendance
+            44    SHRADDHA JOSHI  (NPI-2043)                                     26             0 Full attendance
+            45    SANTOSH WAGH  (NPI-2044)                                       22             4 Leave
+            46    PRIYA DESHMUKH  (NPI-2045)                                     23             3 Leave
+            47    NITIN BHOSALE  (NPI-2046)                                      26             0 Full attendance
+            48    KOMAL SATHE  (NPI-2047)                                        24             2 Leave
+            49    RAMESH SALUNKE  (NPI-2048)                                     25             1 Leave
+            50    SUNITA PAWAR  (NPI-2049)                                       22             4 Leave
+            51    GANESH SHINDE  (NPI-2050)                                      26             0 Full attendance
+            52    MANGAL JADHAV  (NPI-2051)                                      23             3 Leave
+            53    VIJAY MORE  (NPI-2052)                                         26             0 Full attendance
+            54    ANITA KALE  (NPI-2053)                                         26             0 Full attendance
+            55    DATTATRAY GHOLAP  (NPI-2054)                                   26             0 Full attendance
+            56    SHRADDHA JOSHI  (NPI-2055)                                     25             1 Leave
+            57    SANTOSH WAGH  (NPI-2056)                                       26             0 Full attendance
+            58    PRIYA DESHMUKH  (NPI-2057)                                     23             3 Leave
+            59    NITIN BHOSALE  (NPI-2058)                                      26             0 Full attendance
+            60    KOMAL SATHE  (NPI-2059)                                        26             0 Full attendance
+            61    RAMESH SALUNKE  (NPI-2060)                                     24             2 Leave
+            62    SUNITA PAWAR  (NPI-2061)                                       26             0 Full attendance
+            63    GANESH SHINDE  (NPI-2062)                                      22             4 Leave
+            64    MANGAL JADHAV  (NPI-2063)                                      26             0 Full attendance
+            65    VIJAY MORE  (NPI-2064)                                         25             1 Leave
+            66    ANITA KALE  (NPI-2065)                                         26             0 Full attendance
+            67    DATTATRAY GHOLAP  (NPI-2066)                                   25             1 Leave
+            68    SHRADDHA JOSHI  (NPI-2067)                                     22             4 Leave
+
+           One row per employee per month. The table has no subtotals; totals are drawn on the last page.
+
+
+           Attendance register, September 2026  ·  page 2                                                         Page 2 of 3
+
+           NIRVAAN PACKAGING INDUSTRIES                                                  Page 3 of 3  ·  96 records  ·  single column table
+           Attendance register — September 2026
+            Sl.   Employee name and code                                Days present   Days absent Remarks
+            69    SANTOSH WAGH  (NPI-2068)                                       25             1 Leave
+            70    PRIYA DESHMUKH  (NPI-2069)                                     23             3 Leave
+            71    NITIN BHOSALE  (NPI-2070)                                      23             3 Leave
+            72    KOMAL SATHE  (NPI-2071)                                        22             4 Leave
+            73    RAMESH SALUNKE  (NPI-2072)                                     23             3 Leave
+            74    SUNITA PAWAR  (NPI-2073)                                       24             2 Leave
+            75    GANESH SHINDE  (NPI-2074)                                      26             0 Full attendance
+            76    MANGAL JADHAV  (NPI-2075)                                      26             0 Full attendance
+            77    VIJAY MORE  (NPI-2076)                                         26             0 Full attendance
+            78    ANITA KALE  (NPI-2077)                                         24             2 Leave
+            79    DATTATRAY GHOLAP  (NPI-2078)                                   23             3 Leave
+            80    SHRADDHA JOSHI  (NPI-2079)                                     26             0 Full attendance
+            81    SANTOSH WAGH  (NPI-2080)                                       25             1 Leave
+            82    PRIYA DESHMUKH  (NPI-2081)                                     24             2 Leave
+            83    NITIN BHOSALE  (NPI-2082)                                      26             0 Full attendance
+            84    KOMAL SATHE  (NPI-2083)                                        24             2 Leave
+            85    RAMESH SALUNKE  (NPI-2084)                                     25             1 Leave
+            86    SUNITA PAWAR  (NPI-2085)                                       25             1 Leave
+            87    GANESH SHINDE  (NPI-2086)                                      24             2 Leave
+            88    MANGAL JADHAV  (NPI-2087)                                      26             0 Full attendance
+            89    VIJAY MORE  (NPI-2088)                                         25             1 Leave
+            90    ANITA KALE  (NPI-2089)                                         23             3 Leave
+            91    DATTATRAY GHOLAP  (NPI-2090)                                   22             4 Leave
+            92    SHRADDHA JOSHI  (NPI-2091)                                     26             0 Full attendance
+            93    SANTOSH WAGH  (NPI-2092)                                       24             2 Leave
+            94    PRIYA DESHMUKH  (NPI-2093)                                     25             1 Leave
+            95    NITIN BHOSALE  (NPI-2094)                                      23             3 Leave
+            96    KOMAL SATHE  (NPI-2095)                                        23             3 Leave
+
+           One row per employee per month. The table has no subtotals; totals are drawn on the last page.
+
+
+
+
+
+
+
+           Attendance register, September 2026  ·  page 3                                                         Page 3 of 3

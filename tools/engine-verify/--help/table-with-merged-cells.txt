@@ -1,0 +1,32 @@
+          BLUE HARBOUR LOGISTICS PVT. LTD.                                                        Sheet: deployment  ·  rev 3  ·  18 October 2026
+
+          Manpower deployment plan, FY 2026-27
+                        Region                        Headcount by quarter                Annual cost (Rs) Remarks
+                                                   Q1       Q2       Q3       Q4
+              West     Bhiwandi                   142      148       156      164             8,42,16,000 New mezzanine floor
+                       Pune (Chakan)               68       72        72       78             3,64,80,000 Shift 2 from Q2
+                       Surat                       34       34        38       38             1,72,44,000
+              North    Sonipat                     96       96       104      112             5,42,88,000 Peak season ramp
+                       Jaipur                      42       42        42       46             2,10,96,000
+              South    Chennai                    118      124       124      132             6,48,72,000 Second shift pending
+                       Bengaluru                   88       88        92       96             4,86,24,000
+              East     Howrah                      56       56        60       64             3,04,32,000
+                       Guwahati                    22       22        24       24             1,16,16,000 Transhipment hub
+           Total                                  666      682       712      754            36,88,68,000
+
+          Notes
+          1.  Headcount includes contract labour deployed through approved agencies.
+          2.  Annual cost includes statutory contributions and the annual bonus provision.
+          3.  The Q4 figures assume the Chennai second shift is staffed by 1 December 2026.
+          4.  Region totals are merged cells and are not repeated against each warehouse.
+
+
+
+
+
+
+
+
+
+
+          Blue Harbour Logistics Pvt. Ltd.  ·  manpower plan FY27                                                           Page 1 of 1

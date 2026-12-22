@@ -1,0 +1,101 @@
+           SRI VINAYAKA INSTITUTE OF TECHNOLOGY
+           Department of Computer Science and Engineering  •  Kengeri Campus, Bengaluru 560 060
+
+
+
+           COURSE FILE — CS403 DATA STRUCTURES AND ALGORITHMS
+
+           The course is taught in the third semester over fourteen weeks, with four contact hours a week
+           and one laboratory session of two hours. The syllabus follows the 2022 scheme of Visvesvaraya
+           Technological University and is divided into five modules.
+
+
+
+
+
+                       Basic concepts of data structures, asymptotic notation, time and space complexity.
+           Module 1
+
+
+                       Stacks and queues: array and linked representations, applications, expression
+           Module 2
+                       evaluation.
+
+                       Linked lists: singly, doubly and circular; polynomial representation and addition.
+           Module 3
+
+
+                       Trees: binary trees, traversals, binary search trees, AVL trees, heaps.
+           Module 4
+
+
+                       Graphs: representations, traversal, spanning trees, shortest paths, hashing.
+           Module 5
+
+
+
+
+
+           Assessment
+
+           Continuous internal evaluation carries fifty marks: three tests of twenty marks each, reduced to
+           the best two, and a laboratory component of ten marks. The semester end examination carries one
+           hundred marks and is conducted by the university.
+
+
+
+
+
+
+
+
+           Note: the column on the right is a sidebar and must not be read into the body column.
+
+
+
+           Course coordinator: Dr. H. S. Prakash
+           Head of department: Dr. S. Vedavathi
+
+
+
+
+
+
+
+
+
+
+           SVIT CSE  •  Course file CS403  •  Body column with sidebar
+                                                                                   COURSE AT A GLANCE
+
+                                                                                   Course code
+                                                                                   CS403
+                                                                                   Credits
+                                                                                   4 (3:0:1)
+                                                                                   Semester
+                                                                                   III
+                                                                                   Hours a week
+                                                                                   4 theory + 2 lab
+                                                                                   CIE marks
+                                                                                    50
+                                                                                   SEE marks
+                                                                                   100
+                                                                                   Passing
+                                                                                   40 in SEE, 40 aggregate
+                                                                                   Text
+                                                                                   Horowitz and Sahni
+                                                                                   Reference
+                                                                                   Cormen, Leiserson, Rivest
+                                                                                   Coordinator
+                                                                                   Dr. H. S. Prakash
+
+
+
+
+
+
+
+
+
+
+                                                                                                      Page 1

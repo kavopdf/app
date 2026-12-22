@@ -1,0 +1,41 @@
+          KARNATAKA STATE ROAD TRANSPORT CORPORATION
+          Depot: Yeshwanthpur  •  Division: Bengaluru North  •  Depot Code 0441
+
+          DAILY TRIP SHEET — SCHEDULE OF OPERATIONS
+          Sheet No. KSRTC/TS/2025/08/4471   Date: 18-08-2025
+
+          TRIP                     ROUTE AND TIMING DETAILS               REVENUE
+          T-01                     Bengaluru (Majestic) to Tumakuru via Nelamangala — dep 05:15, arr 07:20
+                                                                                                4,820
+          T-02                     Tumakuru to Bengaluru (Majestic) via Gubbi — dep 07:45, arr 10:05
+                                                                                                5,140
+          T-03                     Bengaluru (Majestic) to Kunigal via Nelamangala — dep 10:40, arr 12:55
+                                                                                                3,960
+          T-04                     Kunigal to Tumakuru via Yediyur — dep 13:20, arr 14:35       2,480
+          T-05                     Tumakuru to Bengaluru (Majestic) via Nelamangala — dep 15:00, arr 17:30
+                                                                                                5,620
+          T-06                     Bengaluru (Majestic) to Yeshwanthpur depot — dep 18:10, arr 18:50
+                                                                                                1,240
+          T-07                     Bengaluru (Majestic) to Tumakuru via Gubbi — dep 19:30, arr 22:10
+                                                                                                6,180
+          T-08                     Tumakuru to Kunigal via Yediyur — dep 22:40, arr 23:55       2,940
+
+          TOTALS                   8 trips operated   |   312 km scheduled   |   318 km actually operated
+                                                                                               32,380
+
+          Fuel issued: 68.4 litres diesel (opening 12.0, closing 18.6)
+          Conductor: B. Muniraju (badge 4471)   |   Driver: K. Srinivas (badge 8821)
+          Remarks: Trip T-05 delayed by 22 minutes due to road closure at Nelamangala bypass.
+
+          Checked by Traffic Controller            Verified by Depot Manager              Accounts
+
+
+
+
+
+
+
+
+
+
+          KSRTC Yeshwanthpur depot  •  Trip sheet 18-08-2025  •  Revenue in Indian Rupees       Page 1

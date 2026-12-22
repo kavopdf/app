@@ -1,0 +1,10 @@
+       UV-VIS SPECTRUM AND PEAK TABLE
+       Sample: SHRECLEAN HD-40 diluted 1:100 | Path length 10 mm
+
+       Figure 1: absorbance spectrum, 400-800 nm.
+          Peak          Wavelength (nm)          Absorbance         Width (nm)   Assignment
+            1                        452.0              1.042               18.4 n to pi*
+            2                        518.0              0.712               14.2 pi to pi*
+            3                        611.0              0.468               22.8 charge transfer
+
+       Baseline corrected against deionised water. Bandwidth 2 nm, scan speed 600 nm/min.

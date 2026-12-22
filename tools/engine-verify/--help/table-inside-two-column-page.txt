@@ -1,0 +1,55 @@
+        TECHNICAL NOTE  ·  DEG/2026/14                                            Document Engineering Group, Pune
+
+        Measuring table fidelity in converted documents
+        A note on the metrics used in the conversion benchmark
+                                                         Table 1. Metric weights and results (per cent).
+        The extraction of reading order from multi-column documents
+        remains one of the least reliable steps in the conversion pipeline.
+        Contemporary engines segment the page into blocks with
+        reasonable accuracy, but the sequence in which those blocks are
+        emitted is still frequently wrong, and a single transposition is
+                                                         Metric           Weight   Baseline  Current
+                                                         Cell text exact   0.35       96.4      97.1
+                                                         Cell position     0.25       91.2      94.8
+                                                         Row boundary      0.20       88.6      93.2
+                                                         Header detection  0.10       94.0      95.5
+                                                        Merged cell recall 0.10       61.8      72.4
+
+        enough to corrupt every downstream paragraph.
+        We argue that the two families are complementary rather than
+        competing. A geometric pass establishes a skeleton that is correct
+        for the large majority of pages, and a small number of learned
+        exceptions can then be applied only where the skeleton is internally
+        inconsistent. This keeps the failure mode inspectable, which matters
+                                                         Weights sum to 1.00. Baseline is the build of 12 August 2026.
+        in production systems where an operator must explain why a
+        document was converted incorrectly.              We therefore model the page as a sequence of horizontal bands
+                                                         rather than a single column structure. Within a band, columns are
+                                                         detected independently; across bands, the reading order is the
+                                                         natural top-to-bottom order of the bands themselves. A spanning
+                                                         element simply terminates the current band and opens a new one,
+                                                         which is exactly how a human reader resolves the ambiguity.
+                                                         Error analysis shows three recurring patterns. The first is a heading
+                                                         that is visually centred across the page but typeset as two separate
+                                                         text objects, one per column, which no geometric method can
+                                                         distinguish from ordinary body text. The second is a caption placed
+                                                         beside rather than below its figure. The third is a footnote block
+                                                         whose rule was drawn as a long thin rectangle rather than a line,
+                                                         which defeats the separator detection entirely.
+                                                         The approach has an obvious cost: band boundaries must be
+                                                         detected reliably, and a false boundary splits a paragraph that should
+                                                         have continued. In practice the detector is conservative, requiring a
+                                                         whitespace run of at least 2.4 times the median inter-line gap across
+                                                         the full text width before it will cut a band, which keeps the false
+                                                         positive rate under three per cent on our validation set.
+
+
+
+
+
+
+
+
+
+
+        Technical note DEG/2026/14  ·  page 1 of 1                                              Page 1 of 1

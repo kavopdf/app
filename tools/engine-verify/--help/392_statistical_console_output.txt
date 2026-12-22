@@ -1,0 +1,27 @@
+       R console output - linear model of handling cost
+
+       > fit <- lm(cost ~ pallets + utilisation + factor(hub), data = wh)
+       > summary(fit)
+
+       Call:
+       lm(formula = cost ~ pallets + utilisation + factor(hub), data = wh)
+
+       Residuals:
+       Min       1Q   Median       3Q      Max
+       -184.220  -42.115   -6.408   38.902  212.774
+
+       Coefficients:
+       Estimate Std. Error t value Pr(>|t|)
+       (Intercept)        412.8842    38.1142  10.832  < 2e-16 ***
+       pallets              0.0184     0.0021   8.762 3.11e-15 ***
+       utilisation         -1.8842     0.4118  -4.576 7.42e-06 ***
+       factor(hub)Chennai -24.1184     9.8821  -2.441   0.0158 *
+       factor(hub)Gurugram 18.7712    10.4410   1.798   0.0734 .
+       ---
+       Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+       Residual standard error: 62.41 on 172 degrees of freedom
+       Multiple R-squared:  0.8412, Adjusted R-squared:  0.8371
+       F-statistic: 228.4 on 4 and 172 DF,  p-value: < 2.2e-16
+
+       Note: standard errors are heteroskedasticity-consistent (HC3). Diagnostics in Appendix C.

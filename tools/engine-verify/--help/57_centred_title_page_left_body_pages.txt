@@ -1,0 +1,66 @@
+                     SRI VINAYAKA INSTITUTE OF TECHNOLOGY
+                                   Kengeri Campus, Bengaluru 560 060
+
+
+                EXTRACTION FIDELITY OF TABULAR DATA
+                         FROM SCANNED UTILITY BILLS
+                          A project report submitted in partial fulfilment of the requirements
+                                  for the degree of Bachelor of Engineering
+
+                                              by
+                                      ANANYA RANGAPPA
+                                         USN 1SV22CS047
+
+
+                                        under the guidance of
+                                 Dr. H. S. Prakash, Associate Professor
+
+
+                               Department of Computer Science and Engineering
+                                           August 2025
+
+
+
+
+         Project report  •  Title page  •  2025                                   Page 1
+
+         ABSTRACT
+
+         Utility bills issued by state electricity boards are among the most widely scanned documents in Indian
+         administrative practice, and among the hardest to convert back into structured data. The bills mix ruled tables with
+         borderless schedules, place right aligned amounts beside left aligned particulars, and carry rubber stamps applied
+         over the printed text. This report measures how far a line by line extractor can be pushed on such documents
+         before it must be replaced by a layout aware model.
+
+
+
+
+         A corpus of one hundred and twenty bills was collected from four distribution companies in Karnataka and Tamil
+         Nadu. Each bill was processed by three extractors, and the output was scored against a reference built
+         independently from the PDF text layer. The results show that character accuracy is a poor guide to field accuracy:
+         a document may score ninety eight per cent on characters and still mis-assign the amount payable.
+
+
+
+
+
+
+         The report concludes that position fidelity, and not character fidelity, is the binding constraint on practical
+         usefulness, and proposes a position aware benchmark for the purpose.
+
+
+
+
+
+         Page 1 is centred throughout; page 2 is left aligned from the same margin.
+
+
+
+
+
+
+
+
+
+
+         Project report  •  Abstract  •  Page 2 of 2                              Page 2

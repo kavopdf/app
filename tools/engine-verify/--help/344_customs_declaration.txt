@@ -1,0 +1,34 @@
+       SHIPPING BILL FOR EXPORT OF GOODS
+       Section 50 of the Customs Act, 1962 | SB No. 4471820 | Date 18-03-2024
+      1    IEC / GSTIN            AABCS9876E / 27AABCS9876E1Z2                 2    Customs house         INNSA1 - Nhava Sheva
+      3    Exporter name          Shreeji Logistics Pvt Ltd                    4    Branch / SR           SR-2 / PUNE
+      5    Consignee              Meridian Consulting Pvt Ltd, Colombo         6    Buyer                 Same as consignee
+      7    Port of loading        INNSA1                                       8    Port of discharge     LKCMB
+
+      ITEM DETAILS
+       Item   RITC / HS code      Description                                            Qty   Unit         FOB value (INR)
+         1    48191010            Corrugated cartons, 5-ply                            1,000    NOS               12,40,000
+         2    39232990            Bubble wrap rolls                                      128    NOS                1,86,400
+         3    39209999            Stretch film rolls                                     144    NOS                2,42,800
+         4    44152000            Wooden pallets                                          12    NOS                1,44,000
+
+      Total FOB value: INR 18,13,200   |   Total quantity: 1,284 NOS
+      DECLARATION
+      I/We declare that the contents of this shipping bill are true and correct and that the goods are not prohibited for export. I/We also declare that the goods
+      conform to the provisions of the Foreign Trade (Development and Regulation) Act, 1992 and the rules made thereunder.
+
+
+
+
+
+
+
+
+
+
+       Assessing officer                      Exporter / authorised agent
+                                                                                                      CLEARED
+
+
+
+      E-mail: customs@shreeji.example | Generated from ICEGATE on 18-03-2024 at 16:42 hrs

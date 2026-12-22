@@ -1,0 +1,51 @@
+           R. SUBRAMANIAN & CO.                                                             COMPUTATION OF TOTAL INCOME
+           Chartered Accountants  ·  ICAI Reg. no. 004412S  ·  14 Residency Road, Bengaluru 560025
+                                                                                          Assessment year 2027-28  ·  Section 115BAC(1A) regime
+           Name of assessee            ARJUN VENKATESH MENON
+           PAN                         AKPPM4421L
+           Status                      Individual  ·  Resident
+           Previous year               2026-27
+           Address                     No. 42, 3rd Cross, Indiranagar, Bengaluru 560038
+
+           Table 1. Slab rates applicable for AY 2027-28 (new regime)
+            Slab     Total income range                       Rate                Tax on slab       Surcharge            Cess
+            1        Up to 4,00,000                           Nil                       0.00               —               —
+            2        4,00,001 to 8,00,000                      5%                  20,000.00               —               —
+            3        8,00,001 to 12,00,000                    10%                  40,000.00               —               —
+            4        12,00,001 to 16,00,000                   15%                  60,000.00               —               —
+            5        16,00,001 to 20,00,000                   20%                  80,000.00               —               —
+            6        Above 20,00,000                          30%                  90,000.00               —               —
+
+           Table 2. Computation of total income
+            Particulars                                                                       Amount (Rs)            Amount (Rs)
+            Income from salary
+             Gross salary including allowances                                                 24,85,000.00
+             Less: standard deduction under section 16(ia)                                      (75,000.00)
+             Less: professional tax                                                              (2,400.00)
+             Income chargeable under the head Salaries                                                                24,07,600.00
+            Income from house property
+             Net annual value of let-out property                                               3,60,000.00
+             Less: standard deduction at 30 per cent                                          (1,08,000.00)
+             Income from house property                                                                                2,52,000.00
+            Income from other sources
+             Interest on savings accounts                                                         18,400.00
+             Dividend income                                                                      42,600.00
+             Income from other sources                                                                                   61,000.00
+            Gross total income                                                                                        27,20,600.00
+            Less: deductions under Chapter VI-A
+             Section 80C — employees provident fund                                             1,50,000.00
+             Section 80CCD(1B) — national pension system                                          50,000.00
+             Section 80D — medical insurance                                                      25,000.00
+            Total income                                                                                              24,95,600.00
+
+           Table 3. Computation of tax liability
+            Particulars                                                                                              Amount (Rs)
+            Tax on total income of Rs 24,95,600 at slab rates                                                          3,68,680.00
+            Add: surcharge (not applicable up to Rs 50 lakh)                                                                  0.00
+            Add: health and education cess at 4 per cent                                                                 14,747.20
+            Total tax liability                                                                                        3,83,427.20
+            Less: tax deducted at source by employer                                                                   3,60,000.00
+           Computation prepared on 12 August 2026  ·  AY 2027-28                                                           Page 1 of 1
+           Less: advance tax paid                                                                                        10,000.00
+            Balance tax payable / (refundable)                                                                           13,427.20
+

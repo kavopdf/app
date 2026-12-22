@@ -1,0 +1,44 @@
+                SAVITRIBAI PHULE PUNE UNIVERSITY                                    CONSOLIDATED MARKSHEET
+           SP
+                Ganeshkhind, Pune 411007  ·  Examination Section                                  Semester IV  ·  May 2026
+         Name of candidate                                                                     KAVITA RAMESH JOSHI
+         Seat number                                                                                     B190402117
+         Programme                                                               B.E. (Computer Engineering), 2022 pattern
+         College                                                       Sinhgad Institute of Technology, Lonavala (Code 0412)
+
+          Code       Subject                                            Credits        Max      Obtained    Grade
+          CS401      Theory of Computation                                 4            100           76     B+
+          CS402      Computer Networks                                     4            100           82      A
+          CS403      Database Management Systems                           4            100           89      A
+          CS404      Operating Systems                                     3            100           70      B
+          CS405      Software Engineering                                  3            100           83      A
+          CS406      Computer Networks Laboratory                          2             75           63      A
+          CS407      Database Laboratory                                   2             75           68     A+
+          CS408      Mini project                                          2            100           88      A
+          HS401      Professional Communication                            2             75           56      B
+
+         Total credits earned                                                                                    26
+         Total marks obtained                                                                          415 out of 500
+         Percentage                                                                                         83.00 %
+         Semester grade point average (SGPA)                                                                   7.83
+         Cumulative grade point average (CGPA)                                                                 7.61
+         Result                                                                      PASS — First Class with Distinction
+
+         Date of declaration: 24 June 2026                                                    Controller of Examinations
+
+         Grading scale
+         A+ 90 – 100  GP 10   A 80 – 89   GP 9    B+ 70 – 79  GP 8
+                                                                      B  60 – 69  GP 7    C  50 – 59  GP 6    D  40 – 49
+                                                                                                                          GP
+         A candidate must obtain a minimum of 40 per cent in the end semester examination of each head to be declared successful.
+
+
+
+
+
+
+
+
+
+
+         This marksheet is issued provisionally and is not valid without the seal of the university.        Page 1 of 1

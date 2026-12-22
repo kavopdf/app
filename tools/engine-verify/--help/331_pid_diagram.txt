@@ -1,0 +1,42 @@
+      PIPING AND INSTRUMENTATION DIAGRAM - CHILLED WATER LOOP
+
+
+
+
+
+
+
+
+
+
+                     CHILLED WATER
+                          T-101
+                                                     TT1                                                                FT1
+                                                      01                                                                01
+                                                4" CW  SUPPLY
+                                                                                                     V-101
+
+                                                                 P-101 A/B
+
+
+
+
+
+                                                                                           NOTE 3
+
+                         RETURN                                                                      V-102
+                                                4" CW  RETURN
+                          T-102
+                                                                                                                                                                LEGEND
+                                                                   P-102
+                                                     PT1                                                                                                                   Centrifugal pump
+                                                      02
+                                                                                                                                                                           Gate valve
+                                                                                                                                                                   XX0
+                                                                                                                                                                           Field instrument
+                                                                                                                                                                    00
+                                                                                                                                                                All lines 4 inch CS, class 150
+
+
+
+      WH/PUN/2024/031  |  Rev B  |  18-03-2024  |  NOT FOR CONSTRUCTION

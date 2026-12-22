@@ -1,0 +1,46 @@
+                                                       FORM 1
+                                             THE PATENTS ACT, 1970 (39 of 1970)
+                                        APPLICATION FOR GRANT OF PATENT
+
+     TITLE OF THE INVENTION
+     A SYSTEM AND METHOD FOR DYNAMIC PALLET ALLOCATION IN A MULTI-TEMPERATURE WAREHOUSE
+
+     APPLICANT
+     Shreeji Logistics Private Limited, Plot 14, Chakan Industrial Area, Pune 410501, India
+     ABSTRACT
+     A system for allocating pallet positions in a multi-temperature warehouse is disclosed. The system receives a consignment
+     profile including a temperature class and a dwell-time estimate, computes a score for each candidate pallet position using a
+     weighted function of travel distance, temperature zone proximity and current occupancy, and allocates the position with the
+     highest score. The allocation is re-evaluated at configurable intervals, so that a position occupied by a short-dwell
+     consignment is preferentially reassigned.
+
+     FIG. 1
+
+
+
+
+                                              16
+                              PROFILE                    SCORING                   ALLOCATION
+
+                        10                         12                         14
+     CLAIMS
+     1. A method for allocating pallet positions in a warehouse, comprising: receiving, at a processor, a consignment profile
+     comprising a temperature class and a dwell-time estimate; computing a score for each of a plurality of candidate pallet
+     positions; and allocating the consignment to the candidate position having the highest score.
+     2. The method of claim 1, wherein the score is a weighted sum of travel distance, temperature zone proximity and current
+     occupancy.
+     3. The method of claim 1, wherein the allocation is re-evaluated at intervals of not more than fifteen minutes.
+     4. The method of claim 2, wherein the weight assigned to travel distance is increased when the dwell-time estimate is below
+     twenty-four hours.
+     5. A system comprising a memory and a processor configured to perform the method of any one of claims 1 to 4.
+
+
+
+
+
+
+
+
+
+
+     Dated this 18th day of March 2024.  Applicant: Shreeji Logistics Pvt Ltd  |  Agent: Meridian IP Services, Bengaluru

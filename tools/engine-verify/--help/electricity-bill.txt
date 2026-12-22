@@ -1,0 +1,44 @@
+          MAHARASHTRA STATE ELECTRICITY DISTRIBUTION CO. LTD.                                                 ELECTRICITY BILL
+          MSEDCL  ·  Chakan sub-division  ·  CIN U40100MH2005SGC156151                                                    October 2026
+           Consumer number          4411882004                                   Bill number         MSD/CHK/2026/884412
+           Consumer name          SANDEEP KULKARNI                               Bill date           01 November 2026
+           Address                Flat 402, Shree Residency, Chakan, Pune 410501 Due date            21 November 2026
+           Connection type        LT-I Residential                               Meter number        MH27E4411882
+           Sanctioned load        5 kW                                           Meter status        OK  ·  read on 31.10.2026
+
+          Table 1. Consumption details
+           Month               Previous reading  Current reading  Units consumed   Days       Units per day  Slab
+           July 2026                  4,41,220         4,41,608              388    31                12.5    2
+           August 2026                4,41,608         4,42,041              433    31                14.0    2
+           September 2026             4,42,041         4,42,412              371    30                12.4    2
+           October 2026               4,42,412         4,42,866              454    31                14.6    3
+
+          Table 2. Bill computation for October 2026
+           Sl.     Charge head                                            Units / basis                  Rate            Amount (Rs)
+            1      Energy charges, slab 1 (0-100 units)                   100 units                        3.10               310.00
+            2      Energy charges, slab 2 (101-300 units)                 200 units                        7.15             1,430.00
+            3      Energy charges, slab 3 (301-500 units)                 154 units                       11.80             1,817.20
+            4      Fixed charges                                          5 kW                           130.00               650.00
+            5      Electricity duty                                       On energy charges               9.30%               331.02
+            6      Fuel adjustment charge                                 454 units                        0.42               190.68
+            7      Wheeling charges                                       454 units                        0.94               426.76
+            8      Tax on sale of electricity                             5%                              —                   211.26
+            9      Sub-total                                                                                                5,366.92
+           10      Less: prompt payment rebate                            1% if paid by due date          —                  (53.67)
+           11      Add: arrears from previous bill                                                                              0.00
+           12      Net amount payable                                                                                       5,313.25
+
+          Amount in words: Rupees Five Thousand Three Hundred Thirteen Only
+          Pay online at mahadiscom.in or through any authorised collection centre. Please quote the consumer number.
+          If unpaid after the due date, a delayed payment charge of 1.5 per cent per month applies and supply may be disconnected under section 56 of the Electricity Act, 2003.
+
+
+
+
+
+
+
+
+
+
+          MSEDCL  ·  consumer 4411882004  ·  bill of 01.11.2026                                                             Page 1 of 1

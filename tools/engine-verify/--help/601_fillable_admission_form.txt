@@ -1,0 +1,21 @@
+          ADMISSION FORM
+          Sunrise Institute of Technology, Pune
+          Academic Year 2026-27        Form No. ________
+          Full name of applicant
+          Father's / Guardian's name
+          Date of birth (DD/MM/YYYY)
+          Mobile number
+          Email address
+          Category                                    General
+          Address for correspondence
+          Documents enclosed
+            Class X marksheet
+            Class XII marksheet
+            Transfer certificate
+            Caste certificate (if applicable)
+
+          Declaration
+          I declare that the information given above is true to the best of my knowledge.
+          I understand that any false statement may lead to cancellation of admission.
+
+          Signature of applicant                                         Date

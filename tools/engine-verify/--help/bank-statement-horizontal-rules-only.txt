@@ -1,0 +1,63 @@
+            ICICI BANK LIMITED                                                                                      ACCOUNT STATEMENT
+            Chakan branch  ·  IFSC ICIC0000044  ·  Customer care 1800 1080                                          Period 01.09.2026 to 30.09.2026
+            Account holder: KASTURA HOME PRODUCTS PVT. LTD.
+            Account no. 004405001234  ·  Current account  ·  Currency INR
+            Date       Value date  Narration                                          Cheque no.
+                                                                                                    Withdrawal        Deposit         Balance
+            01-09-2026  01-09-2026 UPI/DR/556677889900/INDIAFILINGS/GOVT                 4411
+                                                                                                    6,08,523.96                    22,67,876.24
+            02-09-2026  02-09-2026 NEFT CR/VASUDHA TRADERS/INV 0907                       0                        1,95,393.92     24,63,270.16
+            03-09-2026  03-09-2026 IMPS DR/SALARY ADVANCE/EMP 0447                        0
+                                                                                                    1,19,571.31                    23,43,698.85
+            04-09-2026  04-09-2026 GST CHALLAN/CGST/AUG 2026/7712                        4413
+                                                                                                    4,62,659.60                    18,81,039.25
+            05-09-2026  05-09-2026 RTGS CR/ORBIT POLYMERS/INV 2214                        0                        2,49,725.79     21,30,765.04
+            06-09-2026  06-09-2026 ACH DR/ICICI PRUDENTIAL/PREM                          4413
+                                                                                                    4,60,895.54                    16,69,869.50
+            07-09-2026  07-09-2026 CHQ PAID 004411/MERIDIAN TEXTILES                      0                        4,95,243.63     21,65,113.13
+            08-09-2026  08-09-2026 UPI/CR/223344556677/ZOMATO LTD                        4411
+                                                                                                    1,66,420.30                    19,98,692.83
+            09-09-2026  09-09-2026 ATM WDL/PUNE CHAKAN/4412                               0                          11,675.73     20,10,368.56
+            10-09-2026  10-09-2026 NEFT DR/TDS PAYMENT/26Q2                              4413
+                                                                                                    1,45,054.32                    18,65,314.24
+            11-09-2026  11-09-2026 INT CR/QTRLY CREDIT                                   4413
+                                                                                                    3,22,456.45                    15,42,857.79
+            12-09-2026  12-09-2026 BANK CHARGES/CASH HANDLING                            4413
+                                                                                                    4,89,923.03                    10,52,934.76
+            13-09-2026  13-09-2026 UPI/DR/556677889900/INDIAFILINGS/GOVT                  0
+                                                                                                    2,12,995.06                     8,39,939.70
+            14-09-2026  14-09-2026 NEFT CR/VASUDHA TRADERS/INV 0907                      4412
+                                                                                                    5,97,781.75                     2,42,157.95
+            15-09-2026  15-09-2026 IMPS DR/SALARY ADVANCE/EMP 0447                       4411
+                                                                                                    3,97,120.74                    -1,54,962.79
+            16-09-2026  16-09-2026 GST CHALLAN/CGST/AUG 2026/7712                        4411
+                                                                                                    5,39,434.64                    -6,94,397.43
+            17-09-2026  17-09-2026 RTGS CR/ORBIT POLYMERS/INV 2214                       4411
+                                                                                                    1,05,724.93                    -8,00,122.36
+            18-09-2026  18-09-2026 ACH DR/ICICI PRUDENTIAL/PREM                          4413
+                                                                                                      85,407.53                    -8,85,529.89
+            19-09-2026  19-09-2026 CHQ PAID 004411/MERIDIAN TEXTILES                      0                        3,75,943.47     -5,09,586.42
+            20-09-2026  20-09-2026 UPI/CR/223344556677/ZOMATO LTD                         0                        2,57,053.85     -2,52,532.57
+            21-09-2026  21-09-2026 ATM WDL/PUNE CHAKAN/4412                               0                          52,681.66     -1,99,850.91
+            22-09-2026  22-09-2026 NEFT DR/TDS PAYMENT/26Q2                              4412
+                                                                                                    4,49,298.41                    -6,49,149.32
+            23-09-2026  23-09-2026 INT CR/QTRLY CREDIT                                    0
+                                                                                                    1,74,453.51                    -8,23,602.83
+            24-09-2026  24-09-2026 BANK CHARGES/CASH HANDLING                             0                        5,06,343.01     -3,17,259.82
+            25-09-2026  25-09-2026 UPI/DR/556677889900/INDIAFILINGS/GOVT                 4412
+                                                                                                      46,122.16                    -3,63,381.98
+            26-09-2026  26-09-2026 NEFT CR/VASUDHA TRADERS/INV 0907                       0                          81,967.27     -2,81,414.71
+            27-09-2026  27-09-2026 IMPS DR/SALARY ADVANCE/EMP 0447                       4413
+                                                                                                    3,58,911.74                    -6,40,326.45
+            28-09-2026  28-09-2026 GST CHALLAN/CGST/AUG 2026/7712                         0                        4,07,655.32     -2,32,671.13
+            Statement summary
+                  Opening balance           Total debits         Total credits     Closing balance          Avg. balance             Charges
+                      28,76,400.20          48,20,115.60         49,02,330.40          -2,32,671.13         31,10,220.15                 236.00
+            This statement is generated by the bank and does not require a signature. Interest is credited quarterly.
+
+
+
+
+
+
+            ICICI Bank Ltd.  ·  A/c 004405001234  ·  September 2026                                                                  Page 1 of 1

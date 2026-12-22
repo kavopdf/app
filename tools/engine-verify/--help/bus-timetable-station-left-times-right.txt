@@ -1,0 +1,51 @@
+         MAHARASHTRA STATE ROAD TRANSPORT CORPORATION                                  TIMETABLE  ·  W.E.F. 01 OCTOBER 2026
+         Pune (Swargate) to Kolhapur (Central Bus Stand) — Shivshahi and semi-luxury services
+
+         STOP                                                      SERVICE
+                                                                              DEPART     ARRIVE  PLATFORM
+         Shivshahi  ·  AC seater                                     05:45      10:15         4               MSRTC
+         Shivshahi  ·  AC seater                                     06:30      11:00         4               MSRTC
+         Semi-luxury  ·  non-AC                                      07:15      12:30         7               MSRTC
+         Shivshahi  ·  AC sleeper                                    08:00      12:45         4               MSRTC
+         Semi-luxury  ·  non-AC                                      08:45      14:00         7               MSRTC
+         Ordinary  ·  via Satara                                     09:30      15:45        11               MSRTC
+         Shivshahi  ·  AC seater                                     10:15      14:45         4               MSRTC
+         Semi-luxury  ·  non-AC                                      11:00      16:15         7               MSRTC
+         Shivshahi  ·  AC seater                                     12:00      16:30         4               MSRTC
+         Ordinary  ·  via Satara                                     13:00      19:15        11               MSRTC
+         Semi-luxury  ·  non-AC                                      14:00      19:15         7               MSRTC
+         Shivshahi  ·  AC seater                                     15:00      19:30         4               MSRTC
+         Shivshahi  ·  AC sleeper                                    16:30      21:00         4               MSRTC
+         Semi-luxury  ·  non-AC                                      18:00      23:15         7               MSRTC
+         Shivshahi  ·  AC seater                                     19:30      00:00         4               MSRTC
+         Shivshahi  ·  AC sleeper                                    21:00      01:30         4               MSRTC
+         Ordinary  ·  night service                                  22:30      04:45        11               MSRTC
+         Shivshahi  ·  AC sleeper                                    23:45      04:15         4               MSRTC
+         Semi-luxury  ·  non-AC                                      06:00      11:15         7               MSRTC
+         Ordinary  ·  via Satara                                     06:45      13:00        11               MSRTC
+         Shivshahi  ·  AC seater                                     07:45      12:15         4               MSRTC
+         Semi-luxury  ·  non-AC                                      09:00      14:15         7               MSRTC
+         Ordinary  ·  via Satara                                     10:45      17:00        11               MSRTC
+         Shivshahi  ·  AC seater                                     11:45      16:15         4               MSRTC
+         Semi-luxury  ·  non-AC                                      12:45      18:00         7               MSRTC
+         Ordinary  ·  via Satara                                     15:45      22:00        11               MSRTC
+         Shivshahi  ·  AC seater                                     17:15      21:45         4               MSRTC
+         Semi-luxury  ·  non-AC                                      19:00      00:15         7               MSRTC
+         Shivshahi  ·  AC sleeper                                    20:15      00:45         4               MSRTC
+         Ordinary  ·  night service                                  21:45      04:00        11               MSRTC
+         Shivshahi  ·  AC seater                                     22:45      03:15         4               MSRTC
+         Semi-luxury  ·  non-AC                                      23:15      04:30         7               MSRTC
+         Shivshahi  ·  AC sleeper                                    04:30      09:00         4               MSRTC
+
+         Distance: 232 km.  Ordinary fare 395  ·  Semi-luxury 520  ·  Shivshahi 745
+         Reservations open 30 days in advance at the Swargate counter and on the MSRTC app.
+
+
+
+
+
+
+
+
+
+         Times are indicative. Services are subject to change without notice.                                     1

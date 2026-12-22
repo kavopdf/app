@@ -1,0 +1,43 @@
+          ANAND TRADERS
+          Shop 12, Chikpet Market, Avenue Road Cross, Bengaluru 560 053  •  GSTIN 29AAGFA7712L1ZR
+
+          INVOICE
+          No. AT/2025/1188      Date: 12 September 2025      Buyer: Sree Balaji Electricals, Basavanagudi
+
+          Description               Make             Qty       Rate                           Amount
+          ------------------------------------------------------------------------------------------------------------
+          MCB DP 32A, 10 kA, C-curve Havells          40      742.00                          29,680.00
+          Distribution Board 8-way SPN, IP43 Legrand  12    3,180.00                          38,160.00
+         PVC Conduit 25 mm ISI, 3 m length Precision 180       96.00                          17,280.00
+          Copper Flexible Wire 2.5 sq mm, 90 mPolycab 24    8,420.00                        2,02,080.00
+          Modular Switch 6A one-way, white Anchor    300       58.00                          17,400.00
+          Industrial Socket 32A 5-pin, IP67 Schneider 16    1,240.00                          19,840.00
+         Earth Leakage Circuit Breaker 40A, 30 mA Havells
+                                                       8    2,860.00                          22,880.00
+          Cable Gland 25 mm brass, nickel platedComet 60      142.00                           8,520.00
+          Junction Box 4-way, IP65, PVC Legrand       36      384.00                          13,824.00
+          GI Pipe 25 mm, class B, 6 m length Tata     24    1,186.00                          28,464.00
+
+          ------------------------------------------------------------------------------------------------------------
+                                                        Taxable value                       3,98,128.00
+                                                        CGST @ 9%                             35,831.52
+                                                        SGST @ 9%                             35,831.52
+                                                        Total                               4,69,791.04
+
+          Note: this table has no drawn rules. The columns are held together by spacing alone,
+          and a .txt conversion must reproduce the gaps or the columns will collapse.
+
+          For ANAND TRADERS
+
+          Authorised Signatory
+
+
+
+
+
+
+
+
+
+
+          Anand Traders  •  Invoice AT/2025/1188  •  Borderless table                           Page 1

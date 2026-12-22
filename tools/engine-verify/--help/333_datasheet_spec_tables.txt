@@ -1,0 +1,36 @@
+       MER-1140  |  14-BIT ADC WITH SPI INTERFACE
+       Datasheet rev 3.2 | March 2024 | Shreeji Semiconductors
+
+       1. ABSOLUTE MAXIMUM RATINGS
+       Parameter                             Symbol            Min          Max    Unit
+       Supply voltage                         VDD              -0.3           6.0    V
+       Analog input voltage                    VIN             -0.3    VDD+0.3       V
+       Digital input voltage                   VIO             -0.3    VDD+0.3       V
+       Operating temperature                   TA               -40          +125    C
+       Storage temperature                    TSTG              -65          +150    C
+       Junction temperature                     TJ                           +150    C
+
+       2. ELECTRICAL CHARACTERISTICS (VDD = 3.3 V, TA = 25 C)
+       Parameter                      Test conditions               Min      Typ       Max   Unit
+       Resolution                                                    14                       bits
+       Integral non-linearity         VREF = 4.096 V                          0.8       1.5   LSB
+       Differential non-linearity     VREF = 4.096 V                          0.5       1.0   LSB
+       Offset error                                                           1.2       3.0   mV
+       Gain error                                                             0.4       1.0  %FSR
+       Conversion time                fSCLK = 20 MHz                          1.2       1.5   us
+       Supply current                 Continuous conversion                   4.8       6.5   mA
+       Standby current                CS high                                 2.0       8.0   uA
+       SPI clock frequency                                                     20        24   MHz
+
+       3. PIN CONFIGURATION (TSSOP-16)
+       Pin     Name           Type            Description
+       1       VDD            Power           Supply, 2.7 to 5.5 V
+       2       AIN0           Analog in       Positive input, channel 0
+       3       AIN1           Analog in       Negative input, channel 0
+       4       REF            Analog in       External reference, 4.096 V nominal
+       5       GND            Ground          Analog ground
+       6       CS             Digital in      Chip select, active low
+       7       SCLK           Digital in      Serial clock
+       8       DOUT           Digital out     Serial data output
+
+       Shreeji Semiconductors Pvt Ltd | Pune 410501 | www.shreejisemi.example | Specifications subject to change without notice.
