@@ -198,3 +198,4 @@
 | 22 Dec 07:54 | fixer | slot claimed - fixer running |
 | 22 Dec 08:14 | fixer | attempt 18_displacement -> lead (1/244 moved) |
 | 22 Dec 08:54 | fixer | slot claimed - fixer running |
+| 22 Dec 09:28 | fixer | slot FORCED released - no reason given |
