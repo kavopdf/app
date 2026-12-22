@@ -182,3 +182,45 @@ be closed by the .txt writer without making the product worse (emitting `όʂ` w
 `آواز`). Its four failures are one model defect on page 10 and one source-side measurement defect on
 page 8. Attempts 1 and 2 are recorded with numbers. The next attempt is step 1 above, in the model,
 not in `TxtWriter`.
+
+---
+
+## 6. PRIOR ART - THE PAGE-10 DUPLICATE WAS ALREADY WORKED ON 18 DEC AND THE ARM IS GONE
+
+Found after writing sections 1-5, by reading `ATTEMPTS.json` rather than trusting the row. This
+matters more than the rest of this file, because the repo's stated failure mode is a run rebuilding
+what an earlier run already refuted.
+
+`ATTEMPTS.json` -> `page-count:Prakashan_Print_Fidelity_Handbook`, history entry `2026-12-18 12:35`,
+`outcome: reverted`:
+
+> **row ink dedupe: a table row whose glyphs another table already writes is not written again.
+> Removed the record panel's second copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10.
+> Google 11 pages, 12/12/12/2 on the other three refusals - NO refusal cleared. Gate refused: 4 extra
+> hairline anchors (3168000x6350 EMU) on the page. Reverted.**
+
+And the arm before it, `2026-12-18 11:54`, `outcome: kept`:
+
+> sameBlockAcrossGap: one source key/value block emitted as two stacked tables; Prakashan 12 -> 11
+> pages in Google, 6 of 244 docx changed with identical text, LO pages unchanged, full-corpus
+> regress PASS. Refusal NOT cleared.
+
+So, in order:
+
+1. The "one key/value block emitted as two stacked tables" defect is **real, already identified, and
+   its first half was LANDED on 18 Dec** (`sameBlockAcrossGap`). It did not remove the second copy.
+2. The second half - "a table row whose glyphs another table already writes is not written again" -
+   **was built, measured, and reverted**, and the reason it was reverted was **not** that it failed
+   to remove the duplicate. It removed it ("8 tokens, 8865 tw of duplicated flow"). It was reverted
+   because **the gate refused: 4 extra hairline anchors (3168000x6350 EMU) on the page.**
+3. That is the same `claimed`-set mechanism section 4 proposes, already written once. **Do not write
+   it again from scratch.** Find why it emitted four extra hairline anchors and fix that, or narrow
+   the rule so the anchors are not emitted. The `3168000x6350 EMU` hairline is the exact signature.
+4. And note what it did **not** achieve: it did not clear a page-count refusal, because by then
+   Prakashan's page count was already 11 for a 10-page source. **This document's remaining work is the
+   .txt row's t12 and the 31 unnamed symbols - not a page count.** A run that picks this up should
+   measure t12, not pages.
+
+This run's contribution is therefore narrower than sections 1-5 imply: it confirms the duplicate with
+a second instrument (the .docx `tables[9]`/`tables[10]` pair and the .txt's 96-character surplus on
+page 10), and it records that the removal arm exists, works, and died on four hairline anchors.
