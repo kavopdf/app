@@ -12,7 +12,7 @@ serves every document under it.
 | check | what it means | documents | status | share |
 |---|---|---:|---|---:|
 | `t01_word_accuracy` | the source's words survive, 99 % of them | 6 | OPEN | 2% |
-| `t07_symbol_counts` | each symbol arrives as many times as the page drew it | 6 | OPEN | 2% |
+| `t07_symbol_counts` | each symbol arrives as many times as the page drew it | 5 | OPEN | 2% |
 | `t12_word_invention` | the .txt carries no character the source never drew | 3 | OPEN | 1% |
 | `t03_symbols` | every character the page DRAWS survives, read from the glyphs | 1 | OPEN | 0% |
 | `t08_line_order` | lines arrive in the order the page drew them | 1 | OPEN | 0% |
@@ -34,7 +34,7 @@ structure checks, and they hold the largest block of .txt failures.
 |---|---|---:|---|---|
 | `Prakashan_Print_Fidelity_Handbook` | `4 checks` | 4/11 | `t01_word_accuracy`, `t03_symbols`, `t07_symbol_counts`, `t12_word_invention` | was 4 |
 | `eq-inline-01` | `t01_word_accuracy` | 1/9 | `t01_word_accuracy` | was 5 |
-| `eq-matrix-05` | `t07_symbol_counts + t12_word_invention` | 2/8 | `t07_symbol_counts`, `t12_word_invention` | was 3 |
+| `eq-matrix-05` | `t12_word_invention` | 1/8 | `t12_word_invention` | was 3 |
 | `legal-pleading-us-02` | `t08_line_order` | 1/8 | `t08_line_order` | was 1 |
 | `script-bengali-02` | `t01_word_accuracy + t07_symbol_counts` | 2/9 | `t01_word_accuracy`, `t07_symbol_counts` | was 2 |
 | `script-kannada-05` | `t01_word_accuracy + t07_symbol_counts` | 2/8 | `t01_word_accuracy`, `t07_symbol_counts` | was 2 |

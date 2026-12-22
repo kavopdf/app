@@ -2528,6 +2528,42 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "open:401_trifold_brochure": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-23 03:20",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-23 03:20",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+    "total": 1
+   }
+  ],
+  "last": "23 Dec 03:20",
+  "last_attempt": "2026-12-22T21:50Z",
+  "last_engine": "d891234b6",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+  "reasons": [
+   "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms."
+  ],
+  "state": "open"
+ },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
   "history": [
@@ -7167,6 +7203,54 @@
    "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed."
   ],
   "state": "open"
+ },
+ "txt:eq-matrix-05": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-23 01:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended the _named_spans arm to fire when the printed char is a code the face names (not only 0/U+FFFD): WORSE - t07 source 419->14, t12 44->46, t02 abstains at 17.2% coverage, because _apply_named_codes substitutes for every character of a Latin face whose code names something else. Reverted. The bar/form-feed diagnosis stands; the substitution rule needs to be scoped to the codes the CMap actually omitted.",
+    "total": 0
+   },
+   {
+    "at": "2026-12-23 01:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "LANDED: a control character a face NAMES is a glyph, not layout. eq-matrix-05 draws 44 determinant bars in SNOMHW+CMEX10 (names code 12 vextendsingle=U+2223, /ToUnicode omits it) so pymupdf printed chr(12), a form feed; _apply_named_codes skipped it as whitespace and the _named_spans gate never offered it. Fixed both, scoped to control characters (widening to every code measured WORSE: t07 source 419->14). MEASURED verifier-only, .txt bytes untouched: eq-matrix-05 t07 FAIL->PASS, t12 46->2 surplus (still failing, the last 2 are '[' ']' whose glyph names bracketleftbigg/bracketrightbigg the AGL does not resolve); 0 of 244 documents gained a failing check; txt gate PASS 244 compared 0 worse 1 improved (400_comic_page_speech_bubbles rows 14->15).",
+    "total": 244
+   }
+  ],
+  "last": "23 Dec 01:46",
+  "last_engine": "d891234b6",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "reverted",
+   "kept"
+  ],
+  "ratchet_at": "23 Dec 01:46",
+  "ratchet_docs": 1,
+  "reason": "LANDED: a control character a face NAMES is a glyph, not layout. eq-matrix-05 draws 44 determinant bars in SNOMHW+CMEX10 (names code 12 vextendsingle=U+2223, /ToUnicode omits it) so pymupdf printed chr(12), a form feed; _apply_named_codes skipped it as whitespace and the _named_spans gate never offered it. Fixed both, scoped to control characters (widening to every code measured WORSE: t07 source 419->14). MEASURED verifier-only, .txt bytes untouched: eq-matrix-05 t07 FAIL->PASS, t12 46->2 surplus (still failing, the last 2 are '[' ']' whose glyph names bracketleftbigg/bracketrightbigg the AGL does not resolve); 0 of 244 documents gained a failing check; txt gate PASS 244 compared 0 worse 1 improved (400_comic_page_speech_bubbles rows 14->15).",
+  "reasons": [
+   "t12's 44 surplus characters are U+2223 (determinant bars) and the source side holds NONE of them: SNOMHW+CMEX10 names code 12 vextendsingle (U+2223) but its /ToUnicode omits the code, so pymupdf prints chr(12) - a FORM FEED - and glyph_truth loses both the bars and 8 real page boundaries. Extended the _named_spans arm to fire when the printed char is a code the face names (not only 0/U+FFFD): WORSE - t07 source 419->14, t12 44->46, t02 abstains at 17.2% coverage, because _apply_named_codes substitutes for every character of a Latin face whose code names something else. Reverted. The bar/form-feed diagnosis stands; the substitution rule needs to be scoped to the codes the CMap actually omitted.",
+   "LANDED: a control character a face NAMES is a glyph, not layout. eq-matrix-05 draws 44 determinant bars in SNOMHW+CMEX10 (names code 12 vextendsingle=U+2223, /ToUnicode omits it) so pymupdf printed chr(12), a form feed; _apply_named_codes skipped it as whitespace and the _named_spans gate never offered it. Fixed both, scoped to control characters (widening to every code measured WORSE: t07 source 419->14). MEASURED verifier-only, .txt bytes untouched: eq-matrix-05 t07 FAIL->PASS, t12 46->2 surplus (still failing, the last 2 are '[' ']' whose glyph names bracketleftbigg/bracketrightbigg the AGL does not resolve); 0 of 244 documents gained a failing check; txt gate PASS 244 compared 0 worse 1 improved (400_comic_page_speech_bubbles rows 14->15)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "txt:script-tamil-01": {
   "attempts": 1,

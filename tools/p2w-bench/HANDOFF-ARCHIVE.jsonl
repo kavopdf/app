@@ -1919,3 +1919,5 @@
 {"_list": "agents", "_entry": {"id": "18_dA-01", "class": "18_displacement", "angle": "A", "question": "root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate engine sites named with file:line (DocxWriter 10534 cell spacing, 2712 autoPage, 7060 flow line). Returned: 18-displacement-rootcause.md", "expected": "01:09", "deployed": "01:22", "status": "running", "finding": "", "deployed_at": "2026-12-22T01:22"}}
 {"_list": "notes", "_entry": {"at": "21:16", "text": "attempt 1 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"}}
 {"_list": "notes", "_entry": {"at": "21:21", "text": "attempt 2 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"}}
+{"_list": "notes", "_entry": {"at": "21:33", "text": "attempt 4 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"}}
+{"_list": "notes", "_entry": {"at": "23:02", "text": "agent deployed: pending-list leverage analysis / Explore - ranked the 177 pending rows by failing check and named the rows that fail only 1"}}

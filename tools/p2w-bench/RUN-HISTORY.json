@@ -1,49 +1,6 @@
 [
  {
   "agents": [
-   {
-    "angle": "the anchored picture's band is charged twice into the cell's first w:before",
-    "class": "page-count:newspaper-2col-fullwidth-headline",
-    "deployed": "04:45",
-    "deployed_at": "2026-12-14T23:15",
-    "expected": "spec",
-    "finding": "tools/p2w-bench/FINDINGS/NEWSPAPER-BAND-CHARGE-SPEC-15DEC-agent.md",
-    "id": "bandcharge-01",
-    "landed_at": "2026-12-14T23:25",
-    "question": "where the cell before is computed and what a general suppression would touch",
-    "status": "landed"
-   },
-   {
-    "angle": "what the surplus sheet carries, per refused document",
-    "class": "page-count",
-    "deployed": "04:47",
-    "deployed_at": "2026-12-14T23:17",
-    "expected": "census",
-    "finding": "tools/p2w-bench/FINDINGS/SURPLUS-SHEET-CENSUS-OF-THE-15-15DEC-agent.md",
-    "id": "surplus-01",
-    "landed_at": "2026-12-14T23:20",
-    "question": "empty counter or real content, for every refused document",
-    "status": "landed"
-   },
-   "pagebandcharge-01",
-   "pagesurplus-01"
-  ],
-  "attempts": 1,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797284708.735823,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "02:51",
-  "started_ts": 1797283307.288779,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - slot cleared by a force release",
-  "duration_min": 23.4
- },
- {
-  "agents": [
    "page-01",
    "per--01"
   ],
@@ -1108,5 +1065,19 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 23.3
+ },
+ {
+  "started_ts": 1797974929.2852569,
+  "started": "02:58",
+  "window_for_claim": 1797974929.2852569,
+  "ended_ts": 1797976373.3351908,
+  "ended": "(never)",
+  "attempts": 3,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 24.1
  }
 ]
