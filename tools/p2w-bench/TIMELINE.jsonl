@@ -2390,3 +2390,11 @@
 {"t": 1797983452.5659456, "ist": "05:20:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797983465.7620246, "ist": "05:21:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797983885.0436664, "ist": "05:28:05", "ev": "beat", "d": "txt census landed: 3 docs clean (235->238)"}
+{"t": 1797983914.6643186, "ist": "05:28:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797983916.0542302, "ist": "05:28:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797983916.0988138, "ist": "05:28:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983920.6818142, "ist": "05:28:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983926.9475667, "ist": "05:28:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797983926.9842646, "ist": "05:28:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983931.5152516, "ist": "05:28:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797983941.6136122, "ist": "05:29:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
