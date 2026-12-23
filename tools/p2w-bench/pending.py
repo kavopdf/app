@@ -201,7 +201,21 @@ def _apply_skip(items):
     """
     _sk = _skipped_ids()
     if not _sk:
-        return items, 0
+        # THREE VALUES, LIKE EVERY OTHER EXIT FROM THIS FUNCTION.
+        #
+        # Measured 23 Dec 2026: this returned two and main() unpacked three
+        # (`items, _n_skipped, _n_spent = _apply_skip(items)`), so the queue printer raised
+        # `ValueError: not enough values to unpack (expected 3, got 2)` and printed no queue at
+        # all. It stayed hidden because `_skipped_ids()` is normally non-empty - 59 records on the
+        # day - so this early return was never taken. The moment the ledger could not be read (a
+        # corrupted ATTEMPTS.json, a fresh clone, every skip reset) the empty skip set took this
+        # branch and the tool died instead of reporting "nothing skipped".
+        #
+        # A queue printer that crashes on an empty skip set is a detector going silent exactly
+        # when it has least to say, and the gate reads this payload: snapshot.py fell back to
+        # `live = {}` and reported 57 frozen rows open where the honest number was 23. The other
+        # caller (line 1776) already slices `[:2]`, so the third value costs it nothing.
+        return items, 0, 0
     # A REFUSAL IS NOT A PASS, AND IT IS NOT A SKIP EITHER.
     #
     # OWNERSHIP.md 4.1: while Google or LibreOffice refuses a document, the only row a run may take

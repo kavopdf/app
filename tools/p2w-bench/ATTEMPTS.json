@@ -2281,15 +2281,20 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 12:49",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 - A GATE ROW THAT COULD NEVER BE DECIDED. Changed tools/p2w-bench/snapshot.py + pending.py, built nothing (no engine change), measured before/after on the same tree. Before: snapshot.py counted 18 frozen ids undecided for ever, three of them (page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables) because pending.py had re-keyed each document to a regression-proxy row - a kind skip.py's LIMITS gives ZERO attempts, so the gate demanded a record its own ledger forbids. pending.py --json now emits proxy_docs beside the proxy count (additive; count 163 / all 228 unchanged, checked every consumer: classpick, handoff, attempt read only 'pending'). snapshot.py now excuses a frozen id whose document is a live proxy row, restricted to the kinds a Google verdict can speak for (page-count, regression, open) - NOT page-count-lo or txt, which are invisible in the Google store. After: undecided 18 -> 15, open 23. regress.py --check PASS. A reviewer pass refuted the first version as kind-blind and it was narrowed before landing; 8 assertions added to test_snapshot_nonwork.py (0 failures). This closes one gate item of the 82, not the group: the group's other items are untouched and the row stays open at 1/10."
+   },
+   {
+    "at": "2026-12-23 15:23",
+    "outcome": "reverted",
+    "reason": "23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's first text top. Both quantities measured; neither leg re-rendered this run, so no engine change landed. FINDINGS/23DEC-EXACT-RULE-HAIRLINE-CHARGED-AS-A-FULL-LINE-BOX-413-414-415-fixer.md names the one-document probe that decides it."
    }
   ],
-  "last_attempt": "2026-12-23T07:19Z",
+  "last_attempt": "2026-12-23T09:53Z",
   "state": "open"
  },
  "defect-group-big:ocr": {
@@ -2416,7 +2421,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2430,9 +2435,14 @@
     "moved": 100,
     "outcome": "reverted",
     "reason": "ARM: mix the two laying rungs on a content-bound table row. DocxWriter.table(): when the row's declaration IS the page pitch and its cell content+rule already fills that pitch, declare declLo=15*(qLo-1) (lays 15*qLo) instead of the pitch, so Google lays the row at its CONTENT (14.0 pt on 320_balance_sheet_statutory) instead of one staircase bucket above it (15.0 pt). 100 of 244 word/document.xml moved (engine e5bfc6a4e8eff9a6). LibreOffice, full 244, 42 checks: clean 70 -> 54 (16 documents lost every-check, 0 gained; 22 scored worse, 5 better). LibreOffice lays the DECLARATION, not the content, so a declaration below the pitch is a row laid short there - 302_radiology_report 42->41, 306 47->45, 42_table_coloured_header 42->39, table-with-merged-cells 47->46. Google, 25 of the 100 moved documents measured through gcheck.py (release mix23dec): 0 documents gained a check, 1 lost one (42_table_coloured_header_alternating_rows 40/42 -> 39/42, 23_line_pitch newly failing), page-count refusals 0 -> 0. WHY IT FAILED: Google lays max(staircase(declaration), content) and LO lays max(declaration, content); a pitch that is not a 0.75 pt staircase member has no declaration that both renderers lay at the pitch, so this arm trades the LO leg for nothing in Google. Reverted; engine back to HEAD 64b0ff96fafdab9b, corpus reconverted, regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-23 15:23",
+    "outcome": "reverted",
+    "reason": "23DEC: read the group's 32 patches; 0002 (revert the 27nov pitch rung) is already applied in evolved form at DocxWriter.java:129-135, so it is stale, not pending. Measured legal-pleading-us-01 on the engine in the tree: 25 out-runs form an exact arithmetic progression, dy 3.54 -> 7.67 over 24 lines = 0.1721 pt/line; the .docx declares w:before=250tw + w:line=240 auto, i.e. the writer charged 12.5 + 1.15 em = 24.00 pt and Google laid 12.5 + 11.328 = 23.828 pt. That is a 1.1328 em box against the tree's 1.15 em assumption (LINE_FACTOR), a per-face calibration residue of 0.0172 em, not the 1.11 em the 6640 comment assumes. No engine change landed: a hard-coded 1.1328 fixes this face and mis-sizes every other, and Google could not be re-measured this run."
    }
   ],
-  "last_attempt": "2026-12-23T09:41Z",
+  "last_attempt": "2026-12-23T09:53Z",
   "state": "open"
  },
  "defect-group-closed:line-order": {
