@@ -1,27 +1,13 @@
 {
- "agents": [
-  "row-pitch constructs: ranked what can lower the laid row hei",
-  "frozen-row triage: read GATE-SNAPSHOT + findings-group for t"
- ],
- "attempts": 3,
- "class": "35_rotation",
- "counted": [
-  [
-   "35_rotation",
-   10
-  ]
- ],
- "docs_improved": 10,
- "ended": "(never)",
- "ended_ts": 1798033095.1594691,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1798036177.6385245,
+ "started": "19:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:01",
- "started_ts": 1798029095.332267,
- "window_for_claim": 1798029095.332267,
- "ended_source": "last heartbeat",
- "ended_how": "killed - cleared by a force release",
- "duration_min": 66.7,
- "produced_nothing": false
+ "needs_human": 0
 }
