@@ -2176,6 +2176,25 @@ def main(argv):
         # The row now says which measure it is. `gverify.py --report` remains the tool of record for
         # the "every check offered" figure the goal is written in.
         L.append("| **Documents clean in Google (every applicable check)** | **%d** |" % _clean_now)
+        # AND THE ONE NUMBER THE GOAL IS WRITTEN IN, DERIVED BY THE TOOL THAT OWNS IT.
+        #
+        # OWNERSHIP 4r tells the run to quote truthnow.py, and measured 23 Dec the 13:00 run did not:
+        # its report carried 27 from this file while the .txt store said 240 against the report's 235.
+        # A rule the run has to remember is a rule that gets skipped, so this file now prints the
+        # derived figure itself - the count, the engine, and how old the evidence is - beside the
+        # applicable-check number, and a reader can see both without running anything.
+        try:
+            import truthnow as _tn
+            _d = _tn.derive()
+            L.append("| **Clean - every check offered, derived by truthnow.py** | **%d** of %d |"
+                     % (_d.get("clean", 0), _d.get("corpus", 0)))
+            L.append("| Engine the count describes | %s |" % (_d.get("engine") or "UNKNOWN"))
+            if _d.get("newest_measurement_age_min") is not None:
+                L.append("| Age of that measurement | %.0f min |" % _d["newest_measurement_age_min"])
+            if _d.get("stale"):
+                L.append("| STALE | %s |" % (_d.get("why_stale") or "evidence does not describe this tree"))
+        except Exception as _e:
+            L.append("| **Clean - every check offered** | could not derive: %s |" % type(_e).__name__)
         # TWO CLEAN COUNTS, ALWAYS BOTH, NEVER ONE (OWNERSHIP.md 4g).
         #
         # The user, 21 Dec: "Google and LO render par kitne documents clean hai isko 2 type se bataye -
