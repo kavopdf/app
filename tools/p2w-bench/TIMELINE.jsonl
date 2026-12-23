@@ -2129,3 +2129,4 @@
 {"t": 1798056265.852383, "ist": "01:34:25", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (2 in this pass)"}
 {"t": 1798056275.1470277, "ist": "01:34:35", "ev": "beat", "d": "p2w.py: scoring 78_mixed_english_devanagari_ (4 in this pass)"}
 {"t": 1798056283.0654154, "ist": "01:34:43", "ev": "beat", "d": "p2w.py: scoring 80_gstin_pan_cin_ifsc_table (6 in this pass)"}
+{"t": 1798056290.949703, "ist": "01:34:50", "ev": "beat", "d": "p2w.py: scoring admit-card (8 in this pass)"}
