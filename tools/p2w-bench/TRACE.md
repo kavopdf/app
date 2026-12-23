@@ -6,12 +6,6 @@
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:48 | fixer | build-engine | started |
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:38 | fixer | build-engine | started |
-| 23 Dec 10:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:38 | fixer | build-engine | started |
-| 23 Dec 10:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:39 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 23 Dec 10:40 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
 | 23 Dec 10:41 | fixer | build-engine | started |
 | 23 Dec 10:41 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 10:41 | fixer | build-engine | started |
@@ -428,3 +422,9 @@
 | 23 Dec 19:13 | baseline | build-engine | engine unchanged, compile skipped |
 | 23 Dec 19:13 | baseline | build-engine | started |
 | 23 Dec 19:13 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:25 | baseline | build-engine | started |
+| 23 Dec 19:25 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:25 | baseline | build-engine | started |
+| 23 Dec 19:25 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:25 | baseline | build-engine | started |
+| 23 Dec 19:25 | baseline | build-engine | engine unchanged, compile skipped |
