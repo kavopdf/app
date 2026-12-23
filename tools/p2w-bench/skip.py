@@ -99,6 +99,59 @@ _LO_STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), 'benchmarks', 'gverify-lo')
 
 
+def _current_refused(store):
+    """Names in `store` whose refusal is a refusal OF THE BYTES THIS BUILD EMITS.
+
+    A `page_count_refused` RECORD IS NOT A STANDING REFUSAL ONCE THE DOCUMENT MOVED.
+    Measured 24 Dec 2026: `305_vaccination_certificate` carried a refusal recorded 23:04 on engine
+    f909929be1cbc03c whose `docxml` was 7647966d..., while the build in the tree emits 110fce4e...
+    `gverify.py --report` said "refused (page count), both gates: google 0 of 238" because it counts
+    only rows `_record_current()` accepts, and `pending.py` said "0 blocked on a Google measurement
+    (page_count_refused - no check to pass)". THIS FILE counted the raw record and answered 1, and
+    attempt.py printed "1 Google refused, HARD RULE 0 orders those rows" and admitted page-count rows
+    past the frozen watermark - three tools, two answers, about the one number that decides the
+    stage.
+
+    The currency rule is gverify's (`_record_current`): a record that names its document's bytes is
+    current only when this build emits those bytes; one that predates `docxml` falls back to the
+    engine stamp. One implementation owns it; this reads it rather than re-deciding it.
+    """
+    s = set()
+    if not os.path.isdir(store):
+        return s
+    _cur = None
+    try:
+        import importlib.util as _ilu
+        _spc = _ilu.spec_from_file_location(
+            "_gverify_for_skip", os.path.join(os.path.dirname(os.path.abspath(__file__)), "gverify.py"))
+        _gv = _ilu.module_from_spec(_spc)
+        _spc.loader.exec_module(_gv)
+        _cur = _gv._record_current
+    except Exception:
+        _cur = None
+    for fn in os.listdir(store):
+        if not fn.endswith('.json'):
+            continue
+        try:
+            with open(os.path.join(store, fn), encoding='utf-8') as fh:
+                d = json.load(fh)
+        except Exception:
+            continue
+        if d.get('status') != 'page_count_refused':
+            continue
+        # A READER THAT CANNOT APPLY THE CURRENCY RULE MUST NOT INVENT A REFUSAL IT CANNOT DATE,
+        # and must not hide one either: with gverify unloadable the raw record is all the evidence
+        # there is, which is the direction this file has always failed in.
+        if _cur is not None:
+            try:
+                if not _cur(fn[:-5], d):
+                    continue
+            except Exception:
+                pass
+        s.add(fn[:-5])
+    return s
+
+
 def count_refusals_by_store():
     """(google, libreoffice, distinct) refused documents - the sum is NOT a document count.
 
@@ -106,20 +159,7 @@ def count_refusals_by_store():
     LibreOffice over 29 distinct documents, printed as "34 refusal(s) stand". Stage A needs both
     halves at zero, so both are printed and the document count is what the sentence is about.
     """
-    names = []
-    for store in (_GOOGLE_STORE, _LO_STORE):
-        s = set()
-        if os.path.isdir(store):
-            for fn in os.listdir(store):
-                if not fn.endswith('.json'):
-                    continue
-                try:
-                    with open(os.path.join(store, fn), encoding='utf-8') as fh:
-                        if json.load(fh).get('status') == 'page_count_refused':
-                            s.add(fn[:-5])
-                except Exception:
-                    continue
-        names.append(s)
+    names = [_current_refused(_GOOGLE_STORE), _current_refused(_LO_STORE)]
     return len(names[0]), len(names[1]), len(names[0] | names[1])
 
 
@@ -136,20 +176,9 @@ def count_refusals():
     skip.py answered "not one of the 59 rows the gate is waiting on" for a row the hard rule had
     ordered. A run that obeys the rule could not record that it obeyed.
     """
-    n = 0
-    for store in (_GOOGLE_STORE, _LO_STORE):
-        if not os.path.isdir(store):
-            continue
-        for fn in os.listdir(store):
-            if not fn.endswith('.json'):
-                continue
-            try:
-                with open(os.path.join(store, fn), encoding='utf-8') as fh:
-                    if json.load(fh).get('status') == 'page_count_refused':
-                        n += 1
-            except Exception:
-                continue
-    return n
+    # BOTH COUNTERS READ THE SAME SET, so "a refusal stands" means one thing here and in gverify's
+    # report. See `_current_refused` for the 24 Dec measurement.
+    return len(_current_refused(_GOOGLE_STORE) | _current_refused(_LO_STORE))
 
 
 def limit_for(key):

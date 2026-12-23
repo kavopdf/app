@@ -118,7 +118,25 @@ def _last_attempt_at(d):
 
 
 def _refusal_names(store):
-    """The documents in one store whose render drew the wrong number of pages."""
+    """The documents in one store whose render drew the wrong number of pages.
+
+    A REFUSAL RECORD IS NOT A STANDING REFUSAL ONCE THE DOCUMENT MOVED, and this read the raw
+    record while `gverify.py --report` counted only current rows. Measured 24 Dec 2026:
+    `305_vaccination_certificate` carried a refusal on bytes (docxml 7647966d...) this build no
+    longer emits (110fce4e...); the report said 0 refused of 238 and this file said 1, and printed
+    "1 Google refused, HARD RULE 0 orders those rows" over a clean gate. skip.py's
+    `_current_refused` is the one implementation of the rule (it delegates to gverify's
+    `_record_current`), so this delegates to it rather than keeping a second opinion.
+    """
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("p2w_skip_refusals",
+                                             os.path.join(HERE, "skip.py"))
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        return _mod._current_refused(store)
+    except Exception:
+        pass
     out = set()
     if not os.path.isdir(store):
         return out
@@ -169,22 +187,12 @@ def _count_refusals():
 
     Reads the store directly rather than a printed count, because the printed count is what
     drifted before: on 10 Dec a report line read 0 over a store holding 52.
+
+    AND IT READS THE CURRENCY-FILTERED SET, not the raw records: `_refusal_names` is the one
+    reader (skip.py's `_current_refused` -> gverify's `_record_current`), so this agrees with
+    `gverify.py --report` on whether a refusal stands.
     """
-    def _n(store):
-        if not os.path.isdir(store):
-            return 0
-        c = 0
-        for fn in os.listdir(store):
-            if not fn.endswith(".json"):
-                continue
-            try:
-                with open(os.path.join(store, fn), encoding="utf-8") as fh:
-                    if json.load(fh).get("status") == "page_count_refused":
-                        c += 1
-            except Exception:
-                continue
-        return c
-    return _n(GOOGLE_STORE) + _n(LO_STORE)
+    return len(_refusal_names(GOOGLE_STORE) | _refusal_names(LO_STORE))
 
 
 
