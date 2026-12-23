@@ -2160,3 +2160,4 @@
 {"t": 1798056714.301596, "ist": "01:41:54", "ev": "beat", "d": "score-slice: scoring, 262 s in"}
 {"t": 1798056741.184525, "ist": "01:42:21", "ev": "beat", "d": "score-slice: slice 1 starting, 40 to go"}
 {"t": 1798056752.8645647, "ist": "01:42:32", "ev": "beat", "d": "p2w.py: scoring script-bengali-02 (2 in this pass)"}
+{"t": 1798056760.7406497, "ist": "01:42:40", "ev": "beat", "d": "p2w.py: scoring script-gujarati-04 (4 in this pass)"}
