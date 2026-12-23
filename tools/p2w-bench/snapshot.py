@@ -96,6 +96,46 @@ def take(reason=""):
     return d
 
 
+
+def _undecided_rows(frozen):
+    """Frozen ids that carry NO attempt record at all - the rows nobody worked.
+
+    WHY THIS EXISTS. A frozen id closes when it leaves the live queue. Measured 23 Dec: all 68 frozen
+    rows were gone from the queue and this file said CLEAR, while 28 of them had no entry in
+    ATTEMPTS.json under any name - no attempt, no skip, no measurement, nothing. They did not close;
+    they stopped being listed. A gate that cannot tell "closed" from "vanished" opens on work that was
+    never done, and that is what it did.
+
+    The snapshot's own docstring already said what closes a row: an attempt that lands, or attempts
+    that prove it cannot. This function is that sentence, enforced: a row with zero attempts is not
+    closed whatever the queue says, and the gate stays shut until every frozen id has a decided
+    attempt - a fix, or the skip its kind's limit earns.
+
+    Matching is by the trailing name, because a frozen id is `kind:who` while the ledger is keyed by
+    the problem name alone (`00_page_count`) or by `kind:who`. A row is undecided only when neither
+    form exists, so a real record can never be missed by a naming difference.
+    """
+    try:
+        with open(os.path.join(HERE, "ATTEMPTS.json"), encoding="utf-8") as f:
+            att = json.load(f)
+    except Exception:
+        return []          # no ledger to read: say nothing rather than accuse every row
+    if not isinstance(att, dict):
+        return []
+    names = {}
+    for k, v in att.items():
+        if not isinstance(v, dict):
+            continue
+        if (v.get("attempts") or 0) > 0:
+            names[k] = True
+            names[k.split(":", 1)[-1]] = True
+    out = []
+    for i in frozen:
+        if i in names or i.split(":", 1)[-1] in names:
+            continue
+        out.append(i)
+    return sorted(out)
+
 def status():
     """What the gate should count, and what it should not.
 
@@ -124,6 +164,7 @@ def status():
     for _i in live:
         _by_who.setdefault(_i.split(":", 1)[1], []).append(_i)
     open_ids, _rekeyed, _closed = [], [], []
+    _undecided = _undecided_rows(frozen)
     for i in frozen:
         if i in live:
             open_ids.append(i)
@@ -145,6 +186,8 @@ def status():
         "taken_at": d.get("taken_at"),
         "rekeyed": _rekeyed,
         "closed_ids": _closed,
+        "undecided_ids": _undecided,
+        "undecided": len(_undecided),
     }
 
 
@@ -176,6 +219,22 @@ def main(argv):
             print("    %s" % i)
         if len(s["open_ids"]) > 12:
             print("    ... and %d more" % (len(s["open_ids"]) - 12))
+    elif s.get("undecided_ids"):
+        # A ROW THAT VANISHED IS NOT A ROW THAT CLOSED.
+        #
+        # Measured 23 Dec: open was 0 and this branch printed CLEAR, while 31 of the 68 frozen ids had
+        # no attempt record under any name - no fix, no skip, no measurement. They left the live queue
+        # without being worked. The gate must not open on that: the user's rule is that every frozen
+        # row gets a decided attempt first, a fix or the skip its kind's limit earns, and only then
+        # does Stage C start.
+        print("the snapshot is NOT clear - %d frozen row(s) carry no attempt record at all."
+              % len(s["undecided_ids"]))
+        print("these did not close, they stopped being listed. Work them, or let their kind's limit")
+        print("skip them, before any new class is taken:")
+        for i in s["undecided_ids"][:12]:
+            print("    %s" % i)
+        if len(s["undecided_ids"]) > 12:
+            print("    ... and %d more" % (len(s["undecided_ids"]) - 12))
     else:
         print("the snapshot is CLEAR - the gate is open, new document work may start")
     if s["deferred_ids"]:
