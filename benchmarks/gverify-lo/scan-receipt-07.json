@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-receipt-07.pdf",
-  "render": "/scratch/tmp/lo-one-ol6ns_ky/scan-receipt-07.pdf",
+  "render": "/scratch/tmp/lo-one-ucgmt5ba/scan-receipt-07.pdf",
   "passed": 41,
   "total": 41,
   "failed": [],
-  "engine": "64b0ff96fafdab9b",
+  "engine": "f4e0d0b33f6d2398",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -250,5 +250,5 @@
   "document": "scan-receipt-07",
   "name": "scan-receipt-07",
   "source_file": "/scratch/work/p2w/corpus/scan-receipt-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-ol6ns_ky/scan-receipt-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-ucgmt5ba/scan-receipt-07.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render": "/scratch/tmp/lo-one-dp1h5djr/13_stamp_non_english.pdf",
+  "render": "/scratch/tmp/lo-one-uq0ffw30/13_stamp_non_english.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "35_rotation"
   ],
-  "engine": "64b0ff96fafdab9b",
+  "engine": "f4e0d0b33f6d2398",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -257,5 +257,5 @@
   "document": "13_stamp_non_english",
   "name": "13_stamp_non_english",
   "source_file": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render_file": "/scratch/tmp/lo-one-dp1h5djr/13_stamp_non_english.pdf"
+  "render_file": "/scratch/tmp/lo-one-uq0ffw30/13_stamp_non_english.pdf"
 }

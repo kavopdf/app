@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render": "/scratch/tmp/lo-one-4sjtm3uf/table-of-contents-dot-leaders.pdf",
+  "render": "/scratch/tmp/lo-one-ok9nveqc/table-of-contents-dot-leaders.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "64b0ff96fafdab9b",
+  "engine": "f4e0d0b33f6d2398",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -519,5 +519,5 @@
   "document": "table-of-contents-dot-leaders",
   "name": "table-of-contents-dot-leaders",
   "source_file": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render_file": "/scratch/tmp/lo-one-4sjtm3uf/table-of-contents-dot-leaders.pdf"
+  "render_file": "/scratch/tmp/lo-one-ok9nveqc/table-of-contents-dot-leaders.pdf"
 }

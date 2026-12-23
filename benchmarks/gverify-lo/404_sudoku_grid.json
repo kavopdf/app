@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render": "/scratch/tmp/lo-one-6v_le7sq/404_sudoku_grid.pdf",
+  "render": "/scratch/tmp/lo-one-9da7p3ur/404_sudoku_grid.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "47_margins"
   ],
-  "engine": "64b0ff96fafdab9b",
+  "engine": "f4e0d0b33f6d2398",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -288,5 +288,5 @@
   "document": "404_sudoku_grid",
   "name": "404_sudoku_grid",
   "source_file": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-6v_le7sq/404_sudoku_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-9da7p3ur/404_sudoku_grid.pdf"
 }
