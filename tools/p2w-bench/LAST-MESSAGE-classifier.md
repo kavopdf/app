@@ -37,3 +37,4 @@
 The top class is `18\_displacement` at 208 documents. Take one class at a time and let the gate decide.
 
 ## 23 Dec 11:46 IST - stood down: phase is fix. Nothing classified this run; the Google capability table checked current, so there was no table to regenerate. The report was rebuilt from the current measurement and the slot was never claimed.
+## 23 Dec 14:55 IST - stood down: phase is fix. Nothing classified this run; classify_google.py --check reported the capability table up to date, so there was nothing to regenerate.
