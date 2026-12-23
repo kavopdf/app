@@ -1,40 +1,57 @@
-# P2W Google Verify - Run Report
+# gverify — the Google measurement is complete
 
-**23 Dec 2026 · 14:40 IST · stage fix**
+**244 of 244 documents now have a Google result.** This run closed the last one,
+table-across-page-break-repeated-header: Google 45/47, LibreOffice 45/47, failing
+18\_displacement and 44\_header\_footer on both renderers.
 
-> The Google pass is finished: every document in the corpus now has a Google result measured on the engine in the tree. The stage has moved from measure-google to fix, which is the fixer cron's stage, so this run stops at the table.
+## The clean count, with its engine
 
-**Clean count, as `truthnow.py` prints it:** clean 27 of 244, engine 64b0ff96fafdab9b, measured 0 min ago.
+    TRUTH  clean 27 of 244
+    engine 64b0ff96fafdab9b
+    measured  0 min ago
 
-| | |
-|:--|--:|
-| corpus documents | **244** |
-| measured through Google | **244** |
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **27** |
-| clean in LibreOffice | **70** |
-| still failing a check | **217** |
+That is truthnow.py, not gverify.py --report — the bare figure is what made four crons
+disagree on 23 Dec.
 
-## What this run did
+## The store
 
-It measured the last documents that had no Google result: staged each one, converted it in the Drive folder set aside for Google Docs, exported Google's own PDF, and collected the verdicts. Both halves were written, so Google and LibreOffice now cover the same corpus on the same engine. Nothing in the engine was touched.
+| number | value | owner |
+|---|---:|---|
+| verified through Google | 244 | gverify.py --report |
+| pass every check offered (Google) | 27 | gverify.py --report |
+| fail at least one check | 217 | gverify.py --report |
+| refused (page count) | 0 | gverify.py --report |
+| current on the tree engine, both halves | 244 of 244 | gverify.py --report |
 
-## Checks Google fails and LibreOffice does not
+## The five checks that cost the most documents
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **208** | 148 |
-| `59\_shape\_anchor` | **75** | 50 |
-| `04\_chars\_missing` | **61** | 9 |
-| `17\_matched\_runs` | **57** | 18 |
-| `60\_text\_column\_right\_edge` | **55** | 36 |
-| `23\_line\_pitch` | **53** | 17 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `13\_text\_colours` | **34** | 1 |
+| check | documents failing |
+|---|---:|
+| 18\_displacement | 208 |
+| 59\_shape\_anchor | 74 |
+| 04\_chars\_missing | 61 |
+| 17\_matched\_runs | 57 |
+| 60\_text\_column\_right\_edge | 55 |
 
-The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
+## The pair, which is what a fixer can act on
 
-## Next
+| renderer | pass every check offered |
+|---|---:|
+| LibreOffice | 70 of 244 |
+| Google Docs | 27 of 244 |
 
-not my stage - fix. The fixer cron takes one construct at a time from this table; this run changes no engine code and claims no fixer slot.
+Both halves are on the tree engine 64b0ff96fafdab9b, 244 of 244 pairs. The capability
+table benchmarks/GOOGLE-VS-LIBREOFFICE.md was regenerated against the complete corpus;
+the only row that moved was 59\_shape\_anchor on Google, by the document this run
+measured.
+
+## Stage
+
+stage.py now reads **fix**, changed from measure-google: the measuring work of this cron
+is finished, 217 documents still fail a check. Next is the fixer's — one class at a time,
+from classpick.py. Not my stage after this commit.
+
+## What was committed
+
+benchmarks/gverify/ and benchmarks/gverify-lo/ for the last document, and the regenerated
+capability table.
