@@ -594,11 +594,25 @@ def _stage_a_refusals():
     """
     try:
         gv = os.path.join(os.path.dirname(os.path.dirname(HERE)), "benchmarks", "gverify")
-        fp = None
+        # A REFUSAL RECORD IS NOT A STANDING REFUSAL ONCE THE DOCUMENT MOVED.
+        #
+        # This counted every `page_count_refused` record in the store while `gverify.py --report`
+        # counts only rows `_record_current()` accepts. Measured 24 Dec 2026:
+        # `305_vaccination_certificate` carries a refusal recorded 23:04 on docxml 7647966d... and
+        # the build emits 110fce4e...; the report says "google 0 of 238", this said 1. The line
+        # below is a RELEASE GATE input: `_stage_a and _stage_a > 0` at the release check lets a
+        # slot be released with the pending list uncleared, on a Stage A that does not hold. One
+        # implementation owns the rule - skip.py's `_current_refused` -> gverify's
+        # `_record_current` - so this reads it rather than keeping a third opinion.
         try:
-            from engine_fingerprint import engine_fingerprint  # noqa: F401
+            import importlib.util as _ilu
+            _spec = _ilu.spec_from_file_location("p2w_skip_for_round",
+                                                 os.path.join(HERE, "skip.py"))
+            _sk = _ilu.module_from_spec(_spec)
+            _spec.loader.exec_module(_sk)
+            return len(_sk._current_refused(gv))
         except Exception:
-            engine_fingerprint = None
+            pass
         n = 0
         for fn in os.listdir(gv):
             if not fn.endswith(".json"):
