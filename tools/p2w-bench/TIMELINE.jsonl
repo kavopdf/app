@@ -2109,3 +2109,4 @@
 {"t": 1798055983.7828636, "ist": "01:29:43", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (4 in this pass)"}
 {"t": 1798055991.8966424, "ist": "01:29:51", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (6 in this pass)"}
 {"t": 1798055999.4706228, "ist": "01:29:59", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (8 in this pass)"}
+{"t": 1798056007.1099253, "ist": "01:30:07", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (10 in this pass)"}
