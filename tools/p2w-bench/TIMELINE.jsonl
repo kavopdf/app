@@ -2053,3 +2053,4 @@
 {"t": 1798055209.1922038, "ist": "01:16:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798055291.074386, "ist": "01:18:11", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
 {"t": 1798055335.5547795, "ist": "01:18:55", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1798055343.3512845, "ist": "01:19:03", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
