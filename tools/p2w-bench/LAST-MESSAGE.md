@@ -1,86 +1,87 @@
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 15:00 → running IST · 1h 00m**
+**23 Dec 2026 · slot 18:01 → running IST · 48 min**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google (every applicable check)** | **27** |
-| **Clean - every check offered, derived by truthnow.py** | **27** of 244 |
-| Engine the count describes | 64b0ff96fafdab9b |
-| Age of that measurement | 33 min |
-| Clean across **all** engines | **27** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in Google (every applicable check)** | **28** |
+| **Clean - every check offered, derived by truthnow.py** | **1** of 244 |
+| Engine the count describes | f4e0d0b33f6d2398 |
+| Age of that measurement | 10 min |
+| STALE | 27 row(s) carry a different engine |
+| Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 47 documents |
-| 3 or more | 123 documents |
+| **1 check from clean** | **44** documents - one class fix finishes each outright |
+| 2 checks from clean | 48 documents |
+| 3 or more | 124 documents |
 
 ## Progress
 
-| Check-instances passing | **9714** of 10545 (92.1%) on 242 documents |
-| Check-instances still failing | **831** |
-| Kept attempts vs documents clean | **23** classes with a kept attempt, **27** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 27 were scored on the full 47-check set; the other 27 carry a verdict from an older, smaller set |
+| Check-instances passing | **9804** of 10639 (92.2%) on 244 documents |
+| Check-instances still failing | **835** |
+| Kept attempts vs documents clean | **23** classes with a kept attempt, **1** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 1 were scored on the full 47-check set; the other 1 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries stagA-01 which o, txtcB-01 is the  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
-| Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       27 clean of 244 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       1 clean of 17 scored in Google;  235 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **32** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-122.71%** — mean 6.71 → 14.95 |
+| Regressions | **144** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **27** of the **242** re-measured on this engine - **2** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **23** — improved, not fixed |
-| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
+| Moved but still open | **22** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:11 | **reverted** | 100/None | ARM: mix the two laying rungs on a content-bound table row. DocxWriter.table(): when the row's declaration IS the page pitch and its cell content+rule already fills that pitch, declare declLo=15*(qLo-1) (lays 15*qLo) instead of the pitch, so Google lays the row at its CONTENT (14.0 pt on 320_balance |
-| 15:23 | **reverted** | None/None | 23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's fi |
-| 15:23 | **reverted** | None/None | 23DEC: read the group's 32 patches; 0002 (revert the 27nov pitch rung) is already applied in evolved form at DocxWriter.java:129-135, so it is stale, not pending. Measured legal-pleading-us-01 on the engine in the tree: 25 out-runs form an exact arithmetic progression, dy 3.54 -> 7.67 over 24 lines  |
+| 18:40 | **reverted** | 0/None | declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 15:28** |
+| Measured | **2026-12-23 18:46** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **240** (98.4%) |
-| Failing at least one check | **4** |
+| Clean - every applicable check passes | **235** (96.3%) |
+| Failing at least one check | **9** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 2 documents |
+| Most common failure | `t01_word_accuracy` - 6 documents |
 
 ## Subagents
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `stagA-01 which of the 12 undecided frozen rows can actually ` |  | - | - | not recorded |
-| `txtcB-01 is the txt leg at 149, 233 or something else, and w` |  | - | - | not recorded |
+| `row-pitch constructs: ranked what can lower the laid row hei` |  | - | - | not recorded |
+| `frozen-row triage: read GATE-SNAPSHOT + findings-group for t` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:00 → running · 1h 00m |
+| Slot window | 18:01 → running · 48 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 81 |
-| Longest silence | **25.5 min** — from 15:28:05, after `heartbeat from a run that does not hold fixer: gverify: measure remain` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **48 min of 59 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **28.5 min** — from 18:10:59, after `stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **40 min of 46 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,9 +89,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **5 min** | `###` |
+| fix - diagnose and change the engine | **28 min** | `##############` |
+| record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -103,9 +105,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 154. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 161. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 161 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
