@@ -3259,3 +3259,5 @@
 {"t": 1798022673.0546136, "ist": "16:14:33", "ev": "beat", "d": "corpus-slice: 10 of 88 converted"}
 {"t": 1798022683.1284246, "ist": "16:14:43", "ev": "beat", "d": "corpus-slice: 20 of 88 converted"}
 {"t": 1798022779.0343652, "ist": "16:16:19", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1798022898.8645782, "ist": "16:18:18", "ev": "beat", "d": "attempt: engine emits no hyperlinks; patching DocxWriter"}
+{"t": 1798022996.2121656, "ist": "16:19:56", "ev": "beat", "d": "attempt: engine emits no hyperlinks; patching DocxWriter"}
