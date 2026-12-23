@@ -614,3 +614,38 @@ open whatever `pending.py` prints.
 A prompt sentence that read "the live pending list is still your work order in Stage B" was the defect
 this rule removes: it sent every run at a list that cannot be finished and left the frozen rows - the
 only queue that can be closed - untouched.
+
+## 4r. THE CLEAN COUNT COMES FROM ONE TOOL, AND IT IS `truthnow.py`
+
+Every number you put in a report comes from the tool that owns it. For the clean count that tool is:
+
+    python3 tools/p2w-bench/truthnow.py
+
+Use its line exactly, engine and age included. Not `gverify.py --report`, not `report.py`, not a
+`LAST-MESSAGE*.md`, not your own memory.
+
+Measured 23 Dec, four crons, four numbers, one corpus:
+
+    gverify.py --report, run at 12:05 ....... 21 clean, engine bd92cc904b0c3beb
+    LAST-MESSAGE-gverify.md, written 11:33 .. 27 clean, engine 64b0ff96fafdab9b
+    LAST-MESSAGE.md, written 10:45 ......... 27 clean
+    the truth cron's own output ............ 27 clean, "measured 62 min ago"
+
+Every one of those was true. Each was measured on a different engine at a different time - and each
+printed the bare word "clean". A reader comparing two of them was not comparing two numbers, he was
+comparing two afternoons, and the pipeline spent a day arguing about which 27 and which 21.
+
+`truthnow.py` stores nothing. It reads the per-document store and the engine in the tree and derives
+the count on every call, printing the engine and the age of the evidence beside it. There is no
+number to go stale because there is no number kept. If it prints STALE, you carry the STALE line with
+the number and you do not present it as current.
+
+The definition is the goal's definition - every check offered passed - and not "every applicable
+check", which is the laxer measure that let 27 and 21 both look right on the same page.
+
+One more thing this rule is for: `RUN-HISTORY.json` records `produced_nothing` and `why_nothing` on
+every run that was closed dead. Measured 23 Dec, the last 8 runs all ended "killed - never released
+the slot" and three recorded 0 attempts - a killed run never reaches `release()`, so the zero-attempt
+refusal written to stop an empty slot never fired for any run that needed it. If the last two runs
+both carry `produced_nothing`, that is a stall: write it in BLOCKERS.md with the attempts and the
+minutes, and treat the empty slot as the finding it is.
