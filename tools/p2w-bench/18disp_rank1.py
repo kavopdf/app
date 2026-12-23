@@ -329,8 +329,21 @@ def main():
         build_engine()
 
     names = the_nineteen()
-    store = {n: json.load(open(os.path.join(REPO, "benchmarks/gverify/%s.json" % n)))["displacement"]
-             for n in names}
+    # THE STORE NO LONGER CARRIES A TOP-LEVEL `displacement`. gverify.collect() writes it under
+    # `rec["displacement"]` only when the check itself carried a per-check detail, and measured
+    # 19 Dec 2026 that was 0 of 244 records - so a hard subscript raised KeyError on every run and
+    # this instrument, the only one that fits the class owning 130 pending rows (40 of them failing
+    # 18_displacement ALONE), could not start. `store` is not read anywhere below; it is kept as a
+    # tolerant read so a record that does carry the detail is still available, and a record that
+    # does not cannot stop the run. Nothing about the measurement changes.
+    store = {}
+    for n in names:
+        try:
+            _rec = json.load(open(os.path.join(REPO, "benchmarks/gverify/%s.json" % n)))
+        except Exception:
+            continue
+        if isinstance(_rec.get("displacement"), dict):
+            store[n] = _rec["displacement"]
     print("class 18_displacement, solo: %d documents (benchmarks/gverify, failed == ['18_displacement'])" % len(names))
 
     # a directory holding exactly the 19
