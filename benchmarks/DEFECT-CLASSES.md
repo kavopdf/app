@@ -12,8 +12,8 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 21 | 2 |
-| content-loss | content-missing-nothing-in-its-place | 5 | 0 |
+| content-loss | content-missing-partly-replaced | 22 | 2 |
+| content-loss | content-missing-nothing-in-its-place | 4 | 0 |
 | mixed | content-partly-lost-and-displaced | 11 | 2 |
 | displacement | content-present-wholly-displaced | 42 | 20 |
 | displacement | content-present-partly-displaced | 15 | 16 |
@@ -59,7 +59,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 2.79 | 6.24 | 2 | FIXED | no defect |
 | 24 | `bank-statement-5-pages` | content-present-wholly-displaced | 0.73 | 10.08 | 2 | FIXED | no defect |
 | 25 | `332_bom_on_drawing` | content-present-wholly-displaced | 10.67 | 7.68 | 1 | OPEN | - |
-| 26 | `07_stamp_over_table` | content-missing-partly-replaced | 4.05 | 66.24 | 1 | OPEN | - |
+| 26 | `07_stamp_over_table` | content-missing-partly-replaced | 3.65 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-present-wholly-displaced | 4.28 | 15.84 | 1 | OPEN | - |
 | 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.64 | 23.04 | 1 | OPEN | - |
 | 29 | `76_devanagari_table` | content-missing-partly-replaced | 12.25 | 32.16 | 1 | OPEN | - |
@@ -135,7 +135,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 99 | `salary-slip-corporate` | content-present-wholly-displaced | 8.83 | 8.16 | 1 | OPEN | - |
 | 100 | `315_gazette_notification` | content-present-partly-displaced | 4.23 | 8.64 | 1 | OPEN | - |
 | 101 | `30_mixed_font_sizes_one_baseline_txtpos` | content-present-partly-displaced | 7.13 | 4.80 | 1 | FIXED | no defect |
-| 102 | `65_two_col_full_width_figure_caption` | content-missing-nothing-in-its-place | 3.44 | 36.96 | 1 | OPEN | - |
+| 102 | `65_two_col_full_width_figure_caption` | content-missing-partly-replaced | 12.16 | 36.96 | 1 | OPEN | - |
 | 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 67.24 | 78.24 | 1 | OPEN | - |
 | 104 | `27_two_column_left_short_txtpos` | content-present-wholly-displaced | 12.55 | 8.64 | 1 | OPEN | - |
 | 105 | `balance-sheet-two-columns-of-figures` | content-present-partly-displaced | 2.10 | 6.24 | 1 | OPEN | - |
@@ -253,7 +253,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 217 | `checkbox-ticked-06` | content-partly-lost-and-displaced | 34.88 | 48.96 | - | OPEN | - |
 | 218 | `eq-display-02` | content-missing-partly-replaced | 59.82 | 71.04 | - | OPEN | - |
 | 219 | `eq-fraction-03` | content-missing-partly-replaced | 57.10 | 64.80 | - | OPEN | - |
-| 220 | `eq-inline-01` | content-missing-partly-replaced | 38.86 | 31.20 | - | OPEN | - |
+| 220 | `eq-inline-01` | content-missing-partly-replaced | 32.39 | 31.20 | - | OPEN | - |
 | 221 | `eq-integral-04` | content-missing-partly-replaced | 58.77 | 65.76 | - | OPEN | - |
 | 222 | `eq-matrix-05` | content-missing-partly-replaced | 32.78 | 56.64 | - | OPEN | - |
 | 223 | `eq-mixed-06` | content-missing-partly-replaced | 70.67 | 47.04 | - | OPEN | - |

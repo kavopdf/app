@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-nyygfdrz/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-yrs0o20l/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -282,5 +282,5 @@
   "document": "16_right_aligned_amounts_txtpos",
   "name": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-nyygfdrz/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-yrs0o20l/16_right_aligned_amounts_txtpos.pdf"
 }

@@ -2,7 +2,7 @@
  "name": "301_lab_report_panel",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:07:55",
+ "at": "2026-12-23T13:07:31",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -275,6 +275,6 @@
   ]
  },
  "docxml": "766f829d61cd50b4bacfb6e01d69513f9513d627f8f1164ced18fde46f4de46d",
- "engine": "64b0ff96fafdab9b",
+ "engine": "f4e0d0b33f6d2398",
  "checks_stamp": "sha1:ece2ca301a924641"
 }
