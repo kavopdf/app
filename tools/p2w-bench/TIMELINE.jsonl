@@ -2529,3 +2529,10 @@
 {"t": 1798066740.701144, "ist": "04:29:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798066761.9399462, "ist": "04:29:21", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798066761.9913647, "ist": "04:29:21", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798066859.1183152, "ist": "04:30:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798066874.6059656, "ist": "04:31:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798066896.6576545, "ist": "04:31:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798066901.6063702, "ist": "04:31:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798066921.3198779, "ist": "04:32:01", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1798066921.34726, "ist": "04:32:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798066921.3699121, "ist": "04:32:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
