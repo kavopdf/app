@@ -1434,6 +1434,62 @@ def report():
         _lab, _on, _car = _r
         print("    CLEAN on %-11s %d measured on THIS engine + %d carried from older engines = %d"
               % (_lab, _on, _car, _on + _car))
+
+    # THE CLEAN COUNT SPLIT BY WHICH CHECK CODE PRODUCED IT, WHICH WAS NEVER PRINTED AT ALL.
+    #
+    # Measured 23 Dec 2026 on this clone: the current check code stamps sha1:ece2ca301a924641 and
+    # exactly 11 google records carry it. 79 carry an older stamp and 154 carry no stamp, so the
+    # report's "26 pass every check offered" was an addition over THREE generations of check code
+    # and the line above split it only by ENGINE. Those are different facts: a row can be current
+    # because its bytes did not move and still have been scored by checks that have since changed.
+    # stale_by_check() has answered this since 24 Nov and nothing printed its answer, so a number
+    # that had fallen behind looked exactly like a number that had not.
+    #
+    # No verdict changes state here. This only says what each number was measured with.
+    def _stamp_split(pattern):
+        cur = _checks_now()
+        on_c = tot_c = on_o = tot_o = 0
+        try:
+            files = glob.glob(os.path.join(ROOT, pattern))
+        except Exception:
+            return None
+        for f in files:
+            try:
+                d = json.load(open(f, encoding="utf-8"))
+            except Exception:
+                continue
+            if str(d.get("name") or d.get("document") or "").startswith("."):
+                continue
+            if d.get("status") == "page_count_refused":
+                continue
+            got = d.get("checks_stamp")
+            if not got and isinstance(d.get("checks"), str):
+                got = d.get("checks")          # legacy: the fingerprint lived under `checks`
+            clean = not d.get("failed")
+            if got == cur:
+                tot_c += 1
+                on_c += 1 if clean else 0
+            else:
+                tot_o += 1
+                on_o += 1 if clean else 0
+        return cur, on_c, tot_c, on_o, tot_o
+
+    print("    check code in the tree: %s" % _checks_now())
+    for _lab, _pat in (("google", os.path.join("benchmarks", "gverify", "*.json")),
+                       ("libreoffice", os.path.join("benchmarks", "gverify-lo", "*.json"))):
+        _r = _stamp_split(_pat)
+        if _r is None:
+            continue
+        _cur, _oc, _tc, _oo, _to = _r
+        print("    CLEAN on %-11s %d of %d measured on THIS check code + %d of %d on an older or"
+              " unstamped one = %d"
+              % (_lab, _oc, _tc, _oo, _to, _oc + _oo))
+        if _tc and not _oc:
+            print("      NONE of the %d row(s) scored by the check code in the tree is clean, so"
+                  " the clean count above is carried, not measured" % _tc)
+        if _to:
+            print("      %d row(s) were scored by a check code that is not the one in the tree -"
+                  " re-measure before quoting them" % _to)
     if True:
         pass
 
