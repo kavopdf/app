@@ -3,11 +3,14 @@
   "row-pitch constructs: ranked what can lower the laid row hei",
   "frozen-row triage: read GATE-SNAPSHOT + findings-group for t"
  ],
- "attempts": 1,
+ "attempts": 3,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
  "started": "18:01",
  "started_ts": 1798029095.332267,
  "window_for_claim": 1798029095.332267

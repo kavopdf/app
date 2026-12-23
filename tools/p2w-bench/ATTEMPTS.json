@@ -1416,6 +1416,38 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "35_rotation": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-23 19:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stamp: a rotated stamp box carries its angle in a:xfrm rot - 10 documents +1 check in Goog"
+    },
+    "completed": 0,
+    "moved": 10,
+    "outcome": "kept",
+    "reason": "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus.",
+    "total": 244
+   }
+  ],
+  "last": "23 Dec 19:08",
+  "last_engine": "2449c5171",
+  "last_moved": 10,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus.",
+  "reasons": [
+   "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "360_restaurant_menu": {
   "attempts": 2,
   "first_seen": null,
@@ -2420,6 +2452,18 @@
   "last_attempt": "2026-12-11T03:32Z",
   "state": "skipped",
   "why": "reached 10 attempts without closing"
+ },
+ "defect-group-big:stamp": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 18:57",
+    "outcome": "reverted",
+    "reason": "LANDED, first attempt on this row. The group's findings said the tilt is drawn as an a:custGeom parallelogram and DocxWriter.stampBox passes rotDeg=0, so 35_rotation read kept 0 of 2 on 02_stamp_rotated_15deg_upleft. patches/stamp-angle-in-xfrm-rot-22DEC.patch applies to HEAD (offsets 38) and writes the frame's own rectangle with <a:xfrm rot=lineAngle>, re-expressing each run in the frame's axes, guarded by |sin.cos|>1e-3 (no quarter/half turn) and by no run starting left of the frame. It was held opt-in because 15_stamp_on_scanned_page lost 2 LibreOffice checks; OWNERSHIP 4t settles that the other way because Google IMPROVED on that same document (33/42->34/42). Default ON now, -Dp2w.stampRot=0 turns it off. Measured on engine ded5e02b6021dfbd, both renderers, the whole corpus: GOOGLE 10 documents +10 checks, 0 lost (01 37->38, 02 37->38, 06 37->38, 07 35->36, 08 35->36, 09 38->39, 11 37->38, 13 35->36, 15 33->34, 43 38->39), every one 35_rotation gained and no other check changed; LibreOffice 9 of the 10 gain it and 15 loses 43_within_10pt_x + 59_shape_anchor on the document Google improved. Exactly 11 documents change word/document.xml, 233 byte-identical. regress.py --check PASS on the full corpus (google 244/244, libreoffice 244/244 on this engine); txt gate PASS, 1 improved, none worse. Committed 2449c5171 + 6cfe2fd88, pushed."
+   }
+  ],
+  "last_attempt": "2026-12-23T13:27Z",
+  "state": "open"
  },
  "defect-group-big:table": {
   "attempts": 3,
