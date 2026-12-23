@@ -7,6 +7,8 @@ started. `classpick.py` still answers `refused: PENDING FIRST` on those ten, whi
 working. The engine is `ded5e02b6021dfbd`, the corpus is 244 documents built on this pod, and
 `regress.py --check` PASSes on the full corpus.
 
+
+
 ## Clean count
 
 | | |
@@ -14,7 +16,7 @@ working. The engine is `ded5e02b6021dfbd`, the corpus is 244 documents built on 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | ded5e02b6021dfbd |
-| Age of that measurement | 28 min |
+| Age of that measurement | 5 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
@@ -23,7 +25,7 @@ working. The engine is `ded5e02b6021dfbd`, the corpus is 244 documents built on 
 | 2 checks from clean | 48 documents |
 | 3 or more | 124 documents |
 
-## Progress
+
 ## Progress
 
 | Check-instances passing | **9814** of 10639 (92.2%) on 244 documents |
@@ -33,7 +35,7 @@ working. The engine is `ded5e02b6021dfbd`, the corpus is 244 documents built on 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries textA-01, tablB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries textA-01, tablB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 17 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -46,48 +48,7 @@ working. The engine is `ded5e02b6021dfbd`, the corpus is 244 documents built on 
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-## Timing
 
-| | |
-|:--|:--|
-| Slot window | 19:59 → running · 53 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 160 |
-| Longest silence | **7.9 min** — from 20:10:32, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 51 = 50%** - every minute outside a tool call; a run that is working calls tools |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `#########` |
-| build - compiling the engine | **16 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `####` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
-## Best results this round
-
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
-
-## Next run
-
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 159. Read from the store by this report, not from HANDOFF.
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 ## The txt
 
 | | |
@@ -99,7 +60,42 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
-## Subagents
+
+## The `.txt` leg, measured and named
+
+It is the closest of the three measurements: **240 of 244** scored clean, 4 failing
+(`report.py`), and each failing document is now named with its number in
+`FINDINGS/23DEC-THE-TXT-LEG-IS-THREE-DOCUMENTS-FROM-ITS-TARGET-23DEC-fixer.md` — `script-telugu-03`
+by **exactly one** Telugu letter (U+0C32, the `TXT_INDIC_CLUSTER_SPLIT` class, 2 of 3 attempts
+spent), `legal-pleading-us-02` by **one** inverted pair out of 18, `eq-inline-01` at 92.3 % word
+accuracy against the 99 % floor, and `Prakashan_Print_Fidelity_Handbook` with four checks at once.
+Nothing in the tree was changed for this: it is the diagnosis, because that loop costs no Drive call
+and no render — rebuild, reconvert, `verify_txt.py` — and it is three documents from its target.
+
+
+## Timing
+
+| | |
+|:--|:--|
+| Slot window | 19:59 → running · 59 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 162 |
+| Longest silence | **7.9 min** — from 20:10:32, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 7 |
+| Time with no tool call | **28 min of 54 = 53%** - every minute outside a tool call; a run that is working calls tools |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **20 min** | `##########` |
+| build - compiling the engine | **16 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `####` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
+
+
 
 ## The two attempts, and the one patch that landed
 
