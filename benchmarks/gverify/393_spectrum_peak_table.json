@@ -1,190 +1,184 @@
 {
- "at": "2026-12-18T09:00:13",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": 0.1,
-  "med_dy": 47.0,
-  "n_out": 24,
-  "out_runs": [
-   {
-    "abs_pt": 61.65,
-    "dy": 61.65,
-    "size": 6.5,
-    "text": "Baseline corrected against deionised wat"
-   },
-   {
-    "abs_pt": 57.4,
-    "dy": 57.4,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 57.4,
-    "dy": 57.4,
-    "size": 7.5,
-    "text": "611.0"
-   },
-   {
-    "abs_pt": 57.4,
-    "dy": 57.4,
-    "size": 7.5,
-    "text": "0.468"
-   },
-   {
-    "abs_pt": 57.4,
-    "dy": 57.4,
-    "size": 7.5,
-    "text": "22.8"
-   },
-   {
-    "abs_pt": 57.4,
-    "dy": 57.4,
-    "size": 7.5,
-    "text": "charge transfer"
-   },
-   {
-    "abs_pt": 52.18,
-    "dy": 52.18,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 52.18,
-    "dy": 52.18,
-    "size": 7.5,
-    "text": "518.0"
-   },
-   {
-    "abs_pt": 52.18,
-    "dy": 52.18,
-    "size": 7.5,
-    "text": "0.712"
-   },
-   {
-    "abs_pt": 52.18,
-    "dy": 52.18,
-    "size": 7.5,
-    "text": "14.2"
-   },
-   {
-    "abs_pt": 52.18,
-    "dy": 52.18,
-    "size": 7.5,
-    "text": "pi to pi*"
-   },
-   {
-    "abs_pt": 46.97,
-    "dy": 46.97,
-    "size": 7.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 46.97,
-    "dy": 46.97,
-    "size": 7.5,
-    "text": "452.0"
-   },
-   {
-    "abs_pt": 46.97,
-    "dy": 46.97,
-    "size": 7.5,
-    "text": "1.042"
-   },
-   {
-    "abs_pt": 46.97,
-    "dy": 46.97,
-    "size": 7.5,
-    "text": "18.4"
-   },
-   {
-    "abs_pt": 46.97,
-    "dy": 46.97,
-    "size": 7.5,
-    "text": "n to pi*"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 7.5,
-    "text": "Peak"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 7.5,
-    "text": "Wavelength (nm)"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 7.5,
-    "text": "Absorbance"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 7.5,
-    "text": "Width (nm)"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 7.5,
-    "text": "Assignment"
-   },
-   {
-    "abs_pt": 25.69,
-    "dy": 25.69,
-    "size": 6.5,
-    "text": "Figure 1: absorbance spectrum, 400-800 n"
-   },
-   {
-    "abs_pt": 18.13,
-    "dy": 18.13,
-    "size": 7.0,
-    "text": "Sample: SHRECLEAN HD-40 diluted 1:100 | "
-   },
-   {
-    "abs_pt": 9.49,
-    "dy": 9.49,
-    "size": 10.0,
-    "text": "UV-VIS SPECTRUM AND PEAK TABLE"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 24,
-    "page": 1,
-    "runs": 24,
-    "worst_over_tolerance": 27.1,
-    "worst_pt": 61.65
-   }
-  ],
-  "runs_matched": 24,
-  "worst_dy": 61.7
- },
- "docxml": "b2ba2161311dbf67c135ba6899751a8d051ca9dd562968d87861b8991e2259a3",
- "engine": "a252139c6eb989ca",
+ "name": "393_spectrum_peak_table",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:05:21",
+ "passed": 45,
+ "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "name": "393_spectrum_peak_table",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "displacement": {
+  "med_dy": 51.9,
+  "worst_dy": 66.6,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 24,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 24,
+    "n_out": 24,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 66.59,
+    "worst_over_tolerance": 29.27
+   }
+  ],
+  "n_out": 24,
+  "out_runs": [
+   {
+    "abs_pt": 66.59,
+    "dy": 66.59,
+    "size": 6.5,
+    "text": "Baseline corrected against deionised wat"
+   },
+   {
+    "abs_pt": 62.33,
+    "dy": 62.33,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 62.33,
+    "dy": 62.33,
+    "size": 7.5,
+    "text": "611.0"
+   },
+   {
+    "abs_pt": 62.33,
+    "dy": 62.33,
+    "size": 7.5,
+    "text": "0.468"
+   },
+   {
+    "abs_pt": 62.33,
+    "dy": 62.33,
+    "size": 7.5,
+    "text": "22.8"
+   },
+   {
+    "abs_pt": 62.33,
+    "dy": 62.33,
+    "size": 7.5,
+    "text": "charge transfer"
+   },
+   {
+    "abs_pt": 57.12,
+    "dy": 57.12,
+    "size": 7.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 57.12,
+    "dy": 57.12,
+    "size": 7.5,
+    "text": "518.0"
+   },
+   {
+    "abs_pt": 57.12,
+    "dy": 57.12,
+    "size": 7.5,
+    "text": "0.712"
+   },
+   {
+    "abs_pt": 57.12,
+    "dy": 57.12,
+    "size": 7.5,
+    "text": "14.2"
+   },
+   {
+    "abs_pt": 57.12,
+    "dy": 57.12,
+    "size": 7.5,
+    "text": "pi to pi*"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": 51.9,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": 51.9,
+    "size": 7.5,
+    "text": "452.0"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": 51.9,
+    "size": 7.5,
+    "text": "1.042"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": 51.9,
+    "size": 7.5,
+    "text": "18.4"
+   },
+   {
+    "abs_pt": 51.9,
+    "dy": 51.9,
+    "size": 7.5,
+    "text": "n to pi*"
+   },
+   {
+    "abs_pt": 46.69,
+    "dy": 46.69,
+    "size": 7.5,
+    "text": "Peak"
+   },
+   {
+    "abs_pt": 46.69,
+    "dy": 46.69,
+    "size": 7.5,
+    "text": "Wavelength (nm)"
+   },
+   {
+    "abs_pt": 46.69,
+    "dy": 46.69,
+    "size": 7.5,
+    "text": "Absorbance"
+   },
+   {
+    "abs_pt": 46.69,
+    "dy": 46.69,
+    "size": 7.5,
+    "text": "Width (nm)"
+   },
+   {
+    "abs_pt": 46.69,
+    "dy": 46.69,
+    "size": 7.5,
+    "text": "Assignment"
+   },
+   {
+    "abs_pt": 30.62,
+    "dy": 30.62,
+    "size": 6.5,
+    "text": "Figure 1: absorbance spectrum, 400-800 n"
+   },
+   {
+    "abs_pt": 23.07,
+    "dy": 23.07,
+    "size": 7.0,
+    "text": "Sample: SHRECLEAN HD-40 diluted 1:100 | "
+   },
+   {
+    "abs_pt": 13.03,
+    "dy": 13.03,
+    "size": 10.0,
+    "text": "UV-VIS SPECTRUM AND PEAK TABLE"
+   }
+  ]
+ },
+ "docxml": "b2ba2161311dbf67c135ba6899751a8d051ca9dd562968d87861b8991e2259a3",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

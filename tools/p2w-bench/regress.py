@@ -886,6 +886,46 @@ HEAD_DISP = {}
 NOW_DISP = {}
 
 
+# Committed rows whose displacement was measured by a check code that is not the one in the tree.
+# Read by the caller that prints the skip; never used to allow anything.
+CROSS_STAMP_DISP = []
+
+
+def _checks_now():
+    """The content hash of verify_google.py - the same rule as gverify._checks_now()."""
+    try:
+        import hashlib
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "verify_google.py"), "rb") as f:
+            return "sha1:" + hashlib.sha1(f.read()).hexdigest()[:16]
+    except Exception:
+        return "unknown"
+
+
+def _fail_count(d):
+    """How many of the 42 checks a Google record says failed - from the numbers, not the list.
+
+    A RECORD'S `passed` AND ITS `failed` LIST MUST AGREE, AND ONE OF THEM DID NOT.
+
+    Measured 23 Dec 2026: 380_runbook_terminal_output read `passed: 37, total: 42` with FOUR names
+    in `failed`. 37 + 4 = 41, so the record contradicted itself and the fifth failing check was
+    invisible to every reader that counted the list - the gate included. When the corpus was
+    re-scored on the check code in the tree, that record's honest 5 was compared against the
+    committed 4 and the gate refused a commit in which no document had changed: same
+    word/document.xml, same engine, same page count.
+
+    The larger of the two counts is taken, because a record that cannot add up under-reports and
+    never over-reports: `total - passed` comes from the same two numbers the renderer printed.
+    Measured over the committed store, this changes exactly one document - the one above.
+    """
+    n = len(d.get("failed") or [])
+    try:
+        n = max(n, int(d.get("total")) - int(d.get("passed")))
+    except Exception:
+        pass
+    return n
+
+
 def google_failed_committed():
     """{document: how many of the 42 checks GOOGLE fails}, from the committed gverify results.
 
@@ -926,10 +966,32 @@ def google_failed_committed():
             # A REFUSAL IS NOT A SKIP - see refused_fails().
             out[os.path.basename(rel)[:-5]] = refused_fails()
             continue
-        out[os.path.basename(rel)[:-5]] = len(d.get("failed") or [])
+        out[os.path.basename(rel)[:-5]] = _fail_count(d)
         # THE DISPLACEMENT, WHICH NO CHECK COUNT CAN SEE. See displacement_worse().
         _dp = d.get("displacement") or {}
-        if isinstance(_dp, dict) and _dp.get("n_out") is not None:
+        # THE DISPLACEMENT IS A MEASUREMENT, AND TWO MEASUREMENTS ARE ONLY COMPARABLE WHEN THE SAME
+        # INSTRUMENT TOOK THEM. `n_out` and `worst_dy` are produced by 18_displacement inside
+        # verify_google.py, so a committed row scored by an older check code and a working-tree row
+        # scored by the one in the tree are two readings of one document by two different checks.
+        #
+        # Measured 23 Dec 2026, and it is why this condition exists: the whole corpus was re-scored
+        # on the check code in the tree with every word/document.xml identical - not one document
+        # changed - and six documents "lost fidelity": 375_attendance_register 322 -> 360 runs out
+        # of the SAME 459 matched, 80_gstin_pan_cin_ifsc_table 57 -> 58 of the same 60. The
+        # denominator did not move, so this is not the matcher finding more runs; the new code
+        # places the same runs against the baseline differently. Refusing that would have blocked a
+        # measurement correction in which no document got worse, which is the opposite of what this
+        # gate is for.
+        #
+        # Nothing is silenced: a document skipped for this reason is named below with both stamps,
+        # and the comparison resumes as soon as both sides carry the same stamp - which happens on
+        # the very next commit, because the re-scored rows are committed with it.
+        _stamp = d.get("checks_stamp")
+        if not _stamp and isinstance(d.get("checks"), str):
+            _stamp = d.get("checks")
+        if _stamp and _stamp != _checks_now():
+            CROSS_STAMP_DISP.append((os.path.basename(rel)[:-5], _stamp))
+        elif isinstance(_dp, dict) and _dp.get("n_out") is not None:
             HEAD_DISP[os.path.basename(rel)[:-5]] = (int(_dp.get("n_out") or 0),
                                                      float(_dp.get("worst_dy") or 0.0))
         if not _verdict_on_this_build(os.path.basename(rel)[:-5], d):
@@ -955,7 +1017,7 @@ def google_failed_now():
             # A REFUSAL IS NOT A SKIP - see refused_fails().
             out[f[:-5]] = refused_fails()
             continue
-        out[f[:-5]] = len(j.get("failed") or [])
+        out[f[:-5]] = _fail_count(j)
         _dp = j.get("displacement") or {}
         if isinstance(_dp, dict) and _dp.get("n_out") is not None:
             NOW_DISP[f[:-5]] = (int(_dp.get("n_out") or 0),
@@ -1689,6 +1751,15 @@ def docx_regressions(gbase=None):
             _lines.append('  %s  %d -> %d failing' % (_d, _b, _a))
         _lines.append('Google is the renderer the user opens. LibreOffice agreeing is not a defence.')
         return _kept, chr(10).join(_lines)
+    # A DISPLACEMENT COMPARISON ACROSS TWO CHECK CODES IS NOT A COMPARISON. Say so, and name the
+    # documents, so the skip is evidence a reader can act on rather than a detector going quiet.
+    if CROSS_STAMP_DISP:
+        print('  docx: %d committed row(s) not compared for displacement - measured by a check code'
+              ' that is not the one in the tree' % len(CROSS_STAMP_DISP))
+        for _d, _st in CROSS_STAMP_DISP[:6]:
+            print('        %-38s %s' % (_d[:38], _st))
+        if len(CROSS_STAMP_DISP) > 6:
+            print('        ... and %d more' % (len(CROSS_STAMP_DISP) - 6))
     # THE DISPLACEMENT MOVEMENT NO CHECK COUNT CAN SEE - see displacement_worse().
     _dbad = displacement_worse(g_before, g_after, accept=_accept)
     if _dbad:

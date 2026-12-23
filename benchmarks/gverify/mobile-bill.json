@@ -1,542 +1,279 @@
 {
- "source": "/scratch/work/p2w/corpus/mobile-bill.pdf",
- "render": "google",
+ "name": "mobile-bill",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:18:57",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 18145,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 112,
-   "render": 112,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 10.4,
-    "worst_dy": 174.9,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 112,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 112,
-      "n_out": 107,
-      "budget": 6,
-      "every_run_out": false,
-      "worst_pt": 174.87,
-      "worst_over_tolerance": 78.07
-     }
-    ],
-    "n_out": 107,
-    "out_runs": [
-     {
-      "abs_pt": 174.87,
-      "dy": -174.87,
-      "size": 6.4,
-      "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
-     },
-     {
-      "abs_pt": 174.87,
-      "dy": -174.87,
-      "size": 6.4,
-      "text": "Page 1 of 1"
-     },
-     {
-      "abs_pt": 47.64,
-      "dy": 47.64,
-      "size": 7.2,
-      "text": "\u2014"
-     },
-     {
-      "abs_pt": 37.41,
-      "dy": 37.41,
-      "size": 7.4,
-      "text": "104.76"
-     },
-     {
-      "abs_pt": 28.74,
-      "dy": 28.74,
-      "size": 7.2,
-      "text": "3 GB per day"
-     },
-     {
-      "abs_pt": 28.74,
-      "dy": 28.74,
-      "size": 7.2,
-      "text": "Unlimited"
-     },
-     {
-      "abs_pt": 28.74,
-      "dy": 28.74,
-      "size": 7.2,
-      "text": "\u2014"
-     },
-     {
-      "abs_pt": 28.74,
-      "dy": 28.74,
-      "size": 7.2,
-      "text": "0.00"
-     },
-     {
-      "abs_pt": 21.01,
-      "dy": 21.01,
-      "size": 7.4,
-      "text": "10"
-     },
-     {
-      "abs_pt": 21.01,
-      "dy": 21.01,
-      "size": 7.4,
-      "text": "Net amount payable"
-     },
-     {
-      "abs_pt": 21.01,
-      "dy": 21.01,
-      "size": 7.4,
-      "text": "873.52"
-     },
-     {
-      "abs_pt": 20.56,
-      "dy": 20.56,
-      "size": 7.2,
-      "text": "Amount in words: Rupees Eight Hundred Se"
-     },
-     {
-      "abs_pt": 20.51,
-      "dy": 20.51,
-      "size": 7.4,
-      "text": "9"
-     },
-     {
-      "abs_pt": 20.51,
-      "dy": 20.51,
-      "size": 7.4,
-      "text": "Less: advance payment received"
-     },
-     {
-      "abs_pt": 20.51,
-      "dy": 20.51,
-      "size": 7.4,
-      "text": "(500.00)"
-     },
-     {
-      "abs_pt": 20.34,
-      "dy": 20.34,
-      "size": 6.8,
-      "text": "SAC 998413  \u00b7  This is a tax invoice und"
-     },
-     {
-      "abs_pt": 20.22,
-      "dy": 20.22,
-      "size": 6.6,
-      "text": "For assistance call 198 from your Vistar"
-     },
-     {
-      "abs_pt": 19.76,
-      "dy": 19.76,
-      "size": 7.4,
-      "text": "8"
-     },
-     {
-      "abs_pt": 19.76,
-      "dy": 19.76,
-      "size": 7.4,
-      "text": "Total amount payable"
-     },
-     {
-      "abs_pt": 19.76,
-      "dy": 19.76,
-      "size": 7.4,
-      "text": "1,373.52"
-     },
-     {
-      "abs_pt": 19.01,
-      "dy": 19.01,
-      "size": 7.4,
-      "text": "7"
-     },
-     {
-      "abs_pt": 19.01,
-      "dy": 19.01,
-      "size": 7.4,
-      "text": "SGST at 9 per cent"
-     },
-     {
-      "abs_pt": 18.51,
-      "dy": 18.51,
-      "size": 7.4,
-      "text": "6"
-     },
-     {
-      "abs_pt": 18.51,
-      "dy": 18.51,
-      "size": 7.4,
-      "text": "CGST at 9 per cent"
-     },
-     {
-      "abs_pt": 17.76,
-      "dy": 17.76,
-      "size": 7.4,
-      "text": "5"
-     },
-     {
-      "abs_pt": 17.76,
-      "dy": 17.76,
-      "size": 7.4,
-      "text": "Sub-total"
-     },
-     {
-      "abs_pt": 17.76,
-      "dy": 17.76,
-      "size": 7.4,
-      "text": "1,164.00"
-     },
-     {
-      "abs_pt": 17.26,
-      "dy": 17.26,
-      "size": 7.4,
-      "text": "4"
-     },
-     {
-      "abs_pt": 17.26,
-      "dy": 17.26,
-      "size": 7.4,
-      "text": "One-time charges \u2014 eSIM replacement"
-     },
-     {
-      "abs_pt": 17.26,
-      "dy": 17.26,
-      "size": 7.4,
-      "text": "50.00"
-     },
-     {
-      "abs_pt": 16.51,
-      "dy": 16.51,
-      "size": 7.4,
-      "text": "3"
-     },
-     {
-      "abs_pt": 16.51,
-      "dy": 16.51,
-      "size": 7.4,
-      "text": "Value added services"
-     },
-     {
-      "abs_pt": 16.51,
-      "dy": 16.51,
-      "size": 7.4,
-      "text": "147.00"
-     },
-     {
-      "abs_pt": 15.76,
-      "dy": 15.76,
-      "size": 7.4,
-      "text": "2"
-     },
-     {
-      "abs_pt": 15.76,
-      "dy": 15.76,
-      "size": 7.4,
-      "text": "International roaming charges"
-     },
-     {
-      "abs_pt": 15.76,
-      "dy": 15.76,
-      "size": 7.4,
-      "text": "168.00"
-     },
-     {
-      "abs_pt": 15.26,
-      "dy": 15.26,
-      "size": 7.4,
-      "text": "1"
-     },
-     {
-      "abs_pt": 15.26,
-      "dy": 15.26,
-      "size": 7.4,
-      "text": "Monthly rental \u2014 Infinity 799"
-     },
-     {
-      "abs_pt": 15.26,
-      "dy": 15.26,
-      "size": 7.4,
-      "text": "799.00"
-     },
-     {
-      "abs_pt": 14.51,
-      "dy": 14.51,
-      "size": 7.4,
-      "text": "Sl."
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 18.9,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 10,
-   "render": 10,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 20499,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 3,
-   "ok": true,
-   "detail": "source has no outline; render adds 3 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 101,
-   "render": 91,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "mobile-bill",
- "name": "mobile-bill",
- "source_file": "/scratch/work/p2w/corpus/mobile-bill.pdf",
- "render_file": "/scratch/work/renders-live/mobile-bill.pdf",
- "docxml": "3c03fc9000aa5f86a54474ff1306fe51d41c7d78367ebe14a3271437ff37c408",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 10.4,
+  "worst_dy": 174.9,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 112,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 112,
+    "n_out": 107,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 174.87,
+    "worst_over_tolerance": 78.07
+   }
+  ],
+  "n_out": 107,
+  "out_runs": [
+   {
+    "abs_pt": 174.87,
+    "dy": -174.87,
+    "size": 6.4,
+    "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
+   },
+   {
+    "abs_pt": 174.87,
+    "dy": -174.87,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 47.64,
+    "dy": 47.64,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 37.41,
+    "dy": 37.41,
+    "size": 7.4,
+    "text": "104.76"
+   },
+   {
+    "abs_pt": 28.74,
+    "dy": 28.74,
+    "size": 7.2,
+    "text": "3 GB per day"
+   },
+   {
+    "abs_pt": 28.74,
+    "dy": 28.74,
+    "size": 7.2,
+    "text": "Unlimited"
+   },
+   {
+    "abs_pt": 28.74,
+    "dy": 28.74,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 28.74,
+    "dy": 28.74,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 21.01,
+    "dy": 21.01,
+    "size": 7.4,
+    "text": "10"
+   },
+   {
+    "abs_pt": 21.01,
+    "dy": 21.01,
+    "size": 7.4,
+    "text": "Net amount payable"
+   },
+   {
+    "abs_pt": 21.01,
+    "dy": 21.01,
+    "size": 7.4,
+    "text": "873.52"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Eight Hundred Se"
+   },
+   {
+    "abs_pt": 20.51,
+    "dy": 20.51,
+    "size": 7.4,
+    "text": "9"
+   },
+   {
+    "abs_pt": 20.51,
+    "dy": 20.51,
+    "size": 7.4,
+    "text": "Less: advance payment received"
+   },
+   {
+    "abs_pt": 20.51,
+    "dy": 20.51,
+    "size": 7.4,
+    "text": "(500.00)"
+   },
+   {
+    "abs_pt": 20.34,
+    "dy": 20.34,
+    "size": 6.8,
+    "text": "SAC 998413  \u00b7  This is a tax invoice und"
+   },
+   {
+    "abs_pt": 20.22,
+    "dy": 20.22,
+    "size": 6.6,
+    "text": "For assistance call 198 from your Vistar"
+   },
+   {
+    "abs_pt": 19.76,
+    "dy": 19.76,
+    "size": 7.4,
+    "text": "8"
+   },
+   {
+    "abs_pt": 19.76,
+    "dy": 19.76,
+    "size": 7.4,
+    "text": "Total amount payable"
+   },
+   {
+    "abs_pt": 19.76,
+    "dy": 19.76,
+    "size": 7.4,
+    "text": "1,373.52"
+   },
+   {
+    "abs_pt": 19.01,
+    "dy": 19.01,
+    "size": 7.4,
+    "text": "7"
+   },
+   {
+    "abs_pt": 19.01,
+    "dy": 19.01,
+    "size": 7.4,
+    "text": "SGST at 9 per cent"
+   },
+   {
+    "abs_pt": 18.51,
+    "dy": 18.51,
+    "size": 7.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 18.51,
+    "dy": 18.51,
+    "size": 7.4,
+    "text": "CGST at 9 per cent"
+   },
+   {
+    "abs_pt": 17.76,
+    "dy": 17.76,
+    "size": 7.4,
+    "text": "5"
+   },
+   {
+    "abs_pt": 17.76,
+    "dy": 17.76,
+    "size": 7.4,
+    "text": "Sub-total"
+   },
+   {
+    "abs_pt": 17.76,
+    "dy": 17.76,
+    "size": 7.4,
+    "text": "1,164.00"
+   },
+   {
+    "abs_pt": 17.26,
+    "dy": 17.26,
+    "size": 7.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 17.26,
+    "dy": 17.26,
+    "size": 7.4,
+    "text": "One-time charges \u2014 eSIM replacement"
+   },
+   {
+    "abs_pt": 17.26,
+    "dy": 17.26,
+    "size": 7.4,
+    "text": "50.00"
+   },
+   {
+    "abs_pt": 16.51,
+    "dy": 16.51,
+    "size": 7.4,
+    "text": "3"
+   },
+   {
+    "abs_pt": 16.51,
+    "dy": 16.51,
+    "size": 7.4,
+    "text": "Value added services"
+   },
+   {
+    "abs_pt": 16.51,
+    "dy": 16.51,
+    "size": 7.4,
+    "text": "147.00"
+   },
+   {
+    "abs_pt": 15.76,
+    "dy": 15.76,
+    "size": 7.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 15.76,
+    "dy": 15.76,
+    "size": 7.4,
+    "text": "International roaming charges"
+   },
+   {
+    "abs_pt": 15.76,
+    "dy": 15.76,
+    "size": 7.4,
+    "text": "168.00"
+   },
+   {
+    "abs_pt": 15.26,
+    "dy": 15.26,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 15.26,
+    "dy": 15.26,
+    "size": 7.4,
+    "text": "Monthly rental \u2014 Infinity 799"
+   },
+   {
+    "abs_pt": 15.26,
+    "dy": 15.26,
+    "size": 7.4,
+    "text": "799.00"
+   },
+   {
+    "abs_pt": 14.51,
+    "dy": 14.51,
+    "size": 7.4,
+    "text": "Sl."
+   }
+  ]
+ },
+ "docxml": "3c03fc9000aa5f86a54474ff1306fe51d41c7d78367ebe14a3271437ff37c408",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

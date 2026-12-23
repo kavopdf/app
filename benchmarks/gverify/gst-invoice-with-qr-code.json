@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
- "render": "google",
+ "name": "gst-invoice-with-qr-code",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:14:10",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -9,542 +11,272 @@
   "59_shape_anchor",
   "66_table_cell_width"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 20,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 23598,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 98,
-   "render": 98,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 2.5,
-    "worst_dy": 16.5,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 98,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 98,
-      "n_out": 84,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 16.53,
-      "worst_over_tolerance": 6.95
-     }
-    ],
-    "n_out": 84,
-    "out_runs": [
-     {
-      "abs_pt": 16.53,
-      "dy": -16.53,
-      "size": 6.8,
-      "text": "Authorised signatory"
-     },
-     {
-      "abs_pt": 16.01,
-      "dy": -16.01,
-      "size": 7.2,
-      "text": "S. Iyer"
-     },
-     {
-      "abs_pt": 13.34,
-      "dy": -13.34,
-      "size": 7.0,
-      "text": "For Trinetra Chemicals Pvt. Ltd."
-     },
-     {
-      "abs_pt": 12.85,
-      "dy": -12.85,
-      "size": 7.2,
-      "text": "GSTIN 24AABCT9911Q1ZM"
-     },
-     {
-      "abs_pt": 12.85,
-      "dy": -12.85,
-      "size": 7.2,
-      "text": "GSTIN 27AAECA2233B1Z9"
-     },
-     {
-      "abs_pt": 12.32,
-      "dy": -12.32,
-      "size": 7.2,
-      "text": "Bharuch 393002, Gujarat"
-     },
-     {
-      "abs_pt": 12.32,
-      "dy": -12.32,
-      "size": 7.2,
-      "text": "Maharashtra"
-     },
-     {
-      "abs_pt": 10.96,
-      "dy": -10.96,
-      "size": 6.8,
-      "text": "Terms: 45 days. Goods once sold will not"
-     },
-     {
-      "abs_pt": 10.92,
-      "dy": -10.92,
-      "size": 5.4,
-      "text": "IRN 6a1f\u2026c902"
-     },
-     {
-      "abs_pt": 10.67,
-      "dy": -10.67,
-      "size": 7.2,
-      "text": "Plot 4, GIDC Ankleshwar"
-     },
-     {
-      "abs_pt": 10.67,
-      "dy": -10.67,
-      "size": 7.2,
-      "text": "Gat 55, Niphad, Nashik 422303"
-     },
-     {
-      "abs_pt": 10.34,
-      "dy": -10.34,
-      "size": 7.0,
-      "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
-     },
-     {
-      "abs_pt": 9.78,
-      "dy": -9.78,
-      "size": 6.0,
-      "text": "the invoice"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "2"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Sodium hypochlorite 12% w/v, industrial"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "2828"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "SHY/2610/07"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "750"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "123.59"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "92,692.50"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "16,684.65"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "1,09,377.15"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "#"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Description"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "HSN"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Batch"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Qty (kg)"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Rate"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Taxable"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "IGST 18%"
-     },
-     {
-      "abs_pt": 8.52,
-      "dy": 8.52,
-      "size": 6.6,
-      "text": "Total"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "4"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "Citric acid monohydrate, food grade"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "2918"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "CAM/2610/03"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "2,000"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "134.33"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "2,68,660.00"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "48,358.80"
-     },
-     {
-      "abs_pt": 8.27,
-      "dy": 8.27,
-      "size": 6.6,
-      "text": "3,17,018.80"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 18.2,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 4,
-   "ok": false,
-   "detail": {
-    "wrap": 0,
-    "line_on_line": 4,
-    "anchored": 1
-   }
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 40,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 20,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 10,
-   "render": 10,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.3,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 57140,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 88,
-   "render": 27,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 1,
-   "ok": false
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.3,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "gst-invoice-with-qr-code",
- "name": "gst-invoice-with-qr-code",
- "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
- "render_file": "/scratch/work/renders-live/gst-invoice-with-qr-code.pdf",
- "docxml": "cf17305a7ccf40d1dcf0fb5a4e10fbb070ff1b8264b67f8bd0a9f29ba707dc81",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 2.5,
+  "worst_dy": 16.5,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 98,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 98,
+    "n_out": 84,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 16.53,
+    "worst_over_tolerance": 6.95
+   }
+  ],
+  "n_out": 84,
+  "out_runs": [
+   {
+    "abs_pt": 16.53,
+    "dy": -16.53,
+    "size": 6.8,
+    "text": "Authorised signatory"
+   },
+   {
+    "abs_pt": 16.01,
+    "dy": -16.01,
+    "size": 7.2,
+    "text": "S. Iyer"
+   },
+   {
+    "abs_pt": 13.34,
+    "dy": -13.34,
+    "size": 7.0,
+    "text": "For Trinetra Chemicals Pvt. Ltd."
+   },
+   {
+    "abs_pt": 12.85,
+    "dy": -12.85,
+    "size": 7.2,
+    "text": "GSTIN 24AABCT9911Q1ZM"
+   },
+   {
+    "abs_pt": 12.85,
+    "dy": -12.85,
+    "size": 7.2,
+    "text": "GSTIN 27AAECA2233B1Z9"
+   },
+   {
+    "abs_pt": 12.32,
+    "dy": -12.32,
+    "size": 7.2,
+    "text": "Bharuch 393002, Gujarat"
+   },
+   {
+    "abs_pt": 12.32,
+    "dy": -12.32,
+    "size": 7.2,
+    "text": "Maharashtra"
+   },
+   {
+    "abs_pt": 10.96,
+    "dy": -10.96,
+    "size": 6.8,
+    "text": "Terms: 45 days. Goods once sold will not"
+   },
+   {
+    "abs_pt": 10.92,
+    "dy": -10.92,
+    "size": 5.4,
+    "text": "IRN 6a1f\u2026c902"
+   },
+   {
+    "abs_pt": 10.67,
+    "dy": -10.67,
+    "size": 7.2,
+    "text": "Plot 4, GIDC Ankleshwar"
+   },
+   {
+    "abs_pt": 10.67,
+    "dy": -10.67,
+    "size": 7.2,
+    "text": "Gat 55, Niphad, Nashik 422303"
+   },
+   {
+    "abs_pt": 10.34,
+    "dy": -10.34,
+    "size": 7.0,
+    "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
+   },
+   {
+    "abs_pt": 9.78,
+    "dy": -9.78,
+    "size": 6.0,
+    "text": "the invoice"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Sodium hypochlorite 12% w/v, industrial"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "2828"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "SHY/2610/07"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "750"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "123.59"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "92,692.50"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "16,684.65"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "1,09,377.15"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "#"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Batch"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Qty (kg)"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Taxable"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "IGST 18%"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 6.6,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "4"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "Citric acid monohydrate, food grade"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "2918"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "CAM/2610/03"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "2,000"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "134.33"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "2,68,660.00"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "48,358.80"
+   },
+   {
+    "abs_pt": 8.27,
+    "dy": 8.27,
+    "size": 6.6,
+    "text": "3,17,018.80"
+   }
+  ]
+ },
+ "docxml": "cf17305a7ccf40d1dcf0fb5a4e10fbb070ff1b8264b67f8bd0a9f29ba707dc81",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

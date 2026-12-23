@@ -1,288 +1,282 @@
 {
- "at": "2026-12-18T09:03:27",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": 0.9,
-  "med_dy": 12.4,
-  "n_out": 46,
-  "out_runs": [
-   {
-    "abs_pt": 18.13,
-    "dy": 18.13,
-    "size": 8.0,
-    "text": "Breakdowns"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "Banashankari"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "1,142"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "3,88,460"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "762.18"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "112"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "29"
-   },
-   {
-    "abs_pt": 14.84,
-    "dy": 14.84,
-    "size": 8.5,
-    "text": "are merged vertically across the two hea"
-   },
-   {
-    "abs_pt": 14.82,
-    "dy": 14.82,
-    "size": 8.5,
-    "text": "The header cell marked SCHEDULED spans t"
-   },
-   {
-    "abs_pt": 14.73,
-    "dy": 14.73,
-    "size": 9.0,
-    "text": "Chief Traffic Manager"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "Hebbal"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "1,318"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "4,48,120"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "884.62"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "126"
-   },
-   {
-    "abs_pt": 14.37,
-    "dy": 14.37,
-    "size": 8.5,
-    "text": "47"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "Kengeri"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "1,206"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "4,12,880"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "812.36"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "118"
-   },
-   {
-    "abs_pt": 13.37,
-    "dy": 13.37,
-    "size": 8.5,
-    "text": "34"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "Shanthinagar"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "1,484"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "4,98,640"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "986.44"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "142"
-   },
-   {
-    "abs_pt": 12.37,
-    "dy": 12.37,
-    "size": 8.5,
-    "text": "51"
-   },
-   {
-    "abs_pt": 12.01,
-    "dy": 12.01,
-    "size": 7.5,
-    "text": "Services"
-   },
-   {
-    "abs_pt": 12.01,
-    "dy": 12.01,
-    "size": 7.5,
-    "text": "Km operated"
-   },
-   {
-    "abs_pt": 12.01,
-    "dy": 12.01,
-    "size": 7.5,
-    "text": "Revenue (Rs. lakh)"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "Jayanagar"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "1,610"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "5,48,220"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "1,092.18"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "156"
-   },
-   {
-    "abs_pt": 11.37,
-    "dy": 11.37,
-    "size": 8.5,
-    "text": "38"
-   },
-   {
-    "abs_pt": 10.37,
-    "dy": 10.37,
-    "size": 8.5,
-    "text": "Yeshwanthpur"
-   },
-   {
-    "abs_pt": 10.37,
-    "dy": 10.37,
-    "size": 8.5,
-    "text": "1,842"
-   },
-   {
-    "abs_pt": 10.37,
-    "dy": 10.37,
-    "size": 8.5,
-    "text": "6,42,180"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 46,
-    "page": 1,
-    "runs": 51,
-    "worst_over_tolerance": 6.47,
-    "worst_pt": 18.13
-   }
-  ],
-  "runs_matched": 51,
-  "worst_dy": 18.1
- },
- "docxml": "ad188dae76ea171607d631acd73c8f5595fc9d9590e80b07c1153396902bb726",
- "engine": "a252139c6eb989ca",
+ "name": "75_merged_header_cell_three_columns",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:13:21",
+ "passed": 43,
+ "total": 47,
  "failed": [
   "18_displacement",
   "59_shape_anchor",
   "64_table_span_across",
   "65_table_span_down"
  ],
- "name": "75_merged_header_cell_three_columns",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 43,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "displacement": {
+  "med_dy": 16.2,
+  "worst_dy": 22.0,
+  "med_dx": 0.9,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 50,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 50,
+    "n_out": 45,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 22.0,
+    "worst_over_tolerance": 7.86
+   }
+  ],
+  "n_out": 45,
+  "out_runs": [
+   {
+    "abs_pt": 22.0,
+    "dy": 22.0,
+    "size": 8.0,
+    "text": "Breakdowns"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "Banashankari"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "1,142"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "3,88,460"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "762.18"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "112"
+   },
+   {
+    "abs_pt": 19.23,
+    "dy": 19.23,
+    "size": 8.5,
+    "text": "29"
+   },
+   {
+    "abs_pt": 18.71,
+    "dy": 18.71,
+    "size": 8.5,
+    "text": "are merged vertically across the two hea"
+   },
+   {
+    "abs_pt": 18.68,
+    "dy": 18.68,
+    "size": 8.5,
+    "text": "The header cell marked SCHEDULED spans t"
+   },
+   {
+    "abs_pt": 18.6,
+    "dy": 18.6,
+    "size": 9.0,
+    "text": "Chief Traffic Manager"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "Hebbal"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "1,318"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "4,48,120"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "884.62"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "126"
+   },
+   {
+    "abs_pt": 18.23,
+    "dy": 18.23,
+    "size": 8.5,
+    "text": "47"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "Kengeri"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "1,206"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "4,12,880"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "812.36"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "118"
+   },
+   {
+    "abs_pt": 17.23,
+    "dy": 17.23,
+    "size": 8.5,
+    "text": "34"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "Shanthinagar"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "1,484"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "4,98,640"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "986.44"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "142"
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "51"
+   },
+   {
+    "abs_pt": 15.88,
+    "dy": 15.88,
+    "size": 7.5,
+    "text": "Services"
+   },
+   {
+    "abs_pt": 15.88,
+    "dy": 15.88,
+    "size": 7.5,
+    "text": "Km operated"
+   },
+   {
+    "abs_pt": 15.88,
+    "dy": 15.88,
+    "size": 7.5,
+    "text": "Revenue (Rs. lakh)"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "Jayanagar"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "1,610"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "5,48,220"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "1,092.18"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "156"
+   },
+   {
+    "abs_pt": 15.23,
+    "dy": 15.23,
+    "size": 8.5,
+    "text": "38"
+   },
+   {
+    "abs_pt": 14.23,
+    "dy": 14.23,
+    "size": 8.5,
+    "text": "Yeshwanthpur"
+   },
+   {
+    "abs_pt": 14.23,
+    "dy": 14.23,
+    "size": 8.5,
+    "text": "1,842"
+   },
+   {
+    "abs_pt": 14.23,
+    "dy": 14.23,
+    "size": 8.5,
+    "text": "6,42,180"
+   }
+  ]
+ },
+ "docxml": "ad188dae76ea171607d631acd73c8f5595fc9d9590e80b07c1153396902bb726",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

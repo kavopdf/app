@@ -1,285 +1,279 @@
 {
- "at": "2026-12-18T08:58:07",
- "checks": "410325-1797582387",
+ "name": "341_shipping_manifest",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:08:40",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 20.8,
+  "worst_dy": 328.3,
+  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": 0.2,
-  "med_dy": 16.4,
-  "n_out": 287,
+  "runs_matched": 304,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 304,
+    "n_out": 274,
+    "budget": 16,
+    "every_run_out": false,
+    "worst_pt": 328.26,
+    "worst_over_tolerance": 151.27
+   }
+  ],
+  "n_out": 274,
   "out_runs": [
    {
-    "abs_pt": 323.86,
-    "dy": 323.86,
+    "abs_pt": 328.26,
+    "dy": 328.26,
     "size": 6.2,
     "text": "INNSA"
    },
    {
-    "abs_pt": 323.86,
-    "dy": 323.86,
+    "abs_pt": 328.26,
+    "dy": 328.26,
     "size": 6.2,
     "text": "LKCMB"
    },
    {
-    "abs_pt": 229.36,
-    "dy": 229.36,
+    "abs_pt": 233.76,
+    "dy": 233.76,
     "size": 6.2,
     "text": "20'"
    },
    {
-    "abs_pt": 167.36,
-    "dy": 167.36,
+    "abs_pt": 210.76,
+    "dy": 210.76,
+    "size": 6.2,
+    "text": "INNSA"
+   },
+   {
+    "abs_pt": 210.76,
+    "dy": 210.76,
+    "size": 6.2,
+    "text": "LKCMB"
+   },
+   {
+    "abs_pt": 171.76,
+    "dy": 171.76,
     "size": 6.2,
     "text": "40'"
    },
    {
-    "abs_pt": 151.86,
-    "dy": 151.86,
+    "abs_pt": 159.26,
+    "dy": 159.26,
+    "size": 6.2,
+    "text": "RF"
+   },
+   {
+    "abs_pt": 156.26,
+    "dy": 156.26,
     "size": 6.2,
     "text": "GP"
    },
    {
-    "abs_pt": 148.21,
-    "dy": -148.21,
+    "abs_pt": 143.81,
+    "dy": -143.81,
     "size": 7.0,
     "text": "Total packages: 4,412   |   Total gross "
    },
    {
-    "abs_pt": 147.66,
-    "dy": -147.66,
+    "abs_pt": 143.26,
+    "dy": -143.26,
     "size": 6.0,
     "text": "This manifest is generated from the vess"
    },
    {
-    "abs_pt": 102.86,
-    "dy": 102.86,
+    "abs_pt": 107.26,
+    "dy": 107.26,
     "size": 6.2,
     "text": "Machine parts"
    },
    {
-    "abs_pt": 102.36,
-    "dy": 102.36,
-    "size": 6.2,
-    "text": "INNSA"
-   },
-   {
-    "abs_pt": 102.36,
-    "dy": 102.36,
-    "size": 6.2,
-    "text": "LKCMB"
-   },
-   {
-    "abs_pt": 89.86,
-    "dy": 89.86,
-    "size": 6.2,
-    "text": "RF"
-   },
-   {
-    "abs_pt": 88.86,
-    "dy": 88.86,
+    "abs_pt": 93.26,
+    "dy": 93.26,
     "size": 6.2,
     "text": "HC"
    },
    {
-    "abs_pt": 76.36,
-    "dy": 76.36,
+    "abs_pt": 80.76,
+    "dy": 80.76,
     "size": 6.2,
     "text": "Machine parts"
    },
    {
-    "abs_pt": 62.86,
-    "dy": 62.86,
+    "abs_pt": 67.26,
+    "dy": 67.26,
     "size": 6.2,
     "text": "40'"
    },
    {
-    "abs_pt": 46.86,
-    "dy": 46.86,
+    "abs_pt": 51.26,
+    "dy": 51.26,
     "size": 6.2,
     "text": "Corrugated cartons"
    },
    {
-    "abs_pt": 46.36,
-    "dy": 46.36,
+    "abs_pt": 50.76,
+    "dy": 50.76,
     "size": 6.2,
     "text": "Frozen seafood"
    },
    {
-    "abs_pt": 44.36,
-    "dy": 44.36,
+    "abs_pt": 48.76,
+    "dy": 48.76,
     "size": 6.2,
     "text": "Auto components"
    },
    {
-    "abs_pt": 43.36,
-    "dy": 43.36,
+    "abs_pt": 47.76,
+    "dy": 47.76,
     "size": 6.2,
     "text": "HC"
    },
    {
-    "abs_pt": 33.64,
-    "dy": -33.64,
-    "size": 6.2,
-    "text": "20'"
-   },
-   {
-    "abs_pt": 33.36,
-    "dy": 33.36,
-    "size": 6.2,
-    "text": "RF"
-   },
-   {
-    "abs_pt": 33.14,
-    "dy": -33.14,
-    "size": 6.2,
-    "text": "GP"
-   },
-   {
-    "abs_pt": 32.14,
-    "dy": -32.14,
-    "size": 6.2,
-    "text": "40'"
-   },
-   {
-    "abs_pt": 28.36,
-    "dy": 28.36,
+    "abs_pt": 32.76,
+    "dy": 32.76,
     "size": 6.2,
     "text": "Cotton textiles"
    },
    {
-    "abs_pt": 26.86,
-    "dy": 26.86,
+    "abs_pt": 31.26,
+    "dy": 31.26,
     "size": 6.2,
     "text": "Corrugated cartons"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "24"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "SHJ4471024"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "20'"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "SL71024"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "SHJ/2024/0824"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "40"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "21,898"
    },
    {
-    "abs_pt": 24.86,
-    "dy": 24.86,
+    "abs_pt": 29.26,
+    "dy": 29.26,
     "size": 6.2,
     "text": "35.44"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 29.24,
+    "dy": -29.24,
+    "size": 6.2,
+    "text": "20'"
+   },
+   {
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "23"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "SHJ4471023"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "GP"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "SL71023"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "SHJ/2024/0823"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "78"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "5,944"
    },
    {
-    "abs_pt": 24.36,
-    "dy": 24.36,
+    "abs_pt": 28.76,
+    "dy": 28.76,
     "size": 6.2,
     "text": "9.73"
-   }
-  ],
-  "pages": [
+   },
    {
-    "budget": 16,
-    "every_run_out": false,
-    "n_out": 287,
-    "page": 1,
-    "runs": 304,
-    "worst_over_tolerance": 149.24,
-    "worst_pt": 323.86
+    "abs_pt": 28.74,
+    "dy": -28.74,
+    "size": 6.2,
+    "text": "GP"
+   },
+   {
+    "abs_pt": 28.26,
+    "dy": 28.26,
+    "size": 6.2,
+    "text": "22"
+   },
+   {
+    "abs_pt": 28.26,
+    "dy": 28.26,
+    "size": 6.2,
+    "text": "SHJ4471022"
    }
-  ],
-  "runs_matched": 304,
-  "worst_dy": 323.9
+  ]
  },
  "docxml": "54de640c805482cebac5f90586c6ea6bb0b00d30349ea1dfcbf3ffd5e8951041",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement"
- ],
- "name": "341_shipping_manifest",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

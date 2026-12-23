@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
- "render": "google",
+ "name": "boq-horizontal-rules-only",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:11:32",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,512 +10,272 @@
   "23_line_pitch",
   "45_char_accuracy"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 33,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 152,
-   "render": 152,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -40.2,
-    "worst_dy": 218.8,
-    "med_dx": -0.5,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 152,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 152,
-      "n_out": 148,
-      "budget": 8,
-      "every_run_out": false,
-      "worst_pt": 218.76,
-      "worst_over_tolerance": 89.29
-     }
-    ],
-    "n_out": 148,
-    "out_runs": [
-     {
-      "abs_pt": 218.76,
-      "dy": -218.76,
-      "size": 7.0,
-      "text": "Rmt"
-     },
-     {
-      "abs_pt": 168.26,
-      "dy": -168.26,
-      "size": 7.0,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 152.21,
-      "dy": -152.21,
-      "size": 7.0,
-      "text": "6,280.00"
-     },
-     {
-      "abs_pt": 147.1,
-      "dy": -147.1,
-      "size": 7.0,
-      "text": "Sqm"
-     },
-     {
-      "abs_pt": 133.81,
-      "dy": -133.81,
-      "size": 7.0,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 112.66,
-      "dy": -112.66,
-      "size": 7.0,
-      "text": "680"
-     },
-     {
-      "abs_pt": 98.55,
-      "dy": -98.55,
-      "size": 7.0,
-      "text": "Cu.m"
-     },
-     {
-      "abs_pt": 81.32,
-      "dy": -81.32,
-      "size": 7.0,
-      "text": "Signature of bidder: ___________________"
-     },
-     {
-      "abs_pt": 79.52,
-      "dy": -79.52,
-      "size": 7.2,
-      "text": "Total in words: Rupees Forty Lakh Sevent"
-     },
-     {
-      "abs_pt": 76.67,
-      "dy": -76.67,
-      "size": 7.0,
-      "text": "Total of schedule B"
-     },
-     {
-      "abs_pt": 76.67,
-      "dy": -76.67,
-      "size": 7.0,
-      "text": "40,75,170.00"
-     },
-     {
-      "abs_pt": 74.32,
-      "dy": -74.32,
-      "size": 7.0,
-      "text": "E.3"
-     },
-     {
-      "abs_pt": 74.32,
-      "dy": -74.32,
-      "size": 7.0,
-      "text": "CPVC water supply line, 25 mm, including"
-     },
-     {
-      "abs_pt": 74.32,
-      "dy": -74.32,
-      "size": 7.0,
-      "text": "210"
-     },
-     {
-      "abs_pt": 74.32,
-      "dy": -74.32,
-      "size": 7.0,
-      "text": "385.00"
-     },
-     {
-      "abs_pt": 74.32,
-      "dy": -74.32,
-      "size": 7.0,
-      "text": "80,850.00"
-     },
-     {
-      "abs_pt": 71.96,
-      "dy": -71.96,
-      "size": 7.0,
-      "text": "E.2"
-     },
-     {
-      "abs_pt": 71.96,
-      "dy": -71.96,
-      "size": 7.0,
-      "text": "Wash basin with pedestal, CP fittings, 5"
-     },
-     {
-      "abs_pt": 71.96,
-      "dy": -71.96,
-      "size": 7.0,
-      "text": "14"
-     },
-     {
-      "abs_pt": 71.96,
-      "dy": -71.96,
-      "size": 7.0,
-      "text": "87,920.00"
-     },
-     {
-      "abs_pt": 69.61,
-      "dy": -69.61,
-      "size": 7.0,
-      "text": "E.1"
-     },
-     {
-      "abs_pt": 69.61,
-      "dy": -69.61,
-      "size": 7.0,
-      "text": "Providing and fixing EWC with flush tank"
-     },
-     {
-      "abs_pt": 69.61,
-      "dy": -69.61,
-      "size": 7.0,
-      "text": "12"
-     },
-     {
-      "abs_pt": 69.61,
-      "dy": -69.61,
-      "size": 7.0,
-      "text": "9,450.00"
-     },
-     {
-      "abs_pt": 69.61,
-      "dy": -69.61,
-      "size": 7.0,
-      "text": "1,13,400.00"
-     },
-     {
-      "abs_pt": 67.26,
-      "dy": -67.26,
-      "size": 7.0,
-      "text": "E"
-     },
-     {
-      "abs_pt": 67.26,
-      "dy": -67.26,
-      "size": 7.0,
-      "text": "Sanitary and plumbing"
-     },
-     {
-      "abs_pt": 64.91,
-      "dy": -64.91,
-      "size": 7.0,
-      "text": "D.4"
-     },
-     {
-      "abs_pt": 64.91,
-      "dy": -64.91,
-      "size": 7.0,
-      "text": "Distribution board, 8 way, with MCBs and"
-     },
-     {
-      "abs_pt": 64.91,
-      "dy": -64.91,
-      "size": 7.0,
-      "text": "6"
-     },
-     {
-      "abs_pt": 64.91,
-      "dy": -64.91,
-      "size": 7.0,
-      "text": "8,450.00"
-     },
-     {
-      "abs_pt": 64.91,
-      "dy": -64.91,
-      "size": 7.0,
-      "text": "50,700.00"
-     },
-     {
-      "abs_pt": 62.56,
-      "dy": -62.56,
-      "size": 7.0,
-      "text": "D.3"
-     },
-     {
-      "abs_pt": 62.56,
-      "dy": -62.56,
-      "size": 7.0,
-      "text": "Copper armoured cable, 4 core, 16 sq mm,"
-     },
-     {
-      "abs_pt": 62.56,
-      "dy": -62.56,
-      "size": 7.0,
-      "text": "320"
-     },
-     {
-      "abs_pt": 62.56,
-      "dy": -62.56,
-      "size": 7.0,
-      "text": "745.00"
-     },
-     {
-      "abs_pt": 62.56,
-      "dy": -62.56,
-      "size": 7.0,
-      "text": "2,38,400.00"
-     },
-     {
-      "abs_pt": 60.21,
-      "dy": -60.21,
-      "size": 7.0,
-      "text": "D.2"
-     },
-     {
-      "abs_pt": 60.21,
-      "dy": -60.21,
-      "size": 7.0,
-      "text": "Providing and fixing LED high bay lights"
-     },
-     {
-      "abs_pt": 60.21,
-      "dy": -60.21,
-      "size": 7.0,
-      "text": "18"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 16.1,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 33,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 70,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 33,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 94,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 13159,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "boq-horizontal-rules-only",
- "name": "boq-horizontal-rules-only",
- "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
- "render_file": "/scratch/work/renders-live/boq-horizontal-rules-only.pdf",
- "docxml": "b12a39f82e9c9f3fecffee44eacfd3917498556fc6b589f73784d41e49877504",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": -40.2,
+  "worst_dy": 218.8,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 152,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 152,
+    "n_out": 148,
+    "budget": 8,
+    "every_run_out": false,
+    "worst_pt": 218.76,
+    "worst_over_tolerance": 89.29
+   }
+  ],
+  "n_out": 148,
+  "out_runs": [
+   {
+    "abs_pt": 218.76,
+    "dy": -218.76,
+    "size": 7.0,
+    "text": "Rmt"
+   },
+   {
+    "abs_pt": 168.26,
+    "dy": -168.26,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 152.21,
+    "dy": -152.21,
+    "size": 7.0,
+    "text": "6,280.00"
+   },
+   {
+    "abs_pt": 147.1,
+    "dy": -147.1,
+    "size": 7.0,
+    "text": "Sqm"
+   },
+   {
+    "abs_pt": 133.81,
+    "dy": -133.81,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 112.66,
+    "dy": -112.66,
+    "size": 7.0,
+    "text": "680"
+   },
+   {
+    "abs_pt": 98.55,
+    "dy": -98.55,
+    "size": 7.0,
+    "text": "Cu.m"
+   },
+   {
+    "abs_pt": 81.32,
+    "dy": -81.32,
+    "size": 7.0,
+    "text": "Signature of bidder: ___________________"
+   },
+   {
+    "abs_pt": 79.52,
+    "dy": -79.52,
+    "size": 7.2,
+    "text": "Total in words: Rupees Forty Lakh Sevent"
+   },
+   {
+    "abs_pt": 76.67,
+    "dy": -76.67,
+    "size": 7.0,
+    "text": "Total of schedule B"
+   },
+   {
+    "abs_pt": 76.67,
+    "dy": -76.67,
+    "size": 7.0,
+    "text": "40,75,170.00"
+   },
+   {
+    "abs_pt": 74.32,
+    "dy": -74.32,
+    "size": 7.0,
+    "text": "E.3"
+   },
+   {
+    "abs_pt": 74.32,
+    "dy": -74.32,
+    "size": 7.0,
+    "text": "CPVC water supply line, 25 mm, including"
+   },
+   {
+    "abs_pt": 74.32,
+    "dy": -74.32,
+    "size": 7.0,
+    "text": "210"
+   },
+   {
+    "abs_pt": 74.32,
+    "dy": -74.32,
+    "size": 7.0,
+    "text": "385.00"
+   },
+   {
+    "abs_pt": 74.32,
+    "dy": -74.32,
+    "size": 7.0,
+    "text": "80,850.00"
+   },
+   {
+    "abs_pt": 71.96,
+    "dy": -71.96,
+    "size": 7.0,
+    "text": "E.2"
+   },
+   {
+    "abs_pt": 71.96,
+    "dy": -71.96,
+    "size": 7.0,
+    "text": "Wash basin with pedestal, CP fittings, 5"
+   },
+   {
+    "abs_pt": 71.96,
+    "dy": -71.96,
+    "size": 7.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 71.96,
+    "dy": -71.96,
+    "size": 7.0,
+    "text": "87,920.00"
+   },
+   {
+    "abs_pt": 69.61,
+    "dy": -69.61,
+    "size": 7.0,
+    "text": "E.1"
+   },
+   {
+    "abs_pt": 69.61,
+    "dy": -69.61,
+    "size": 7.0,
+    "text": "Providing and fixing EWC with flush tank"
+   },
+   {
+    "abs_pt": 69.61,
+    "dy": -69.61,
+    "size": 7.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 69.61,
+    "dy": -69.61,
+    "size": 7.0,
+    "text": "9,450.00"
+   },
+   {
+    "abs_pt": 69.61,
+    "dy": -69.61,
+    "size": 7.0,
+    "text": "1,13,400.00"
+   },
+   {
+    "abs_pt": 67.26,
+    "dy": -67.26,
+    "size": 7.0,
+    "text": "E"
+   },
+   {
+    "abs_pt": 67.26,
+    "dy": -67.26,
+    "size": 7.0,
+    "text": "Sanitary and plumbing"
+   },
+   {
+    "abs_pt": 64.91,
+    "dy": -64.91,
+    "size": 7.0,
+    "text": "D.4"
+   },
+   {
+    "abs_pt": 64.91,
+    "dy": -64.91,
+    "size": 7.0,
+    "text": "Distribution board, 8 way, with MCBs and"
+   },
+   {
+    "abs_pt": 64.91,
+    "dy": -64.91,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 64.91,
+    "dy": -64.91,
+    "size": 7.0,
+    "text": "8,450.00"
+   },
+   {
+    "abs_pt": 64.91,
+    "dy": -64.91,
+    "size": 7.0,
+    "text": "50,700.00"
+   },
+   {
+    "abs_pt": 62.56,
+    "dy": -62.56,
+    "size": 7.0,
+    "text": "D.3"
+   },
+   {
+    "abs_pt": 62.56,
+    "dy": -62.56,
+    "size": 7.0,
+    "text": "Copper armoured cable, 4 core, 16 sq mm,"
+   },
+   {
+    "abs_pt": 62.56,
+    "dy": -62.56,
+    "size": 7.0,
+    "text": "320"
+   },
+   {
+    "abs_pt": 62.56,
+    "dy": -62.56,
+    "size": 7.0,
+    "text": "745.00"
+   },
+   {
+    "abs_pt": 62.56,
+    "dy": -62.56,
+    "size": 7.0,
+    "text": "2,38,400.00"
+   },
+   {
+    "abs_pt": 60.21,
+    "dy": -60.21,
+    "size": 7.0,
+    "text": "D.2"
+   },
+   {
+    "abs_pt": 60.21,
+    "dy": -60.21,
+    "size": 7.0,
+    "text": "Providing and fixing LED high bay lights"
+   },
+   {
+    "abs_pt": 60.21,
+    "dy": -60.21,
+    "size": 7.0,
+    "text": "18"
+   }
+  ]
+ },
+ "docxml": "b12a39f82e9c9f3fecffee44eacfd3917498556fc6b589f73784d41e49877504",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

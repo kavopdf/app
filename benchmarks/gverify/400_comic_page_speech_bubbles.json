@@ -1,37 +1,10 @@
 {
- "at": "2026-12-18T09:00:34",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.6,
-  "med_dy": 6.6,
-  "n_out": 1,
-  "out_runs": [
-   {
-    "abs_pt": 6.58,
-    "dy": 6.58,
-    "size": 7.0,
-    "text": "THE WAREHOUSE CHRONICLES - page 4"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 1,
-    "page": 1,
-    "runs": 1,
-    "worst_over_tolerance": 2.69,
-    "worst_pt": 6.58
-   }
-  ],
-  "runs_matched": 1,
-  "worst_dy": 6.6
- },
- "docxml": "0962e8921fe88959aa1fa0b6de46a8b156ecc062fa9485aaee62dfee56b803fb",
- "engine": "a252139c6eb989ca",
+ "name": "400_comic_page_speech_bubbles",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:05:28",
+ "passed": 35,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -41,17 +14,38 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "name": "400_comic_page_speech_bubbles",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 35,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 10.2,
+  "worst_dy": 10.2,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 1,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 1,
+    "n_out": 1,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 10.22,
+    "worst_over_tolerance": 4.17
+   }
+  ],
+  "n_out": 1,
+  "out_runs": [
+   {
+    "abs_pt": 10.22,
+    "dy": 10.22,
+    "size": 7.0,
+    "text": "THE WAREHOUSE CHRONICLES - page 4"
+   }
+  ]
+ },
+ "docxml": "0962e8921fe88959aa1fa0b6de46a8b156ecc062fa9485aaee62dfee56b803fb",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

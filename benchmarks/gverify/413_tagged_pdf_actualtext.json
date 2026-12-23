@@ -1,12 +1,34 @@
 {
- "at": "2026-12-18T09:01:07",
- "checks": "410325-1797582387",
+ "name": "413_tagged_pdf_actualtext",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:05:48",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 15.8,
+  "worst_dy": 21.8,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": 15.8,
+  "runs_matched": 2,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 2,
+    "n_out": 2,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 21.82,
+    "worst_over_tolerance": 5.67
+   }
+  ],
   "n_out": 2,
   "out_runs": [
    {
@@ -21,37 +43,9 @@
     "size": 11.0,
     "text": "Replacement text supplied by the ActualT"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 2,
-    "page": 1,
-    "runs": 2,
-    "worst_over_tolerance": 5.67,
-    "worst_pt": 21.82
-   }
-  ],
-  "runs_matched": 2,
-  "worst_dy": 21.8
+  ]
  },
  "docxml": "a6bb26c527e5623f0f378a4d78c85d23deeed19480cb20b24e97229ed70160fa",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement"
- ],
- "name": "413_tagged_pdf_actualtext",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

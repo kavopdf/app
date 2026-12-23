@@ -537,6 +537,21 @@ def _collapse_carry(text):
 # run spends its slot where the damage is largest, but every damaged document is on the list and none
 # is written off as noise.
 REGRESSION_MIN = 0.0
+def _checks_now():
+    """The content hash of verify_google.py - the same rule as gverify._checks_now().
+
+    Duplicated rather than imported: pending.py is run as a script from many directories and
+    importing gverify pulls PyMuPDF and the whole 42-check module for one string. The rule is
+    written once here in the same three lines, and a disagreement only ever adds a caveat to a
+    row - it never changes which rows are listed.
+    """
+    import hashlib
+    try:
+        with open(os.path.join(HERE, "verify_google.py"), "rb") as f:
+            return "sha1:" + hashlib.sha1(f.read()).hexdigest()[:16]
+    except Exception:
+        return "unknown"
+
 RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
 BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
 
@@ -1238,8 +1253,25 @@ def collect():
             _fails = _gvv.get("failed") or []
             if not _fails:
                 continue          # Google passes every check it offers: genuinely clean
+            # WHICH CHECK CODE SCORED IT. A row is "current" when its BYTES are the bytes this
+            # build emits, and that says nothing about the checks that scored it. Measured 23 Dec
+            # 2026: 233 of 244 google records were scored by a check code that is not the one in
+            # the tree (79 older stamps, 154 with no stamp at all), and this line called all of
+            # them "on the engine in the tree" - so a run took a stale list as a measured one.
+            # The verdict still stands as a fact about that check code; it is not a measurement
+            # of the checks in the tree, and the row now says which it is.
             _why = ("Google fails %d check(s) on the engine in the tree: %s"
                     % (len(_fails), ", ".join(_fails[:4])))
+            _got = _gvv.get("checks_stamp")
+            if not _got and isinstance(_gvv.get("checks"), str):
+                _got = _gvv.get("checks")     # legacy: the fingerprint lived under `checks`
+            _now = _checks_now()
+            if not _got:
+                _why += (" - BUT this verdict carries no check stamp, so it was scored before the"
+                         " stamp existed: re-measure before acting on it")
+            elif _got != _now:
+                _why += (" - BUT it was scored by check code %s, not the %s in the tree:"
+                         " re-measure before acting on it" % (_got, _now))
         else:
             try:
                 _raw5 = (_r.get("share5") or "").strip()

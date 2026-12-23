@@ -1,12 +1,37 @@
 {
- "at": "2026-12-18T08:59:06",
- "checks": "410325-1797582387",
+ "name": "360_restaurant_menu",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:12:25",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 45.1,
+  "worst_dy": 110.2,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.7,
-  "med_dy": 45.1,
+  "runs_matched": 66,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 66,
+    "n_out": 64,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 110.22,
+    "worst_over_tolerance": 37.05
+   }
+  ],
   "n_out": 64,
   "out_runs": [
    {
@@ -249,40 +274,9 @@
     "size": 8.5,
     "text": "420"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 64,
-    "page": 1,
-    "runs": 66,
-    "worst_over_tolerance": 37.05,
-    "worst_pt": 110.22
-   }
-  ],
-  "runs_matched": 66,
-  "worst_dy": 110.2
+  ]
  },
  "docxml": "a28751244c63221cb466dc67e599fe6c5c4b5ffe53b5602125263ba4a19917c1",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins"
- ],
- "name": "360_restaurant_menu",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

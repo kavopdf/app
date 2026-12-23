@@ -1,5 +1,33 @@
 [
  {
+  "agents": [
+   "00_pA-03"
+  ],
+  "attempts": 4,
+  "class": "00_page_count",
+  "counted": [
+   [
+    "00_page_count",
+    1
+   ],
+   [
+    "00_page_count",
+    2
+   ]
+  ],
+  "docs_improved": 3,
+  "ended": "(never)",
+  "ended_ts": 1797350256.5954134,
+  "kept": 2,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "20:20",
+  "started_ts": 1797346248.8965144,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 66.8
+ },
+ {
   "agents": [],
   "attempts": 1,
   "class": "",
@@ -1036,23 +1064,9 @@
   "duration_min": 27.3
  },
  {
-  "started_ts": 1797988906.03768,
-  "started": "06:51",
-  "window_for_claim": 1797988906.03768,
-  "ended_ts": 1797989201.4518628,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 4.9
- },
- {
-  "started_ts": 1797989199.1680472,
-  "started": "06:56",
-  "ended_ts": 1797989744.305325,
+  "started_ts": 1797987182.1858099,
+  "started": "06:23",
+  "ended_ts": 1797987301.3425918,
   "ended": "(never)",
   "class": "",
   "attempts": 0,
@@ -1063,6 +1077,6 @@
   "needs_human": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 9.1
+  "duration_min": 2.0
  }
 ]

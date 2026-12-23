@@ -1,523 +1,266 @@
 {
- "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
- "render": "google",
- "passed": 35,
+ "name": "04_stamp_180deg_upside_down",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:07:16",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "23_line_pitch",
   "35_rotation",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 24,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 16,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 5,
-   "render": 4,
-   "ok": false
-  },
-  "14_filled_shapes": {
-   "source": 18126,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 50,
-   "render": 48,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 48.5,
-    "worst_dy": 80.2,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 48,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 48,
-      "n_out": 46,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 80.15,
-      "worst_over_tolerance": 28.63
-     }
-    ],
-    "n_out": 46,
-    "out_runs": [
-     {
-      "abs_pt": 80.15,
-      "dy": 80.15,
-      "size": 8.0,
-      "text": "Counter No. 3   |   Cashier: S. Nagaraj"
-     },
-     {
-      "abs_pt": 80.15,
-      "dy": 80.15,
-      "size": 8.0,
-      "text": "Accounts Officer"
-     },
-     {
-      "abs_pt": 80.12,
-      "dy": 80.12,
-      "size": 8.0,
-      "text": "Payment received with thanks. This recei"
-     },
-     {
-      "abs_pt": 80.04,
-      "dy": 80.04,
-      "size": 8.5,
-      "text": "For SRI VINAYAKA INSTITUTE OF TECHNOLOGY"
-     },
-     {
-      "abs_pt": 79.98,
-      "dy": 79.98,
-      "size": 8.5,
-      "text": "Amount in words: Rupees Seventy Seven Th"
-     },
-     {
-      "abs_pt": 79.77,
-      "dy": 79.77,
-      "size": 9.0,
-      "text": "5"
-     },
-     {
-      "abs_pt": 79.77,
-      "dy": 79.77,
-      "size": 9.0,
-      "text": "Examination Fee \u2014 CIE"
-     },
-     {
-      "abs_pt": 79.77,
-      "dy": 79.77,
-      "size": 9.0,
-      "text": "2,250.00"
-     },
-     {
-      "abs_pt": 79.05,
-      "dy": 79.05,
-      "size": 9.0,
-      "text": "Total"
-     },
-     {
-      "abs_pt": 79.05,
-      "dy": 79.05,
-      "size": 9.0,
-      "text": "77,020.00"
-     },
-     {
-      "abs_pt": 73.52,
-      "dy": 73.52,
-      "size": 9.0,
-      "text": "4"
-     },
-     {
-      "abs_pt": 73.52,
-      "dy": 73.52,
-      "size": 9.0,
-      "text": "Sports and Cultural Fee"
-     },
-     {
-      "abs_pt": 73.52,
-      "dy": 73.52,
-      "size": 9.0,
-      "text": "1,500.00"
-     },
-     {
-      "abs_pt": 67.27,
-      "dy": 67.27,
-      "size": 9.0,
-      "text": "3"
-     },
-     {
-      "abs_pt": 67.27,
-      "dy": 67.27,
-      "size": 9.0,
-      "text": "Laboratory and Library Fee"
-     },
-     {
-      "abs_pt": 67.27,
-      "dy": 67.27,
-      "size": 9.0,
-      "text": "8,400.00"
-     },
-     {
-      "abs_pt": 61.02,
-      "dy": 61.02,
-      "size": 9.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 61.02,
-      "dy": 61.02,
-      "size": 9.0,
-      "text": "University Fee (VTU)"
-     },
-     {
-      "abs_pt": 61.02,
-      "dy": 61.02,
-      "size": 9.0,
-      "text": "6,120.00"
-     },
-     {
-      "abs_pt": 54.77,
-      "dy": 54.77,
-      "size": 9.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 54.77,
-      "dy": 54.77,
-      "size": 9.0,
-      "text": "Tuition Fee \u2014 III Semester"
-     },
-     {
-      "abs_pt": 54.77,
-      "dy": 54.77,
-      "size": 9.0,
-      "text": "58,750.00"
-     },
-     {
-      "abs_pt": 48.53,
-      "dy": 48.53,
-      "size": 9.0,
-      "text": "Sl"
-     },
-     {
-      "abs_pt": 48.53,
-      "dy": 48.53,
-      "size": 9.0,
-      "text": "Particulars"
-     },
-     {
-      "abs_pt": 48.53,
-      "dy": 48.53,
-      "size": 9.0,
-      "text": "Amount (Rs.)"
-     },
-     {
-      "abs_pt": 40.38,
-      "dy": -40.38,
-      "size": 8.0,
-      "text": "SVIT/FEE/25-26/11842  \u2022  Fee receipt  \u2022 "
-     },
-     {
-      "abs_pt": 40.38,
-      "dy": -40.38,
-      "size": 8.0,
-      "text": "Page 1"
-     },
-     {
-      "abs_pt": 39.66,
-      "dy": 39.66,
-      "size": 9.0,
-      "text": "14,882"
-     },
-     {
-      "abs_pt": 39.19,
-      "dy": 39.19,
-      "size": 8.5,
-      "text": "III Semester, B.E. Computer Science and "
-     },
-     {
-      "abs_pt": 38.77,
-      "dy": 38.77,
-      "size": 8.0,
-      "text": "CET Rank"
-     },
-     {
-      "abs_pt": 32.39,
-      "dy": 32.39,
-      "size": 10.0,
-      "text": "Ms. Ananya Rangappa"
-     },
-     {
-      "abs_pt": 31.46,
-      "dy": 31.46,
-      "size": 9.0,
-      "text": "GM"
-     },
-     {
-      "abs_pt": 30.57,
-      "dy": 30.57,
-      "size": 8.0,
-      "text": "Category"
-     },
-     {
-      "abs_pt": 24.41,
-      "dy": 24.41,
-      "size": 9.0,
-      "text": "III"
-     },
-     {
-      "abs_pt": 23.52,
-      "dy": 23.52,
-      "size": 8.0,
-      "text": "Student Name"
-     },
-     {
-      "abs_pt": 23.52,
-      "dy": 23.52,
-      "size": 8.0,
-      "text": "Semester"
-     },
-     {
-      "abs_pt": 8.24,
-      "dy": 8.24,
-      "size": 9.0,
-      "text": "SVIT/FEE/25-26/11842"
-     },
-     {
-      "abs_pt": 8.03,
-      "dy": 8.03,
-      "size": 8.5,
-      "text": "Date"
-     },
-     {
-      "abs_pt": 8.03,
-      "dy": 8.03,
-      "size": 9.0,
-      "text": "18 July 2025"
-     },
-     {
-      "abs_pt": 8.03,
-      "dy": 8.03,
-      "size": 8.5,
-      "text": "Mode"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 18.0,
-   "render": 24.2,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 2,
-   "render": 0,
-   "ok": false
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 6,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 16,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 97,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 122016,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 3,
-   "ok": true,
-   "detail": "source has no outline; render adds 3 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 32,
-   "render": 1,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "04_stamp_180deg_upside_down",
- "name": "04_stamp_180deg_upside_down",
- "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
- "render_file": "/scratch/work/renders-live/04_stamp_180deg_upside_down.pdf",
- "docxml": "896c6cdd02b0c0d82010dc333d9a897a42ba6d3e24dcef0c05c6ff583efc8eac",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 14.1,
+  "worst_dy": 20.8,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 48,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 48,
+    "n_out": 37,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 20.82,
+    "worst_over_tolerance": 6.61
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 9.0,
+    "text": "Sl"
+   },
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 9.0,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 20.82,
+    "dy": 20.82,
+    "size": 9.0,
+    "text": "Amount (Rs.)"
+   },
+   {
+    "abs_pt": 19.07,
+    "dy": 19.07,
+    "size": 9.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 19.07,
+    "dy": 19.07,
+    "size": 9.0,
+    "text": "Tuition Fee \u2014 III Semester"
+   },
+   {
+    "abs_pt": 19.07,
+    "dy": 19.07,
+    "size": 9.0,
+    "text": "58,750.00"
+   },
+   {
+    "abs_pt": 18.32,
+    "dy": 18.32,
+    "size": 9.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 18.32,
+    "dy": 18.32,
+    "size": 9.0,
+    "text": "University Fee (VTU)"
+   },
+   {
+    "abs_pt": 18.32,
+    "dy": 18.32,
+    "size": 9.0,
+    "text": "6,120.00"
+   },
+   {
+    "abs_pt": 17.57,
+    "dy": 17.57,
+    "size": 9.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 17.57,
+    "dy": 17.57,
+    "size": 9.0,
+    "text": "Laboratory and Library Fee"
+   },
+   {
+    "abs_pt": 17.57,
+    "dy": 17.57,
+    "size": 9.0,
+    "text": "8,400.00"
+   },
+   {
+    "abs_pt": 16.82,
+    "dy": 16.82,
+    "size": 9.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 16.82,
+    "dy": 16.82,
+    "size": 9.0,
+    "text": "Sports and Cultural Fee"
+   },
+   {
+    "abs_pt": 16.82,
+    "dy": 16.82,
+    "size": 9.0,
+    "text": "1,500.00"
+   },
+   {
+    "abs_pt": 16.07,
+    "dy": 16.07,
+    "size": 9.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 16.07,
+    "dy": 16.07,
+    "size": 9.0,
+    "text": "Examination Fee \u2014 CIE"
+   },
+   {
+    "abs_pt": 16.07,
+    "dy": 16.07,
+    "size": 9.0,
+    "text": "2,250.00"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 8.0,
+    "text": "Accounts Officer"
+   },
+   {
+    "abs_pt": 14.37,
+    "dy": 14.37,
+    "size": 8.0,
+    "text": "Counter No. 3   |   Cashier: S. Nagaraj"
+   },
+   {
+    "abs_pt": 14.35,
+    "dy": 14.35,
+    "size": 8.0,
+    "text": "Payment received with thanks. This recei"
+   },
+   {
+    "abs_pt": 14.26,
+    "dy": 14.26,
+    "size": 8.5,
+    "text": "For SRI VINAYAKA INSTITUTE OF TECHNOLOGY"
+   },
+   {
+    "abs_pt": 14.2,
+    "dy": 14.2,
+    "size": 8.5,
+    "text": "Amount in words: Rupees Seventy Seven Th"
+   },
+   {
+    "abs_pt": 14.07,
+    "dy": 14.07,
+    "size": 9.0,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 14.07,
+    "dy": 14.07,
+    "size": 9.0,
+    "text": "77,020.00"
+   },
+   {
+    "abs_pt": 10.76,
+    "dy": 10.76,
+    "size": 8.0,
+    "text": "CET Rank"
+   },
+   {
+    "abs_pt": 10.75,
+    "dy": 10.75,
+    "size": 9.0,
+    "text": "14,882"
+   },
+   {
+    "abs_pt": 10.73,
+    "dy": 10.73,
+    "size": 8.5,
+    "text": "III Semester, B.E. Computer Science and "
+   },
+   {
+    "abs_pt": 10.54,
+    "dy": 10.54,
+    "size": 10.0,
+    "text": "Ms. Ananya Rangappa"
+   },
+   {
+    "abs_pt": 10.51,
+    "dy": 10.51,
+    "size": 8.0,
+    "text": "Category"
+   },
+   {
+    "abs_pt": 10.5,
+    "dy": 10.5,
+    "size": 9.0,
+    "text": "GM"
+   },
+   {
+    "abs_pt": 10.26,
+    "dy": 10.26,
+    "size": 8.0,
+    "text": "Student Name"
+   },
+   {
+    "abs_pt": 10.26,
+    "dy": 10.26,
+    "size": 8.0,
+    "text": "Semester"
+   },
+   {
+    "abs_pt": 10.25,
+    "dy": 10.25,
+    "size": 9.0,
+    "text": "III"
+   },
+   {
+    "abs_pt": 5.16,
+    "dy": 5.16,
+    "size": 9.0,
+    "text": "SVIT/FEE/25-26/11842"
+   },
+   {
+    "abs_pt": 2.99,
+    "dy": 2.99,
+    "size": 8.0,
+    "text": "(Affiliated to Visvesvaraya Technologica"
+   },
+   {
+    "abs_pt": 2.98,
+    "dy": 2.98,
+    "size": 8.0,
+    "text": "Kengeri Campus, Bengaluru 560 060"
+   }
+  ]
+ },
+ "docxml": "896c6cdd02b0c0d82010dc333d9a897a42ba6d3e24dcef0c05c6ff583efc8eac",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }
