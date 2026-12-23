@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**22 Dec 2026 · 10:13 IST**
+**23 Dec 2026 · 07:13 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.7% FURTHER from the 15 Nov baseline than it started.
 
-This run did not measure. The phase is `fix`, so the corpus slot belongs to the fixer, and the brief's stand-down check came back `current` - the .txt table was committed after the engine, `verify_txt.py` and `restamp_txt.py` last moved, so there was no .txt half to refresh either. Nothing was converted, nothing was scored, nothing was claimed and no slot was taken. The tables below are the committed state as it stands.
+This run opened with the phase already in `fix`, so the baseline did not measure. I checked the `.txt` table against the engine and the verifier instead of assuming, and it was current, so there was nothing to refresh and I left the slot unclaimed for the run that owns it.
 
 ## Corpus
 
@@ -13,10 +13,10 @@ This run did not measure. The phase is `fix`, so the corpus slot belongs to the 
 | Documents | **244** |
 | .docx at or under 1% share@5px (LibreOffice) | **83** |
 | .docx still open | **161** |
-| .txt clean | **233** |
-| .txt failing | **11** |
+| .txt clean | **235** |
+| .txt failing | **9** |
 | Google measured | **244** of 244 |
-| Google clean | **21** |
+| Google clean | **27** |
 
 ## Against the 15 Nov baseline
 
@@ -40,14 +40,3 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
-
-## 22 Dec 10:13 IST - stood down: phase is fix. Nothing measured this run; the .txt table is current.
-## 22 Dec 12:06 IST - stood down: phase is fix. Nothing measured this run: health.py reports the .txt table current (current: True), so no refresh was needed.
-
-## 22 Dec 14:08 IST - stood down: phase is fix. Nothing classified this run.
-
-## 22 Dec 21:14 IST - stood down: phase is fix. Nothing measured this run: health.py reports the .txt table current (current: True), so no refresh was needed.
-
-## 23 Dec 04:10 IST - stood down: phase is fix. Nothing measured this run: health.py reports the .txt table current (current: True), so no refresh was needed; the fixer holds the slot.
-
-## 23 Dec 06:07 IST - stood down: phase is fix. Nothing measured this run: health.py reports the .txt table current (current: True), so no refresh was needed.
