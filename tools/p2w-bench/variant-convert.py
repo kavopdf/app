@@ -6,6 +6,24 @@ ROOT = "/scratch/work/CS"
 WORK = os.path.join(ROOT, "tools", "engine-verify")
 CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:libs/bcutil.jar"
 PDF_DIR = "/scratch/work/p2w/corpus"
+# A FLAG IS NOT AN OUTPUT DIRECTORY, AND THIS TOOL USED TO THINK IT WAS.
+#
+# `OUT = sys.argv[1]` with no guard means `variant-convert.py --help` - which is how every
+# self-check, every shell completion and every person asks a tool what it does - creates a
+# directory named `--help` and converts the WHOLE corpus into it. Measured 23 Dec 2026: the
+# repository carries `tools/engine-verify/--help/` with 488 tracked files in it (244 .docx and
+# 244 .txt), and the .docx in it were rewritten again this run by a `--plan` pass. That is 67 MB
+# of engine output committed as if it were source, growing on every run that asks the tool for
+# help, and nothing in the pipeline reads it.
+#
+# So: refuse anything that starts with `-` as an output directory, and answer `--help` with the
+# usage line instead of doing work. A tool that does its job when asked what it does is not
+# convenient, it is expensive.
+if len(sys.argv) > 1 and sys.argv[1].startswith("-"):
+    sys.stderr.write("usage: variant-convert.py <output-directory>\n")
+    sys.stderr.write("       converts every corpus PDF into <output-directory>; "
+                     "it does not answer flags, and a flag is not a directory.\n")
+    raise SystemExit(2)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/scratch/work/variant/out"
 JAVA = "/scratch/work/.p2w-jdk/jdk/bin/java"
 # THE FLAG IS PART OF THE ARM. An arm that cannot carry its own -D flags is not an arm: the
