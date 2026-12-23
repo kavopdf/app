@@ -896,3 +896,4 @@
 {"at": "2026-12-23 19:08", "attempt": 1, "class": "35_rotation", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-24 01:12", "attempt": 2, "class": "defect-group:image", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-24 02:56", "attempt": 5, "class": "defect-group-big:text-position", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-24 04:15", "attempt": 1, "class": "defect-group-big:encoding", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

@@ -6,23 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:17 | fixer | build-engine | started |
-| 24 Dec 01:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:18 | fixer | build-engine | started |
-| 24 Dec 01:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:19 | fixer | build-engine | started |
-| 24 Dec 01:19 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 01:19 | fixer | build-engine | started |
 | 24 Dec 01:19 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 01:19 | fixer | build-engine | started |
@@ -406,3 +389,20 @@
 | 24 Dec 04:12 | fixer | build-engine | started |
 | 24 Dec 04:12 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 04:12 | fixer | claim | fixer claimed the slot |
+| 24 Dec 04:12 | fixer | build-engine | started |
+| 24 Dec 04:12 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:12 | fixer | build-engine | started |
+| 24 Dec 04:12 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:13 | fixer | build-engine | started |
+| 24 Dec 04:13 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:13 | fixer | build-engine | started |
+| 24 Dec 04:13 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:15 | fixer | build-engine | started |
+| 24 Dec 04:15 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:15 | fixer | build-engine | started |
+| 24 Dec 04:15 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:15 | fixer | attempt | defect-group-big:encoding -> reverted (0/? moved) |
+| 24 Dec 04:25 | fixer | build-engine | started |
+| 24 Dec 04:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 04:25 | fixer | build-engine | started |
+| 24 Dec 04:25 | fixer | build-engine | engine unchanged, compile skipped |

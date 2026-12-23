@@ -1,7 +1,10 @@
 {
- "agents": [],
+ "agents": [
+  "defeA-03",
+  "defeB-03"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "defect-group-big:encoding",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

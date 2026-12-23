@@ -1,12 +1,3 @@
-| 23 Dec 07:24 | fixer | slot claimed - fixer running |
-| 23 Dec 07:24 | fixer | slot claimed - fixer running |
-| 23 Dec 07:24 | fixer | slot claimed - fixer running |
-| 23 Dec 07:24 | fixer | slot claimed - fixer running |
-| 23 Dec 07:25 | fixer | slot claimed - fixer running |
-| 23 Dec 08:22 | fixer | slot claimed - fixer running |
-| 23 Dec 08:22 | fixer | slot claimed - fixer running |
-| 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
-| 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
 | 23 Dec 08:55 | fixer | slot claimed - fixer running |
 | 23 Dec 09:06 | fixer | slot claimed - fixer running |
 | 23 Dec 09:06 | fixer | slot claimed - fixer running |
@@ -199,3 +190,11 @@
 | 24 Dec 04:02 | fixer | slot FORCED released - no reason given |
 | 24 Dec 04:04 | fixer | slot claimed - fixer running |
 | 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:12 | fixer | slot claimed - fixer running |
+| 24 Dec 04:15 | fixer | attempt defect-group-big:encoding -> reverted (0/? moved) |

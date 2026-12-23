@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 160 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| tablA-01 | txt:Prakashan_Print_Fidelity_Handbook | A | locate the PdfToWord code that turns one visual table into two - the p | 01:28 | 01:28 | landed | no result: it ran with an empty sandbox, no repo files passed, and reported that instead of inventing line numbers |
-| tablB-01 | txt:Prakashan_Print_Fidelity_Handbook | B | given the 712-line table-detector excerpt, which builder emits table B | 01:31 | 01:31 | landed | proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables |
 | Tami1-01 | Tamil glyph diff | 1 | which of the 2 missing Tamil characters is a real .txt loss - no corpu | 05:53 | 05:31 | running |  |
 | Tami2-01 | Tamil deficit verdict | 2 | both missing chars are census false positives: /ActualText naming a cl | 05:53 | 05:44 | running |  |
 | txt-eq-inline-01-A | txt:eq-inline-01 | SUBAGENT-ROW-MATE-CLAIM | is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt | 08:54 | 09:02 | landed | FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | defeB-02 | defect-group:header-footer | B | whether the group is mis-named, empty or undecidable, and which docume | 01:13 | 00:20 | running |  |
 | 18_dA-02 | 18_displacement | A | is the per-line drift a function of the substitute face or of the run  | 03:09 | 02:52 | running |  |
 | DocxB-01 | DocxWriter | B | is a per-face line-height table implementable at the spacing write sit | 03:09 | 02:58 | running |  |
+| defeA-03 | defect-group-big:encoding | A | is a census rebuilt from get_texttrace plus /ActualText feasible, and  | 04:25 | 04:20 | running |  |
+| defeB-03 | defect-group:colour | B | are the colour and header-footer frozen rows closable by a real change | 04:25 | 04:25 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `09:08` agent deployed: open:401_trifold_brochure / Google drops text in the .docx - which construct makes Google drop text that IS in the docx, and the minimal gene
-- `11:55` agent deployed: 18_displacement mechanism census / A - which of the 44 one-check-away documents can the live face-box lever close - ans
-- `11:55` agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via 
 - `12:54` agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec
 - `12:54` agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable
 - `14:19` agent deployed: margin / which of the 14 undecided defect groups has a live landable fix - read 1163 findings; rank the 14 groups by leverage and name the one with an unla
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:56` attempt 5 on defect-group-big:text-position -> reverted (3/244 moved)
 - `03:09` agent deployed: 18_displacement / A - is the per-line drift a function of the substitute face or of the run size?
 - `03:09` agent deployed: DocxWriter / B - is a per-face line-height table implementable at the spacing write site?
+- `04:15` attempt 1 on defect-group-big:encoding -> reverted
+- `04:25` agent deployed: defect-group-big:encoding / A - is a census rebuilt from get_texttrace plus /ActualText feasible, and what is th
+- `04:25` agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change
 
 ## Where the rest of the state lives
 
