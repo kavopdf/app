@@ -6,8 +6,11 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     217
+    failing at least one     216
     not scored (page count)  0
+    on another engine        1   <- their verdict is not this engine's
+    of which clean           1   <- no failing check on their own engine
+        44_coloured_underlined_hyperlinks
     engine                   64b0ff96fafdab9b
 
 ## Distance to clean
@@ -16,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 45 |
+| 1 | 44 |
 | 2 | 49 |
 | 3 | 40 |
 | 4 | 17 |
@@ -60,7 +63,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `415_inline_images` | **1** | `18_displacement` |
 | `417_rotate180_and_mirrored` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
-| `44_coloured_underlined_hyperlinks` | **1** | `40_link_targets` |
 | `53_single_space_body_15_headings` | **1** | `18_displacement` |
 | `61_two_col_abstract_spanning` | **1** | `18_displacement` |
 | `73_marksheet_subject_marks_grade` | **1** | `18_displacement` |
@@ -285,4 +287,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `scan-form-shadow-06` |
 | `scan-receipt-07` |
 | `scan-tilted-08` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `44_coloured_underlined_hyperlinks` | `f4e0d0b33f6d2398` |
 

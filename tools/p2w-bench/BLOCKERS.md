@@ -410,3 +410,50 @@ sits one directory above the live store `tools/p2w-bench/txt/RANKING-TXT.csv` an
 206 documents (213 rows / 64 failing, against 244 rows / 4 failing). Its own README says *"STALE. Do
 not read this file for the txt state."* This run read it first and quoted 64 failing `.txt` documents
 before catching it. The `.txt` leg is at **240 of 244** — 3 documents from target, not 10.
+
+## 2026-12-23 18:10 IST - watchdog: the row did not move, three slots produced nothing, and this watchdog has no cron tool
+
+**Row: today's trend row is unchanged on two of four columns.** `.docx open` 161 against the previous
+row's 161, `.txt failing` 9 against 9. The fixer attempts beside them are the last three closed runs:
+0 attempts, then 3 attempts, then 0 attempts, with `docs_improved` 0 in all three and
+`produced_nothing` true on all three. The two most recent are consecutive, which is the stall
+condition the brief names.
+
+**Row: this watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.**
+STEP 3 and STEP 4 A/B could not run and did not run. The call it would have made is
+`cron(action="list")` to read `last_run_status`, `next_fire_at` and `last_run_at` for both fixer crons,
+and for a zombie `cron(action="delete", cron_id="<id>")` followed by `cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>)`. Nothing about the two fixer crons' health is known from
+this pass, and this entry must not be read as clearing them. This is a missing tool, not a decision
+that needs a person: whoever owns this agent needs to give the watchdog a `cron` tool, or the
+suppressed-fire and zombie-run failures have no automated answer at all.
+
+**What was run, and what was refused:**
+
+* `round.py --reopen` - refused, phase is `fix`, not done. Nothing to reopen.
+* `round.py --release-fixer --force` - **not** run. ROUND.json carries a claim 0.1 h old
+  (`fixer_started` 12:31:35 UTC) with no beat since 11:03:08 UTC. A claim that young is not evidence of
+  a dead run, and force-releasing it is the same double-run defect already recorded at 15:34 today,
+  where a second claim put the clone into a rebase with five conflicted state files. The ledger's own
+  45-minute rule is about a stale beat with no new claim; a fresh claim is the other case.
+* `docs-rank.py` - run, because health.py reported the documents table STALE. It rebuilt
+  `benchmarks/DOCS-RANKING-GOOGLE.md` (216 failing, 27 clean, 0 refused, 1 stale) and health.py now
+  reads the table as up to date. That was an instrument repair, not a measurement.
+* `progress.py --amend` - run. Today's row had been written as google 4/27 against a live 8/27 and
+  txt 4 against a live 9; the amend rewrote it from the live tables to 28/244 and 9, naming what it
+  used to say. No past row was touched.
+
+**Not released, not parked, and why:** `docx open` has read 161 on every row since 19 Dec - five
+consecutive rows. That is the flat line STEP 5 asks to be decided rather than handed on, so it is
+decided here. It is **not** parked with `classpick.py --exhaust`, because `.docx open` is a
+distribution metric (share@5px above 1.0 across 243 scored documents), not a named class, and
+`--exhaust` parks a class. The corpus is also not stalled in the sense STEP 5 means: Google clean went
+26 to 28 across the same two rows, and an engine patch landed today at 11:49 UTC moving
+`40_link_targets` from 41/42 to 42/42 in Google. The secondary LibreOffice proxy is flat while the
+primary renderer moves. **What would overturn this:** two more rows with `.docx open` still 161 *and*
+Google clean flat, which would make it a real stall in the primary metric and not a proxy artefact.
+
+**Unresolved instrument, carried from the earlier entries:** `measure-google` reads `unreadable` on this
+pod because 243 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not built here. The
+watchdog cannot see whether the Google stage is stopped, only that it cannot compare. The remedy is
+`corpus-convert.py --ensure`, which is the measure stage's work and not a watchdog pass.
