@@ -1,11 +1,3 @@
-| 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
-| 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
-| 22 Dec 22:41 | fixer | slot claimed - fixer running |
 | 22 Dec 22:41 | fixer | slot claimed - fixer running |
 | 22 Dec 22:42 | fixer | slot claimed - fixer running |
 | 22 Dec 22:43 | fixer | slot claimed - fixer running |
@@ -198,4 +190,11 @@
 | 23 Dec 10:09 | fixer | slot claimed - fixer running |
 | 23 Dec 10:09 | fixer | slot claimed - fixer running |
 | 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
+| 23 Dec 10:41 | fixer | slot claimed - fixer running |
 | 23 Dec 10:41 | fixer | slot claimed - fixer running |

@@ -2852,3 +2852,16 @@
 {"t": 1798002649.2924497, "ist": "10:40:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798002669.2511306, "ist": "10:41:09", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798002669.2995412, "ist": "10:41:09", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798002737.3713703, "ist": "10:42:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002747.9962046, "ist": "10:42:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002755.7877378, "ist": "10:42:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002762.1336994, "ist": "10:42:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002768.8665562, "ist": "10:42:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002806.9787893, "ist": "10:43:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002817.3607404, "ist": "10:43:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002839.8190398, "ist": "10:43:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002850.0677803, "ist": "10:44:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002868.6302664, "ist": "10:44:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002876.217543, "ist": "10:44:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002882.5703018, "ist": "10:44:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002889.2770212, "ist": "10:44:49", "ev": "beat", "d": "pending.py: reading the pending gate"}

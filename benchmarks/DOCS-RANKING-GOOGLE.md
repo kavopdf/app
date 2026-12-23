@@ -17,8 +17,8 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 45 |
-| 2 | 49 |
-| 3 | 40 |
+| 2 | 48 |
+| 3 | 41 |
 | 4 | 17 |
 | 5 | 22 |
 | 6 | 8 |
@@ -127,7 +127,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `question-paper-marks-right-margin` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `salary-slip-corporate` | **2** | `18_displacement`, `53_embedded_faces` |
 | `salary-slip-factory-wages` | **2** | `18_displacement`, `59_shape_anchor` |
-| `table-across-page-break-repeated-header` | **2** | `18_displacement`, `44_header_footer` |
 | `table-inside-two-column-page` | **2** | `18_displacement`, `23_line_pitch` |
 | `very-long-single-column-table` | **2** | `18_displacement`, `44_header_footer` |
 | `306_clinical_protocol_synopsis` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
@@ -169,6 +168,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
 | `price-list-right-aligned-amounts` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
+| `table-across-page-break-repeated-header` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
 | `28_value_overflows_cell_txtpos` | **4** | `18_displacement`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |

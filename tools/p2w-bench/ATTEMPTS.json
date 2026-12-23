@@ -2403,12 +2403,40 @@
   "last_attempt": "2026-12-19T21:50Z",
   "state": "open"
  },
+ "defect-group-closed:line-order": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:43",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-23T05:13Z",
+  "skipped_at": "2026-12-23T05:13Z",
+  "state": "skipped",
+  "why": "VERIFIED CLOSED on the engine in the tree (64b0ff96fafdab9b): the .txt of all 244 documents was converted and all twelve verify_txt checks run; 0 of the 11 corpus documents this group's four findings name (09_stamp_font_not_embedded, 305_vaccination_certificate, 330_cad_drawing_sheet, 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 39_small_caps_letter_spacing, 65_two_col_full_width_figure_caption, 70_magazine_drop_cap_photo_caption, 46_chart_coloured_labels_body_text, ...) fails t08_line_order. The only document failing t08 today is legal-pleading-us-02, which is not in this group's scope and carries its own pending row (kind txt)."
+ },
  "defect-group-closed:ocr": {
   "attempts": 1,
   "history": [],
   "last_attempt": "2026-12-09T05:57Z",
   "state": "skipped",
   "why": "reached 1 attempts without closing"
+ },
+ "defect-group-closed:symbol": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:43",
+    "outcome": "verification-failed",
+    "reason": "VERIFICATION FAILS: the group is filed as CLOSED (every file refutes, none says land) but the check it owns still fails on a document it names. Measured on engine 64b0ff96fafdab9b, all 244 .txt converted and all twelve verify_txt checks run: Prakashan_Print_Fidelity_Handbook fails t03_symbols and t07_symbol_counts. So the refutation does not hold for the whole class and this row is NOT skipped - it is mis-filed as defect-group-closed and pending.py should carry it as an open defect group."
+   }
+  ],
+  "last_attempt": "2026-12-23T05:13Z",
+  "reset_at": "2026-12-23T05:13Z",
+  "state": "open",
+  "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:page-count": {
   "attempts": 6,

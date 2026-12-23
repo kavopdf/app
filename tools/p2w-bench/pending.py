@@ -172,6 +172,11 @@ def _gate_first(items):
     return sorted(items, key=lambda it: 0 if ("%s:%s" % (it.get("kind"), it.get("who"))) in open_ids else 1)
 
 
+# Outcomes a skip.py history entry can carry that mean the row is NOT decided: the attempt ran and
+# found the work still owed. Kept here as data so a reader can see the whole vocabulary in one place.
+_UNDECIDED_OUTCOMES = ("verification-failed", "still-failing", "not-decided")
+
+
 def _skipped_ids():
     """Ids that skip.py has marked skipped. These are not work any more."""
     return set(k for k, v in _skip_state().items()
@@ -234,8 +239,23 @@ def _apply_skip(items):
         # mandatory rule attempt.py applies: a refusal outranks the budget.
         _lim = _limit_for(_i)
         if _lim:
-            _n_tried = (_skip_state().get(_id) or {}).get("attempts") or 0
-            if (_n_tried >= _lim and not _refusals
+            _rec = _skip_state().get(_id) or {}
+            _n_tried = _rec.get("attempts") or 0
+            # AN ATTEMPT THAT PROVED THE WORK IS STILL OWED IS NOT A SPENT BUDGET.
+            #
+            # The spent rule above drops a row at its limit because "a budget already spent is not
+            # work". True for a row whose attempts tried and failed to land. FALSE for a
+            # `defect-group-closed` row, whose one attempt is a VERIFICATION: if the verification
+            # finds the class still failing, the row has not been decided - it has been proved open,
+            # and dropping it is the detector going quiet exactly when it fired.
+            #
+            # Measured 23 Dec: `defect-group-closed:symbol` was verified against the stores, its own
+            # check t03_symbols still failed on Prakashan_Print_Fidelity_Handbook, the attempt was
+            # recorded with outcome `verification-failed`, and this rule then removed the row from
+            # the queue at 1 of 1 - a failing class with no row anywhere. The outcome is read from
+            # skip.py's own record, so the two tools cannot disagree about what was decided.
+            _undecided = (_rec.get("history") or [{}])[-1].get("outcome") in _UNDECIDED_OUTCOMES
+            if (_n_tried >= _lim and not _refusals and not _undecided
                     and str(_i.get("kind")) not in ("page-count", "page-count-lo")):
                 _gone += 1
                 _spent += 1

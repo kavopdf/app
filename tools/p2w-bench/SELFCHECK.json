@@ -1,8 +1,6 @@
 {
- "at": "2026-12-23T03:36:47Z",
- "broken": {
-  "test_rank.py": "ValueError: invalid literal for int() with base 10: ''"
- },
- "ok": 193,
- "total": 194
+ "at": "2026-12-23T05:12:13Z",
+ "broken": {},
+ "ok": 195,
+ "total": 195
 }
