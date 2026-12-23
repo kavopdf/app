@@ -226,13 +226,13 @@ scan-form-clean-05,5,5,0,7,,clean,0
 scan-form-shadow-06,5,5,0,7,,clean,0
 scan-receipt-07,5,5,0,7,,clean,0
 scan-tilted-08,5,5,0,7,,clean,0
-script-bengali-02,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-bengali-02,9,9,0,3,,clean,2
 script-devanagari-heavy-08,9,9,0,3,,clean,2
 script-gujarati-04,10,10,0,2,,clean,2
-script-kannada-05,8,6,2,4,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
-script-malayalam-06,8,6,2,4,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,3
+script-kannada-05,8,8,0,4,,clean,2
+script-malayalam-06,8,8,0,4,,clean,3
 script-mixed-indian-07,9,9,0,3,,clean,0
-script-tamil-01,9,7,2,3,t01_word_accuracy t07_symbol_counts,t01_word_accuracy + t07_symbol_counts,2
+script-tamil-01,9,9,0,3,,clean,2
 script-telugu-03,9,8,1,3,t12_word_invention,t12_word_invention,4
 table-across-page-break-repeated-header,11,11,0,1,,clean,0
 table-inside-two-column-page,10,10,0,2,,clean,0

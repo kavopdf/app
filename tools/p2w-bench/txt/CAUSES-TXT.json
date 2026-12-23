@@ -1602,12 +1602,9 @@
  "script-bengali-02": {
   "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-devanagari-heavy-08": {
   "applicable": 9,
@@ -1626,22 +1623,16 @@
  "script-kannada-05": {
   "applicable": 8,
   "baseline_failed": 2,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-malayalam-06": {
   "applicable": 8,
   "baseline_failed": 3,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-mixed-indian-07": {
   "applicable": 9,
@@ -1653,12 +1644,9 @@
  "script-tamil-01": {
   "applicable": 9,
   "baseline_failed": 2,
-  "cause": "t01_word_accuracy + t07_symbol_counts",
-  "failed": 2,
-  "failed_ids": [
-   "t01_word_accuracy",
-   "t07_symbol_counts"
-  ]
+  "cause": "clean",
+  "failed": 0,
+  "failed_ids": []
  },
  "script-telugu-03": {
   "applicable": 9,
