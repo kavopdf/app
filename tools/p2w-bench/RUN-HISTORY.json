@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1797301437.5097625,
-  "started": "07:53",
-  "ended_ts": 1797302531.9032671,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 18.2
- },
- {
   "agents": [
    "00_ppixel-leg-01",
    "gategoogle-first-01"
@@ -1076,5 +1060,26 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 21.1
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "class": "t01_word_accuracy",
+  "counted": [
+   [
+    "t01_word_accuracy",
+    1
+   ]
+  ],
+  "docs_improved": 1,
+  "ended": "(never)",
+  "ended_ts": 1797984728.852909,
+  "kept": 1,
+  "started": "05:14",
+  "started_ts": 1797983093.2723663,
+  "window_for_claim": 1797983093.2723663,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 27.3
  }
 ]

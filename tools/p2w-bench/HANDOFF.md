@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 166 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 215 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| measB-01 | measurement | B | the exact copy-pasteable measure loop: pod-prep, build-engine, corpus- | 01:22 | 01:10 | running |  |
 | 0411A-01 | 041122 page count | A | does a page-count-neutral variant of the tmScale size fix exist - repr | 02:44 | 21:10 | running |  |
 | 18_dB-02 | 18_displacement residual | B | shape of the 217-document residual from the committed store - 31 flat  | 02:44 | 21:40 | running |  |
 | regrA-01 | regression:041122-Account_Opening_Form | A | diagnose the +83 line wrap and the 1 pt body, and propose a patch | 03:38 | 03:36 | running |  |
@@ -59,15 +58,14 @@ unfinished work, not as a result.
 | openB-01 | open:bank-statement-5-pages | B | what trHeight schedule tracks an arbitrary pitch in both renderers | 01:05 | 00:55 | landed | FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md |
 | tablA-01 | txt:Prakashan_Print_Fidelity_Handbook | A | locate the PdfToWord code that turns one visual table into two - the p | 01:28 | 01:28 | landed | no result: it ran with an empty sandbox, no repo files passed, and reported that instead of inventing line numbers |
 | tablB-01 | txt:Prakashan_Print_Fidelity_Handbook | B | given the 712-line table-detector excerpt, which builder emits table B | 01:31 | 01:31 | landed | proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables |
+| Tami1-01 | Tamil glyph diff | 1 | which of the 2 missing Tamil characters is a real .txt loss - no corpu | 05:53 | 05:31 | running |  |
+| Tami2-01 | Tamil deficit verdict | 2 | both missing chars are census false positives: /ActualText naming a cl | 05:53 | 05:44 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:19` attempt 2 on open:form16-part-b -> reverted (0/1 moved)
-- `16:24` attempt 3 on open:form16-part-b -> reverted (0/47 moved)
-- `16:38` agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti
 - `17:48` attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)
 - `17:50` agent deployed: open:balance-sheet-and-profit-loss / A - which engine code places the header band, the body table start and the foot line
 - `19:39` agent deployed: open:balance-sheet-and-profit-loss / A - which XML construct makes Google lay a taller table row than the writer declares
@@ -90,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:41` attempt 1 on txt:eq-matrix-05 -> reverted
 - `03:20` attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)
 - `03:21` attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)
+- `05:41` attempt 4 on t01_word_accuracy -> kept
+- `05:53` agent deployed: Tamil glyph diff / 1 - which of the 2 missing Tamil characters is a real .txt loss - no corpus files in
+- `05:53` agent deployed: Tamil deficit verdict / 2 - both missing chars are census false positives: /ActualText naming a cluster base
 
 ## Where the rest of the state lives
 

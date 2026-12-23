@@ -1921,3 +1921,7 @@
 {"_list": "notes", "_entry": {"at": "21:21", "text": "attempt 2 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"}}
 {"_list": "notes", "_entry": {"at": "21:33", "text": "attempt 4 on regression:05_round_company_seal_curved_text -> reverted (0/42 moved)"}}
 {"_list": "notes", "_entry": {"at": "23:02", "text": "agent deployed: pending-list leverage analysis / Explore - ranked the 177 pending rows by failing check and named the rows that fail only 1"}}
+{"_list": "notes", "_entry": {"at": "23:37", "text": "attempt 1 on regression:041122-Account_Opening_Form -> reverted"}}
+{"_list": "notes", "_entry": {"at": "01:14", "text": "attempt 37 on 18_displacement -> reverted"}}
+{"_list": "notes", "_entry": {"at": "01:19", "text": "attempt 38 on 18_displacement -> reverted"}}
+{"_list": "agents", "_entry": {"id": "measB-01", "class": "measurement", "angle": "B", "question": "the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, gcheck release-asset route, regress, attempt recording; prerequisites and gotchas (42 checks is stale, 50 at HEAD)", "expected": "01:10", "deployed": "01:22", "status": "running", "finding": "", "deployed_at": "2026-12-22T01:22"}}

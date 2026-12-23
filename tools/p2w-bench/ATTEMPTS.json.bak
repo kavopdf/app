@@ -2547,6 +2547,18 @@
     "outcome": "reverted",
     "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
     "total": 1
+   },
+   {
+    "at": "2026-12-23 03:20",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS.",
+    "total": 1
    }
   ],
   "last": "23 Dec 03:20",
@@ -2556,13 +2568,16 @@
   "last_moved_from": "proxy",
   "last_total": 1,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+  "reason": "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS.",
   "reasons": [
-   "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms."
+   "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
+   "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS."
   ],
-  "state": "open"
+  "state": "open",
+  "suspect": 1
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
@@ -6927,7 +6942,7 @@
   "why": "reached 3 attempts without closing"
  },
  "t01_word_accuracy": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -6953,23 +6968,40 @@
     "outcome": "kept",
     "reason": "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly fail",
     "total": null
+   },
+   {
+    "at": "2026-12-23 05:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 3,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
+    "total": null
    }
   ],
-  "last": null,
-  "last_engine": "8c2eef47",
+  "last": "23 Dec 05:29",
+  "last_engine": "d891234b6",
   "last_moved": 5,
   "last_total": 244,
   "outcomes": [
    "kept",
+   "kept",
    "kept"
   ],
-  "reason": "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing.",
+  "reason": "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
   "reasons": [
    "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
-   "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing."
+   "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing.",
+   "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "23 Dec 05:29",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "t06_encoding": {
   "attempts": 1,
@@ -7172,7 +7204,7 @@
   "state": "open"
  },
  "txt:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 01:36",
@@ -7190,19 +7222,32 @@
     "outcome": "reverted",
     "reason": "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
     "total": 0
+   },
+   {
+    "at": "2026-12-23 04:13",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "mark-edge guard + textOf.baseAfterMark cluster repair - built, measured on 9 documents, reverted"
+    },
+    "outcome": "reverted",
+    "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
    }
   ],
   "last": "23 Dec 01:36",
-  "last_attempt": "2026-12-22T20:06Z",
+  "last_attempt": "2026-12-22T22:43Z",
   "last_engine": "d891234b6",
   "outcomes": [
    "reverted"
   ],
-  "reason": "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
+  "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines.",
   "reasons": [
-   "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed."
+   "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
+   "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 3 attempts without closing"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

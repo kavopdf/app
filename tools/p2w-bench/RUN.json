@@ -1,10 +1,20 @@
 {
- "agents": [],
+ "agents": [
+  "Tami1-01",
+  "Tami2-01"
+ ],
  "attempts": 2,
- "docs_improved": 0,
+ "class": "t01_word_accuracy",
+ "counted": [
+  [
+   "t01_word_accuracy",
+   1
+  ]
+ ],
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "started": "05:14",
  "started_ts": 1797983093.2723663,
  "window_for_claim": 1797983093.2723663

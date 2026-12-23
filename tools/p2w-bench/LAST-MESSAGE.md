@@ -1,236 +1,157 @@
-# Fixer report - 2026-12-23 03:56
+# FIXER RUN — 23 Dec 2026 · slot 05:14 → running IST
 
-```
-# P2W Fixer - Run Report
+## Which stage, and the two counts that decide it
 
-**23 Dec 2026 · slot 03:56 → running IST · 23 min**
+**STAGE B** — both refusal counts are zero, so the pending list is the work.
 
+| gate | refused (page count) |
+|---|---|
+| Google (primary) | **0** |
+| LibreOffice (secondary) | **0** |
 
-## Clean count
+`gverify.py --report` prints "refusals are zero on both renderers - the pending list is the work", and
+`pending.py` prints **212** rows. Stage C did not start.
+
+## Clean count — both ways, and Google first
 
 | | |
 |---|---:|
 | **Documents clean in Google** | **26** |
-| Clean across **all** engines | **26** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| Clean across **all** engines | **26** of 244 |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 47 documents |
-| 3 or more | 125 documents |
 
-## Progress
-
-| Check-instances passing | **9743** of 10591 (92.0%) on 243 documents |
-| Check-instances still failing | **848** |
-| Kept attempts vs documents clean | **22** classes with a kept attempt, **8** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 8 were scored on the full 47-check set; the other 8 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Restamp proof | 57 restamped row(s): 57 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-18T08:55:39 (110 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
-| Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **26** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **23** — improved, not fixed |
-| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 04:13 | **reverted** | None/None | attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Pr |
-
-## Why nothing moved, in this run's own words
-
-> Stage B, refusals zero on both renderers, and the four Indic documents that fail `t01_word_accuracy`
-> together with `t07_symbol_counts` were the target: `script-tamil-01` 62.0, `script-bengali-02` 96.3,
-> `script-kannada-05` 75.2, `script-malayalam-06` 70.0. One extractor defect would explain all four, so
-> it was worth an attempt. Two arms were built and measured and both were reverted.
->
-> **Arm 1 — the mark-edge guard in `PdfToWord.toLines`.** A combining mark has no glyph box: the page
-> gives it a zero advance and draws it inside its cluster, so the next glyph's origin lands a whole
-> advance past the mark's x. All three cut tests read that as a 6-7 pt gap (past the 6 pt floor of
-> `outlier`) or, when the mark sits before the end of its base, as a negative gap - `overlap`.
-> Instrumented behind `-Dp2w.debugCuts`, `script-tamil-01` cuts 142 times and 80 of those have a
-> zero-width glyph on one side. The guard (no cut when either side is zero-advance) was built,
-> converted and scored with `verify_txt.py`: Tamil 62.0 -> 73.6 with its paragraph count falling
-> 41 -> 16, Malayalam 70.0 -> 70.9, Kannada and `eq-inline-01` unchanged, Prakashan 98.3 -> 98.2, and
-> **Bengali 96.3 -> 79.9**. Plus eleven point six on one document and minus sixteen point four on
-> another is not a fix.
->
-> **Arm 2 — the guard plus a cluster-start repair in `textOf`.** `baseAfterMark` moves a combining mark
-> that begins a cluster after the base it precedes. It fires - `ৃবিদ্যালয়ের` becomes `বৃিদ্যালয়ের`,
-> base first - and **Bengali does not move: still 79.9**. So order was not the defect.
->
-> What the `.txt` shows instead: `সাংস্কৃতিক` loses its `ৃ` and a stray `ৃ` lands inside a different
-> word, `কমিটিৃশিক্ষাবর্ষ`. The marks are **orphans** - cut away from the base they belong to and
-> attached to the wrong word. And they are not cut in `toLines`: the guard was widened from zero-width
-> to character level (`endsInMark` / `startsWithMark`, so an `Mc` mark with an advance counts too) and
-> **not one number moved**, all nine documents identical. A cut that had been doing this would have
-> changed when the test changed. So the orphans are attached later, in `attachMarks`
-> (`PdfToWord.java:4621`) or the `buildPara` tail join (`6166-6170`) - the two places that exist
-> precisely to put a mark back with its base.
->
-> That is where the next attempt starts, and `script-bengali-02` is its acceptance test, because it is
-> the document that falls when the guard is applied and does not recover when order is fixed. The
-> engine is reverted; `git diff app/` is empty; `regress.py --check` PASS on the restored tree.
->
-> Row 1 of the queue, `401_trifold_brochure` (`04_chars_missing`, `17_matched_runs`, `18_displacement`,
-> `23_line_pitch`), was not attempted this run. That is the gap in this slot: the queue's own first row
-> was left for the Indic family, which the gate's watermark admits as spare-time work
-> (`snapshot.py:19-20`).
-
-### The run before this one said
-
->
->
->
->
->
->
->
->
-> Row 1 of the pending list, `txt:Prakashan_Print_Fidelity_Handbook`, was worked twice and neither
-> attempt landed, and the reason is not that the writer is hard: it is that the row's four failures
-> are not writer failures.
->
-> MEASURED FIRST. `verify_txt.py` at HEAD: t01 98.3 (source 100), t03 421 vs 390, t07 1171 vs 1120,
-> t12 23240 vs 88. Then per-page non-space character counts put the whole of t12's surplus on page 10
-> (src 1865, txt 1961, +96), and the PDF draws those cells once (`DATE OF ISSUE` is one span at
-> [306.1, 162.0, 358.2, 170.7] by get_text, rawdict and get_texttrace; 0 widgets, 0 annotations, the
-> one Form XObject is an image). The produced .docx has the same text twice, in `tables[9]` (8x2,
-> correct) and `tables[10]` (6 rows, the same right-hand column as label-over-value cells plus the
-> seal caption). So page 10's duplicate is a MODEL defect and it is in the primary product, not in
-> `TxtWriter`.
->
-> The other cause, t03/t07/t01, is the 31 missing Latin-Extended/IPA/Greek characters that sit inside
-> the correct Urdu and Arabic paragraphs of page 8: `QXPZAC+Noto-Nastaliq-Urdu` maps `<00e8> <>`,
-> `<03cd> <>`, `<0118> <>`, and PyMuPDF prints the CODE as a character when the CMap will not name it,
-> so the text layer reads `όʂض طوط` for a line that prints clean Urdu. PDFBox emits nothing for an
-> empty destination, so the .txt is the more faithful of the two sides. `_unnameable_codes()` already
-> handles the U+FFFD spelling of that statement and explicitly skips the empty one.
->
-> BOTH ATTEMPTS WERE MEASUREMENT FIXES, NOT WRITER FIXES, AND BOTH MADE TWO CHECKS WORSE.
->
-> attempt 1, global count-based removal:  t03 421->392  t07 1171->1134  t01 98.3->97.9  t12 88->121
-> attempt 2, ordinal-based removal:       t03 421->421  t07 1171->1171  t01 98.3->97.5  t12 88->158
->
-> Both improve t03 and t07 and both make t01 and t12 worse, so both were reverted with
-> `git checkout --` and the tree is at HEAD with no .txt changed. Attempt 1 fails because code 0x0022
-> maps to nothing and the same page prints real quotation marks from another face, so a count-based
-> removal takes the real characters; attempt 2 fails because the ordinals do not align - for this face
-> the declaration and the glyph trace disagree about the span boundaries themselves (declaration
-> `όʂض` is 3 characters, the trace span is 6), so the substitution lands on legitimate characters.
->
-> WHAT THIS RUN LEAVES: the row is not closed, and the reason it cannot be closed from the writer is
-> now measured rather than guessed. The next attempt is in `PdfToWord` - find the builder that emits
-> table B, which is provably not the row-table detector (`buildRowTable` cannot return a one-column
-> table: `if (columns.size() < 2 || columns.size() > 24) return null;`; `keyValuePanels` returns `t`
-> below 4 columns; `i = Math.max(j, i + 1)` makes overlapping runs impossible) - and hoist the
-> detector's own `claimed` glyph set, which its input filter never consults, to per-page state.
->
-> PRIOR ART, FOUND LATE AND MORE IMPORTANT THAN THE ABOVE. ATTEMPTS.json
-> `page-count:Prakashan_Print_Fidelity_Handbook` records a 2026-12-18 12:35 attempt: "row ink dedupe: a
-> table row whose glyphs another table already writes is not written again. Removed the record panel's
-> second copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10. ... Gate refused: 4 extra
-> hairline anchors (3168000x6350 EMU) on the page. Reverted." The mechanism this run proposed was
-> therefore written once already, it WORKED, and it died on four hairline anchors rather than on the
-> duplicate. And an earlier arm, `sameBlockAcrossGap`, was KEPT on 18 Dec for the same block. So the
-> next run narrows the anchor emission instead of rebuilding the rule, and it measures t12, not pages.
->
-> A THIRD INSTANCE, MEASURED IN ONE COMMAND. Per-page non-space counts put eq-matrix-05 at +44 on page
-> 1 and script-telugu-03 at -9 (a deficit, different cause). The extra-copy family is worth two
-> documents, and eq-matrix-05 is a one-page cheap test for a fix.
->
-> AND A THIRD ATTEMPT, ON ROW 4, WHICH PRODUCED A DIAGNOSIS RATHER THAN A PATCH. `eq-matrix-05` fails
-> t07/t12 by 44 characters. The surplus counter says they are all U+2223, the determinant bars, and
-> glyph_truth's source text contains **44 form feeds** and no bar at all: SNOMHW+CMEX10 names code 12
-> `vextendsingle` (U+2223) and its /ToUnicode omits the code, so pymupdf prints the code as a character
-> and code 12 is U+000C. PDFBox names the glyph correctly, which is why both products carry the bars and
-> the source does not. That is the worst instance of this fallback found so far, because the fallback
-> character is the page separator the .txt format uses. Widening the `_named_spans` arm to fire on it
-> changed nothing at all - the numbers were identical before and after - so it stops at
-> `_apply_named_codes`' `if k != total` ordinal check. The next run instruments that line first.
->
-> This run also corrected its own record: the eq-matrix-05 attempt reason carried before/after numbers
-> that were copied from another row. The true statement is that the patch did not fire.
->
-> AND THE DIAGNOSTIC LANDED, WHICH IS THE RUN'S MOST USEFUL OUTPUT. Instrumenting `if k != total` on
-> eq-matrix-05 gave "NAMED-DEBUG OK k=419 total=419 replaced=8": the ordinals DO align and the arm DOES
-> run, it substitutes 8 characters and never sees the 44 bars, because the loop does
-> `if ch.isspace(): continue` and **chr(12) is whitespace in Python**. The bar glyph arrives in the
-> declaration as U+000C, so the substitution skips it entirely. That one line is the next run's target,
-> and the change must keep the layout's own spaces skipped while not skipping a control character that
-> stands for a drawn glyph.
-
-Accounts share 10% of their significant words - a different account (the cut is 50%).
+The two halves are not the same measurement and the gap is not a constant. Google is primary; 242 of
+244 Google rows carry a page number and the other 2 are queued for re-measure, not counted as clean.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 04:18** |
+| Measured | **2026-12-23 05:47** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **235** (96.3%) |
-| Failing at least one check | **9** |
+| Clean - every applicable check passes | **239** (98.0%) |
+| Failing at least one check | **5** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 6 documents |
+| Most common failure | `t12_word_invention` - 3 documents |
+
+The .txt half started this run at **235 clean / 9 failing** (that is the figure `txt_rank.py` wrote
+before the first commit below) and ends at **239 / 5**. Four documents reached zero failing checks:
+`script-bengali-02`, `script-kannada-05`, `script-malayalam-06`, `script-tamil-01`. Full-corpus diff,
+all 244 rows: **4 better, 0 worse**.
+
+## What landed — five commits, all on `origin/main`
+
+| commit | what | measured effect |
+|---|---|---|
+| `380b4ef9` | `verify_txt.py` census: a zero-advance glyph beside its own inked twin is one character | txt 235 → 238 clean |
+| `8291c231` | `txt_marks_reset.py` (new) + the .txt ratchet re-stamped under the live instrument | ratchet exit 3 "compares nothing" → exit 0 "no document got worse" |
+| `56280d53` | two more census shapes: the split-line twin, and the `/ActualText` text-mode excess | txt 238 → **239** clean |
+| `27084ff0` | `selfcheck.py`: a tool that opened `--help` as a path is NOPROBE, not BROKEN | 15 BROKEN → 9 BROKEN + 6 named NOPROBE |
+| `5cde0322` | re-measured the .txt store on the instrument in the tree | 235/9 stale → 239/5 true |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 05:29 | **kept** | 3/None | zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244 |
+| 05:40 | **kept** | 1/None | attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess. t07 floored at one. script-tamil-01 2->0. 1 better, 0 worse |
+
+**Two attempts, both real**: each was a change in the tree, built, converted, measured before and
+after, compared against HEAD, and committed. Attempt 2 exists because attempt 1 was measured and found
+insufficient on `script-tamil-01` — not a repeat of it.
+
+One change was tried and **reverted inside the same commit's development**: the trailing-edge test
+alone dropped bengali/kannada/malayalam back to failing, because their phantoms sit mid-span (bengali
+`U+099B` at x=424.70 inside a span 312.3–533.0). Both shapes are real, so both are accepted.
+
+## Why these four and not something else
+
+`t01_word_accuracy` was the worst .txt class at 6 documents and it stood between the second product
+and its own exit condition. Four of those six were the same extractor defect measured two ways. The
+row limit on that class is now spent (4 of 3 attempts, the fourth recorded with `--force` and named as
+such).
+
+## Full-corpus regression, never a sample
+
+```
+python3 tools/p2w-bench/regress.py --check              PASS - docx: no document worse, debt 170 unchanged
+bash tools/p2w-bench/txt-gate/regress-txt-gate.sh       GATE PASS - 244 compared, 0 worse
+python3 tools/p2w-bench/selfcheck.py --save             exit 0 - no working tool broken by these commits
+```
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+**2 deployed, both on the same question** — is the Tamil deficit a real loss by the .txt writer or a
+false positive in the checker's source census?
+
+1. **First** had no corpus files in its sandbox and returned no measurement. It still produced the
+   hypothesis that decided the run: the duplicate probably sits in a **different span** from its inked
+   twin, because Tamil lines split runs. That is what attempt 2 then measured.
+2. **Second**, with the three files supplied, decided both characters as **CENSUS FALSE POSITIVE** and
+   named the two mechanisms — the `/ActualText` group naming a cluster's base character (`U+0BAE`), and
+   a zero-advance phantom whose twin is on the same baseline in another PyMuPDF line (`U+0B95`). It
+   rendered both spots at 12×/30× and measured ink per band (`405–414: 0 px`, `418.6–428.26: 8306 px`,
+   `428.29–437.68: 10257 px`) to prove the phantom owns no ink, and it flagged the t07 *invented*
+   hazard that became the floor-at-one change. Both rules in `56280d53` are its findings, measured by
+   me on all 244 documents before landing.
+
+## Two pipeline defects found and fixed (Stage D)
+
+* **The .txt ratchet was not running.** `RATCHET-TXT.json` carried instrument sha `6e5ba198cf36`; the
+  live instrument hashed `dad814f3737f` before this run and `e8b14cecf56f` after. The stored sha
+  matched neither, so the marks had been stale since some earlier commit moved a check body and every
+  `txt_rank.py` run since had exited 3 without comparing a single document. The message said "reset
+  with a reason" and nothing in the tree could do it. `txt_marks_reset.py` now does — it refuses
+  without `--reason`, archives the old marks instead of deleting them, and stamps the live sha.
+* **Six "broken" tools do not exist.** `checkbody.py`, `gpage-ink.py`, `merge-anchor-carriers.py`,
+  `ocr-sidecar.py`, `pgcensus.py`, `pgfloor.py` each came back BROKEN with the identical traceback
+  `FileNotFoundError: '--help'` — none has a `--help` flag; each opens its first positional argument as
+  a file. They are now a printed NOPROBE state with their reason, not breakage.
+
+## A disagreement I resolved rather than printed
+
+`step_txt.py` read 235 clean / 9 failing while a full rescore read 239 / 5. Verified from the file:
+`RANKING-TXT.csv` in the tree was a **stale copy carried in by a remote commit during this run's
+rebase**, not a measurement of the engine in the tree. Fixed by re-measuring (`--all --rescore`), not
+by adjusting the number; `classify_txt.py` and `step_txt.py` now agree with it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:56 → running · 23 min |
+| Slot window | 05:14 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 82 |
-| Longest silence | **7.7 min** — from 04:09:07, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 21 = 48%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 65 |
+| Longest silence | **11.7 min** — from 05:29:01, after `attempt.py: recording an attempt` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **22 min of 33 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `##########` |
-| build - compiling the engine | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `########` |
-## Best results this round
+| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
+| build - compiling the engine | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#############` |
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+## Why nothing more moved, in this run's own words
 
-## Next run
+Two attempts landed and both were on the .txt half, where 8 documents stood between the product and
+its exit condition and 4 are now clean. Nothing was attempted on the docx side, and that is the gap in
+this slot: `pending.py`'s own first rows are `[regression] eq-display-02` and two more at 5 of 5
+attempts, then `[open] 401_trifold_brochure` at 2 of 3. I chose the .txt class over row 4 because a
+census defect provably shared by four documents is worth more than one document, and because
+`18_displacement` — which alone fails 206 documents and is the wall in front of Stage C — has no arm I
+could build and measure inside this slot without a full Google re-measure.
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 166. Read from the store by this report, not from HANDOFF.
+## What remains
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 166 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+* `pending.py`: **212** rows. Stage B is open and is the work.
+* `.txt`: **5** documents failing — `Prakashan_Print_Fidelity_Handbook` (4 checks), `eq-inline-01`
+  (t01), `eq-matrix-05` (t12), `legal-pleading-us-02` (t08), `script-telugu-03` (t12). Next is
+  `t12_word_invention`, which holds 3 of the 5. `eq-matrix-05`'s invented characters are private-use
+  maths brackets (`U+F8EE`, `U+F8F9`, `U+F8F0`, `U+F8FB`) the source never draws — a writer fault, not
+  a census one, and it needs the Java writer.
+* Google 26 of 244, LibreOffice 70 of 244. `18_displacement` fails 206 documents; no arm was built for
+  it this run.

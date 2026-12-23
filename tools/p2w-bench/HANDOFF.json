@@ -1,17 +1,6 @@
 {
  "agents": [
   {
-   "id": "measB-01",
-   "class": "measurement",
-   "angle": "B",
-   "question": "the exact copy-pasteable measure loop: pod-prep, build-engine, corpus-convert, gcheck release-asset route, regress, attempt recording; prerequisites and gotchas (42 checks is stale, 50 at HEAD)",
-   "expected": "01:10",
-   "deployed": "01:22",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T01:22"
-  },
-  {
    "id": "0411A-01",
    "class": "041122 page count",
    "angle": "A",
@@ -259,6 +248,28 @@
    "status": "landed",
    "finding": "proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables",
    "deployed_at": "2026-12-22T20:01"
+  },
+  {
+   "id": "Tami1-01",
+   "class": "Tamil glyph diff",
+   "angle": "1",
+   "question": "which of the 2 missing Tamil characters is a real .txt loss - no corpus files in its sandbox, but it produced the different-span hypothesis attempt 2 then measured",
+   "expected": "05:31",
+   "deployed": "05:53",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T05:53"
+  },
+  {
+   "id": "Tami2-01",
+   "class": "Tamil deficit verdict",
+   "angle": "2",
+   "question": "both missing chars are census false positives: /ActualText naming a cluster base char (U+0BAE) and a zero-advance phantom whose twin is on the same baseline in another line (U+0B95); rendered 12x/30x and measured ink per band; flagged the t07 invented hazard that became the floor-at-one change",
+   "expected": "05:44",
+   "deployed": "05:53",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T05:53"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -372,21 +383,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 166 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 215 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "23:37",
-   "text": "attempt 1 on regression:041122-Account_Opening_Form -> reverted"
-  },
-  {
-   "at": "01:14",
-   "text": "attempt 37 on 18_displacement -> reverted"
-  },
-  {
-   "at": "01:19",
-   "text": "attempt 38 on 18_displacement -> reverted"
-  },
   {
    "at": "01:22",
    "text": "agent deployed: 18_displacement / A - root cause of 18_displacement: 217/244 fail, 47 fail only it; three candidate en"
@@ -614,6 +613,18 @@
   {
    "at": "03:21",
    "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"
+  },
+  {
+   "at": "05:41",
+   "text": "attempt 4 on t01_word_accuracy -> kept"
+  },
+  {
+   "at": "05:53",
+   "text": "agent deployed: Tamil glyph diff / 1 - which of the 2 missing Tamil characters is a real .txt loss - no corpus files in"
+  },
+  {
+   "at": "05:53",
+   "text": "agent deployed: Tamil deficit verdict / 2 - both missing chars are census false positives: /ActualText naming a cluster base"
   }
  ],
  "plan": "",
