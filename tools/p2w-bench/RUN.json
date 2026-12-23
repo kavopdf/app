@@ -1,6 +1,10 @@
 {
- "agents": [],
+ "agents": [
+  "defeA-02",
+  "defeB-02"
+ ],
  "attempts": 3,
+ "class": "defect-group:image",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

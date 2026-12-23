@@ -1416,6 +1416,38 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "35_rotation": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-23 19:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stamp: a rotated stamp box carries its angle in a:xfrm rot - 10 documents +1 check in Goog"
+    },
+    "completed": 0,
+    "moved": 10,
+    "outcome": "kept",
+    "reason": "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus.",
+    "total": 244
+   }
+  ],
+  "last": "23 Dec 19:08",
+  "last_engine": "2449c5171",
+  "last_moved": 10,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus.",
+  "reasons": [
+   "stamp angle in a:xfrm rot: 10 documents gained 35_rotation in Google, 0 lost, 0 documents became fully clean. Landed as 2449c5171 + 6cfe2fd88, regress.py --check PASS on the full corpus."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "360_restaurant_menu": {
   "attempts": 2,
   "first_seen": null,
@@ -2297,10 +2329,58 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "defect-group-big:annotation": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 21:38",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-23T16:08Z",
+  "state": "open"
+ },
+ "defect-group-big:chars-missing": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 23:47",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 (23 Dec, this run) - THE ROW-MATE ATTACHMENT LEVER IS INERT ON ALL 244 DOCUMENTS, MEASURED, AND THE MECHANISM THE LAST FINDING NAMED DOES NOT OCCUR. Change A (the exact one-liner the 23 Dec finding proposed): addRowMates guard 'group.size() != 1' -> 'line.rowMates == null || !isRow(group)'. Built (engine 20097051ab5cba90), corpus converted 244/244, corpus-changed --record: 0 of 244 word/document.xml changed - because addRowMates() is only ever CALLED where a new group starts (group.size()==1), so the old guard was never the thing refusing a mate. Change B (the same guard plus addRowMates(group,line) after group.add(line) in the sameRow branch, so a line joining a row brings its claims): also 0 of 244 word/document.xml changed. Why, measured with -Dp2w.debugMate on eq-inline-01: the claim pass fires (4 claims: '= u2', '+ 2as, which is', 'm/k, so a stiber', 'and the'), all 4 are MATE-SKIPped by the grouping pass, and NOT ONE claimer reaches either attachment site - 'time t is s = ut +' and 'is U' never START a group and never JOINROW one; they join a PROSE paragraph through sameParagraph(), where attaching a field is refused by design ('a field from another column belongs beside its own line, not at the end of a sentence'). So the lost text is lost at the claim/prose boundary, not at the row boundary, and the row-mate construct cannot reach it. No document moved, Google clean stayed 28, LO clean stayed 74, refusals 0/0, tree reverted to ded5e02b6021dfbd and regress.py --check PASS. Arm 1 (release the claim) stays refuted by measurement: the released line is anchored as wps:txbx and Google drops the box."
+   }
+  ],
+  "last_attempt": "2026-12-23T18:17Z",
+  "state": "open"
+ },
+ "defect-group-big:column": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 00:46",
+    "outcome": "reverted",
+    "reason": "Applied TXT-RESIDUAL-REBASED (81 lines, PdfToWord.mergeRaisedFragments). Full-corpus A/B, both trees converted by corpus-convert: .txt clean 240->241, legal-pleading-us-02 t08_line_order fail->pass, 0 documents worse, non-space chars identical 1415/1415 (0 lost, 0 invented), lines 75->52 as 23 raised line-number fragments merged onto host lines. REVERTED because the docx leg is not certifiable: 22 documents' word/document.xml moved, eq-mixed-06 w:drawing/wp:anchor 12->36 and XML 59.6KB->86KB, and w:before-any grew on eq-mixed-06 65->73, form16-part-b 153->154, table-of-contents-dot-leaders 54->57, text-held-twice-shadow-text 46->47; regress.py --check REFUSED. Landing needs a Google re-measure of the 22 changed documents, which this run could not do."
+   }
+  ],
+  "last_attempt": "2026-12-23T19:16Z",
+  "state": "open"
+ },
  "defect-group-big:field": {
   "attempts": 2,
   "history": [],
   "last_attempt": "2026-12-09T00:06Z",
+  "state": "open"
+ },
+ "defect-group-big:font": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 21:59",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-23T16:29Z",
   "state": "open"
  },
  "defect-group-big:gate": {
@@ -2318,6 +2398,18 @@
    }
   ],
   "last_attempt": "2026-12-23T09:53Z",
+  "state": "open"
+ },
+ "defect-group-big:measurement": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 20:24",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - A PROPERTY-BUILT ARM COULD NOT BE MEASURED AT ALL. Every arm in this pipeline is a -D property ('the props ARE the change and the compiled classes are identical between HEAD and the arm'), so its .docx live in the arm's own output directory. gcheck.py's foreign-asset guard compared the release asset against /scratch/work/p2w/out only, so the arm's own build read as 'asset-is-not-this-build' and was refused: measured this run, gcheck --tag arm2-noautopage --stems 313,310 answered 'measured 0 of 2 (2 not measured, 2 refused-or-failed)'. The only way through was to overwrite the corpus build with the arm's bytes and copy the HEAD bytes back by hand afterwards - which is how a store gets a record that describes bytes nobody built. LANDED: gcheck.py --build-from DIR compares the asset against the arm's own build. Verified on the same asset: without it the guard returns 'asset-is-not-this-build ... 5958641b68a9518f vs 688c0c6a9bec940c'; with --build-from /scratch/work/arm2 it returns None (accepted). No verdict was written by the verification - the function was called directly, no Drive call, no store write."
+   }
+  ],
+  "last_attempt": "2026-12-23T14:54Z",
   "state": "open"
  },
  "defect-group-big:ocr": {
@@ -2456,7 +2548,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2487,10 +2579,15 @@
     "outcome": "reverted",
     "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
     "total": null
+   },
+   {
+    "at": "2026-12-23 20:24",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 - THE AUTO REWRITE IS NOT THE DRIFT'S CAUSE. New property -Dp2w.noautopage=1 (DocxWriter.NO_AUTO_PAGE, default off, HEAD bytes unchanged) stops the per-page auto rewrite so the page is written in the exact construct. Built (engine 136928e09007ec7d), 2 docs converted, Google before: 313_power_of_attorney 41/42 fail 18_displacement, dy +0.50 pt a LINE exactly (30 lines, -2.34 at the top to +12.88 at the bottom); 310_court_judgment 41/42, same slope. Google after: BOTH REFUSED 2 pages for 1 (313 page 2 = 10 words + 1 drawing, 310 page 2 = 2 words + 1 drawing). So the auto rewrite is what keeps these sheets at one page in Google, and the 0.5 pt a line is its PRICE, not its cause: Google lays the substituted face at 12.69 pt on 10 pt type where LibreOffice lays 12.19 pt, and the construct can satisfy only one. Refuted - nothing landed; the flag stays as a diagnostic, default off."
    }
   ],
   "last": "23 Dec 18:40",
-  "last_attempt": "2026-12-23T09:53Z",
+  "last_attempt": "2026-12-23T14:54Z",
   "last_engine": "c7f719a071",
   "outcomes": [
    "reverted"
@@ -2535,6 +2632,18 @@
   "reset_at": "2026-12-23T05:13Z",
   "state": "open",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
+ },
+ "defect-group:image": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 00:51",
+    "outcome": "reverted",
+    "reason": "Applied FINDINGS/docx-zip-clock-reproducibility-30NOV.patch (DocxWriter.entry() + FIXED_ZIP_TIME=1980-01-01Z, 27 added lines). Measured same PDF converted twice 2s apart: HEAD ded5e02b gave two different sha256 (bcf65fe4 vs ee125305), patched f909929b gave the SAME sha256 (36d234c1) both runs. corpus-changed.py --record: 0 of 244 .docx moved; regress.py --stamp then --check exit 0, no new debt, google-safe clean. LANDED. The group owns no Google check, so no document can go clean from it - but this removes the timestamp that made every before/after instrument answer 'changed' for all 244 documents regardless of content."
+   }
+  ],
+  "last_attempt": "2026-12-23T19:21Z",
+  "state": "open"
  },
  "defect-group:instrument_failure_retirement": {
   "attempts": 1,
@@ -3403,10 +3512,16 @@
    "untrimmed pieces in PdfToWord ruled pass duplicates 7 cells per form into the 456tw sliver; fix removes them (Google 12->12, LO 9->9) but 15 corpus docs worse",
    "LAST-SHEET SPACER FLOOR (not landed: the docx table is not measured on this engine). A page must leave 240 tw (12 pt) below its own last ink; if not, the page's last table spacer gives up exactly the shortfall. Scoped to the document's LAST sheet: on an interior page the pushed block is absorbed and costs no sheet. Bytes moved: last-sheet spacer w:before 1819 -> 1668 (151 tw = 7.55 pt), 3 bytes. Google 12 -> 11 (gpage.py, release arm-sb240-correct-0625), LO 9 -> 9. Radius by document.xml hash over 244: 2 documents, these two forms. Still refused (11 for 9). Patch: PATCHES/spacer-last-sheet-floor-19DEC.patch"
   ],
-  "skipped_at": "13 Dec 12:32",
-  "state": "open",
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
   "unskipped_at": "2026-12-17T09:54Z",
-  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/041122-Account_Opening_Form.json status=ok, pages 9/9 (want 9), and benchmarks/gverify-lo/041122-Account_Opening_Form.json 01_page_count source 9 render 9 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
+ },
+ "page-count:05_round_company_seal_curved_text": {
+  "attempts": 0,
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/05_round_company_seal_curved_text.json status=ok, pages 1/1 (want 1), and benchmarks/gverify-lo/05_round_company_seal_curved_text.json 01_page_count source 1 render 1 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:07_stamp_over_table": {
   "attempts": 6,
@@ -3945,6 +4060,12 @@
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
+ "page-count:350_question_paper": {
+  "attempts": 0,
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/350_question_paper.json status=ok, pages 1/1 (want 1), and benchmarks/gverify-lo/350_question_paper.json 01_page_count source 1 render 1 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
+ },
  "page-count:360_restaurant_menu": {
   "attempts": 5,
   "history": [
@@ -4234,9 +4355,10 @@
    "TRAILING ANCHOR PARAGRAPH REFUTED AS THE CAUSE OF 401's BLANK SECOND SHEET. Moved all 21 anchored shapes out of the trailing paragraph and into paragraph 1 on the HEAD docx, rebuilt the zip, rendered through Drive (gpage.py --tag p2w-mv-14dec --suffix mv14): STILL 2 PAGES, and page 2 is COMPLETELY EMPTY (0 chars, 0 images, only Google's white background). Page 1 then carries all 342 characters and all 21 images with text ending at 351.4 of 596.0 pt - 245 pt of slack - so the second sheet is neither a trailing-anchor effect nor a height overflow. This also REFUTES the 27x22pt=594pt arithmetic recorded in FINDINGS/GOOGLE-TURNS-EXACT-INTO-A-MULTIPLE-OF-THE-FONT-SO-27-LINE-BOXES-FILL-THE-SHEET-14DEC-fixer.md section 2, and that file now carries a correction section saying so. Remaining untested candidates: page-size rounding (pgSz 841.9x595.3 pt vs Google's own 842.2x595.5 pt page), zero margins, and the full-page panel box offY=0 ext=(3564000,7560000) EMU against a 7,569,200 EMU page (310 EMU inside). SHAPE-FREE CONTROL UNMEASURED: built and published as release p2w-ns-14dec, asset reachable HTTP 200, but GOOGLEDRIVE_UPLOAD_FROM_URL failed twice - that is the first test the next run should run."
   ],
   "requeues": 0,
+  "skipped_at": "2026-12-23T18:04Z",
   "state": "skipped",
   "status": "OPEN",
-  "why": "reached 5 attempts without closing"
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/401_trifold_brochure.json status=ok, pages 1/1 (want 1), and benchmarks/gverify-lo/401_trifold_brochure.json 01_page_count source 1 render 1 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:52_one_cm_margin_wide_body": {
   "attempts": 2,
@@ -4365,6 +4487,12 @@
   "state": "skipped",
   "status": "OPEN",
   "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
+ },
+ "page-count:60_page_border": {
+  "attempts": 0,
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/60_page_border.json status=ok, pages 1/1 (want 1), and benchmarks/gverify-lo/60_page_border.json 01_page_count source 1 render 1 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:76_devanagari_table": {
   "attempts": 1,
@@ -4532,9 +4660,10 @@
    "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
    "Same arm as page-count:041122-Account_Opening_Form - last-sheet spacer floor 240 tw. 1819 -> 1668, Google 12 -> 11, LO 9 -> 9, still refused at 11 for 9. Not landed: the docx table is not measured on the patched engine."
   ],
-  "state": "open",
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
   "unskipped_at": "2026-12-17T09:54Z",
-  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/Account_Opening_Form_Fillable_filled.json status=ok, pages 9/9 (want 9), and benchmarks/gverify-lo/Account_Opening_Form_Fillable_filled.json 01_page_count source 9 render 9 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 10,
@@ -4646,9 +4775,10 @@
    "sameBlockAcrossGap: one source key/value block emitted as two stacked tables; Prakashan 12->11 pages in Google (Drive, documented route), 6 of 244 docx changed with identical text, LO pages unchanged, full-corpus regress PASS. Refusal NOT cleared.",
    "row ink dedupe: a table row whose glyphs another table already writes is not written again. Removed the record panel's second copy (8 tokens, 8865 tw of duplicated flow) on Prakashan p10. Google 11 pages, 12/12/12/2 on the other three refusals - NO refusal cleared. Gate refused: 4 extra hairline anchors (3168000x6350 EMU) on the page. Reverted."
   ],
-  "state": "open",
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
   "unskipped_at": "2026-12-17T09:54Z",
-  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/Prakashan_Print_Fidelity_Handbook.json status=ok, pages 10/10 (want 10), and benchmarks/gverify-lo/Prakashan_Print_Fidelity_Handbook.json 01_page_count source 10 render 10 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:bus-timetable-station-left-times-right": {
   "attempts": 5,
@@ -4947,11 +5077,11 @@
    "second arm, different construct: an empty 1pt <w:r> in each of the 38 empty-cell paragraphs - Google 2 pages, surplus ink 205.5 pt, identical to HEAD and to the pPr arm. Google charges an empty paragraph nothing, so empty cells are not the surplus sheet"
   ],
   "requeues": 0,
-  "skipped_at": "15 Dec 05:03",
-  "state": "open",
+  "skipped_at": "2026-12-23T18:04Z",
+  "state": "skipped",
   "status": "OPEN",
   "unskipped_at": "2026-12-17T09:54Z",
-  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
+  "why": "VERIFIED CLEARED ON THE ENGINE IN THE TREE (ded5e02b6021dfbd), BOTH RENDERERS. This row was frozen 07 Dec as a page-count refusal. Measured this run, after building the corpus 244/244 on this engine: benchmarks/gverify/itr-computation-with-slab-table.json status=ok, pages 1/1 (want 1), and benchmarks/gverify-lo/itr-computation-with-slab-table.json 01_page_count source 1 render 1 ok=true on this engine. pagecount.py reads Google refused 0, LibreOffice refused 0, refused by both 0. The document renders the same number of pages as its source on both renderers, so the refusal this row recorded no longer exists and there is nothing left to fix here."
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,

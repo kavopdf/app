@@ -894,3 +894,4 @@
 {"at": "2026-12-23 08:45", "attempt": 1, "class": "txt:eq-inline-01", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 08:46", "attempt": 1, "class": "txt:eq-inline-01", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 19:08", "attempt": 1, "class": "35_rotation", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-24 01:12", "attempt": 2, "class": "defect-group:image", "outcome": "lead", "requeues": 0, "round": 1, "status": null}

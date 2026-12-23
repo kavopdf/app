@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| openA-02 | open:balance-sheet-and-profit-loss | A | which XML construct makes Google lay a taller table row than the write | 19:39 | 14:20 | running |  |
-| txtB-01 | txt | B | inventory of the 11 failing .txt documents | 19:40 | 14:35 | landed | tools/p2w-bench/txt/RANKING-TXT.csv |
 | openA-03 | open:bank-statement-5-pages | A | is 18_displacement measuring displacement or matching | 01:05 | 00:55 | landed | FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md |
 | openB-01 | open:bank-statement-5-pages | B | what trHeight schedule tracks an arbitrary pitch in both renderers | 01:05 | 00:55 | landed | FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md |
 | tablA-01 | txt:Prakashan_Print_Fidelity_Handbook | A | locate the PdfToWord code that turns one visual table into two - the p | 01:28 | 01:28 | landed | no result: it ran with an empty sandbox, no repo files passed, and reported that instead of inventing line numbers |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | eighB-01 | eight-frozen-rows | B | is each of the 8 undecided rows already decided, and its cheapest deci | 22:09 | 21:22 | running |  |
 | defeA-01 | defect-group-big:chars-missing | A | which group of chars-missing/column/encoding/ledger has an unrefuted l | 23:54 | 23:20 | landed | FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md |
 | defeB-01 | defect-group-big:measurement | B | does the Google render leg run from this pod, and what does one docume | 23:54 | 23:25 | running |  |
+| defeA-02 | defect-group-big:encoding | A | whether t12_word_invention measures a real defect or an instrument art | 01:13 | 00:20 | running |  |
+| defeB-02 | defect-group:header-footer | B | whether the group is mis-named, empty or undecidable, and which docume | 01:13 | 00:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:53` agent deployed: Tamil glyph diff / 1 - which of the 2 missing Tamil characters is a real .txt loss - no corpus files in
-- `05:53` agent deployed: Tamil deficit verdict / 2 - both missing chars are census false positives: /ActualText naming a cluster base
-- `05:58` attempt 1 on t12_word_invention -> kept
 - `08:46` attempt 1 on txt:eq-inline-01 -> lead
 - `08:46` attempt 1 on txt:eq-inline-01 -> lead
 - `09:08` agent deployed: txt:eq-inline-01 / writer or check? - is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt check def
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:54` agent deployed: defect-group-big:chars-missing / A - which group of chars-missing/column/encoding/ledger has an unrefuted lever, and 
 - `23:54` agent deployed: defect-group-big:measurement / B - does the Google render leg run from this pod, and what does one document cost in
 - `23:54` agent landed: defect-group-big:chars-missing / A -> FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md
+- `01:12` attempt 2 on defect-group:image -> lead (0/6 moved)
+- `01:13` agent deployed: defect-group-big:encoding / A - whether t12_word_invention measures a real defect or an instrument artefact
+- `01:13` agent deployed: defect-group:header-footer / B - whether the group is mis-named, empty or undecidable, and which document decides
 
 ## Where the rest of the state lives
 
