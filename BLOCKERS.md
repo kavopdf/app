@@ -2178,3 +2178,16 @@ The slot is handed back rather than left to time out as a dead claim, so the :10
 immediately instead of paying a recovery. Everything measured is committed: `35d626eb2` (selfcheck
 exit-3), `bc0431fde` and `244e58ff1` (report and the proof that the selfcheck change still catches
 silent death and tracebacks), `8edde09f1` (arm D), `71df4a973` (this report).
+
+## 2026-12-23 22:40 - the fixer released with --force, and what it left
+
+Not blocked: the engine builds, the corpus is 244 on `ded5e02b6021dfbd`, both stores are current and
+`regress.py --check` PASSes. The run ended after ~3 h with two attempts recorded (one refuted on
+`defect-group-big:text-position`, one landed on `defect-group-big:measurement`), 11 -> 10 frozen rows
+still carrying no attempt record, and the next targets measured and named:
+
+- `59_shape_anchor` - 75 documents fail it in Google, 22 of them fail nothing else but it and
+  `18_displacement`, 19 of those already clean in LibreOffice (the biggest co-failure lever there is).
+- the `.txt` leg is 240 of 244 and its four failing documents are named with their numbers in
+  `FINDINGS/23DEC-THE-TXT-LEG-IS-THREE-DOCUMENTS-FROM-ITS-TARGET-23DEC-fixer.md`; three of the four
+  fail exactly one check, and the cheapest loop in this repo is that one (no Drive, no rendering).

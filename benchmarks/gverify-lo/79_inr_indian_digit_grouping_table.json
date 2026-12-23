@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render": "/scratch/tmp/lo-one-i88ggkfq/79_inr_indian_digit_grouping_table.pdf",
+  "render": "/scratch/tmp/lo-one-kh5ga3t9/79_inr_indian_digit_grouping_table.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "79_inr_indian_digit_grouping_table",
   "name": "79_inr_indian_digit_grouping_table",
   "source_file": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-i88ggkfq/79_inr_indian_digit_grouping_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-kh5ga3t9/79_inr_indian_digit_grouping_table.pdf"
 }
