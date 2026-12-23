@@ -2138,3 +2138,4 @@
 {"t": 1798056445.9234476, "ist": "01:37:25", "ev": "beat", "d": "score-slice: slice 1 starting, 82 to go"}
 {"t": 1798056455.1734145, "ist": "01:37:35", "ev": "beat", "d": "p2w.py: scoring delivery-challan (2 in this pass)"}
 {"t": 1798056462.8627367, "ist": "01:37:42", "ev": "beat", "d": "p2w.py: scoring eq-display-02 (4 in this pass)"}
+{"t": 1798056470.7953484, "ist": "01:37:50", "ev": "beat", "d": "p2w.py: scoring eq-inline-01 (6 in this pass)"}
