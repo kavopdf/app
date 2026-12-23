@@ -1080,19 +1080,22 @@
   "why_nothing": "3 attempt(s), 0 document(s) improved"
  },
  {
-  "agents": [],
+  "agents": [
+   "18_dA-02",
+   "DocxB-01"
+  ],
   "attempts": 1,
   "class": "defect-group-big:text-position",
   "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1798061857.396869,
+  "ended": "03:12",
+  "ended_ts": 1798062127.8720706,
   "kept": 0,
   "started": "01:58",
   "started_ts": 1798057728.1940804,
   "window_for_claim": 1798057728.1940804,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 68.8,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 73.3,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
