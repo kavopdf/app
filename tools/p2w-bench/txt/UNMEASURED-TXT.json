@@ -12,9 +12,6 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "reset_at": "2026-12-23T00:26:51Z",
-  "reset_from": "a893712e1dc4",
-  "reset_reason": "third census change this run: t12 no longer charges the writer for a character the source census holds as a control code (eq-matrix-05 U+0014/U+0015 decode to the '[' and ']' the page draws). Marks reset to the current full-corpus scores (240 clean of 244).",
   "sha": "f0a8ee791c9a",
   "tool": "verify_txt.py"
  }

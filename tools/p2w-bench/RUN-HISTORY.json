@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "00_ppixel-leg-01",
-   "gategoogle-first-01"
-  ],
-  "attempts": 2,
-  "class": "page-count:330_cad_drawing_sheet",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797322266.5119436,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "13:23",
-  "started_ts": 1797321198.079508,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 17.8
- },
- {
-  "agents": [
    "00_pA-03"
   ],
   "attempts": 4,
@@ -1081,5 +1062,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 27.3
+ },
+ {
+  "started_ts": 1797987182.1858099,
+  "started": "06:23",
+  "ended_ts": 1797987301.3425918,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 2.0
  }
 ]
