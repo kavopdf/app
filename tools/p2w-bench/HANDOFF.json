@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "openA-03",
-   "class": "open:bank-statement-5-pages",
-   "angle": "A",
-   "question": "is 18_displacement measuring displacement or matching",
-   "expected": "00:55",
-   "deployed": "01:05",
-   "status": "landed",
-   "finding": "FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md",
-   "deployed_at": "2026-12-23T01:05",
-   "landed_at": "2026-12-23T01:05"
-  },
-  {
-   "id": "openB-01",
-   "class": "open:bank-statement-5-pages",
-   "angle": "B",
-   "question": "what trHeight schedule tracks an arbitrary pitch in both renderers",
-   "expected": "00:55",
-   "deployed": "01:05",
-   "status": "landed",
-   "finding": "FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md",
-   "deployed_at": "2026-12-23T01:05",
-   "landed_at": "2026-12-23T01:05"
-  },
-  {
    "id": "tablA-01",
    "class": "txt:Prakashan_Print_Fidelity_Handbook",
    "angle": "A",
@@ -270,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-24T01:13"
+  },
+  {
+   "id": "18_dA-02",
+   "class": "18_displacement",
+   "angle": "A",
+   "question": "is the per-line drift a function of the substitute face or of the run size?",
+   "expected": "02:52",
+   "deployed": "03:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T03:09"
+  },
+  {
+   "id": "DocxB-01",
+   "class": "DocxWriter",
+   "angle": "B",
+   "question": "is a per-face line-height table implementable at the spacing write site?",
+   "expected": "02:58",
+   "deployed": "03:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T03:09"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -386,14 +384,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "12:02",
-   "text": "agent deployed: regression:02_stamp_rotated_15deg_upleft / A - every attempt already recorded on this row, what 35_rotation measures, and the u"
-  },
-  {
-   "at": "12:02",
-   "text": "agent deployed: regression:02_stamp_rotated_15deg_upleft / B - landed: the stamp angle written in a:xfrm rot - 10 docs +35_rotation in Google, "
-  },
   {
    "at": "12:04",
    "text": "attempt 1 on 02_stamp_rotated_15deg_upleft -> reverted (0/244 moved)"
@@ -625,6 +615,14 @@
   {
    "at": "02:56",
    "text": "attempt 5 on defect-group-big:text-position -> reverted (3/244 moved)"
+  },
+  {
+   "at": "03:09",
+   "text": "agent deployed: 18_displacement / A - is the per-line drift a function of the substitute face or of the run size?"
+  },
+  {
+   "at": "03:09",
+   "text": "agent deployed: DocxWriter / B - is a per-face line-height table implementable at the spacing write site?"
   }
  ],
  "plan": "",

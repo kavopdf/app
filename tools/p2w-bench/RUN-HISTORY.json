@@ -1080,19 +1080,20 @@
   "why_nothing": "3 attempt(s), 0 document(s) improved"
  },
  {
-  "started_ts": 1798057728.1940804,
-  "started": "01:58",
-  "window_for_claim": 1798057728.1940804,
-  "ended_ts": 1798057924.40282,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
   "agents": [],
+  "attempts": 1,
+  "class": "defect-group-big:text-position",
   "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798061857.396869,
+  "kept": 0,
+  "started": "01:58",
+  "started_ts": 1798057728.1940804,
+  "window_for_claim": 1798057728.1940804,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 3.3,
+  "duration_min": 68.8,
   "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]

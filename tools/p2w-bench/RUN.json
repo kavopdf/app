@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "18_dA-02",
+  "DocxB-01"
+ ],
  "attempts": 1,
  "class": "defect-group-big:text-position",
  "docs_improved": 0,
