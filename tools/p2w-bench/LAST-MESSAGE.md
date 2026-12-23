@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 03:23 → running IST · 31 min**
+**24 Dec 2026 · slot 03:23 → 04:02 IST · 38 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 21 min |
+| Age of that measurement | 28 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 211 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries undecided frozen, release guard en - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 211 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -86,7 +86,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 03:32** |
+| Measured | **2026-12-24 03:57** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -95,18 +95,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `undecided frozen rows triage` | Explore | 04:01 | - | not recorded |
+| `release guard engine hash` | Explore | 04:01 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:23 → running · 31 min |
+| Slot window | 03:23 → 04:02 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 88 |
+| Tool beats | 98 |
 | Longest silence | **14.2 min** — from 03:35:23, after `Stage B: applying TXT-RESIDUAL-REBASED for defect-group-big:column, th` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **16 min of 30 = 54%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **20 min of 38 = 53%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,14 +117,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **15 min** | `###########` |
-| fix - diagnose and change the engine | **13 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `###########` |
+| fix - diagnose and change the engine | **13 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `Stage B: applying TXT-RESIDUAL-REBASED for defect-group-big:column, then build`
+- `report written and pushed; releasing`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
