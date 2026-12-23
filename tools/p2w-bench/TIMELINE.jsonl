@@ -2164,3 +2164,4 @@
 {"t": 1798056768.6967986, "ist": "01:42:48", "ev": "beat", "d": "p2w.py: scoring script-malayalam-06 (6 in this pass)"}
 {"t": 1798056776.6333227, "ist": "01:42:56", "ev": "beat", "d": "p2w.py: scoring script-tamil-01 (8 in this pass)"}
 {"t": 1798056784.5513992, "ist": "01:43:04", "ev": "beat", "d": "p2w.py: scoring table-inside-two-column-page (10 in this pass)"}
+{"t": 1798056792.6347518, "ist": "01:43:12", "ev": "beat", "d": "p2w.py: scoring table-with-merged-cells (12 in this pass)"}
