@@ -897,3 +897,6 @@
 {"at": "2026-12-24 01:12", "attempt": 2, "class": "defect-group:image", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-24 02:56", "attempt": 5, "class": "defect-group-big:text-position", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-24 04:15", "attempt": 1, "class": "defect-group-big:encoding", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-24 05:10", "attempt": 1, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-24 05:13", "attempt": 2, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-24 05:20", "attempt": 3, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

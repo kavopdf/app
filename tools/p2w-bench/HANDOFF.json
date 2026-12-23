@@ -385,10 +385,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "16:38",
-   "text": "agent deployed: 18_displacement / Explore - is 18_displacement (216 documents) a real rendering defect or a measurement arti"
-  },
-  {
    "at": "17:48",
    "text": "attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)"
   },
@@ -623,6 +619,10 @@
   {
    "at": "05:13",
    "text": "attempt 2 on defect-group-big:ledger -> lead"
+  },
+  {
+   "at": "05:20",
+   "text": "attempt 3 on defect-group-big:ledger -> lead"
   }
  ],
  "plan": "",

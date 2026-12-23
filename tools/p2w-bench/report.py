@@ -3042,9 +3042,34 @@ def main(argv):
         try:
             _now_fp = engine_now()
             _g_ref = _lo_ref = 0
+            # THE STAGE SENTENCE IS THE ONE LINE A READER DECIDES THE STAGE FROM, AND IT USED A
+            # WEAKER CURRENCY RULE THAN THE REPORT'S OWN REFUSAL COUNT.
+            #
+            # This loop kept a refusal whose `engine` string matched the tree and ignored the
+            # `docxml` route `gverify._record_current` applies (landed 19 Dec). Measured 24 Dec
+            # 2026 on this pod: `305_vaccination_certificate` carries a refusal on docxml
+            # 7647966d... while the build emits 110fce4e...; `gverify.py --report` printed
+            # "refused (page count), both gates: google 0 of 238" and this sentence printed
+            # "Live stage now: A - refusals first. Google refused 1". A run reading the report's
+            # own next-run block would have spent its slot on Stage A that does not hold.
+            # skip.py's `_current_refused` is the one implementation (it delegates to
+            # gverify._record_current), so this reads it; the old loop stays as the fallback.
+            try:
+                import importlib.util as _ilu
+                _spc = _ilu.spec_from_file_location(
+                    "p2w_skip_for_report", os.path.join(HERE, "skip.py"))
+                _skm = _ilu.module_from_spec(_spc)
+                _spc.loader.exec_module(_skm)
+                _g_ref = len(_skm._current_refused(os.path.join(HERE, "..", "..", "benchmarks",
+                                                                "gverify")))
+                _lo_ref = len(_skm._current_refused(os.path.join(HERE, "..", "..", "benchmarks",
+                                                                 "gverify-lo")))
+                _ref_from_skip = True
+            except Exception:
+                _ref_from_skip = False
             for _dir, _is_g in ((os.path.join(HERE, "..", "..", "benchmarks", "gverify"), True),
                                 (os.path.join(HERE, "..", "..", "benchmarks", "gverify-lo"), False)):
-                if not os.path.isdir(_dir):
+                if _ref_from_skip or not os.path.isdir(_dir):
                     continue
                 for _f in os.listdir(_dir):
                     if not _f.endswith(".json"):

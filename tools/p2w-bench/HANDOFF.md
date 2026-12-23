@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:54` agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec
-- `12:54` agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable
-- `14:19` agent deployed: margin / which of the 14 undecided defect groups has a live landable fix - read 1163 findings; rank the 14 groups by leverage and name the one with an unla
 - `14:19` agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr
 - `14:19` agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
 - `14:20` agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:15` attempt 1 on defect-group-big:encoding -> reverted
 - `04:25` agent deployed: defect-group-big:encoding / A - is a census rebuilt from get_texttrace plus /ActualText feasible, and what is th
 - `04:25` agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change
+- `05:10` attempt 1 on defect-group-big:ledger -> lead
+- `05:13` attempt 2 on defect-group-big:ledger -> lead
+- `05:20` attempt 3 on defect-group-big:ledger -> lead
 
 ## Where the rest of the state lives
 
