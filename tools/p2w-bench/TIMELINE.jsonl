@@ -2081,3 +2081,4 @@
 {"t": 1798055640.032261, "ist": "01:24:00", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (4 in this pass)"}
 {"t": 1798055647.8092697, "ist": "01:24:07", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (6 in this pass)"}
 {"t": 1798055655.3892472, "ist": "01:24:15", "ev": "beat", "d": "p2w.py: scoring 332_bom_on_drawing (8 in this pass)"}
+{"t": 1798055663.1518373, "ist": "01:24:23", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (10 in this pass)"}
