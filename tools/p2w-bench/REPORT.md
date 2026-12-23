@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 03:23 → running IST · 29 min**
+**24 Dec 2026 · slot 03:23 → running IST · 31 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 19 min |
+| Age of that measurement | 21 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -85,65 +85,6 @@
 >    fix does not close a defect-group row - the group stays in the pending queue until its kind's
 >    attempt limit skips it - so the frozen queue closes by attempt, not by landing.
 
-### The run before this one said
-
-> Nothing moved a document clean this run, and the reason is a measurement, not a shortage of tries.
->
-> The one arm I built and measured on all 244 in Google does the thing it predicted and still cannot
-> land. `-Dp2w.autoEm=1.20` sets the reader's own single-line height to 1.20 em instead of the 1.15 the
-> engine assumes. Three documents reach 42/42 on it - 313_power_of_attorney, 310_court_judgment,
-> 321_auditors_report - and the 0.5 pt per line residual disappears exactly as the arithmetic says
-> (w:before 70 -> 60 twips at 10 pt). Corpus-wide it loses 20 documents that were clean and adds 4
-> page-count refusals: Google clean 28 -> 12.
->
-> So the constant is a per-face quantity and one global value cannot serve the corpus. Read from the
-> new per-check detail on the 244 records: 44 documents fail 18_displacement and nothing else; 16 of
-> them drift by a constant per-line step whose residual in em clusters at 0.017, 0.029, 0.039 and
-> 0.050, and the 0.050 cluster spans run sizes 6.8 to 10.5 pt at a 3.4 % coefficient of variation.
-> At 10.0 pt alone the corpus produces 0.0170, 0.0500, 0.0500 and 0.0700 em - four answers at one
-> size, so no size-keyed rule can produce it either. The other 25 are not a drift: whole blocks are
-> displaced, with dy jumps of 0.38 to 190 pt.
->
-> That is the whole of the run's movement, and it is a refutation with its next step named: a per-face
-> table, keyed on the PDF face, starting from the four measured clusters. AUTO_LINE_EM is read in code
-> in one place (DocxWriter.java:371, inside spacing()), the face is reachable at all four call sites,
-> loFaceEm at :1042 is the same shape, and PATCHES/pair-line-box-15DEC-relay.patch already carries the
-> overload.
->
-> The rest of the time went to the thing the gate reads and could not trust: the Google store read 0
-> of 244 rows measured on the engine in the tree, so every class table and the 243-of-244 target were
-> steering on bytes this tree does not emit. All 244 are now measured in Google on f909929be1cbc03c
-> and the LibreOffice half with --lo-stale; the counts (Google 28, LibreOffice 74, 0 refused both) did
-> not move, they are now measured rather than inherited.
->
->
->
->
-> Nothing moved a document this run, and here is the diagnosis rather than a table.
->
-> The frozen queue is not 5 pieces of pending engineering. Two of them are provably not fixable by
-> engine work: `defect-group-big:ledger` and `defect-group:audit` are infrastructure groups that own no
-> Google check, so no document can go clean from them however many attempts they get. A third,
-> `defect-group-big:encoding`, was audited this run and holds no live defect at all - its "leverage 4"
-> came from `RANKING-TXT.csv`, a file whose own README says it is stale, and the one live solo-t12
-> document is charged for writing the letter the page actually draws.
->
-> The two rows I could move, I did. `defect-group:image` landed a real pipeline fix (zip-clock
-> determinism) that moved no document because the group owns no check - it is recorded as a lead, not a
-> fix, because the ledger is right that nothing became usable. `defect-group-big:column` produced the
-> one genuine document improvement available this run - .txt clean 240 -> 241, zero characters lost,
-> zero invented - and it was REFUSED by the docx gate: the same line-merge that fixes the .txt triples
-> `w:drawing` on `eq-mixed-06` from 12 to 36. Landing it needs a Google re-measure of the 22 documents
-> it moves, and Google is primary, so I would not certify it blind.
->
-> So the honest answer to "why did nothing move" is: the queue's own composition. Four of the five
-> undecided rows cannot produce a clean document, and the one that can needs a renderer I cannot
-> measure from here in the time left.
->
-> Accounts share 10% of their significant words - a different account (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -163,12 +104,12 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:23 → running · 29 min |
+| Slot window | 03:23 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
+| Tool beats | 88 |
 | Longest silence | **14.2 min** — from 03:35:23, after `Stage B: applying TXT-RESIDUAL-REBASED for defect-group-big:column, th` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **16 min of 28 = 59%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 30 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,9 +117,9 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **13 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `###########` |
 | fix - diagnose and change the engine | **13 min** | `##########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:

@@ -5,12 +5,10 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       27
+    clean, every check       28
     failing at least one     183
     not scored (page count)  0
-    on another engine        34   <- their verdict is not this engine's
-    of which clean           1   <- no failing check on their own engine
-        32_serif_nondefault_body
+    on another engine        33   <- their verdict is not this engine's
     engine                   f909929be1cbc03c
 
 ## Distance to clean
@@ -233,6 +231,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `26_footnote_marker_bottom_note_txtpos` |
 | `315_gazette_notification` |
 | `31_times_body_arial_headings` |
+| `32_serif_nondefault_body` |
 | `37_font_not_embedded_substitution` |
 | `44_coloured_underlined_hyperlinks` |
 | `45_coloured_callout_box` |
@@ -261,7 +260,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `318_court_summons_form` | `64b0ff96fafdab9b` |
 | `324_loan_amortisation_schedule` | `f4e0d0b33f6d2398` |
 | `326_itr_computation` | `64b0ff96fafdab9b` |
-| `32_serif_nondefault_body` | `64b0ff96fafdab9b` |
 | `330_cad_drawing_sheet` | `64b0ff96fafdab9b` |
 | `331_pid_diagram` | `64b0ff96fafdab9b` |
 | `332_bom_on_drawing` | `64b0ff96fafdab9b` |
