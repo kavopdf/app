@@ -2389,6 +2389,35 @@
   ],
   "state": "open"
  },
+ "defect-group-big:encoding": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-24 04:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
+    "total": 0
+   }
+  ],
+  "last": "24 Dec 04:15",
+  "last_engine": "6ba32cd79",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
+  "reasons": [
+   "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "defect-group-big:field": {
   "attempts": 2,
   "history": [],
