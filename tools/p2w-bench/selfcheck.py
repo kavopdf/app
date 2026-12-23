@@ -89,7 +89,23 @@ def run_one(name):
     # when it declines the flag we happened to pick. Exit 1 and 2 without a traceback are a usage
     # message, which is a working tool answering a bad argument.
     _err = p.stderr or ""
-    if "Traceback (most recent call last)" not in _err and p.returncode in (1, 2):
+    # EXIT 3 IS A REFUSAL IN THIS REPO, NOT A CRASH. The band read (1, 2) and every tool that
+    # refuses on purpose was then called broken. Measured 23 Dec on this file's own run: three of
+    # the four "BROKEN" tools were working, and all three exit 3 with a message and no traceback:
+    #
+    #   classpick.py   exit 3  "refused: PENDING FIRST: frozen rows with no attempt record ..."
+    #                          - the gate refusing a class, which is the mechanism it exists for
+    #   ratchet.py     exit 3  "NOTHING WRITTEN: the store disagrees with the instrument ..."
+    #                          - a denominator-drift refusal, with the full report printed
+    #   google_safe.py exit 3  "refused: no such file: --help"
+    #                          - a tool taking positional paths, answering a bad argument
+    #
+    # Exit 3 is this repo's own vocabulary for "I will not do this, and here is why": the prompt
+    # tells the fixer that classpick.py refuses a new class with exit 3. Calling that broken makes
+    # the revert leg unusable - `selfcheck.py --save` would exit 1 every run and the next run would
+    # revert a good commit. A tool that exits 3 WITH a traceback is still broken, and the traceback
+    # test above is what decides that.
+    if "Traceback (most recent call last)" not in _err and p.returncode in (1, 2, 3):
         return True, ""
     # A CRASH WHILE READING THE COMMAND LINE IS NOT A BROKEN TOOL. `sys.argv[1]` on a `--help` call
     # raises IndexError; a tool that needs a path raises TypeError on None. Both are arguments, not
