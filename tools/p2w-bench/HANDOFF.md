@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01 | read-only-02 | pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts | completed | 05:52 | 05:26 | running |  |
-| deadA-01 | dead-ends | A | what has already been refuted on the top 25 pending rows | 09:27 | 09:20 | landed | FINDINGS/22DEC-DEAD-ENDS-BRIEF-WHAT-IS-ALREADY-REFUTED-ON-THE-TOP-25-PENDING-ROWS-22DEC-agent.md |
 | regrA-02 | regression-rows | A | are the top 8 [regression] rows real damage or instrument | 09:27 | 09:26 | landed | FINDINGS/22DEC-PENDING-REGRESSION-FIRST8-VERDICT-22DEC-agent.md |
 | corpA-02 | corpus-build | A | how to build the converted corpus on a fresh pod from cold, and the ve | 12:02 | 11:23 | running |  |
 | regrA-04 | regression:02_stamp_rotated_15deg_upleft | A | every attempt already recorded on this row, what 35_rotation measures, | 12:02 | 11:26 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | falsify the snapshot proxy-excuse change - is it kind-blind or non-dur | 12:54 | 12:40 | running |  |
 | margwhich of the 14 undecided defect groups has a live landable fix-01 | margin | which of the 14 undecided defect groups has a live landable fix | read 1163 findings; rank the 14 groups by leverage and name the one wi | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
 | 0411why an in-cell indent reduction adds two Google sheets-01 | 041122 | why an in-cell indent reduction adds two Google sheets | read the Account Opening Form census files; name the surplus sheets an | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
+| stagA-01 | stageB | A | which of the 12 undecided frozen rows can actually be closed, and in w | 15:41 | 15:20 | running |  |
+| txtcB-01 | txtcount | B | is the txt leg at 149, 233 or something else, and which tool owns the  | 15:41 | 15:24 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:08` attempt 1 on txt:script-tamil-01 -> error
-- `01:08` txt row localised: TxtWriter.appendPara's row join splits Indic words the docx keeps whole (FINDINGS/TXT-INDIC-WORD-SPLIT-IN-TXTWRITER-22DEC-fixer.md); second defect found - சென்னை arrives in the docx as செ்னனை, marks reordered, shared model not TxtWriter
 - `01:34` agent deployed: table-split-root-cause /  - 
 - `01:34` agent deployed: duplicate-table-path / Explore - which builder emits table B from the right-hand column of the page-10 record blo
 - `01:34` agent deployed: table-split-root-cause / Explore - locate the PdfToWord code that turns one visual table into two
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:19` agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr
 - `14:19` agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
 - `14:20` agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
+- `15:41` agent deployed: stageB / A - which of the 12 undecided frozen rows can actually be closed, and in what order
+- `15:41` agent deployed: txtcount / B - is the txt leg at 149, 233 or something else, and which tool owns the true numbe
 
 ## Where the rest of the state lives
 

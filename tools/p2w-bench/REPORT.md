@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 15:00 → running IST · 19 min**
+**23 Dec 2026 · slot 15:00 → running IST · 42 min**
 
 
 ## Clean count
@@ -13,26 +13,26 @@
 | **Documents clean in Google (every applicable check)** | **27** |
 | **Clean - every check offered, derived by truthnow.py** | **27** of 244 |
 | Engine the count describes | 64b0ff96fafdab9b |
-| Age of that measurement | 46 min |
+| Age of that measurement | 14 min |
 | Clean across **all** engines | **27** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 48 documents |
-| 3 or more | 124 documents |
+| 2 checks from clean | 49 documents |
+| 3 or more | 123 documents |
 
 ## Progress
 
-| Check-instances passing | **9803** of 10639 (92.1%) on 244 documents |
-| Check-instances still failing | **836** |
+| Check-instances passing | **9804** of 10639 (92.2%) on 244 documents |
+| Check-instances still failing | **835** |
 | Kept attempts vs documents clean | **23** classes with a kept attempt, **27** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 27 were scored on the full 47-check set; the other 27 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       27 clean of 244 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       27 clean of 244 scored in Google;  235 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,6 +48,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 15:11 | **reverted** | 100/None | ARM: mix the two laying rungs on a content-bound table row. DocxWriter.table(): when the row's declaration IS the page pitch and its cell content+rule already fills that pitch, declare declLo=15*(qLo-1) (lays 15*qLo) instead of the pitch, so Google lays the row at its CONTENT (14.0 pt on 320_balance |
+| 15:23 | **reverted** | None/None | 23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's fi |
+| 15:23 | **reverted** | None/None | 23DEC: read the group's 32 patches; 0002 (revert the 27nov pitch rung) is already applied in evolved form at DocxWriter.java:129-135, so it is stale, not pending. Measured legal-pleading-us-01 on the engine in the tree: 25 out-runs form an exact arithmetic progression, dy 3.54 -> 7.67 over 24 lines  |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,32 +57,43 @@
 
 ### The run before this one said
 
+>
+>
+>
+> **The slot window above is report.py's read of the shared claim, and two runs of this slot are
+> live.** This run claimed at **14:16 IST** and worked until **15:34 IST - 78 minutes**; the 15:00
+> claim in the header belongs to the second fixer run that took the slot while this one was
+> measuring, which is also what put the tree into a rebase this run had to resolve. Both numbers are
+> true statements about different claims; the header is the tool's, this line is mine.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 15:18** |
+| Measured | **2026-12-23 15:28** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **235** (96.3%) |
-| Failing at least one check | **9** |
-| Moved since the last commit | **0** improved, 5 worse |
-| Most common failure | `t01_word_accuracy` - 6 documents |
+| Clean - every applicable check passes | **240** (98.4%) |
+| Failing at least one check | **4** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 2 documents |
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `stagA-01` | which of the 12 undecided frozen rows can actually b | 15:41 | - | - |
+| `txtcB-01` | is the txt leg at 149, 233 or something else, and wh | 15:41 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:00 → running · 19 min |
+| Slot window | 15:00 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 44 |
-| Longest silence | **8.8 min** — from 15:04:22, after `claimed, gathering work` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 16 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **19.9 min** — from 15:04:22, after `claimed, gathering work` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **31 min of 40 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,9 +101,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#########` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -103,9 +116,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 158. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 154. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
