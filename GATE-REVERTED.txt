@@ -1,20 +1,21 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: b1b57c884 merge origin/main into the whole-corpus Google pass
-date:   2026-12-23T01:36Z
+commit: c4c624f49 attempt: txt:eq-inline-01 -> lead (None of None)
+date:   2026-12-23T03:16Z
 
-  engine fingerprint : aae70aa7e0d888d9
+  engine fingerprint : c8cd056ffad29795
   scope of the change: docx, txt   (scope.py: both)
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine a2859838ed96fca7, the tree is 64b0ff96fafdab9b - a list from another build names a different set of documents)
-               a rise is judged as a regression, as before
-  docx: NO BASELINE gst-invoice-horizontal-rules-only  HEAD verdict is on engine 64b0ff96fafdab9b / document.xml c513069b, which this
+  ENGINE CHANGED (docx): table measured on 64b0ff96fafdab9b, the tree is 78b8d8359cf02785
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  ENGINE CHANGED (txt): table measured on 05fadd32018d06fd, the tree is ae069192dd300298
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  docx bytes : 82 of 243 .docx unchanged in this build (engine 78b8d8359cf02785, 161 of 244 moved)
+  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine 64b0ff96fafdab9b / document.xml dab66ccb, which this
         build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE script-gujarati-04                 HEAD verdict is on engine 64b0ff96fafdab9b / document.xml 8d56f257, which this
-        build does not emit - the new number is the first true one, not a regression
-  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine 64b0ff96fafdab9b / document.xml 52181ee5, which this
-        build does not emit - the new number is the first true one, not a regression
-  google-leg : 240 of 244 results carry the engine in the tree, 4 do not
-  docx: 1 REGRESSION(S)
-    305_vaccination_certificate                  0.75 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+  google-leg : 243 of 244 results carry the engine in the tree, 1 do not
+  lo-leg     : 9 of 244 results carry the engine in the tree, 235 do not
+  docx: 1 document(s) have NO measurement of the bytes this change produces:
+  table-across-page-break-repeated-header  its verdict is on document.xml dab66ccb, this build emits 52181ee5
+The LibreOffice table clauses above compare RANKING.csv with HEAD's RANKING.csv, and a build does not rewrite RANKING.csv, so for these documents they compared the store with itself. Measure them (`gverify.py --lo <name>` for the LibreOffice leg, a Google render for the primary one) or revert the change. Do not read this as a regression: it is the gate saying it has no number. - cannot check
   txt : no document worse than baseline
   debt ratchet: 170 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt ratchet: no document joined or deepened the debt

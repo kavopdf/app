@@ -2704,3 +2704,20 @@
 {"t": 1797994394.3856013, "ist": "08:23:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797994481.849925, "ist": "08:24:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797995373.4510987, "ist": "08:39:33", "ev": "beat", "d": "attempt 1 on eq-inline-01 measured: txt gate PASS, docx gate refused on +1 w:drawing"}
+{"t": 1797995719.515164, "ist": "08:45:19", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797995728.1218681, "ist": "08:45:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797995728.1477547, "ist": "08:45:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995734.7192495, "ist": "08:45:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797995734.7470438, "ist": "08:45:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995742.0234168, "ist": "08:45:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797995742.0498474, "ist": "08:45:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995762.491874, "ist": "08:46:02", "ev": "attempt", "d": "txt:eq-inline-01 -> lead"}
+{"t": 1797995762.5151417, "ist": "08:46:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797995762.5360048, "ist": "08:46:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995767.0137048, "ist": "08:46:07", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797995769.5582042, "ist": "08:46:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797995769.5843942, "ist": "08:46:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995790.0757768, "ist": "08:46:30", "ev": "attempt", "d": "txt:eq-inline-01 -> lead"}
+{"t": 1797995790.0966463, "ist": "08:46:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797995790.1182432, "ist": "08:46:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797995794.5810602, "ist": "08:46:34", "ev": "beat", "d": "classrow.py: refreshing the class file"}

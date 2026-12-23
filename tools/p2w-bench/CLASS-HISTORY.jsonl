@@ -891,3 +891,5 @@
 {"at": "2026-12-23 05:40", "attempt": 4, "class": "t01_word_accuracy", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 05:57", "attempt": 1, "class": "t12_word_invention", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-23 07:21", "attempt": 43, "class": "18_displacement", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-23 08:45", "attempt": 1, "class": "txt:eq-inline-01", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-23 08:46", "attempt": 1, "class": "txt:eq-inline-01", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

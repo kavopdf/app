@@ -932,21 +932,9 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "18_displacement": {
-  "attempts": 42,
+  "attempts": 43,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-09 04:30",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "p2w fixer 09dec: withdraw the row rung on uniform grids - three documents clean that 15 No"
-    },
-    "completed": 3,
-    "moved": 3,
-    "outcome": "kept",
-    "reason": "row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats",
-    "total": 244
-   },
    {
     "at": "2026-12-20 10:04",
     "changed": {
@@ -1174,10 +1162,22 @@
     "outcome": "reverted",
     "reason": "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
     "total": null
+   },
+   {
+    "at": "2026-12-23 07:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
+    "total": null
    }
   ],
-  "last": "22 Dec 10:31",
-  "last_engine": "ec8a8f768",
+  "last": "23 Dec 07:21",
+  "last_engine": "d891234b6",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -1224,13 +1224,14 @@
    "reverted",
    "lead",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "09 Dec 04:30",
   "ratchet_docs": 3,
-  "reason": "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
+  "reason": "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed.",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -1273,14 +1274,15 @@
    "spacer w:line charge measured on 73_marksheet_subject_marks_grade, 3 arms through Drive, LO byte-identical in all 3 (sum 334tw preserved): HEAD before=233 line=101 -> Google table dy +7.89; 100% spend before=333 line=1 -> +4.08; wrong direction before=74 line=260 -> +17.88. Google charges the spacer paragraph a FIXED ~4.1pt plus ~0.088pt/twip, 2.4x LO's charge, not the 21.6% DocxWriter.java:9164 states (slope 0.0108). Best arm still +4.08 vs 3.15 tolerance, 56/64 runs out -> no document closed, nothing landed. See FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
    "body line box: w:line=13 exact -> Google's own 1.18em with the placing gap compensated. 415_inline_images 40/42 -> 41/42 in Google, 18_displacement cleared, LO 41/42 on both arms. NOT landed: 8002 such paragraphs in 164 of 244 docs need a whole-corpus Google pass.",
    "linebox tier 2 was DEAD CODE (debt set to 0 after the loop, never incremented); implemented it: a paragraph whose w:before cannot pay now raises its box and its surplus is added to a debt taken off w:pgMar/@w:top, limited to one-page sources. Corpus census: 7345 paragraphs in 112 of 244 docs carry a box below Google's floor; tier 1 alone reached 1 of 415_inline_images' 2 paragraphs. MEASURED IN GOOGLE, same-run control: 415_inline_images 41/42 FAIL(18_displacement) -> 42/42 PASS. On the 6 biggest solo-18 documents the arm lowers the magnitude but clears none: purchase-order med_dy 32.0->24.4 worst 164.2->156.7; gst-invoice med 31.3->17.4 worst 106.0->92.0 n_out 101->92; insurance-policy-schedule med 24.9->17.4 n_out 105->97; two-tables-stacked med 14.5->9.1 worst 50.5->14.0; eway-bill med 33.1->21.2; electricity-bill worst 71.7->64.1. LibreOffice: no document loses a check (415, 324_loan_amortisation_schedule 1490 paras, bank-statement-5-pages, purchase-order, gst-invoice all identical pass counts). CORRECTION to 22DEC claim 'worth up to 47 documents': only 19 of the 47 solo-18 documents carry the construct at all (28 have zero exact line boxes); the arm reaches 19 and clears 1. Residual displacement on the other 18 is table row placement, not the line box.",
-   "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2)."
+   "attempt 42: tier 2 with the top-margin CEILING, then the FULL CORPUS measured, not a sample. 244 documents each rendered twice through soffice and scored by verify_google.py: 29 LibreOffice documents LOSE a check, 7 gain one, net -29. Worst: table-with-rotated-header 47->45 (18_displacement + 46_text_crossing_rule, 121 paragraphs), 23_timetable_grid_txtpos 47->45, 318_court_summons_form 47->45, legal-lineno-table-04 44->42, 08_two_overlapping_stamps 40->38, 60_page_border 41->39, newsletter-3col-header-footer 39->37, 14_stamp_chars_positioned_td 41->39. The ceiling was needed and works - 8 of 118 single-page documents had a debt larger than their w:pgMar top (eq-matrix-05 wants 10451 tw against 1649, 76_devanagari_table 3753 against 1322, three have w:top=0), and with it 0 of 244 carry a debt above their margin; page count changed on 0 of the 118 the pass fires on. REFUTED as landable: it buys one Google document (415_inline_images 41/42->42/42, same-run control 41/42) and costs 29 in the secondary renderer. Landed instead behind a SECOND switch P2W_LINEBOX_TIER2, default off, so P2W_LINEBOX=1 alone is byte-identical to HEAD (verified: 415 tier-1-only changes 1 paragraph, both tiers change 2).",
+   "census run on 7 solo documents: rewind=0, rewindWorst=0.00, rewindWho empty on every page, overTw negative on every page - the standing rewind hypothesis names no writer. The spacer-spend=1.00 arm it leads to is already measured on 131 documents (20 Dec): 3 gained, 7 lost. No engine change made; finding committed."
   ],
   "requeues": 0,
   "reset_at": "2026-12-22T05:01Z",
-  "skipped_at": "22 Dec 10:31",
-  "state": "open",
+  "skipped_at": "23 Dec 07:21",
+  "state": "skipped",
   "status": "PARKED",
-  "why": "re-opened 2026-12-22T05:01Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 10 attempts without closing (skip.py limit)"
+  "why": "reached 10 attempts without closing (skip.py limit)"
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
@@ -7291,6 +7293,46 @@
   ],
   "state": "skipped",
   "why": "reached 3 attempts without closing"
+ },
+ "txt:eq-inline-01": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "23 Dec 08:45",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
+   },
+   {
+    "at": "2026-12-23 08:45",
+    "changed": {
+     "files": [
+      "PdfToWord.java"
+     ],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
+    "total": null
+   }
+  ],
+  "last": "23 Dec 08:45",
+  "last_engine": "d891234b6+6fcf3667a0",
+  "outcomes": [
+   "lead"
+  ],
+  "pending_moved": 1,
+  "reason": "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
+  "reasons": [
+   "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

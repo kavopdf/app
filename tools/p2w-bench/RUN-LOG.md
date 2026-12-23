@@ -1,5 +1,3 @@
-| 22 Dec 21:58 | fixer | slot claimed - fixer running |
-| 22 Dec 21:58 | fixer | slot claimed - fixer running |
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
 | 22 Dec 22:01 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 23 Dec 07:25 | fixer | slot claimed - fixer running |
 | 23 Dec 08:22 | fixer | slot claimed - fixer running |
 | 23 Dec 08:22 | fixer | slot claimed - fixer running |
+| 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
+| 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
