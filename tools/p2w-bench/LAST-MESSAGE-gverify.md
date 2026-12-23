@@ -1,57 +1,37 @@
-# gverify — the Google measurement is complete
+# P2W Google Verify - Run Report
 
-**244 of 244 documents now have a Google result.** This run closed the last one,
-table-across-page-break-repeated-header: Google 45/47, LibreOffice 45/47, failing
-18\_displacement and 44\_header\_footer on both renderers.
+**23 Dec 2026 · 19:33 IST · stage fix**
 
-## The clean count, with its engine
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-    TRUTH  clean 27 of 244
-    engine 64b0ff96fafdab9b
-    measured  0 min ago
+**This run measured nothing, and that is the finding.** The plan's own build step finished the documents that had no .docx on this pod, and every stored Google record then matched the word/document.xml bytes this build emits - so there was no document left to send to Drive. No result was written and nothing was committed. The stage has moved on to fix, which is the fixer cron's, not this one's.
 
-That is truthnow.py, not gverify.py --report — the bare figure is what made four crons
-disagree on 23 Dec.
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
-## The store
+| | |
+|:--|--:|
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **28** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
 
-| number | value | owner |
-|---|---:|---|
-| verified through Google | 244 | gverify.py --report |
-| pass every check offered (Google) | 27 | gverify.py --report |
-| fail at least one check | 217 | gverify.py --report |
-| refused (page count) | 0 | gverify.py --report |
-| current on the tree engine, both halves | 244 of 244 | gverify.py --report |
+## Checks Google fails and LibreOffice does not
 
-## The five checks that cost the most documents
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **208** | 148 |
+| `04\_chars\_missing` | **61** | 9 |
+| `45\_char\_accuracy` | **45** | 1 |
+| `17\_matched\_runs` | **57** | 18 |
+| `23\_line\_pitch` | **53** | 17 |
+| `13\_text\_colours` | **34** | 1 |
+| `59\_shape\_anchor` | **75** | 51 |
+| `60\_text\_column\_right\_edge` | **55** | 36 |
 
-| check | documents failing |
-|---|---:|
-| 18\_displacement | 208 |
-| 59\_shape\_anchor | 74 |
-| 04\_chars\_missing | 61 |
-| 17\_matched\_runs | 57 |
-| 60\_text\_column\_right\_edge | 55 |
+The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
 
-## The pair, which is what a fixer can act on
-
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 70 of 244 |
-| Google Docs | 27 of 244 |
-
-Both halves are on the tree engine 64b0ff96fafdab9b, 244 of 244 pairs. The capability
-table benchmarks/GOOGLE-VS-LIBREOFFICE.md was regenerated against the complete corpus;
-the only row that moved was 59\_shape\_anchor on Google, by the document this run
-measured.
-
-## Stage
-
-stage.py now reads **fix**, changed from measure-google: the measuring work of this cron
-is finished, 217 documents still fail a check. Next is the fixer's — one class at a time,
-from classpick.py. Not my stage after this commit.
-
-## What was committed
-
-benchmarks/gverify/ and benchmarks/gverify-lo/ for the last document, and the regenerated
-capability table.
