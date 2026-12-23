@@ -2421,3 +2421,29 @@
 {"t": 1798063562.2682064, "ist": "03:36:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798063563.150347, "ist": "03:36:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798063563.2983646, "ist": "03:36:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798063106.7959945, "ist": "03:28:26", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798063106.8266618, "ist": "03:28:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798063132.4198637, "ist": "03:28:52", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798063133.2994921, "ist": "03:28:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063150.9756172, "ist": "03:29:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063157.3788948, "ist": "03:29:17", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798063163.3553221, "ist": "03:29:23", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798063167.4381273, "ist": "03:29:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798063167.4590402, "ist": "03:29:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063174.365759, "ist": "03:29:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063232.8742697, "ist": "03:30:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063254.1886654, "ist": "03:30:54", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798063254.2470617, "ist": "03:30:54", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798063260.200223, "ist": "03:31:00", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798063260.2217786, "ist": "03:31:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798063260.245419, "ist": "03:31:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063330.2064338, "ist": "03:32:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798063388.7275686, "ist": "03:33:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063394.320805, "ist": "03:33:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063400.5155137, "ist": "03:33:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063448.5509503, "ist": "03:34:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798063523.2140434, "ist": "03:35:23", "ev": "beat", "d": "Stage B: applying TXT-RESIDUAL-REBASED for defect-group-big:column, then build"}
+{"t": 1798064377.9338894, "ist": "03:49:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798064377.9654498, "ist": "03:49:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798064382.4952338, "ist": "03:49:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798064387.0080957, "ist": "03:49:47", "ev": "beat", "d": "pending.py: reading the pending gate"}

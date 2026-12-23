@@ -2354,15 +2354,39 @@
   "state": "open"
  },
  "defect-group-big:column": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 00:46",
     "outcome": "reverted",
     "reason": "Applied TXT-RESIDUAL-REBASED (81 lines, PdfToWord.mergeRaisedFragments). Full-corpus A/B, both trees converted by corpus-convert: .txt clean 240->241, legal-pleading-us-02 t08_line_order fail->pass, 0 documents worse, non-space chars identical 1415/1415 (0 lost, 0 invented), lines 75->52 as 23 raised line-number fragments merged onto host lines. REVERTED because the docx leg is not certifiable: 22 documents' word/document.xml moved, eq-mixed-06 w:drawing/wp:anchor 12->36 and XML 59.6KB->86KB, and w:before-any grew on eq-mixed-06 65->73, form16-part-b 153->154, table-of-contents-dot-leaders 54->57, text-held-twice-shadow-text 46->47; regress.py --check REFUSED. Landing needs a Google re-measure of the 22 changed documents, which this run could not do."
+   },
+   {
+    "at": "2026-12-24 03:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",
+    "total": 244
    }
   ],
+  "last": "24 Dec 03:49",
   "last_attempt": "2026-12-23T19:16Z",
+  "last_engine": "6ba32cd79",
+  "last_moved": 3,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",
+  "reasons": [
+   "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary."
+  ],
   "state": "open"
  },
  "defect-group-big:field": {
