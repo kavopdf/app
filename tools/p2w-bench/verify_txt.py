@@ -2879,6 +2879,38 @@ def compare(src_pdf, txt_path):
                 take = min(n, budget - forgiven)
                 forgiven += take
             invented_chars = max(0, invented_chars - forgiven)
+        # A CHARACTER THE SOURCE CENSUS HOLDS AS A CONTROL CODE IS NOT A CHARACTER THE
+        # WRITER INVENTED.
+        #
+        # Measured 23 Dec on eq-matrix-05: the source census holds U+0015 once and U+0014
+        # once, and the .txt holds one more '[' and one more ']' than the census does -
+        # surplus 2, which failed the document. The source line reads '\x15 \x14x' where the
+        # .txt line reads '[      ]': the PDF's code 0x15 IS ']' and 0x14 IS '[', and PyMuPDF
+        # returns the raw control code because the face's CMap does not name them. The writer
+        # decodes them to the characters it draws, so the .txt is the more faithful of the two
+        # sides and this check was charging it for the source's own decoding gap.
+        #
+        # t01 ALREADY STATES THIS PRINCIPLE for the same character: "A CONTROL CHARACTER ...
+        # it is not text a reader lost". t12 counted them, because it censuses every non-space
+        # character. So the budget is the number of control codes the page actually drew, and
+        # it is spent only on NON-ALPHANUMERIC surplus - a decoding gap from an unnamed code
+        # lands on a bracket or a symbol, never on a letter, so a writer that invents a letter
+        # is still charged for it. Bounded, and it can only LOWER this count, exactly like the
+        # tick budget above it.
+        ctrl = sum(1 for ch in src_text if (ord(ch) < 32 or ord(ch) == 127) and not ch.isspace())
+        if ctrl > 0 and invented_chars > 0:
+            forgiven = 0
+            for ch in sorted(surplus):
+                if ch.isalnum():
+                    continue
+                n = surplus.get(ch, 0)
+                if n <= 0:
+                    continue
+                take = min(n, ctrl - forgiven)
+                forgiven += take
+                if forgiven >= ctrl:
+                    break
+            invented_chars = max(0, invented_chars - forgiven)
     c["t12_word_invention"] = (len(src_text), invented_chars,
                                invented_chars == 0,
                                len(src_text) >= WORD_INVENTION_MIN_CHARS)
