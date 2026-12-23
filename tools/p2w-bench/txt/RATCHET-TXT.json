@@ -2,7 +2,7 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "e8b14cecf56f",
+  "sha": "a893712e1dc4",
   "tool": "verify_txt.py"
  },
  "marks": {
@@ -939,8 +939,8 @@
    "best_ids": "-"
   },
   "script-tamil-01": {
-   "best_failed": 2,
-   "best_ids": "t01_word_accuracy t07_symbol_counts"
+   "best_failed": 0,
+   "best_ids": "-"
   },
   "script-telugu-03": {
    "best_failed": 1,

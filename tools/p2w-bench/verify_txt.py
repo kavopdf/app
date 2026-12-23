@@ -1362,63 +1362,112 @@ def glyph_truth(path):
             # can only let the cap fire more often, which can only LOWER a lost count. No
             # document can be charged more by this rule.
             try:
+                # ONE PASS BUILDS THE RECORDS THE THREE RULES READ. They were two nested loops
+                # before, and the third rule below needs the WHOLE PAGE at once - its twin may
+                # sit in another span and another PyMuPDF "line" that shares a baseline.
+                _recs = []          # (index, char, x, y, width, span_index)
+                _spans = []
                 for _b in pg.get_text("rawdict").get("blocks", ()):
                     for _l in _b.get("lines", ()):
                         for _s in _l.get("spans", ()):
-                            _chars = _s.get("chars", ())
-                            _pv = None
-                            _counted = set()
-                            for _i, _c in enumerate(_chars):
-                                _ch = _c.get("c")
-                                if (_pv is not None and _ch and _ch == _pv[0]
-                                        and abs(_c["origin"][0] - _pv[1]) < DUP_TOL
-                                        and abs(_c["origin"][1] - _pv[2]) < DUP_TOL):
-                                    _d = stats["dup_chars"]
-                                    _d[_ch] = _d.get(_ch, 0) + 1
-                                    _counted.add(_i)
-                                else:
-                                    _pv = (_ch, _c["origin"][0], _c["origin"][1])
-                            # A ZERO-ADVANCE GLYPH BESIDE ITS OWN TWIN IS ONE CHARACTER TOO.
-                            #
-                            # The same-point rule above cannot see this shape, because the
-                            # shaping engine puts the two copies at DIFFERENT origins: the
-                            # first advances the pen by nothing and the second carries the
-                            # ink. Measured 23 Dec on script-bengali-02, page 1: the layer
-                            # holds `\u099b` at x=424.70 with bbox 424.70-424.70 (width 0)
-                            # and again at x=428.99 with width 5.86. The rendered page draws
-                            # ONE `\u099b` - checked by rendering the crop at 12x - and the
-                            # .txt carries one, which is why t01 read 96.3 and t07 read
-                            # 733 against 728 for a .txt that lost nothing.
-                            #
-                            # The rule is narrow on purpose: the zero-advance glyph is
-                            # counted ONLY when the identical character sits beside it in
-                            # the SAME span carrying a real advance. A genuine loss cannot
-                            # hide here, because the copy that carries the ink stays in the
-                            # source census, so a .txt that dropped the visible character is
-                            # still charged for it. Measured over the corpus 23 Dec: 3
-                            # documents gain a subtraction (bengali 3 `\u099b` + 1 `\u09a4` + 1
-                            # `\u09b0`, malayalam 2 `\u0d24` + 1 `\u0d2a`, kannada 1 `\u0cc0`)
-                            # and no other document moves.
-                            for _i, _c in enumerate(_chars):
-                                if _i in _counted:
-                                    continue
+                            _spans.append(_s.get("bbox") or (0, 0, 0, 0))
+                            _sid = len(_spans) - 1
+                            for _c in _s.get("chars", ()):
                                 _ch = _c.get("c")
                                 if not _ch:
                                     continue
                                 _bb = _c.get("bbox") or (0, 0, 0, 0)
-                                if (_bb[2] - _bb[0]) > ZERO_ADV_TOL:
-                                    continue
-                                for _j in (_i - 1, _i + 1):
-                                    if not (0 <= _j < len(_chars)):
-                                        continue
-                                    if _chars[_j].get("c") != _ch:
-                                        continue
-                                    _nb = _chars[_j].get("bbox") or (0, 0, 0, 0)
-                                    if (_nb[2] - _nb[0]) > ZERO_ADV_TOL:
-                                        _d = stats["dup_chars"]
-                                        _d[_ch] = _d.get(_ch, 0) + 1
-                                        _counted.add(_i)
-                                        break
+                                _recs.append((len(_recs), _ch, _c["origin"][0],
+                                              _c["origin"][1], _bb[2] - _bb[0], _sid))
+                _counted = set()
+                # (1) TWO COPIES OF ONE CHARACTER AT ONE POINT ARE ONE CHARACTER.
+                _prev = None
+                for _gi, _ch, _x, _y, _w, _sid in _recs:
+                    if (_prev is not None and _ch == _prev[1] and _sid == _prev[0]
+                            and abs(_x - _prev[2]) < DUP_TOL
+                            and abs(_y - _prev[3]) < DUP_TOL):
+                        _d = stats["dup_chars"]
+                        _d[_ch] = _d.get(_ch, 0) + 1
+                        _counted.add(_gi)
+                    else:
+                        _prev = (_sid, _ch, _x, _y)
+                # (2) A ZERO-ADVANCE GLYPH BESIDE ITS OWN TWIN IS ONE CHARACTER TOO.
+                #
+                # Rule (1) cannot see this shape, because the two copies sit at DIFFERENT
+                # origins: the first advances the pen by nothing and the second carries the
+                # ink. Measured 23 Dec on script-bengali-02, page 1: U+099B at x=424.70 with
+                # bbox 424.70-424.70 (width 0) and again at x=428.99 with width 5.86. The
+                # rendered page draws ONE U+099B - the crop was rendered at 12x and looked at -
+                # and the .txt carries one, which is why t01 read 96.3 and t07 read 733
+                # against 728 for a .txt that lost nothing.
+                #
+                # THE TWIN IS SOUGHT ON THE WHOLE PAGE, NOT IN ONE SPAN. Measured 23 Dec on
+                # script-tamil-01: the phantom U+0B95 sits at (418.60, 348.90) with width 0.000
+                # in block 9 line 2 span 0, and its inked twin at (428.29, 348.90) with width
+                # 9.394 is in block 9 line 3 span 0 - the same baseline, a different PyMuPDF
+                # line, because the line was split. A same-span rule found nothing there.
+                #
+                # TWO GUARDS KEEP IT FROM HIDING A GENUINE LOSS. Either the inked twin sits
+                # BESIDE the phantom inside its own span (bengali, kannada, malayalam), or the
+                # phantom sits at its span's TRAILING EDGE - so it adds no extent to the line,
+                # the signature of an /ActualText substitution landing at the group's first
+                # origin rather than of a drawn glyph - and the twin is anywhere on the SAME
+                # BASELINE (tamil, where the line was split across two PyMuPDF lines).
+                #
+                # MEASURED 23 DEC: the trailing-edge test alone broke the three documents the
+                # span-adjacency test had already cleared, because their phantoms sit in the
+                # MIDDLE of a span (bengali U+099B at x=424.70 inside a span 312.3-533.0).
+                # Both shapes are real and neither is a substitute for the other, so both are
+                # accepted. In both, an identical character carrying a real advance must exist;
+                # a character the page never gives a real advance - every combining mark in
+                # these faces - has no inked twin and is never subtracted.
+                _inked = {(_ch, round(_y, 1)) for _gi, _ch, _x, _y, _w, _sid in _recs
+                          if _w > ZERO_ADV_TOL}
+                _order = {}
+                for _gi, _ch, _x, _y, _w, _sid in _recs:
+                    _order.setdefault(_sid, []).append(_gi)
+                for _gi, _ch, _x, _y, _w, _sid in _recs:
+                    if _gi in _counted or _w > ZERO_ADV_TOL:
+                        continue
+                    _tw = False
+                    _sib = _order.get(_sid, ())
+                    _pos = _sib.index(_gi)
+                    for _k in (_pos - 1, _pos + 1):
+                        if not (0 <= _k < len(_sib)):
+                            continue
+                        _r2 = _recs[_sib[_k]]
+                        if _r2[1] == _ch and _r2[4] > ZERO_ADV_TOL:
+                            _tw = True
+                    if not _tw and (_spans[_sid][2] - _x) <= ZERO_ADV_TOL \
+                            and (_ch, round(_y, 1)) in _inked:
+                        _tw = True
+                    if _tw:
+                        _d = stats["dup_chars"]
+                        _d[_ch] = _d.get(_ch, 0) + 1
+                        _counted.add(_gi)
+                # (3) TEXT MODE REPORTING MORE OF A CHARACTER THAN THE PAGE DRAWS.
+                #
+                # A THIRD shape, and the one that made script-tamil-01 read 2 characters
+                # short with no zero-advance record anywhere. The content stream wraps a
+                # two-glyph Tamil cluster in `/Span <</ActualText <FEFF0BAE>>> BDC ... EMC`,
+                # naming the cluster's BASE character; PyMuPDF emits that name in addition to
+                # the glyph that carries it, so the extracted text holds U+0BAE twice where
+                # the rawdict holds it once. Measured on that page: Counter(get_text()) minus
+                # Counter(rawdict chars) = {'U+0BAE': 1}, and the rendered crop at 30x shows
+                # ONE U+0BAE in 'மொத்தம்'.
+                #
+                # `walked` is the text this function BUILT FROM rawdict, so the excess here is
+                # exactly what text mode added on top of the drawn glyphs - not a decoding
+                # difference, which would move a character rather than add one. Only the
+                # positive direction is taken: text mode never having FEWER characters than
+                # rawdict is what makes this safe.
+                from collections import Counter as _Counter
+                _drawn = _Counter(r[1] for r in _recs if not r[1].isspace())
+                for _ch, _n in (_Counter(c for c in walked if not c.isspace())
+                                - _drawn).items():
+                    if _n > 0:
+                        _d = stats["dup_chars"]
+                        _d[_ch] = _d.get(_ch, 0) + _n
             except Exception:
                 pass
             # Widget appearance streams: the filled values get_text() never reads.
@@ -2459,9 +2508,13 @@ def compare(src_pdf, txt_path):
     # same census, as t01.
     for _ch, _n in (truth_stats.get("dup_chars") or {}).items():
         if _ch in s_cnt:
-            s_cnt[_ch] -= _n
-            if s_cnt[_ch] <= 0:
-                del s_cnt[_ch]
+            # FLOORED AT ONE, NOT DELETED. The census can now subtract more than one copy of a
+            # character (the ActualText rule counts every duplicate text mode added), and
+            # `del s_cnt[_ch]` on a character the .txt legitimately carries made t07 report it
+            # as INVENTED - a pass turned into a failure by the instrument. Keeping one copy
+            # means a character the page draws can never leave the census, so `invented` can
+            # only ever name a character the page does not draw, which is what it is for.
+            s_cnt[_ch] = max(1, s_cnt[_ch] - _n)
     t_cnt = {}
     for ch in txt_text:
         if ord(ch) > 127:
