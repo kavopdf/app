@@ -1,16 +1,11 @@
 {
- "agents": [
-  "defeA-03",
-  "defeB-03"
- ],
- "attempts": 1,
- "class": "defect-group-big:encoding",
- "docs_improved": 0,
- "ended": "04:32",
- "ended_ts": 1798066925.938264,
+ "started_ts": 1798068059.5179577,
+ "started": "04:50",
+ "window_for_claim": 1798068059.5179577,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "04:02",
- "started_ts": 1798065128.202497
+ "agents": [],
+ "docs_improved": 0
 }
