@@ -4,11 +4,17 @@
   "frozen-row triage: read GATE-SNAPSHOT + findings-group for t"
  ],
  "attempts": 3,
- "class": "",
- "docs_improved": 0,
+ "class": "35_rotation",
+ "counted": [
+  [
+   "35_rotation",
+   10
+  ]
+ ],
+ "docs_improved": 10,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "18:01",

@@ -6,33 +6,6 @@
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:48 | fixer | build-engine | started |
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 09:46 | classifier | build-engine | engine unchanged, compile skipped |
-| 23 Dec 09:46 | classifier | build-engine | started |
-| 23 Dec 09:46 | classifier | build-engine | engine unchanged, compile skipped |
-| 23 Dec 09:47 | classifier | build-engine | started |
-| 23 Dec 09:47 | classifier | build-engine | engine unchanged, compile skipped |
-| 23 Dec 09:47 | classifier | build-engine | started |
-| 23 Dec 09:47 | classifier | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:01 | ? | build-engine | started |
-| 23 Dec 10:01 | ? | build-engine | engine built in 7s |
-| 23 Dec 10:05 | ? | build-engine | started |
-| 23 Dec 10:05 | ? | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:05 | fixer | build-engine | started |
-| 23 Dec 10:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:05 | fixer | build-engine | started |
-| 23 Dec 10:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:05 | fixer | claim | fixer claimed the slot |
-| 23 Dec 10:07 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 23 Dec 10:08 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
-| 23 Dec 10:09 | fixer | build-engine | started |
-| 23 Dec 10:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:09 | fixer | build-engine | started |
-| 23 Dec 10:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:09 | fixer | claim | fixer claimed the slot |
-| 23 Dec 10:09 | fixer | build-engine | started |
-| 23 Dec 10:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:09 | fixer | build-engine | started |
-| 23 Dec 10:09 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 10:09 | fixer | build-engine | started |
 | 23 Dec 10:09 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 10:10 | fixer | build-engine | started |
@@ -406,3 +379,30 @@
 | 23 Dec 18:46 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 18:56 | fixer | build-engine | started |
 | 23 Dec 18:56 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 18:56 | ? | build-engine | started |
+| 23 Dec 18:56 | ? | build-engine | engine unchanged, compile skipped |
+| 23 Dec 18:57 | ? | build-engine | started |
+| 23 Dec 18:57 | ? | build-engine | engine unchanged, compile skipped |
+| 23 Dec 18:58 | ? | classify (read-only) | 45 classes from 211 documents, class file untouched |
+| 23 Dec 18:59 | ? | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 23 Dec 18:59 | fixer | build-engine | started |
+| 23 Dec 18:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 18:59 | fixer | build-engine | started |
+| 23 Dec 18:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 18:59 | fixer | claim | fixer claimed the slot |
+| 23 Dec 18:59 | fixer | build-engine | started |
+| 23 Dec 18:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:02 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
+| 23 Dec 19:03 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 23 Dec 19:04 | fixer | build-engine | started |
+| 23 Dec 19:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:04 | fixer | build-engine | started |
+| 23 Dec 19:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:04 | fixer | claim | fixer claimed the slot |
+| 23 Dec 19:04 | fixer | build-engine | started |
+| 23 Dec 19:04 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:08 | fixer | build-engine | started |
+| 23 Dec 19:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:08 | fixer | build-engine | started |
+| 23 Dec 19:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:08 | fixer | attempt | 35_rotation -> kept (10/244 moved) |

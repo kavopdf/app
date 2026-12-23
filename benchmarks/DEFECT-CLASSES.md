@@ -51,7 +51,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 15 | `journal-2col-with-footnotes` | content-present-wholly-displaced | 45.94 | 82.08 | 1 | OPEN | - |
 | 16 | `23_timetable_grid_txtpos` | content-present-wholly-displaced | 10.51 | 46.56 | 1 | OPEN | - |
 | 17 | `352_certificate_ornate_border` | content-present-wholly-displaced | 6.32 | 5.28 | 1 | OPEN | - |
-| 18 | `11_stamp_with_signature_image` | content-missing-partly-replaced | 2.81 | 27.36 | 1 | OPEN | - |
+| 18 | `11_stamp_with_signature_image` | content-missing-partly-replaced | 2.85 | 27.36 | 1 | OPEN | - |
 | 19 | `38_faux_bold_italic_synthesised` | content-missing-partly-replaced | 25.18 | 9.12 | 1 | OPEN | - |
 | 20 | `600_reviewed_invoice_with_annotations` | content-missing-partly-replaced | 38.53 | 42.24 | 1 | OPEN | - |
 | 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 2.01 | 12.96 | 1 | FIXED | no defect |
@@ -114,7 +114,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 78 | `33_sans_nondefault_body` | content-partly-lost-and-displaced | 41.24 | 36.00 | 1 | OPEN | - |
 | 79 | `admit-card` | content-present-wholly-displaced | 31.93 | 19.20 | 1 | OPEN | - |
 | 80 | `landscape-page-inside-portrait-document` | content-present-wholly-displaced | 1.25 | 14.88 | 2 | OPEN | - |
-| 81 | `06_rect_paid_stamp_red_transparent` | content-present-wholly-displaced | 3.66 | 8.64 | 1 | FIXED | no defect |
+| 81 | `06_rect_paid_stamp_red_transparent` | content-present-wholly-displaced | 3.65 | 8.64 | 1 | FIXED | no defect |
 | 82 | `academic-paper-ieee-2col-abstract` | content-partly-lost-and-displaced | 47.63 | 71.04 | 2 | OPEN | - |
 | 83 | `311_fir_police_form` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 84 | `table-of-contents-dot-leaders` | content-partly-lost-and-displaced | 63.93 | 80.64 | 1 | OPEN | - |
@@ -146,7 +146,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 110 | `01_stamp_rotated_15deg_upright` | content-present-partly-displaced | 4.05 | 10.08 | 1 | FIXED | no defect |
 | 111 | `333_datasheet_spec_tables` | content-present-partly-displaced | 0.08 | 6.24 | 1 | FIXED | no defect |
 | 112 | `70_magazine_drop_cap_photo_caption` | content-partly-lost-and-displaced | 32.69 | 19.20 | 1 | OPEN | - |
-| 113 | `08_two_overlapping_stamps` | content-present-partly-displaced | 0.90 | 11.04 | 1 | FIXED | no defect |
+| 113 | `08_two_overlapping_stamps` | content-present-partly-displaced | 0.97 | 22.08 | 1 | FIXED | no defect |
 | 114 | `gst-invoice-3line-items` | content-present-wholly-displaced | 13.32 | 11.52 | 1 | OPEN | - |
 | 115 | `306_clinical_protocol_synopsis` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 116 | `375_attendance_register` | content-present-partly-displaced | 2.03 | 7.20 | 1 | FIXED | no defect |

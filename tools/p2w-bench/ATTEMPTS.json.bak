@@ -1626,6 +1626,29 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "40_link_targets": {
+  "attempts": 1,
+  "first_seen": "2026-12-23 12:00",
+  "history": [
+   {
+    "at": "2026-12-23 12:00",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java",
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "engine: the link a page drew is a link in the .docx"
+    },
+    "completed": 243,
+    "google": 28,
+    "moved": 1,
+    "outcome": "landed",
+    "reason": "23DEC fixer, LANDED. THE ENGINE EMITTED NO HYPERLINK AT ALL. Measured on 44_coloured_underlined_hyperlinks: the source carries 5 URI links; the emitted .docx carried 0 <w:hyperlink> elements and no external relationship in word/_rels/document.xml.rels. PdfEngine had detected links since before this run (allPageLinks, used by the app's add-link feature) but DocxWriter never consumed it, so every link in every document was silently dropped. CHANGE: PdfToWord.Result carries the source File; DocxWriter.linkPlan() turns each /Link rectangle into {anchor text, url} using the page's own Box geometry; applyLinks() wraps the minimal window of runs whose text equals the anchor in <w:hyperlink r:id=...>; documentRels() adds one TargetMode=External relationship per URL. Run properties are untouched, so the link keeps the colour and underline the page drew. SCOPE IS PROVED, NOT ASSERTED: an empty plan returns the xml untouched, and 65_two_col_full_width_figure_caption re-emitted with the patch and with HEAD's engine gives the same word/document.xml sha256 2633aa81d330f5eb - the change cannot move a document that carries no link. MEASURED BEFORE/AFTER: Google 41/42 -> 42/42 (gone.py, release asset -> Drive -> export -> gverify.collect, suffix linkfixA); the Google clean count 27 -> 28 of 244 (gverify.py --report). LibreOffice stays 41/42 and that is the INSTRUMENT: a textbook minimal .docx holding one w:hyperlink also exports 0 /Link annotations from this LibreOffice 7.4.7.2, while its HTML export keeps the href - the import works, the PDF export drops the annotation. Two bugs were found and fixed in the patch itself on the way: a bare indexOf(\"<w:t\") matched <w:tab/> and a bare indexOf(\"<w:p\") matched <w:pPr>, and the second one made the scan skip every paragraph and wrap nothing."
+   }
+  ],
+  "last_attempt": "2026-12-23T12:00Z",
+  "state": "landed"
+ },
  "47-margins-cell-border-inset": {
   "attempts": 1,
   "history": [],
@@ -2280,6 +2303,23 @@
   "last_attempt": "2026-12-09T00:06Z",
   "state": "open"
  },
+ "defect-group-big:gate": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-23 12:49",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - A GATE ROW THAT COULD NEVER BE DECIDED. Changed tools/p2w-bench/snapshot.py + pending.py, built nothing (no engine change), measured before/after on the same tree. Before: snapshot.py counted 18 frozen ids undecided for ever, three of them (page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables) because pending.py had re-keyed each document to a regression-proxy row - a kind skip.py's LIMITS gives ZERO attempts, so the gate demanded a record its own ledger forbids. pending.py --json now emits proxy_docs beside the proxy count (additive; count 163 / all 228 unchanged, checked every consumer: classpick, handoff, attempt read only 'pending'). snapshot.py now excuses a frozen id whose document is a live proxy row, restricted to the kinds a Google verdict can speak for (page-count, regression, open) - NOT page-count-lo or txt, which are invisible in the Google store. After: undecided 18 -> 15, open 23. regress.py --check PASS. A reviewer pass refuted the first version as kind-blind and it was narrowed before landing; 8 assertions added to test_snapshot_nonwork.py (0 failures). This closes one gate item of the 82, not the group: the group's other items are untouched and the row stays open at 1/10."
+   },
+   {
+    "at": "2026-12-23 15:23",
+    "outcome": "reverted",
+    "reason": "23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's first text top. Both quantities measured; neither leg re-rendered this run, so no engine change landed. FINDINGS/23DEC-EXACT-RULE-HAIRLINE-CHARGED-AS-A-FULL-LINE-BOX-413-414-415-fixer.md names the one-document probe that decides it."
+   }
+  ],
+  "last_attempt": "2026-12-23T09:53Z",
+  "state": "open"
+ },
  "defect-group-big:ocr": {
   "attempts": 1,
   "history": [],
@@ -2381,6 +2421,18 @@
   "state": "skipped",
   "why": "reached 10 attempts without closing"
  },
+ "defect-group-big:stamp": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 18:57",
+    "outcome": "reverted",
+    "reason": "LANDED, first attempt on this row. The group's findings said the tilt is drawn as an a:custGeom parallelogram and DocxWriter.stampBox passes rotDeg=0, so 35_rotation read kept 0 of 2 on 02_stamp_rotated_15deg_upleft. patches/stamp-angle-in-xfrm-rot-22DEC.patch applies to HEAD (offsets 38) and writes the frame's own rectangle with <a:xfrm rot=lineAngle>, re-expressing each run in the frame's axes, guarded by |sin.cos|>1e-3 (no quarter/half turn) and by no run starting left of the frame. It was held opt-in because 15_stamp_on_scanned_page lost 2 LibreOffice checks; OWNERSHIP 4t settles that the other way because Google IMPROVED on that same document (33/42->34/42). Default ON now, -Dp2w.stampRot=0 turns it off. Measured on engine ded5e02b6021dfbd, both renderers, the whole corpus: GOOGLE 10 documents +10 checks, 0 lost (01 37->38, 02 37->38, 06 37->38, 07 35->36, 08 35->36, 09 38->39, 11 37->38, 13 35->36, 15 33->34, 43 38->39), every one 35_rotation gained and no other check changed; LibreOffice 9 of the 10 gain it and 15 loses 43_within_10pt_x + 59_shape_anchor on the document Google improved. Exactly 11 documents change word/document.xml, 233 byte-identical. regress.py --check PASS on the full corpus (google 244/244, libreoffice 244/244 on this engine); txt gate PASS, 1 improved, none worse. Committed 2449c5171 + 6cfe2fd88, pushed."
+   }
+  ],
+  "last_attempt": "2026-12-23T13:27Z",
+  "state": "open"
+ },
  "defect-group-big:table": {
   "attempts": 3,
   "history": [
@@ -2403,6 +2455,66 @@
   "last_attempt": "2026-12-19T21:50Z",
   "state": "open"
  },
+ "defect-group-big:text-position": {
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-23 15:11",
+    "changed": {
+     "engine": "e5bfc6a4e8eff9a6",
+     "files": [
+      "DocxWriter.java"
+     ]
+    },
+    "completed": 0,
+    "moved": 100,
+    "outcome": "reverted",
+    "reason": "ARM: mix the two laying rungs on a content-bound table row. DocxWriter.table(): when the row's declaration IS the page pitch and its cell content+rule already fills that pitch, declare declLo=15*(qLo-1) (lays 15*qLo) instead of the pitch, so Google lays the row at its CONTENT (14.0 pt on 320_balance_sheet_statutory) instead of one staircase bucket above it (15.0 pt). 100 of 244 word/document.xml moved (engine e5bfc6a4e8eff9a6). LibreOffice, full 244, 42 checks: clean 70 -> 54 (16 documents lost every-check, 0 gained; 22 scored worse, 5 better). LibreOffice lays the DECLARATION, not the content, so a declaration below the pitch is a row laid short there - 302_radiology_report 42->41, 306 47->45, 42_table_coloured_header 42->39, table-with-merged-cells 47->46. Google, 25 of the 100 moved documents measured through gcheck.py (release mix23dec): 0 documents gained a check, 1 lost one (42_table_coloured_header_alternating_rows 40/42 -> 39/42, 23_line_pitch newly failing), page-count refusals 0 -> 0. WHY IT FAILED: Google lays max(staircase(declaration), content) and LO lays max(declaration, content); a pitch that is not a 0.75 pt staircase member has no declaration that both renderers lay at the pitch, so this arm trades the LO leg for nothing in Google. Reverted; engine back to HEAD 64b0ff96fafdab9b, corpus reconverted, regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-23 15:23",
+    "outcome": "reverted",
+    "reason": "23DEC: read the group's 32 patches; 0002 (revert the 27nov pitch rung) is already applied in evolved form at DocxWriter.java:129-135, so it is stale, not pending. Measured legal-pleading-us-01 on the engine in the tree: 25 out-runs form an exact arithmetic progression, dy 3.54 -> 7.67 over 24 lines = 0.1721 pt/line; the .docx declares w:before=250tw + w:line=240 auto, i.e. the writer charged 12.5 + 1.15 em = 24.00 pt and Google laid 12.5 + 11.328 = 23.828 pt. That is a 1.1328 em box against the tree's 1.15 em assumption (LINE_FACTOR), a per-face calibration residue of 0.0172 em, not the 1.11 em the 6640 comment assumes. No engine change landed: a hard-coded 1.1328 fixes this face and mis-sizes every other, and Google could not be re-measured this run."
+   },
+   {
+    "at": "2026-12-23 18:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the link a page drew is a link in the .docx - 40_link_targets 41/42 -> 42/42 in Go"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
+    "total": null
+   }
+  ],
+  "last": "23 Dec 18:40",
+  "last_attempt": "2026-12-23T09:53Z",
+  "last_engine": "c7f719a071",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
+  "reasons": [
+   "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration."
+  ],
+  "state": "open"
+ },
+ "defect-group-closed:line-order": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:43",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-23T05:13Z",
+  "skipped_at": "2026-12-23T05:13Z",
+  "state": "skipped",
+  "why": "VERIFIED CLOSED on the engine in the tree (64b0ff96fafdab9b): the .txt of all 244 documents was converted and all twelve verify_txt checks run; 0 of the 11 corpus documents this group's four findings name (09_stamp_font_not_embedded, 305_vaccination_certificate, 330_cad_drawing_sheet, 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 39_small_caps_letter_spacing, 65_two_col_full_width_figure_caption, 70_magazine_drop_cap_photo_caption, 46_chart_coloured_labels_body_text, ...) fails t08_line_order. The only document failing t08 today is legal-pleading-us-02, which is not in this group's scope and carries its own pending row (kind txt)."
+ },
  "defect-group-closed:ocr": {
   "attempts": 1,
   "history": [],
@@ -2410,12 +2522,79 @@
   "state": "skipped",
   "why": "reached 1 attempts without closing"
  },
+ "defect-group-closed:symbol": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:43",
+    "outcome": "verification-failed",
+    "reason": "VERIFICATION FAILS: the group is filed as CLOSED (every file refutes, none says land) but the check it owns still fails on a document it names. Measured on engine 64b0ff96fafdab9b, all 244 .txt converted and all twelve verify_txt checks run: Prakashan_Print_Fidelity_Handbook fails t03_symbols and t07_symbol_counts. So the refutation does not hold for the whole class and this row is NOT skipped - it is mis-filed as defect-group-closed and pending.py should carry it as an open defect group."
+   }
+  ],
+  "last_attempt": "2026-12-23T05:13Z",
+  "reset_at": "2026-12-23T05:13Z",
+  "state": "open",
+  "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
+ },
+ "defect-group:instrument_failure_retirement": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 11:33",
+    "outcome": "reverted",
+    "reason": "THE WORK THIS ROW NAMES IS LANDED AND IN THE TREE - the row is undecided only because nobody wrote it down. This row was created by a REDIRECTION STUB, not by a finding: FINDINGS/INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md contains exactly '# Moved' and a pointer to FINDINGS/p2w-general-purpose-01-INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md, which is itself '# Moved' and points at FINDINGS/p2wA-01-INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md. findings-group.py groups by FILENAME, so each stub became its own group with 1 item, 0 patches, 0 documents - a job that can never be attempted because there is nothing in it. The real finding ('The instrument could not close the corpus once any document failed deterministically', 01 Dec, committed 7059f34c in benchmarks/p2w.py) is present: _failed() at benchmarks/p2w.py:903 and the try count at :932, consumed at :2030, :2082, :2304. MEASURED THIS RUN, not read: four synthetic DIST records driven through p2w._failed() - tries=1 -> False (retried once), tries=2 -> True (retired), same tries=2 under a different reuse key -> False, a successful record -> False. All four match the finding's own table. So the row is decided: landed, verified in the tree, 4 of 4 behaviours as documented. What remains is the instrument defect this exposed, recorded as a finding rather than fixed blind here: a '# Moved' stub is not a finding and should not create a group (2 of the 20 undecided frozen rows are exactly this, and 2 of the 23 open)."
+   }
+  ],
+  "last_attempt": "2026-12-23T06:03Z",
+  "state": "open"
+ },
+ "defect-group:margin": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 14:05",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 (23 Dec, this run) - THE CELL-BORDER SUBTRACTION, MEASURED IN GOOGLE ON ALL 82 DOCUMENTS IT MOVED, REFUTED. Change: patches/47-margins-cell-border-inset.patch re-derived at the current emission sites (the patch no longer applied - the engine moved from line 6363 to 10507). insetTw measures a cell's text x from the cell's page edge and the writer then draws its own w:left/w:insideV rule on that same edge, so a renderer that insets inside its border pays it twice; leftBorderTw = (col 0 ? sideSz[1] : sideSz[5]) * 5/2 is now subtracted AT THE w:ind EMISSION (not from insetTw itself, which would change which cells get widened). BUILT: javac, engine 3d2970f25816719f, corpus reconverted - 82 of 244 word/document.xml moved. MEASURED IN GOOGLE (gcheck.py, release margin47-23dec, 82 documents, 80 measured): Google clean 27 -> 27 (0 gained), and TWO DOCUMENTS NEWLY REFUSED ON PAGE COUNT - 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled, both 9-sheet sources drawn at 11 pages. LibreOffice clean 70 -> 71. REFUTED by the primary renderer: a change that adds Google page-count refusals is not a fix (OWNERSHIP 4.1, google is primary), and regress.py --check would refuse it on 'a document refused that was not refused before'. REVERTED, corpus reconverted at HEAD 64b0ff96fafdab9b, all 82 re-measured at HEAD, store back to google 243 of 243 current / 0 refused and libreoffice 244 of 244 / 0 refused, regress.py --check PASS. WHAT THIS SETTLES: the 29 Nov prose claim ('24 worse on 210') had no ledger entry; this run gives the group a real corpus measurement instead - the margin subtraction is not the lever, and it costs the two Account_Opening_Form documents a page each."
+   }
+  ],
+  "last_attempt": "2026-12-23T08:35Z",
+  "state": "open"
+ },
+ "defect-group:p2w_general_purpose_01_instrument_failur": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 11:33",
+    "outcome": "reverted",
+    "reason": "SAME ROW AS defect-group:instrument_failure_retirement, ONE LINK FURTHER UP THE POINTER CHAIN, and landed for the same measured reason. FINDINGS/p2w-general-purpose-01-INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md is a '# Moved' stub whose whole body is 'Written up in full as FINDINGS/p2wA-01-INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md'. It exists so that the agent id 'p2w-general-purpose-01' is in a filename and report.py's subagent check can find it - a filename alias, not a finding. findings-group.py grouped it as its own job (1 item, 0 patches, 0 documents), so the gate has owed it since 07 Dec with nothing inside it to attempt. The finding it points at is landed in benchmarks/p2w.py: _failed() at :903, the try count at :932, consumed at :2030, :2082, :2304. MEASURED THIS RUN through p2w._failed() on four synthetic DIST records: tries=1 -> False, tries=2 -> True, tries=2 under another reuse key -> False, a successful record -> False; 4 of 4 match the finding's table. Decided: landed. The instrument defect it exposed - a redirection stub must not become a group - is written up as a finding for the next run rather than changed blind in this one, because findings-group.py feeds pending.py, snapshot.py and classpick.py at once and reshaping the live queue unmeasured is the failure mode this pipeline has paid for before."
+   }
+  ],
+  "last_attempt": "2026-12-23T06:03Z",
+  "state": "open"
+ },
  "defect-group:page-count": {
   "attempts": 6,
   "history": [],
   "last_attempt": "2026-12-09T23:01Z",
   "state": "skipped",
   "why": "reached 6 attempts without closing"
+ },
+ "defect-group:txt-structure": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:34",
+    "moved": {
+     "rows_broken": 3,
+     "rows_gained": 1,
+     "t16_cleared": 2
+    },
+    "outcome": "reverted",
+    "reason": "t16 prose-edge patch applied, built, corpus converted, txt gate run: clears t16 on both documents it names (315_gazette_notification, magazine-2col-pullquote-spanning now PASS t15/t16/t17/t18) and BREAKS row integrity on 3 (315_gazette 12/21 -> 8/21 intact, 62_two_col_newsletter_pull_quote 28/31 -> 26/31, magazine-2col 29/35 -> 27/35). gate_compare: GATE FAIL, 3 regressed, 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). A t16 clear bought with broken rows is a trade, so it does not land. Engine reverted to HEAD."
+   }
+  ],
+  "last_attempt": "2026-12-23T05:04Z",
+  "state": "open"
  },
  "ocr-vanish-hidden": {
   "at": "2026-12-20T08:20:00",
@@ -7319,20 +7498,37 @@
     "outcome": "lead",
     "reason": "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
     "total": null
+   },
+   {
+    "at": "2026-12-23 08:46",
+    "changed": {
+     "files": [
+      "PdfToWord.java"
+     ],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates.",
+    "total": null
    }
   ],
-  "last": "23 Dec 08:45",
+  "last": "23 Dec 08:46",
   "last_engine": "d891234b6+6fcf3667a0",
   "outcomes": [
+   "lead",
    "lead"
   ],
   "pending_moved": 1,
-  "reason": "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
+  "reason": "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates.",
   "reasons": [
-   "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit."
+   "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
+   "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "status": "OPEN",
+  "suspect": 1
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

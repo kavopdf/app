@@ -1,20 +1,3 @@
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-| 23 Dec 01:43 | fixer | slot claimed - fixer running |
-- 23 Dec 03:08 fixer released with 0 agent(s), fewer than the two the brief requires.
-| 23 Dec 03:20 | fixer | attempt open:401_trifold_brochure -> reverted (0/1 moved) |
-| 23 Dec 03:21 | fixer | attempt open:401_trifold_brochure -> reverted (0/1 moved) |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
-| 23 Dec 03:22 | fixer | slot claimed - fixer running |
 | 23 Dec 03:23 | fixer | slot claimed - fixer running |
 | 23 Dec 03:24 | fixer | slot claimed - fixer running |
 | 23 Dec 03:24 | fixer | slot claimed - fixer running |
@@ -198,3 +181,20 @@
 | 23 Dec 18:45 | fixer | slot claimed - fixer running |
 | 23 Dec 18:45 | fixer | slot claimed - fixer running |
 | 23 Dec 18:45 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:00 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:04 | fixer | slot claimed - fixer running |
+| 23 Dec 19:08 | fixer | attempt 35_rotation -> kept (10/244 moved) |

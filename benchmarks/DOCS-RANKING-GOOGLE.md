@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     200
+    failing at least one     191
     not scored (page count)  0
-    on another engine        17   <- their verdict is not this engine's
+    on another engine        26   <- their verdict is not this engine's
     of which clean           1   <- no failing check on their own engine
         44_coloured_underlined_hyperlinks
     engine                   64b0ff96fafdab9b
@@ -22,12 +22,12 @@ A document with one check left is finished outright by one class fix. This is th
 | 1 | 40 |
 | 2 | 46 |
 | 3 | 36 |
-| 4 | 16 |
-| 5 | 21 |
+| 4 | 14 |
+| 5 | 18 |
 | 6 | 8 |
-| 7 | 13 |
+| 7 | 10 |
 | 8 | 4 |
-| 9 | 5 |
+| 9 | 4 |
 | 10 | 4 |
 | 11 | 4 |
 | 19 | 1 |
@@ -160,7 +160,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
 | `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
-| `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
 | `28_value_overflows_cell_txtpos` | **4** | `18_displacement`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `344_customs_declaration` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `60_text_column_right_edge` |
 | `360_restaurant_menu` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
@@ -168,7 +167,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `406_passport_mrz_page` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `40_devanagari_shaping_font` | **4** | `17_matched_runs`, `18_displacement`, `38_list_markers`, `47_margins` |
-| `43_red_stamp_over_black_text` | **4** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation` |
 | `601_fillable_admission_form` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `51_field_values` |
 | `75_merged_header_cell_three_columns` | **4** | `18_displacement`, `59_shape_anchor`, `64_table_span_across`, `65_table_span_down` |
 | `bank-statement-5-pages` | **4** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor` |
@@ -176,10 +174,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `gst-invoice-with-qr-code` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `66_table_cell_width` |
 | `journal-2col-with-footnotes` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `37_super_subscript` |
 | `product-catalogue-code-left-price-right` | **4** | `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
-| `01_stamp_rotated_15deg_upright` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
-| `02_stamp_rotated_15deg_upleft` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor` |
 | `05_round_company_seal_curved_text` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy`, `59_shape_anchor` |
-| `11_stamp_with_signature_image` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation`, `45_char_accuracy` |
 | `311_fir_police_form` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `312_affidavit_stamp_paper` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `60_text_column_right_edge` |
 | `330_cad_drawing_sheet` | **5** | `04_chars_missing`, `18_displacement`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
@@ -205,9 +200,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `78_mixed_english_devanagari_line` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `script-bengali-02` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
-| `07_stamp_over_table` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
-| `08_two_overlapping_stamps` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
-| `13_stamp_non_english` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
 | `318_court_summons_form` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `400_comic_page_speech_bubbles` | **7** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
@@ -222,7 +214,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `65_two_col_full_width_figure_caption` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `legal-lineno-table-04` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `script-kannada-05` | **8** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
-| `15_stamp_on_scanned_page` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `31_pages_lost_their_text`, `35_rotation`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `331_pid_diagram` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `academic-paper-ieee-2col-abstract` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
@@ -275,8 +266,16 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
+| `01_stamp_rotated_15deg_upright` | `be4f88c03f897888` |
+| `02_stamp_rotated_15deg_upleft` | `be4f88c03f897888` |
 | `03_stamp_vertical_90deg` | `f4e0d0b33f6d2398` |
-| `06_rect_paid_stamp_red_transparent` | `f4e0d0b33f6d2398` |
+| `06_rect_paid_stamp_red_transparent` | `be4f88c03f897888` |
+| `07_stamp_over_table` | `be4f88c03f897888` |
+| `08_two_overlapping_stamps` | `be4f88c03f897888` |
+| `09_stamp_font_not_embedded` | `be4f88c03f897888` |
+| `11_stamp_with_signature_image` | `be4f88c03f897888` |
+| `13_stamp_non_english` | `be4f88c03f897888` |
+| `15_stamp_on_scanned_page` | `be4f88c03f897888` |
 | `16_right_aligned_amounts_txtpos` | `f4e0d0b33f6d2398` |
 | `22_invoice_four_columns_txtpos` | `f4e0d0b33f6d2398` |
 | `301_lab_report_panel` | `f4e0d0b33f6d2398` |
@@ -288,6 +287,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `341_shipping_manifest` | `f4e0d0b33f6d2398` |
 | `375_attendance_register` | `f4e0d0b33f6d2398` |
 | `390_wide_data_appendix` | `f4e0d0b33f6d2398` |
+| `43_red_stamp_over_black_text` | `be4f88c03f897888` |
 | `44_coloured_underlined_hyperlinks` | `f4e0d0b33f6d2398` |
 | `balance-sheet-two-columns-of-figures` | `f4e0d0b33f6d2398` |
 | `price-list-right-aligned-amounts` | `f4e0d0b33f6d2398` |
