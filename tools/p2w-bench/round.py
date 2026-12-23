@@ -159,9 +159,32 @@ def _run_record(action, ts=None, **kw):
         # end of claim() tells a run to make. See
         # FINDINGS/runcA-01-DIAGNOSIS-RUNCLOCK-AND-RELEASE-11DEC-agent.md.
         _ts = float(ts or time.time())
-        d = {"started_ts": _ts, "started": ist_at(_ts), "ended_ts": None, "ended": None,
-             "class": "", "attempts": 0, "kept": 0, "docs_improved": 0, "agents": [],
-             "obstacles_cleared": 0, "needs_human": 0}
+        # A RE-CLAIM OF A RUN THAT IS STILL WORKING MUST NOT ERASE THAT RUN'S WORK.
+        #
+        # Measured 23 Dec, 5 hours of TIMELINE.jsonl: eleven "fixer claimed the slot" and two
+        # releases, with four claims in a row at 10:41, 11:23, 11:27 and 11:51 and no release
+        # between them - one continuous run being re-claimed by each new fire. Every one of those
+        # claims fell into this branch and built a fresh dict, so:
+        #
+        #   RUN.json at 13:06 said attempts 0 while the run had deployed 2 sub-agents
+        #   ROUND.json said fixer_started 0 while fixer_last_beat said 13:06
+        #   RUN-HISTORY recorded that run as 6.4 minutes while its own report said 1h 16m
+        #
+        # The counters were not wrong, they were wiped. So a claim that finds an OPEN record -
+        # started, never ended - keeps that record: the original start, the attempts, the agents.
+        # Only a genuinely new run, after an end, starts from zero.
+        _open = bool(d.get("started_ts")) and not d.get("ended_ts")
+        if _open:
+            d = dict(d)
+            d.setdefault("attempts", 0); d.setdefault("kept", 0)
+            d.setdefault("docs_improved", 0); d.setdefault("agents", [])
+            d.setdefault("obstacles_cleared", 0); d.setdefault("needs_human", 0)
+            d.setdefault("class", "")
+            # the start is the run's own first claim, not this re-claim
+        else:
+            d = {"started_ts": _ts, "started": ist_at(_ts), "ended_ts": None, "ended": None,
+                 "class": "", "attempts": 0, "kept": 0, "docs_improved": 0, "agents": [],
+                 "obstacles_cleared": 0, "needs_human": 0}
     elif action == "end":
         # A RECORD THAT ALREADY HAS AN END IS NOT RE-CLOSED. A force release of a DEAD claim
         # closes the dead run's record at its last beat and writes it back (see release()); the
