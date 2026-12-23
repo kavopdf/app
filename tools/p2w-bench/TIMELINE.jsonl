@@ -2145,3 +2145,4 @@
 {"t": 1798056502.6154633, "ist": "01:38:22", "ev": "beat", "d": "p2w.py: scoring hand-note-mixed-03 (2 in this pass)"}
 {"t": 1798056510.932693, "ist": "01:38:30", "ev": "beat", "d": "p2w.py: scoring hand-note-ruled-01 (4 in this pass)"}
 {"t": 1798056519.6174402, "ist": "01:38:39", "ev": "beat", "d": "p2w.py: scoring insurance-policy-schedule (6 in this pass)"}
+{"t": 1798056527.6025295, "ist": "01:38:47", "ev": "beat", "d": "p2w.py: scoring itr-computation-with-slab-ta (8 in this pass)"}
