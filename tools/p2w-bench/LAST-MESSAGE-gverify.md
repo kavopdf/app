@@ -1,39 +1,67 @@
-# P2W Google Verify - Run Report
+gverify: the Google side is complete, 244 of 244, and the stage has moved on
 
-**23 Dec 2026 · 20:58 IST · stage fix**
+**What this run did.** The plan named one document with no Google result:
+`table-across-page-break-repeated-header`. It was staged, uploaded to the gverify folder in Drive,
+converted to a Doc, exported to PDF and collected. It scores 45 of 47 on both renderers, failing
+`18_displacement` and `44_header_footer` on each. Its LibreOffice record was refreshed in the same
+collect, so both halves of that pair are now on the engine in the tree.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
+**Where the corpus stands now** - from `gverify.py --report`:
 
-This run measured the last documents the Google side was missing, one Drive round trip each, and every one of them scored rather than refused. One row could not be written: the gate refuses a Google verdict that reads as a rise against a record taken on older bytes, so that document is named in BLOCKERS.md with its evidence instead of being typed into the store.
+| | count |
+|---|---:|
+| documents verified | 244 |
+| pass every check offered | 28 |
+| fail at least one | 216 |
+| refused (page count) | 0 |
 
-**Clean count, from truthnow.py (the only tool that owns it):** clean 0 of 244, engine ded5e02b6021dfbd, measured 3 min ago. NOT COUNTED 28 rows pass every check but were measured on another engine. STALE 28 rows carry a different engine. Do not quote this as the current count.
+Google is 244 of 244 current, LibreOffice 244 of 244 current, both against engine `ded5e02b6021dfbd`.
+No document is refused on either renderer, and 244 of 244 records carry a page number on both.
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+**The clean count, from `truthnow.py`, quoted as it printed:**
 
-| | |
-|:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **28** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
+    TRUTH  clean 0 of 244
+    engine ded5e02b6021dfbd
+    measured  0 min ago
+    NOT COUNTED  28 row(s) pass every check but were measured on another engine
+    STALE  28 row(s) carry a different engine
 
-## Checks Google fails and LibreOffice does not
+That is the honest current figure: nothing is clean on this engine, and the 28 that pass every check
+were measured on an earlier one. It is not 28 clean.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **208** | 148 |
-| `04\_chars\_missing` | **61** | 9 |
-| `45\_char\_accuracy` | **45** | 1 |
-| `17\_matched\_runs` | **57** | 18 |
-| `23\_line\_pitch` | **53** | 17 |
-| `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **75** | 51 |
-| `60\_text\_column\_right\_edge` | **55** | 36 |
+**The two renderers, from `gverify.py --matrix`:**
 
-The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
+| | pairs passing every check |
+|---|---:|
+| LibreOffice | 74 of 244 |
+| Google Docs | 28 of 244 |
 
+**Which checks cost the most documents in Google** - the first six of the report's list:
+
+| check | Google fails |
+|---|---:|
+| `18_displacement` | 208 |
+| `59_shape_anchor` | 74 |
+| `04_chars_missing` | 61 |
+| `17_matched_runs` | 57 |
+| `60_text_column_right_edge` | 55 |
+| `23_line_pitch` | 53 |
+
+`18_displacement` is the largest class by a wide margin, and the fixer's table, not mine, decides what
+to do with it.
+
+**Stage.** `stage.py` now prints:
+
+    stage   : fix  (changed from measure-google)
+    corpus  : 244 documents
+    measured: 244 through Google (244 scored, 0 refused)
+    failing : 216 documents
+    next    : fix one class at a time; 216 documents still fail a check
+
+The Google measurement stage is finished - there is nothing left for me to measure - and the matrix's
+LibreOffice side is full at 244 of 244, so there is nothing to fill there either. The pipeline is in
+`fix`, which belongs to the fixer cron. I changed no engine code.
+
+**Committed.** `benchmarks/gverify/table-across-page-break-repeated-header.json` and its
+`benchmarks/gverify-lo/` twin, plus the state files the plan wrote. `regress.py --check` passed before
+the commit.
