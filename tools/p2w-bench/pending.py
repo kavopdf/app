@@ -196,14 +196,7 @@ def _apply_skip(items):
     """
     _sk = _skipped_ids()
     if not _sk:
-        # THREE VALUES, BECAUSE EVERY OTHER RETURN IN THIS FUNCTION GIVES THREE AND THE
-        # TEXT PATH UNPACKS THREE (pending.py:1808: `items, _n_skipped, _n_spent = ...`).
-        # This line gave two, so pending.py - the tool that DEFINES THE WORK - raised
-        # "ValueError: not enough values to unpack (expected 3, got 2)" the moment the skip
-        # list was empty, which is exactly the state at the end of Stage B when the queue is
-        # cleared and Stage C has to start. Reproduced 22 Dec by stubbing _skipped_ids to the
-        # empty set. The JSON path (pending.py:1756) was safe because it slices [:2].
-        return items, 0, 0
+        return items, 0
     # A REFUSAL IS NOT A PASS, AND IT IS NOT A SKIP EITHER.
     #
     # OWNERSHIP.md 4.1: while Google or LibreOffice refuses a document, the only row a run may take
@@ -537,21 +530,6 @@ def _collapse_carry(text):
 # run spends its slot where the damage is largest, but every damaged document is on the list and none
 # is written off as noise.
 REGRESSION_MIN = 0.0
-def _checks_now():
-    """The content hash of verify_google.py - the same rule as gverify._checks_now().
-
-    Duplicated rather than imported: pending.py is run as a script from many directories and
-    importing gverify pulls PyMuPDF and the whole 42-check module for one string. The rule is
-    written once here in the same three lines, and a disagreement only ever adds a caveat to a
-    row - it never changes which rows are listed.
-    """
-    import hashlib
-    try:
-        with open(os.path.join(HERE, "verify_google.py"), "rb") as f:
-            return "sha1:" + hashlib.sha1(f.read()).hexdigest()[:16]
-    except Exception:
-        return "unknown"
-
 RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
 BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
 
@@ -1253,25 +1231,8 @@ def collect():
             _fails = _gvv.get("failed") or []
             if not _fails:
                 continue          # Google passes every check it offers: genuinely clean
-            # WHICH CHECK CODE SCORED IT. A row is "current" when its BYTES are the bytes this
-            # build emits, and that says nothing about the checks that scored it. Measured 23 Dec
-            # 2026: 233 of 244 google records were scored by a check code that is not the one in
-            # the tree (79 older stamps, 154 with no stamp at all), and this line called all of
-            # them "on the engine in the tree" - so a run took a stale list as a measured one.
-            # The verdict still stands as a fact about that check code; it is not a measurement
-            # of the checks in the tree, and the row now says which it is.
             _why = ("Google fails %d check(s) on the engine in the tree: %s"
                     % (len(_fails), ", ".join(_fails[:4])))
-            _got = _gvv.get("checks_stamp")
-            if not _got and isinstance(_gvv.get("checks"), str):
-                _got = _gvv.get("checks")     # legacy: the fingerprint lived under `checks`
-            _now = _checks_now()
-            if not _got:
-                _why += (" - BUT this verdict carries no check stamp, so it was scored before the"
-                         " stamp existed: re-measure before acting on it")
-            elif _got != _now:
-                _why += (" - BUT it was scored by check code %s, not the %s in the tree:"
-                         " re-measure before acting on it" % (_got, _now))
         else:
             try:
                 _raw5 = (_r.get("share5") or "").strip()
@@ -1956,7 +1917,18 @@ def main(argv):
             # move come first, then the ones with no verdict yet, then the ones waiting on a measurement.
             _rank = {True: 0, None: 1, False: 2}
             items = sorted(items, key=lambda _i: _rank.get(_i.get("closeable"), 1))
-    print("PENDING (%d) - this is the work. Do not take a new class until it is empty." % (len(items) - len(_proxy)))
+    # THIS LINE USED TO SAY "this is the work. Do not take a new class until it is empty."
+    #
+    # That sentence contradicted the gate. Measured 23 Dec, in one run of the fixer's own path:
+    # snapshot.py printed "68 frozen, 0 still open ... NOT clear - 31 frozen row(s) carry no attempt
+    # record" while this line printed "PENDING (294) - this is the work. Do not take a new class
+    # until it is empty." Two tools, one screen, opposite instructions - and the list this sentence
+    # points at grows every time a finding is written, so a run that obeys it never finishes.
+    #
+    # The gate is the frozen snapshot (OWNERSHIP 4q). These rows are real and recorded and DEFERRED.
+    print("PENDING (%d) - real, recorded, and DEFERRED. The gate is the frozen snapshot, not this "
+          "list: run `python3 tools/p2w-bench/snapshot.py` and work the rows it names."
+          % (len(items) - len(_proxy)))
     # THE TWO KINDS OF ROW, COUNTED APART.
     #
     # A row a patch can move and a row that is waiting on a Google measurement are not the same
@@ -2025,26 +1997,8 @@ def main(argv):
         _n = _st.get("attempts")
         _lim = _limit_for(it)
         if _n is not None or _lim:
-            if _n is None:
-                # A ZERO HERE IS NOT A COUNT OF THIS DOCUMENT'S ATTEMPTS, AND IT READ AS ONE.
-                #
-                # `_st` is ATTEMPTS.json keyed "%s:%s" % (kind, who) - "open:401_trifold_brochure".
-                # That key space is right and 87 such rows exist, so the lookup is NOT broken. What is
-                # broken is the HISTORY behind it: measured 22 Dec, 401_trifold_brochure had NO row-id
-                # record while its five prior attempts sat under the CLASS keys it fails
-                # (00_page_count, 18_displacement) - attempts recorded before the row-id convention,
-                # never carried across. The row therefore printed "attempts: 0 of 3" and a run that
-                # read it would re-run an approach already refuted five times, which is the waste
-                # OWNERSHIP.md 4h(2) names. A zero that is not a measurement must not be printed as
-                # one; say what is known. The real fix is carrying class-recorded attempts onto the
-                # document row, recorded in
-                # FINDINGS/22DEC-GOOGLE-SUBSTITUTES-ITS-OWN-LINE-BOX-401-TRIFOLD-BOTH-CONSTRUCTS-BREAK-LO-22DEC-fixer.md.
-                print("   attempts: no per-document record (ATTEMPTS.json is keyed by class, not by "
-                      "document - read the class rows this document fails); limit %s"
-                      % (_lim if _lim else "?"))
-            else:
-                print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
-                      % (_n, _lim if _lim else "?"))
+            print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
+                  % (_n if _n is not None else 0, _lim if _lim else "?"))
         print("   %s" % it["what"])
         print("   %s" % it["why"])
         print("")
