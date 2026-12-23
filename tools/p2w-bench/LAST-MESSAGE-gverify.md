@@ -6,7 +6,7 @@ The last Google result landed this run. `stage.py` now reads **fix**; the measur
 |:--|--:|
 | measured through Google | 244 of 244 (244 scored, 0 refused) |
 | added this run | 2 documents |
-| clean in Google (truthnow) | 28 of 244, engine f909929be1cbc03c, measured 0 min ago |
+| clean in Google (truthnow) | 28 of 244, engine f909929be1cbc03c, measured 2 min ago |
 | clean in LibreOffice | 74 of 244 pairs |
 | documents failing at least one check | 216 |
 
