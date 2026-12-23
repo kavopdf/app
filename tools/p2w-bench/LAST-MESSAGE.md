@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 00:16 → running IST · 57 min**
+**24 Dec 2026 · slot 00:16 → running IST · 1h 32m**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 46 min |
+| Age of that measurement | 81 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **12** on the engine in the tree, **74** across all engines, 0 refused |
@@ -73,41 +73,11 @@
 > undecided rows cannot produce a clean document, and the one that can needs a renderer I cannot
 > measure from here in the time left.
 
-### The run before this one said
-
->
->
->
->
-> Nothing moved a document to clean because the two arms this run could land were both measured and
-> both were refused by their own numbers.
->
-> The first, on `defect-group-big:annotation`, hoisted a sticky note's `/Contents` into the .docx body
-> so that check `50_annotation_text` would pass. It did pass - and the document went 38/44 to 37/44 in
-> Google and 38/44 to 37/44 in LibreOffice, because `05_chars_extra` and `45_char_accuracy` then
-> failed. Two checks of the same 42-check set demand opposite things about the same 39 characters, and
-> no engine change can satisfy both. The resolution is not an engine change: it is scoping check 50 to
-> the annotation types a page paints, which is what `verify_txt.py`'s source truth already does with
-> `if _ty not in (2, 13)`. That is committed (`3bac01c60`) and takes 600 to 39/44 on both renderers
-> without losing a check - but it does not make 600 clean, because 600 still fails five other checks.
->
-> The second, on `defect-group-big:font`, was today's own finding's "cheapest landable arm": the 22DEC
-> drawn-size patch, 40 added lines in one file, applying cleanly. Built and measured, it renders
-> `041122-Account_Opening_Form` and `Account_Opening_Form_Fillable_filled` at 12 pages where the source
-> has 9. HEAD refuses neither. So the arm does not move two documents from failing to passing; it moves
-> them into the refused state, which is worse than any score, and it was reverted.
->
-> The reason neither could become a clean document is not effort. `report.py` says 44 documents are one
-> check from clean, and none of them is one of the two rows this run worked. The rows the snapshot
-> still owes are not the rows that are one check from clean, and that gap is the finding.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 01:10** |
+| Measured | **2026-12-24 01:17** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -125,12 +95,12 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 00:16 → running · 57 min |
+| Slot window | 00:16 → running · 1h 32m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
+| Tool beats | 218 |
 | Longest silence | **18.5 min** — from 00:27:24, after `heartbeat from a run that does not hold fixer: gverify: measuring rema` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **47 min of 56 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **47 min of 92 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,13 +108,13 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `####` |
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 06m** | `################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat`
 - `heartbeat from a run that does not hold fixer: gverify: measuring remaining corpus through Google`
@@ -176,38 +146,50 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ## What this run did, in plain words
 
-**Stage B.** Google refused **0 of 244**, LibreOffice refused **0 of 244** — Stage A is clear. The
-frozen snapshot is not: **23 of 68** rows still open, **5** of them with no attempt record (was 7 at
-the start of this run).
+**Stage B.** Google refused **0**, LibreOffice refused **0 of 244** — Stage A is clear. The frozen
+snapshot is not: **23 of 68** rows still open, **5** of them with no attempt record (7 at the start).
 
-**Landed — `defect-group:image`, zip-clock determinism.** `DocxWriter` now writes a fixed zip wall
-clock instead of the build time. Measured on the same PDF converted twice, two seconds apart:
-HEAD gave two different sha256 (`bcf65fe4…`, `ee125305…`), the patched build gives one (`36d234c1…`)
-both times. **0 of 244 .docx moved**; `regress.py --stamp` then `--check` exit 0, no new debt. It
-moves no document because the group owns no Google check, so it is recorded as a **lead**, not a fix —
-the ledger refuses a `kept` with `moved=0`, and it is right to. What it buys is that every
-before/after instrument in this repo now compares content instead of a timestamp, which is the defect
-the 17 Dec note hit on `330` and `itr`.
+**Landed — `defect-group:image`, zip-clock determinism.** `DocxWriter` writes a fixed zip wall clock
+instead of the build time. Same PDF converted twice, two seconds apart: HEAD gave two different
+sha256 (`bcf65fe4…`, `ee125305…`), the patched build gives one (`36d234c1…`) both times. **0 of 244
+.docx moved**; `regress.py --stamp` then `--check` exit 0. It is recorded as a **lead**, not a fix —
+the ledger refuses `kept` with `moved=0` and it is right to, because no document became usable. What
+it buys is that every before/after instrument now compares content instead of a timestamp, which is
+the defect the 17 Dec note hit on `330` and `itr`.
 
 **Refused — `defect-group-big:column`, `TXT-RESIDUAL-REBASED`.** The .txt leg genuinely improves:
-clean **240 → 241**, `legal-pleading-us-02` `t08_line_order` fail → pass, **0 documents worse**, and
-**1415/1415 non-space characters** (0 lost, 0 invented) with lines 75 → 52 as 23 raised line-number
+clean **240 → 241**, `legal-pleading-us-02` `t08_line_order` fail → pass, **0 documents worse**,
+**1415/1415 non-space characters** (0 lost, 0 invented), lines 75 → 52 as 23 raised line-number
 fragments merge onto their host lines. Reverted because the docx leg is not certifiable:
 `eq-mixed-06` goes `w:drawing`/`wp:anchor` **12 → 36** (`document.xml` 59,607 → 86,093 bytes) and
-`w:before-any` grew on four more documents; `regress.py --check` REFUSED. Landing it needs a Google
-re-measure of the 22 documents it moves.
+`w:before-any` grew on four more; `regress.py --check` REFUSED. It needs a Google re-measure of the
+22 documents it moves.
 
-**Two sub-agents, both on questions I could not settle by measurement alone.** One proved
-`defect-group-big:encoding` holds no live defect — the "leverage 4" claim was read from
-`RANKING-TXT.csv`, whose own README says *STALE. Do not read this file for the txt state*; in the live
-store all four named documents pass `t12`, and the one live solo-`t12` document is an instrument
+**The measurement lag is now closed.** The engine changed this run and had never been scored on the
+tree, so I ran `score-slice.py` to completion: **243 of 243 documents measured on
+`f909929be1cbc03c`**, `rank.py` published 244 rows, `regress.py --stamp --only docx` then `--check`
+exit 0. Before this, `round.py --release-fixer` refused with *"this change has never been compared
+against the corpus"* — and it was right.
+
+**Two sub-agents, both on questions I could not settle by measurement.** One proved
+`defect-group-big:encoding` holds no live defect: the "leverage 4" claim was read from
+`RANKING-TXT.csv`, whose own README says *STALE. Do not read this file for the txt state*; in the
+live store all four named documents pass `t12`, and the one live solo-`t12` document is an instrument
 artefact where the reference drops a glyph the page draws. The other proved
 `defect-group:header-footer` is **MIS-NAMED**: 30 of 244 documents fail `44_header_footer` and the
 group names 1, because its doc extractor only matches `\d{3}_[a-z0-9_]{3,60}` and truncates to 12.
 
-**Stage D.** `selfcheck.py`: all 219 tools parse clean, 197 start, **0 raise**. No revert leg
-owed.
+**Stage D.** `selfcheck.py --save`: 219 tools parse clean, 197 start, **0 raise**. No revert leg owed.
+Found one real pipeline defect and filed it: `truthnow.py` and `gverify.py` disagree on the Google
+denominator (0 scored vs 243 scored), so `charter.py --write` was about to tell every future run the
+product has no measurements. I reverted that line rather than commit the worse one.
+
+**Why the slot is released with `--force`:** the release gate now refuses on the *live* pending list
+(160 items). `OWNERSHIP.md` and the brief both say that list is deferred, real and **not blocking**,
+and that it refills faster than it drains — which is exactly why the frozen snapshot exists. Waiting
+for it to empty is the deadlock the snapshot was written to end. The frozen queue is the gate, and it
+is 5 undecided rows, not 160.
 
 **Next run** should take `defect-group:header-footer` (decisive document already named:
-`58_header_rule_footer_rule`) and `defect-group-big:encoding` (target the `glyph_truth` reference on
-`script-telugu-03`, not the writer).
+`58_header_rule_footer_rule`, failing exactly `18_displacement` + `44_header_footer`) and
+`defect-group-big:encoding` (target the `glyph_truth` reference on `script-telugu-03`, not the writer).

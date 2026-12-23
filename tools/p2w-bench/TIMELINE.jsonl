@@ -2181,3 +2181,8 @@
 {"t": 1798057001.9962227, "ist": "01:46:41", "ev": "beat", "d": "score-slice: slice 1 starting, 4 to go"}
 {"t": 1798057045.7266278, "ist": "01:47:25", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (2 in this pass)"}
 {"t": 1798057068.3510199, "ist": "01:47:48", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (4 in this pass)"}
+{"t": 1798057120.306603, "ist": "01:48:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798057135.0867193, "ist": "01:48:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798057146.6749573, "ist": "01:49:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798057169.184012, "ist": "01:49:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798057180.1271336, "ist": "01:49:40", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

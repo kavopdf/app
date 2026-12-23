@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 00:16 → running IST · 57 min**
+**24 Dec 2026 · slot 00:16 → running IST · 1h 33m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 46 min |
+| Age of that measurement | 81 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **12** on the engine in the tree, **74** across all engines, 0 refused |
@@ -76,41 +76,11 @@
 > undecided rows cannot produce a clean document, and the one that can needs a renderer I cannot
 > measure from here in the time left.
 
-### The run before this one said
-
->
->
->
->
-> Nothing moved a document to clean because the two arms this run could land were both measured and
-> both were refused by their own numbers.
->
-> The first, on `defect-group-big:annotation`, hoisted a sticky note's `/Contents` into the .docx body
-> so that check `50_annotation_text` would pass. It did pass - and the document went 38/44 to 37/44 in
-> Google and 38/44 to 37/44 in LibreOffice, because `05_chars_extra` and `45_char_accuracy` then
-> failed. Two checks of the same 42-check set demand opposite things about the same 39 characters, and
-> no engine change can satisfy both. The resolution is not an engine change: it is scoping check 50 to
-> the annotation types a page paints, which is what `verify_txt.py`'s source truth already does with
-> `if _ty not in (2, 13)`. That is committed (`3bac01c60`) and takes 600 to 39/44 on both renderers
-> without losing a check - but it does not make 600 clean, because 600 still fails five other checks.
->
-> The second, on `defect-group-big:font`, was today's own finding's "cheapest landable arm": the 22DEC
-> drawn-size patch, 40 added lines in one file, applying cleanly. Built and measured, it renders
-> `041122-Account_Opening_Form` and `Account_Opening_Form_Fillable_filled` at 12 pages where the source
-> has 9. HEAD refuses neither. So the arm does not move two documents from failing to passing; it moves
-> them into the refused state, which is worse than any score, and it was reverted.
->
-> The reason neither could become a clean document is not effort. `report.py` says 44 documents are one
-> check from clean, and none of them is one of the two rows this run worked. The rows the snapshot
-> still owes are not the rows that are one check from clean, and that gap is the finding.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 01:10** |
+| Measured | **2026-12-24 01:17** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -128,12 +98,12 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 00:16 → running · 57 min |
+| Slot window | 00:16 → running · 1h 33m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
+| Tool beats | 218 |
 | Longest silence | **18.5 min** — from 00:27:24, after `heartbeat from a run that does not hold fixer: gverify: measuring rema` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **47 min of 56 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **47 min of 92 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,13 +111,13 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `####` |
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 06m** | `################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat`
 - `heartbeat from a run that does not hold fixer: gverify: measuring remaining corpus through Google`
