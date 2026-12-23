@@ -699,16 +699,33 @@ def self_check():
             _gs = json.load(open(os.path.join(HERE, "GATE-SNAPSHOT.json"), encoding="utf-8"))
             _frozen = list(_gs.get("ids") or [])
             if _frozen:
+                # THE GATE'S OWN NUMBER, NOT A SECOND ONE COMPUTED BESIDE IT.
+                #
+                # This block used to match a frozen id against the literal `id:` lines pending.py
+                # printed. snapshot.status() matches on the DOCUMENT as well, because a frozen row
+                # can be re-keyed (`regression:<doc>` -> `page-count:<doc>`, `page-count:<doc>` ->
+                # `open:<doc>`, `regression:<doc>` -> `txt:<doc>`): the same work under a new name is
+                # the same row, and snapshot.py was fixed for exactly that on 08 Dec ("13 of the 68
+                # frozen ids were not in the live queue, 8 were the same document re-keyed, and the
+                # gate reported 55 open when 63 were").
+                #
+                # Measured 24 Dec 2026: snapshot.py said 26 open, this note said 23, and the three
+                # missing were `defect-group:stamp` (now defect-group-big:stamp),
+                # `page-count:401_trifold_brochure` (now open:...) and `regression:eq-inline-01`
+                # (now txt:...). A report that prints 23 beside a gate that counts 26 is the same
+                # defect this pipeline keeps paying for - a number that does not describe the thing
+                # it is printed against. One implementation owns the count; this reads it.
                 try:
-                    import subprocess as _sp
-                    _pend = _sp.run([sys.executable, os.path.join(HERE, "pending.py")],
-                                    capture_output=True, text=True).stdout
-                    _live = set(re.findall(r"^\s*id:\s*(\S+)", _pend, re.M))
+                    import importlib.util as _ilu
+                    _spc = _ilu.spec_from_file_location("_snapshot_for_report",
+                                                        os.path.join(HERE, "snapshot.py"))
+                    _smod = _ilu.module_from_spec(_spc)
+                    _spc.loader.exec_module(_smod)
+                    _sst = _smod.status()
                 except Exception:
-                    _live = set()
-                if _live:
-                    _open = [i for i in _frozen if i in _live]
-                    if _open:
+                    _sst = {}
+                if _sst.get("available"):
+                    if _sst.get("open"):
                         # NOT A DISAGREEMENT EITHER - IT HAS NO SECOND SOURCE.
                         #
                         # The second field was "the watermark is what blocks a new class, and it is
@@ -716,6 +733,21 @@ def self_check():
                         # agree and was counted every run. The number it carries is real and it is
                         # the pending list's own progress against the watermark, so it is printed as
                         # a watermark note rather than dropped.
+                        _QUEUE_NOTE.append("gate watermark: %d of %d frozen row(s) still open (taken %s)"
+                                           % (_sst.get("open", 0), _sst.get("frozen", len(_frozen)),
+                                              str(_gs.get("taken_at") or "?")[:16]))
+                else:
+                    # snapshot.py could not answer: fall back to the literal match rather than
+                    # printing nothing, so a broken reader cannot make the gate look clear.
+                    try:
+                        import subprocess as _sp
+                        _pend = _sp.run([sys.executable, os.path.join(HERE, "pending.py")],
+                                        capture_output=True, text=True).stdout
+                        _live = set(re.findall(r"^\s*id:\s*(\S+)", _pend, re.M))
+                    except Exception:
+                        _live = set()
+                    _open = [i for i in _frozen if i in _live]
+                    if _open:
                         _QUEUE_NOTE.append("gate watermark: %d of %d frozen row(s) still open (taken %s)"
                                            % (len(_open), len(_frozen),
                                               str(_gs.get("taken_at") or "?")[:16]))
