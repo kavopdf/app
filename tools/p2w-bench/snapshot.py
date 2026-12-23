@@ -136,6 +136,75 @@ def _undecided_rows(frozen):
         out.append(i)
     return sorted(out)
 
+
+# A FROZEN ID IS NOT AUTOMATICALLY A PIECE OF WORK.
+#
+# The snapshot was taken from `pending.py`'s live queue on 07 Dec. That queue carries more than
+# documents and defect classes: it also carried SUBAGENT ASSIGNMENT rows, keyed `agent:<id>` from
+# HANDOFF.json, and at least one row whose key was a prose title (`measure:the docx table`).
+# Measured 23 Dec: four `agent:` ids and that one prose id sat in the 68 frozen rows, they are not in
+# the live queue, and nothing can ever decide them - a subagent's name is not a document and not a
+# defect, so there is no patch, no measurement and no skip limit that closes it. The gate then read
+# `28 frozen row(s) carry no attempt record` for ever and Stage C could not open on a queue that was
+# 5/28 empty by construction.
+#
+# THE RULE IS POSITIVE EVIDENCE, AND IT FAILS CLOSED. An id is NOT work only when all three hold:
+#   * its `who` is not a corpus document (benchmarks/RANKING.csv, the published 244), AND
+#   * its kind is not a findings-group kind, AND
+#   * findings-group.py does not know `who` as a group key.
+# If the document list or the group list cannot be read, every id stays WORK - a reader that cannot
+# tell must not accuse a real row of being nothing, so the failure mode is "keep the gate shut", the
+# same direction every other guard in this file fails.
+_NONWORK_CACHE = {}
+
+
+def _corpus_docs():
+    """The 244 published document names, or None when the table cannot be read."""
+    import csv
+    path = os.path.join(os.path.dirname(os.path.dirname(HERE)), "benchmarks", "RANKING.csv")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {r["document"] for r in csv.DictReader(f) if r.get("document")}
+    except Exception:
+        return None
+
+
+def _group_keys():
+    """The finding-group keys findings-group.py knows, or None when it cannot be loaded."""
+    try:
+        import importlib.util as _ilu
+        spec = _ilu.spec_from_file_location("findings_group",
+                                           os.path.join(HERE, "findings-group.py"))
+        mod = _ilu.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return set(mod.build().keys())
+    except Exception:
+        return None
+
+
+def _is_work(frozen_id, docs, groups):
+    """False only with positive evidence that the id was never a piece of work."""
+    if docs is None or groups is None:
+        return True
+    kind, _, who = frozen_id.partition(":")
+    if who in docs:
+        return True
+    if kind.startswith("defect-group") or kind in ("class", "topic"):
+        return True
+    if who in groups:
+        return True
+    return False
+
+
+def _split_nonwork(frozen):
+    """(work_ids, nonwork_ids) - nonwork is listed, never silently dropped."""
+    docs, groups = _corpus_docs(), _group_keys()
+    work, nonwork = [], []
+    for i in frozen:
+        (work if _is_work(i, docs, groups) else nonwork).append(i)
+    return work, nonwork
+
+
 def status():
     """What the gate should count, and what it should not.
 
@@ -164,8 +233,13 @@ def status():
     for _i in live:
         _by_who.setdefault(_i.split(":", 1)[1], []).append(_i)
     open_ids, _rekeyed, _closed = [], [], []
-    _undecided = _undecided_rows(frozen)
+    # NOTHING IS DROPPED BEFORE THE WORK LIST IS BUILT, SO THE SPLIT CANNOT HIDE A ROW: the non-work
+    # ids are returned in their own field and printed by main() below.
+    _work, _nonwork = _split_nonwork(frozen)
+    _undecided = [i for i in _undecided_rows(frozen) if i in set(_work)]
     for i in frozen:
+        if i not in set(_work):
+            continue          # not a document and not a defect class: nothing to work, nothing owed
         if i in live:
             open_ids.append(i)
             continue
@@ -188,6 +262,11 @@ def status():
         "closed_ids": _closed,
         "undecided_ids": _undecided,
         "undecided": len(_undecided),
+        # A ROW THAT WAS NEVER WORK IS NOT A ROW THAT WAS SKIPPED, AND THE DIFFERENCE IS THE REASON
+        # IT IS PRINTED: these ids are named in the report so that "the gate is clear" can never
+        # mean "some rows were quietly forgotten".
+        "nonwork_ids": _nonwork,
+        "nonwork": len(_nonwork),
         # THE REASON LIVES WITH THE DATA THAT PRODUCES IT, NOT IN THE CONSUMER.
         #
         # 23 Dec: classpick.py was given a hard-coded sentence naming the frozen rows, and a
@@ -224,6 +303,10 @@ def main(argv):
         return 0
     print("snapshot taken %s: %d frozen, %d still open, %d deferred (added since)"
           % (s.get("taken_at"), s["frozen"], s["open"], s["deferred"]))
+    if s.get("nonwork_ids"):
+        print("not work, and never was - listed so the gate can say it out loud:")
+        for i in s["nonwork_ids"]:
+            print("    %s   (not a corpus document and not a finding group)" % i)
     if s["open_ids"]:
         print("still owed by the snapshot:")
         for i in s["open_ids"][:12]:

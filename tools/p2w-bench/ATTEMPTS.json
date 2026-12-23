@@ -2417,6 +2417,23 @@
   "state": "skipped",
   "why": "reached 6 attempts without closing"
  },
+ "defect-group:txt-structure": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 10:34",
+    "moved": {
+     "rows_broken": 3,
+     "rows_gained": 1,
+     "t16_cleared": 2
+    },
+    "outcome": "reverted",
+    "reason": "t16 prose-edge patch applied, built, corpus converted, txt gate run: clears t16 on both documents it names (315_gazette_notification, magazine-2col-pullquote-spanning now PASS t15/t16/t17/t18) and BREAKS row integrity on 3 (315_gazette 12/21 -> 8/21 intact, 62_two_col_newsletter_pull_quote 28/31 -> 26/31, magazine-2col 29/35 -> 27/35). gate_compare: GATE FAIL, 3 regressed, 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). A t16 clear bought with broken rows is a trade, so it does not land. Engine reverted to HEAD."
+   }
+  ],
+  "last_attempt": "2026-12-23T05:04Z",
+  "state": "open"
+ },
  "ocr-vanish-hidden": {
   "at": "2026-12-20T08:20:00",
   "attempts": 1,

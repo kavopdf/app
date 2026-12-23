@@ -1,11 +1,3 @@
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
-| 22 Dec 22:18 | fixer | slot claimed - fixer running |
-| 22 Dec 22:18 | fixer | attempt t09_page_furniture -> kept (2/2 moved) |
-| 22 Dec 23:09 | fixer | attempt t06_encoding -> kept (2/2 moved) |
-| 22 Dec 22:21 | fixer | slot claimed - fixer running |
 | 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
 | 22 Dec 22:40 | fixer | attempt open:364_event_ticket -> reverted (0/42 moved) |
 | 22 Dec 22:41 | fixer | slot claimed - fixer running |
@@ -198,4 +190,11 @@
 | 23 Dec 09:06 | fixer | slot claimed - fixer running |
 | 23 Dec 09:13 | fixer | slot FORCED released - no reason given |
 | 23 Dec 10:05 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
+| 23 Dec 10:09 | fixer | slot claimed - fixer running |
 | 23 Dec 10:09 | fixer | slot claimed - fixer running |

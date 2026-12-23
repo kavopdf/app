@@ -2833,3 +2833,9 @@
 {"t": 1798000746.588265, "ist": "10:09:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798000765.2293959, "ist": "10:09:25", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798000765.3088071, "ist": "10:09:25", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798002253.491517, "ist": "10:34:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002308.9934254, "ist": "10:35:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002315.5533223, "ist": "10:35:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002327.3628914, "ist": "10:35:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002334.3700838, "ist": "10:35:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798002340.9057999, "ist": "10:35:40", "ev": "beat", "d": "pending.py: reading the pending gate"}

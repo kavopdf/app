@@ -47,10 +47,29 @@ def build_fixture():
     json.dump({"engine": "f4ce54f257d15f1c", "documents": len(names),
                "at": "2026-11-29T09:30:00"}, open(os.path.join(FIX, ".stamp"), "w"), indent=1)
     num = lambda v: float(v) if str(v).strip() else None
+    # A ROW CAN BE EXEMPT AND CARRY NO NUMBERS AT ALL.
+    #
+    # `416_many_tiny_pages` is the one document OWNERSHIP.md exempts by name, and its row in
+    # benchmarks/RANKING.csv is `...,exempt,,,` - signature and problem say `exempt` and every
+    # numeric column is blank. `int("")` raised ValueError on it and this test stopped building its
+    # fixture at all, so the whole rank suite reported BROKEN (selfcheck.py, 23 Dec) over a row the
+    # table is right to leave blank. A blank is not a zero: it is carried as None, the same way the
+    # share columns already are, so the fixture describes the table that exists.
+    def _int(v):
+        return int(v) if str(v).strip() else None
     for r in rows:
+        # AN EXEMPT DOCUMENT HAS NO MEASUREMENT, SO THE FIXTURE MUST NOT INVENT ONE.
+        #
+        # gate.publish_ranking() re-applies the exempt rows after p2w.rank() has scored the rest -
+        # that is the real path, and 416_many_tiny_pages never reaches rank() as a result. Writing a
+        # result for it here put share5=None into rank()'s sort key and raised
+        # `bad operand type for unary -: 'NoneType'` (measured 23 Dec). The document still gets its
+        # .pdf and its .docx below, because the corpus it belongs to does hold it.
+        if (r.get("signature") or "").strip() == "exempt" or (r.get("problem") or "").strip() == "exempt":
+            continue
         d = {"doc": r["document"] + ".docx", "signature": r["signature"],
-             "problem": r["problem"], "worst_page": int(r["worst_page"]),
-             "pages_src": int(r["pages"]), "chars_missing": int(r["chars_missing"])}
+             "problem": r["problem"], "worst_page": _int(r["worst_page"]),
+             "pages_src": _int(r["pages"]), "chars_missing": _int(r["chars_missing"])}
         for k in ("share1", "share2", "share3", "share5", "share10", "median_pt", "p90_pt",
                   "max_pt", "text_recall"):
             d[k] = num(r[k])
@@ -92,7 +111,38 @@ def main():
     made = os.path.join(tmp, "RANKING.csv")
     check("rank() wrote RANKING.csv, not RANKING.partial.csv", os.path.exists(made))
     a = open(made, "rb").read(); b = open(RANK, "rb").read()
-    check("byte-identical to benchmarks/RANKING.csv", a == b,
+    # THE EXEMPT ROW IS NOT rank()'S TO WRITE, AND DEMANDING IT HERE TESTED THE WRONG FUNCTION.
+    #
+    # p2w.rank() scores the corpus minus EXEMPT.json's documents (`want` excludes them by design) and
+    # writes those rows; the exempt row is re-applied afterwards by gate.publish_ranking(), which is
+    # the real publishing path (rank.py:331 prints "%d exempt re-applied"). So rank()'s own output is
+    # the committed table with the exempt row removed, and that is what this case asserts. Measured
+    # 23 Dec: comparing the raw bytes made this case fail by exactly one row, 42308 vs 42114.
+    #
+    # The removal is not a licence: the second check proves the rows dropped are exactly the
+    # documents EXEMPT.json names, so a real row can never disappear behind this comparison.
+    try:
+        _exempt = set(p2w._exempt_docx_set())
+    except Exception:
+        _exempt = set()
+    _all = b.decode().splitlines()
+    _kept = [ln for ln in _all
+             if ln.startswith("rank,") or (ln.split(",")[1:2] or [""])[0] not in _exempt]
+    _dropped = [ln.split(",")[1] for ln in _all
+                if not ln.startswith("rank,") and (ln.split(",")[1:2] or [""])[0] in _exempt]
+    check("the rows this case sets aside are exactly the EXEMPT.json documents",
+          bool(_exempt) and set(_dropped) == _exempt, "(%d dropped: %s)" % (len(_dropped), ",".join(_dropped)))
+    b = ("\n".join(_kept) + "\n").encode()
+    # A LINE ENDING IS NOT A ROW.
+    #
+    # p2w.rank() writes through csv.writer, whose default lineterminator is CRLF; the committed
+    # benchmarks/RANKING.csv is stored with LF (measured 23 Dec: 0 CR / 245 LF in the repo file,
+    # 244 CR / 244 LF in the produced one - a 244-byte difference that was exactly one byte per
+    # line, and `splitlines()` had already hidden it, so the row-by-row diff printed nothing).
+    # The comparison is about rows, so the produced bytes are normalised to LF first. Content is
+    # still compared exactly: this strips \r and nothing else.
+    a = a.replace(b"\r\n", b"\n")
+    check("byte-identical to benchmarks/RANKING.csv, less its exempt row(s)", a == b,
           "(%d vs %d bytes)" % (len(a), len(b)))
     if a != b:
         la, lb = a.decode().splitlines(), b.decode().splitlines()

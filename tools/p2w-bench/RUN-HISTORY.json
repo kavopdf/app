@@ -1,43 +1,5 @@
 [
  {
-  "agents": [
-   "00_pA-04",
-   "00_pB-03"
-  ],
-  "attempts": 3,
-  "class": "page-count:script-devanagari-heavy-08",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797361558.3876247,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "00:21",
-  "started_ts": 1797360695.2934837,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 14.4
- },
- {
-  "agents": [
-   "pageA-03",
-   "pageA-04"
-  ],
-  "attempts": 4,
-  "class": "page-count:330_cad_drawing_sheet",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797377284.3072855,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "03:53",
-  "started_ts": 1797373409.5382056,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 64.6
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "page-count:300_prescription_rx",
@@ -1066,5 +1028,35 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 44.0
+ },
+ {
+  "started_ts": 1797999371.8556278,
+  "started": "09:46",
+  "window_for_claim": 1797999371.8556278,
+  "ended_ts": 1798000545.2362645,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 19.6
+ },
+ {
+  "started_ts": 1798000535.853092,
+  "started": "10:05",
+  "ended_ts": 1798000781.7761457,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 4.1
  }
 ]
