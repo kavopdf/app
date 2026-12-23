@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: d4c950340 merge origin/main: generated state files taken from the remote, measured stores kept
-date:   2026-12-23T01:33Z
+commit: 1aa8864ad merge origin/main: the whole-corpus Google pass of this run is kept over a mixed store
+date:   2026-12-23T01:35Z
 
   engine fingerprint : aae70aa7e0d888d9
   scope of the change: docx, txt   (scope.py: both)
