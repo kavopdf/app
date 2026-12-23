@@ -2347,6 +2347,18 @@
   "last_attempt": "2026-12-09T00:06Z",
   "state": "open"
  },
+ "defect-group-big:font": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 21:59",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-23T16:29Z",
+  "state": "open"
+ },
  "defect-group-big:gate": {
   "attempts": 2,
   "history": [
