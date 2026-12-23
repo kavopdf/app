@@ -2149,3 +2149,4 @@
 {"t": 1798056535.4385383, "ist": "01:38:55", "ev": "beat", "d": "p2w.py: scoring legal-lineno-table-04 (10 in this pass)"}
 {"t": 1798056543.7343338, "ist": "01:39:03", "ev": "beat", "d": "p2w.py: scoring marksheet-subject-left-marks (12 in this pass)"}
 {"t": 1798056551.6981826, "ist": "01:39:11", "ev": "beat", "d": "p2w.py: scoring mobile-bill (2 in this pass)"}
+{"t": 1798056559.745486, "ist": "01:39:19", "ev": "beat", "d": "p2w.py: scoring newspaper-2col-fullwidth-hea (4 in this pass)"}
