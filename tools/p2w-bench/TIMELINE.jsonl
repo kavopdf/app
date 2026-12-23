@@ -2480,3 +2480,5 @@
 {"t": 1797986556.2804549, "ist": "06:12:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797986556.315127, "ist": "06:12:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797986563.3976557, "ist": "06:12:43", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797987715.9738867, "ist": "06:31:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: planning whole-corpus Google pass"}
+{"t": 1797987810.8945768, "ist": "06:33:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: 4 measured, collecting results"}
