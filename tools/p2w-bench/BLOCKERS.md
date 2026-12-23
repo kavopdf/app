@@ -534,3 +534,84 @@ nothing to reopen. No engine file, no `verify_google.py`, `verify_txt.py`, `regr
 or `stage.py` was edited. `progress.py --amend` was run once, because today's row had been written
 against a live txt of 4 and stored 9; the amend rewrote it from the live tables and named what it used
 to say. No past row was touched.
+
+
+## 24 Dec 2026 00:06 IST, watchdog - the pipeline is moving; the record of the last slot was not, for the third time
+
+**Clean count.** `truthnow.py` prints TRUTH clean 0 of 244 on engine `ded5e02b6021dfbd`, measured 12 min
+ago, with STALE - 28 row(s) carry a different engine. Both lines travel together and neither is quotable
+alone: on the engine in the tree no document is clean, and the 28 that pass every check were measured on
+another build.
+
+**Stages.** measure-google `unreadable` 32 of 244 (212 of 244 verdicts carry a `word/document.xml` hash
+whose `.docx` is not on this pod - a pod that has not built the corpus, not a stopped stage); matrix
+`done` 244 of 244, 241 of them on the engine in the tree; classify `waiting`; fix `moving`, 3 attempts in
+3 h; txt `moving`, 240 clean and 4 failing. The documents table read STALE at the top of this pass and
+`docs-rank.py` was run: it wrote 170 failing, 27 clean, 0 refused, 47 stale, and health now reads the
+table as up to date.
+
+**The row moved.** Today against 22 Dec: `.docx open` 161 -> 161, `.txt failing` 9 -> 4, google
+244 -> 244, google clean 26 -> 28. `progress.py` appended nothing - the UTC day 2026-12-23 already has
+its row - so there is no new row to commit and no past row was touched.
+
+**STEP 2b: THE LAST TWO SLOTS PRODUCED NOTHING, AND SO DID THE ONE BEFORE THEM.** 19:59 made 2 attempts
+in 60.5 min and improved 0 documents; 21:50 made 1 attempt in 17.9 min and improved 0; 22:58 made 1
+attempt in 58.0 min and improved 0. That is 4 attempts and 136.4 min of slot for 0 documents, and the
+last two carry `produced_nothing`, which is the stall condition the brief names. It is recorded here and
+not parked, because parking is for a class and these are slots, not a class.
+
+**INSTRUMENT DEFECT, THIRD OCCURRENCE, NOW FIXED IN CODE.** The 22:58 run was archived at 17:39Z,
+10.5 min in, as "killed - never released the slot", 0 attempts, "found dead, no beat". It was alive: its
+own `RUN.json` - same `started_ts` 1798046923 - carried attempts 1 and agents defeA-01/defeB-01, and it
+released the slot itself at 18:26:46Z, 58.0 min in, committing `895336e8d fixer: release slot after 57
+min, 1 attempt, 23 frozen rows still open`. Two defects, both in `round.py`:
+
+* the archive branch deduped on `started_ts` and kept the FIRST record it found, so the fuller record
+  the run wrote at its own release was thrown away;
+* `release()` wrote `RUN.json` and nothing else, so a run that ended normally - the only path a healthy
+  run takes - left no record in `RUN-HISTORY.json` at all.
+
+Fixed: a new `_hist_upsert()` keeps the record that knows more about the run (more attempts, then the one
+that knows how it ended, then more documents improved), collapses duplicate copies of one occupancy, and
+is called both from the archive branch and from `release()` after `_run_record("end")`. Tested on a
+temp dir: the fuller record wins (attempts 1, "released the slot itself", 57.9 min), a poorer re-write
+cannot overwrite it, and seven copies of one `started_ts` collapse to one. `test_run_window.py` and
+`test_claim_needs_a_beat.py` fail identically before and after this change - both were failing on the
+baseline and neither is caused by it.
+
+The historical record for `started_ts` 1798046923 was corrected from the run's own `RUN.json`: attempts
+1, agents restored, `ended_how` "released the slot itself", duration 58.0 min, `produced_nothing` stays
+true because 1 attempt and 0 documents improved is still nothing produced. The old values are kept in
+`corrected_old` on the record, the same shape the 23 Dec 21:05 pass used. **What would overturn it:** a
+beat or a commit from a different `started_ts` between 17:39Z and 18:26Z showing a second run held the
+slot, in which case the early seal was right.
+
+**No `cron` tool, for the second pass running.** STEP 3 and STEP 4 A/B did not run and could not run.
+`tool_call(name="cron", {})` returns TOOL_NOT_FOUND and `tool_search` for it returns only unrelated
+Hugging Face and Google Sheets delete operations. The call that is not available is `cron(action="list")`,
+to read `last_run_status`, `last_run_at` and `next_fire_at` for both fixer crons; then, for a zombie,
+`cron(action="delete", cron_id="<id>")` followed by `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`, and for a stale `next_fire_at`, `cron(action="pause", cron_id="<id>")` then
+`cron(action="resume", cron_id="<id>")`. Nothing about either fixer cron's platform health is known from
+this pass, and this entry does not clear them. This is a missing tool, not a decision waiting for a
+person.
+
+**What was refused or not run.** `round.py --reopen` not run - phase is `fix`, not done, so there is
+nothing to reopen. `round.py --release-fixer --force` not run - the slot is free (`ROUND.json` carries
+`fixer.agents` empty and the 22:58 run released it itself at 18:26:46Z), and a force release against a
+free slot overwrites a record for nothing. No engine file, no `verify_google.py`, `verify_txt.py`,
+`regress.py`, `progress.py` or `stage.py` was edited.
+
+**STEP 5: THE PRIMARY METRIC CANNOT BE READ ON THE ENGINE IN THE TREE, AND THAT IS THE REAL BLOCKER.**
+Clean 0 of 244 on `ded5e02b6021dfbd` with 28 rows stale means no measurement exists on this build, so the
+"google clean 28" that `progress.py` reports is a figure from an older engine and must not be read as
+progress on the current one. The cause is the pod, not the pipeline: 212 of 244 verdicts cannot be
+compared because the corpus is not built here, and building it with `corpus-convert.py --ensure` is the
+measure stage's work on a pod that ends with this turn - it would give this pass a number and the next
+pass the same unreadable row. So the watchdog does not build it. The overturn test the 18:10 and 21:05
+entries set - "two more rows with `.docx open` still 161 and Google clean flat" - cannot fire while the
+primary metric has no rows on the engine in the tree; the flat `.docx open` line therefore stays recorded
+as what it is, a `share@5px` distribution column the fixer's own ledger says cannot see the defects its
+last four attempts were measured on, while the `.txt` leg moved 9 -> 4 and the open-class count moved
+142 -> 141. **What would overturn this:** a pass that finds clean above 0 on the engine in the tree, which
+would mean the measure stage caught up and the flat line is then a real stall in the primary metric.

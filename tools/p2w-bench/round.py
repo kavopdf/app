@@ -253,6 +253,73 @@ def _close_dead_record(prev, how, beat=None, now=None):
     return prev
 
 
+def _hist_score(r):
+    """How much a RUN-HISTORY record knows about the run it describes."""
+    try:
+        return (int(r.get("attempts") or 0),
+                1 if r.get("ended_ts") else 0,
+                int(r.get("docs_improved") or 0))
+    except Exception:
+        return (0, 0, 0)
+
+
+def _hist_upsert(rec, commit=True):
+    """Put ONE run's record in RUN-HISTORY.json, and let the fuller record win.
+
+    WHY THIS EXISTS. Measured 24 Dec: the 22:58 IST fixer run was archived at 17:39 UTC, eleven
+    minutes into its work, as "killed - never released the slot", 0 attempts, 10.5 min. It was
+    alive the whole time - its own RUN.json, same started_ts 1798046923, carried attempts 1 and
+    agents defeA-01/defeB-02 and it released the slot itself at 18:26 UTC, 57 min in. Both archive
+    paths deduped on started_ts and kept the FIRST record they saw, so the fuller record the run
+    wrote at its own release was thrown away. This is the third time the same lie has been
+    recorded: the 19:59 run on 23 Dec (sealed 3.4 min in, worked 60), and the 09:02 run archived
+    seven times on 13 Dec.
+
+    A record written early is not a record of the run. It is a record of the run so far. Same
+    started_ts is the same occupancy, so keep the one that knows more: more attempts first, then
+    the one that knows how it ended, then the one with more documents improved. Ties go to the
+    newcomer, so a later, better-informed write always wins.
+
+    Best-effort and never fatal: a claim or a release must not fail because a file is busy.
+    """
+    import json as _j
+    try:
+        fp = os.path.join(HERE, "RUN-HISTORY.json")
+        try:
+            hist = _j.load(open(fp, encoding="utf-8"))
+        except Exception:
+            hist = []
+        if not isinstance(hist, list):
+            hist = hist.get("runs", []) if isinstance(hist, dict) else []
+        try:
+            key = round(float(rec.get("started_ts") or 0), 3)
+        except Exception:
+            key = 0.0
+        if key <= 0:
+            hist.append(rec)
+        else:
+            best, out = rec, []
+            for r in hist:
+                try:
+                    same = round(float(r.get("started_ts") or 0), 3) == key
+                except Exception:
+                    same = False
+                if not same:
+                    out.append(r)
+                elif _hist_score(r) > _hist_score(best):
+                    best = r
+            out.append(best)
+            hist = out
+        _j.dump(hist[-60:], open(fp, "w", encoding="utf-8"), indent=1)
+        if commit:
+            sh("git add %s" % fp, timeout=60)
+            sh('git -c user.email="320240581+Onyx-Node@users.noreply.github.com" '
+               '-c user.name="Onyx-Node" commit -m "run-history: record a %s slot" '
+               '-- %s' % (rec.get("ended_how") or "closed", fp), timeout=60)
+    except Exception:
+        pass
+
+
 def _handoff(*args):
     """Best-effort: never let the handoff file break the round machine."""
     try:
@@ -1590,15 +1657,10 @@ def claim(name):
                 # statistic built on this file - kills per day, attempts per run, how much of a
                 # slot a dead run used - counted that one run seven times. The started_ts is the
                 # occupancy's identity: two records that share it are the same run.
-                _seen = set()
-                for _r in _hist:
-                    try:
-                        _seen.add(round(float(_r.get("started_ts") or 0), 3))
-                    except Exception:
-                        pass
-                if round(float(_prev.get("started_ts") or 0), 3) not in _seen:
-                    _hist.append(_prev)
-                _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
+                # AND THE FULLER RECORD WINS, OR THE EARLY SEAL IS THE ONLY ONE ANYONE SEES.
+                # The dedupe here kept whatever it found first, so a partial archive written
+                # eleven minutes into a live run outlived the run's own record of itself.
+                _hist_upsert(_prev, commit=False)
                 # AND COMMIT IT, OR THE ARCHIVE DIES WITH THE POD THAT WROTE IT.
                 #
                 # Measured 23 Dec: RUN-HISTORY.json was last committed at 13:11 while the 14:16 run
@@ -2351,6 +2413,51 @@ def release(name, force=False, reason="", dead=False):
             except Exception:
                 pass
         _run_record("end")
+        # A RUN THAT ENDS ITSELF IS STILL A RUN, AND RUN-HISTORY IS WHERE RUNS ARE COUNTED.
+        #
+        # Measured 24 Dec: the 22:58 IST fixer run released its slot itself at 18:26 UTC after 57
+        # minutes and 1 attempt, and left no record of its own in RUN-HISTORY.json - because this
+        # path, the only one a healthy run ever takes, wrote RUN.json and nothing else. The only
+        # record it had was a partial archive another writer had made eleven minutes in, which said
+        # 0 attempts and "found dead, no beat". A healthy slot and a dead one were indistinguishable
+        # in the one file every statistic about slots is built on, and the archive branch's own
+        # dedupe then refused to replace the early record with this one.
+        try:
+            import json as _jj
+            _rp = os.path.join(HERE, "RUN.json")
+            _me = _jj.load(open(_rp, encoding="utf-8"))
+            if _me.get("started_ts"):
+                if not _me.get("ended_how"):
+                    if _foreign_dead:
+                        _me["ended_how"] = "released by a later run"
+                    elif force:
+                        _me["ended_how"] = "released the slot itself (forced)"
+                    else:
+                        _me["ended_how"] = "released the slot itself"
+                if not _me.get("ended_source"):
+                    _me["ended_source"] = "its own release"
+                if not _me.get("ended"):
+                    _me["ended"] = ist("%H:%M")
+                try:
+                    _me["duration_min"] = round(
+                        (float(_me.get("ended_ts") or time.time())
+                         - float(_me["started_ts"])) / 60.0, 1)
+                except Exception:
+                    pass
+                if "produced_nothing" not in _me:
+                    _a = int(_me.get("attempts") or 0)
+                    _d = int(_me.get("docs_improved") or 0)
+                    if _a == 0:
+                        _me["produced_nothing"] = True
+                        _me["why_nothing"] = "released with 0 attempts"
+                    elif _d == 0:
+                        _me["produced_nothing"] = True
+                        _me["why_nothing"] = "%d attempt(s), 0 document(s) improved" % _a
+                    else:
+                        _me["produced_nothing"] = False
+                _hist_upsert(_me)
+        except Exception:
+            pass
     if force:
         try:
             log = os.path.join(HERE, "RUN-LOG.md")

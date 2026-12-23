@@ -1060,16 +1060,31 @@
   "started_ts": 1798046923.6104875,
   "started": "22:58",
   "window_for_claim": 1798046923.6104875,
-  "ended_ts": 1798047555.550572,
-  "ended": "(never)",
-  "attempts": 0,
+  "ended_ts": 1798050406.0364716,
+  "ended": "23:56",
+  "attempts": 1,
   "kept": 0,
-  "agents": [],
+  "agents": [
+   "defeA-01",
+   "defeB-01"
+  ],
   "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 10.5,
+  "ended_how": "released the slot itself",
+  "ended_source": "its own release commit",
+  "duration_min": 58.0,
   "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  "why_nothing": "1 attempt(s), 0 document(s) improved",
+  "corrected": "24 Dec 00:0x IST watchdog: this record was sealed 'found dead, no beat' 10.5 min into a run that was still working. Its own live record (RUN.json, same started_ts 1798046924) carried attempts 1 and agents defeA-01/defeB-01, and it released the slot itself at 18:26:46Z, 57.9 min in, committing 'fixer: release slot after 57 min, 1 attempt, 23 frozen rows still open'. The archive path deduped on started_ts and kept the early seal, so the run's own record was discarded. round.py now refreshes this run's record at its own release and lets the fuller record win. Old values kept in corrected_old.",
+  "corrected_old": {
+   "attempts": 0,
+   "agents": [],
+   "ended_ts": 1798047555.550572,
+   "ended": "(never)",
+   "ended_how": "killed - never released the slot",
+   "ended_source": "found dead, no beat",
+   "duration_min": 10.5,
+   "produced_nothing": true,
+   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  }
  }
 ]
