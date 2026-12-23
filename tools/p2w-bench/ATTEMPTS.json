@@ -578,7 +578,7 @@
    "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying the page, not by laying it. Not landed.",
    "REFUTED, measured: the 16 Dec line-box reparameterisation with a MEASURED per-face em (probe: Google lays NotoSerifDevanagari at 1.555 em, 2 paragraphs at sz=40, baseline pitch 31.10 pt / 20 pt) clears script-devanagari-heavy-08 2->1 in Google but the drift per paragraph does not go to zero at em 1.50/1.555/1.68 (+4.6 pt per paragraph), so the construct is not layout-neutral and cannot be landed on the 16 Dec rationale.",
    "PROVEN AND NOT LANDED: clamping the trailing w:before from 358 tw clears script-devanagari-heavy-08 2->1 in a real Google render at 205 tw (ink bottom 840.9 of 841.9) and does NOT clear it at the 241 tw the 16 Dec diagnosis proposed. The rule needs the page BAND (height - top - bottom) as the budget to compute room, which is a corpus-wide pagination change; not landed this run.",
-   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its §6 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
+   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
    "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto only) + floored paragraph returns the exact construct. Measured in Google on the corpus-convert toolchain build via a new full-corpus driver tools/p2w-bench/gcheck.py. eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 CLEARED (deva 40/47 after), but bank-statement-horizontal-rules-only 1->2 NEWLY REFUSED (58 words over; 172 with the floor fallback). 7 refused -> 6 with a regression, so not a fix; the floor fallback alone cost eq-matrix too. Engine reverted, corpus reconverted at cc26032089ec6e51, store re-measured to 7 refused of 244, regress.py --check PASS. See FINDINGS/17DEC-THE-GOOGLE-LEG-IN-ONE-RUN-AND-THE-AUTO-ARM-IS-SEVEN-TO-SIX-17DEC-fixer.md",
    "ATTEMPT 127 (17DEC relay): ABANDON A REWRITE THAT LANDS OVER THE SHEET. The existing abandon rule tests the SIGN of the rewrite's own sum and only inside pinnedOnlyRewrite; this one tests it against the sheet - abandon when autoTw > pageBudgetTw && autoTw > writtenTw - no constant, and it cannot fire on a page that fits because a rewrite is only over the sheet if its own sum is. Built, corpus converted, fired 5 times on 041122-Account_Opening_Form and twice on Prakashan_Print_Fidelity_Handbook, LibreOffice page counts unchanged (9 and 10, the source counts) - and MEASURED THROUGH DRIVE IT IS FAR WORSE: 041122 12 pages -> 19, Prakashan 12 -> 20. REFUTED. An over-sheet rewrite is load-bearing and must be kept. CORRECTION added to the finding the same run: the 28894/33437 that made the arm look obvious are the AUTOPAGE auto= line printed at :2677 BEFORE the shaves, not the emitted height - the file sums to 18510 and 18240, i.e. 1674 and 1399 over the sheet, about one line. A sub-agent audit found that and it is now written down so the next run does not build on the printed number.",
    "ATTEMPT 128 (17DEC fixer), LANDED bdb3ed145: THE PAID RESIDUE, SCOPED BY THE PAGE'S OWN INK ROOM. A rewritten page that owes table growth above the FOOTER_SHAVE_MIN_TW floor with nothing paid (autoUnpaidCellGrowth, the flag the autoSlack scope already computes) pays its residue writtenTw + googleExtraTwSeen + owed - pageBudgetTw through shaveGapThatCanPay, only when the white below its own lowest ink is under PAGE_ROOM_MIN_TW (1531; a new constant kept apart from GOOGLE_UNDERCOUNT_TW because one measures a drawn height and the other a judged one). MEASURED: 330_cad_drawing_sheet Google 2 pages -> 1, 42 of 47 checks, through Drive on the emitted bytes (gverify --collect); LibreOffice same build pair share@5 12.20 -> 14.54, still 1 page, 41/42. Blast radius, full corpus, arm vs control on ONE build (the only comparison not confounded by this writer's build-to-build non-reproducibility on 22 documents): 1 document of 244; OWEDRESIDUE prints twice in 606 pages and table-with-rotated-header is byte-identical to control because a later pageBody pass re-emits the page. The wider scope (residue alone) was measured first and REFUTED: it fired on 4 documents and cost 374_org_chart share@5 5.49 -> 15.17 and marksheet-university-consolidated max displacement 10.08 -> 79.2 pt; autoUnpaidCellGrowth excludes all three. GOOGLE REFUSALS 7 -> 6, LibreOffice 0 -> 0. regress.py --check PASS with 330 justified in DEBT-JUSTIFIED.json (12.20 -> 14.54 is this arm; the frozen 7.08 is not this engine's measurement of either leg); txt gate PASS 244/244. Next: script-devanagari-heavy-08 (loFaceEm is missing NotoSerifDevanagari at 1.555 em, one line, falsifiable by one conversion).",
@@ -1626,6 +1626,29 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "40_link_targets": {
+  "attempts": 1,
+  "first_seen": "2026-12-23 12:00",
+  "history": [
+   {
+    "at": "2026-12-23 12:00",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java",
+      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
+     ],
+     "last_engine_commit": "engine: the link a page drew is a link in the .docx"
+    },
+    "completed": 243,
+    "google": 28,
+    "moved": 1,
+    "outcome": "landed",
+    "reason": "23DEC fixer, LANDED. THE ENGINE EMITTED NO HYPERLINK AT ALL. Measured on 44_coloured_underlined_hyperlinks: the source carries 5 URI links; the emitted .docx carried 0 <w:hyperlink> elements and no external relationship in word/_rels/document.xml.rels. PdfEngine had detected links since before this run (allPageLinks, used by the app's add-link feature) but DocxWriter never consumed it, so every link in every document was silently dropped. CHANGE: PdfToWord.Result carries the source File; DocxWriter.linkPlan() turns each /Link rectangle into {anchor text, url} using the page's own Box geometry; applyLinks() wraps the minimal window of runs whose text equals the anchor in <w:hyperlink r:id=...>; documentRels() adds one TargetMode=External relationship per URL. Run properties are untouched, so the link keeps the colour and underline the page drew. SCOPE IS PROVED, NOT ASSERTED: an empty plan returns the xml untouched, and 65_two_col_full_width_figure_caption re-emitted with the patch and with HEAD's engine gives the same word/document.xml sha256 2633aa81d330f5eb - the change cannot move a document that carries no link. MEASURED BEFORE/AFTER: Google 41/42 -> 42/42 (gone.py, release asset -> Drive -> export -> gverify.collect, suffix linkfixA); the Google clean count 27 -> 28 of 244 (gverify.py --report). LibreOffice stays 41/42 and that is the INSTRUMENT: a textbook minimal .docx holding one w:hyperlink also exports 0 /Link annotations from this LibreOffice 7.4.7.2, while its HTML export keeps the href - the import works, the PDF export drops the annotation. Two bugs were found and fixed in the patch itself on the way: a bare indexOf(\"<w:t\") matched <w:tab/> and a bare indexOf(\"<w:p\") matched <w:pPr>, and the second one made the scan skip every paragraph and wrap nothing."
+   }
+  ],
+  "last_attempt": "2026-12-23T12:00Z",
+  "state": "landed"
+ },
  "47-margins-cell-border-inset": {
   "attempts": 1,
   "history": [],
@@ -2421,7 +2444,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2440,9 +2463,30 @@
     "at": "2026-12-23 15:23",
     "outcome": "reverted",
     "reason": "23DEC: read the group's 32 patches; 0002 (revert the 27nov pitch rung) is already applied in evolved form at DocxWriter.java:129-135, so it is stale, not pending. Measured legal-pleading-us-01 on the engine in the tree: 25 out-runs form an exact arithmetic progression, dy 3.54 -> 7.67 over 24 lines = 0.1721 pt/line; the .docx declares w:before=250tw + w:line=240 auto, i.e. the writer charged 12.5 + 1.15 em = 24.00 pt and Google laid 12.5 + 11.328 = 23.828 pt. That is a 1.1328 em box against the tree's 1.15 em assumption (LINE_FACTOR), a per-face calibration residue of 0.0172 em, not the 1.11 em the 6640 comment assumes. No engine change landed: a hard-coded 1.1328 fixes this face and mis-sizes every other, and Google could not be re-measured this run."
+   },
+   {
+    "at": "2026-12-23 18:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the link a page drew is a link in the .docx - 40_link_targets 41/42 -> 42/42 in Go"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
+    "total": null
    }
   ],
+  "last": "23 Dec 18:40",
   "last_attempt": "2026-12-23T09:53Z",
+  "last_engine": "c7f719a071",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
+  "reasons": [
+   "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration."
+  ],
   "state": "open"
  },
  "defect-group-closed:line-order": {
@@ -7400,7 +7444,7 @@
      "last_engine_commit": "mark-edge guard + textOf.baseAfterMark cluster repair - built, measured on 9 documents, reverted"
     },
     "outcome": "reverted",
-    "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (বৃ now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: 'সাংস্কৃতিক' loses its ৃ and a stray ৃ lands inside a different word ('কমিটিৃশিক্ষাবর্ষ'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
+    "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
    }
   ],
   "last": "23 Dec 01:36",
@@ -7409,10 +7453,10 @@
   "outcomes": [
    "reverted"
   ],
-  "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (বৃ now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: 'সাংস্কৃতিক' loses its ৃ and a stray ৃ lands inside a different word ('কমিটিৃশিক্ষাবর্ষ'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines.",
+  "reason": "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines.",
   "reasons": [
    "attempt A: stop asserting characters a face's /ToUnicode maps to the EMPTY STRING (the statement _unnameable_codes handles as U+FFFD and skips as empty). Count-based removal: t03 421->392 t07 1171->1134 t01 98.3->97.9 t12 88->121. attempt B: same at the glyph ordinal: t03 421->421 t07 1171->1171 t01 98.3->97.5 t12 88->158. Both improve t03/t07 and make t01/t12 worse; reverted, no .txt changed.",
-   "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (বৃ now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: 'সাংস্কৃতিক' loses its ৃ and a stray ৃ lands inside a different word ('কমিটিৃশিক্ষাবর্ষ'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
+   "attempt C (continued, second arm): the mark-edge guard PLUS a cluster-start repair in textOf (baseAfterMark: a combining mark that begins a cluster is moved after the base it precedes). Built and measured on the same 9 documents: script-tamil-01 73.6, malayalam 70.9, kannada 75.2, eq-inline 92.3, Prakashan 98.2, and script-bengali-02 STILL 79.9 - the repair fires (\u09ac\u09c3 now reads base-then-mark) but Bengali stays sixteen points below its 96.3, so the repair is not the missing half. The .txt shows why: '\u09b8\u09be\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf\u0995' loses its \u09c3 and a stray \u09c3 lands inside a different word ('\u0995\u09ae\u09bf\u099f\u09bf\u09c3\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ac\u09b0\u09cd\u09b7'), so the marks are ORPHANS, not merely misordered. Widening the guard from zero-width to character-level (endsInMark/startsWithMark) changed no number, which proves the orphan marks do not come from the cut in toLines at all - they are attached later, in attachMarks/buildPara. Engine reverted, git diff app/ empty. Next attempt must start from attachMarks (PdfToWord:4621) and the buildPara tail join (6166-6170), not from toLines."
   ],
   "state": "skipped",
   "why": "reached 3 attempts without closing"
@@ -7550,28 +7594,5 @@
   ],
   "requeues": 0,
   "status": "OPEN"
- },
- "40_link_targets": {
-  "attempts": 1,
-  "first_seen": "2026-12-23 12:00",
-  "history": [
-   {
-    "at": "2026-12-23 12:00",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java",
-      "app/src/main/java/com/kavopdf/app/engine/PdfToWord.java"
-     ],
-     "last_engine_commit": "engine: the link a page drew is a link in the .docx"
-    },
-    "completed": 243,
-    "moved": 1,
-    "outcome": "landed",
-    "google": 28,
-    "reason": "23DEC fixer, LANDED. THE ENGINE EMITTED NO HYPERLINK AT ALL. Measured on 44_coloured_underlined_hyperlinks: the source carries 5 URI links; the emitted .docx carried 0 <w:hyperlink> elements and no external relationship in word/_rels/document.xml.rels. PdfEngine had detected links since before this run (allPageLinks, used by the app's add-link feature) but DocxWriter never consumed it, so every link in every document was silently dropped. CHANGE: PdfToWord.Result carries the source File; DocxWriter.linkPlan() turns each /Link rectangle into {anchor text, url} using the page's own Box geometry; applyLinks() wraps the minimal window of runs whose text equals the anchor in <w:hyperlink r:id=...>; documentRels() adds one TargetMode=External relationship per URL. Run properties are untouched, so the link keeps the colour and underline the page drew. SCOPE IS PROVED, NOT ASSERTED: an empty plan returns the xml untouched, and 65_two_col_full_width_figure_caption re-emitted with the patch and with HEAD's engine gives the same word/document.xml sha256 2633aa81d330f5eb - the change cannot move a document that carries no link. MEASURED BEFORE/AFTER: Google 41/42 -> 42/42 (gone.py, release asset -> Drive -> export -> gverify.collect, suffix linkfixA); the Google clean count 27 -> 28 of 244 (gverify.py --report). LibreOffice stays 41/42 and that is the INSTRUMENT: a textbook minimal .docx holding one w:hyperlink also exports 0 /Link annotations from this LibreOffice 7.4.7.2, while its HTML export keeps the href - the import works, the PDF export drops the annotation. Two bugs were found and fixed in the patch itself on the way: a bare indexOf(\"<w:t\") matched <w:tab/> and a bare indexOf(\"<w:p\") matched <w:pPr>, and the second one made the scan skip every paragraph and wrap nothing."
-   }
-  ],
-  "last_attempt": "2026-12-23T12:00Z",
-  "state": "landed"
  }
 }
