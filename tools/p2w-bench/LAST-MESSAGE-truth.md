@@ -9,14 +9,14 @@ Failing   191
 Refused   0
 Engine    64b0ff96
 Set aside 26 on another engine
-Measured  09:04 UTC (271 min ago)
+Measured  09:04 UTC (329 min ago)
 
 WARNING   the tree builds ded5e02b
           this store is from an older engine
 
 TXT
-Clean     235 of 244 measured
-Failing   9
+Clean     240 of 244 measured
+Failing   4
 
 Worst checks
   18_displacement  187

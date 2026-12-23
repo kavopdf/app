@@ -54,7 +54,7 @@ def _docxml(data):
         return None
 
 
-def _foreign_asset(stem, asset):
+def _foreign_asset(stem, asset, build_from=None):
     """A reason string when the release asset is not the bytes this tree emits, else None.
 
     Cannot fetch the asset, or cannot find the local build: say nothing - an absence is not a
@@ -62,7 +62,7 @@ def _foreign_asset(stem, asset):
     """
     if asset is None:
         return None
-    local = os.path.join(OUT, stem + ".docx")
+    local = os.path.join(build_from or OUT, stem + ".docx")
     if not os.path.exists(local):
         return None
     try:
@@ -78,7 +78,7 @@ def _foreign_asset(stem, asset):
             % (theirs, mine))
 
 
-async def measure(stem, suffix, tag, repo, folder, keep, allow_foreign=False):
+async def measure(stem, suffix, tag, repo, folder, keep, allow_foreign=False, build_from=None):
     """One document: upload -> convert -> export -> collect. Returns (stem, code, why)."""
     from sarvam_tools import (GOOGLEDRIVE_UPLOAD_FROM_URL, GOOGLEDRIVE_FIND_FILE,
                               GOOGLEDRIVE_COPY_FILE_ADVANCED,
@@ -116,7 +116,7 @@ async def measure(stem, suffix, tag, repo, folder, keep, allow_foreign=False):
     # (timestamps) and identical `word/document.xml`. That part is what decides the page count, so
     # that part is what is compared.
     if not allow_foreign:
-        _why = _foreign_asset(stem, _asset)
+        _why = _foreign_asset(stem, _asset, build_from)
         if _why:
             return stem, None, _why
     try:
@@ -175,7 +175,8 @@ async def run(a):
     async def one(s):
         async with sem:
             return await measure(s, a.suffix, a.tag, a.repo, a.folder, a.keep,
-                                getattr(a, "allow_foreign", False))
+                                getattr(a, "allow_foreign", False),
+                                getattr(a, "build_from", "") or None)
 
     res = await asyncio.gather(*[one(s) for s in stems])
     bad = 0
@@ -208,6 +209,16 @@ def main(argv):
     ap.add_argument("--stems-from", default="")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--build-from", default="", dest="build_from",
+                    help="the directory holding the .docx THIS ARM built, when it is not the "
+                         "corpus build in %s. An arm in this pipeline is a property, not a "
+                         "source change ('the props ARE the change and the compiled classes are "
+                         "identical between HEAD and the arm'), so its .docx live wherever that "
+                         "build was written - tools/p2w-bench/variant-convert.py writes them "
+                         "under /scratch/work/variant/out. Without this the only way to measure "
+                         "such an arm was to overwrite the corpus build and copy the HEAD bytes "
+                         "back afterwards, by hand, which is exactly how a store gets a record "
+                         "that describes bytes nobody built." % OUT)
     ap.add_argument("--allow-foreign", action="store_true", dest="allow_foreign",
                     help="measure a release whose bytes are NOT this tree's build (a historical "
                          "arm). The record is then stamped with the tree engine and is a lie; "

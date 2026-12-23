@@ -1,21 +1,21 @@
 {
 "docx": {
-"01_stamp_rotated_15deg_upright": "bbe5b0391582695b54bcacf91c8277c9cc0713716e071ebde3bf6387efe42e3a",
-"02_stamp_rotated_15deg_upleft": "95d829ed352b056413915b313da842c158d2808ec3e511bdf8e01c128b1fb6ad",
+"01_stamp_rotated_15deg_upright": "ef9e5adb0181b6007d9271169fc577e86d28a896f32553185b2976b472fcb45f",
+"02_stamp_rotated_15deg_upleft": "650d99239190de523c4f3697bc3cb961514d7af0ee941756ba18570107db2278",
 "03_stamp_vertical_90deg": "a7cc3773639a90a0ba9d9d6dd9aa1dbdb58bc4fc90954a4f6f314256fbb0ea25",
 "041122-Account_Opening_Form": "c96e09a794291ea8741b819f29cdd338eea2bbf64d57bba1dfff272734b1251e",
 "04_stamp_180deg_upside_down": "896c6cdd02b0c0d82010dc333d9a897a42ba6d3e24dcef0c05c6ff583efc8eac",
 "05_round_company_seal_curved_text": "957d9844449cd5213ffeaeb402b63b75c39e07e2a421b75e5062ca83daed20fd",
-"06_rect_paid_stamp_red_transparent": "5f55864715c79fb04a4ae97032c1f58c506eb199c3de49e758b44022a6122eb2",
-"07_stamp_over_table": "d3a6933190a8c6e7e0f72d293c67315b2cf6d4a3a3a77bbcf2fa514479d69543",
-"08_two_overlapping_stamps": "93a5adc0a7fc74ffaa3318600321372c605c99ffb8d472eb820e993a6a652ab0",
-"09_stamp_font_not_embedded": "5b5557b687027f1358352d029ec9d6a4c4a15028161a775e986f3fa6152b60bf",
+"06_rect_paid_stamp_red_transparent": "04fa284f758b39a0c3545b35443027894dd4ef3566e02b6bfde962d0e06c1633",
+"07_stamp_over_table": "36b7a78e1c75afd9a6ee1db692a63a5a0e748ccb1155cefd83bbfafffb9448c7",
+"08_two_overlapping_stamps": "cf5638e9affba7fbe8fa7720d46789bb89eac67f1d36dfeac50327df85964dbc",
+"09_stamp_font_not_embedded": "c083e17cd503752f3096bcd54923c33c8c0279ccdef1a77d59def4cba1139a38",
 "10_stamp_as_image": "b443487a7c2551c0b8615a9c58ac759a4006e952085dedef4eaf253900c0a189",
-"11_stamp_with_signature_image": "0f74731f3c982ba18803ce27fa9d3cb9c9f5601d145b2cb7854fcaf9bf4182b7",
+"11_stamp_with_signature_image": "5363a813c6fad6e6147b09e044173dbafa04627d250b7f3bf0d35e50224062ba",
 "12_stamp_across_page_break": "45e8383073f5ca4f2ab0ef8002a03ec6ac0619cfa016cc6eb28ea2e6c775230e",
-"13_stamp_non_english": "1c921507a2266e6ecc7547c42798e1d070c5e83bf723636fe9d5a78722b0094d",
+"13_stamp_non_english": "7b3390a426a71a336ab39961cfbe391843b496381882a7f90cf8c6075189a57b",
 "14_stamp_chars_positioned_td": "94bd5375f0a6b7207814aa57a78d73ff3b23866ba0fe02047c41d2d93457848f",
-"15_stamp_on_scanned_page": "f111a8fafc52d44f625515d8478d4e13c9a06718d8dfc365a9517a0d71d4131f",
+"15_stamp_on_scanned_page": "4f324ce9d742cba5ee52febb2077d4b591d91309fc54d5d8ba45c9fa9e62836f",
 "16_right_aligned_amounts_txtpos": "895387945ebaf7c1fe3ed35b3b3848191efb2cf812f8fa37b01c3f73b49482ed",
 "17_three_column_widths_txtpos": "8736dc402e1c2e900e8e09a618d8017bf08da4b9c1f7bd10540f978824c78364",
 "18_centred_heading_left_body_txtpos": "5d236e3c8ba5af5730a1ddeb1997330e654cf02ca5dceb8c255c29d2d704f4c7",
@@ -118,8 +118,8 @@
 "417_rotate180_and_mirrored": "7e38dd93fc07d5c83d3c52f4982d0f9496aa88f891bb83cbea0ff1126e9123fe",
 "41_coloured_headings_white_bg": "d227d14410e37c0cbf697e3d63e0d88cbf5fcfb39fa5e5a03cd237ba6211012d",
 "42_table_coloured_header_alternating_rows": "46e30d5d568d9674892ef6e05df703d9b3cc4d992764ccf2c00f524cc9c55766",
-"43_red_stamp_over_black_text": "fdf05401ba3deb359c14949156d457a99694df38fd4628110fcb70d58cc7673d",
-"44_coloured_underlined_hyperlinks": "7e02aa033a1c613a1c0b28a815a9fdd506f18cb3a592bb0496d62f7892ab92ab",
+"43_red_stamp_over_black_text": "fa10cccb8d96ff01ec2c5818d24144ee315afbfac411c4e26aca302a6028a5a5",
+"44_coloured_underlined_hyperlinks": "eeb00f658a7ab7b70c0659d6d6e59a0f742a5c862fcd254aceda92ce19fc1118",
 "45_coloured_callout_box": "e88306ed6a875447d65afcfa32d1000682fbbd68573719af6f783781bfee0521",
 "46_chart_coloured_labels_body_text": "0bf19902b71a3dcef5084aab73efc0c6d646c9bba4cab9753533464b1cfaf64b",
 "47_grey_body_black_headings": "a97cc0e2bf2da2b70787ff7b36b388739521b46c86225b191f23c88e51b35db8",
@@ -243,7 +243,7 @@
 "table-with-rotated-header": "27bfd12688abc29d447d05018d0137ebf9b684b1c852e07e8987e2d59e6d13b2",
 "text-held-twice-shadow-text": "e7cf18b6045d2fd18c285a378efa4b68987db5174885422c15b9296047af0441",
 "two-tables-stacked-with-no-gap": "d7c55416db6a6c8de4fa7cbffded49fac92e8b2c6f83d69d1bbbdfdf044b31d1",
-"very-long-single-column-table": "8121fb80700ca047632f656d6d94bf96f9a97f4530d286dcb00f2019774b0d3e"
+"very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2026-12-23T10:29:35"
+"at": "2026-12-23T14:59:56"
 }

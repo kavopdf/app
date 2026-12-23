@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "pagegoogle-render-census-01",
-   "lineindependent-replication-01"
-  ],
-  "attempts": 5,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797534666.4487038,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "23:59",
-  "started_ts": 1797532156.330998,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 41.8
- },
- {
-  "agents": [
    "00_pA-02",
    "00_pB-02"
   ],
@@ -1076,5 +1057,23 @@
   "ended_how": "killed - cleared by a force release",
   "duration_min": 66.7,
   "produced_nothing": false
+ },
+ {
+  "started_ts": 1798036177.6385245,
+  "started": "19:59",
+  "ended_ts": 1798036383.349291,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 3.4,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]

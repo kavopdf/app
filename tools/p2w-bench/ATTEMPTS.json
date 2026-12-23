@@ -2352,6 +2352,18 @@
   "last_attempt": "2026-12-23T09:53Z",
   "state": "open"
  },
+ "defect-group-big:measurement": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 20:24",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - A PROPERTY-BUILT ARM COULD NOT BE MEASURED AT ALL. Every arm in this pipeline is a -D property ('the props ARE the change and the compiled classes are identical between HEAD and the arm'), so its .docx live in the arm's own output directory. gcheck.py's foreign-asset guard compared the release asset against /scratch/work/p2w/out only, so the arm's own build read as 'asset-is-not-this-build' and was refused: measured this run, gcheck --tag arm2-noautopage --stems 313,310 answered 'measured 0 of 2 (2 not measured, 2 refused-or-failed)'. The only way through was to overwrite the corpus build with the arm's bytes and copy the HEAD bytes back by hand afterwards - which is how a store gets a record that describes bytes nobody built. LANDED: gcheck.py --build-from DIR compares the asset against the arm's own build. Verified on the same asset: without it the guard returns 'asset-is-not-this-build ... 5958641b68a9518f vs 688c0c6a9bec940c'; with --build-from /scratch/work/arm2 it returns None (accepted). No verdict was written by the verification - the function was called directly, no Drive call, no store write."
+   }
+  ],
+  "last_attempt": "2026-12-23T14:54Z",
+  "state": "open"
+ },
  "defect-group-big:ocr": {
   "attempts": 1,
   "history": [],
@@ -2488,7 +2500,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2519,10 +2531,15 @@
     "outcome": "reverted",
     "reason": "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
     "total": null
+   },
+   {
+    "at": "2026-12-23 20:24",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4 - THE AUTO REWRITE IS NOT THE DRIFT'S CAUSE. New property -Dp2w.noautopage=1 (DocxWriter.NO_AUTO_PAGE, default off, HEAD bytes unchanged) stops the per-page auto rewrite so the page is written in the exact construct. Built (engine 136928e09007ec7d), 2 docs converted, Google before: 313_power_of_attorney 41/42 fail 18_displacement, dy +0.50 pt a LINE exactly (30 lines, -2.34 at the top to +12.88 at the bottom); 310_court_judgment 41/42, same slope. Google after: BOTH REFUSED 2 pages for 1 (313 page 2 = 10 words + 1 drawing, 310 page 2 = 2 words + 1 drawing). So the auto rewrite is what keeps these sheets at one page in Google, and the 0.5 pt a line is its PRICE, not its cause: Google lays the substituted face at 12.69 pt on 10 pt type where LibreOffice lays 12.19 pt, and the construct can satisfy only one. Refuted - nothing landed; the flag stays as a diagnostic, default off."
    }
   ],
   "last": "23 Dec 18:40",
-  "last_attempt": "2026-12-23T09:53Z",
+  "last_attempt": "2026-12-23T14:54Z",
   "last_engine": "c7f719a071",
   "outcomes": [
    "reverted"
