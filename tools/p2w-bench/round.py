@@ -1554,6 +1554,23 @@ def claim(name):
                 if round(float(_prev.get("started_ts") or 0), 3) not in _seen:
                     _hist.append(_prev)
                 _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
+                # AND COMMIT IT, OR THE ARCHIVE DIES WITH THE POD THAT WROTE IT.
+                #
+                # Measured 23 Dec: RUN-HISTORY.json was last committed at 13:11 while the 14:16 run
+                # worked until 15:34 and the runs after it claimed again. The archive above wrote
+                # the dead run's record to DISK and nothing ever committed it, so when that pod
+                # ended the record ended with it - three hours of work no statistic could see, and a
+                # trend line that said nothing had happened because nothing had been written down.
+                # A record that lives only on a dying disk is not a record.
+                #
+                # One file, best-effort, never fatal: a claim must not fail because git is busy.
+                try:
+                    sh("git add %s" % _hp, timeout=60)
+                    sh('git -c user.email="320240581+Onyx-Node@users.noreply.github.com" '
+                       '-c user.name="Onyx-Node" commit -m "run-history: archive a dead %s claim" '
+                       '-- %s' % (name, _hp), timeout=60)
+                except Exception:
+                    pass
                 # AN ABANDONED CLAIM IS RECOVERED HERE, AND IT SAYS SO WHERE THE RECORD IS READ.
                 #
                 # Measured 11 Dec: 77 claims, 63 releases, 33 killed in one day - 43 percent of
