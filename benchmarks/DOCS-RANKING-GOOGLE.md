@@ -6,8 +6,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       8
-    failing at least one     156
-    not scored (page count)  0
+    failing at least one     155
+    not scored (page count)  1
     on another engine        80   <- their verdict is not this engine's
     of which clean           18   <- no failing check on their own engine
         18_centred_heading_left_body_txtpos, 19_hanging_indent_txtpos, 32_serif_nondefault_body, 37_font_not_embedded_substitution, 45_coloured_callout_box, 47_grey_body_black_headings, 49_coloured_background_block_paragraph, 51_two_cm_margins, 54_two_column_body_full_width_header_footer, 70_magazine_drop_cap_photo_caption, hand-note-mixed-03, hand-note-plain-02
@@ -25,10 +25,10 @@ A document with one check left is finished outright by one class fix. This is th
 | 4 | 13 |
 | 5 | 14 |
 | 6 | 7 |
-| 7 | 9 |
-| 8 | 6 |
-| 9 | 2 |
-| 10 | 4 |
+| 7 | 10 |
+| 8 | 5 |
+| 9 | 3 |
+| 10 | 2 |
 | 11 | 5 |
 | 12 | 1 |
 | 19 | 1 |
@@ -172,20 +172,19 @@ A document with one check left is finished outright by one class fix. This is th
 | `66_two_col_footnotes_bottom` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `77_arabic_rtl_document` | **7** | `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-display-02` | **7** | `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
+| `gst-invoice-horizontal-rules-only` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `script-devanagari-heavy-08` | **7** | `04_chars_missing`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `47_margins`, `59_shape_anchor` |
 | `script-tamil-01` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `53_embedded_faces`, `60_text_column_right_edge` |
 | `08_two_overlapping_stamps` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
 | `13_stamp_non_english` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
-| `305_vaccination_certificate` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy` |
 | `65_two_col_full_width_figure_caption` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `legal-lineno-table-04` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `script-kannada-05` | **8** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `academic-paper-ieee-2col-abstract` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
+| `script-gujarati-04` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `44_header_footer`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-inline-01` | **10** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
-| `gst-invoice-horizontal-rules-only` | **10** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `policy-2col-spanning-section-heading` | **10** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `script-gujarati-04` | **10** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `44_header_footer`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `323_credit_card_statement` | **11** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `69_two_col_legal_numbered_clauses` | **11** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `38_list_markers`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-integral-04` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
@@ -208,6 +207,14 @@ A document with one check left is finished outright by one class fix. This is th
 | `62_two_col_newsletter_pull_quote` |
 | `63_three_column_brochure` |
 | `checkbox-mixed-07` |
+
+## Not scored — the page count did not match
+
+A refusal is a defect, not a pass. These could not be compared line by line.
+
+| document |
+|---|
+| `305_vaccination_certificate` |
 
 ## On another engine — do not read as this engine's
 
