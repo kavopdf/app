@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render": "/scratch/tmp/lo-one-l1frwcfn/09_stamp_font_not_embedded.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-fsjigio7/09_stamp_font_not_embedded.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "35_rotation"
-  ],
-  "engine": "f4e0d0b33f6d2398",
-  "ok": false,
+  "failed": [],
+  "engine": "ded5e02b6021dfbd",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -76,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 3,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -116,8 +114,8 @@
     },
     "35_rotation": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -232,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 2,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -257,5 +255,5 @@
   "document": "09_stamp_font_not_embedded",
   "name": "09_stamp_font_not_embedded",
   "source_file": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render_file": "/scratch/tmp/lo-one-l1frwcfn/09_stamp_font_not_embedded.pdf"
+  "render_file": "/scratch/tmp/lo-one-fsjigio7/09_stamp_font_not_embedded.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render": "/scratch/tmp/lo-one-uq0ffw30/13_stamp_non_english.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-gjesd0_x/13_stamp_non_english.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "35_rotation"
-  ],
-  "engine": "f4e0d0b33f6d2398",
-  "ok": false,
+  "failed": [],
+  "engine": "ded5e02b6021dfbd",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -116,8 +114,8 @@
     },
     "35_rotation": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -154,7 +152,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 97,
       "ok": true
     },
     "44_header_footer": {
@@ -232,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 16,
-      "render": 13,
+      "render": 12,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -257,5 +255,5 @@
   "document": "13_stamp_non_english",
   "name": "13_stamp_non_english",
   "source_file": "/scratch/work/p2w/corpus/13_stamp_non_english.pdf",
-  "render_file": "/scratch/tmp/lo-one-uq0ffw30/13_stamp_non_english.pdf"
+  "render_file": "/scratch/tmp/lo-one-gjesd0_x/13_stamp_non_english.pdf"
 }

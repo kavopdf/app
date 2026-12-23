@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render": "/scratch/tmp/lo-one-_kwv37e5/11_stamp_with_signature_image.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-xedb6a72/11_stamp_with_signature_image.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "35_rotation"
-  ],
-  "engine": "f4e0d0b33f6d2398",
-  "ok": false,
+  "failed": [],
+  "engine": "ded5e02b6021dfbd",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -116,8 +114,8 @@
     },
     "35_rotation": {
       "source": 3,
-      "render": 0,
-      "ok": false
+      "render": 3,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -232,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 6,
-      "render": 6,
+      "render": 4,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -257,5 +255,5 @@
   "document": "11_stamp_with_signature_image",
   "name": "11_stamp_with_signature_image",
   "source_file": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-_kwv37e5/11_stamp_with_signature_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-xedb6a72/11_stamp_with_signature_image.pdf"
 }

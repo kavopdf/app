@@ -8,11 +8,11 @@
   "041122-Account_Opening_Form": 99.02,
   "04_stamp_180deg_upside_down": 3.28,
   "05_round_company_seal_curved_text": 0.78,
-  "06_rect_paid_stamp_red_transparent": 3.66,
+  "06_rect_paid_stamp_red_transparent": 3.65,
   "07_stamp_over_table": 3.65,
-  "08_two_overlapping_stamps": 0.9,
+  "08_two_overlapping_stamps": 0.97,
   "10_stamp_as_image": 15.76,
-  "11_stamp_with_signature_image": 2.81,
+  "11_stamp_with_signature_image": 2.85,
   "12_stamp_across_page_break": 62.76,
   "13_stamp_non_english": 3.0,
   "14_stamp_chars_positioned_td": 6.84,
@@ -175,5 +175,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-23 12:46"
+ "taken_at": "2026-12-23 13:16"
 }

@@ -1,16 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-ljvy6jjr/07_stamp_over_table.pdf",
-  "passed": 37,
+  "render": "/scratch/tmp/lo-one-vcpp5v79/07_stamp_over_table.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
     "04_chars_missing",
     "18_displacement",
-    "35_rotation",
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "f4e0d0b33f6d2398",
+  "engine": "ded5e02b6021dfbd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -85,8 +84,8 @@
             "text": "Page 1"
           },
           {
-            "abs_pt": 90.29,
-            "dy": -90.29,
+            "abs_pt": 90.99,
+            "dy": -90.99,
             "size": 8.0,
             "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
           },
@@ -271,8 +270,8 @@
     },
     "35_rotation": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -387,7 +386,7 @@
     },
     "59_shape_anchor": {
       "source": 59,
-      "render": 51,
+      "render": 49,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -418,5 +417,5 @@
   "document": "07_stamp_over_table",
   "name": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-ljvy6jjr/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-vcpp5v79/07_stamp_over_table.pdf"
 }

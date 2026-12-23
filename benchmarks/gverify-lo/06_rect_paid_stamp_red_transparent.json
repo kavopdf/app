@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-rpvbcjtr/06_rect_paid_stamp_red_transparent.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-683vr42x/06_rect_paid_stamp_red_transparent.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
-    "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "f4e0d0b33f6d2398",
+  "engine": "ded5e02b6021dfbd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -163,7 +162,7 @@
     },
     "26_text_overlap": {
       "source": 5,
-      "render": 4,
+      "render": 5,
       "ok": true
     },
     "27_text_off_page": {
@@ -203,8 +202,8 @@
     },
     "35_rotation": {
       "source": 1,
-      "render": 0,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -319,7 +318,7 @@
     },
     "59_shape_anchor": {
       "source": 91,
-      "render": 86,
+      "render": 85,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -344,5 +343,5 @@
   "document": "06_rect_paid_stamp_red_transparent",
   "name": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-rpvbcjtr/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-683vr42x/06_rect_paid_stamp_red_transparent.pdf"
 }

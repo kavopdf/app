@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/01_stamp_rotated_15deg_upright.pdf",
-  "render": "/scratch/tmp/lo-one-0gkmais2/01_stamp_rotated_15deg_upright.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-sln1ebda/01_stamp_rotated_15deg_upright.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
-    "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "f4e0d0b33f6d2398",
+  "engine": "ded5e02b6021dfbd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -163,7 +162,7 @@
     },
     "26_text_overlap": {
       "source": 3,
-      "render": 0,
+      "render": 3,
       "ok": true
     },
     "27_text_off_page": {
@@ -203,8 +202,8 @@
     },
     "35_rotation": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -319,7 +318,7 @@
     },
     "59_shape_anchor": {
       "source": 55,
-      "render": 51,
+      "render": 49,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -344,5 +343,5 @@
   "document": "01_stamp_rotated_15deg_upright",
   "name": "01_stamp_rotated_15deg_upright",
   "source_file": "/scratch/work/p2w/corpus/01_stamp_rotated_15deg_upright.pdf",
-  "render_file": "/scratch/tmp/lo-one-0gkmais2/01_stamp_rotated_15deg_upright.pdf"
+  "render_file": "/scratch/tmp/lo-one-sln1ebda/01_stamp_rotated_15deg_upright.pdf"
 }
