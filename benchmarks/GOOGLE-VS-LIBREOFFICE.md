@@ -4,10 +4,10 @@ Same source PDF, same instrument. Only the renderer differs.
 
     on the engine in the tree        <- the only number that can be acted on
       LibreOffice : 70 of 244 current pairs pass every check offered
-      Google Docs : 26 of 244 current pairs pass every check offered
+      Google Docs : 27 of 244 current pairs pass every check offered
     across all engines               <- the honest total, including rows not re-measured
       LibreOffice : 70 of 244 pairs pass every check offered
-      Google Docs : 26 of 244 pairs pass every check offered
+      Google Docs : 27 of 244 pairs pass every check offered
 
 ## Which engine each half was measured on
 
@@ -20,15 +20,15 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 148 | 213 | **Google** |
+| `18_displacement` | 148 | 208 | **Google** |
 | `04_chars_missing` | 9 | 61 | **Google** |
-| `23_line_pitch` | 17 | 62 | **Google** |
 | `45_char_accuracy` | 2 | 45 | **Google** |
 | `17_matched_runs` | 18 | 57 | **Google** |
+| `23_line_pitch` | 17 | 53 | **Google** |
 | `13_text_colours` | 1 | 34 | **Google** |
-| `59_shape_anchor` | 50 | 74 | **Google** |
-| `60_text_column_right_edge` | 36 | 56 | **Google** |
-| `44_header_footer` | 12 | 31 | **Google** |
+| `59_shape_anchor` | 50 | 75 | **Google** |
+| `60_text_column_right_edge` | 36 | 55 | **Google** |
+| `44_header_footer` | 12 | 30 | **Google** |
 | `25_invisible_text` | 6 | 15 | **Google** |
 | `43_within_10pt_x` | 25 | 33 | **Google** |
 | `10_font_sizes` | 5 | 10 | **Google** |
