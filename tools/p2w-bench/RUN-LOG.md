@@ -1,19 +1,3 @@
-| 22 Dec 20:29 | fixer | slot claimed - fixer running |
-| 22 Dec 20:29 | fixer | slot claimed - fixer running |
-| 22 Dec 20:29 | fixer | slot claimed - fixer running |
-| 22 Dec 20:29 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 20:36 | fixer | slot claimed - fixer running |
-| 22 Dec 21:04 | fixer | slot claimed - fixer running |
-- 22 Dec 21:12 fixer released with 0 agent(s), fewer than the two the brief requires.
-| 22 Dec 21:13 | fixer | slot FORCED released - no reason given |
-| 22 Dec 21:58 | fixer | slot claimed - fixer running |
-| 22 Dec 21:58 | fixer | slot claimed - fixer running |
 | 22 Dec 21:58 | fixer | slot claimed - fixer running |
 | 22 Dec 21:58 | fixer | slot claimed - fixer running |
 | 22 Dec 21:58 | fixer | slot claimed - fixer running |
@@ -207,3 +191,11 @@
 | 23 Dec 07:05 | fixer | slot claimed - fixer running |
 | 23 Dec 07:05 | fixer | slot claimed - fixer running |
 | 23 Dec 07:21 | fixer | attempt 18_displacement -> reverted (0/? moved) |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:24 | fixer | slot claimed - fixer running |
+| 23 Dec 07:25 | fixer | slot claimed - fixer running |
