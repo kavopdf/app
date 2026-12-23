@@ -1,13 +1,11 @@
 {
  "name": "44_coloured_underlined_hyperlinks",
  "status": "ok",
- "rc": 1,
- "at": "2026-12-23T01:12:51",
- "passed": 41,
+ "rc": 0,
+ "at": "2026-12-23T11:25:21",
+ "passed": 42,
  "total": 42,
- "failed": [
-  "40_link_targets"
- ],
+ "failed": [],
  "want": 1,
  "pages": 1,
  "displacement": {
@@ -20,7 +18,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "7e02aa033a1c613a1c0b28a815a9fdd506f18cb3a592bb0496d62f7892ab92ab",
- "engine": "64b0ff96fafdab9b",
+ "docxml": "eeb00f658a7ab7b70c0659d6d6e59a0f742a5c862fcd254aceda92ce19fc1118",
+ "engine": "f4e0d0b33f6d2398",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

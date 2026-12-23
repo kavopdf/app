@@ -837,6 +837,18 @@ public final class PdfToWord {
         public final List<Page> pages = new ArrayList<>();
         public final Report report = new Report();
         public String title = "";
+        /**
+         * The PDF this result was read from, or null when a caller built the result by hand.
+         *
+         * <p>The writer needs it for exactly one thing: the page's {@code /Link} annotations.
+         * They live in the PDF's annotation dictionaries and nowhere in the {@code Result} - a
+         * link carries a URI and a rectangle, not text - so without the file the writer cannot
+         * emit a {@code w:hyperlink} and the document arrives with every link gone. Measured
+         * 23 Dec: {@code 44_coloured_underlined_hyperlinks} carries 5 URI links in the source
+         * and the emitted .docx carried zero {@code <w:hyperlink>} elements and no external
+         * relationship at all, which is what failed {@code 40_link_targets}.
+         */
+        public java.io.File source;
 
         public boolean isEmpty() {
             for (Page p : pages) if (!p.blocks.isEmpty()) return false;
@@ -878,6 +890,7 @@ public final class PdfToWord {
 
     public static Result convert(File pdf, String password, OcrHook hook) throws IOException {
         Result result = new Result();
+        result.source = pdf;
         try (PDDocument doc = PDDocument.load(pdf, password == null ? "" : password)) {
             if (doc.getDocumentInformation() != null
                     && doc.getDocumentInformation().getTitle() != null) {

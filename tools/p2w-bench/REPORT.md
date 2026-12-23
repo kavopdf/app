@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 15:00 → running IST · 42 min**
+**23 Dec 2026 · slot 15:00 → running IST · 1h 00m**
 
 
 ## Clean count
@@ -13,31 +13,32 @@
 | **Documents clean in Google (every applicable check)** | **27** |
 | **Clean - every check offered, derived by truthnow.py** | **27** of 244 |
 | Engine the count describes | 64b0ff96fafdab9b |
-| Age of that measurement | 14 min |
+| Age of that measurement | 33 min |
 | Clean across **all** engines | **27** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 49 documents |
+| 2 checks from clean | 47 documents |
 | 3 or more | 123 documents |
 
 ## Progress
 
-| Check-instances passing | **9804** of 10639 (92.2%) on 244 documents |
-| Check-instances still failing | **835** |
+| Check-instances passing | **9714** of 10545 (92.1%) on 242 documents |
+| Check-instances still failing | **831** |
 | Kept attempts vs documents clean | **23** classes with a kept attempt, **27** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 27 were scored on the full 47-check set; the other 27 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries stagA-01 which o, txtcB-01 is the  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | gverify: 2 row(s) on an older engine, queued for re-measure (242 current: 242 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **27** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **27** of the **242** re-measured on this engine - **2** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 2 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
@@ -55,17 +56,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
-> **The slot window above is report.py's read of the shared claim, and two runs of this slot are
-> live.** This run claimed at **14:16 IST** and worked until **15:34 IST - 78 minutes**; the 15:00
-> claim in the header belongs to the second fixer run that took the slot while this one was
-> measuring, which is also what put the tree into a rebase this run had to resolve. Both numbers are
-> true statements about different claims; the header is the tool's, this line is mine.
-
 ## The txt
 
 | | |
@@ -81,19 +71,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `stagA-01` | which of the 12 undecided frozen rows can actually b | 15:41 | - | - |
-| `txtcB-01` | is the txt leg at 149, 233 or something else, and wh | 15:41 | - | - |
+| `stagA-01 which of the 12 undecided frozen rows can actually ` |  | - | - | not recorded |
+| `txtcB-01 is the txt leg at 149, 233 or something else, and w` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:00 → running · 42 min |
+| Slot window | 15:00 → running · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
-| Longest silence | **19.9 min** — from 15:04:22, after `claimed, gathering work` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **31 min of 40 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 81 |
+| Longest silence | **25.5 min** — from 15:28:05, after `heartbeat from a run that does not hold fixer: gverify: measure remain` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **48 min of 59 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,8 +91,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 

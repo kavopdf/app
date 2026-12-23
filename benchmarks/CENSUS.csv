@@ -8,7 +8,7 @@ legal-indian-court-03,content-partly-lost-and-displaced,71.5,32.64,1,2,2492,2410
 script-tamil-01,content-missing-partly-replaced,71.03,53.28,1,1,944,892,0,0,21,1,20,0,0,none-identified,0.0,-28.8,4.0,18.0
 eq-mixed-06,content-missing-partly-replaced,70.67,47.04,1,1,826,829,0,0,12,0,0,0,0,none-identified,-1.9,9.6,4.0,15.0
 product-catalogue-code-left-price-right,content-partly-lost-and-displaced,70.44,219.36,1,1,2238,2234,0,0,21,1,2,0,0,none-identified,0.0,-8.2,7.0,20.0
-Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.08,276.48,9,10,23231,10999,300,33,1280,12,316,0,300,images-mostly-missing,51.3,-59.7,0.0,19.0
+Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.08,276.48,9,10,23231,10999,300,33,1280,12,316,0,300,images-mostly-missing,51.3,-59.8,0.0,19.0
 78_mixed_english_devanagari_line,content-missing-partly-replaced,67.24,78.24,1,1,814,755,0,0,0,0,0,0,0,none-identified,0.0,79.2,4.0,17.0
 312_affidavit_stamp_paper,content-partly-lost-and-displaced,64.13,49.92,1,1,1387,1297,0,0,4,0,0,0,0,none-identified,0.0,19.7,25.0,1.0
 legal-pleading-us-02,content-missing-partly-replaced,64.03,55.2,1,2,1758,1571,0,0,8,0,0,0,0,none-identified,0.0,0.0,0.0,10.0
@@ -37,7 +37,6 @@ report-2col-table-spanning-both-columns,content-present-wholly-displaced,42.37,4
 33_sans_nondefault_body,content-partly-lost-and-displaced,41.24,36.0,1,1,1469,1373,0,0,11,1,18,0,0,none-identified,,,,
 table-inside-two-column-page,content-present-wholly-displaced,39.8,43.2,1,1,2522,2278,0,0,15,1,2,0,0,none-identified,,,,
 annual-review-2col-uneven-columns,content-present-wholly-displaced,38.98,13.92,1,1,2270,2262,0,0,3,1,6,0,0,none-identified,,,,
-eq-inline-01,content-missing-partly-replaced,38.86,31.2,1,1,1191,798,0,0,5,0,0,0,0,text-missing,,,,
 600_reviewed_invoice_with_annotations,content-missing-partly-replaced,38.53,42.24,1,1,776,722,0,0,23,2,50,6,0,annotations-present,,,,
 28_value_overflows_cell_txtpos,content-partly-lost-and-displaced,37.57,16.8,1,1,1394,1309,0,0,11,0,0,0,0,none-identified,,,,
 checkbox-ticked-06,content-partly-lost-and-displaced,34.88,48.96,1,1,632,625,0,0,30,0,0,0,0,rules-not-tables,,,,
@@ -45,6 +44,7 @@ salary-slip-factory-wages,content-present-wholly-displaced,34.21,12.48,1,1,1637,
 eq-matrix-05,content-missing-partly-replaced,32.78,56.64,1,1,629,369,0,0,1,2,95,0,0,text-missing,,,,
 70_magazine_drop_cap_photo_caption,content-partly-lost-and-displaced,32.69,19.2,1,1,1494,1418,1,1,3,0,0,0,1,none-identified,,,,
 property-tax-receipt,content-present-wholly-displaced,32.49,18.24,1,1,1609,1413,0,0,43,2,99,0,0,none-identified,,,,
+eq-inline-01,content-missing-partly-replaced,32.39,31.2,1,1,1191,798,0,0,5,0,0,0,0,text-missing,,,,
 admit-card,content-present-wholly-displaced,31.93,19.2,1,1,1506,1322,0,0,36,2,60,0,0,none-identified,,,,
 marksheet-university-consolidated,content-present-wholly-displaced,31.26,10.56,1,1,1566,1404,0,0,54,3,151,0,0,none-identified,,,,
 newspaper-2col-fullwidth-headline,content-missing-partly-replaced,30.14,63.84,1,1,3590,3426,1,1,4,1,2,0,1,none-identified,,,,
@@ -81,6 +81,7 @@ magazine-2col-pullquote-spanning,content-partly-lost-and-displaced,12.72,45.6,1,
 27_two_column_left_short_txtpos,content-present-wholly-displaced,12.55,8.64,1,1,1946,1874,0,0,3,1,8,0,0,none-identified,,,,
 75_merged_header_cell_three_columns,content-present-wholly-displaced,12.26,17.28,1,1,743,715,0,0,21,1,48,0,0,none-identified,,,,
 76_devanagari_table,content-missing-partly-replaced,12.25,32.16,1,1,919,876,0,0,13,1,30,0,0,none-identified,,,,
+65_two_col_full_width_figure_caption,content-missing-partly-replaced,12.16,36.96,1,1,1932,1260,0,0,49,0,0,0,0,text-missing,,,,
 56_table_indented_from_margin,content-present-wholly-displaced,12.08,6.72,1,1,1357,1245,0,0,14,1,36,0,0,none-identified,,,,
 invoice-line-items-qty-rate-amount,content-present-wholly-displaced,11.52,13.92,1,1,1456,1343,0,0,26,1,72,0,0,none-identified,,,,
 71_invoice_space_aligned_no_rules,content-present-wholly-displaced,11.19,7.68,1,1,1441,1397,0,0,2,2,58,0,0,none-identified,,,,
@@ -119,14 +120,13 @@ script-malayalam-06,content-present-wholly-displaced,5.29,27.36,1,1,941,939,0,0,
 326_itr_computation,content-present-partly-displaced,4.37,16.8,1,1,1329,1175,0,0,288,2,55,0,0,none-identified,,,,
 31_times_body_arial_headings,content-present-wholly-displaced,4.28,15.84,1,1,1646,1559,0,0,2,0,0,0,0,none-identified,,,,
 315_gazette_notification,content-present-partly-displaced,4.23,8.64,1,1,1325,1319,0,0,5,1,2,0,0,none-identified,,,,
-07_stamp_over_table,content-missing-partly-replaced,4.05,66.24,1,1,1221,1128,0,0,19,2,63,0,0,none-identified,,,,
 01_stamp_rotated_15deg_upright,content-present-wholly-displaced,4.05,10.08,1,1,1471,1288,0,0,19,2,42,0,0,none-identified,,,,
 402_calendar_month_grid,content-present-partly-displaced,3.94,4.32,1,1,288,168,0,0,48,1,42,0,0,text-missing,,,,
 form16-part-b,content-present-partly-displaced,3.74,5.28,1,2,2822,2664,0,0,51,2,124,0,0,none-identified,,,,
 script-telugu-03,content-present-wholly-displaced,3.67,27.84,1,1,1028,1013,0,0,2,0,0,0,0,none-identified,,,,
 06_rect_paid_stamp_red_transparent,content-present-wholly-displaced,3.66,8.64,1,1,1500,1329,0,0,20,1,84,0,0,none-identified,,,,
+07_stamp_over_table,content-missing-partly-replaced,3.65,66.24,1,1,1221,1128,0,0,19,2,63,0,0,none-identified,,,,
 insurance-policy-schedule,content-present-partly-displaced,3.65,8.64,1,1,1817,1716,0,0,249,3,98,0,0,none-identified,,,,
-65_two_col_full_width_figure_caption,content-missing-nothing-in-its-place,3.44,36.96,1,1,1932,1260,0,0,49,0,0,0,0,text-missing,,,,
 04_stamp_180deg_upside_down,content-present-partly-displaced,3.28,5.28,1,1,985,844,0,0,17,2,27,0,0,none-identified,,,,
 60_page_border,content-present-partly-displaced,2.87,8.16,1,1,782,571,0,0,15,0,0,0,0,text-missing,,,,
 script-bengali-02,content-present-wholly-displaced,2.84,24.48,1,1,876,857,0,0,2,0,0,0,0,none-identified,,,,

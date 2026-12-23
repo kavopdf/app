@@ -1975,7 +1975,16 @@ public final class DocxWriter {
             System.err.println("FLOWDOC " + out.getName() + " fitted=" + ctx.fitted
                     + " broke=" + ctx.brokePage);
         }
-        String rels = documentRels(ctx.media, ctx.footXml != null);
+        // HYPERLINKS. The source's /Link annotations carry a URI and a rectangle and nothing
+        // else, so the writer could not see them and emitted none: measured 23 Dec on
+        // 44_coloured_underlined_hyperlinks, 5 URI links in the source, 0 <w:hyperlink>
+        // elements and 0 external relationships in the .docx, which is what failed
+        // 40_link_targets. The plan is empty for every document whose source carries no link,
+        // and an empty plan returns the xml untouched - so 243 of 244 documents are byte for
+        // byte what they were.
+        java.util.List<String[]> links = linkPlan(result);
+        if (!links.isEmpty()) documentXml = applyLinks(documentXml, links);
+        String rels = documentRels(ctx.media, ctx.footXml != null, links);
         String contentTypes = contentTypes(ctx.media.size(), ctx.footXml != null);
 
         try (OutputStream fos = new FileOutputStream(out);
@@ -11273,9 +11282,15 @@ public final class DocxWriter {
                 + "</Relationships>";
     }
 
-    private static String documentRels(List<byte[]> media) { return documentRels(media, false); }
+    private static String documentRels(List<byte[]> media) {
+        return documentRels(media, false, null);
+    }
 
     private static String documentRels(List<byte[]> media, boolean foot) {
+        return documentRels(media, foot, null);
+    }
+
+    private static String documentRels(List<byte[]> media, boolean foot, List<String[]> links) {
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
                 .append("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">")
@@ -11290,8 +11305,245 @@ public final class DocxWriter {
                     .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/image")
                     .append(i + 1).append(".png\"/>");
         }
+        if (links != null) {
+            for (int i = 0; i < links.size(); i++) {
+                sb.append("<Relationship Id=\"rIdLink").append(i + 1)
+                        .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"")
+                        .append(xmlAttr(links.get(i)[1]))
+                        .append("\" TargetMode=\"External\"/>");
+            }
+        }
         sb.append("</Relationships>");
         return sb.toString();
+    }
+
+    /** XML attribute escaping for a URI: the five predefined entities, nothing invented. */
+    private static String xmlAttr(String s) {
+        StringBuilder b = new StringBuilder(s.length() + 16);
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            switch (ch) {
+                case '&': b.append("&amp;"); break;
+                case '<': b.append("&lt;"); break;
+                case '>': b.append("&gt;"); break;
+                case '"': b.append("&quot;"); break;
+                case '\'': b.append("&apos;"); break;
+                default: b.append(ch);
+            }
+        }
+        return b.toString();
+    }
+
+    /**
+     * {anchor text, url} for every URI link the source carries, in the source's order.
+     *
+     * <p>The anchor is the text of the page's own lines that sit inside the link's rectangle.
+     * A link rectangle in a text document is drawn round the words it applies to, so the
+     * rectangle is what identifies the paragraph; the URI is what the paragraph must become.
+     * Empty when the source carries no link, which is every document but one.
+     */
+    private static List<String[]> linkPlan(PdfToWord.Result result) {
+        List<String[]> out = new ArrayList<>();
+        if (result == null || result.source == null) return out;
+        java.util.Map<Integer, List<PdfEngine.FoundLink>> byPage;
+        try {
+            byPage = PdfEngine.allPageLinks(result.source);
+        } catch (Throwable t) {
+            return out;
+        }
+        if (byPage == null || byPage.isEmpty()) return out;
+        for (java.util.Map.Entry<Integer, List<PdfEngine.FoundLink>> e : byPage.entrySet()) {
+            int pg = e.getKey() == null ? -1 : e.getKey();
+            if (pg < 1 || pg > result.pages.size()) continue;
+            PdfToWord.Page page = result.pages.get(pg - 1);
+            for (PdfEngine.FoundLink l : e.getValue()) {
+                if (l == null || l.url == null || l.url.trim().isEmpty()) continue;
+                String anchor = textInside(page, l);
+                if (System.getProperty("p2w.debugLinks") != null) {
+                    System.err.println("LINK pg=" + pg + " rect=" + l.x + "," + l.y + ","
+                            + l.w + "," + l.h + " anchor=[" + anchor + "] url=" + l.url);
+                }
+                if (anchor.isEmpty()) continue;
+                out.add(new String[]{anchor, l.url.trim()});
+            }
+        }
+        return out;
+    }
+
+    /** The page's own text that sits inside one link rectangle, in reading order. */
+    private static String textInside(PdfToWord.Page page, PdfEngine.FoundLink l) {
+        float top = l.y, bot = l.y + l.h, lx = l.x, rx = l.x + l.w;
+        StringBuilder sb = new StringBuilder();
+        for (Object o : page.blocks) {
+            if (!(o instanceof PdfToWord.Para)) continue;
+            PdfToWord.Para p = (PdfToWord.Para) o;
+            for (PdfToWord.Box b : p.boxes) {
+                if (b.rotated) continue;
+                if (b.y < top - 2f || b.y > bot + 2f) continue;
+                if (b.x < lx - 6f || b.right > rx + 6f) continue;
+                for (PdfToWord.Run r : b.runs) if (r.text != null) sb.append(r.text);
+            }
+        }
+        return norm(sb.toString());
+    }
+
+    /** Collapse whitespace and trim, so a paragraph and its source line compare as words. */
+    private static String norm(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        boolean sp = false;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\u00a0') {
+                sp = true;
+            } else {
+                if (sp && b.length() > 0) b.append(' ');
+                sp = false;
+                b.append(ch);
+            }
+        }
+        return b.toString();
+    }
+
+    /** The visible text of one paragraph body: every {@code <w:t>} run, concatenated. */
+    private static String paraText(String body) {
+        StringBuilder sb = new StringBuilder();
+        // THE TAG IS <w:t>, NOT <w:tab/> OR <w:tbl>. Measured 23 Dec: a bare
+        // indexOf("<w:t") matched <w:tab w:val="left" w:pos="7720"/> first on every tabbed
+        // paragraph, so the "text" began inside a tab element and no paragraph ever equalled
+        // its anchor. The character after the tag name decides it.
+        int i = 0;
+        while (true) {
+            int t = -1;
+            for (int k = body.indexOf("<w:t", i); k >= 0; k = body.indexOf("<w:t", k + 1)) {
+                if (k + 4 >= body.length()) break;
+                char c = body.charAt(k + 4);
+                if (c == '>' || c == ' ' || c == '\t') { t = k; break; }
+            }
+            if (t < 0) break;
+            int gt = body.indexOf(">", t);
+            if (gt < 0) break;
+            int te = body.indexOf("</w:t>", gt);
+            if (te < 0) break;
+            sb.append(body, gt + 1, te);
+            i = te + 6;
+        }
+        String raw = sb.toString()
+                .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
+                .replace("&apos;", "'").replace("&amp;", "&");
+        return norm(raw);
+    }
+
+    /**
+     * The next real {@code <w:p>} or {@code <w:p ...>} at or after {@code from}.
+     *
+     * <p>{@code <w:pPr>} and {@code <w:pStyle>} both start with the four characters
+     * {@code <w:p}, and a bare {@code indexOf("<w:p")} matches them. Measured 23 Dec: every
+     * paragraph begins with a {@code <w:pPr>}, so the "next paragraph" was always the current
+     * one's own properties block, the scan skipped to it and never processed a single paragraph -
+     * zero of 18 paragraphs were examined and no hyperlink was ever wrapped. The character after
+     * the tag name decides it.
+     */
+    private static int nextPara(String xml, int from) {
+        for (int k = xml.indexOf("<w:p", from); k >= 0; k = xml.indexOf("<w:p", k + 1)) {
+            if (k + 4 >= xml.length()) return -1;
+            char c = xml.charAt(k + 4);
+            if (c == '>' || c == ' ' || c == '\t') return k;
+        }
+        return -1;
+    }
+
+    /**
+     * Wrap the runs that CARRY a link's anchor text in a {@code w:hyperlink}.
+     *
+     * <p>A link rectangle in a text document is drawn round the words it applies to, and those
+     * words are often only part of the line: measured 23 Dec on
+     * {@code 44_coloured_underlined_hyperlinks}, the rectangle covers
+     * "Examination timetable - Semester IV" (x 56-211.5) while the paragraph continues to the
+     * right with the URL in Courier. Requiring the whole paragraph to equal the anchor matched
+     * nothing; the anchor is matched against a WINDOW of the paragraph's runs instead, and only
+     * the runs in that window are wrapped. Everything outside the window, including the run
+     * properties of the wrapped runs, is copied through unchanged.
+     */
+    private static String applyLinks(String xml, List<String[]> links) {
+        if (links == null || links.isEmpty()) return xml;
+        StringBuilder out = new StringBuilder(xml.length() + 512);
+        int pos = 0;
+        while (true) {
+            int ps = nextPara(xml, pos);
+            if (ps < 0) break;
+            int bodyStart = xml.indexOf(">", ps) + 1;
+            int pe = xml.indexOf("</w:p>", bodyStart);
+            if (pe < 0) break;
+            int nxt = nextPara(xml, bodyStart);
+            if (nxt >= 0 && nxt < pe) {
+                // a self-closed <w:p/> - no runs to wrap
+                out.append(xml, pos, nxt);
+                pos = nxt;
+                continue;
+            }
+            String body = xml.substring(bodyStart, pe);
+            String linked = body;
+            if (System.getProperty("p2w.debugLinks") != null && !body.isEmpty()) {
+                System.err.println("PARA [" + paraText(body) + "]");
+            }
+            for (int i = 0; i < links.size(); i++) {
+                String anchor = links.get(i)[0];
+                if (anchor.isEmpty() || !paraText(body).contains(anchor)) continue;
+                String hit = wrapWindow(body, anchor, "rIdLink" + (i + 1));
+                if (hit != null) { linked = hit; break; }
+            }
+            out.append(xml, pos, bodyStart).append(linked).append("</w:p>");
+            pos = pe + "</w:p>".length();
+        }
+        out.append(xml, pos, xml.length());
+        return out.toString();
+    }
+
+    /**
+     * The paragraph body with the smallest run window whose text equals {@code anchor} wrapped
+     * in a hyperlink to {@code rid}, or null when no window matches.
+     */
+    private static String wrapWindow(String body, String anchor, String rid) {
+        List<int[]> spans = new ArrayList<>();
+        List<String> texts = new ArrayList<>();
+        int k = 0;
+        while (true) {
+            int r = -1;
+            for (int j = body.indexOf("<w:r", k); j >= 0; j = body.indexOf("<w:r", j + 1)) {
+                if (j + 4 >= body.length()) break;
+                char c = body.charAt(j + 4);
+                if (c == '>' || c == ' ' || c == '\t') { r = j; break; }
+            }
+            if (r < 0) break;
+            int re = body.indexOf("</w:r>", r);
+            if (re < 0) break;
+            int end = re + "</w:r>".length();
+            spans.add(new int[]{r, end});
+            texts.add(paraText(body.substring(r, end)));
+            k = end;
+        }
+        if (System.getProperty("p2w.debugLinks") != null) {
+            System.err.println("WINDOW anchor=[" + anchor + "] runs=" + spans.size()
+                    + " texts=" + texts);
+        }
+        if (spans.isEmpty()) return null;
+        for (int a = 0; a < spans.size(); a++) {
+            StringBuilder acc = new StringBuilder();
+            for (int b = a; b < spans.size(); b++) {
+                if (acc.length() > 0) acc.append(' ');
+                acc.append(texts.get(b));
+                String got = norm(acc.toString());
+                if (got.equals(anchor)) {
+                    return body.substring(0, spans.get(a)[0])
+                            + "<w:hyperlink r:id=\"" + rid + "\">"
+                            + body.substring(spans.get(a)[0], spans.get(b)[1])
+                            + "</w:hyperlink>"
+                            + body.substring(spans.get(b)[1]);
+                }
+                if (got.length() > anchor.length()) break;
+            }
+        }
+        return null;
     }
 
     /**

@@ -1,38 +1,62 @@
 {
- "ran_at": "2026-12-22T17:38:22",
- "engine": "ec8a8f768+ec94704bbf",
+ "ran_at": "2026-12-23T11:45:24",
+ "engine": "d891234b6+92832fd10b",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
-   "status": "ok",
+   "status": "exit124",
    "docs_with_result": 243,
    "of": 243,
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         10",
+    "  text-missing             22",
+    "  annotations-present      1",
+    "  none-identified          127",
+    "  warnings.warn("
+   ]
   }
  },
- "round": 1,
+ "round": null,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
+  "regressions": [
+   {
+    "document": "65_two_col_full_width_figure_caption",
+    "was": 3.44,
+    "now": 12.16,
+    "delta": 8.72
+   }
+  ],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "eq-inline-01",
+    "was": 38.86,
+    "now": 32.39,
+    "delta": -6.47
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine a2859838ed96fca7 == tree a2859838ed96fca7"
- ]
+ "verdict": "REGRESSION: 1 document(s) worse than baseline"
 }

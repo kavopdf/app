@@ -13,9 +13,9 @@ that cannot work.
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.1% | Prakashan_Print_Fidelity_Handbook 68.1%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 22 | 336.0% | 66_two_col_footnotes_bottom 78.1%@5 p1 |
+| text-missing | 22 | 338.2% | 66_two_col_footnotes_bottom 78.1%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2957.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 127 | 2956.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -34,7 +34,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.08 | 51.3 | -59.7 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.08 | 51.3 | -59.8 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 67.24 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
@@ -84,12 +84,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 66_two_col_footnotes_bottom | 78.06 | 1 | 0 | 0 | 1802 | 1325 | 4 | 0 |
 | academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
-| eq-inline-01 | 38.86 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
 | eq-matrix-05 | 32.78 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
+| eq-inline-01 | 32.39 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
 | 03_stamp_vertical_90deg | 22.64 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
 | 69_two_col_legal_numbered_clauses | 17.71 | 1 | 0 | 0 | 2068 | 665 | 3 | 0 |
 | 330_cad_drawing_sheet | 13.18 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
 | magazine-2col-pullquote-spanning | 12.72 | 1 | 1 | 1 | 2426 | 205 | 4 | 0 |
+| 65_two_col_full_width_figure_capti | 12.16 | 1 | 0 | 0 | 1932 | 1260 | 49 | 0 |
 | 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
 | 23_timetable_grid_txtpos | 10.51 | 1 | 0 | 0 | 909 | 769 | 26 | 56 |
 | 322_mutual_fund_factsheet | 7.04 | 1 | 0 | 0 | 1325 | 890 | 69 | 65 |
@@ -99,7 +100,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 390_wide_data_appendix | 4.84 | 1 | 0 | 0 | 2579 | 2176 | 400 | 399 |
 | 323_credit_card_statement | 4.55 | 1 | 0 | 0 | 1082 | 789 | 98 | 60 |
 | 402_calendar_month_grid | 3.94 | 1 | 0 | 0 | 288 | 168 | 48 | 42 |
-| 65_two_col_full_width_figure_capti | 3.44 | 1 | 0 | 0 | 1932 | 1260 | 49 | 0 |
 | 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 571 | 15 | 0 |
 | 375_attendance_register | 2.03 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | legal-lineno-table-04 | 1.58 | 1 | 0 | 0 | 1105 | 601 | 22 | 18 |

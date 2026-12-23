@@ -1,37 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "page-count:300_prescription_rx",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797408152.982733,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "13:13",
-  "started_ts": 1797407033.0647898,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 18.7
- },
- {
-  "agents": [],
-  "attempts": 2,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797414585.0141246,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "14:55",
-  "started_ts": 1797413103.1524796,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 24.7
- },
- {
   "started_ts": 1797489080.1685894,
   "started": "12:01",
   "ended_ts": 1797491377.5899236,
@@ -1058,6 +1026,43 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 6.4,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [
+   "stagA-01 which of the 12 undecided frozen rows can actually ",
+   "txtcB-01 is the txt leg at 149, 233 or something else, and w"
+  ],
+  "attempts": 3,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798019793.2488394,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "15:00",
+  "started_ts": 1798018255.6283278,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 25.6,
+  "produced_nothing": true,
+  "why_nothing": "3 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798021662.0512245,
+  "started": "15:57",
+  "window_for_claim": 1798021662.0512245,
+  "ended_ts": 1798021935.622598,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 4.6,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
