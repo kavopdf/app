@@ -2,7 +2,7 @@
  "name": "39_small_caps_letter_spacing",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:26:33",
+ "at": "2026-12-23T20:48:15",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -278,6 +278,6 @@
   ]
  },
  "docxml": "ad0e7a17151a4cae4295256fc5964d2a0ffc8b883b6f6591293092533ea6aa0a",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

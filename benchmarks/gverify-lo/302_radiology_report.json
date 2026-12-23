@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render": "/scratch/tmp/lo-one-32h189ff/302_radiology_report.pdf",
+  "render": "/scratch/tmp/lo-one-agbhqrc3/302_radiology_report.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "302_radiology_report",
   "name": "302_radiology_report",
   "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-32h189ff/302_radiology_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-agbhqrc3/302_radiology_report.pdf"
 }

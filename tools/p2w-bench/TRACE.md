@@ -6,11 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 23:55 | fixer | build-engine | started |
-| 23 Dec 23:55 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 23:55 | fixer | build-engine | started |
-| 23 Dec 23:55 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 23:55 | fixer | build-engine | started |
 | 23 Dec 23:55 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 23:56 | ? | build-engine | started |
 | 23 Dec 23:56 | ? | build-engine | engine unchanged, compile skipped |
@@ -418,3 +413,8 @@
 | 24 Dec 02:04 | fixer | build-engine | engine built in 7s |
 | 24 Dec 02:08 | fixer | build-engine | started |
 | 24 Dec 02:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 02:56 | fixer | attempt | defect-group-big:text-position -> reverted (3/244 moved) |
+| 24 Dec 03:02 | fixer | build-engine | started |
+| 24 Dec 03:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 03:04 | fixer | build-engine | started |
+| 24 Dec 03:04 | fixer | build-engine | engine unchanged, compile skipped |

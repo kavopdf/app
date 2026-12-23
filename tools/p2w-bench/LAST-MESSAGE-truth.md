@@ -9,7 +9,7 @@ Failing   170
 Refused   0
 Engine    64b0ff96
 Set aside 47 on another engine
-Measured  09:04 UTC (644 min ago)
+Measured  09:04 UTC (688 min ago)
 
 WARNING   the tree builds f909929b
           this store is from an older engine

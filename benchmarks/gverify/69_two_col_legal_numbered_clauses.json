@@ -2,7 +2,7 @@
  "name": "69_two_col_legal_numbered_clauses",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:27:03",
+ "at": "2026-12-23T20:51:38",
  "passed": 31,
  "total": 42,
  "failed": [
@@ -110,6 +110,6 @@
   ]
  },
  "docxml": "a171f367cda570b6b84352f1879f4686e97e46981c441da7357b7cb9ebbe8536",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

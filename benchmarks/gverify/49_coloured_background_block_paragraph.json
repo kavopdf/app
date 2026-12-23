@@ -2,7 +2,7 @@
  "name": "49_coloured_background_block_paragraph",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-23T01:10:30",
+ "at": "2026-12-23T20:50:04",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -19,6 +19,6 @@
   "out_runs": []
  },
  "docxml": "33683851358e3abe469362f219402d2557c19d1c4e0644c9d825e817c37a0302",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

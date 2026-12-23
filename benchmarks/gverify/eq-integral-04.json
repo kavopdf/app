@@ -2,7 +2,7 @@
  "name": "eq-integral-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:28:41",
+ "at": "2026-12-23T20:56:17",
  "passed": 31,
  "total": 42,
  "failed": [
@@ -284,6 +284,6 @@
   ]
  },
  "docxml": "941e4f5a6d07b05504bf2485478cb94bf945f078ee838e1525a5672462ee424d",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

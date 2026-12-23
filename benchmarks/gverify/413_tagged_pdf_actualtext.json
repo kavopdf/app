@@ -2,7 +2,7 @@
  "name": "413_tagged_pdf_actualtext",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T14:45:02",
+ "at": "2026-12-23T20:49:01",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -46,6 +46,6 @@
   ]
  },
  "docxml": "a6bb26c527e5623f0f378a4d78c85d23deeed19480cb20b24e97229ed70160fa",
- "engine": "ded5e02b6021dfbd",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

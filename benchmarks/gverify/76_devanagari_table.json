@@ -2,7 +2,7 @@
  "name": "76_devanagari_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:11:14",
+ "at": "2026-12-23T20:52:05",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -240,6 +240,6 @@
   ]
  },
  "docxml": "3df58f4f6e0729542c2f59fdeabc19db74401b6add65409afc611adead769ba7",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-aecq68sp/50_invoice_coloured_total_row.pdf",
+  "render": "/scratch/tmp/lo-one-0mw24m31/50_invoice_coloured_total_row.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -271,5 +271,5 @@
   "document": "50_invoice_coloured_total_row",
   "name": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-aecq68sp/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-0mw24m31/50_invoice_coloured_total_row.pdf"
 }

@@ -2,7 +2,7 @@
  "name": "46_chart_coloured_labels_body_text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:10:32",
+ "at": "2026-12-23T20:49:47",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -203,6 +203,6 @@
   ]
  },
  "docxml": "0bf19902b71a3dcef5084aab73efc0c6d646c9bba4cab9753533464b1cfaf64b",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

@@ -2,7 +2,7 @@
  "name": "gst-invoice-3line-items",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:18:14",
+ "at": "2026-12-23T20:56:39",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -274,6 +274,6 @@
   ]
  },
  "docxml": "8d845cf37a3a2c465eeaa9a2d9906ef7d8b714d58db2e8b8b788f29b2611c285",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

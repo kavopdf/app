@@ -2,7 +2,7 @@
  "name": "58_header_rule_footer_rule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:10:37",
+ "at": "2026-12-23T20:50:36",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -101,6 +101,6 @@
   ]
  },
  "docxml": "367383e4a83ebb7328cebe434457b66bd347584905d72bf15abbda3c592baab5",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

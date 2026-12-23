@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render": "/scratch/tmp/lo-one-k9lnvaaj/56_table_indented_from_margin.pdf",
+  "render": "/scratch/tmp/lo-one-9a6gcpei/56_table_indented_from_margin.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -361,5 +361,5 @@
   "document": "56_table_indented_from_margin",
   "name": "56_table_indented_from_margin",
   "source_file": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-k9lnvaaj/56_table_indented_from_margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-9a6gcpei/56_table_indented_from_margin.pdf"
 }

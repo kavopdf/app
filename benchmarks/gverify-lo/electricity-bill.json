@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render": "/scratch/tmp/lo-one-yxs2pwfb/electricity-bill.pdf",
+  "render": "/scratch/tmp/lo-one-tebto_ih/electricity-bill.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -536,5 +536,5 @@
   "document": "electricity-bill",
   "name": "electricity-bill",
   "source_file": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-yxs2pwfb/electricity-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-tebto_ih/electricity-bill.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render": "/scratch/tmp/lo-one-cbdwr5g6/insurance-policy-schedule.pdf",
+  "render": "/scratch/tmp/lo-one-ulw3wt9j/insurance-policy-schedule.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -379,5 +379,5 @@
   "document": "insurance-policy-schedule",
   "name": "insurance-policy-schedule",
   "source_file": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render_file": "/scratch/tmp/lo-one-cbdwr5g6/insurance-policy-schedule.pdf"
+  "render_file": "/scratch/tmp/lo-one-ulw3wt9j/insurance-policy-schedule.pdf"
 }

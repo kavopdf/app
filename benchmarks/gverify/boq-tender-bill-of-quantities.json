@@ -2,7 +2,7 @@
  "name": "boq-tender-bill-of-quantities",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:13:42",
+ "at": "2026-12-23T20:55:39",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -275,6 +275,6 @@
   ]
  },
  "docxml": "9c7a21e30d55a07a1187ab9846d169e7a07a054c61ca88710a2ec0d1dd1da174",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

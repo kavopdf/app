@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render": "/scratch/tmp/lo-one-8fpsykap/09_stamp_font_not_embedded.pdf",
+  "render": "/scratch/tmp/lo-one-89uhh68a/09_stamp_font_not_embedded.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "09_stamp_font_not_embedded",
   "name": "09_stamp_font_not_embedded",
   "source_file": "/scratch/work/p2w/corpus/09_stamp_font_not_embedded.pdf",
-  "render_file": "/scratch/tmp/lo-one-8fpsykap/09_stamp_font_not_embedded.pdf"
+  "render_file": "/scratch/tmp/lo-one-89uhh68a/09_stamp_font_not_embedded.pdf"
 }

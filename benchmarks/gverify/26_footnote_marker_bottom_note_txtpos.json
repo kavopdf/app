@@ -2,7 +2,7 @@
  "name": "26_footnote_marker_bottom_note_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-23T00:59:02",
+ "at": "2026-12-23T20:44:06",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -19,6 +19,6 @@
   "out_runs": []
  },
  "docxml": "007535292618adacfb1224f9df88798f70fb9450a0d145e67c73b266eeda364f",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

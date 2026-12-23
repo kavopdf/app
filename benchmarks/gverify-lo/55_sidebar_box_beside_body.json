@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render": "/scratch/tmp/lo-one-guy8zklj/55_sidebar_box_beside_body.pdf",
+  "render": "/scratch/tmp/lo-one-v863lbik/55_sidebar_box_beside_body.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -445,5 +445,5 @@
   "document": "55_sidebar_box_beside_body",
   "name": "55_sidebar_box_beside_body",
   "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-guy8zklj/55_sidebar_box_beside_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-v863lbik/55_sidebar_box_beside_body.pdf"
 }

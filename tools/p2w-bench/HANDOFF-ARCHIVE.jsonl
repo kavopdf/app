@@ -1958,3 +1958,4 @@
 {"_list": "agents", "_entry": {"id": "openA-02", "class": "open:balance-sheet-and-profit-loss", "angle": "A", "question": "which XML construct makes Google lay a taller table row than the writer declares", "expected": "14:20", "deployed": "19:39", "status": "running", "finding": "", "deployed_at": "2026-12-22T19:39"}}
 {"_list": "notes", "_entry": {"at": "12:00", "text": "attempt 5 on regression:02_stamp_rotated_15deg_upleft -> lead (10/244 moved)"}}
 {"_list": "agents", "_entry": {"id": "txtB-01", "class": "txt", "angle": "B", "question": "inventory of the 11 failing .txt documents", "expected": "14:35", "deployed": "19:40", "status": "landed", "finding": "tools/p2w-bench/txt/RANKING-TXT.csv", "deployed_at": "2026-12-22T19:40", "landed_at": "2026-12-22T19:40"}}
+{"_list": "notes", "_entry": {"at": "12:02", "text": "agent deployed: corpus-build / A - how to build the converted corpus on a fresh pod from cold, and the verified doc"}}

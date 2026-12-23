@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/380_runbook_terminal_output.pdf",
-  "render": "/scratch/tmp/lo-one-681nqdph/380_runbook_terminal_output.pdf",
+  "render": "/scratch/tmp/lo-one-e6o0oo3_/380_runbook_terminal_output.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "380_runbook_terminal_output",
   "name": "380_runbook_terminal_output",
   "source_file": "/scratch/work/p2w/corpus/380_runbook_terminal_output.pdf",
-  "render_file": "/scratch/tmp/lo-one-681nqdph/380_runbook_terminal_output.pdf"
+  "render_file": "/scratch/tmp/lo-one-e6o0oo3_/380_runbook_terminal_output.pdf"
 }

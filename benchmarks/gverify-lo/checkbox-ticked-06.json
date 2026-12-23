@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render": "/scratch/tmp/lo-one-8n_131ex/checkbox-ticked-06.pdf",
+  "render": "/scratch/tmp/lo-one-ejt8lpcx/checkbox-ticked-06.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -476,5 +476,5 @@
   "document": "checkbox-ticked-06",
   "name": "checkbox-ticked-06",
   "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-8n_131ex/checkbox-ticked-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-ejt8lpcx/checkbox-ticked-06.pdf"
 }

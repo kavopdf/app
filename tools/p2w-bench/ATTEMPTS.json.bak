@@ -2634,15 +2634,41 @@
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:image": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 00:51",
     "outcome": "reverted",
     "reason": "Applied FINDINGS/docx-zip-clock-reproducibility-30NOV.patch (DocxWriter.entry() + FIXED_ZIP_TIME=1980-01-01Z, 27 added lines). Measured same PDF converted twice 2s apart: HEAD ded5e02b gave two different sha256 (bcf65fe4 vs ee125305), patched f909929b gave the SAME sha256 (36d234c1) both runs. corpus-changed.py --record: 0 of 244 .docx moved; regress.py --stamp then --check exit 0, no new debt, google-safe clean. LANDED. The group owns no Google check, so no document can go clean from it - but this removes the timestamp that made every before/after instrument answer 'changed' for all 244 documents regardless of content."
+   },
+   {
+    "at": "2026-12-24 01:12",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "zip-clock determinism landed (DocxWriter.entry + FIXED_ZIP_TIME). Same PDF twice 2s apart: HEAD gave bcf65fe4/ee125305, patched gives 36d234c1 both runs. 0 of 244 .docx moved; regress --stamp + --check exit 0, no new debt. Group owns no Google check so no document goes clean from it; the gain is that every before/after instrument now compares content, not a build timestamp.",
+    "total": 6
    }
   ],
+  "last": "24 Dec 01:12",
   "last_attempt": "2026-12-23T19:21Z",
+  "last_engine": "6ba32cd79",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 6,
+  "outcomes": [
+   "lead"
+  ],
+  "ratchet_at": "24 Dec 01:12",
+  "ratchet_docs": 0,
+  "reason": "zip-clock determinism landed (DocxWriter.entry + FIXED_ZIP_TIME). Same PDF twice 2s apart: HEAD gave bcf65fe4/ee125305, patched gives 36d234c1 both runs. 0 of 244 .docx moved; regress --stamp + --check exit 0, no new debt. Group owns no Google check so no document goes clean from it; the gain is that every before/after instrument now compares content, not a build timestamp.",
+  "reasons": [
+   "zip-clock determinism landed (DocxWriter.entry + FIXED_ZIP_TIME). Same PDF twice 2s apart: HEAD gave bcf65fe4/ee125305, patched gives 36d234c1 both runs. 0 of 244 .docx moved; regress --stamp + --check exit 0, no new debt. Group owns no Google check so no document goes clean from it; the gain is that every before/after instrument now compares content, not a build timestamp."
+  ],
   "state": "open"
  },
  "defect-group:instrument_failure_retirement": {

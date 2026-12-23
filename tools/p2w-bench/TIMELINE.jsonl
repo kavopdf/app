@@ -2266,3 +2266,10 @@
 {"t": 1798061182.6650908, "ist": "02:56:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798061188.8196301, "ist": "02:56:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798061188.8718069, "ist": "02:56:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798061194.3012934, "ist": "02:56:34", "ev": "attempt", "d": "defect-group-big:text-position -> reverted"}
+{"t": 1798061194.3264675, "ist": "02:56:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798061194.3513973, "ist": "02:56:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798061198.9448414, "ist": "02:56:38", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798061203.7346232, "ist": "02:56:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798061210.20499, "ist": "02:56:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798061217.0600972, "ist": "02:56:57", "ev": "beat", "d": "pending.py: reading the pending gate"}

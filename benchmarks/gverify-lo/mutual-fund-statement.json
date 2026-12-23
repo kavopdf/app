@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render": "/scratch/tmp/lo-one-s26d1r67/mutual-fund-statement.pdf",
+  "render": "/scratch/tmp/lo-one-q2lpsbew/mutual-fund-statement.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -548,5 +548,5 @@
   "document": "mutual-fund-statement",
   "name": "mutual-fund-statement",
   "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-s26d1r67/mutual-fund-statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-q2lpsbew/mutual-fund-statement.pdf"
 }

@@ -1,4 +1,3 @@
-| 23 Dec 05:58 | fixer | attempt t12_word_invention -> kept (1/? moved) |
 | 23 Dec 06:23 | fixer | slot claimed - fixer running |
 | 23 Dec 06:25 | fixer | slot claimed - fixer running |
 | 23 Dec 06:25 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 24 Dec 02:02 | fixer | slot claimed - fixer running |
 | 24 Dec 02:02 | fixer | slot claimed - fixer running |
 | 24 Dec 02:02 | fixer | slot claimed - fixer running |
+| 24 Dec 02:56 | fixer | attempt defect-group-big:text-position -> reverted (3/244 moved) |

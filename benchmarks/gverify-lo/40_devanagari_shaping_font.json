@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render": "/scratch/tmp/lo-one-mlop1mc3/40_devanagari_shaping_font.pdf",
+  "render": "/scratch/tmp/lo-one-7im7_b0w/40_devanagari_shaping_font.pdf",
   "passed": 42,
   "total": 47,
   "failed": [
@@ -443,5 +443,5 @@
   "document": "40_devanagari_shaping_font",
   "name": "40_devanagari_shaping_font",
   "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-mlop1mc3/40_devanagari_shaping_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-7im7_b0w/40_devanagari_shaping_font.pdf"
 }

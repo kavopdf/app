@@ -2,7 +2,7 @@
  "name": "64_newspaper_uneven_columns_ad_boxes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:11:02",
+ "at": "2026-12-23T20:51:20",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -275,6 +275,6 @@
   ]
  },
  "docxml": "aefacbad4289adb137624c2d405d832cf99f3bb79d2d4272c1e9dff31282bc8e",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

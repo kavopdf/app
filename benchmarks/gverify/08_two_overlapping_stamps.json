@@ -2,7 +2,7 @@
  "name": "08_two_overlapping_stamps",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T15:24:52",
+ "at": "2026-12-23T20:42:36",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -123,6 +123,6 @@
   ]
  },
  "docxml": "cf5638e9affba7fbe8fa7720d46789bb89eac67f1d36dfeac50327df85964dbc",
- "engine": "ded5e02b6021dfbd",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

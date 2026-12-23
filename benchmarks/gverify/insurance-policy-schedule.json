@@ -2,7 +2,7 @@
  "name": "insurance-policy-schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:18:36",
+ "at": "2026-12-23T20:58:02",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -274,6 +274,6 @@
   ]
  },
  "docxml": "89f98c572d6b62e494831a874772495d392472287f246297acf0072e8303e99c",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

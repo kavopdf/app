@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render": "/scratch/tmp/lo-one-zvo1l42e/41_coloured_headings_white_bg.pdf",
+  "render": "/scratch/tmp/lo-one-vxie7psf/41_coloured_headings_white_bg.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -318,5 +318,5 @@
   "document": "41_coloured_headings_white_bg",
   "name": "41_coloured_headings_white_bg",
   "source_file": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render_file": "/scratch/tmp/lo-one-zvo1l42e/41_coloured_headings_white_bg.pdf"
+  "render_file": "/scratch/tmp/lo-one-vxie7psf/41_coloured_headings_white_bg.pdf"
 }

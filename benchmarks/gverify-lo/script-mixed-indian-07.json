@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
-  "render": "/scratch/tmp/lo-one-2pot61fk/script-mixed-indian-07.pdf",
+  "render": "/scratch/tmp/lo-one-8rxup3kf/script-mixed-indian-07.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -297,5 +297,5 @@
   "document": "script-mixed-indian-07",
   "name": "script-mixed-indian-07",
   "source_file": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
-  "render_file": "/scratch/tmp/lo-one-2pot61fk/script-mixed-indian-07.pdf"
+  "render_file": "/scratch/tmp/lo-one-8rxup3kf/script-mixed-indian-07.pdf"
 }

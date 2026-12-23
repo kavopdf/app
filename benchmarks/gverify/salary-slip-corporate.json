@@ -2,7 +2,7 @@
  "name": "salary-slip-corporate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:15:14",
+ "at": "2026-12-23T21:00:05",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -275,6 +275,6 @@
   ]
  },
  "docxml": "dbef37d8819da165aa782191f5c0d11404eaba0bc16d28030d503cfdc0b9a31e",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

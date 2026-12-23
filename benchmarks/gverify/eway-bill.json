@@ -2,7 +2,7 @@
  "name": "eway-bill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:28:50",
+ "at": "2026-12-23T20:56:46",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -274,6 +274,6 @@
   ]
  },
  "docxml": "082d94c9e29ebf523f329eb3b1e0047bdf7705e22ca2f969778ab9ccc0d580fe",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

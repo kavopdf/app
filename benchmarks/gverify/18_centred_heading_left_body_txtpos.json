@@ -2,7 +2,7 @@
  "name": "18_centred_heading_left_body_txtpos",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-23T01:02:09",
+ "at": "2026-12-23T20:43:33",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -19,6 +19,6 @@
   "out_runs": []
  },
  "docxml": "5d236e3c8ba5af5730a1ddeb1997330e654cf02ca5dceb8c255c29d2d704f4c7",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

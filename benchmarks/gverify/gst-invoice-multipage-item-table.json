@@ -2,7 +2,7 @@
  "name": "gst-invoice-multipage-item-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:29:06",
+ "at": "2026-12-23T20:56:51",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -306,6 +306,6 @@
   ]
  },
  "docxml": "dab4194e98781c16b99e2760e687c65501b69b1a285a57843034ed24204951ad",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

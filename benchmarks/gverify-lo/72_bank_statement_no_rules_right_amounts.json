@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render": "/scratch/tmp/lo-one-so2ivjhb/72_bank_statement_no_rules_right_amounts.pdf",
+  "render": "/scratch/tmp/lo-one-h2efknxw/72_bank_statement_no_rules_right_amounts.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "72_bank_statement_no_rules_right_amounts",
   "name": "72_bank_statement_no_rules_right_amounts",
   "source_file": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-so2ivjhb/72_bank_statement_no_rules_right_amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-h2efknxw/72_bank_statement_no_rules_right_amounts.pdf"
 }

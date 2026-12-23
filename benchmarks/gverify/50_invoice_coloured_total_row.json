@@ -2,7 +2,7 @@
  "name": "50_invoice_coloured_total_row",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:26:42",
+ "at": "2026-12-23T20:50:08",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -275,6 +275,6 @@
   ]
  },
  "docxml": "f61ad5e0b56f7d596d619851244a49f976fecc51d509a1577fe7d9b2187be203",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

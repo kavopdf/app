@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-x00z3tku/28_value_overflows_cell_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-t6klkq8j/28_value_overflows_cell_txtpos.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -410,5 +410,5 @@
   "document": "28_value_overflows_cell_txtpos",
   "name": "28_value_overflows_cell_txtpos",
   "source_file": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-x00z3tku/28_value_overflows_cell_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-t6klkq8j/28_value_overflows_cell_txtpos.pdf"
 }

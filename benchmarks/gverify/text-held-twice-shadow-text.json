@@ -2,7 +2,7 @@
  "name": "text-held-twice-shadow-text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:30:41",
+ "at": "2026-12-23T21:02:17",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -278,6 +278,6 @@
   ]
  },
  "docxml": "e7cf18b6045d2fd18c285a378efa4b68987db5174885422c15b9296047af0441",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

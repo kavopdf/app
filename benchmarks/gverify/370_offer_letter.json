@@ -2,7 +2,7 @@
  "name": "370_offer_letter",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T14:44:53",
+ "at": "2026-12-23T20:41:48",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -190,6 +190,6 @@
   ]
  },
  "docxml": "41e83d4f77a2dc6bd9a8dd348e28b84626187f8c0eb4f571d0f7cdd19d6bde19",
- "engine": "ded5e02b6021dfbd",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

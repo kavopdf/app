@@ -2,7 +2,7 @@
  "name": "bank-statement-5-pages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:17:49",
+ "at": "2026-12-23T20:54:01",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -317,6 +317,6 @@
   ]
  },
  "docxml": "f9c163b7d32ed8b5578c1686a9076a340b15df13d90fb0b8f7f7d92495be9e57",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

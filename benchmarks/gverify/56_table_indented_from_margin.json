@@ -2,7 +2,7 @@
  "name": "56_table_indented_from_margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:26:49",
+ "at": "2026-12-23T20:50:47",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -263,6 +263,6 @@
   ]
  },
  "docxml": "86f25c200c8163e9d118789529baf113b0f7d5d7e5a5638838fde40852841fe7",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

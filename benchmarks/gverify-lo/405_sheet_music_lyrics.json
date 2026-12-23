@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/405_sheet_music_lyrics.pdf",
-  "render": "/scratch/tmp/lo-one-ybe5e_ku/405_sheet_music_lyrics.pdf",
+  "render": "/scratch/tmp/lo-one-q8ogu040/405_sheet_music_lyrics.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "405_sheet_music_lyrics",
   "name": "405_sheet_music_lyrics",
   "source_file": "/scratch/work/p2w/corpus/405_sheet_music_lyrics.pdf",
-  "render_file": "/scratch/tmp/lo-one-ybe5e_ku/405_sheet_music_lyrics.pdf"
+  "render_file": "/scratch/tmp/lo-one-q8ogu040/405_sheet_music_lyrics.pdf"
 }
