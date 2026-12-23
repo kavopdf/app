@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "regrA-04",
-   "class": "regression:02_stamp_rotated_15deg_upleft",
-   "angle": "A",
-   "question": "every attempt already recorded on this row, what 35_rotation measures, and the untried mechanisms with code sites",
-   "expected": "11:26",
-   "deployed": "12:02",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T12:02"
-  },
-  {
-   "id": "regrB-01",
-   "class": "regression:02_stamp_rotated_15deg_upleft",
-   "angle": "B",
-   "question": "landed: the stamp angle written in a:xfrm rot - 10 docs +35_rotation in Google, 0 lost, LO split on 15",
-   "expected": "12:00",
-   "deployed": "12:02",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T12:02"
-  },
-  {
    "id": "18_dExplore-03",
    "class": "18_displacement",
    "angle": "Explore",
@@ -271,6 +249,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-23T20:50"
+  },
+  {
+   "id": "charA-01",
+   "class": "chars-missing",
+   "angle": "A",
+   "question": "which hypotheses the 33 recorded findings already measured and refuted",
+   "expected": "21:20",
+   "deployed": "22:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T22:09"
+  },
+  {
+   "id": "eighB-01",
+   "class": "eight-frozen-rows",
+   "angle": "B",
+   "question": "is each of the 8 undecided rows already decided, and its cheapest decisive attempt",
+   "expected": "21:22",
+   "deployed": "22:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T22:09"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -387,14 +387,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "08:14",
-   "text": "attempt 40 on 18_displacement -> lead (1/244 moved)"
-  },
-  {
-   "at": "09:27",
-   "text": "agent deployed: dead-ends / A - what has already been refuted on the top 25 pending rows"
-  },
   {
    "at": "09:27",
    "text": "agent deployed: regression-rows / A - are the top 8 [regression] rows real damage or instrument"
@@ -626,6 +618,14 @@
   {
    "at": "20:50",
    "text": "agent deployed: table / B - which single check clears the most documents besides 18_displacement"
+  },
+  {
+   "at": "22:09",
+   "text": "agent deployed: chars-missing / A - which hypotheses the 33 recorded findings already measured and refuted"
+  },
+  {
+   "at": "22:09",
+   "text": "agent deployed: eight-frozen-rows / B - is each of the 8 undecided rows already decided, and its cheapest decisive attem"
   }
  ],
  "plan": "",
