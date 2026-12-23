@@ -2261,3 +2261,8 @@
 {"t": 1798058320.506619, "ist": "02:08:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798058516.6833582, "ist": "02:11:56", "ev": "beat", "d": "measuring all 244 in Google on the engine in the tree (chunk 1/3)"}
 {"t": 1798059978.6423929, "ist": "02:36:18", "ev": "beat", "d": "measuring the full corpus on the autoEm 1.20 arm"}
+{"t": 1798061180.0948079, "ist": "02:56:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798061182.6149888, "ist": "02:56:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798061182.6650908, "ist": "02:56:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798061188.8196301, "ist": "02:56:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798061188.8718069, "ist": "02:56:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
