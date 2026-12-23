@@ -1,8 +1,10 @@
 {
   "baseline_last_beat": 1797745501.4874191,
   "baseline_started": 0,
-  "classifier_last_beat": 1797999460.5597143,
-  "classifier_started": 0,
+  "classifier_doing": "corpus-slice: 10 of 16 converted",
+  "classifier_doing_since": 1798042823.2760477,
+  "classifier_last_beat": 1798042823.276048,
+  "classifier_started": 1798042808.3135493,
   "fixer": {
     "agents": [],
     "agents_for_claim": 1798040882.5401871

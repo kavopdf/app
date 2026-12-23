@@ -3738,3 +3738,8 @@
 {"t": 1798041154.4178045, "ist": "21:22:34", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798041154.4851453, "ist": "21:22:34", "ev": "beat", "d": "claimed, gathering work"}
 {"t": 1798042344.8985653, "ist": "21:42:24", "ev": "beat", "d": "committed check-50 scope fix (3bac01c60); hunting the --help dir writer"}
+{"t": 1798042612.892624, "ist": "21:46:52", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1798042629.868199, "ist": "21:47:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1798042630.203176, "ist": "21:47:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1798042630.6467407, "ist": "21:47:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1798042823.275871, "ist": "21:50:23", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
