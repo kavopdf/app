@@ -1,28 +1,21 @@
 # P2W Watchdog - Run Report
 
-**23 Dec 2026 · 12:11 IST**
+**23 Dec 2026 · 15:11 IST**
 
-> Nothing is stopped. The pipeline is moving.
-
-## Verdict, from the tools and not from a file
-
-Clean count 27 of 244, on engine 64b0ff96fafdab9b, derived on the read by truthnow.py from the store
-and the engine in the tree - not a STALE reading, and not a number copied out of a report.
+> Nothing is stopped.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.3 h |
+| measure-google | done | 244 of 244 | 0.6 h |
 | matrix | done | 244 of 244 (235 on the engine in the tree) | 0.6 h |
-| classify | moving |  | 1.4 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.6 h |
+| classify | moving |  | 2.0 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.9 h |
 | txt | moving | 240 clean, 4 failing | 0.6 h |
 
-health.py --stalled exits 0 and prints "nothing is stopped". stage.py reads the fix stage. round.py
---phase reads fix, round 1 of 3.
-
-## Trend, today against the last row
+## Trend
 
 | | 2026-12-22 | 2026-12-23 | |
 |:--|--:|--:|:--|
@@ -31,41 +24,43 @@ health.py --stalled exits 0 and prints "nothing is stopped". stage.py reads the 
 | .docx open | 161 | **161** | no change |
 | .txt failing | 9 | **4** | -5 |
 
-Two legs landed and the third did not: .docx open has now been 161 for the fifth consecutive row
-while Google clean and .txt failing moved on the same row. That is not a nothing-moved stall, so STEP
-5 does not apply and no class is parked - parking would abandon a class while two legs are still
-landing. What would overturn that: two consecutive rows with all three columns unchanged while the
-fix stage still reports attempts.
+## What this pass did
 
-## The slot, and the wasted ones behind it
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving on the stages. The slot is held by a live run, so no release was forced, and
+  the actions that would need a cron tool could not be taken - see the blockers below.
 
-The fixer slot is free. ROUND.json at the tip carries fixer started at 0, and commit 27ad6e949 at
-12:03 IST is "release: fixer frees the slot", made by the run that started at 11:23 IST, made 2
-attempts and kept 0. It released the slot without closing its own record, so RUN.json still shows no
-end. Its last beat was 11:51 IST, inside both the beacon contract and the stale window, so it was
-never a stale claim: I did not force a release and I did not touch a working run.
 
-Behind it, every closed record on the last page of RUN-HISTORY.json ended "killed - never released
-the slot", found dead with no beat. The two most recent recorded 0 attempts, at 09:46 for 19.6
-minutes and at 10:05 for 4.1 minutes, and neither says why it produced nothing - the field added for
-that is absent from them, not false. Recorded, not acted on: there is nothing held and nothing to
-clear.
+## Clean count
 
-## What I could not do, and it is a missing tool
+27 of 244 clean on engine 64b0ff96fafdab9b, measured minutes ago and not stale (truthnow.py).
+Phase fix (round.py --phase).
 
-This run has no cron tool. It cannot list, pause, resume, delete or create a cron, so the platform
-step of this prompt cannot run here, and a paused or zombie cron cannot be moved by automation from
-this pass. I cannot read a last run status or a next fire time, so I make no claim about whether
-either fixer cron fired or was suppressed - that is unverified, not healthy. The exact calls I would
-have made, with ids read from HEALTH-BRIEF's table and not from memory: cron list, then cron runs for
-the fixer pair 01M7Y5WNJ9E0N78KRHX2TRJGQ6 and 01M7Y6DSBB2KBYAREFVMHYAB4D, then pause and resume for a
-stale fire, or delete and create with the same name, schedule and prompt for a zombie. This is a
-missing tool, not a decision waiting for a person. It is written into BLOCKERS.md with the calls.
+## The slot, and what I did about it
 
-## Two instruments were lying and are repaired
+The fixer slot was claimed at 15:00 and again at 15:04, the newest beat is at 15:04, and origin took a
+claim commit at 15:07 - a live run, not a zombie. STEP 4 D was therefore not applied: a forced release
+would have killed a working run.
 
-health.py flagged the documents table STALE, so I ran docs-rank.py: it rewrote the table and --check
-now says up to date, and health.py --stalled now prints the same. progress.py warned that today's row
-disagreed with the live tables, storing a stale .txt failing count against the live 4, so I ran progress.py
---amend, which rewrote today's row only and left every past row untouched. That amend is why the
-trend above reads 9 to 4 rather than the stale count it had stored.
+STEP 4 C was not applicable: the phase is fix, not done, so there is nothing to reopen.
+
+STEP 3, 4 A and 4 B cannot run. This watchdog has no cron tool, so a paused or zombie cron cannot be
+moved by automation. The calls I would have made, ids from HEALTH-BRIEF's table:
+cron(action="list"), then for the fixer cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6").
+
+## Blockers
+
+1. No cron tool - STEP 3, 4 A and 4 B are unavailable to automation. A missing tool, not a decision.
+2. Every fixer run recorded today ended "killed - never released the slot" - all of them, the last
+   three with zero attempts. The day's attempts bought one document. A run that never releases cannot
+   trip the zero-attempt refusal in release(), so the gate meant to stop an empty slot never fires.
+3. A slot of more than an hour between the 13:06 claim and the forced release at 14:20 has no
+   RUN-HISTORY record at all, so the day's waste is under-counted.
+4. .docx open reads 161 on every trend row since the nineteenth while Google clean moved 26 to 27
+   today. The movement is one kept open: arm (bank-statement, moved 1), so the axis is not called
+   stalled yet.
+
+## What would overturn this
+
+A second kept open: arm that moves a Google document, or .docx open still 161 after three more open:
+arms - then the top open class is parked with classpick.py --exhaust.

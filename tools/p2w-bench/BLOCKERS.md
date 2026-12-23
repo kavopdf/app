@@ -312,3 +312,42 @@ committed on top of the orphan.
 answering from nothing, and `engine_hash()` should be read as `unknown` rather than as a tree tip —
 the same failure `step.py` was patched for on 23 Dec at 11:5x. Nothing was deleted to fix this and
 nothing should be: the fix is a gate that refuses an orphan push, not a rewrite.
+
+## 23 Dec 2026 15:10 IST, watchdog
+
+Not a gate blocker: `health.py --json` carries an empty `blockers` list and every stage reads done or
+moving. Four things recorded because the watchdog is the only thing that reads them.
+
+**1. This run has no `cron` tool.** STEP 3 and STEP 4 A and B cannot run, so a paused or zombie cron
+cannot be moved by automation. The exact calls I would have made, ids from HEALTH-BRIEF's table:
+`cron(action="list")`, and for the fixer `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")`
+(the relay is `01M7Y6DSBB2KBYAREFVMHYAB4D`). This is a missing tool, not a decision for a person. It is
+the second watchdog run to record it - the 00:05 entry below says the same thing.
+
+**2. The slot is held by a live run, so STEP 4 D was not applied.** `ROUND.json` shows the fixer
+claimed at 15:00 and again at 15:04, `TIMELINE.jsonl` beats at 15:04, and origin took a claim commit at
+15:07. A forced release here would have killed a working run. I re-checked rather than trusting
+`fixer_last_beat` in `ROUND.json`, which still reads 13:06 and is stale against its own
+`fixer_doing_since`.
+
+**3. Every fixer run recorded today was killed and never released the slot.** Ten records in
+`RUN-HISTORY.json`, all `killed - never released the slot`; the last three recorded zero attempts; the
+day's attempts bought one document. Because a killed run never reaches `release()`, the zero-attempt
+refusal in `release()` cannot fire for exactly the runs it was written to stop - the gate is still dead
+code for that path, as the 13:00 record's `why_nothing` says. `round.py` now writes `produced_nothing`
+onto closed records, so the next two runs that die empty will be countable; only the 13:00 record
+carries it so far, which is why the "last two runs both carry it" test cannot be read as passed or
+failed today.
+
+**4. A slot of more than an hour is missing from `RUN-HISTORY.json`.** `TIMELINE.jsonl` shows a fixer
+claim at 13:06 and a forced release at 14:20 with no closed record between them, so the day's wasted
+time is under-counted by that run.
+
+**On STEP 5 (a stall older than a day).** `.docx open` reads 161 on every trend row since 19 Dec, but
+Google clean moved 26 to 27 today and `.txt failing` moved 9 to 4, so the corpus is not frozen and I am
+not parking a class. The movement on the docx axis is one kept arm, `open:bank-statement-5-pages`
+(moved 1, 00:52). The trigger the 00:05 entry set - park the top `open` class if `docx open` is still
+161 after the next three `open:` arms - has not fired: the `open:` arms since then are that one keep
+and three refuted arms on `401_trifold_brochure` at 03:20. What overturns this: a second kept `open:`
+arm that moves a Google document, or `docx open` still 161 after three more `open:` arms, at which
+point `classpick.py --exhaust` parks the top `open` class naming what those arms proved.
