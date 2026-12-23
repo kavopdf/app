@@ -9,8 +9,6 @@
 | 23 Dec 05:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 05:57 | fixer | build-engine | started |
 | 23 Dec 05:57 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 05:57 | fixer | build-engine | started |
-| 23 Dec 05:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 05:58 | fixer | build-engine | started |
 | 23 Dec 05:58 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 05:58 | fixer | attempt | t12_word_invention -> kept (1/? moved) |
@@ -406,3 +404,5 @@
 | 23 Dec 16:50 | classifier | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:50 | classifier | build-engine | started |
 | 23 Dec 16:50 | classifier | build-engine | engine unchanged, compile skipped |
+| 23 Dec 16:51 | classifier | build-engine | started |
+| 23 Dec 16:51 | classifier | build-engine | engine unchanged, compile skipped |
