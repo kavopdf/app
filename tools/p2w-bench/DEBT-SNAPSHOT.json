@@ -1,6 +1,6 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 170,
+ "count": 171,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
@@ -9,7 +9,7 @@
   "04_stamp_180deg_upside_down": 3.28,
   "05_round_company_seal_curved_text": 0.78,
   "06_rect_paid_stamp_red_transparent": 3.66,
-  "07_stamp_over_table": 4.05,
+  "07_stamp_over_table": 3.65,
   "08_two_overlapping_stamps": 0.9,
   "10_stamp_as_image": 15.76,
   "11_stamp_with_signature_image": 2.81,
@@ -100,6 +100,7 @@
   "60_page_border": 2.87,
   "61_two_col_abstract_spanning": 22.18,
   "62_two_col_newsletter_pull_quote": 0.14,
+  "65_two_col_full_width_figure_caption": 12.16,
   "66_two_col_footnotes_bottom": 78.06,
   "67_two_col_with_sidebar": 24.75,
   "68_journal_wide_table_spanning": 16.37,
@@ -132,7 +133,7 @@
   "electricity-bill": 28.83,
   "eq-display-02": 59.82,
   "eq-fraction-03": 57.1,
-  "eq-inline-01": 38.86,
+  "eq-inline-01": 32.39,
   "eq-integral-04": 58.77,
   "eq-mixed-06": 70.67,
   "form16-part-b": 29.32,
@@ -174,5 +175,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-20 04:27"
+ "taken_at": "2026-12-23 12:46"
 }

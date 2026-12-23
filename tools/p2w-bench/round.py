@@ -343,17 +343,62 @@ BEACON_MAX_MIN = 25
 
 
 def load():
+    """The round state, repaired rather than defaulted when the file is corrupt.
+
+    A CORRUPT STATE FILE USED TO READ AS A PHASE CHANGE, AND THAT STOOD EVERY RUN DOWN.
+
+    Measured 23 Dec: commit c7f719a left ROUND.json ending `...3263934\\n}4\\n}` - three bytes of
+    garbage after a complete object. `json.load` raised, this function swallowed it in a bare
+    `except: pass`, and returned the default dict, whose phase is "measure". The file itself said
+    `"phase": "fix"`. So `round.py --phase` answered "measure" while the tree was in fix, and the
+    fixer prompt's first step - "not 'fix' -> say so and STOP" - stood every run down before it
+    read anything. The corruption was one commit old and nothing reported it: the tool that owns
+    the phase was the one lying about it.
+
+    The defaults are still the last resort (a file that is not JSON at all cannot be repaired
+    here), but they are now announced on stderr, and a file with a complete object followed by
+    garbage is repaired in place and keeps the phase it actually holds.
+    """
     if os.path.exists(STATE):
+        raw = open(STATE, encoding="utf-8").read()
         try:
-            return json.load(open(STATE, encoding="utf-8"))
-        except Exception:
-            pass
+            return json.loads(raw)
+        except Exception as _e:
+            try:
+                obj, _end = json.JSONDecoder().raw_decode(raw.lstrip())
+                sys.stderr.write("round.py: ROUND.json was corrupt (%s) - repaired by reading the "
+                                 "first complete JSON object, %d of %d bytes kept, phase %s\n"
+                                 % (_e, _end, len(raw.lstrip()), obj.get("phase")))
+                save(obj)
+                return obj
+            except Exception:
+                sys.stderr.write("round.py: ROUND.json at %s is corrupt and cannot be repaired "
+                                 "(%s) - answering the defaults, and the phase below is NOT the "
+                                 "tree's\n" % (STATE, _e))
     return {"round": 1, "rounds_total": ROUNDS_TOTAL, "phase": "measure",
             "started": time.time(), "history": []}
 
 
 def save(s):
-    json.dump(s, open(STATE, "w", encoding="utf-8"), indent=2, sort_keys=True)
+    """Write the state atomically.
+
+    `json.dump(s, open(STATE, "w"))` truncates the file first, so a writer killed between the
+    truncation and the last byte leaves a half-object behind - and every reader of a half-object
+    used to answer "measure" (see load()). Writing a temporary file beside it and renaming over it
+    means a reader sees either the whole old file or the whole new one, never a torn one.
+    """
+    import tempfile
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(STATE), prefix=".ROUND.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(s, f, indent=2, sort_keys=True)
+        os.replace(tmp, STATE)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
 
 
 # THE INSTRUMENT CHANGED AND THIS FILE DID NOT.
