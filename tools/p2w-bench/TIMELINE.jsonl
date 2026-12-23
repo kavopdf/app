@@ -3834,3 +3834,8 @@
 {"t": 1798047518.1498759, "ist": "23:08:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798047533.0133202, "ist": "23:08:53", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798047533.064696, "ist": "23:08:53", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798047535.5273895, "ist": "23:08:55", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798047535.551203, "ist": "23:08:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798047535.575485, "ist": "23:08:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798047617.4099853, "ist": "23:10:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798049073.6623344, "ist": "23:34:33", "ev": "beat", "d": "closed 8 page-count frozen rows on measured evidence; taking defect-group-big:chars-missing"}
