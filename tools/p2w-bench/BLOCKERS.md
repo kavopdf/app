@@ -213,3 +213,50 @@ attempts.
 row and left every past row as it was. The amend note it writes carries the labels shifted
 ("was google 4/26, docx 161, txt 244"); `progress.py` is protected, so that shift stays recorded rather
 than fixed.
+
+## 23 Dec 2026 12:10 IST, watchdog
+
+Not a gate blocker: nothing is stopped, so no row is added to the release-gate table above.
+`health.py` reads measure-google done, matrix done, classify moving, fix moving, txt moving, and
+`round.py --phase` reads fix.
+
+**1. No `cron` tool in this run's declared tool list.** STEP 3 and STEP 4 A and B cannot run, so a
+paused, stale-firing or zombie cron cannot be moved by automation from here. This is a missing tool,
+not a decision waiting for a person. The exact calls I would have made, ids read from HEALTH-BRIEF's
+table and not from memory: `cron(action="list")`, then `cron(action="runs", cron_id=...)` for the
+fixer pair `01M7Y5WNJ9E0N78KRHX2TRJGQ6` and `01M7Y6DSBB2KBYAREFVMHYAB4D`; for a zombie
+`cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`; for a stale `next_fire_at` `cron(action="pause")` then `cron(action="resume")`.
+Because I cannot read `last_run_status` or `next_fire_at`, I cannot tell a suppressed fire from a
+working one, and I make no claim about either.
+
+**2. The slot is free, so STEP 4 D was not applied.** `ROUND.json` at the tip carries
+`fixer_started: 0`: commit `27ad6e949` (12:03 IST) is "release: fixer frees the slot". The run that
+held it started 11:23 IST, made 2 attempts, kept 0, and closed `RUN.json` with `ended: null` - it
+released the slot without closing its own record. Last beat 11:51 IST, against a beacon contract of
+25 min and `CLAIM_STALE_MIN` 45, so it was never a stale claim to force. I did not run
+`--release-fixer --force` and did not touch a working run.
+
+**3. Wasted slots, from `RUN-HISTORY.json`.** Every closed record on the last page ended
+"killed - never released the slot", `ended_source` "found dead, no beat": 02:58 (3 attempts),
+03:56 (1), 05:14 (2), 06:23 (0), 06:56 (1), 08:22 (2), 09:46 (0 attempts, 19.6 min), 10:05
+(0 attempts, 4.1 min). The two most recent are the shape STEP 2b calls a stall, and neither record
+carries `produced_nothing` or `why_nothing` - the fields are absent, not false, so `round.py`'s new
+gate has not yet written onto the records it was added for. Against that, work is landing: today's
+row moved `google clean` 26 to 27 and `.txt failing` 9 to 4. Recorded, not acted on; there is nothing
+to release and no slot to clear.
+
+**4. `docx open` 161 is unchanged for the fifth consecutive row** while the other two legs moved on
+the same row. Work landing on two legs and not the third is not a nothing-moved stall, so STEP 5 does
+not apply and no class is parked: `classpick.py --exhaust` would park a class while two legs are
+still landing, and parking is not reversible in a run. What would overturn this: two consecutive rows
+where `google clean`, `.txt failing` and `docx open` are all unchanged while the fix stage still
+reports attempts.
+
+**5. Two instruments were lying and are now repaired, not argued with.** `health.py` flagged
+"documents table: STALE", so I ran `docs-rank.py`, which rewrote `benchmarks/DOCS-RANKING-GOOGLE.md`
+to 217 failing, 27 clean, 0 refused and now passes `--check`. `progress.py` warned that today's row
+disagreed with the live tables (`txt_failing` stored 8 against live 4), so I ran
+`progress.py --amend`, which rewrote only today's row and left every past row untouched. The amend
+note it writes carries the labels shifted ("was google 8/27, docx 161, txt 244"); `progress.py` is
+protected, so the shift stays recorded rather than fixed.
