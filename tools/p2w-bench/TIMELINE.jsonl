@@ -2637,3 +2637,12 @@
 {"t": 1798069386.9843957, "ist": "05:13:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798069391.563122, "ist": "05:13:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798069396.1486619, "ist": "05:13:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798069412.4146678, "ist": "05:13:32", "ev": "attempt", "d": "defect-group-big:ledger -> lead"}
+{"t": 1798069412.43674, "ist": "05:13:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798069412.4583547, "ist": "05:13:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798069417.1219604, "ist": "05:13:37", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798069783.1935017, "ist": "05:19:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798069811.7280953, "ist": "05:20:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798069811.7760406, "ist": "05:20:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798069816.3871496, "ist": "05:20:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798069820.8965614, "ist": "05:20:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
