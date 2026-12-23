@@ -733,7 +733,12 @@ def main(argv):
         attempts = entry.get("attempts", 0)
         requeues = entry.get("requeues", 0)
         status = entry.get("status", "OPEN")
-        hours_open = round((now - entry["first_seen"]) / 3600, 1) if entry else 0
+        # 127 of the ledger entries carry first_seen: null (they were written by a run that
+        # recorded the attempt but never the opening time). Subtracting None crashed the
+        # classifier for every run since, so the whole ranking was unavailable. An unknown
+        # opening time is 0 hours open: it cannot park a class, which is the safe default.
+        first_seen = entry.get("first_seen") if entry else None
+        hours_open = round((now - first_seen) / 3600, 1) if isinstance(first_seen, (int, float)) else 0
         reason = entry.get("reason", "")
         if entry and status == "OPEN":
             if hours_open >= MAX_HOURS:
