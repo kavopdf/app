@@ -3505,3 +3505,4 @@
 {"t": 1798036378.0117526, "ist": "20:02:58", "ev": "beat", "d": "gaps.py: reading the timeline"}
 {"t": 1798036417.4421606, "ist": "20:03:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798036520.4075828, "ist": "20:05:20", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1798036536.0293386, "ist": "20:05:36", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
