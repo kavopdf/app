@@ -861,6 +861,18 @@ def decide():
     # class with 68 items outstanding. skip.py now gives every row its limit, so the gate can be hard
     # again, and it is.
     if _np > 0:
+        # THE COUNT IS NOT ALWAYS A COUNT OF ITEMS. _pending() now returns a non-zero number for two
+        # different reasons: real items to close, or a refusal to certify zero because the queue could
+        # not be read, or frozen rows with no attempt record. Measured 23 Dec: the gate printed
+        # "PENDING FIRST: 1 item(s) you can close" while the actual reason was "CANNOT READ THE QUEUE:
+        # BlockingIOError" - so a run would go looking for one pending item that does not exist, and
+        # never learn that its own sandbox could not start a process.
+        #
+        # The reason travels in _nw. When it is one of the two refusal shapes it is printed as the
+        # reason; otherwise the message is the plain count it always was.
+        _why = (_nw or "").strip()
+        if _why.startswith(("CANNOT READ THE QUEUE", "frozen rows")):
+            return None, ("PENDING FIRST: %s" % _why), rot
         return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
                           "gives - nothing new starts until that list prints zero. (%d more need a "
                           "decision and do not block you.)" % (_np, _nd)), rot
