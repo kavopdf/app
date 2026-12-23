@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     191
+    failing at least one     177
     not scored (page count)  0
-    on another engine        26   <- their verdict is not this engine's
+    on another engine        40   <- their verdict is not this engine's
     of which clean           1   <- no failing check on their own engine
         44_coloured_underlined_hyperlinks
     engine                   64b0ff96fafdab9b
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 40 |
+| 1 | 26 |
 | 2 | 46 |
 | 3 | 36 |
 | 4 | 14 |
@@ -40,27 +40,15 @@ A document with one check left is finished outright by one class fix. This is th
 |---|---:|---|
 | `25_signature_block_underscores_txtpos` | **1** | `18_displacement` |
 | `27_two_column_left_short_txtpos` | **1** | `18_displacement` |
-| `29_dot_leaders_txtpos` | **1** | `18_displacement` |
-| `303_discharge_summary` | **1** | `18_displacement` |
-| `310_court_judgment` | **1** | `18_displacement` |
-| `313_power_of_attorney` | **1** | `18_displacement` |
 | `316_contract_with_schedules` | **1** | `18_displacement` |
-| `321_auditors_report` | **1** | `18_displacement` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
 | `334_patent_document` | **1** | `18_displacement` |
 | `342_packing_list` | **1** | `18_displacement` |
-| `362_price_list_dense` | **1** | `18_displacement` |
-| `370_offer_letter` | **1** | `18_displacement` |
 | `374_org_chart` | **1** | `18_displacement` |
-| `402_calendar_month_grid` | **1** | `18_displacement` |
-| `413_tagged_pdf_actualtext` | **1** | `18_displacement` |
-| `414_transparency_softmask` | **1** | `18_displacement` |
 | `415_inline_images` | **1** | `18_displacement` |
-| `417_rotate180_and_mirrored` | **1** | `18_displacement` |
 | `41_coloured_headings_white_bg` | **1** | `18_displacement` |
 | `53_single_space_body_15_headings` | **1** | `18_displacement` |
 | `61_two_col_abstract_spanning` | **1** | `18_displacement` |
-| `73_marksheet_subject_marks_grade` | **1** | `18_displacement` |
 | `annual-review-2col-uneven-columns` | **1** | `18_displacement` |
 | `bus-timetable-station-left-times-right` | **1** | `18_displacement` |
 | `electricity-bill` | **1** | `18_displacement` |
@@ -75,9 +63,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `mobile-bill` | **1** | `18_displacement` |
 | `purchase-order` | **1** | `18_displacement` |
 | `report-2col-table-spanning-both-columns` | **1** | `18_displacement` |
-| `table-with-merged-cells` | **1** | `18_displacement` |
 | `table-with-no-header-row` | **1** | `18_displacement` |
-| `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
 | `10_stamp_as_image` | **2** | `18_displacement`, `59_shape_anchor` |
 | `12_stamp_across_page_break` | **2** | `05_chars_extra`, `27_text_off_page` |
 | `21_form_labels_x60_values_x300_txtpos` | **2** | `43_within_10pt_x`, `47_margins` |
@@ -268,7 +254,7 @@ A document with one check left is finished outright by one class fix. This is th
 |---|---|
 | `01_stamp_rotated_15deg_upright` | `be4f88c03f897888` |
 | `02_stamp_rotated_15deg_upleft` | `be4f88c03f897888` |
-| `03_stamp_vertical_90deg` | `f4e0d0b33f6d2398` |
+| `03_stamp_vertical_90deg` | `ded5e02b6021dfbd` |
 | `06_rect_paid_stamp_red_transparent` | `be4f88c03f897888` |
 | `07_stamp_over_table` | `be4f88c03f897888` |
 | `08_two_overlapping_stamps` | `be4f88c03f897888` |
@@ -276,20 +262,34 @@ A document with one check left is finished outright by one class fix. This is th
 | `11_stamp_with_signature_image` | `be4f88c03f897888` |
 | `13_stamp_non_english` | `be4f88c03f897888` |
 | `15_stamp_on_scanned_page` | `be4f88c03f897888` |
-| `16_right_aligned_amounts_txtpos` | `f4e0d0b33f6d2398` |
+| `16_right_aligned_amounts_txtpos` | `ded5e02b6021dfbd` |
 | `22_invoice_four_columns_txtpos` | `f4e0d0b33f6d2398` |
+| `29_dot_leaders_txtpos` | `ded5e02b6021dfbd` |
 | `301_lab_report_panel` | `f4e0d0b33f6d2398` |
+| `303_discharge_summary` | `ded5e02b6021dfbd` |
 | `306_clinical_protocol_synopsis` | `f4e0d0b33f6d2398` |
+| `310_court_judgment` | `136928e09007ec7d` |
+| `313_power_of_attorney` | `136928e09007ec7d` |
 | `320_balance_sheet_statutory` | `f4e0d0b33f6d2398` |
+| `321_auditors_report` | `ded5e02b6021dfbd` |
 | `322_mutual_fund_factsheet` | `f4e0d0b33f6d2398` |
 | `323_credit_card_statement` | `f4e0d0b33f6d2398` |
 | `324_loan_amortisation_schedule` | `f4e0d0b33f6d2398` |
 | `341_shipping_manifest` | `f4e0d0b33f6d2398` |
+| `362_price_list_dense` | `ded5e02b6021dfbd` |
+| `370_offer_letter` | `ded5e02b6021dfbd` |
 | `375_attendance_register` | `f4e0d0b33f6d2398` |
 | `390_wide_data_appendix` | `f4e0d0b33f6d2398` |
+| `402_calendar_month_grid` | `ded5e02b6021dfbd` |
+| `413_tagged_pdf_actualtext` | `ded5e02b6021dfbd` |
+| `414_transparency_softmask` | `ded5e02b6021dfbd` |
+| `417_rotate180_and_mirrored` | `ded5e02b6021dfbd` |
 | `43_red_stamp_over_black_text` | `be4f88c03f897888` |
 | `44_coloured_underlined_hyperlinks` | `f4e0d0b33f6d2398` |
+| `73_marksheet_subject_marks_grade` | `ded5e02b6021dfbd` |
 | `balance-sheet-two-columns-of-figures` | `f4e0d0b33f6d2398` |
 | `price-list-right-aligned-amounts` | `f4e0d0b33f6d2398` |
 | `table-across-page-break-repeated-header` | `f4e0d0b33f6d2398` |
+| `table-with-merged-cells` | `ded5e02b6021dfbd` |
+| `two-tables-stacked-with-no-gap` | `ded5e02b6021dfbd` |
 

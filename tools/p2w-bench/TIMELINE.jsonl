@@ -3630,3 +3630,6 @@
 {"t": 1798038615.4857678, "ist": "20:40:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798038638.4161801, "ist": "20:40:38", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798038638.480589, "ist": "20:40:38", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798038760.0524497, "ist": "20:42:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798038770.8280232, "ist": "20:42:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798038777.76646, "ist": "20:42:57", "ev": "beat", "d": "pending.py: reading the pending gate"}

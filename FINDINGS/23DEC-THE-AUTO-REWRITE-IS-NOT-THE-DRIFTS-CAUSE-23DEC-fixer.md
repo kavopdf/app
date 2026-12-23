@@ -105,3 +105,29 @@ bytes and copy HEAD's back by hand, which is how a store gets a record describin
 `gcheck.py --build-from DIR` now compares against the arm's own build. Verified on the same asset:
 the default returns `asset-is-not-this-build ... 5958641b68a9518f vs 688c0c6a9bec940c`, and
 `--build-from /scratch/work/arm2` returns `None`.
+
+## Two sub-agent readings this run, and what each changed
+
+**1. Tail-scoping the rewrite is refuted before it is built.** A read-only pass over `DocxWriter.java`
+found the boundary can only be a BLOCK index (a `Table` is one item, so a table never straddles it) and
+that the layout is never re-derived from the top of the page, so a resumed tail is possible in
+principle. But the arithmetic kills it: `googleLineExcessTw` (`:6703`) charges an `exact` flow line
+~222 tw = **11.1 pt a line at 10 pt**, against the auto line's 0.5-1.2 pt. A head left in `exact`
+therefore carries ~11 pt a line of unpaid Google excess against the tail's 0.5 - on the file's own
+trace (`written=16002 extra=2751 budget=16836`) there are 834 tw of slack, 3.75 charged lines, so the
+boundary would have to sit at block 3, which is the whole-page rewrite we already have. **Option 1 in
+the list above is therefore not a way out, and it would make displacement worse, not better: the drift
+lives in the AUTO lines, and they are already the cheap construct.** The lever that remains is the
+0.5 pt a line itself, and it is a per-face renderer difference.
+
+**2. The next class to take is `59_shape_anchor`, not more displacement.** Over both committed stores:
+`18_displacement` is the ONLY check any document fails alone (44 in Google, 52 in LibreOffice). For all
+37 other checks the number of documents failing that check and nothing else is **0** - so no other
+single fix turns any document into an all-checks pass by itself. Ranked by what it clears alongside
+displacement, `59_shape_anchor` wins by a wide margin: **75 documents fail it in Google, 22 of them fail
+nothing else but it and `18_displacement`, and 19 of those 22 are already clean in LibreOffice.** Then
+`23_line_pitch` (53 fail, 7 in the same position), then `60_text_column_right_edge` (55 fail, 6 in the
+same position, all 6 clean in both renderers once cleared).
+
+That is where the next run's attempts belong. Both readings were done from the committed stores and the
+engine source only; nothing in either was measured through Drive, and neither changed the tree.
