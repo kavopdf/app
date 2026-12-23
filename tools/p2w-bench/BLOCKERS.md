@@ -157,3 +157,28 @@ PROGRESS.md's `google clean` column, which today reads 26 and did not move; and 
 still writes its note with the labels shifted. `progress.py` is protected, so the label shift stays
 recorded rather than fixed. STEP 4 C was attempted and correctly refused: "the phase is fix, not done -
 there is nothing to reopen."
+
+## 23 Dec 2026 06:35 IST, gverify - `305_vaccination_certificate` is UNSTABLE, not reproducibly refused
+
+The last document of the corpus, measured last, is the only page-count refusal left (google 1 of 244).
+The 22 Dec commit for this same row said "renders 2 pages where the source has 1, reproducibly". The
+committed history says something different: `85b5ce9f5` (22 Dec) refused at 2 pages, `94e9a3a4f`
+(23 Dec 00:01) recorded it ok at 1 page 39/47, and this run refuses it again at 2 pages, three exports
+in a row, on the SAME bytes (`word/document.xml` 110fce4e..., engine 64b0ff96fafdab9b both times).
+
+Measured this run, so the mechanism is named rather than guessed:
+
+* route A, `GOOGLEDRIVE_UPLOAD_FROM_URL` + conversion, exported 3 times: 2 pages every time, page 2
+  carrying 0 words, 1 drawing and 45 images.
+* route B, platform `upload` -> `GOOGLEDRIVE_CREATE_FILE`, the brief's primary route: 2 pages, same
+  page 2. The route is not the cause.
+* `--lo` on the same document: LibreOffice renders 1 page. So the split is Google-side only.
+
+That is not a reproducible refusal, it is a verdict that flips between runs on identical bytes, so the
+1-page "ok" rows for this document are as unreliable as the refusals and a fixer must not treat either
+as a stable baseline. What would overturn this: two consecutive measurements of the same bytes landing
+on the same page count, whichever count it is.
+
+No engine code, no .docx and no DEBT-SNAPSHOT row was touched by this run. The commit carries the
+refusal because the store must describe what the renderer did, and the push gate is crossed with
+`P2W_SKIP_PUSH_GATE=1` for that reason alone.

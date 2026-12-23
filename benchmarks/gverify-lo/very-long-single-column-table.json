@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-4l7celw8/very-long-single-column-table.pdf",
+  "render": "/scratch/tmp/lo-one-hzt5nv7k/very-long-single-column-table.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -55,8 +55,8 @@
       "render": 3,
       "ok": false,
       "detail": {
-        "med_dy": -5.9,
-        "worst_dy": 184.7,
+        "med_dy": 0.3,
+        "worst_dy": 173.1,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -68,279 +68,87 @@
           {
             "page": 1,
             "runs": 181,
-            "n_out": 143,
+            "n_out": 3,
             "budget": 10,
             "every_run_out": false,
-            "worst_pt": 77.47,
-            "worst_over_tolerance": 34.58
+            "worst_pt": 63.47,
+            "worst_over_tolerance": 28.33
           },
           {
             "page": 2,
             "runs": 181,
-            "n_out": 143,
+            "n_out": 3,
             "budget": 10,
             "every_run_out": false,
-            "worst_pt": 77.47,
-            "worst_over_tolerance": 34.58
+            "worst_pt": 63.47,
+            "worst_over_tolerance": 28.33
           },
           {
             "page": 3,
             "runs": 151,
-            "n_out": 113,
+            "n_out": 2,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 184.67,
-            "worst_over_tolerance": 82.44
+            "worst_pt": 173.07,
+            "worst_over_tolerance": 77.26
           }
         ],
-        "n_out": 399,
+        "n_out": 8,
         "out_runs": [
           {
-            "abs_pt": 184.67,
-            "dy": -184.67,
+            "abs_pt": 173.07,
+            "dy": -173.07,
             "size": 6.4,
             "text": "Attendance register, September 2026  \u00b7  "
           },
           {
-            "abs_pt": 184.67,
-            "dy": -184.67,
+            "abs_pt": 173.07,
+            "dy": -173.07,
             "size": 6.4,
             "text": "Page 3 of 3"
           },
           {
-            "abs_pt": 119.82,
-            "dy": -119.82,
-            "size": 7.4,
-            "text": "Leave"
-          },
-          {
-            "abs_pt": 77.47,
-            "dy": -77.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Attendance register, September 2026  \u00b7  "
           },
           {
-            "abs_pt": 77.47,
-            "dy": -77.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Page 1 of 3"
           },
           {
-            "abs_pt": 77.47,
-            "dy": -77.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Attendance register, September 2026  \u00b7  "
           },
           {
-            "abs_pt": 77.47,
-            "dy": -77.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Page 2 of 3"
           },
           {
-            "abs_pt": 33.22,
-            "dy": -33.22,
-            "size": 7.4,
-            "text": "Leave"
-          },
-          {
-            "abs_pt": 30.72,
-            "dy": -30.72,
-            "size": 7.4,
-            "text": "22"
-          },
-          {
-            "abs_pt": 30.72,
-            "dy": -30.72,
-            "size": 7.4,
-            "text": "4"
-          },
-          {
-            "abs_pt": 30.72,
-            "dy": -30.72,
-            "size": 7.4,
-            "text": "Leave"
-          },
-          {
-            "abs_pt": 30.32,
-            "dy": -30.32,
-            "size": 7.4,
-            "text": "23"
-          },
-          {
-            "abs_pt": 30.32,
-            "dy": -30.32,
-            "size": 7.4,
-            "text": "3"
-          },
-          {
-            "abs_pt": 29.72,
-            "dy": -29.72,
-            "size": 7.4,
-            "text": "26"
-          },
-          {
-            "abs_pt": 29.72,
-            "dy": -29.72,
-            "size": 7.4,
-            "text": "0"
-          },
-          {
-            "abs_pt": 29.72,
-            "dy": -29.72,
-            "size": 7.4,
-            "text": "Full attendance"
-          },
-          {
-            "abs_pt": 29.32,
-            "dy": -29.32,
-            "size": 7.4,
-            "text": "26"
-          },
-          {
-            "abs_pt": 29.32,
-            "dy": -29.32,
-            "size": 7.4,
-            "text": "0"
-          },
-          {
-            "abs_pt": 29.32,
-            "dy": -29.32,
-            "size": 7.4,
-            "text": "Full attendance"
-          },
-          {
-            "abs_pt": 25.88,
-            "dy": 25.88,
-            "size": 7.4,
-            "text": "Leave"
-          },
-          {
-            "abs_pt": 17.12,
-            "dy": -17.12,
+            "abs_pt": 3.12,
+            "dy": -3.12,
             "size": 6.8,
             "text": "One row per employee per month. The tabl"
           },
           {
-            "abs_pt": 17.12,
-            "dy": -17.12,
+            "abs_pt": 3.12,
+            "dy": -3.12,
             "size": 6.8,
             "text": "One row per employee per month. The tabl"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "34"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "PRIYA DESHMUKH  (NPI-2033)"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "26"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "0"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "Full attendance"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "68"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "SHRADDHA JOSHI  (NPI-2067)"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "22"
-          },
-          {
-            "abs_pt": 15.52,
-            "dy": -15.52,
-            "size": 7.4,
-            "text": "4"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "33"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "SANTOSH WAGH  (NPI-2032)"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "23"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "3"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "Leave"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "67"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "DATTATRAY GHOLAP  (NPI-2066)"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "25"
-          },
-          {
-            "abs_pt": 14.82,
-            "dy": -14.82,
-            "size": 7.4,
-            "text": "1"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.0,
+      "render": 18.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -556,5 +364,5 @@
   "document": "very-long-single-column-table",
   "name": "very-long-single-column-table",
   "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-4l7celw8/very-long-single-column-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-hzt5nv7k/very-long-single-column-table.pdf"
 }

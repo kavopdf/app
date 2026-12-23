@@ -1,36 +1,38 @@
-**gverify — the Google measurement is complete: 244 of 244**
+**gverify - the Google side is complete: 244 of 244**
 
-My stage was `measure-google`, with 4 documents left. They are measured, both halves are now on the tree engine, and the numbers below come from `gverify.py --report`, `stage.py` and `gverify.py --matrix`.
+Stage read `measure-google` when this run started and reads `fix` now. The whole remaining corpus went
+through Google in one pass: the four documents that had no Google result are measured, three scored and
+one refused on page count. LibreOffice had no backlog - `--lo-stale` reported re-measuring 0 of 0 stale,
+so the matrix stage had nothing left to fill.
 
-| what | number | tool |
-|---|---:|---|
-| corpus documents | 244 | stage.py |
-| measured through Google | 244 | gverify.py --report |
-| scored | 244 | gverify.py --report |
-| refused (page count) | 0 | gverify.py --report |
-| added this run | 4 | this run's collect |
-| pass every check offered | 26 | gverify.py --report |
-| fail at least one | 218 | gverify.py --report |
-
-**This run added 4 documents:** `305_vaccination_certificate`, `gst-invoice-horizontal-rules-only`, `script-gujarati-04`, `very-long-single-column-table`. Each was staged, pushed to branch `gverify-stage-2026-12-23`, fetched into Drive by URL, converted to a Doc, exported to PDF and collected. No upload failed, nothing was skipped, and no document was refused on page count.
-
-**Both renderers, on the engine in the tree**
-
-| renderer | pass every check | of |
-|---|---:|---:|
-| Google Docs | 26 | 244 |
-| LibreOffice | 70 | 244 |
-
-**Top five failing checks**
-
-| check | documents |
+| what | count |
 |---|---:|
-| `18_displacement` | 213 |
-| `59_shape_anchor` | 74 |
-| `23_line_pitch` | 62 |
-| `04_chars_missing` | 61 |
-| `17_matched_runs` | 57 |
+| measured through Google | 244 of 244 |
+| scored | 243 |
+| refused (page count) | 1 |
+| pass every check offered | 26 |
+| fail at least one | 217 |
+| LibreOffice measured on the tree engine | 244 of 244 |
+| pairs the two renderers share | 243 of 243 |
 
-The capability table is regenerated and committed as `benchmarks/GOOGLE-VS-LIBREOFFICE.md`. It now covers all 244 documents on both sides, and its `59_shape_anchor` row stands at 74 Google failures, one of them `script-gujarati-04`, which this run added.
+Top five failing checks, by documents:
 
-**Stage now:** `fix` — "fix one class at a time; 218 documents still fail a check". That is the fixer's stage, not mine, so I stop here. Both `benchmarks/gverify/` and `benchmarks/gverify-lo/` are committed and pushed.
+| check | Google fails |
+|---|---:|
+| `18\_displacement` | 212 |
+| `59\_shape\_anchor` | 74 |
+| `23\_line\_pitch` | 62 |
+| `04\_chars\_missing` | 60 |
+| `60\_text\_column\_right\_edge` | 56 |
+
+The capability table reads, over 243 pairs on the tree engine: Google passes every check on 26,
+LibreOffice on 71. The pair is what names a construct, and the classes it separates are displacement,
+line pitch, character accuracy and the text column edge - Google stricter on all four.
+
+The single refusal is `305_vaccination_certificate`: Google renders it at 2 pages where the source has 1,
+page 2 carrying 45 images and no words. It was measured three times this run, through both upload routes,
+on the same bytes, and the same document refused in the store yesterday, scored at 1 page earlier today
+and refuses again - the verdict is unstable, and that is written into `BLOCKERS.md` with what would
+overturn it. A refused document is not a pass and is not counted as one.
+
+Next: not my stage - `fix`.
