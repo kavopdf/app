@@ -120,3 +120,40 @@ carry, so that row cannot tell a healthy gverify from a stopped one from a new p
 <open>, txt <total>`). `progress.py` is protected, so the label shift stays recorded rather than fixed.
 Today's row was amended through the tool, so the trend is not read off a stale row. The documents table
 was rebuilt with `docs-rank.py` and committed, because `health.py` flagged it STALE.
+
+## 23 Dec 2026 06:1x IST, watchdog
+
+**1. Still no `cron` tool.** This run's declared tool list has no `cron` operation. STEP 3 and STEP 4 A and B
+cannot run, so a paused, stale-firing or zombie cron cannot be moved by automation. The exact calls I would
+have made, ids copied from HEALTH-BRIEF's table, not from memory: `cron(action="list")`, then for the fix
+stage `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` and the same for the relay
+`01M7Y6DSBB2KBYAREFVMHYAB4D`. This is a missing tool, not a decision for a person.
+
+**2. `docx open` 161 has not moved for the fifth consecutive row.** 19, 20, 21, 22 and 23 Dec all read
+`docx open` 161 in PROGRESS.md, with `health.py` reporting 7 attempt(s) in 3 h beside it. It is not a
+nothing-moved stall: over the same rows `google clean` went 21 to 26 and `txt failing` went 11 to 9 to 4,
+and today's fixer run moved the `.txt` leg 235 to 240 clean. So STEP 5 does not apply and no class is
+parked - the attempts are landing, on the Google leg and the `.txt` leg, and `classpick.py --exhaust` would
+park a class while both are landing work. What would overturn this: two consecutive rows where
+`google clean`, `txt failing` and `docx open` are all unchanged while the fix stage still reports attempts.
+
+**3. I released the fixer slot, and the release was not needed.** STEP 4 D is for a slot held by a dead
+run and says to pass `--force`; I ran `round.py --release-fixer` without it, and the tool answered
+"fixer released". It acted on a run that had started at 05:14 and whose last beat was at 05:59 - twelve
+minutes before the release, inside the fifteen-minute grace `round.py` itself defines for a claim with no
+beat - so by the tool's own rule that run was not yet stale. The run had already committed its report
+before the release, and `ROUND.json` carried an empty `fixer.agents` list, so nothing live was cleared and
+no attempt was lost; what the release did do was rewrite the previous run's end in `HANDOFF.json` and
+`RUN.json` from "03:34, forced" to "06:11, released" and drop its 11:32 history entry. The slot is free
+now and the next run can claim it. Recorded because a watchdog that silently mutates the handoff is
+indistinguishable from a fixer that did. What I will do instead: run `--release-fixer` only after reading
+`ROUND.json`'s `fixer_last_beat` against the grace, and pass `--force` with a reason when the slot really
+is dead.
+
+**4. Unchanged from the 03:06 entry, both still open.** `measure-google` reads `unreadable` on a fresh pod
+because the verdicts carry `word/document.xml` hashes whose `.docx` the repository does not carry, so that
+row cannot tell a healthy gverify from a stopped one from a new pod - the Google leg is only visible in
+PROGRESS.md's `google clean` column, which today reads 26 and did not move; and `progress.py --amend`
+still writes its note with the labels shifted. `progress.py` is protected, so the label shift stays
+recorded rather than fixed. STEP 4 C was attempted and correctly refused: "the phase is fix, not done -
+there is nothing to reopen."

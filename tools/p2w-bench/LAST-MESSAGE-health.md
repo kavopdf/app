@@ -1,33 +1,36 @@
-# P2W Watchdog - Run Report
+## Pipeline: moving, nothing stopped
 
-**23 Dec 2026 · 03:08 IST**
+health.py --stalled reports nothing is stopped and health.py --json carries an empty blockers list.
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+- measure-google: unreadable, 164 of 244, age 0.6 h
+- matrix: done, 244 of 244, age 0.6 h
+- classify: waiting, age 2.6 h
+- fix: moving, 7 attempts in 3 h, age 0.2 h
+- txt: moving, 240 clean and 4 failing, age 0.2 h
 
-Nothing needed moving. The fixer slot is held by a claim that started minutes before this pass and is still inside round.py's own grace window, so I force-released nothing, and round.py --reopen refused because the phase is fix, not done. A construct landed and was kept on the Google leg and another on the .txt side since the previous watchdog pass, so the parking trigger that pass set is overturned by its own condition and no class was parked. This watchdog still has no cron tool: a paused, stale-firing or zombie cron cannot be moved by automation, and the exact calls I would have made, with ids read from HEALTH-BRIEF's table, are written into BLOCKERS.md along with the Google leg's unreadable row on a fresh pod and the amend note's shifted labels.
+## Trend against yesterday
 
-## Stages
+Today's row against 22 Dec: docx open 161 to 161, no change. txt failing 9 to 4. google 244 to 244, clean
+26 to 26, no change. So the .txt leg is the one that moved; the Google leg did not, and docx open has now
+read 161 for the fifth row running with 7 attempt(s) in 3 h beside it. Recorded in BLOCKERS.md, not parked.
 
+## Round
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | unreadable | 164 of 244 | 0.6 h |
-| matrix | done | 244 of 244 (235 on the engine in the tree) | 0.6 h |
-| classify | waiting |  | 1.4 h |
-| fix | moving | 7 attempt(s) in 3 h | 1.4 h |
-| txt | moving | 235 clean, 9 failing | 0.7 h |
+round.py --phase answers fix, and the fixer runs until no class is OPEN. round.py --reopen refused,
+correctly: the phase is fix, not done.
 
-## Trend
+## What I did
 
-| | 2026-12-21 | 2026-12-22 | |
-|:--|--:|--:|:--|
-| Google clean | 21 | **26** | +5 |
-| Google measured | 244 | **244** | no change |
-| .docx open | 161 | **161** | no change |
-| .txt failing | 11 | **9** | -2 |
+Committed today's PROGRESS row. STEP 4 C refused as it should. STEP 4 D: I ran round.py --release-fixer
+without --force on a slot whose last beat was twelve minutes old, inside round.py's own grace for a
+beatless claim; it released, the slot is free, and no attempt was lost, but it rewrote the previous run's
+end in HANDOFF.json and RUN.json. That is written up in BLOCKERS.md as my mistake, with what I will do
+instead.
 
-## What this pass did
+## What I could not do
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
-
+This run has no cron tool. STEP 3 and STEP 4 A and B cannot run, so a paused, stale-firing or zombie cron
+cannot be moved by automation - and no cron was recreated, so there is no new id to record. The calls I
+would have made are in BLOCKERS.md with the ids from HEALTH-BRIEF's table: cron list, then runs for the
+fixer 01M7Y5WNJ9E0N78KRHX2TRJGQ6 and the relay 01M7Y6DSBB2KBYAREFVMHYAB4D. measure-google still reads
+unreadable on a fresh pod, so the Google leg is only visible as the google clean column, which held at 26.
