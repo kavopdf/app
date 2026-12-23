@@ -1,11 +1,3 @@
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:24 | fixer | slot claimed - fixer running |
-| 23 Dec 03:25 | fixer | slot claimed - fixer running |
-- 23 Dec 03:28 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 23 Dec 03:31 | fixer | slot claimed - fixer running |
 | 23 Dec 03:31 | fixer | slot claimed - fixer running |
 | 23 Dec 03:31 | fixer | slot claimed - fixer running |
@@ -199,3 +191,10 @@
 | 23 Dec 19:15 | fixer | slot FORCED released - no reason given |
 | 23 Dec 19:59 | fixer | slot claimed - fixer running |
 | 23 Dec 20:02 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
+| 23 Dec 20:03 | fixer | slot claimed - fixer running |
