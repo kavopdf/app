@@ -561,3 +561,31 @@ prints the split, so you can always see how much of the count is real:
 
 Measured 22 Dec: the store held 206 rows on one engine, 29 on another and 9 on a third. That is what
 "the measurement fell behind" looks like in numbers.
+
+## 4p. THE GATE IS THE SNAPSHOT, NOT THE LIVE LIST
+
+Stage C opens when two things are true, and these two only:
+
+1. Google refused is 0 and LibreOffice refused is 0
+2. `python3 tools/p2w-bench/snapshot.py` prints CLEAR - every row frozen in `GATE-SNAPSHOT.json`
+   has closed
+
+`pending.py` printing a number is NOT a third condition. It never was in the code: `classpick.py`
+reads `GATE-SNAPSHOT.json` through `snapshot.py` and counts only the frozen ids. Measured 23 Dec:
+the snapshot held 68 frozen rows, 0 still open, and said CLEAR - the gate was open - while
+`pending.py` printed 296 and the prompt told every run to wait for that number to reach zero.
+
+WHY THIS MATTERS MORE THAN IT LOOKS. The snapshot exists so a finding discovered tomorrow cannot hold
+shut a queue that was closed today. A prompt that demands the live list be empty throws that design
+away and rebuilds exactly the deadlock the snapshot was written to end. Days went by with the gate
+open and no run entering Stage C, because the run was obeying a sentence instead of reading the gate.
+
+THE RULE, STATED ONCE:
+
+    snapshot.py says CLEAR  +  refusals 0  ->  Stage C is open. Take a class.
+    snapshot.py names an open row          ->  close it first. That row is the gate.
+    pending.py shows rows                  ->  they are your work order in Stage B, and once the
+                                               snapshot is clear they are DEFERRED, not blocking.
+
+If the two ever disagree, the snapshot wins, because the snapshot is what the gate actually reads.
+Do not add a rule that makes the live list a gate again - that is the defect this rule removes.
