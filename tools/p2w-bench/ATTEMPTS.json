@@ -6942,7 +6942,7 @@
   "why": "reached 3 attempts without closing"
  },
  "t01_word_accuracy": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -6980,22 +6980,36 @@
     "outcome": "kept",
     "reason": "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
     "total": null
+   },
+   {
+    "at": "2026-12-23 05:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "separator-run rPr: the tab between two fields carried no w:rPr, so every tabbed row laid 1"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e",
+    "total": null
    }
   ],
-  "last": "23 Dec 05:29",
+  "last": "23 Dec 05:40",
   "last_engine": "d891234b6",
   "last_moved": 5,
   "last_total": 244,
   "outcomes": [
    "kept",
    "kept",
+   "kept",
    "kept"
   ],
-  "reason": "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
+  "reason": "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e",
   "reasons": [
    "txt half: corpus-slice.missing() skipped EXEMPT docs, so 416_many_tiny_pages had no .txt artefact and restamp_txt --apply refused all 244 rows; converting it (10 s) let the table publish. 5 rows moved on t01, eq-display-02 FAIL->PASS. STATE-TXT clean 229->221 (it counted the 8 applicable==0 scans as clean).",
    "the t01/t03/t07 charges on the 4 scan-* and 3 hand-note-* documents were the STALE instrument, not the .txt: restamp_txt.py with the current verify_txt.py scores all 7 clean and 0 documents newly failing. 231/244 clean, 13 failing.",
-   "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93"
+   "zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244. commit 380b4ef93",
+   "attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess (Counter(get_text)-Counter(rawdict)={'U+0BAE':1}). t07 subtraction floored at 1 so the census cannot delete a character the .txt carries and make t07 report it INVENTED. script-tamil-01 2->0. Full corpus: 1 better, 0 worse. txt 238->239 of 244. commit 56280d53e"
   ],
   "requeues": 0,
   "skipped_at": "23 Dec 05:29",

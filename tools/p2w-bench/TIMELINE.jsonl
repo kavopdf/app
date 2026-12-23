@@ -2399,3 +2399,4 @@
 {"t": 1797983931.5152516, "ist": "05:28:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797983941.6136122, "ist": "05:29:01", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797984642.0997505, "ist": "05:40:42", "ev": "beat", "d": "txt 239/244 clean; two census rules landed"}
+{"t": 1797984654.7870975, "ist": "05:40:54", "ev": "beat", "d": "attempt.py: recording an attempt"}
