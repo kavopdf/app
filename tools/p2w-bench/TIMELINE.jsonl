@@ -2178,3 +2178,4 @@
 {"t": 1798056897.6649435, "ist": "01:44:57", "ev": "beat", "d": "p2w.py: scoring gst-invoice-multipage-item-t (10 in this pass)"}
 {"t": 1798056910.8861659, "ist": "01:45:10", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (12 in this pass)"}
 {"t": 1798056976.1448455, "ist": "01:46:16", "ev": "beat", "d": "score-slice: scoring, 226 s in"}
+{"t": 1798057001.9962227, "ist": "01:46:41", "ev": "beat", "d": "score-slice: slice 1 starting, 4 to go"}
