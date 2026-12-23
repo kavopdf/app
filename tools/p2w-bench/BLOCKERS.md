@@ -260,3 +260,27 @@ disagreed with the live tables (`txt_failing` stored 8 against live 4), so I ran
 `progress.py --amend`, which rewrote only today's row and left every past row untouched. The amend
 note it writes carries the labels shifted ("was google 8/27, docx 161, txt 244"); `progress.py` is
 protected, so the shift stays recorded rather than fixed.
+
+## 23 Dec 2026, fixer slot 12:18 IST
+
+**Unresolved: the two remaining Stage B moves are both full-corpus builds, and neither can be
+landed and verified inside this slot.**
+
+The slot did land its work — a tested gate fix (undecided 18 -> 14, `regress.py --check` PASS, 8 new
+assertions) and three findings. What it did not do is an engine or writer change, and the reason is
+not time management:
+
+| move | what it needs | why not taken |
+|---|---|---|
+| land `patches/47-margins-cell-border-inset.patch` (`defect-group:margin`) | full-corpus build + Google measurement of all 244 | landing an engine change that reaches main unmeasured is exactly what the gate exists to refuse; the patch's own 29 Nov refutation cites an `ATTEMPTS.json` entry that does not exist, so it must be re-measured on 210+, not on 9 |
+| fix `TxtWriter` superscript placement (`txt:eq-inline-01`, `t01` 92.3) | full `.txt` regeneration + `regress-txt-gate.sh` | the change moves every document on the `.txt` leg; `.txt` clean is 240 of 244 with 4 failing, so it needs the corpus gate, not a single-document check |
+
+Both are specified in `FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md`
+and `FINDINGS/23DEC-eq-inline-01-TXT-T01-THE-LOSS-IS-SUPERSCRIPT-PLACEMENT-NOT-LIGATURES-23DEC-fixer.md`,
+so the next slot starts from the measurement rather than from the reading.
+
+**And a note on why the release needed `--force`.** `round.py --release-fixer` refuses on
+`pending.py`'s live count (158 items). OWNERSHIP and this slot's brief both say the live list is
+DEFERRED and is NOT the work order — the gate is `GATE-SNAPSHOT.json`, which reads 14 undecided and
+23 open. Two tools, one screen, opposite instructions again: the live list refills faster than it
+drains, so a release keyed to it can never succeed while the snapshot gate is the real one.
