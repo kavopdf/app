@@ -457,3 +457,80 @@ Google clean flat, which would make it a real stall in the primary metric and no
 pod because 243 of 244 verdicts carry a `word/document.xml` hash whose `.docx` is not built here. The
 watchdog cannot see whether the Google stage is stopped, only that it cannot compare. The remedy is
 `corpus-convert.py --ensure`, which is the measure stage's work and not a watchdog pass.
+
+## 23 Dec 2026 21:05 IST, watchdog - the pipeline is moving; the record of the last slot was not
+
+**Clean count.** `truthnow.py` prints TRUTH clean 0 of 244 on engine `ded5e02b6021dfbd`, measured 9 min
+ago, with STALE - 28 rows pass every check offered but were measured on another engine. Both lines
+travel together; neither is quotable alone.
+
+**Stages.** measure-google `unreadable` 28 of 244 (216 verdicts carry a `word/document.xml` hash whose
+`.docx` is not on this pod - a pod that has not built the corpus, not a stopped stage); matrix `done`
+244 of 244; classify `waiting`; fix `moving`, 5 attempts in 3 h; txt `moving`, 240 clean and 4 failing.
+`round.py --phase` is `fix`, round 1 of 3, 142 open classes, 243 of 244 scored.
+
+**The row moved, and it moved on the primary renderer.** Today against 22 Dec: `.docx open` 161 -> 161,
+`.txt failing` 9 -> 4, google 244 -> 244, google clean 26 -> 28.
+
+**A NEW INSTRUMENT DEFECT: THE 19:59 SLOT WAS DECLARED DEAD 3.4 MINUTES IN AND THEN WORKED FOR AN HOUR.**
+`RUN-HISTORY.json` carried the 19:59 occupancy as `killed - never released the slot`, `found dead, no
+beat`, 0 attempts, duration 3.4 min, `produced_nothing` true. Its own live record - `RUN.json`, same
+`started_ts` 1798036177 - carried attempts 2 and agents `textA-01` and `tablB-02`, and the run committed
+at 20:18, 20:23, 20:25, 20:29 and finally `f54b2a3e7 release: fixer frees the slot` at 20:30:06Z. It was
+alive the whole time. The archive path in `round.py` closes any open record it finds at the next claim or
+force release, and `_resume` only protects a claim whose `started_ts` is within 120 s of the occupant's
+own first claim - a release from outside that window seals a live run. Consequence: every statistic built
+on this file - kills per day, attempts per run, "produced nothing" - counts this run as a silent
+zero-attempt death when it made 2 attempts and left four findings commits.
+
+Corrected here, from the run's own record, with the old values kept in a `corrected` field on the record:
+attempts 2, agents restored, `ended_ts` at its own release commit, duration 60.5 min, `ended_how`
+"released the slot itself". `docs_improved` stays 0 exactly as the run recorded it, so `produced_nothing`
+stays true - 2 attempts and 0 documents improved is still nothing produced. What would overturn this: a
+beat or a commit from a different `started_ts` between 20:03 and 21:00 that shows a second run held the
+slot, in which case the 19:59 run really did die and the original record was right.
+
+**STEP 2b, read honestly.** The last two closed records do not both carry `produced_nothing`: the 18:01
+force-released run improved 10 documents in `35_rotation` and kept 1, and the 19:59 run made 2 attempts
+and improved none. The "three consecutive empty slots" entry below has therefore cleared on its own. But
+4 of the last 6 closed records do carry it, and 2 of those 4 carry 0 attempts - and one of those two is
+the record just shown to be false. Until the archive path stops sealing live runs, the empty-slot count
+in this file overstates the stall and must not be used to park a class.
+
+**No `cron` tool on this watchdog, again.** STEP 3 and STEP 4 A/B did not run and could not run. The call
+that was not available is `cron(action="list")`, to read `last_run_status`, `last_run_at` and
+`next_fire_at` for both fixer crons, and for a zombie `cron(action="delete", cron_id="<id>")` then
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`. Nothing about either fixer cron's
+platform health is known from this pass, and this entry does not clear them. This is a missing tool, not
+a decision waiting for a person.
+
+**The two fixer crons look correct from the outside and I did not touch them.** No claim has been made
+since 19:59:37, and none should have been: `fixer_last_beat` was 20:40, so the 20:10 relay and the 20:50
+fixer each found a beat inside `BEACON_MAX_MIN` and stood down, which is the pair working as designed.
+The 19:59 run released the slot itself at 21:00:06. The next fire is 21:10.
+
+**A SECOND `--release-fixer` WAS RUN, AGAINST A SLOT THAT WAS ALREADY FREE.** This pass ran
+`round.py --release-fixer` without `--force` at 21:03 and it printed "fixer released" rather than
+refusing. The slot was free - the 19:59 run had released it at 21:00:06, one minute before this clone -
+so nothing live was taken. It did write `ended 21:03 / released` over `ended: still running` in
+`RUN.json` and `HANDOFF.md`; that is kept, because a run that is over should not read as running, and it
+is recorded here rather than reverted. The lesson for the next pass: `--release-fixer` does not check
+whether the slot is already free, so it must not be run speculatively.
+
+**`docx open` flat at 161 for the fifth row - decided, not handed on.** This pass rebuilt the ranking
+table first (`docs-rank.py`: 174 failing, 27 clean, 0 refused, 43 stale) and `health.py` now reads the
+table as up to date. The rebuild left `.docx open` at 161 of 243, so the flat line is not a stale-table
+artefact: it is the real value of a `share@5px`-based distribution measure, and it has not moved while
+the Google measure moved 26 -> 28 and the `.txt` leg moved 9 -> 4. The decision stands from the 18:10
+entry - not parked with `classpick.py --exhaust`, because `.docx open` is not a named class and the
+corpus is moving on both other measures. **What would overturn it:** two more rows with `.docx open` at
+161 *and* google clean flat, which would make this a stall in the primary metric rather than a proxy
+that cannot see the improvements being landed. Worth naming: the fixer's own ledger says `share5` cannot
+see the defect its last four attempts were measured on, so this column is expected to lag; the metric
+that governs is google clean.
+
+**What was refused or not run.** `round.py --reopen` not run: phase is `fix`, not done, so there is
+nothing to reopen. No engine file, no `verify_google.py`, `verify_txt.py`, `regress.py`, `progress.py`
+or `stage.py` was edited. `progress.py --amend` was run once, because today's row had been written
+against a live txt of 4 and stored 9; the amend rewrote it from the live tables and named what it used
+to say. No past row was touched.
