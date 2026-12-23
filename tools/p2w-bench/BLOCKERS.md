@@ -370,3 +370,43 @@ clean before the resolution. **This row is unresolved in the sense the release r
 shared by two live runs is a coordination defect, not a document defect, and it is why this run does
 not release the slot - the later claim is live and releasing would yank it from a run that is still
 working.
+
+## 23 Dec 2026, fixer slot 15:00 IST
+
+**Unresolved: the frozen gate cannot be opened by document work this cycle, and the leverage is not
+in the gate's undecided rows.**
+
+Two rows attempted with measured numbers, no engine change landed, undecided 13 -> 12.
+
+The blocker, on evidence produced this run (`FINDINGS/stagA-01-THE-12-UNDECIDED-ROWS-AND-WHERE-THE-LEVERAGE-ACTUALLY-IS-23DEC-agent.md`):
+
+* **None of the 12 undecided frozen rows owns a check that is a document's only failure.** The store
+  has exactly two solo-failing checks — `18_displacement` on **44** documents and `40_link_targets` on
+  1. `18_displacement` belongs to `defect-group-big:gate`, a row that is **already decided** (2 of 10).
+* Of the 42 patch files across those 12 groups, **15 are applied or superseded and 6 are refuted or
+  rejected in their own headers**. Only `chars-missing`, `font` and `column` hold an unapplied
+  unrefuted engine patch.
+* `audit`, `ledger` and `measurement` are pure infrastructure: no patch, no check, nothing a document
+  fix could ever close. Their only exit is the skip their attempt limit earns.
+
+So Stage B cannot be opened by landing a document fix, and the row that would open it — `gate` — needs
+what this slot could not fund: a Google round trip per candidate arm.
+
+**What the 23 Dec run added to the hairline-exact-line class above, measured, not inferred:**
+
+    415_inline_images  source line gap 19.99 pt
+                       declared 20.00 pt  (w:before=387tw + w:line=13 "exact" hairline 0.6485 pt)
+                       Google renders 31.99 pt  ->  it charges 12.64 pt = 1.149 em per line
+    same page: w:pgMar top 261.5 pt vs the source's first text top 250.18 pt = 11.32 pt low
+
+`413_tagged_pdf_actualtext` and `414_transparency_softmask` carry the identical signature (2 runs
+matched, both out, dy 9.82 / 21.82). These are the smallest documents in the class and the cheapest
+probes in the corpus: a change that moves a line box shows up as a changed `dy` with nothing else in
+the way. The one-document probe and its falsifier are in
+`FINDINGS/23DEC-EXACT-RULE-HAIRLINE-CHARGED-AS-A-FULL-LINE-BOX-413-414-415-fixer.md`.
+
+**Also unresolved, and it costs every run that reads the wrong file:** `tools/p2w-bench/RANKING-TXT.csv`
+sits one directory above the live store `tools/p2w-bench/txt/RANKING-TXT.csv` and disagrees with it by
+206 documents (213 rows / 64 failing, against 244 rows / 4 failing). Its own README says *"STALE. Do
+not read this file for the txt state."* This run read it first and quoted 64 failing `.txt` documents
+before catching it. The `.txt` leg is at **240 of 244** — 3 documents from target, not 10.
