@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 18:01 → running IST · 48 min**
+**23 Dec 2026 · slot 18:01 → running IST · 49 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **1** of 244 |
 | Engine the count describes | f4e0d0b33f6d2398 |
-| Age of that measurement | 10 min |
+| Age of that measurement | 12 min |
 | STALE | 27 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
@@ -31,7 +31,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       27 clean of 244 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       1 clean of 17 scored in Google;  235 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -56,6 +56,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -79,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:01 → running · 48 min |
+| Slot window | 18:01 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 43 |
 | Longest silence | **28.5 min** — from 18:10:59, after `stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0` |

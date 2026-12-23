@@ -1,7 +1,78 @@
+# Fixer report - 2026-12-23 18:01
+
+```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 18:01 → running IST · 48 min**
+**23 Dec 2026 · slot 18:01 → running IST · 49 min**
 
+
+## Stage, and the two refusal counts that decide it
+
+**STAGE B.** Refusals are zero on both renderers, and both counts are measured on the engine in the
+tree `f4e0d0b33f6d2398` with the corpus built (244 of 244 `.docx`), not carried: **Google refused 0 of
+244**, **LibreOffice refused 0 of 244**, and the clean counts are **28 in Google** and **70 in
+LibreOffice**. The gate is the frozen snapshot and it is not clear - **68 frozen, 23 still open, 138
+deferred** - and `classpick.py` refuses Stage C with `PENDING FIRST: 12 frozen row(s) carry no attempt
+record`. So Stage C is not open and no new class was taken.
+
+## Three pipeline defects found and landed - they were stopping the pipeline itself
+
+**1. A corrupt `ROUND.json` read as phase `measure`, and stood every run down at step 0.**
+`c7f719a` left the file ending `...3263934\n}4\n}`. `json.load` raised, `load()` swallowed it in a
+bare `except` and returned the default dict, whose phase is `measure` - while the file said `fix`.
+The fixer prompt's first step is "not fix -> say so and STOP", so every fire since 11:49 UTC would
+have stopped before reading anything.
+
+    before: round.py --phase -> measure        after: round.py --phase -> fix
+    load() repairs a complete-object-plus-garbage file (raw_decode) and says so on stderr;
+    save() writes a temp file and os.replace()s it, so a killed writer cannot leave a torn file.
+
+**2. One unfrozen debt was refusing every commit in the tree.** `regress.py --check` printed
+`65_two_col_full_width_figure_caption JOINED 4.91 -> 12.16` against a commit touching nothing under
+`app/`: HEAD's own table reads the identical 12.16, the build emits the same `word/document.xml`
+(`2633aa81d330f5eb`), and the 15 Nov baseline reads 4.91 with a different signature. Justified in
+`DEBT-JUSTIFIED.json` with that evidence and frozen at 12.16 (170 -> 171). Without it, nothing this
+run measured could be committed.
+
+**3. The charter was stale.** `charter.py --write`: the FIXER-BRIEF the next run reads first was
+quoting numbers two engine generations old; its Google line was a generation behind the store.
+
+## The attempt: `defect-group-big:text-position` (frozen), attempt 3 - REFUTED
+
+`18_displacement` is the only check that appears as a SOLE failure: 208 of 244 documents fail it, and
+44 of the 45 single-failure documents fail only it. There is no other route to a clean document.
+Measured this run: **59 documents carry a uniform `w:trHeight` grid that Google lays off its
+declaration, and all 59 fail `18_displacement`.** Google's staircase is
+`laidTw(d) = (round(d/15)+1)*15`, so a page pitch that is not a member of it is laid one bucket too
+tall on every row and the excess accumulates to the foot of the table. The arm made each row take the
+bucket below or above the pitch, whichever keeps the running sum on the page's own (255, 270, 255
+averages exactly 260). Built, corpus reconverted, 16 of 244 `word/document.xml` moved, 15 of 16
+scored in Google through release `dither23dec`: the clean count did not move, and one document lost a
+check - `table-across-page-break-repeated-header` 45/47 -> 44/47.
+
+**Why it could not work, in one number:** on `341_shipping_manifest` (25 rows, every one declaring
+260 tw, page pitch exactly 13.0 pt on 24 of 24 gaps) the arm declares **262 on every row, never
+247** - the below-bucket is under the row's own content line floor - and `laidTw(262) = 270`, exactly
+what `laidTw(260) = 270` already was. The declaration moved two twips inside one bucket; the laid
+height did not move. Reverted, corpus reconverted at HEAD, the 16 re-measured at HEAD (release
+`dither23dec-head`, 16 of 16): 244 of 244 current on both renderers, 0 refused.
+
+## Patches in hand, rows closed, what remains
+
+* **Patches in hand: 3, all landed** - the state repair, the debt justification + freeze, the charter
+  refresh. One engine arm built, measured and reverted.
+* **Rows closed: 0.** 23 of 68 frozen rows remain open and 12 carry no attempt record at all, which is
+  what keeps Stage C shut.
+* **Attempts: 1**, recorded on `defect-group-big:text-position` as `reverted`.
+* **Sub-agents: 2.** The first returned no shortlist - its sandbox had no repo copy - so the frozen-row
+  triage was done in-run instead; recorded as what it was. The second produced the ranked construct
+  list now in `FINDINGS/row-pitch-constructs-23DEC-...` and caught a real error in this run's own
+  finding (a table reading `0/0` against prose saying one check was lost). Its key result: every
+  declaration ever emitted for 341 (260, 250, 262) rounds to the **same** 13.5 pt bucket, and the
+  12.75 bucket has never been requested because the row's content line floor sits above it. That
+  separates "content-filled row" from "staircase rounding" for the first time - the next attempt.
+* **What remains:** 12 frozen rows without an attempt record, then Stage C to 243 of 244 on Google,
+  LibreOffice and .txt.
 
 ## Clean count
 
@@ -10,7 +81,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **1** of 244 |
 | Engine the count describes | f4e0d0b33f6d2398 |
-| Age of that measurement | 10 min |
+| Age of that measurement | 12 min |
 | STALE | 27 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
@@ -28,7 +99,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       27 clean of 244 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       1 clean of 17 scored in Google;  235 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -53,6 +124,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -76,7 +148,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:01 → running · 48 min |
+| Slot window | 18:01 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 43 |
 | Longest silence | **28.5 min** — from 18:10:59, after `stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0` |
@@ -113,3 +185,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
