@@ -3746,3 +3746,12 @@
 {"t": 1798042842.5913572, "ist": "21:50:42", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
 {"t": 1798042863.0833287, "ist": "21:51:03", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1798042876.4723065, "ist": "21:51:16", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1798043716.9851918, "ist": "22:05:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798043723.5199344, "ist": "22:05:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798043730.0109541, "ist": "22:05:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798043736.8593628, "ist": "22:05:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798043763.5440695, "ist": "22:06:03", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798043774.4607825, "ist": "22:06:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798043780.2455878, "ist": "22:06:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798043791.1799924, "ist": "22:06:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798043883.7803335, "ist": "22:08:03", "ev": "beat", "d": "writing the run report"}
