@@ -4,7 +4,6 @@
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:18 | fixer | slot claimed - fixer running |
 | 22 Dec 22:18 | fixer | attempt t09_page_furniture -> kept (2/2 moved) |
 | 22 Dec 23:09 | fixer | attempt t06_encoding -> kept (2/2 moved) |
