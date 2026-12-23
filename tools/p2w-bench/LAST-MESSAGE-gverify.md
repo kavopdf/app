@@ -12,8 +12,8 @@ so the matrix stage had nothing left to fill.
 | refused (page count) | 1 |
 | pass every check offered | 26 |
 | fail at least one | 217 |
-| LibreOffice pairs on the tree engine | 244 of 244 |
-| Google pairs on the tree engine | 243 of 244 |
+| LibreOffice measured on the tree engine | 244 of 244 |
+| pairs the two renderers share | 243 of 243 |
 
 Top five failing checks, by documents:
 
