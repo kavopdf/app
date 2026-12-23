@@ -1,16 +1,11 @@
 {
- "agents": [
-  "stagA-01 which of the 12 undecided frozen rows can actually ",
-  "txtcB-01 is the txt leg at 149, 233 or something else, and w"
- ],
- "attempts": 3,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798024811.2561479,
+ "started": "16:50",
+ "window_for_claim": 1798024811.2561479,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "15:00",
- "started_ts": 1798018255.6283278
+ "agents": [],
+ "docs_improved": 0
 }
