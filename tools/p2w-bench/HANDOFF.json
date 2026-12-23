@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18diB-01",
-   "class": "18di",
-   "angle": "B",
-   "question": "is the 18_displacement population instrument-artefact or real damage, per row, with the crossing commit",
-   "expected": "04:08",
-   "deployed": "04:13",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T04:13"
-  },
-  {
-   "id": "regrbisect which commit moved the score, read-only-01",
-   "class": "regression:041122-Account_Opening_Form",
-   "angle": "bisect which commit moved the score, read-only",
-   "question": "git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c44c with the diff and the mechanism",
-   "expected": "23:05",
-   "deployed": "04:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T04:52"
-  },
-  {
    "id": "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01",
    "class": "regression:22_invoice_four_columns_txtpos",
    "angle": "audit DEBT-JUSTIFIED.json for expired grounds, read-only",
@@ -271,6 +249,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-23T11:55"
+  },
+  {
+   "id": "grouA-01",
+   "class": "group",
+   "angle": "A",
+   "question": "which of the 14 undecided frozen defect-groups has a landable patch, and the mechanism",
+   "expected": "12:33",
+   "deployed": "12:54",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T12:54"
+  },
+  {
+   "id": "gateB-01",
+   "class": "gate",
+   "angle": "B",
+   "question": "falsify the snapshot proxy-excuse change - is it kind-blind or non-durable",
+   "expected": "12:40",
+   "deployed": "12:54",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T12:54"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -387,14 +387,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "04:13",
-   "text": "agent deployed: 18di / B - is the 18_displacement population instrument-artefact or real damage, per row, w"
-  },
-  {
-   "at": "04:13",
-   "text": "agent landed: regr / A -> FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md"
-  },
   {
    "at": "04:47",
    "text": "attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)"
@@ -626,6 +618,14 @@
   {
    "at": "11:55",
    "text": "agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via "
+  },
+  {
+   "at": "12:54",
+   "text": "agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec"
+  },
+  {
+   "at": "12:54",
+   "text": "agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable"
   }
  ],
  "plan": "",

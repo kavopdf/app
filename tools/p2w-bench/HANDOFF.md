@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18diB-01 | 18di | B | is the 18_displacement population instrument-artefact or real damage,  | 04:13 | 04:08 | running |  |
-| regrbisect which commit moved the score, read-only-01 | regression:041122-Account_Opening_Form | bisect which commit moved the score, read-only | git archaeology over 105 RANKING revisions and 149 engine commits; nam | 04:52 | 23:05 | running |  |
 | regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01 | regression:22_invoice_four_columns_txtpos | audit DEBT-JUSTIFIED.json for expired grounds, read-only | found 151 entries are free text with no ground field; 50 lean on a Goo | 04:52 | 23:44 | running |  |
 | read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01 | read-only-01 | 18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites | completed | 05:52 | 05:22 | running |  |
 | readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01 | read-only-02 | pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts | completed | 05:52 | 05:26 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | open-401-trifold-B | open:401_trifold_brochure | SUBAGENT-ROW-MATE-CLAIM | which construct makes Google drop text that IS in the docx, and the mi | 08:54 | 09:01 | landed | FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md |
 | 18_dA-01 | 18_displacement mechanism census | A | which of the 44 one-check-away documents can the live face-box lever c | 11:55 | 12:18 | running |  |
 | GoogA-01 | Google-leg regression cost | A | can a Google-only engine change be regression-checked cheaply - answer | 11:55 | 12:24 | running |  |
+| grouA-01 | group | A | which of the 14 undecided frozen defect-groups has a landable patch, a | 12:54 | 12:33 | running |  |
+| gateB-01 | gate | B | falsify the snapshot proxy-excuse change - is it kind-blind or non-dur | 12:54 | 12:40 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:09` attempt 1 on t06_encoding -> kept (2/2 moved)
-- `00:52` attempt 3 on open:bank-statement-5-pages -> kept (1/1 moved)
 - `01:05` agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching
 - `01:05` agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers
 - `01:05` agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:08` agent deployed: open:401_trifold_brochure / Google drops text in the .docx - which construct makes Google drop text that IS in the docx, and the minimal gene
 - `11:55` agent deployed: 18_displacement mechanism census / A - which of the 44 one-check-away documents can the live face-box lever close - ans
 - `11:55` agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via 
+- `12:54` agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec
+- `12:54` agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable
 
 ## Where the rest of the state lives
 
