@@ -153,9 +153,35 @@ def count_refusals():
 
 
 def limit_for(key):
-    """How many attempts this item gets. The kind is the part before the first colon."""
+    """How many attempts this item gets. The kind is the part before the first colon.
+
+    A KEY WITH NO COLON STILL HAS A KIND, AND THIS FUNCTION USED TO PRETEND IT DID NOT.
+
+    attempt.py writes ATTEMPTS.json keyed by the problem name from DEFECT-CLASSES.md, so a Stage A
+    arm lands as `00_page_count` - no colon. The old first line then took the WHOLE key as the kind,
+    found nothing in LIMITS, and fell through to MAX_ATTEMPTS (3). The row was parked at 3 while the
+    same work reached through pending.py got the page-count limit of 5.
+
+    Measured 23 Dec: `00_page_count` carried 217 attempts against a limit of 3 - seventy-two times
+    over. Seven documents were past ten attempts. That is not a queue moving, it is one row eating
+    the pipeline, and the skip rule that was supposed to stop it never applied to the row doing the
+    eating.
+
+    So the kind is looked for by NAME as well as by position: underscores and spaces are read as
+    hyphens, and a key that contains a known kind takes that kind's limit. Longest kind wins, so
+    `defect-group-big:x` cannot be read as `defect-group`.
+    """
     kind = key.split(':', 1)[0] if ':' in key else key
-    return LIMITS.get(kind, MAX_ATTEMPTS)
+    if kind in LIMITS:
+        return LIMITS[kind]
+    flat = kind.lower().replace('_', '-').replace(' ', '-')
+    best, best_len = None, 0
+    for k in LIMITS:
+        if k in flat and len(k) > best_len:
+            best, best_len = k, len(k)
+    if best:
+        return LIMITS[best]
+    return MAX_ATTEMPTS
 
 
 def item_id(kind, who):
