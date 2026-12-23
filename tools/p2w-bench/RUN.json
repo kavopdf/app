@@ -1,12 +1,12 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 1,
+ "class": "defect-group-big:text-position",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "01:58",
  "started_ts": 1798057728.1940804,
- "window_for_claim": 1798057728.1940804,
- "class": "defect-group-big:text-position"
+ "window_for_claim": 1798057728.1940804
 }
