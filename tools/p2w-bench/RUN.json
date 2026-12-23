@@ -1,25 +1,13 @@
 {
- "agents": [
-  "Tami1-01",
-  "Tami2-01"
- ],
- "attempts": 3,
- "class": "t12_word_invention",
- "counted": [
-  [
-   "t01_word_accuracy",
-   1
-  ],
-  [
-   "t12_word_invention",
-   1
-  ]
- ],
- "docs_improved": 2,
- "ended": "06:11",
- "ended_ts": 1797986476.2236145,
- "kept": 2,
- "started": "05:14",
- "started_ts": 1797983093.2723663,
- "window_for_claim": 1797983093.2723663
+ "started_ts": 1797987182.1858099,
+ "started": "06:23",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
