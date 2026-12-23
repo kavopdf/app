@@ -1,15 +1,11 @@
 {
- "agents": [
-  "defeA-02",
-  "defeB-02"
- ],
- "attempts": 3,
- "class": "defect-group:image",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798057728.1940804,
+ "started": "01:58",
+ "window_for_claim": 1798057728.1940804,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "started": "00:16",
- "started_ts": 1798051587.8342667,
- "window_for_claim": 1798051587.8342667
+ "agents": [],
+ "docs_improved": 0
 }
