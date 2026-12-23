@@ -3030,3 +3030,16 @@
 {"t": 1798011405.709834, "ist": "13:06:45", "ev": "beat", "d": "archive.py: housekeeping"}
 {"t": 1798011405.7341478, "ist": "13:06:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798011405.7588718, "ist": "13:06:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798012912.9071386, "ist": "13:31:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measuring final Google document very-long-single-column-table"}
+{"t": 1798012996.6770282, "ist": "13:33:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798012997.577084, "ist": "13:33:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798012998.4072576, "ist": "13:33:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798012998.5447614, "ist": "13:33:18", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013010.7842593, "ist": "13:33:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013011.6853251, "ist": "13:33:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013012.5148735, "ist": "13:33:32", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013012.6532257, "ist": "13:33:32", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013013.0455828, "ist": "13:33:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013013.886994, "ist": "13:33:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013014.7232783, "ist": "13:33:34", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798013014.865253, "ist": "13:33:34", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
