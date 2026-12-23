@@ -2540,3 +2540,6 @@
 {"t": 1797989814.3380442, "ist": "07:06:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797989928.6468337, "ist": "07:08:48", "ev": "beat", "d": "corpus-slice: 10 of 10 converted"}
 {"t": 1797989986.0914848, "ist": "07:09:46", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
+{"t": 1797990676.7838988, "ist": "07:21:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797990684.2183788, "ist": "07:21:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797990696.5151622, "ist": "07:21:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
