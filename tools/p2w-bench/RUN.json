@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "defeA-04",
+  "defeB-04"
+ ],
  "attempts": 4,
  "class": "defect-group-big:ledger",
  "docs_improved": 0,
