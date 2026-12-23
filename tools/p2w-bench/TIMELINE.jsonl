@@ -3262,3 +3262,5 @@
 {"t": 1798022898.8645782, "ist": "16:18:18", "ev": "beat", "d": "attempt: engine emits no hyperlinks; patching DocxWriter"}
 {"t": 1798022996.2121656, "ist": "16:19:56", "ev": "beat", "d": "attempt: engine emits no hyperlinks; patching DocxWriter"}
 {"t": 1798023014.8297853, "ist": "16:20:14", "ev": "beat", "d": "corpus-slice: 10 of 223 converted"}
+{"t": 1798023026.2533128, "ist": "16:20:26", "ev": "beat", "d": "corpus-slice: 20 of 223 converted"}
+{"t": 1798023028.5883484, "ist": "16:20:28", "ev": "beat", "d": "corpus-slice: 30 of 223 converted"}
