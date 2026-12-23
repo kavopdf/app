@@ -385,10 +385,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "17:48",
-   "text": "attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)"
-  },
-  {
    "at": "17:50",
    "text": "agent deployed: open:balance-sheet-and-profit-loss / A - which engine code places the header band, the body table start and the foot line"
   },
@@ -623,6 +619,10 @@
   {
    "at": "05:20",
    "text": "attempt 3 on defect-group-big:ledger -> lead"
+  },
+  {
+   "at": "05:25",
+   "text": "attempt 4 on defect-group-big:ledger -> lead"
   }
  ],
  "plan": "",

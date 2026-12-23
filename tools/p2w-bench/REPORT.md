@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 04:50 → running IST · 33 min**
+**24 Dec 2026 · slot 04:50 → running IST · 36 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **29** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 50 min |
+| Age of that measurement | 53 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 210 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gverify: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -52,6 +52,7 @@
 | 05:10 | **lead** | 0/0 | ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches |
 | 05:13 | **lead** | 0/0 | ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measuremen |
 | 05:20 | **lead** | 0/0 | ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where  |
+| 05:25 | **lead** | 0/0 | ATTEMPT 4 (24 Dec) - THE REPORT'S OWN LIVE-STAGE SENTENCE USED A WEAKER REFUSAL RULE THAN ITS OWN REFUSAL COUNT. report.py's 'Live stage now: ...' loop kept a refusal whose engine string matched the tree and ignored the docxml route gverify._record_current applies. Measured before: gverify --report  |
 
 ## Why nothing moved, in this run's own words
 
@@ -59,6 +60,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -119,12 +122,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:50 → running · 33 min |
+| Slot window | 04:50 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 98 |
+| Tool beats | 106 |
 | Longest silence | **6.7 min** — from 04:52:36, after `corpus-slice: 1 of 1 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **15 min of 31 = 50%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **17 min of 34 = 52%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,10 +135,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `##########` |
 | build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **2 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **12 min** | `########` |
-| record - attempt, handoff, class rows | **2 min** | `##` |
+| record - attempt, handoff, class rows | **3 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

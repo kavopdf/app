@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:19` agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr
 - `14:19` agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
 - `14:20` agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
 - `15:41` agent deployed: stageB / A - which of the 12 undecided frozen rows can actually be closed, and in what order
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:10` attempt 1 on defect-group-big:ledger -> lead
 - `05:13` attempt 2 on defect-group-big:ledger -> lead
 - `05:20` attempt 3 on defect-group-big:ledger -> lead
+- `05:25` attempt 4 on defect-group-big:ledger -> lead
 
 ## Where the rest of the state lives
 

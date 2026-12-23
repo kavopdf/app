@@ -6,19 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:33 | fixer | build-engine | started |
-| 24 Dec 01:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:33 | fixer | build-engine | started |
-| 24 Dec 01:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:33 | fixer | build-engine | started |
-| 24 Dec 01:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:34 | fixer | build-engine | started |
-| 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:34 | fixer | build-engine | started |
-| 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:34 | fixer | build-engine | started |
-| 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:34 | fixer | build-engine | started |
 | 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 01:34 | fixer | build-engine | started |
 | 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +393,16 @@
 | 24 Dec 05:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:21 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
 | 24 Dec 05:22 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 24 Dec 05:24 | fixer | build-engine | started |
+| 24 Dec 05:24 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 05:24 | fixer | build-engine | started |
+| 24 Dec 05:24 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 05:25 | fixer | build-engine | started |
+| 24 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 05:25 | fixer | build-engine | started |
+| 24 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 05:25 | fixer | build-engine | started |
+| 24 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 05:25 | fixer | attempt | defect-group-big:ledger -> lead (0/? moved) |
+| 24 Dec 05:25 | fixer | build-engine | started |
+| 24 Dec 05:25 | fixer | build-engine | engine unchanged, compile skipped |
