@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "18_dA-01",
+  "GoogA-01"
+ ],
  "attempts": 2,
  "class": "",
  "docs_improved": 0,

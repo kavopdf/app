@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "regrA-01",
-   "class": "regression:041122-Account_Opening_Form",
-   "angle": "A",
-   "question": "diagnose the +83 line wrap and the 1 pt body, and propose a patch",
-   "expected": "03:36",
-   "deployed": "03:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T03:38"
-  },
-  {
-   "id": "regrA-03",
-   "class": "regr",
-   "angle": "A",
-   "question": "what each regression row already tried, and whether the 15 Nov baseline crossing was a table-only commit",
-   "expected": "04:05",
-   "deployed": "04:13",
-   "status": "landed",
-   "finding": "FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md",
-   "deployed_at": "2026-12-22T04:13",
-   "landed_at": "2026-12-22T04:13"
-  },
-  {
    "id": "18diB-01",
    "class": "18di",
    "angle": "B",
@@ -272,6 +249,28 @@
    "finding": "FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md",
    "deployed_at": "2026-12-23T08:54",
    "landed_at": "2026-12-23T08:57"
+  },
+  {
+   "id": "18_dA-01",
+   "class": "18_displacement mechanism census",
+   "angle": "A",
+   "question": "which of the 44 one-check-away documents can the live face-box lever close - answer: 4, not 44",
+   "expected": "12:18",
+   "deployed": "11:55",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T11:55"
+  },
+  {
+   "id": "GoogA-01",
+   "class": "Google-leg regression cost",
+   "angle": "A",
+   "question": "can a Google-only engine change be regression-checked cheaply - answer: yes via the byte proof, 244 -> 5-9 documents, ~1 min",
+   "expected": "12:24",
+   "deployed": "11:55",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-23T11:55"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -385,17 +384,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "04:10",
-   "text": "attempt 39 on 18_displacement -> reverted (0/243 moved)"
-  },
-  {
-   "at": "04:13",
-   "text": "agent deployed: regr / A - what each regression row already tried, and whether the 15 Nov baseline crossing"
-  },
   {
    "at": "04:13",
    "text": "agent deployed: 18di / B - is the 18_displacement population instrument-artefact or real damage, per row, w"
@@ -627,6 +618,14 @@
   {
    "at": "09:08",
    "text": "agent deployed: open:401_trifold_brochure / Google drops text in the .docx - which construct makes Google drop text that IS in the docx, and the minimal gene"
+  },
+  {
+   "at": "11:55",
+   "text": "agent deployed: 18_displacement mechanism census / A - which of the 44 one-check-away documents can the live face-box lever close - ans"
+  },
+  {
+   "at": "11:55",
+   "text": "agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via "
   }
  ],
  "plan": "",

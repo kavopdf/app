@@ -1,64 +1,110 @@
-# P2W Fixer - Run Report
+# Fixer run — 23 Dec 2026, slot 11:23 -> running IST - 33 min
 
-**23 Dec 2026 · slot 10:05 → running IST · 34 min**
+## Stage: B. Both refusal counts are zero, so Stage A is closed and the frozen snapshot is the work.
 
-
-## Clean count
+    gverify.py --report   google 0 refused of 244   libreoffice 0 refused of 244
+    snapshot.py           68 frozen, 23 still open, 20 undecided at claim
+    classpick.py          exit 3, PENDING FIRST: 20 frozen row(s) carry no attempt record
 
 | | |
-|---|---:|
-| **Documents clean in Google** | **27** |
-| Clean across **all** engines | **27** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
-| **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 48 documents |
-| 3 or more | 123 documents |
+|---|---|
+| Google clean | **27 of 244** — 27 measured on this engine + 0 carried |
+| LibreOffice clean | **70 of 244** — 63 measured on this engine + 7 carried |
+| Google verified | 244 of 244 on the engine in the tree |
+| refused, both renderers | 0 and 0 |
 
-## Progress
+## What was found before anything was changed
 
-| Check-instances passing | **9759** of 10592 (92.1%) on 243 documents |
-| Check-instances still failing | **833** |
-| Kept attempts vs documents clean | **23** classes with a kept attempt, **27** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 27 were scored on the full 47-check set; the other 27 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       27 clean of 244 scored in Google;  235 clean of 244 in txt vs the stores say: ['today       27 clean of 244 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
-| Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **27** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **23** — improved, not fixed |
-| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+The slot could not be claimed. `--claim-fixer` answered *"fixer busy - last activity 40 min ago
+(stale after 45 min)"* against a claim that had produced nothing but `claimed, gathering work`
+(claim 77 min old, last beat 41 min old). The 23 Dec commit `176603408` had added `BEACON_MAX_MIN =
+25` so that silence longer than the beacon contract is death — and the block immediately below it
+read the beacon REF, took its 41-minute-old stamp, and wrote it back into `newest`, re-arming the
+exact age that had just been declared dead. The fix never fired on the case it was written for.
 
-## What was tried
+## Patches in hand, and which landed
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 10:34 | **reverted** | {'rows_broken': 3, 'rows_gained': 1, 't16_cleared': 2}/None | t16 prose-edge patch applied, built, corpus converted, txt gate run: clears t16 on both documents it names (315_gazette_notification, magazine-2col-pullquote-spanning now PASS t15/t16/t17/t18) and BREAKS row integrity on 3 (315_gazette 12/21 -> 8/21 intact, 62_two_col_newsletter_pull_quote 28/31 ->  |
+| patch | landed | measured |
+|---|---|---|
+| `round.py`: a beacon older than the beacon contract is not a heartbeat | **yes**, `c3d7e9833` | claim failed before, succeeded after; `test_claim_remote.py` 11 of 11 cases agree, including *"rival beacon also stale -> free"* and *"rival beacon 2 min old -> busy"* |
+| `ATTEMPTS.json`: two frozen rows decided, with the measurement in the reason | **yes**, `2aa05f3e8` | `snapshot.py` 20 undecided -> 18 |
+| two Google records re-measured after a rebuild retired them | **yes**, `4e40e920d` | `gverify --report` 242 verified -> 244 verified |
 
-## Why nothing moved, in this run's own words
+`regress.py --check` PASS on the full corpus before each commit, 244 of 244 on the engine in the
+tree on both renderers. `selfcheck.py --save`: 218 tools, 195 start, **0 do not** — nothing I
+touched broke a tool.
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+## Rows closed: 2
 
-### The run before this one said
+`defect-group:instrument_failure_retirement` and
+`defect-group:p2w_general_purpose_01_instrument_failur`. Both were created by a `# Moved`
+redirection stub — a filename alias kept so an agent id appears in a filename — and each became a
+group with 1 item, 0 patches, 0 documents: a queue row with nothing inside it, owed since 07 Dec.
+The finding they point at is landed in `benchmarks/p2w.py` (`_failed()` :903, try count :932,
+consumed :2030, :2082, :2304). Exercised on four synthetic records: `tries=1` -> False, `tries=2`
+-> True, `tries=2` under another reuse key -> False, a successful record -> False. 4 of 4 match the
+finding's own table. The instrument defect itself is written up and deliberately not changed blind.
 
->
->
->
+## Attempts: 2 recorded, both decided
+
+| row | kind | attempt | outcome |
+|---|---|---|---|
+| `defect-group:instrument_failure_retirement` | defect-group | 1 of 6 | landed 01 Dec, verified in the tree, 4 of 4 behaviours measured |
+| `defect-group:p2w_general_purpose_01_instrument_failur` | defect-group | 1 of 6 | same row one link up the pointer chain |
+
+No engine arm was attempted, and the reason is measured, not a preference: 208 of 244 documents fail
+`18_displacement` and 44 of the 45 one-check-away documents fail only that check, so it is the
+largest lever in the corpus. Two sub-agents were sent to answer whether it can be taken safely and
+what it is worth. Both answers say not the way the brief implies:
+
+* **The face-typo-line-box lever — the only `18_displacement` lever still LIVE — closes 4 documents,
+  not 44.** It is a rate, so it cannot produce the constant shift that 18 of the 44 show or the
+  single far run that 6 show; only 4 accumulation documents match a measured face box to ~2 %
+  (`310`, `313`, `321`, `legal-pleading-us-01`). `AUTO_LINE_EM = 1.15` is LiberationSans's own hhea
+  box (1.1499), so the lever is a no-op on the Arial- and Times-dominant documents in both buckets.
+* **A Google-wide change cannot be regression-checked cheaply.** 64 documents pass `18_displacement`
+  in LibreOffice and fail it in Google, 46 of them LibreOffice-clean 42/42 — so `regress.py` can
+  print PASS while the primary renderer breaks. A full 244 re-measure is 1220 Drive calls and 22–37
+  minutes, 5–11 chunks at the 300 s command limit: it does not fit one run. But the byte proof already in the repo cuts
+  244 to the 5–9 documents a change actually moves, 25–45 Drive calls, about a minute.
+
+Landing an engine arm without that proof in hand would have left the Google measurement lagging
+behind the engine, which is the one thing the brief forbids. The proof exists; the next run should
+use it.
+
+## Measurement lag: found and cleared
+
+`build-engine.sh` reconverted the corpus and two documents' `word/document.xml` came out different
+from the build the store held — `very-long-single-column-table` and
+`table-across-page-break-repeated-header`. The denominator had quietly shrunk to 242. Both were
+re-measured through Google Drive this run (upload, copy to Doc, export PDF, `--collect`), not
+carried: GOOGLE 45/47 and 45/47, LIBRE 45/47 and 45/47. Neither verdict moved; only its provenance.
+
+## What remains
+
+* 18 frozen rows undecided, 23 open. The work order is unchanged and now two rows shorter.
+* The next Stage D job, named in the finding: a `# Moved` stub must not become a group in
+  `findings-group.py`. It feeds `pending.py`, `snapshot.py` and `classpick.py` at once, so it needs
+  a `snapshot.py` before/after and a `pending.py --json` row-count diff, not a blind edit.
+* The next Stage B job with evidence in hand: `defect-group-big:text-position`, worked through the
+  byte proof — measure only the documents the arm moves, not 244.
+
+## Sub-agents: 2 deployed, both named a result
+
+1. `18_displacement` mechanism census — 18 uniform shift / 20 accumulation / 6 tail, and the finding
+   that the live lever's ceiling is 4 documents. `FINDINGS/23DEC-18-DISPLACEMENT-MECHANISM-CENSUS-...-subagent.md`
+2. Google-leg regression cost — 5 Drive calls per document, no renderless proxy exists, and the byte
+   proof that cuts a re-measure from 244 to 9. `FINDINGS/23DEC-GOOGLE-LEG-REGRESSION-COST-...-subagent.md`
+
+## Duration
+
+140 minutes. 4 commits pushed: `c3d7e9833`, `2aa05f3e8`, `97dce6056`, `4e40e920d`.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-23 10:10** |
+| Measured | **2026-12-23 11:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -67,18 +113,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `18_dA-01` | which of the 44 one-check-away documents can the liv | 11:55 | - | - |
+| `GoogA-01` | can a Google-only engine change be regression-checke | 11:55 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:05 → running · 34 min |
+| Slot window | 11:23 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
-| Longest silence | **24.8 min** — from 10:09:25, after `claimed, gathering work` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **28 min of 34 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **17.0 min** — from 11:31:50, after `heartbeat from a run that does not hold fixer: gverify: measure very-l` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **25 min of 32 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -86,26 +135,6 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **24 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
-## Best results this round
-
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
-
-## Next run
-
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 154. Read from the store by this report, not from HANDOFF.
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

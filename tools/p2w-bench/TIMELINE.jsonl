@@ -2910,3 +2910,19 @@
 {"t": 1798006845.843941, "ist": "11:50:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798006866.3853953, "ist": "11:51:06", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798006866.437859, "ist": "11:51:06", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798007080.769183, "ist": "11:54:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798007091.7523801, "ist": "11:54:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798007126.1150103, "ist": "11:55:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798007126.1369257, "ist": "11:55:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798007135.2708206, "ist": "11:55:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798007135.3019571, "ist": "11:55:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798007139.7672877, "ist": "11:55:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798007139.7940698, "ist": "11:55:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798007171.4338818, "ist": "11:56:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798007181.9880278, "ist": "11:56:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798007197.2591708, "ist": "11:56:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798007207.651854, "ist": "11:56:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798007236.0049207, "ist": "11:57:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798007246.5153713, "ist": "11:57:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798007265.1795824, "ist": "11:57:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798007275.677428, "ist": "11:57:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
