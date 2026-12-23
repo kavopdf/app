@@ -1,7 +1,51 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 04:02 → running IST · 26 min**
+**24 Dec 2026 · slot 04:02 → 04:32 IST · 29 min**
 
+
+## Stage, and the two numbers that decide it
+
+**STAGE B - the frozen snapshot.** Google refused **0** of 243 and LibreOffice refused **0** of 244 on
+the page count, so Stage A is closed and the gate is the 07 Dec snapshot: **68 frozen, 23 open,
+4 undecided** (was 5 at the start of this run). `classpick.py` still answers `PENDING FIRST: 4 frozen
+row(s) carry no attempt record` - `defect-group-big:ledger`, `defect-group:audit`,
+`defect-group:colour`, `defect-group:header-footer`.
+
+## The row this run took: `defect-group-big:encoding` (0 attempts -> 1)
+
+`script-telugu-03` is the only `.txt` document failing on `t12_word_invention` alone: the `.txt`
+carries `పిల్లల` and the source census reads `పిల్ల` - one `ల` short. The page's own `/ActualText`
+declares the character (`/Span <</ActualText <FEFF0C4D0C32>>> BDC ... 266.8 520.689 Tm ... <51> Tj
+EMC`, glyph 0x51 has no /ToUnicode entry, and the next text object starts with glyph 1B = `ల`). A 6x
+render of the line reads `పిల్లల`. **The writer is right and the census is wrong**: `get_text()` and
+`get_text("rawdict")` both drop the character, and `glyph_truth`'s dedupe is not the cause (it reads a
+string that is already short).
+
+**The change, measured and reverted.** `verify_txt.py` gained `_actualtext_at(pg)` (the page's
+`/ActualText` declarations keyed by `Tm` x) and the span walk took a declaration's text when a trace
+span was not in the declaration page. Measured all 244 `.txt` with `verify_txt.compare()`: clean
+**240 -> 240**, the same four failing, `script-telugu-03` census **1028 -> 1037 chars** and the word
+mangled to `పిల్లూడా`, t12 still 1 invented. Reverted; corpus re-measured at 240 clean / 4 failing,
+`regress.py --check` PASS.
+
+**Why it failed**: 51 of the page's 57 spans miss the declaration for unrelated reasons (out-of-order
+spans, a span split across two text objects) and the `Tm` x is not an identity - the page draws the
+same line twice, so one x carries several declarations. The next attempt must build the splice in
+content order (BDC...EMC), not by x.
+
+**Patches in hand: 0. Landed: 0.** The work is banked as
+`FINDINGS/defect-group-big:encoding-24DEC-SCRIPT-TELUGU-03-T12-IS-A-CENSUS-GAP-24DEC-fixer.md`.
+
+## Clean count (Google first, LibreOffice second)
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **28** of 244 on the engine in the tree `f909929be1cbc03c` |
+| **Documents clean in LibreOffice** | **74** on the engine in the tree, 0 refused |
+| Google refused (page count) | **0** of 243 |
+| LibreOffice refused (page count) | **0** of 244 |
+| **.txt clean** | **240** of 244, 4 failing |
+| Frozen snapshot | 68 frozen, **23 open**, **4 undecided** |
 
 ## Clean count
 
@@ -10,7 +54,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 54 min |
+| Age of that measurement | 59 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -55,6 +99,8 @@
 
 >
 >
+>
+>
 > The one attempt this run was the question the previous run left open, and it now has an answer:
 > the column patch does not land, and the measurement that says so is Google's.
 >
@@ -92,7 +138,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 04:13** |
+| Measured | **2026-12-24 04:30** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -110,12 +156,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:02 → running · 26 min |
+| Slot window | 04:02 → 04:32 · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 61 |
 | Longest silence | **9.7 min** — from 04:15:35, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 25 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 29 = 49%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,8 +169,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `########` |
 | record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
@@ -136,6 +182,25 @@
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
+
+## What remains
+
+* **4 frozen rows still carry no attempt record** - `defect-group-big:ledger`, `defect-group:audit`,
+  `defect-group:colour`, `defect-group:header-footer`. Agent B read `colour` and `header-footer`:
+  neither has an unapplied, unrefuted engine patch (colour: 0 patch files, the tick-tab-stop lever is
+  already in the tree, the `&& !cellPlaced` edit is refuted by the 21 Dec sweep; header-footer: its
+  one patch is a JUnit guard, and the quarter-gate at `DocxWriter.java:2814` regresses share5 on 7
+  documents). Both rows close by the attempts their kind's limit earns, or by a fresh measurement.
+* **23 frozen rows are still open** in the live queue (`open:401_trifold_brochure`, `txt:eq-inline-01`,
+  and the defect-group rows whose documents are still open).
+* **`defect-group-big:encoding` attempt 2** - build the census splice in content order from
+  `get_texttrace()` + `/ActualText`, gated on `b"/ActualText" in pg.read_contents()`; 12 of 244
+  documents carry any `/ActualText` (989 declarations) and the other 232 are byte-identical. Agent A
+  measured that a per-glyph splice moves script-telugu-03 to PASS (census 1028 -> 1029) and no other
+  document.
+* Two Google verdicts are one engine behind the tree (`318_court_summons_form`, `331_pid_diagram`,
+  both `64b0ff96fafdab9b`) - a `gverify.py --collect` re-verdict is the open measurement.
+
 ## Next run
 
 **Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 159. Read from the store by this report, not from HANDOFF.
@@ -146,3 +211,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

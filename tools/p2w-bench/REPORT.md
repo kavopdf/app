@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 04:02 → running IST · 26 min**
+**24 Dec 2026 · slot 04:02 → 04:32 IST · 29 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 54 min |
+| Age of that measurement | 59 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -58,6 +58,8 @@
 
 >
 >
+>
+>
 > The one attempt this run was the question the previous run left open, and it now has an answer:
 > the column patch does not land, and the measurement that says so is Google's.
 >
@@ -95,7 +97,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 04:13** |
+| Measured | **2026-12-24 04:30** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -113,12 +115,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:02 → running · 26 min |
+| Slot window | 04:02 → 04:32 · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 61 |
 | Longest silence | **9.7 min** — from 04:15:35, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 25 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 29 = 49%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,8 +128,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `########` |
 | record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
