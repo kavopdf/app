@@ -2280,6 +2280,18 @@
   "last_attempt": "2026-12-09T00:06Z",
   "state": "open"
  },
+ "defect-group-big:gate": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 12:49",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 - A GATE ROW THAT COULD NEVER BE DECIDED. Changed tools/p2w-bench/snapshot.py + pending.py, built nothing (no engine change), measured before/after on the same tree. Before: snapshot.py counted 18 frozen ids undecided for ever, three of them (page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables) because pending.py had re-keyed each document to a regression-proxy row - a kind skip.py's LIMITS gives ZERO attempts, so the gate demanded a record its own ledger forbids. pending.py --json now emits proxy_docs beside the proxy count (additive; count 163 / all 228 unchanged, checked every consumer: classpick, handoff, attempt read only 'pending'). snapshot.py now excuses a frozen id whose document is a live proxy row, restricted to the kinds a Google verdict can speak for (page-count, regression, open) - NOT page-count-lo or txt, which are invisible in the Google store. After: undecided 18 -> 15, open 23. regress.py --check PASS. A reviewer pass refuted the first version as kind-blind and it was narrowed before landing; 8 assertions added to test_snapshot_nonwork.py (0 failures). This closes one gate item of the 82, not the group: the group's other items are untouched and the row stays open at 1/10."
+   }
+  ],
+  "last_attempt": "2026-12-23T07:19Z",
+  "state": "open"
+ },
  "defect-group-big:ocr": {
   "attempts": 1,
   "history": [],
