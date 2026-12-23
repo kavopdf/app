@@ -2164,7 +2164,18 @@ def main(argv):
         L.append("")
         L.append("| | |")
         L.append("|---|---:|")
-        L.append("| **Documents clean in Google** | **%d** |" % _clean_now)
+        # THE LABEL NAMED THE WRONG MEASURE, AND TWO NUMBERS ON ONE PAGE DISAGREED BECAUSE OF IT.
+        #
+        # Measured 23 Dec: this row printed "Documents clean in Google: 27" while `gverify.py --report`
+        # printed "21 pass every check offered" - and the same report admitted four lines lower that
+        # "0 of those 27 were scored on the full 47-check set". Both were right about different things:
+        # 27 counts the checks that APPLIED to each document, 21 counts every check OFFERED. The goal
+        # is stated as "243 of 244 pass every check offered", so the unqualified headline was the
+        # laxer number wearing the stricter number's name.
+        #
+        # The row now says which measure it is. `gverify.py --report` remains the tool of record for
+        # the "every check offered" figure the goal is written in.
+        L.append("| **Documents clean in Google (every applicable check)** | **%d** |" % _clean_now)
         # TWO CLEAN COUNTS, ALWAYS BOTH, NEVER ONE (OWNERSHIP.md 4g).
         #
         # The user, 21 Dec: "Google and LO render par kitne documents clean hai isko 2 type se bataye -
