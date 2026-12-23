@@ -1,42 +1,43 @@
-## The clean count
+## Watchdog 24 Dec, 00:06 IST - the pipeline is moving; the primary metric cannot be read
 
-TRUTH: clean 0 of 244, engine ded5e02b6021dfbd, measured 9 min ago.
-STALE: 28 rows pass every check offered but were measured on another engine, so this number is not the current count and must not be quoted alone.
+**Clean count.** truthnow prints clean 0 of 244 on engine ded5e02b6021dfbd, measured 12 min ago, with
+STALE - 28 rows carry a different engine. The two lines travel together: on the engine in the tree no
+document is clean, and every row that passes was measured on another build.
 
-## The five stages
+**Stages.** measure-google unreadable 32 of 244, matrix done 244 of 244 with 241 of them on the engine in
+the tree, classify waiting, fix moving at 3 attempts in 3 h, txt moving at 240 clean and 4 failing.
 
-| stage | state | progress |
-|---|---|---|
-| measure-google | unreadable | 28 of 244; most verdicts carry a docx hash that is not on this pod |
-| matrix | done | 244 of 244 |
-| classify | waiting | - |
-| fix | moving | 5 attempt(s) in 3 h |
-| txt | moving | 240 clean, 4 failing |
+**Trend, today against 22 Dec.** docx open 161 -> 161, txt failing 9 -> 4, google 244 -> 244, google
+clean 26 -> 28. progress appended nothing - the UTC day already has its row - so no past row was touched.
 
-Phase fix, round 1 of 3.
+**Phase.** fix. round.py --phase prints nothing else.
 
-## The trend, today against 22 Dec
+**Slots.** The last two closed slots produced nothing and the one before them did the same: 2 attempts
+across the last two, 4 attempts across the 3, 136.4 min of slot, 0 documents improved. That is the stall
+condition the brief names and it is written into BLOCKERS.md with the attempts and the minutes.
 
-docx open 161 -> 161. txt failing 9 -> 4. google 244 -> 244. google clean 26 -> 28.
+**The record instrument was lying, and is repaired.** The 22:58 run was sealed dead 10.5 min in at 0
+attempts while it was still working; its own RUN.json carried the attempt and it released the slot itself
+under an hour in. round.py kept the early seal and threw the run's own record away, and a run that
+releases normally wrote no record at all. Both paths now go through one upsert that keeps whichever
+record knows more about the run, and the two tests that already failed on the baseline still fail
+identically after the change. The false historical record was corrected from the run's own file, with the
+old values kept on the record.
 
-Two of the four columns moved today, both in the right direction, and the txt leg is at 4 failing against 9. The .docx open line is flat for the fifth row.
+**No cron tool, for the second pass running.** STEP 3 and STEP 4 A and B did not run and could not run:
+tool_call for cron returns TOOL_NOT_FOUND. Nothing about either fixer cron's platform health is known
+from this pass and this report does not clear them. That is a missing tool, not a decision for a person,
+and BLOCKERS.md carries the exact calls it would have made.
 
-## The last slot was recorded dead while it was working, and I corrected the record
+**STEP 5, decided.** Clean 0 of 244 on the engine in the tree means the google clean figure progress
+reports belongs to an older engine, so nobody can say whether this build improves the renderer that
+matters. The cause is the pod rather than the pipeline - the corpus is not built here - and building it
+is the measure stage's work on a pod that ends with this turn, so the watchdog did not build it. The flat
+docx open line stays recorded as a share-at-5px column that cannot see the defects being fixed, while the
+txt leg moved and one more class closed. What would overturn it: a pass that finds clean above 0 on the
+engine in the tree, which would make the flat line a real stall in the primary metric.
 
-RUN-HISTORY carried the 19:59 occupancy as killed, never released the slot, found dead, no beat, with 0 attempts and a duration of 3.4 min. Its own live record, same started_ts, carried attempts 2 and two agents, and the run committed five times before releasing the slot itself at 21:00. It was alive for 60.5 min.
-
-The archive path closes any open record it finds at the next claim or force release, and only protects a claim whose started_ts is within two minutes of the occupant's own first claim, so a release from outside that window seals a live run. I restored attempts, agents, ended_ts, duration and how it ended from the run's own record and left docs_improved at 0, so the slot still reads as having produced nothing: 2 attempt(s), 0 document(s) improved.
-
-The last two closed records do not both carry produced_nothing - the 18:01 force-released run improved documents in 35\_rotation and kept a fix - so the three-empty-slots entry earlier today has cleared on its own. But until the archive path stops sealing live runs, the empty-slot count overstates the stall and must not be used to park a class.
-
-## The flat line, decided
-
-I rebuilt the ranking table first, so the flat .docx open reading is not a stale-table artefact. It is the real value of a share@5px distribution measure, and it has not moved while google clean moved 26 -> 28 and the txt leg moved 9 -> 4. Not parked: .docx open is not a named class, and the corpus is moving on both other measures. What would overturn it: two more rows with .docx open at 161 and google clean flat.
-
-## What I could not do
-
-This watchdog has no cron tool. STEP 3 and STEP 4 A and B did not run and could not run. The call that was not available is cron(action="list") to read last_run_status, last_run_at and next_fire_at for both fixer crons, and for a zombie cron(action="delete") then cron(action="create") with the same name, schedule and prompt. Nothing about either fixer cron's platform health is known from this pass and this entry does not clear them. That is a missing tool, not a decision waiting for a person.
-
-I also ran round.py --release-fixer without --force against a slot that was already free - the 19:59 run had released it a minute before this clone - so nothing live was taken, and it printed "fixer released" rather than refusing. Recorded in BLOCKERS.md.
-
-round.py --reopen was not run: phase is fix, not done. No engine file and no measurement tool was edited. progress.py --amend was run once, because today's row stored a txt count of 9 against a live 4, and it named what it used to say. No past row was touched.
+**Done this pass.** docs-rank rebuilt because the table read STALE and health now reads it as up to date;
+the false slot record corrected; round.py repaired and tested; BLOCKERS.md written; commit d4afba92f
+pushed. Nothing under engine was touched, no verify or progress tool was edited, no cron was paused, and
+the fixer slot was left free for the next relay fire.

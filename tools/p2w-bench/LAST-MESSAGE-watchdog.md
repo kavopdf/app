@@ -1,58 +1,43 @@
-# P2W Watchdog - Run Report
+## Watchdog 24 Dec, 00:06 IST - the pipeline is moving; the primary metric cannot be read
 
-**21 Dec 2026 · 21:10 IST**
+**Clean count.** truthnow prints clean 0 of 244 on engine ded5e02b6021dfbd, measured 12 min ago, with
+STALE - 28 rows carry a different engine. The two lines travel together: on the engine in the tree no
+document is clean, and every row that passes was measured on another build.
 
-> **Nothing is stopped.** One row cannot be read on this pod, and both outcome counters are flat for a third day.
+**Stages.** measure-google unreadable 32 of 244, matrix done 244 of 244 with 241 of them on the engine in
+the tree, classify waiting, fix moving at 3 attempts in 3 h, txt moving at 240 clean and 4 failing.
 
-## Stages
+**Trend, today against 22 Dec.** docx open 161 -> 161, txt failing 9 -> 4, google 244 -> 244, google
+clean 26 -> 28. progress appended nothing - the UTC day already has its row - so no past row was touched.
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | unreadable | 27 of 244 | 0.5 h |
-| matrix | done | 244 of 244 (234 on the engine in the tree) | 0.5 h |
-| classify | waiting |  | 1.2 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 233 clean, 11 failing | 0.5 h |
+**Phase.** fix. round.py --phase prints nothing else.
 
-## Trend
+**Slots.** The last two closed slots produced nothing and the one before them did the same: 2 attempts
+across the last two, 4 attempts across the 3, 136.4 min of slot, 0 documents improved. That is the stall
+condition the brief names and it is written into BLOCKERS.md with the attempts and the minutes.
 
-| | 2026-12-20 | 2026-12-21 | |
-|:--|--:|--:|:--|
-| Google clean | 21 | **21** | no change |
-| Google measured | 244 | **244** | no change |
-| .docx open | 161 | **161** | no change |
-| .txt failing | 11 | **11** | no change |
+**The record instrument was lying, and is repaired.** The 22:58 run was sealed dead 10.5 min in at 0
+attempts while it was still working; its own RUN.json carried the attempt and it released the slot itself
+under an hour in. round.py kept the early seal and threw the run's own record away, and a run that
+releases normally wrote no record at all. Both paths now go through one upsert that keeps whichever
+record knows more about the run, and the two tests that already failed on the baseline still fail
+identically after the change. The false historical record was corrected from the run's own file, with the
+old values kept on the record.
 
-`.docx open` has now read 161 on three consecutive rows, and `.txt failing` 11. Four fixer attempts
-in three hours moved neither. Google clean rose on the previous row, so the store does register an engine change when one
-lands - today's flatness is not the instrument.
+**No cron tool, for the second pass running.** STEP 3 and STEP 4 A and B did not run and could not run:
+tool_call for cron returns TOOL_NOT_FOUND. Nothing about either fixer cron's platform health is known
+from this pass and this report does not clear them. That is a missing tool, not a decision for a person,
+and BLOCKERS.md carries the exact calls it would have made.
 
-## What this pass did
+**STEP 5, decided.** Clean 0 of 244 on the engine in the tree means the google clean figure progress
+reports belongs to an older engine, so nobody can say whether this build improves the renderer that
+matters. The cause is the pod rather than the pipeline - the corpus is not built here - and building it
+is the measure stage's work on a pod that ends with this turn, so the watchdog did not build it. The flat
+docx open line stays recorded as a share-at-5px column that cannot see the defects being fixed, while the
+txt leg moved and one more class closed. What would overturn it: a pass that finds clean above 0 on the
+engine in the tree, which would make the flat line a real stall in the primary metric.
 
-* Read `health.py`, `health.py --stalled`, `progress.py`, `round.py --phase`, `pending.py` and `classpick.py`. Nothing was measured, classified, fixed or shipped.
-* STEP 4C was not due: the phase is fix, not done, so `round.py --reopen` had nothing to reopen.
-* STEP 4D was not needed: the fixer slot is free and no dead claim holds it, so `--release-fixer --force` was not run. The relay claimed the slot and landed the gate fix.
-
-## What this pass decided
-
-**No `cron` tool is in this pass's tool list.** No cron state was read, nothing was paused, resumed,
-deleted or recreated, and nothing was left paused. Whether the two fixer crons are enabled and firing
-is unverified from here: the only evidence of a live fixer is the claim, the beacon and the commits,
-which is repository evidence and not platform evidence. This is a missing tool, not a decision
-waiting for a person, and it is written into BLOCKERS.md with the exact calls that would have been made.
-
-**The flat trend is the pending gate, not a starved rotation.** `classpick.py` refuses to reach any
-class ranking while the pending list is non-zero - the owner's 07 Dec rule, not a bug - so the
-fixer's attempts go there. No class was parked with `--exhaust`, and the gate was left alone because
-changing it would be changing the owner's instruction.
-
-**What would overturn that.** A day the pending list prints zero and the rotation still picks
-nothing; or a measured attempt on the Account Opening Forms pair that moves neither page count nor
-Google clean.
-
-## measure-google
-
-Unreadable on this pod: 27 of 244 verdicts can be compared to the engine in the tree, and the rest
-carry a hash whose .docx is not here. `health.py` says this is a corpus not built here rather than a
-stage that stopped. The repair is `corpus-convert.py --ensure`, which is measurement work and was not
-done by this pass; the gverify slot feeds this row.
+**Done this pass.** docs-rank rebuilt because the table read STALE and health now reads it as up to date;
+the false slot record corrected; round.py repaired and tested; BLOCKERS.md written; commit d4afba92f
+pushed. Nothing under engine was touched, no verify or progress tool was edited, no cron was paused, and
+the fixer slot was left free for the next relay fire.
