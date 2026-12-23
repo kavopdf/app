@@ -146,6 +146,20 @@ def _undecided_rows(frozen, decided_by_measurement=()):
     the pipeline has already made. A document absent from both is still undecided.
     """
     _decided = {str(_n) for _n in (decided_by_measurement or ()) if _n}
+    # THE EXCUSE IS ONLY AS WIDE AS THE EVIDENCE THAT CARRIES IT.
+    #
+    # A proxy row is built from a GOOGLE verdict: `failed` is a list and `total` is above zero.
+    # `_google_store()` throws a `page_count_refused` record away precisely because it carries no
+    # such list, so a document that IS a proxy row cannot be refused by Google - which makes the
+    # Google proxy real evidence for a `page-count` row and for a `regression`/`open` row.
+    #
+    # It is NOT evidence for a kind Google cannot see. `page-count-lo` is built for "a document
+    # LibreOffice refuses while Google renders it correctly" (pending.py's own words), so its whole
+    # defect is invisible in the Google store; `txt` and `regression-txt` are a separate product with
+    # a separate store and baseline, and pending.py says why that separation exists - "one number
+    # covering both lets either hide behind the other". Excusing those on Google evidence is exactly
+    # the hide it forbids. A reviewer caught this on 23 Dec before it could ship as a rule.
+    _PROXY_CAN_SPEAK_FOR = ("page-count", "regression", "open")
     try:
         with open(os.path.join(HERE, "ATTEMPTS.json"), encoding="utf-8") as f:
             att = json.load(f)
@@ -164,8 +178,9 @@ def _undecided_rows(frozen, decided_by_measurement=()):
     for i in frozen:
         if i in names or i.split(":", 1)[-1] in names:
             continue
-        if i.split(":", 1)[-1] in _decided:
-            continue          # a proxy row: its work is a measurement, and the measurement is made
+        if (i.split(":", 1)[0] in _PROXY_CAN_SPEAK_FOR
+                and i.split(":", 1)[-1] in _decided):
+            continue          # a proxy row of a kind Google can see: lost no check, still nothing new
         out.append(i)
     return sorted(out)
 

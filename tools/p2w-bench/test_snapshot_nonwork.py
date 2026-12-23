@@ -87,6 +87,47 @@ def main():
           "%d document(s)" % (len(real_docs or [])))
     check("findings-group.py loads", bool(real_groups), "%d group(s)" % (len(real_groups or [])))
 
+    print("== 6. a row that can never have an attempt is not a row that never got one ==")
+    # A `regression-proxy` row takes ZERO attempts by skip.py's LIMITS rule, so a frozen id whose
+    # document became a proxy row can never satisfy the "has an attempt record" test. Excusing it is
+    # only honest when the evidence can actually SPEAK to that row's kind: the proxy is built from a
+    # Google verdict, so it is blind to `page-count-lo` and to the whole .txt product.
+    import json as _json
+    import tempfile as _tf
+    real_here = snap.HERE
+    tmp = _tf.mkdtemp()
+    try:
+        with open(os.path.join(tmp, "ATTEMPTS.json"), "w", encoding="utf-8") as f:
+            _json.dump({"defect-group:margin": {"attempts": 2, "state": "open"}}, f)
+        snap.HERE = tmp
+        frozen = [
+            "regression:332_bom_on_drawing",     # proxy, kind Google can see -> decided
+            "page-count:60_page_border",          # proxy, kind Google can see -> decided
+            "open:333_datasheet_spec_tables",     # proxy, kind Google can see -> decided
+            "page-count-lo:07_stamp_over_table",  # proxy evidence is BLIND to this -> stays
+            "txt:eq-inline-01",                   # separate product, separate store -> stays
+            "regression:never_seen_at_all",       # no proxy row, no attempt -> stays
+            "defect-group:margin",                # has an attempt record -> decided
+        ]
+        got = snap._undecided_rows(
+            frozen,
+            ["332_bom_on_drawing", "60_page_border", "333_datasheet_spec_tables",
+             "07_stamp_over_table", "eq-inline-01"])
+        for i in ("regression:332_bom_on_drawing", "page-count:60_page_border",
+                  "open:333_datasheet_spec_tables", "defect-group:margin"):
+            check("%s is decided" % i, i not in got)
+        for i in ("page-count-lo:07_stamp_over_table", "txt:eq-inline-01",
+                  "regression:never_seen_at_all"):
+            check("%s stays undecided" % i, i in got,
+                  "the proxy cannot speak for this kind" if "lo" in i or i.startswith("txt")
+                  else "no evidence at all")
+        # THE DIRECTION IT FAILS IN. With no proxy list supplied, nothing is excused.
+        got2 = snap._undecided_rows(frozen, [])
+        check("no proxy list -> every row without an attempt stays undecided",
+              "page-count:60_page_border" in got2 and "defect-group:margin" not in got2)
+    finally:
+        snap.HERE = real_here
+
     print()
     print("RESULT: %d failure(s)" % len(fails))
     return 1 if fails else 0
