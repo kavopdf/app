@@ -7,11 +7,11 @@
     "agents": [],
     "agents_for_claim": 1798029095.332267
   },
-  "fixer_doing": "stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0",
-  "fixer_doing_since": 1798029659.852191,
-  "fixer_engine_at_claim": "c7f719a07",
+  "fixer_doing": "claimed, gathering work",
+  "fixer_doing_since": 1798031738.8823478,
+  "fixer_engine_at_claim": "16a269a061",
   "fixer_engine_at_claim_note": "corrected 23 Dec 11:5x by the run that found the cause. The field held fcba67e14, which is a TREE TIP (this run's own findings commit) and touches no engine file; step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, and a depth-1 clone answers every path with the tip. `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along and the release guard's refusal was false. step.py now unshallows before asking, and returns 'unknown' rather than a tree tip. This is the second time this exact refusal has been recorded (see the 22 Dec note) - the note was the repair and the code stayed broken.",
-  "fixer_last_beat": 1798029659.8521914,
+  "fixer_last_beat": 1798031738.882348,
   "fixer_started": 1798029095.332267,
   "history": [
     {
