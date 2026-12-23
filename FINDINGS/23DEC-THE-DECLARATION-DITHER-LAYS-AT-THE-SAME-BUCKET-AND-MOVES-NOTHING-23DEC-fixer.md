@@ -59,11 +59,15 @@ All 16 measured in Google through release `dither23dec` (`gcheck.py`, 15 of 16 s
 | | HEAD | arm |
 |---|---:|---:|
 | Google clean | 28 | **28** |
-| gained / lost | — | **0 / 0** |
+| documents made clean / broken clean | — | **0 / 0** |
 | `table-across-page-break-repeated-header` | 45/47 | **44/47** (new failure) |
 | Google page-count refusals | 0 | 0 |
 
 ## Why it moved nothing, and it is not the scope
+
+(A clean count that did not move is not the same as nothing lost: one document lost a CHECK - see the
+row above - and this file's own table said 0/0 against its own prose until the sub-agent that read it
+caught the difference. Both numbers are now named.)
 
 On 341 the arm declares **262** on every row, not 247 — so the "below" bucket was never taken. The
 reason is the content floor: `dBelow = 247` is under the row's own line floor, `okBelow` is false, and
