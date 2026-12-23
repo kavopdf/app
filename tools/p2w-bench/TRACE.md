@@ -6,8 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 19:26 | ? | build-engine | engine unchanged, compile skipped |
-| 23 Dec 19:27 | ? | build-engine | started |
 | 23 Dec 19:27 | ? | build-engine | engine unchanged, compile skipped |
 | 23 Dec 19:59 | fixer | claim | fixer claimed the slot |
 | 23 Dec 20:00 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
@@ -406,3 +404,5 @@
 | 24 Dec 01:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 01:33 | fixer | build-engine | started |
 | 24 Dec 01:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 01:34 | fixer | build-engine | started |
+| 24 Dec 01:34 | fixer | build-engine | engine unchanged, compile skipped |
