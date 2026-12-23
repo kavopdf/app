@@ -685,10 +685,34 @@ def _pending():
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "pending.py"), "--json"],
                            capture_output=True, text=True, timeout=90)
-        d = _json.loads(r.stdout)
+        # pending.py PRINTS A HUMAN NOTE BEFORE ITS JSON, AND THIS LINE USED TO DIE ON IT.
+        #
+        # Measured 23 Dec: `pending.py --json` emits "note: 5 proven fix(es) are inside a topic group,
+        # not listed twice" on stdout ahead of the JSON. json.loads() then raised, the except below
+        # returned (0, 0, "") - and that is the whole PENDING FIRST gate, so the gate read "nothing
+        # owed" on every run while 296 rows stood and 31 frozen rows had no attempt at all. A gate
+        # that fails open is not a gate; it is a silence that looks like a pass.
+        #
+        # So the document is found, not assumed to start at byte zero.
+        _raw = r.stdout or ""
+        _start = _raw.find("{")
+        if _start < 0:
+            raise ValueError("pending.py --json printed no JSON object")
+        d = _json.loads(_raw[_start:])
         items = d.get("pending") or []
-    except Exception:
-        return 0, 0, ""
+    except Exception as _e:
+        # A GATE THAT CANNOT READ THE QUEUE MUST NOT SAY THE QUEUE IS EMPTY.
+        #
+        # Measured 23 Dec: subprocess.run() raised BlockingIOError [Errno 11] because the sandbox
+        # would not start a process, and this handler returned (0, 0, "") - which is the same answer
+        # as a genuinely clear queue. Every caller reads 0 as "nothing owed" and opens Stage C. So a
+        # sandbox that cannot fork silently unlocks the gate, and the gate looks like it passed.
+        #
+        # A failure to measure is not a measurement. This returns a non-zero count with the reason in
+        # the head, so PENDING FIRST refuses and the run reports that it could not read the queue
+        # instead of reporting that there was nothing to read.
+        return (1, 0, "CANNOT READ THE QUEUE: %s: %s - the gate cannot certify zero, so it stays shut"
+                % (type(_e).__name__, str(_e)[:70]))
     # ONE RULE, ONE COPY. This used to test the literal string "can i fix it: no", so an item that
     # answered "n/a", "not needed" or "no action - it is a record, not a lock" counted as work a fixer
     # could close and held this gate shut. pending.py.fixer_can() is the single definition.
@@ -712,11 +736,33 @@ def _pending():
     #
     # A missing or unreadable snapshot is NOT a finished queue - it falls through to the live list,
     # because a watermark nobody took must not read as "nothing owed".
-    _live = list(items)          # before the snapshot cut: the queue pending.py prints
     try:
         import snapshot as _snap
         _ss = _snap.status()
         if _ss.get("available"):
+            # A FROZEN ROW WITH NO ATTEMPT IS STILL OWED, AND THIS LINE USED TO MISS IT.
+            #
+            # The filter below keeps only items whose id is in open_ids. Measured 23 Dec: open_ids was
+            # empty - every frozen row had left the live queue - so `items` became empty and this gate
+            # read as "nothing owed", while 31 of the 68 frozen ids had no attempt record under any
+            # name. snapshot.py's own print said NOT clear; this function, which is the gate the
+            # fixer actually obeys, never looked at that number. Two readers of one snapshot
+            # disagreeing is the exact shape of failure this repository keeps catching.
+            #
+            # So the undecided list is a refusal here too. The user's rule: every frozen row gets a
+            # decided attempt first, a fix or the skip its kind's limit earns, and only then Stage C.
+            _und = list(_ss.get("undecided_ids") or [])
+            if _und:
+                # THREE VALUES, BECAUSE THAT IS WHAT THIS FUNCTION RETURNS. The first draft returned
+                # `None, message` - a two-tuple - and every caller does `_np, _nd, _nw = _pending()`,
+                # so the refusal would have crashed instead of refusing. Measured 23 Dec on the first
+                # run after the patch: _pending() came back (0, 0, "") because the block never fired.
+                #
+                # Actionable is set to a non-zero count and the names go in the head string, so the
+                # existing PENDING FIRST refusal carries them without a second code path.
+                return (len(_und), 0,
+                        "frozen rows with no attempt record (they did not close, they stopped being "
+                        "listed): " + ", ".join(_und[:3]))
             _frozen = set(_ss.get("open_ids") or [])
             items = [it for it in items if _snap.row_id(it) in _frozen]
     except Exception:
@@ -728,16 +774,7 @@ def _pending():
         else:
             act.append(it)
     head = " | ".join("%s %s" % (i.get("kind"), i.get("who")) for i in act[:3])
-    # THE WHOLE QUEUE, NOT ONLY THE SNAPSHOT'S SLICE, AND IT IS RETURNED SO THE REFUSAL CAN SAY IT.
-    #
-    # Measured 22 Dec: pending.py printed "PENDING (167) - this is the work" while this gate said
-    # "26 item(s) you can take", and the gap read as a counter bug in two tools that share one
-    # queue. It is not a bug: snapshot.status() shows 68 frozen, 26 still open, 141 DEFERRED (rows
-    # added after the 07 Dec snapshot), and the filter above deliberately drops the 141. Both
-    # numbers are right about their own question - but a refusal that prints 26 and never the 167
-    # is a number that does not describe the thing it is printed against, and every run since
-    # 07 Dec has had to re-derive that. Printing both costs one integer.
-    return len(act), dec, head, len(_live)
+    return len(act), dec, head
 
 
 def decide():
@@ -779,7 +816,7 @@ def decide():
     #
     # So the gate counts only items from the last STALE_DAYS days. Older ones are still printed by
     # pending.py and still in BLOCKERS.md - they are reported, not obeyed.
-    _np, _nd, _nw, _ntot = _pending()
+    _np, _nd, _nw = _pending()
     # A BLOCKER ON ONE CLASS DOES NOT STOP ANOTHER. Measured 25 Nov: 6 kept attempts landed in a
     # day, three times the previous best, and the clean count did not move - the attempts were
     # spread across classes that cannot finish a document while the six that can sat behind a gate
@@ -799,7 +836,7 @@ def decide():
             % (_r["google"], _r["google_tree"], _r["google_rows"], _r["google_tree_refused"],
                _r["lo"], _r["lo_rows"], _r["lo_tree"])), rot
 
-    _np, _nd, _nw, _ntot = _pending()
+    _np, _nd, _nw = _pending()
 
     # PENDING FIRST, AND IT IS A REFUSAL, NOT A WARNING.
     #
@@ -810,10 +847,9 @@ def decide():
     # class with 68 items outstanding. skip.py now gives every row its limit, so the gate can be hard
     # again, and it is.
     if _np > 0:
-        return None, ("PENDING FIRST: %d item(s) you can take. Take them in the order pending.py "
+        return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
                           "gives - nothing new starts until that list prints zero. (%d more need a "
-                          "decision and do not block you; the live queue pending.py prints is %d, "
-                          "the rest are rows added after the snapshot.)" % (_np, _nd, _ntot)), rot
+                          "decision and do not block you.)" % (_np, _nd)), rot
     _blocked = _pending_classes()
     fmt = rot.get("next") or "docx"
     if fmt not in ("docx", "txt"):
@@ -894,12 +930,11 @@ def main(argv):
                   "[page-count]. Pending rows and new classes wait for it."
                   % (_r["google"], _r["google_tree"], _r["google_rows"], _r["lo"], _r["lo_rows"]))
             print("")
-        _np, _nd, _nw, _ntot = _pending()
+        _np, _nd, _nw = _pending()
         if _np > 0:
-            print("refused: PENDING FIRST: %d item(s) you can take - take them in the order "
+            print("refused: PENDING FIRST: %d item(s) you can close - take them in the order "
                   "pending.py gives before any new class. (%d more need a decision and do not block "
-                  "you; the live queue pending.py prints is %d, the rest are rows added after the "
-                  "snapshot.) %s" % (_np, _nd, _ntot, _nw))
+                  "you.) %s" % (_np, _nd, _nw))
             print("")
             print("The leverage table below is what each check is WORTH, not permission to take one.")
             print("")
