@@ -7135,6 +7135,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "t12_word_invention": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-23 05:57",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "attempt: t01_word_accuracy -> kept (1 of None)"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
+    "total": null
+   }
+  ],
+  "last": "23 Dec 05:57",
+  "last_engine": "5960a6ecad",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS.",
+  "reasons": [
+   "t12 charged the writer for a character the source census holds as a control code. eq-matrix-05: source U+0015 x1 and U+0014 x1 where the .txt carries the '[' and ']' the page draws (source line '\\x15 \\x14x' vs txt '[      ]'). Forgive non-alphanumeric surplus up to the number of control codes the page drew - the same shape as the existing tick budget. eq-matrix-05 1->0. Full corpus 1 better, 0 worse. txt 239->240 of 244. gate PASS."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "t16_columns": {
   "attempts": 3,
   "history": [

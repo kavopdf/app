@@ -6,5 +6,13 @@
   "total": 104,
   "unmatched": 16,
   "within": 6
+ },
+ "report-2col-table-spanning-both-columns": {
+  "cause": "vertical-drift",
+  "lines_out": 85,
+  "size": 34.0,
+  "total": 90,
+  "unmatched": 0,
+  "within": 5
  }
 }
