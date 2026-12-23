@@ -1086,21 +1086,24 @@
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  },
  {
-  "started_ts": 1798065128.202497,
-  "started": "04:02",
-  "ended_ts": 1798065771.9444866,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
+  "agents": [
+   "defeA-03",
+   "defeB-03"
+  ],
+  "attempts": 1,
+  "class": "defect-group-big:encoding",
   "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
+  "ended": "(never)",
+  "ended_ts": 1798066778.483587,
+  "kept": 0,
   "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "04:02",
+  "started_ts": 1798065128.202497,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 10.7,
+  "duration_min": 27.5,
   "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
