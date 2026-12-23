@@ -2875,3 +2875,12 @@
 {"t": 1798005230.9620202, "ist": "11:23:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798005255.3947377, "ist": "11:24:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798005303.4259448, "ist": "11:25:03", "ev": "beat", "d": "round.py beacon fix committed+push, selfcheck next"}
+{"t": 1798005710.274882, "ist": "11:31:50", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measure very-long-single-column-table through Google"}
+{"t": 1798005793.8559647, "ist": "11:33:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005794.1660326, "ist": "11:33:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005795.0002217, "ist": "11:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005795.1471658, "ist": "11:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005795.5517662, "ist": "11:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005795.8074584, "ist": "11:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005796.6543248, "ist": "11:33:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798005796.8130217, "ist": "11:33:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

@@ -1,27 +1,35 @@
-**Google measurement complete — 244 of 244, both renderers on the tree engine**
+# gverify - every document measured through both renderers
 
-This run measured the one remaining document, `table-across-page-break-repeated-header`, through Google Docs (Google 44/47, LibreOffice 45/47 on it). `gverify.py --plan 0` now prints 244 of 244, 0 to go. The LibreOffice half had no backlog to clear: `--matrix` reports both halves at 244 of 244 pairs on engine `64b0ff96fafdab9b`.
+**Stage: fix.** This run opened on `measure-google`, measured the one document still outstanding, and the evidence now says `fix` - so the measuring side of this corpus is complete and the fixer takes over.
 
-| measure | value |
+| what | count |
 |---|---:|
-| corpus | 244 |
-| Google results | 244 |
+| corpus documents | 244 |
+| measured through Google | 244 |
 | scored | 244 |
 | refused (page count) | 0 |
-| pass every check — Google | 27 |
-| pass every check — LibreOffice | 70 |
+| pass every check offered | 27 |
 | fail at least one check | 217 |
 
-**Top five failing checks** (documents, Google side)
+Both halves now sit on the engine in the tree (64b0ff96fafdab9b): Google 244 of 244 pairs, LibreOffice 244 of 244 pairs. `--lo-stale` found 0 of 0 stale, so the LibreOffice half is not behind.
 
-| check | docs |
+This run added 1 document, `very-long-single-column-table`, which had a result from an older engine. It scores 45/47 on both renderers and fails `18_displacement` and `44_header_footer` on each.
+
+Where the renderers stand on the same corpus:
+
+| renderer | pairs passing every check |
 |---|---:|
-| 18\_displacement | 208 |
-| 59\_shape\_anchor | 75 |
-| 04\_chars\_missing | 61 |
-| 17\_matched\_runs | 57 |
-| 60\_text\_column\_right\_edge | 55 |
+| LibreOffice | 70 of 244 |
+| Google Docs | 27 of 244 |
 
-**Committed** `benchmarks/gverify/` and `benchmarks/gverify-lo/` (244 results each) plus the regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, so the table now reads 27 rather than 26.
+The five checks costing the most documents:
 
-**Next stage: `fix` — not this cron's stage.** `stage.py` moved from `measure-google` to `fix` the moment the last result landed; 217 documents still fail a check and the fixer owns them, one class at a time. No engine code was touched.
+| check | docs failing |
+|---|---:|
+| `18_displacement` | 208 |
+| `59_shape_anchor` | 75 |
+| `04_chars_missing` | 61 |
+| `17_matched_runs` | 57 |
+| `60_text_column_right_edge` | 55 |
+
+Next: `fix` - not this cron's stage. `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated and identical to the committed table, and the engine is untouched.
