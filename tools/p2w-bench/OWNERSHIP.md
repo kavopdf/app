@@ -391,13 +391,25 @@ Measured 21 Dec: 212 tools and 75 briefs indexed, 0 unreadable, and a nonsense q
 The user, 21 Dec: one fixer run may deploy at most two sub-agents - and the standing order is that
 TWO ARE DEPLOYED EVERY RUN. Both halves are one rule: two, not fewer, not more.
 
-`round.py --release-fixer` refuses a run that deployed fewer than two and has no unresolved blocker
-from today, so "zero is allowed" was not a relaxation of that gate - it was a sentence that told a
-run to do something the gate would then refuse. Measured 22 Dec over 60 runs: 31 deployed fewer than
-two, and every one of them was refused at release or died holding the slot.
+THE REQUIREMENT IS TWO. THE GATE RECORDS A SHORTFALL, IT DOES NOT REFUSE ONE.
 
-If a genuine blocker stops both, write it in BLOCKERS.md and release with --force. That is the only
-way fewer than two is honest.
+This paragraph used to say `round.py --release-fixer` refuses a run that deployed fewer than two.
+That was true once and is not true now. Measured 23 Dec by reading the code: the refusal sits behind
+`if False:` in round.py, deliberately disabled, with its own note saying why - 31 of 60 runs had been
+refused there and then held the slot until it aged out, so the hourly run after them skipped a free
+slot for 45 minutes. A productivity gate that stops the schedule from moving is not enforcing the
+rule, it is breaking the pipeline.
+
+So what actually happens: a run that releases with fewer than two agents prints a note, appends a
+line to RUN-LOG.md, and the slot is freed for the next run. The shortfall is recorded, not refused.
+Do not expect a refusal to save you, and do not write a report that claims one happened.
+
+Deploy two. Measured 22 Dec over 60 runs: 31 deployed fewer than two. Two angles working for the
+whole slot is two more than a run that works alone, and their findings land even when the run's own
+idea does not.
+
+If a genuine blocker stops both - no findings to answer, budget gone - say so in the report and in
+BLOCKERS.md. That is the only way fewer than two is honest.
 
 **Use them for a question that needs its own reading** - a check that may be measuring the wrong
 thing, a class whose cause is not visible from the corpus, a tool that may be lying. Not to do your
