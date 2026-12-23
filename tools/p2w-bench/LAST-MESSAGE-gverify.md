@@ -1,38 +1,30 @@
-**gverify - the Google side is complete: 244 of 244**
+# gverify — the Google side is complete
 
-Stage read `measure-google` when this run started and reads `fix` now. The whole remaining corpus went
-through Google in one pass: the four documents that had no Google result are measured, three scored and
-one refused on page count. LibreOffice had no backlog - `--lo-stale` reported re-measuring 0 of 0 stale,
-so the matrix stage had nothing left to fill.
+**Stage: fix.** Not this cron's stage. The measurement is finished; the next move belongs to the fixer.
 
-| what | count |
-|---|---:|
-| measured through Google | 244 of 244 |
-| scored | 243 |
-| refused (page count) | 1 |
-| pass every check offered | 26 |
-| fail at least one | 217 |
-| LibreOffice measured on the tree engine | 244 of 244 |
-| pairs the two renderers share | 243 of 243 |
+The corpus is 244 documents and all 244 now have a Google result on the engine in the tree
+(64b0ff96fafdab9b): 244 scored, 0 refused on page count. This run measured the last 3.
 
-Top five failing checks, by documents:
+## Where the corpus stands
 
-| check | Google fails |
-|---|---:|
-| `18\_displacement` | 212 |
-| `59\_shape\_anchor` | 74 |
-| `23\_line\_pitch` | 62 |
-| `04\_chars\_missing` | 60 |
-| `60\_text\_column\_right\_edge` | 56 |
+27 documents pass every check offered. 217 fail at least one. LibreOffice passes 70 of 244 pairs,
+Google 27 of 244 — the same source, the same instrument, only the renderer differs.
 
-The capability table reads, over 243 pairs on the tree engine: Google passes every check on 26,
-LibreOffice on 71. The pair is what names a construct, and the classes it separates are displacement,
-line pitch, character accuracy and the text column edge - Google stricter on all four.
+## The classes, by how many documents each costs in Google
 
-The single refusal is `305_vaccination_certificate`: Google renders it at 2 pages where the source has 1,
-page 2 carrying 45 images and no words. It was measured three times this run, through both upload routes,
-on the same bytes, and the same document refused in the store yesterday, scored at 1 page earlier today
-and refuses again - the verdict is unstable, and that is written into `BLOCKERS.md` with what would
-overturn it. A refused document is not a pass and is not counted as one.
+| check | Google | LibreOffice |
+|---|---:|---:|
+| `18\_displacement` | 208 | 148 |
+| `59\_shape\_anchor` | 74 | 50 |
+| `04\_chars\_missing` | 61 | 9 |
+| `17\_matched\_runs` | 57 | 18 |
+| `60\_text\_column\_right\_edge` | 55 | 36 |
+| `23\_line\_pitch` | 53 | 17 |
+| `45\_char\_accuracy` | 45 | 2 |
+| `47\_margins` | 44 | 40 |
+| `13\_text\_colours` | 34 | 1 |
+| `43\_within\_10pt\_x` | 33 | 25 |
+| `44\_header\_footer` | 30 | 12 |
 
-Next: not my stage - `fix`.
+Google is the stricter renderer on all of these. Nothing was changed in the engine: this run measured
+and committed, nothing else.
