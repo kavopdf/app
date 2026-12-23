@@ -4,7 +4,7 @@
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-**This run measured nothing, and that is the finding.** The plan's own build step finished the documents that had no .docx on this pod, and every stored Google record then matched the word/document.xml bytes this build emits - so there was no document left to send to Drive. No result was written and nothing was committed. The stage has moved on to fix, which is the fixer cron's, not this one's.
+**This run measured nothing, and that is the finding.** The plan's own build step finished the documents that had no .docx on this pod, and every stored Google record then matched the word/document.xml bytes this build emits - so there was no document left to send to Drive. No result was written; the only commit is this report. The stage has moved on to fix, which is the fixer cron's, not this one's.
 
 | check set | |
 |:--|--:|
