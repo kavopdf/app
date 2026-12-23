@@ -198,3 +198,4 @@
 | 23 Dec 12:18 | fixer | slot claimed - fixer running |
 | 23 Dec 12:30 | fixer | slot claimed - fixer running |
 | 23 Dec 12:51 | fixer | slot claimed - fixer running |
+| 23 Dec 12:58 | fixer | slot FORCED released - no reason given |

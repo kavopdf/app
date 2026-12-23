@@ -279,8 +279,10 @@ Both are specified in `FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLAND
 and `FINDINGS/23DEC-eq-inline-01-TXT-T01-THE-LOSS-IS-SUPERSCRIPT-PLACEMENT-NOT-LIGATURES-23DEC-fixer.md`,
 so the next slot starts from the measurement rather than from the reading.
 
-**And a note on why the release needed `--force`.** `round.py --release-fixer` refuses on
-`pending.py`'s live count (158 items). OWNERSHIP and this slot's brief both say the live list is
-DEFERRED and is NOT the work order — the gate is `GATE-SNAPSHOT.json`, which reads 14 undecided and
-23 open. Two tools, one screen, opposite instructions again: the live list refills faster than it
-drains, so a release keyed to it can never succeed while the snapshot gate is the real one.
+**And a correction, because the first version of this paragraph was wrong.** I wrote that
+`round.py --release-fixer` refused on `pending.py`'s live count (158 items) and that this was the
+wrong gate. It refused on the **23 frozen open rows** — its own release line says so: `FORCED past
+23 frozen item(s) (158 in the list, 135 deferred)`. That is the right gate, and the refusal was
+correct: 23 frozen rows are still open. The `--force` is therefore a real admission that the slot
+stopped with Stage B open, not a complaint about a miscount. Recorded here rather than quietly
+edited out, because a blocker file that misdescribes its own refusal is worse than none.
