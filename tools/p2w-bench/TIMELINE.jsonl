@@ -2775,3 +2775,8 @@
 {"t": 1797997433.4661717, "ist": "09:13:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797997450.7433934, "ist": "09:14:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797997461.3609576, "ist": "09:14:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797999175.6114547, "ist": "09:42:55", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797999192.441202, "ist": "09:43:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797999192.8249288, "ist": "09:43:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797999193.2009156, "ist": "09:43:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797999403.8052554, "ist": "09:46:43", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}

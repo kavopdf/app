@@ -1,16 +1,11 @@
 {
- "agents": [
-  "txt-eq-inline-01-A",
-  "open-401-trifold-B"
- ],
- "attempts": 2,
- "class": "txt:eq-inline-01",
- "docs_improved": 0,
- "ended": "09:13",
- "ended_ts": 1797997384.166158,
+ "started_ts": 1797999371.8556278,
+ "started": "09:46",
+ "window_for_claim": 1797999371.8556278,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "08:22",
- "started_ts": 1797994326.579819
+ "agents": [],
+ "docs_improved": 0
 }
