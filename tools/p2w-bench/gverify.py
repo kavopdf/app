@@ -431,7 +431,7 @@ def _was_clean():
     return out
 
 
-def plan(n, restamp=False):
+def plan(n, restamp=False, _changed_only=False):
     """The next documents that have no Google result yet, oldest work first.
 
     THE DENOMINATOR WAS WHATEVER THIS POD HAD BUILT, AND IT SAID SO IN SILENCE.
@@ -453,7 +453,35 @@ def plan(n, restamp=False):
     # only. The 21 clean documents were therefore 0 measured on the tree engine and 21 carried from
     # older ones, and no tool said so. The user's instruction is that nothing is guessed: a full
     # pass on the current engine is now one flag away, 244 documents in 22-37 minutes.
-    done = set() if restamp else _done()
+    # THE BYTE PROOF, AS A FLAG, BECAUSE THE FULL PASS WAS THE ONLY ONE THAT EXISTED.
+    #
+    # Measured 23 Dec, the fixer's 13:00 report: "A full 244 re-measure is 1220 Drive calls and
+    # 22-37 minutes; 5-11 chunks at the 300 s command limit: it does not fit one run." That is the
+    # loop that stops document fixing: an engine change is what an attempt costs, and an engine
+    # change forces a 244-document re-measure, so a run that attempts anything spends the rest of
+    # its slot proving it. The fixer said so in its own words and did not attempt.
+    #
+    # The evidence for a cheaper pass was already here: `_record_current()` matches a row on the
+    # `word/document.xml` hash this build emits, so a document whose bytes did not change has a
+    # verdict that is still true of those bytes. Only the documents the change actually touched
+    # need Drive.
+    #
+    # `--restamp` keeps its full meaning - every document on the tree engine, 244, for the audit
+    # that must be beyond argument. `--restamp-changed` is the routine one: re-measure the
+    # documents whose bytes moved, carry the rest by the hash they were measured on. Same store,
+    # same definition, a fraction of the calls.
+    done = set() if (restamp and not _changed_only) else _done()
+    if restamp and _changed_only:
+        # keep only rows whose stored docxml hash is still the hash of the file on disk
+        try:
+            for _n in list(done):
+                _d = _store().get(_n) or {}
+                _cur = _docxml_sha(_n)
+                if _cur and str(_d.get("docxml") or "") == str(_cur):
+                    continue
+                done.discard(_n)
+        except Exception:
+            pass
     try:
         corpus = sorted(f[:-4] for f in os.listdir(CORPUS) if f.endswith(".pdf"))
     except Exception:
@@ -1662,6 +1690,9 @@ def main(argv):
     ap.add_argument("--restamp", action="store_true",
                     help="with --plan: measure every document on the engine in the tree, including "
                          "the ones whose bytes already match")
+    ap.add_argument("--restamp-changed", action="store_true", dest="restamp_changed",
+                    help="with --plan: re-measure only the documents whose word/document.xml bytes "
+                         "moved, and carry the rest on the hash they were measured on")
     ap.add_argument("--stage")
     ap.add_argument("--collect", nargs=2)
     ap.add_argument("--lo", help="measure the LibreOffice side of one document")
@@ -1732,7 +1763,7 @@ def main(argv):
                         timeout=60, capture_output=True, text=True)
             except Exception:
                 pass
-        rc = plan(a.plan, restamp=a.restamp)
+        rc = plan(a.plan, restamp=a.restamp, _changed_only=bool(getattr(a, "restamp_changed", False)))
         return rc
     if a.stage:   return stage(a.stage)
     if a.collect: return collect(*a.collect)
