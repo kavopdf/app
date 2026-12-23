@@ -589,3 +589,28 @@ THE RULE, STATED ONCE:
 
 If the two ever disagree, the snapshot wins, because the snapshot is what the gate actually reads.
 Do not add a rule that makes the live list a gate again - that is the defect this rule removes.
+
+## 4q. STAGE B IS THE FROZEN ROWS, NOT THE LIVE PENDING LIST
+
+The user, 23 Dec: "hame pending 296 par kaam nhi karna hai hame stage B me frozen par kaam khatam karke
+stage C par Jana hai."
+
+The 68 rows frozen on 07 Dec are the whole of Stage B. Every one of them gets a decided attempt - a fix
+that lands, or the skip its kind's limit earns - and then Stage C opens. Nothing else is Stage B.
+
+THE LIVE LIST IS NOT THE WORK ORDER FOR STAGE B. It grows every time a finding is written. Measured
+23 Dec: `pending.py` printed 294 rows while the frozen queue stood 31 rows from done. A run that works
+the live list will never finish, because the list refills faster than it drains - that is precisely why
+the snapshot was frozen in the first place. The rows `pending.py` shows are DEFERRED: real, recorded,
+and not blocking.
+
+    python3 tools/p2w-bench/snapshot.py     # the frozen rows still owed - this IS Stage B
+    python3 tools/p2w-bench/classpick.py    # exit 3 with PENDING FIRST means the gate says wait
+
+If `snapshot.py` names undecided or open frozen rows, THOSE rows are the work - take them by name, one
+at a time, and give each a real attempt. If it says CLEAR and both refusal counts are 0, Stage C is
+open whatever `pending.py` prints.
+
+A prompt sentence that read "the live pending list is still your work order in Stage B" was the defect
+this rule removes: it sent every run at a list that cannot be finished and left the frozen rows - the
+only queue that can be closed - untouched.
