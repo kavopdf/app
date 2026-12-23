@@ -2453,6 +2453,35 @@
   "last_attempt": "2026-12-23T09:53Z",
   "state": "open"
  },
+ "defect-group-big:ledger": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-24 05:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
+    "total": 0
+   }
+  ],
+  "last": "24 Dec 05:10",
+  "last_engine": "6ba32cd79",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
+  "reasons": [
+   "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "defect-group-big:measurement": {
   "attempts": 1,
   "history": [
