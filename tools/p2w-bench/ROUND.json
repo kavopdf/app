@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797988988.857133,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "07:29",
+        "claim": 1797989199.1680472,
+        "result": "Described the check mechanism (tolerance clamp 0.35*size capped 1.5-4.5, 5% budget, 2x tail, no registration), verified by me in verify_google.py:6366-6406. Corpus figures not used - stored displacement is null.",
+        "role": "general-purpose",
+        "title": "18_displacement check semantics"
+      },
+      {
+        "at": "07:29",
+        "claim": 1797989199.1680472,
+        "result": "Ranked vertical-placement constructs, named SPACER_SPEND_FRAC 0.70->1.00 at DocxWriter.java:160. Rejected by the existing 131-document measurement (3 gained, 7 lost).",
+        "role": "general-purpose",
+        "title": "Engine vertical placement cause"
+      }
+    ],
     "agents_for_claim": 1797989199.1680472
   },
   "fixer_doing": "corpus-slice: 2 of 2 converted",
