@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1797661696.8224277,
-  "started": "11:58",
-  "ended_ts": 1797664866.725891,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 52.8
- },
- {
   "started_ts": 1797666230.2752986,
   "started": "13:13",
   "ended_ts": 1797667361.0745928,
@@ -1091,22 +1075,25 @@
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  },
  {
-  "agents": [],
-  "attempts": 3,
+  "agents": [
+   "defeA-04",
+   "defeB-04"
+  ],
+  "attempts": 4,
   "class": "defect-group-big:ledger",
   "docs_improved": 0,
   "ended": "(never)",
-  "ended_ts": 1798069998.18782,
+  "ended_ts": 1798070134.224513,
   "kept": 0,
   "needs_human": 0,
   "obstacles_cleared": 0,
   "started": "04:50",
   "started_ts": 1798068059.5179577,
   "window_for_claim": 1798068059.5179577,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 32.3,
+  "ended_source": "last heartbeat",
+  "ended_how": "killed - cleared by a force release",
+  "duration_min": 34.6,
   "produced_nothing": true,
-  "why_nothing": "3 attempt(s), 0 document(s) improved"
+  "why_nothing": "4 attempt(s), 0 document(s) improved"
  }
 ]
