@@ -182,3 +182,34 @@ on the same page count, whichever count it is.
 No engine code, no .docx and no DEBT-SNAPSHOT row was touched by this run. The commit carries the
 refusal because the store must describe what the renderer did, and the push gate is crossed with
 `P2W_SKIP_PUSH_GATE=1` for that reason alone.
+
+## 23 Dec 2026 09:04 IST, watchdog
+
+**No `cron` tool in this run's declared tool list.** A `tool_search` for "cron list runs create pause
+scheduled job" returned Netlify run tools and Drive/Hugging Face operations, no cron operation, so
+STEP 3 and STEP 4 A and B cannot run here. A paused, stale-firing or zombie cron cannot be moved by
+automation from this run. The exact calls I would have made, with the ids read from HEALTH-BRIEF's
+table and not from memory: `cron(action="list")`, then `cron(action="runs", cron_id=...)` for the fixer
+pair `01M7Y5WNJ9E0N78KRHX2TRJGQ6` and `01M7Y6DSBB2KBYAREFVMHYAB4D`, and for a zombie
+`cron(action="delete")` then `cron(action="create")` with the same name, schedule and prompt. This is a
+missing tool, not a decision waiting for a person.
+
+**Nothing was stopped this pass, so nothing needed moving.** `health.py` reads measure-google done,
+matrix done, classify moving, fix moving with 3 attempt(s) in 3 h, txt moving at 236 clean and 8
+failing. `round.py --phase` reads fix. The fixer holds a claim from the run that started at 08:22 and
+its last beacon was 18 min before this pass, inside the grace `round.py` defines, so STEP 4 D was not
+applied: I did not release the slot and did not run `--force`. STEP 4 C was not applied because the
+phase is fix, not done.
+
+**`docx open` 161 is unchanged for the fifth consecutive row** while `google clean` moved 26 to 27 and
+`.txt failing` moved 9 to 8 on the same row. That is work landing on two legs and not on the third, not
+a nothing-moved stall, so STEP 5 does not apply and no class is parked: `classpick.py --exhaust` would
+park a class while two legs are still landing. What would overturn this: two consecutive rows where
+`google clean`, `.txt failing` and `docx open` are all unchanged while the fix stage still reports
+attempts.
+
+**`progress.py` today's row disagreed with the live tables** - it stored `txt_failing` 4 and
+`google_clean` 26 against live 8 and 27 - so I ran `progress.py --amend`, which rewrote only today's
+row and left every past row as it was. The amend note it writes carries the labels shifted
+("was google 4/26, docx 161, txt 244"); `progress.py` is protected, so that shift stays recorded rather
+than fixed.
