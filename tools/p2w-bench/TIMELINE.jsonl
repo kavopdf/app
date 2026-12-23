@@ -3460,3 +3460,5 @@
 {"t": 1798033302.0675104, "ist": "19:11:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
 {"t": 1798033302.1309018, "ist": "19:11:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1798033316.546853, "ist": "19:11:56", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1798033432.0960388, "ist": "19:13:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798033437.0559416, "ist": "19:13:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
