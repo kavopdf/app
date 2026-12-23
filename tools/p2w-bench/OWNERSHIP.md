@@ -673,3 +673,31 @@ beyond argument - every document on the engine in the tree, 244, once in a while
 routine one, and it is not what you run after every attempt.
 
 If an attempt is worth making, make it. The measurement after it is now cheap enough to afford.
+
+## 4t. GOOGLE DECIDES, AND THE GATE ALREADY KNOWS IT
+
+The commit gate is not Google-and-LibreOffice-both-must-pass. It is: Google must not get worse, and a
+LibreOffice regression is ALLOWED when Google improved on the same document. `regress.py` has said so
+since before this rule was written - measured 23 Dec, lines 1612-1620:
+
+    docx: ALLOWED  <document>  <before> -> <after> in LibreOffice, Google <x> -> <y> failing
+    docx: 1 LibreOffice regression(s) allowed - Google improved on the same document, and
+          Google is the renderer the user opens.
+
+Read that before you revert anything. Measured 23 Dec, the 14:16 run: it built an arm, measured both
+renderers, found LibreOffice 70 -> 54 and Google 0 gained / 1 lost, and reverted because "Google lays
+maxDisplacedCell, LibreOffice lays maxDisplacedCell - no way to satisfy both". That reasoning is
+correct for that arm and the revert was right, because Google did not improve either. But the same
+sentence read the other way is the trap: a run that gives up an arm because LibreOffice would fall,
+while Google would have gained, is throwing away the only result that counts.
+
+The two renderers disagree, sometimes a lot, and no engine can satisfy both on every construct. That
+is a fact about the renderers, not a reason to stop. So:
+
+  - Google gains: keep the arm. LibreOffice falling is allowed and the gate prints that it allowed it.
+  - Google flat or worse: revert the arm, whatever LibreOffice did. A LibreOffice gain is not a reason
+    to keep a change that does not move the renderer the user opens.
+  - Both fall: revert, and say which construct forced it.
+
+Report both counts always, Google first. Never quote the LibreOffice number alone, and never let a
+LibreOffice number decide an arm on its own.
