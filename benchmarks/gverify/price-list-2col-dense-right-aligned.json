@@ -1,518 +1,280 @@
 {
- "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
- "render": "google",
+ "name": "price-list-2col-dense-right-aligned",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:29:45",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "46_text_crossing_rule"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 85,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 484,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 254,
-   "render": 253,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 2.1,
-    "worst_dy": 77.6,
-    "med_dx": -0.3,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 253,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 253,
-      "n_out": 139,
-      "budget": 13,
-      "every_run_out": false,
-      "worst_pt": 77.65,
-      "worst_over_tolerance": 29.98
-     }
-    ],
-    "n_out": 139,
-    "out_runs": [
-     {
-      "abs_pt": 77.65,
-      "dy": 77.65,
-      "size": 7.4,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 42.94,
-      "dy": -42.94,
-      "size": 6.8,
-      "text": "Terms: payment 15 days from invoice  \u00b7  "
-     },
-     {
-      "abs_pt": 42.94,
-      "dy": -42.94,
-      "size": 6.8,
-      "text": "Page 1 of 1"
-     },
-     {
-      "abs_pt": 28.35,
-      "dy": 28.35,
-      "size": 7.4,
-      "text": "Pack of 25"
-     },
-     {
-      "abs_pt": 26.95,
-      "dy": 26.95,
-      "size": 7.4,
-      "text": "Pack of 25"
-     },
-     {
-      "abs_pt": 21.05,
-      "dy": -21.05,
-      "size": 7.4,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 13.79,
-      "dy": 13.79,
-      "size": 8.0,
-      "text": "1,180.62"
-     },
-     {
-      "abs_pt": 13.79,
-      "dy": 13.79,
-      "size": 8.0,
-      "text": "3,880.95"
-     },
-     {
-      "abs_pt": 13.32,
-      "dy": 13.32,
-      "size": 7.8,
-      "text": "Hex Nut 20mm ID, black oxide"
-     },
-     {
-      "abs_pt": 13.32,
-      "dy": 13.32,
-      "size": 7.8,
-      "text": "Timing Belt IS 1367 Gr 8.8, black oxide"
-     },
-     {
-      "abs_pt": 12.85,
-      "dy": 12.85,
-      "size": 7.4,
-      "text": "Box of 100"
-     },
-     {
-      "abs_pt": 12.49,
-      "dy": 12.49,
-      "size": 8.0,
-      "text": "616.18"
-     },
-     {
-      "abs_pt": 12.49,
-      "dy": 12.49,
-      "size": 8.0,
-      "text": "621.09"
-     },
-     {
-      "abs_pt": 12.49,
-      "dy": 12.49,
-      "size": 8.0,
-      "text": "3,454.30"
-     },
-     {
-      "abs_pt": 12.49,
-      "dy": 12.49,
-      "size": 8.0,
-      "text": "3,626.31"
-     },
-     {
-      "abs_pt": 12.39,
-      "dy": 12.39,
-      "size": 8.0,
-      "text": "1,692.63"
-     },
-     {
-      "abs_pt": 12.39,
-      "dy": 12.39,
-      "size": 8.0,
-      "text": "1,861.68"
-     },
-     {
-      "abs_pt": 12.29,
-      "dy": 12.29,
-      "size": 8.0,
-      "text": "105.51"
-     },
-     {
-      "abs_pt": 12.29,
-      "dy": 12.29,
-      "size": 8.0,
-      "text": "3,239.67"
-     },
-     {
-      "abs_pt": 12.22,
-      "dy": 12.22,
-      "size": 7.8,
-      "text": "Hose Clamp M6 x 25mm, nylon"
-     },
-     {
-      "abs_pt": 12.22,
-      "dy": 12.22,
-      "size": 7.8,
-      "text": "V-Belt B-52, zinc plated"
-     },
-     {
-      "abs_pt": 12.19,
-      "dy": 12.19,
-      "size": 8.0,
-      "text": "1,410.35"
-     },
-     {
-      "abs_pt": 12.19,
-      "dy": 12.19,
-      "size": 8.0,
-      "text": "3,611.09"
-     },
-     {
-      "abs_pt": 12.12,
-      "dy": 12.12,
-      "size": 7.8,
-      "text": "Hose Clamp BS 3692, nylon"
-     },
-     {
-      "abs_pt": 12.12,
-      "dy": 12.12,
-      "size": 7.8,
-      "text": "V-Belt A-42, zinc plated"
-     },
-     {
-      "abs_pt": 12.05,
-      "dy": 12.05,
-      "size": 7.4,
-      "text": "Pack of 10"
-     },
-     {
-      "abs_pt": 12.02,
-      "dy": 12.02,
-      "size": 7.8,
-      "text": "Grease Nipple 63A, SS 304"
-     },
-     {
-      "abs_pt": 12.02,
-      "dy": 12.02,
-      "size": 7.8,
-      "text": "Sprocket M8 x 40mm, hot dip galvanised"
-     },
-     {
-      "abs_pt": 12.02,
-      "dy": 12.02,
-      "size": 7.8,
-      "text": "Hex Nut 32mm ID, black oxide"
-     },
-     {
-      "abs_pt": 12.02,
-      "dy": 12.02,
-      "size": 7.8,
-      "text": "V-Belt A-38, zinc plated"
-     },
-     {
-      "abs_pt": 11.92,
-      "dy": 11.92,
-      "size": 7.8,
-      "text": "Hex Nut 25mm ID, black oxide"
-     },
-     {
-      "abs_pt": 11.92,
-      "dy": 11.92,
-      "size": 7.8,
-      "text": "Timing Belt SS 304, black oxide"
-     },
-     {
-      "abs_pt": 11.85,
-      "dy": 11.85,
-      "size": 7.4,
-      "text": "Pack of 25"
-     },
-     {
-      "abs_pt": 11.75,
-      "dy": 11.75,
-      "size": 7.4,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 11.55,
-      "dy": 11.55,
-      "size": 7.4,
-      "text": "Pack of 10"
-     },
-     {
-      "abs_pt": 11.55,
-      "dy": 11.55,
-      "size": 7.4,
-      "text": "Box of 100"
-     },
-     {
-      "abs_pt": 11.49,
-      "dy": 11.49,
-      "size": 8.0,
-      "text": "2,943.55"
-     },
-     {
-      "abs_pt": 11.49,
-      "dy": 11.49,
-      "size": 8.0,
-      "text": "2,058.77"
-     },
-     {
-      "abs_pt": 11.09,
-      "dy": 11.09,
-      "size": 8.0,
-      "text": "25.02"
-     },
-     {
-      "abs_pt": 11.09,
-      "dy": 11.09,
-      "size": 8.0,
-      "text": "4,163.43"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 16.4,
-   "render": 16.5,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 84,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 46,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 85,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 4,
-   "ok": false
-  },
-  "47_margins": {
-   "source": 0.1,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 17231,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "price-list-2col-dense-right-aligned",
- "name": "price-list-2col-dense-right-aligned",
- "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
- "render_file": "/scratch/work/renders-live/price-list-2col-dense-right-aligned.pdf",
- "docxml": "14214ff0402c38ef8223ca7edbfb783fc1cface6dac1aa1fc016adeaa5ef3c1e",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 2.1,
+  "worst_dy": 77.6,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 253,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 253,
+    "n_out": 139,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 77.65,
+    "worst_over_tolerance": 29.98
+   }
+  ],
+  "n_out": 139,
+  "out_runs": [
+   {
+    "abs_pt": 77.65,
+    "dy": 77.65,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 42.94,
+    "dy": -42.94,
+    "size": 6.8,
+    "text": "Terms: payment 15 days from invoice  \u00b7  "
+   },
+   {
+    "abs_pt": 42.94,
+    "dy": -42.94,
+    "size": 6.8,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 28.35,
+    "dy": 28.35,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 26.95,
+    "dy": 26.95,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 21.05,
+    "dy": -21.05,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": 13.79,
+    "size": 8.0,
+    "text": "1,180.62"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": 13.79,
+    "size": 8.0,
+    "text": "3,880.95"
+   },
+   {
+    "abs_pt": 13.32,
+    "dy": 13.32,
+    "size": 7.8,
+    "text": "Hex Nut 20mm ID, black oxide"
+   },
+   {
+    "abs_pt": 13.32,
+    "dy": 13.32,
+    "size": 7.8,
+    "text": "Timing Belt IS 1367 Gr 8.8, black oxide"
+   },
+   {
+    "abs_pt": 12.85,
+    "dy": 12.85,
+    "size": 7.4,
+    "text": "Box of 100"
+   },
+   {
+    "abs_pt": 12.49,
+    "dy": 12.49,
+    "size": 8.0,
+    "text": "616.18"
+   },
+   {
+    "abs_pt": 12.49,
+    "dy": 12.49,
+    "size": 8.0,
+    "text": "621.09"
+   },
+   {
+    "abs_pt": 12.49,
+    "dy": 12.49,
+    "size": 8.0,
+    "text": "3,454.30"
+   },
+   {
+    "abs_pt": 12.49,
+    "dy": 12.49,
+    "size": 8.0,
+    "text": "3,626.31"
+   },
+   {
+    "abs_pt": 12.39,
+    "dy": 12.39,
+    "size": 8.0,
+    "text": "1,692.63"
+   },
+   {
+    "abs_pt": 12.39,
+    "dy": 12.39,
+    "size": 8.0,
+    "text": "1,861.68"
+   },
+   {
+    "abs_pt": 12.29,
+    "dy": 12.29,
+    "size": 8.0,
+    "text": "105.51"
+   },
+   {
+    "abs_pt": 12.29,
+    "dy": 12.29,
+    "size": 8.0,
+    "text": "3,239.67"
+   },
+   {
+    "abs_pt": 12.22,
+    "dy": 12.22,
+    "size": 7.8,
+    "text": "Hose Clamp M6 x 25mm, nylon"
+   },
+   {
+    "abs_pt": 12.22,
+    "dy": 12.22,
+    "size": 7.8,
+    "text": "V-Belt B-52, zinc plated"
+   },
+   {
+    "abs_pt": 12.19,
+    "dy": 12.19,
+    "size": 8.0,
+    "text": "1,410.35"
+   },
+   {
+    "abs_pt": 12.19,
+    "dy": 12.19,
+    "size": 8.0,
+    "text": "3,611.09"
+   },
+   {
+    "abs_pt": 12.12,
+    "dy": 12.12,
+    "size": 7.8,
+    "text": "Hose Clamp BS 3692, nylon"
+   },
+   {
+    "abs_pt": 12.12,
+    "dy": 12.12,
+    "size": 7.8,
+    "text": "V-Belt A-42, zinc plated"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": 12.02,
+    "size": 7.8,
+    "text": "Grease Nipple 63A, SS 304"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": 12.02,
+    "size": 7.8,
+    "text": "Sprocket M8 x 40mm, hot dip galvanised"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": 12.02,
+    "size": 7.8,
+    "text": "Hex Nut 32mm ID, black oxide"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": 12.02,
+    "size": 7.8,
+    "text": "V-Belt A-38, zinc plated"
+   },
+   {
+    "abs_pt": 11.92,
+    "dy": 11.92,
+    "size": 7.8,
+    "text": "Hex Nut 25mm ID, black oxide"
+   },
+   {
+    "abs_pt": 11.92,
+    "dy": 11.92,
+    "size": 7.8,
+    "text": "Timing Belt SS 304, black oxide"
+   },
+   {
+    "abs_pt": 11.85,
+    "dy": 11.85,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 11.75,
+    "dy": 11.75,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 11.55,
+    "dy": 11.55,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 11.55,
+    "dy": 11.55,
+    "size": 7.4,
+    "text": "Box of 100"
+   },
+   {
+    "abs_pt": 11.49,
+    "dy": 11.49,
+    "size": 8.0,
+    "text": "2,943.55"
+   },
+   {
+    "abs_pt": 11.49,
+    "dy": 11.49,
+    "size": 8.0,
+    "text": "2,058.77"
+   },
+   {
+    "abs_pt": 11.09,
+    "dy": 11.09,
+    "size": 8.0,
+    "text": "25.02"
+   },
+   {
+    "abs_pt": 11.09,
+    "dy": 11.09,
+    "size": 8.0,
+    "text": "4,163.43"
+   }
+  ]
+ },
+ "docxml": "14214ff0402c38ef8223ca7edbfb783fc1cface6dac1aa1fc016adeaa5ef3c1e",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

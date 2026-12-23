@@ -801,6 +801,15 @@ def collect(name, url):
         print("verify_google.py produced no json (rc=%d): %s" % (r.returncode, r.stderr[-200:]))
         return 5
     d = json.load(open(out_json, encoding="utf-8"))
+    # THE LO STORE COULD NEVER BE CHECKED FOR A STALE CHECK, BECAUSE IT WAS NEVER STAMPED.
+    #
+    # verify_google.py writes this record straight to disk, so it never passed `_write()` and never
+    # got `checks_stamp`. Measured 23 Dec 2026: 244 of 244 records in benchmarks/gverify-lo carry no
+    # stamp, so `gverify --report` had no way to say whether the LibreOffice half was scored by the
+    # check code in the tree - and it runs the SAME 42 checks as the google half, so a change to
+    # verify_google.py makes every LO verdict stale with nothing recording it. The stamp is the same
+    # quantity here, so it is written here.
+    d["checks_stamp"] = _checks_now()
     # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
     # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
@@ -961,6 +970,15 @@ def collect_lo(name, force=False):
     if not os.path.exists(out_json):
         return "verify_google produced nothing"
     d = json.load(open(out_json, encoding="utf-8"))
+    # THE LO STORE COULD NEVER BE CHECKED FOR A STALE CHECK, BECAUSE IT WAS NEVER STAMPED.
+    #
+    # verify_google.py writes this record straight to disk, so it never passed `_write()` and never
+    # got `checks_stamp`. Measured 23 Dec 2026: 244 of 244 records in benchmarks/gverify-lo carry no
+    # stamp, so `gverify --report` had no way to say whether the LibreOffice half was scored by the
+    # check code in the tree - and it runs the SAME 42 checks as the google half, so a change to
+    # verify_google.py makes every LO verdict stale with nothing recording it. The stamp is the same
+    # quantity here, so it is written here.
+    d["checks_stamp"] = _checks_now()
     # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
     # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
@@ -970,7 +988,7 @@ def collect_lo(name, force=False):
         d["status"] = "page_count_refused"
         d["pages"] = _pc.get("render")
         d["want"] = _pc.get("source")
-        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
+    json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     fails = sorted(k for k, v in (d.get("checks") or {}).items()
                    if isinstance(v, dict) and v.get("ok") is False)
     return "%s/%s%s" % (d.get("passed"), d.get("total"),

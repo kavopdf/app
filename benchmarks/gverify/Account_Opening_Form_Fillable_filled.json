@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
- "render": "google",
+ "name": "Account_Opening_Form_Fillable_filled",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:20:21",
  "passed": 24,
  "total": 47,
  "failed": [
@@ -28,650 +30,352 @@
   "65_table_span_down",
   "66_table_cell_width"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 5449,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 49,
-   "ok": false
-  },
-  "08_image_count": {
-   "source": 1,
-   "render": 2656,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 10,
-   "render": 2,
-   "ok": false
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 6929282,
-   "render": 4514039,
-   "ok": false,
-   "detail": "covered by a fill of another colour: page 1 #231F20 -> #FFFFFF (dE00 81.8); page 1 #231F20 -> #FFFFFF (dE00 81.8); page 2 #231F20 -> #FFFFFF (dE00 81.8); page 2 #231F20 -> #FFFFFF (dE00 81.8); page 3 #231F20 -> #FFFFFF (dE00 81.8); page 4 #231F20 -> #FFFFFF (dE00 81.8)"
-  },
-  "17_matched_runs": {
-   "source": 1358,
-   "render": 839,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 9,
-   "ok": false,
-   "detail": {
-    "med_dy": -38.3,
-    "worst_dy": 621.1,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8
-    ],
-    "runs_matched": 839,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 225,
-      "n_out": 218,
-      "budget": 12,
-      "every_run_out": false,
-      "worst_pt": 327.79,
-      "worst_over_tolerance": 145.44
-     },
-     {
-      "page": 2,
-      "runs": 93,
-      "n_out": 93,
-      "budget": 5,
-      "every_run_out": true,
-      "worst_pt": 591.42,
-      "worst_over_tolerance": 281.63
-     },
-     {
-      "page": 3,
-      "runs": 25,
-      "n_out": 24,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 58.53,
-      "worst_over_tolerance": 27.87
-     },
-     {
-      "page": 4,
-      "runs": 119,
-      "n_out": 119,
-      "budget": 6,
-      "every_run_out": true,
-      "worst_pt": 393.13,
-      "worst_over_tolerance": 184.18
-     },
-     {
-      "page": 5,
-      "runs": 69,
-      "n_out": 69,
-      "budget": 4,
-      "every_run_out": true,
-      "worst_pt": 616.27,
-      "worst_over_tolerance": 265.77
-     },
-     {
-      "page": 6,
-      "runs": 65,
-      "n_out": 65,
-      "budget": 4,
-      "every_run_out": true,
-      "worst_pt": 621.12,
-      "worst_over_tolerance": 224.99
-     },
-     {
-      "page": 7,
-      "runs": 24,
-      "n_out": 19,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 474.93,
-      "worst_over_tolerance": 135.69
-     },
-     {
-      "page": 8,
-      "runs": 121,
-      "n_out": 99,
-      "budget": 7,
-      "every_run_out": false,
-      "worst_pt": 78.2,
-      "worst_over_tolerance": 22.34
-     },
-     {
-      "page": 9,
-      "runs": 98,
-      "n_out": 98,
-      "budget": 5,
-      "every_run_out": true,
-      "worst_pt": 217.77,
-      "worst_over_tolerance": 103.7
-     }
-    ],
-    "n_out": 804,
-    "out_runs": [
-     {
-      "abs_pt": 621.12,
-      "dy": -621.12,
-      "size": 10.0,
-      "text": "6"
-     },
-     {
-      "abs_pt": 616.27,
-      "dy": -616.27,
-      "size": 10.0,
-      "text": "5"
-     },
-     {
-      "abs_pt": 604.62,
-      "dy": -604.62,
-      "size": 6.5,
-      "text": "Registration No. "
-     },
-     {
-      "abs_pt": 591.42,
-      "dy": -591.42,
-      "size": 6.0,
-      "text": "M"
-     },
-     {
-      "abs_pt": 589.71,
-      "dy": -589.71,
-      "size": 6.5,
-      "text": "With respect to your Account Number "
-     },
-     {
-      "abs_pt": 574.81,
-      "dy": -574.81,
-      "size": 6.5,
-      "text": "Name of the Nominee....................."
-     },
-     {
-      "abs_pt": 574.81,
-      "dy": -574.81,
-      "size": 6.5,
-      "text": "Yours faithfully"
-     },
-     {
-      "abs_pt": 559.91,
-      "dy": -559.91,
-      "size": 6.5,
-      "text": "We acknowledge receipt of nomination mad"
-     },
-     {
-      "abs_pt": 548.84,
-      "dy": -548.84,
-      "size": 8.0,
-      "text": "ACKNOWLEDGEMENT DA-1"
-     },
-     {
-      "abs_pt": 511.86,
-      "dy": -511.86,
-      "size": 6.5,
-      "text": "v. ATM Card or ATM-cum-Debit Card"
-     },
-     {
-      "abs_pt": 505.29,
-      "dy": -505.29,
-      "size": 6.5,
-      "text": "iv. Minimum 4 withdrawals including ATM "
-     },
-     {
-      "abs_pt": 499.65,
-      "dy": -499.65,
-      "size": 6.0,
-      "text": "(Signature of the Applicants/Thumb impre"
-     },
-     {
-      "abs_pt": 499.65,
-      "dy": -499.65,
-      "size": 6.0,
-      "text": "(Signature of the Applicants/Thumb impre"
-     },
-     {
-      "abs_pt": 498.74,
-      "dy": -498.74,
-      "size": 6.5,
-      "text": "iii. No limit on number and value of dep"
-     },
-     {
-      "abs_pt": 492.17,
-      "dy": -492.17,
-      "size": 6.5,
-      "text": "ii. Receipt / credit of money through an"
-     },
-     {
-      "abs_pt": 485.62,
-      "dy": -485.62,
-      "size": 6.5,
-      "text": "i. The deposit of cash at bank branch as"
-     },
-     {
-      "abs_pt": 479.05,
-      "dy": -479.05,
-      "size": 6.5,
-      "text": "Features of BSBD account."
-     },
-     {
-      "abs_pt": 474.93,
-      "dy": -474.93,
-      "size": 10.0,
-      "text": "number "
-     },
-     {
-      "abs_pt": 465.93,
-      "dy": -465.93,
-      "size": 6.5,
-      "text": "Change in Rules"
-     },
-     {
-      "abs_pt": 459.38,
-      "dy": -459.38,
-      "size": 6.5,
-      "text": "current charges prescribed for this are "
-     },
-     {
-      "abs_pt": 458.79,
-      "dy": -458.79,
-      "size": 6.5,
-      "text": "26. "
-     },
-     {
-      "abs_pt": 458.79,
-      "dy": -458.79,
-      "size": 6.5,
-      "text": "                         27.  I acknowle"
-     },
-     {
-      "abs_pt": 452.81,
-      "dy": -452.81,
-      "size": 6.5,
-      "text": "request. Joint accounts can be closed on"
-     },
-     {
-      "abs_pt": 452.48,
-      "dy": -452.48,
-      "size": 6.5,
-      "text": "cheque book would be issued.,closure of "
-     },
-     {
-      "abs_pt": 446.34,
-      "dy": -446.34,
-      "size": 6.5,
-      "text": "25. "
-     },
-     {
-      "abs_pt": 446.26,
-      "dy": -446.26,
-      "size": 6.5,
-      "text": "Accounts may be transferred between bran"
-     },
-     {
-      "abs_pt": 440.04,
-      "dy": -440.04,
-      "size": 6.5,
-      "text": "information is found to be false or untr"
-     },
-     {
-      "abs_pt": 439.69,
-      "dy": -439.69,
-      "size": 6.5,
-      "text": "Transfer & Closure Of Account"
-     },
-     {
-      "abs_pt": 437.1,
-      "dy": -437.1,
-      "size": 6.0,
-      "text": "M"
-     },
-     {
-      "abs_pt": 434.68,
-      "dy": -434.68,
-      "size": 6.0,
-      "text": "Date"
-     },
-     {
-      "abs_pt": 433.74,
-      "dy": -433.74,
-      "size": 6.5,
-      "text": "24.   I hereby declare that the details "
-     },
-     {
-      "abs_pt": 427.43,
-      "dy": -427.43,
-      "size": 6.5,
-      "text": "maintain Average Monthly Balance(AMB) fr"
-     },
-     {
-      "abs_pt": 426.57,
-      "dy": -426.57,
-      "size": 6.5,
-      "text": "As per RBI guidelines applicable from ti"
-     },
-     {
-      "abs_pt": 421.13,
-      "dy": -421.13,
-      "size": 6.5,
-      "text": "I understand that the requirements of Av"
-     },
-     {
-      "abs_pt": 420.02,
-      "dy": -420.02,
-      "size": 6.5,
-      "text": "Payment of Interest"
-     },
-     {
-      "abs_pt": 414.83,
-      "dy": -414.83,
-      "size": 6.5,
-      "text": "23.   (Applicable for accounts opened in"
-     },
-     {
-      "abs_pt": 413.45,
-      "dy": -413.45,
-      "size": 6.5,
-      "text": "charges for Standing Instruction are ava"
-     },
-     {
-      "abs_pt": 408.53,
-      "dy": -408.53,
-      "size": 6.5,
-      "text": "from BSBD."
-     },
-     {
-      "abs_pt": 402.22,
-      "dy": -402.22,
-      "size": 6.5,
-      "text": "have to maintain the Average  Monthly Ba"
-     },
-     {
-      "abs_pt": 400.33,
-      "dy": -400.33,
-      "size": 6.5,
-      "text": "Standing Instructions"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 16.0,
-   "render": 8.7,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 524,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 9,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 9,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 12,
-   "render": 6,
-   "ok": false
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 4,
-   "ok": false
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 97,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 306,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    1
-   ],
-   "render": 0,
-   "ok": false
-  },
-  "38_list_markers": {
-   "source": 52,
-   "render": 41,
-   "ok": false
-  },
-  "39_image_position": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 9,
-   "render": 6,
-   "ok": false
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 91,
-   "ok": false
-  },
-  "44_header_footer": {
-   "source": 17,
-   "render": 10,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 86,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 124,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 131.1,
-   "render": 48,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 7088,
-   "render": 9822487,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 142,
-   "render": 114,
-   "ok": false,
-   "detail": {
-    "state": "asked",
-    "widgets": 352,
-    "empty": 210,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 6,
-   "ok": true,
-   "detail": "source has no outline; render adds 6 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    9
-   ],
-   "render": [
-    0,
-    9
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 1358,
-   "render": 51,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 9,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 24,
-   "render": 14,
-   "ok": false
-  },
-  "63_table_rows": {
-   "source": 24,
-   "render": 1,
-   "ok": false
-  },
-  "64_table_span_across": {
-   "source": 9,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 9,
-   "render": 1,
-   "ok": false
-  },
-  "66_table_cell_width": {
-   "source": 9,
-   "render": 3,
-   "ok": false
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 131.1,
-   "worst_unregistered": 48,
-   "margin_bad": [
-    {
-     "page": 9,
-     "source": 25,
-     "render": 68
-    }
-   ],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 30,
-     "worst_pt": 130.0
-    },
-    {
-     "page": 2,
-     "unregistered": 17,
-     "worst_pt": 212.1
-    },
-    {
-     "page": 4,
-     "unregistered": 25,
-     "worst_pt": 100.6
-    },
-    {
-     "page": 7,
-     "unregistered": 23,
-     "worst_pt": 472.3
-    },
-    {
-     "page": 9,
-     "unregistered": 48,
-     "worst_pt": 73.8
-    }
-   ]
-  }
- },
- "document": "Account_Opening_Form_Fillable_filled",
- "name": "Account_Opening_Form_Fillable_filled",
- "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
- "render_file": "/scratch/work/renders-live/Account_Opening_Form_Fillable_filled.pdf",
- "docxml": "81418e8f1f0855e009beac51018dcc51166befaf6820e2bb2ab2d05a66cceac6",
  "want": 9,
- "pages": 9
+ "pages": 9,
+ "displacement": {
+  "med_dy": -38.3,
+  "worst_dy": 621.1,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "runs_matched": 839,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 225,
+    "n_out": 218,
+    "budget": 12,
+    "every_run_out": false,
+    "worst_pt": 327.79,
+    "worst_over_tolerance": 145.44
+   },
+   {
+    "page": 2,
+    "runs": 93,
+    "n_out": 93,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 591.42,
+    "worst_over_tolerance": 281.63
+   },
+   {
+    "page": 3,
+    "runs": 25,
+    "n_out": 24,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 58.53,
+    "worst_over_tolerance": 27.87
+   },
+   {
+    "page": 4,
+    "runs": 119,
+    "n_out": 119,
+    "budget": 6,
+    "every_run_out": true,
+    "worst_pt": 393.13,
+    "worst_over_tolerance": 184.18
+   },
+   {
+    "page": 5,
+    "runs": 69,
+    "n_out": 69,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 616.27,
+    "worst_over_tolerance": 265.77
+   },
+   {
+    "page": 6,
+    "runs": 65,
+    "n_out": 65,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 621.12,
+    "worst_over_tolerance": 224.99
+   },
+   {
+    "page": 7,
+    "runs": 24,
+    "n_out": 19,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 474.93,
+    "worst_over_tolerance": 135.69
+   },
+   {
+    "page": 8,
+    "runs": 121,
+    "n_out": 99,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 78.2,
+    "worst_over_tolerance": 22.34
+   },
+   {
+    "page": 9,
+    "runs": 98,
+    "n_out": 98,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 217.77,
+    "worst_over_tolerance": 103.7
+   }
+  ],
+  "n_out": 804,
+  "out_runs": [
+   {
+    "abs_pt": 621.12,
+    "dy": -621.12,
+    "size": 10.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 616.27,
+    "dy": -616.27,
+    "size": 10.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 604.62,
+    "dy": -604.62,
+    "size": 6.5,
+    "text": "Registration No. "
+   },
+   {
+    "abs_pt": 591.42,
+    "dy": -591.42,
+    "size": 6.0,
+    "text": "M"
+   },
+   {
+    "abs_pt": 589.71,
+    "dy": -589.71,
+    "size": 6.5,
+    "text": "With respect to your Account Number "
+   },
+   {
+    "abs_pt": 574.81,
+    "dy": -574.81,
+    "size": 6.5,
+    "text": "Name of the Nominee....................."
+   },
+   {
+    "abs_pt": 574.81,
+    "dy": -574.81,
+    "size": 6.5,
+    "text": "Yours faithfully"
+   },
+   {
+    "abs_pt": 559.91,
+    "dy": -559.91,
+    "size": 6.5,
+    "text": "We acknowledge receipt of nomination mad"
+   },
+   {
+    "abs_pt": 548.84,
+    "dy": -548.84,
+    "size": 8.0,
+    "text": "ACKNOWLEDGEMENT DA-1"
+   },
+   {
+    "abs_pt": 511.86,
+    "dy": -511.86,
+    "size": 6.5,
+    "text": "v. ATM Card or ATM-cum-Debit Card"
+   },
+   {
+    "abs_pt": 505.29,
+    "dy": -505.29,
+    "size": 6.5,
+    "text": "iv. Minimum 4 withdrawals including ATM "
+   },
+   {
+    "abs_pt": 499.65,
+    "dy": -499.65,
+    "size": 6.0,
+    "text": "(Signature of the Applicants/Thumb impre"
+   },
+   {
+    "abs_pt": 499.65,
+    "dy": -499.65,
+    "size": 6.0,
+    "text": "(Signature of the Applicants/Thumb impre"
+   },
+   {
+    "abs_pt": 498.74,
+    "dy": -498.74,
+    "size": 6.5,
+    "text": "iii. No limit on number and value of dep"
+   },
+   {
+    "abs_pt": 492.17,
+    "dy": -492.17,
+    "size": 6.5,
+    "text": "ii. Receipt / credit of money through an"
+   },
+   {
+    "abs_pt": 485.62,
+    "dy": -485.62,
+    "size": 6.5,
+    "text": "i. The deposit of cash at bank branch as"
+   },
+   {
+    "abs_pt": 479.05,
+    "dy": -479.05,
+    "size": 6.5,
+    "text": "Features of BSBD account."
+   },
+   {
+    "abs_pt": 474.93,
+    "dy": -474.93,
+    "size": 10.0,
+    "text": "number "
+   },
+   {
+    "abs_pt": 465.93,
+    "dy": -465.93,
+    "size": 6.5,
+    "text": "Change in Rules"
+   },
+   {
+    "abs_pt": 459.38,
+    "dy": -459.38,
+    "size": 6.5,
+    "text": "current charges prescribed for this are "
+   },
+   {
+    "abs_pt": 458.79,
+    "dy": -458.79,
+    "size": 6.5,
+    "text": "26. "
+   },
+   {
+    "abs_pt": 458.79,
+    "dy": -458.79,
+    "size": 6.5,
+    "text": "                         27.  I acknowle"
+   },
+   {
+    "abs_pt": 452.81,
+    "dy": -452.81,
+    "size": 6.5,
+    "text": "request. Joint accounts can be closed on"
+   },
+   {
+    "abs_pt": 452.48,
+    "dy": -452.48,
+    "size": 6.5,
+    "text": "cheque book would be issued.,closure of "
+   },
+   {
+    "abs_pt": 446.34,
+    "dy": -446.34,
+    "size": 6.5,
+    "text": "25. "
+   },
+   {
+    "abs_pt": 446.26,
+    "dy": -446.26,
+    "size": 6.5,
+    "text": "Accounts may be transferred between bran"
+   },
+   {
+    "abs_pt": 440.04,
+    "dy": -440.04,
+    "size": 6.5,
+    "text": "information is found to be false or untr"
+   },
+   {
+    "abs_pt": 439.69,
+    "dy": -439.69,
+    "size": 6.5,
+    "text": "Transfer & Closure Of Account"
+   },
+   {
+    "abs_pt": 437.1,
+    "dy": -437.1,
+    "size": 6.0,
+    "text": "M"
+   },
+   {
+    "abs_pt": 434.68,
+    "dy": -434.68,
+    "size": 6.0,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 433.74,
+    "dy": -433.74,
+    "size": 6.5,
+    "text": "24.   I hereby declare that the details "
+   },
+   {
+    "abs_pt": 427.43,
+    "dy": -427.43,
+    "size": 6.5,
+    "text": "maintain Average Monthly Balance(AMB) fr"
+   },
+   {
+    "abs_pt": 426.57,
+    "dy": -426.57,
+    "size": 6.5,
+    "text": "As per RBI guidelines applicable from ti"
+   },
+   {
+    "abs_pt": 421.13,
+    "dy": -421.13,
+    "size": 6.5,
+    "text": "I understand that the requirements of Av"
+   },
+   {
+    "abs_pt": 420.02,
+    "dy": -420.02,
+    "size": 6.5,
+    "text": "Payment of Interest"
+   },
+   {
+    "abs_pt": 414.83,
+    "dy": -414.83,
+    "size": 6.5,
+    "text": "23.   (Applicable for accounts opened in"
+   },
+   {
+    "abs_pt": 413.45,
+    "dy": -413.45,
+    "size": 6.5,
+    "text": "charges for Standing Instruction are ava"
+   },
+   {
+    "abs_pt": 408.53,
+    "dy": -408.53,
+    "size": 6.5,
+    "text": "from BSBD."
+   },
+   {
+    "abs_pt": 402.22,
+    "dy": -402.22,
+    "size": 6.5,
+    "text": "have to maintain the Average  Monthly Ba"
+   },
+   {
+    "abs_pt": 400.33,
+    "dy": -400.33,
+    "size": 6.5,
+    "text": "Standing Instructions"
+   }
+  ]
+ },
+ "docxml": "81418e8f1f0855e009beac51018dcc51166befaf6820e2bb2ab2d05a66cceac6",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

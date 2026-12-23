@@ -1,67 +1,10 @@
 {
- "at": "2026-12-18T08:59:30",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": -0.4,
-  "med_dy": 2.4,
-  "n_out": 6,
-  "out_runs": [
-   {
-    "abs_pt": 7.22,
-    "dy": 7.22,
-    "size": 6.5,
-    "text": "This certificate is issued on request fo"
-   },
-   {
-    "abs_pt": 6.4,
-    "dy": 6.4,
-    "size": 8.5,
-    "text": "Date: 18 March 2024"
-   },
-   {
-    "abs_pt": 5.82,
-    "dy": 5.82,
-    "size": 8.5,
-    "text": "Place: Pune"
-   },
-   {
-    "abs_pt": 5.34,
-    "dy": 5.34,
-    "size": 8.0,
-    "text": "S. Mehta, Director - Human Resources"
-   },
-   {
-    "abs_pt": 4.13,
-    "dy": 4.13,
-    "size": 10.0,
-    "text": "We wish her success in her future endeav"
-   },
-   {
-    "abs_pt": 3.63,
-    "dy": 3.63,
-    "size": 10.0,
-    "text": "during the period of employment was sati"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 6,
-    "page": 1,
-    "runs": 16,
-    "worst_over_tolerance": 3.17,
-    "worst_pt": 7.22
-   }
-  ],
-  "runs_matched": 16,
-  "worst_dy": 7.2
- },
- "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade",
- "engine": "a252139c6eb989ca",
+ "name": "371_experience_certificate",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:09:31",
+ "passed": 36,
+ "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
@@ -70,17 +13,74 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "name": "371_experience_certificate",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 36,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "displacement": {
+  "med_dy": 2.9,
+  "worst_dy": 7.7,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 16,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 16,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 7.7,
+    "worst_over_tolerance": 3.38
+   }
+  ],
+  "n_out": 7,
+  "out_runs": [
+   {
+    "abs_pt": 7.7,
+    "dy": 7.7,
+    "size": 6.5,
+    "text": "This certificate is issued on request fo"
+   },
+   {
+    "abs_pt": 6.88,
+    "dy": 6.88,
+    "size": 8.5,
+    "text": "Date: 18 March 2024"
+   },
+   {
+    "abs_pt": 6.3,
+    "dy": 6.3,
+    "size": 8.5,
+    "text": "Place: Pune"
+   },
+   {
+    "abs_pt": 5.82,
+    "dy": 5.82,
+    "size": 8.0,
+    "text": "S. Mehta, Director - Human Resources"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 10.0,
+    "text": "We wish her success in her future endeav"
+   },
+   {
+    "abs_pt": 4.11,
+    "dy": 4.11,
+    "size": 10.0,
+    "text": "during the period of employment was sati"
+   },
+   {
+    "abs_pt": 3.61,
+    "dy": 3.61,
+    "size": 10.0,
+    "text": "She was found to be sincere, diligent an"
+   }
+  ]
+ },
+ "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

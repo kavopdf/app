@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
- "render": "google",
+ "name": "price-list-right-aligned-amounts",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:15:06",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,512 +10,272 @@
   "18_displacement",
   "53_embedded_faces"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 42,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 576,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 201,
-   "render": 160,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 10.3,
-    "worst_dy": 125.0,
-    "med_dx": -0.2,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 160,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 160,
-      "n_out": 123,
-      "budget": 8,
-      "every_run_out": false,
-      "worst_pt": 124.98,
-      "worst_over_tolerance": 42.51
-     }
-    ],
-    "n_out": 123,
-    "out_runs": [
-     {
-      "abs_pt": 124.98,
-      "dy": 124.98,
-      "size": 8.4,
-      "text": "6"
-     },
-     {
-      "abs_pt": 94.51,
-      "dy": 94.51,
-      "size": 8.4,
-      "text": "12"
-     },
-     {
-      "abs_pt": 79.3,
-      "dy": 79.3,
-      "size": 8.4,
-      "text": "2"
-     },
-     {
-      "abs_pt": 71.11,
-      "dy": 71.11,
-      "size": 8.4,
-      "text": "4"
-     },
-     {
-      "abs_pt": 49.25,
-      "dy": 49.25,
-      "size": 8.4,
-      "text": "12"
-     },
-     {
-      "abs_pt": 34.78,
-      "dy": 34.78,
-      "size": 8.3,
-      "text": "Spice grinder, manual, ceramic burr"
-     },
-     {
-      "abs_pt": 34.78,
-      "dy": 34.78,
-      "size": 8.4,
-      "text": "4"
-     },
-     {
-      "abs_pt": 33.75,
-      "dy": 33.75,
-      "size": 8.3,
-      "text": "Skimmer, 30 cm, SS 304"
-     },
-     {
-      "abs_pt": 33.6,
-      "dy": 33.6,
-      "size": 8.3,
-      "text": "Rolling pin, 40 cm, SS 304"
-     },
-     {
-      "abs_pt": 33.14,
-      "dy": 33.14,
-      "size": 7.4,
-      "text": "KAS-SG-01"
-     },
-     {
-      "abs_pt": 32.96,
-      "dy": 32.96,
-      "size": 7.4,
-      "text": "KAS-SK-30"
-     },
-     {
-      "abs_pt": 32.81,
-      "dy": 32.81,
-      "size": 7.4,
-      "text": "KAS-RP-40"
-     },
-     {
-      "abs_pt": 32.5,
-      "dy": 32.5,
-      "size": 8.3,
-      "text": "Handi with lid, 3 litre, induction base"
-     },
-     {
-      "abs_pt": 32.41,
-      "dy": 32.41,
-      "size": 8.4,
-      "text": "6"
-     },
-     {
-      "abs_pt": 31.48,
-      "dy": 31.48,
-      "size": 8.3,
-      "text": "Serving tray, 35 x 25 cm, SS 304"
-     },
-     {
-      "abs_pt": 31.33,
-      "dy": 31.33,
-      "size": 8.3,
-      "text": "Steel tumbler, 300 ml, set of 6"
-     },
-     {
-      "abs_pt": 31.21,
-      "dy": 31.21,
-      "size": 8.4,
-      "text": "6"
-     },
-     {
-      "abs_pt": 30.91,
-      "dy": 30.91,
-      "size": 8.4,
-      "text": "4"
-     },
-     {
-      "abs_pt": 30.86,
-      "dy": 30.86,
-      "size": 7.4,
-      "text": "KAS-HD-03"
-     },
-     {
-      "abs_pt": 30.69,
-      "dy": 30.69,
-      "size": 7.4,
-      "text": "KAS-ST-35"
-     },
-     {
-      "abs_pt": 30.61,
-      "dy": 30.61,
-      "size": 8.4,
-      "text": "6"
-     },
-     {
-      "abs_pt": 30.54,
-      "dy": 30.54,
-      "size": 7.4,
-      "text": "KAS-TB-30"
-     },
-     {
-      "abs_pt": 30.53,
-      "dy": 30.53,
-      "size": 8.3,
-      "text": "Dosa tawa, 30 cm, 5 mm base"
-     },
-     {
-      "abs_pt": 29.76,
-      "dy": 29.76,
-      "size": 8.4,
-      "text": "1"
-     },
-     {
-      "abs_pt": 28.89,
-      "dy": 28.89,
-      "size": 7.4,
-      "text": "KAS-DT-30"
-     },
-     {
-      "abs_pt": 28.55,
-      "dy": 28.55,
-      "size": 8.3,
-      "text": "Appam patra, 12 cavity, non-stick"
-     },
-     {
-      "abs_pt": 26.91,
-      "dy": 26.91,
-      "size": 7.4,
-      "text": "KAS-AP-12"
-     },
-     {
-      "abs_pt": 26.58,
-      "dy": 26.58,
-      "size": 8.3,
-      "text": "Milk boiler, 1.5 litre, induction base"
-     },
-     {
-      "abs_pt": 24.94,
-      "dy": 24.94,
-      "size": 7.4,
-      "text": "KAS-MB-15"
-     },
-     {
-      "abs_pt": 24.31,
-      "dy": 24.31,
-      "size": 8.3,
-      "text": "Knife set, 3 pieces, SS blade, wood hand"
-     },
-     {
-      "abs_pt": 23.28,
-      "dy": 23.28,
-      "size": 8.3,
-      "text": "Colander, 24 cm, perforated, SS 304"
-     },
-     {
-      "abs_pt": 23.13,
-      "dy": 23.13,
-      "size": 8.3,
-      "text": "Scissors, kitchen, 21 cm, forged"
-     },
-     {
-      "abs_pt": 23.03,
-      "dy": 23.03,
-      "size": 8.4,
-      "text": "12"
-     },
-     {
-      "abs_pt": 22.67,
-      "dy": 22.67,
-      "size": 7.4,
-      "text": "KAS-KN-03"
-     },
-     {
-      "abs_pt": 22.49,
-      "dy": 22.49,
-      "size": 7.4,
-      "text": "KAS-CL-24"
-     },
-     {
-      "abs_pt": 22.34,
-      "dy": 22.34,
-      "size": 7.4,
-      "text": "KAS-SC-21"
-     },
-     {
-      "abs_pt": 22.18,
-      "dy": 22.18,
-      "size": 8.3,
-      "text": "Casserole, 1.5 litre, casserole set of 2"
-     },
-     {
-      "abs_pt": 21.01,
-      "dy": 21.01,
-      "size": 8.3,
-      "text": "Cutting board, 40 x 28 cm, acacia"
-     },
-     {
-      "abs_pt": 20.54,
-      "dy": 20.54,
-      "size": 7.4,
-      "text": "KAS-CS-15"
-     },
-     {
-      "abs_pt": 20.22,
-      "dy": 20.22,
-      "size": 7.4,
-      "text": "KAS-CB-40"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 15.6,
-   "render": 15.8,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 41,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 31,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 42,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 37,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 7,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 16530,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 4,
-   "render": 3,
-   "ok": false
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 7,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "price-list-right-aligned-amounts",
- "name": "price-list-right-aligned-amounts",
- "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
- "render_file": "/scratch/work/renders-live/price-list-right-aligned-amounts.pdf",
- "docxml": "cd519029de93ed4dcbf53803d2501ae3f24931410cc340ebcff3377f5c13541a",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 10.3,
+  "worst_dy": 125.0,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 160,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 160,
+    "n_out": 123,
+    "budget": 8,
+    "every_run_out": false,
+    "worst_pt": 124.98,
+    "worst_over_tolerance": 42.51
+   }
+  ],
+  "n_out": 123,
+  "out_runs": [
+   {
+    "abs_pt": 124.98,
+    "dy": 124.98,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 94.51,
+    "dy": 94.51,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 79.3,
+    "dy": 79.3,
+    "size": 8.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 71.11,
+    "dy": 71.11,
+    "size": 8.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 49.25,
+    "dy": 49.25,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 34.78,
+    "dy": 34.78,
+    "size": 8.3,
+    "text": "Spice grinder, manual, ceramic burr"
+   },
+   {
+    "abs_pt": 34.78,
+    "dy": 34.78,
+    "size": 8.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 33.75,
+    "dy": 33.75,
+    "size": 8.3,
+    "text": "Skimmer, 30 cm, SS 304"
+   },
+   {
+    "abs_pt": 33.6,
+    "dy": 33.6,
+    "size": 8.3,
+    "text": "Rolling pin, 40 cm, SS 304"
+   },
+   {
+    "abs_pt": 33.14,
+    "dy": 33.14,
+    "size": 7.4,
+    "text": "KAS-SG-01"
+   },
+   {
+    "abs_pt": 32.96,
+    "dy": 32.96,
+    "size": 7.4,
+    "text": "KAS-SK-30"
+   },
+   {
+    "abs_pt": 32.81,
+    "dy": 32.81,
+    "size": 7.4,
+    "text": "KAS-RP-40"
+   },
+   {
+    "abs_pt": 32.5,
+    "dy": 32.5,
+    "size": 8.3,
+    "text": "Handi with lid, 3 litre, induction base"
+   },
+   {
+    "abs_pt": 32.41,
+    "dy": 32.41,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 31.48,
+    "dy": 31.48,
+    "size": 8.3,
+    "text": "Serving tray, 35 x 25 cm, SS 304"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 8.3,
+    "text": "Steel tumbler, 300 ml, set of 6"
+   },
+   {
+    "abs_pt": 31.21,
+    "dy": 31.21,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 30.91,
+    "dy": 30.91,
+    "size": 8.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 30.86,
+    "dy": 30.86,
+    "size": 7.4,
+    "text": "KAS-HD-03"
+   },
+   {
+    "abs_pt": 30.69,
+    "dy": 30.69,
+    "size": 7.4,
+    "text": "KAS-ST-35"
+   },
+   {
+    "abs_pt": 30.61,
+    "dy": 30.61,
+    "size": 8.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 30.54,
+    "dy": 30.54,
+    "size": 7.4,
+    "text": "KAS-TB-30"
+   },
+   {
+    "abs_pt": 30.53,
+    "dy": 30.53,
+    "size": 8.3,
+    "text": "Dosa tawa, 30 cm, 5 mm base"
+   },
+   {
+    "abs_pt": 29.76,
+    "dy": 29.76,
+    "size": 8.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 28.89,
+    "dy": 28.89,
+    "size": 7.4,
+    "text": "KAS-DT-30"
+   },
+   {
+    "abs_pt": 28.55,
+    "dy": 28.55,
+    "size": 8.3,
+    "text": "Appam patra, 12 cavity, non-stick"
+   },
+   {
+    "abs_pt": 26.91,
+    "dy": 26.91,
+    "size": 7.4,
+    "text": "KAS-AP-12"
+   },
+   {
+    "abs_pt": 26.58,
+    "dy": 26.58,
+    "size": 8.3,
+    "text": "Milk boiler, 1.5 litre, induction base"
+   },
+   {
+    "abs_pt": 24.94,
+    "dy": 24.94,
+    "size": 7.4,
+    "text": "KAS-MB-15"
+   },
+   {
+    "abs_pt": 24.31,
+    "dy": 24.31,
+    "size": 8.3,
+    "text": "Knife set, 3 pieces, SS blade, wood hand"
+   },
+   {
+    "abs_pt": 23.28,
+    "dy": 23.28,
+    "size": 8.3,
+    "text": "Colander, 24 cm, perforated, SS 304"
+   },
+   {
+    "abs_pt": 23.13,
+    "dy": 23.13,
+    "size": 8.3,
+    "text": "Scissors, kitchen, 21 cm, forged"
+   },
+   {
+    "abs_pt": 23.03,
+    "dy": 23.03,
+    "size": 8.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 22.67,
+    "dy": 22.67,
+    "size": 7.4,
+    "text": "KAS-KN-03"
+   },
+   {
+    "abs_pt": 22.49,
+    "dy": 22.49,
+    "size": 7.4,
+    "text": "KAS-CL-24"
+   },
+   {
+    "abs_pt": 22.34,
+    "dy": 22.34,
+    "size": 7.4,
+    "text": "KAS-SC-21"
+   },
+   {
+    "abs_pt": 22.18,
+    "dy": 22.18,
+    "size": 8.3,
+    "text": "Casserole, 1.5 litre, casserole set of 2"
+   },
+   {
+    "abs_pt": 21.01,
+    "dy": 21.01,
+    "size": 8.3,
+    "text": "Cutting board, 40 x 28 cm, acacia"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 7.4,
+    "text": "KAS-CS-15"
+   },
+   {
+    "abs_pt": 20.22,
+    "dy": 20.22,
+    "size": 7.4,
+    "text": "KAS-CB-40"
+   }
+  ]
+ },
+ "docxml": "cd519029de93ed4dcbf53803d2501ae3f24931410cc340ebcff3377f5c13541a",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

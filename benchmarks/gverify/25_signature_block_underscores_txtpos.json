@@ -1,433 +1,195 @@
 {
- "source": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
- "render": "google",
+ "name": "25_signature_block_underscores_txtpos",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:07:40",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 39,
-   "render": 39,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 9.8,
-    "worst_dy": 40.8,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 39,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 39,
-      "n_out": 26,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 40.83,
-      "worst_over_tolerance": 13.72
-     }
-    ],
-    "n_out": 26,
-    "out_runs": [
-     {
-      "abs_pt": 40.83,
-      "dy": 40.83,
-      "size": 8.5,
-      "text": "Authorised Signatory"
-     },
-     {
-      "abs_pt": 40.83,
-      "dy": 40.83,
-      "size": 8.5,
-      "text": "Authorised Signatory"
-     },
-     {
-      "abs_pt": 38.13,
-      "dy": 38.13,
-      "size": 8.5,
-      "text": "Place: Erode"
-     },
-     {
-      "abs_pt": 38.13,
-      "dy": 38.13,
-      "size": 8.5,
-      "text": "Place: Coimbatore"
-     },
-     {
-      "abs_pt": 37.88,
-      "dy": 37.88,
-      "size": 8.5,
-      "text": "Date: 28-08-2025"
-     },
-     {
-      "abs_pt": 37.88,
-      "dy": 37.88,
-      "size": 8.5,
-      "text": "Date: 28-08-2025"
-     },
-     {
-      "abs_pt": 37.63,
-      "dy": 37.63,
-      "size": 8.5,
-      "text": "Name: R. Sundaram"
-     },
-     {
-      "abs_pt": 37.63,
-      "dy": 37.63,
-      "size": 8.5,
-      "text": "Name: S. Prakash"
-     },
-     {
-      "abs_pt": 37.43,
-      "dy": 37.43,
-      "size": 10.0,
-      "text": "________________________________________"
-     },
-     {
-      "abs_pt": 37.43,
-      "dy": 37.43,
-      "size": 10.0,
-      "text": "________________________________________"
-     },
-     {
-      "abs_pt": 36.83,
-      "dy": 36.83,
-      "size": 8.5,
-      "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-     },
-     {
-      "abs_pt": 36.72,
-      "dy": 36.72,
-      "size": 9.0,
-      "text": "______________________________"
-     },
-     {
-      "abs_pt": 25.76,
-      "dy": -25.76,
-      "size": 8.0,
-      "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
-     },
-     {
-      "abs_pt": 25.76,
-      "dy": -25.76,
-      "size": 8.0,
-      "text": "Page 1"
-     },
-     {
-      "abs_pt": 13.67,
-      "dy": 13.67,
-      "size": 9.5,
-      "text": "Calendering and rolling"
-     },
-     {
-      "abs_pt": 13.67,
-      "dy": 13.67,
-      "size": 9.5,
-      "text": "0.95"
-     },
-     {
-      "abs_pt": 11.75,
-      "dy": 11.75,
-      "size": 9.5,
-      "text": "Stentering and finishing"
-     },
-     {
-      "abs_pt": 11.75,
-      "dy": 11.75,
-      "size": 9.5,
-      "text": "1.85"
-     },
-     {
-      "abs_pt": 11.3,
-      "dy": 11.3,
-      "size": 9.5,
-      "text": "For SRI LAKSHMI FABRICS"
-     },
-     {
-      "abs_pt": 11.3,
-      "dy": 11.3,
-      "size": 9.5,
-      "text": "For KAVERI TEXTILES"
-     },
-     {
-      "abs_pt": 9.82,
-      "dy": 9.82,
-      "size": 9.5,
-      "text": "Reactive dyeing, dark shade"
-     },
-     {
-      "abs_pt": 9.82,
-      "dy": 9.82,
-      "size": 9.5,
-      "text": "9.85"
-     },
-     {
-      "abs_pt": 7.9,
-      "dy": 7.9,
-      "size": 9.5,
-      "text": "Reactive dyeing, medium shade"
-     },
-     {
-      "abs_pt": 7.9,
-      "dy": 7.9,
-      "size": 9.5,
-      "text": "8.60"
-     },
-     {
-      "abs_pt": 5.98,
-      "dy": 5.98,
-      "size": 9.5,
-      "text": "Desizing and scouring"
-     },
-     {
-      "abs_pt": 5.98,
-      "dy": 5.98,
-      "size": 9.5,
-      "text": "2.40"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 15.0,
-   "render": 16.9,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1088,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "25_signature_block_underscores_txtpos",
- "name": "25_signature_block_underscores_txtpos",
- "source_file": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
- "render_file": "/scratch/work/renders-live/25_signature_block_underscores_txtpos.pdf",
- "docxml": "8a85872b26c320184b63bea224c957ff75c2b3825e75ea4d057b2b1bb1d95157",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": 9.8,
+  "worst_dy": 40.8,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 39,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 39,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 40.83,
+    "worst_over_tolerance": 13.72
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 40.83,
+    "dy": 40.83,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 40.83,
+    "dy": 40.83,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 38.13,
+    "dy": 38.13,
+    "size": 8.5,
+    "text": "Place: Erode"
+   },
+   {
+    "abs_pt": 38.13,
+    "dy": 38.13,
+    "size": 8.5,
+    "text": "Place: Coimbatore"
+   },
+   {
+    "abs_pt": 37.88,
+    "dy": 37.88,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 37.88,
+    "dy": 37.88,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 37.63,
+    "dy": 37.63,
+    "size": 8.5,
+    "text": "Name: R. Sundaram"
+   },
+   {
+    "abs_pt": 37.63,
+    "dy": 37.63,
+    "size": 8.5,
+    "text": "Name: S. Prakash"
+   },
+   {
+    "abs_pt": 37.43,
+    "dy": 37.43,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
+    "abs_pt": 37.43,
+    "dy": 37.43,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
+    "abs_pt": 36.83,
+    "dy": 36.83,
+    "size": 8.5,
+    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
+   },
+   {
+    "abs_pt": 36.72,
+    "dy": 36.72,
+    "size": 9.0,
+    "text": "______________________________"
+   },
+   {
+    "abs_pt": 25.76,
+    "dy": -25.76,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
+   },
+   {
+    "abs_pt": 25.76,
+    "dy": -25.76,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 13.67,
+    "dy": 13.67,
+    "size": 9.5,
+    "text": "Calendering and rolling"
+   },
+   {
+    "abs_pt": 13.67,
+    "dy": 13.67,
+    "size": 9.5,
+    "text": "0.95"
+   },
+   {
+    "abs_pt": 11.75,
+    "dy": 11.75,
+    "size": 9.5,
+    "text": "Stentering and finishing"
+   },
+   {
+    "abs_pt": 11.75,
+    "dy": 11.75,
+    "size": 9.5,
+    "text": "1.85"
+   },
+   {
+    "abs_pt": 11.3,
+    "dy": 11.3,
+    "size": 9.5,
+    "text": "For SRI LAKSHMI FABRICS"
+   },
+   {
+    "abs_pt": 11.3,
+    "dy": 11.3,
+    "size": 9.5,
+    "text": "For KAVERI TEXTILES"
+   },
+   {
+    "abs_pt": 9.82,
+    "dy": 9.82,
+    "size": 9.5,
+    "text": "Reactive dyeing, dark shade"
+   },
+   {
+    "abs_pt": 9.82,
+    "dy": 9.82,
+    "size": 9.5,
+    "text": "9.85"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 9.5,
+    "text": "Reactive dyeing, medium shade"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 9.5,
+    "text": "8.60"
+   },
+   {
+    "abs_pt": 5.98,
+    "dy": 5.98,
+    "size": 9.5,
+    "text": "Desizing and scouring"
+   },
+   {
+    "abs_pt": 5.98,
+    "dy": 5.98,
+    "size": 9.5,
+    "text": "2.40"
+   }
+  ]
+ },
+ "docxml": "8a85872b26c320184b63bea224c957ff75c2b3825e75ea4d057b2b1bb1d95157",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

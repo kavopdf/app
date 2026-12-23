@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
- "render": "google",
+ "name": "343_air_waybill",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:04:38",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,446 +10,206 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 46,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 10185,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 39,
-   "render": 37,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -1.7,
-    "worst_dy": 15.8,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 37,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 37,
-      "n_out": 29,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 15.83,
-      "worst_over_tolerance": 6.46
-     }
-    ],
-    "n_out": 29,
-    "out_runs": [
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Pieces"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Gross weight"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Rate class"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Chargeable wt"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Rate"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "Charge"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "12"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "1,144.0"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "C"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "1,144.0"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "182.50"
-     },
-     {
-      "abs_pt": 15.83,
-      "dy": 15.83,
-      "size": 7.5,
-      "text": "2,08,780.00"
-     },
-     {
-      "abs_pt": 14.33,
-      "dy": 14.33,
-      "size": 7.5,
-      "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
-     },
-     {
-      "abs_pt": 14.01,
-      "dy": 14.01,
-      "size": 6.2,
-      "text": "It is agreed that the goods described he"
-     },
-     {
-      "abs_pt": 13.79,
-      "dy": 13.79,
-      "size": 6.2,
-      "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
-     },
-     {
-      "abs_pt": 12.95,
-      "dy": 12.95,
-      "size": 6.5,
-      "text": "Executed at BOM on 18-03-2024"
-     },
-     {
-      "abs_pt": 4.4,
-      "dy": -4.4,
-      "size": 9.0,
-      "text": "BOM"
-     },
-     {
-      "abs_pt": 4.4,
-      "dy": -4.4,
-      "size": 9.0,
-      "text": "CMB"
-     },
-     {
-      "abs_pt": 4.4,
-      "dy": -4.4,
-      "size": 8.0,
-      "text": "INR"
-     },
-     {
-      "abs_pt": 4.4,
-      "dy": -4.4,
-      "size": 8.0,
-      "text": "42,00,000"
-     },
-     {
-      "abs_pt": 4.4,
-      "dy": -4.4,
-      "size": 6.5,
-      "text": "PRIORITY CARGO - KEEP DRY"
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 5.5,
-      "text": "Airport of departure"
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 5.5,
-      "text": "Airport of destination"
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 5.5,
-      "text": "Currency"
-     },
-     {
-      "abs_pt": 3.14,
-      "dy": -3.14,
-      "size": 6.5,
-      "text": "ACC-447112"
-     },
-     {
-      "abs_pt": 2.79,
-      "dy": -2.79,
-      "size": 5.5,
-      "text": "Issuing carrier's agent"
-     },
-     {
-      "abs_pt": 2.79,
-      "dy": -2.79,
-      "size": 5.5,
-      "text": "Account no."
-     },
-     {
-      "abs_pt": 2.32,
-      "dy": -2.32,
-      "size": 5.5,
-      "text": "Declared value"
-     },
-     {
-      "abs_pt": 2.32,
-      "dy": -2.32,
-      "size": 5.5,
-      "text": "Handling information"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 14.0,
-   "render": 11.9,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 31,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 46,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 1,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 98,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 548107,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 39,
-   "render": 20,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "343_air_waybill",
- "name": "343_air_waybill",
- "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
- "render_file": "/scratch/work/renders-live/343_air_waybill.pdf",
- "docxml": "94f2a1514a096bf3bd886a28ad15e229ac96ebc591f6ea3c57db11ee986df121",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": -1.7,
+  "worst_dy": 15.8,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 37,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 37,
+    "n_out": 29,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 15.83,
+    "worst_over_tolerance": 6.46
+   }
+  ],
+  "n_out": 29,
+  "out_runs": [
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Pieces"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Gross weight"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Rate class"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Chargeable wt"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "Charge"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "1,144.0"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "1,144.0"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "182.50"
+   },
+   {
+    "abs_pt": 15.83,
+    "dy": 15.83,
+    "size": 7.5,
+    "text": "2,08,780.00"
+   },
+   {
+    "abs_pt": 14.33,
+    "dy": 14.33,
+    "size": 7.5,
+    "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
+   },
+   {
+    "abs_pt": 14.01,
+    "dy": 14.01,
+    "size": 6.2,
+    "text": "It is agreed that the goods described he"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": 13.79,
+    "size": 6.2,
+    "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
+   },
+   {
+    "abs_pt": 12.95,
+    "dy": 12.95,
+    "size": 6.5,
+    "text": "Executed at BOM on 18-03-2024"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 9.0,
+    "text": "BOM"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 9.0,
+    "text": "CMB"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 8.0,
+    "text": "INR"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 8.0,
+    "text": "42,00,000"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 6.5,
+    "text": "PRIORITY CARGO - KEEP DRY"
+   },
+   {
+    "abs_pt": 3.81,
+    "dy": -3.81,
+    "size": 5.5,
+    "text": "Airport of departure"
+   },
+   {
+    "abs_pt": 3.81,
+    "dy": -3.81,
+    "size": 5.5,
+    "text": "Airport of destination"
+   },
+   {
+    "abs_pt": 3.81,
+    "dy": -3.81,
+    "size": 5.5,
+    "text": "Currency"
+   },
+   {
+    "abs_pt": 3.14,
+    "dy": -3.14,
+    "size": 6.5,
+    "text": "ACC-447112"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": -2.79,
+    "size": 5.5,
+    "text": "Issuing carrier's agent"
+   },
+   {
+    "abs_pt": 2.79,
+    "dy": -2.79,
+    "size": 5.5,
+    "text": "Account no."
+   },
+   {
+    "abs_pt": 2.32,
+    "dy": -2.32,
+    "size": 5.5,
+    "text": "Declared value"
+   },
+   {
+    "abs_pt": 2.32,
+    "dy": -2.32,
+    "size": 5.5,
+    "text": "Handling information"
+   }
+  ]
+ },
+ "docxml": "94f2a1514a096bf3bd886a28ad15e229ac96ebc591f6ea3c57db11ee986df121",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

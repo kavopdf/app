@@ -1,99 +1,81 @@
 {
- "at": "2026-12-18T09:02:21",
- "checks": "410325-1797582387",
+ "name": "53_single_space_body_15_headings",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:12:53",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": -2.1,
+  "worst_dy": 4.8,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": -3.0,
-  "n_out": 9,
+  "runs_matched": 23,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 23,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 4.83,
+    "worst_over_tolerance": 1.51
+   }
+  ],
+  "n_out": 7,
   "out_runs": [
    {
-    "abs_pt": 5.68,
-    "dy": -5.68,
+    "abs_pt": 4.83,
+    "dy": -4.83,
     "size": 10.0,
     "text": "The meeting concluded at 1:00 p.m. with "
    },
    {
-    "abs_pt": 5.57,
-    "dy": -5.57,
+    "abs_pt": 4.72,
+    "dy": -4.72,
     "size": 9.5,
     "text": "Principal"
    },
    {
-    "abs_pt": 5.35,
-    "dy": -5.35,
+    "abs_pt": 4.5,
+    "dy": -4.5,
     "size": 10.0,
     "text": "inspect the kitchen and to record their "
    },
    {
-    "abs_pt": 5.33,
-    "dy": -5.33,
+    "abs_pt": 4.48,
+    "dy": -4.48,
     "size": 8.5,
     "text": "Note: headings above are set with 1.5 li"
    },
    {
-    "abs_pt": 4.95,
-    "dy": -4.95,
+    "abs_pt": 4.1,
+    "dy": -4.1,
     "size": 10.0,
     "text": "of thirty five registrations. On the mid"
    },
    {
-    "abs_pt": 4.91,
-    "dy": -4.91,
+    "abs_pt": 4.06,
+    "dy": -4.06,
     "size": 10.0,
     "text": "On transport, it was decided to add one "
    },
    {
-    "abs_pt": 4.57,
-    "dy": -4.57,
+    "abs_pt": 3.72,
+    "dy": -3.72,
     "size": 10.0,
     "text": "teachers to review the assignments given"
-   },
-   {
-    "abs_pt": 4.18,
-    "dy": -4.18,
-    "size": 10.0,
-    "text": "school follows the CBSE circular limitin"
-   },
-   {
-    "abs_pt": 3.78,
-    "dy": -3.78,
-    "size": 10.0,
-    "text": "Hebbal and Sahakarnagar routes, and the "
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 9,
-    "page": 1,
-    "runs": 23,
-    "worst_over_tolerance": 1.79,
-    "worst_pt": 5.68
-   }
-  ],
-  "runs_matched": 23,
-  "worst_dy": 5.7
+  ]
  },
  "docxml": "dad7be4b16a4b4b65e9c5fcee96a91207f484a071cf76a17e3bbdcb023c80fef",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement"
- ],
- "name": "53_single_space_body_15_headings",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

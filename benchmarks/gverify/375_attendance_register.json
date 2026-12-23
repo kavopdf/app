@@ -1,287 +1,281 @@
 {
- "at": "2026-12-18T09:00:24",
- "checks": "410325-1797582387",
- "displacement": {
-  "bad_pages": [
-   0
-  ],
-  "med_dx": 4.6,
-  "med_dy": 1.1,
-  "n_out": 322,
-  "out_runs": [
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 193.55,
-    "dy": 193.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 177.55,
-    "dy": 177.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 177.55,
-    "dy": 177.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 177.55,
-    "dy": 177.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 177.55,
-    "dy": 177.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 177.05,
-    "dy": 177.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 161.55,
-    "dy": 161.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 161.55,
-    "dy": 161.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 161.55,
-    "dy": 161.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 144.05,
-    "dy": 144.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 144.05,
-    "dy": 144.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 129.05,
-    "dy": 129.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 79.05,
-    "dy": 79.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 65.55,
-    "dy": 65.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 65.55,
-    "dy": 65.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 65.55,
-    "dy": 65.55,
-    "size": 5.6,
-    "text": "2"
-   },
-   {
-    "abs_pt": 64.05,
-    "dy": 64.05,
-    "size": 5.6,
-    "text": "L"
-   },
-   {
-    "abs_pt": 63.55,
-    "dy": 63.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 62.05,
-    "dy": 62.05,
-    "size": 5.6,
-    "text": "A"
-   },
-   {
-    "abs_pt": 49.55,
-    "dy": 49.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 49.05,
-    "dy": 49.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 46.55,
-    "dy": 46.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 46.05,
-    "dy": 46.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 33.55,
-    "dy": 33.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 33.55,
-    "dy": 33.55,
-    "size": 5.6,
-    "text": "W"
-   },
-   {
-    "abs_pt": 33.55,
-    "dy": 33.55,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 33.05,
-    "dy": 33.05,
-    "size": 5.6,
-    "text": "W"
-   },
-   {
-    "abs_pt": 32.05,
-    "dy": 32.05,
-    "size": 5.6,
-    "text": "W"
-   },
-   {
-    "abs_pt": 32.05,
-    "dy": 32.05,
-    "size": 5.6,
-    "text": "P"
-   },
-   {
-    "abs_pt": 31.05,
-    "dy": 31.05,
-    "size": 5.6,
-    "text": "5"
-   },
-   {
-    "abs_pt": 30.55,
-    "dy": 30.55,
-    "size": 5.6,
-    "text": "A"
-   },
-   {
-    "abs_pt": 30.55,
-    "dy": 30.55,
-    "size": 5.6,
-    "text": "A"
-   }
-  ],
-  "pages": [
-   {
-    "budget": 23,
-    "every_run_out": false,
-    "n_out": 322,
-    "page": 1,
-    "runs": 459,
-    "worst_over_tolerance": 98.75,
-    "worst_pt": 193.55
-   }
-  ],
-  "runs_matched": 459,
-  "worst_dy": 193.6
- },
- "docxml": "d6f8e9acd098fe9171f0343d670a0d3ec2b15b508ac41b0ae750d3ad0ec39a37",
- "engine": "a252139c6eb989ca",
+ "name": "375_attendance_register",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:16:54",
+ "passed": 44,
+ "total": 47,
  "failed": [
   "18_displacement",
   "43_within_10pt_x",
   "47_margins"
  ],
- "name": "375_attendance_register",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
+ "want": 1,
  "pages": 1,
- "passed": 44,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "displacement": {
+  "med_dy": 4.3,
+  "worst_dy": 197.3,
+  "med_dx": 4.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 459,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 459,
+    "n_out": 360,
+    "budget": 23,
+    "every_run_out": false,
+    "worst_pt": 197.33,
+    "worst_over_tolerance": 100.68
+   }
+  ],
+  "n_out": 360,
+  "out_runs": [
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 197.33,
+    "dy": 197.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 181.33,
+    "dy": 181.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 181.33,
+    "dy": 181.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 181.33,
+    "dy": 181.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 181.33,
+    "dy": 181.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 180.83,
+    "dy": 180.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 165.33,
+    "dy": 165.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 165.33,
+    "dy": 165.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 165.33,
+    "dy": 165.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 148.83,
+    "dy": 148.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 147.83,
+    "dy": 147.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 133.33,
+    "dy": 133.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 133.33,
+    "dy": 133.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 132.83,
+    "dy": 132.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 116.83,
+    "dy": 116.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 115.83,
+    "dy": 115.83,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 69.33,
+    "dy": 69.33,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 69.33,
+    "dy": 69.33,
+    "size": 5.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 67.83,
+    "dy": 67.83,
+    "size": 5.6,
+    "text": "L"
+   },
+   {
+    "abs_pt": 67.83,
+    "dy": 67.83,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 66.83,
+    "dy": 66.83,
+    "size": 5.6,
+    "text": "L"
+   },
+   {
+    "abs_pt": 66.33,
+    "dy": 66.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 65.83,
+    "dy": 65.83,
+    "size": 5.6,
+    "text": "A"
+   },
+   {
+    "abs_pt": 53.33,
+    "dy": 53.33,
+    "size": 5.6,
+    "text": "P"
+   },
+   {
+    "abs_pt": 53.33,
+    "dy": 53.33,
+    "size": 5.6,
+    "text": "A"
+   },
+   {
+    "abs_pt": 53.33,
+    "dy": 53.33,
+    "size": 5.6,
+    "text": "W"
+   },
+   {
+    "abs_pt": 52.83,
+    "dy": 52.83,
+    "size": 5.6,
+    "text": "25"
+   },
+   {
+    "abs_pt": 51.33,
+    "dy": 51.33,
+    "size": 5.6,
+    "text": "A"
+   },
+   {
+    "abs_pt": 50.83,
+    "dy": 50.83,
+    "size": 5.6,
+    "text": "23"
+   },
+   {
+    "abs_pt": 37.33,
+    "dy": 37.33,
+    "size": 5.6,
+    "text": "P"
+   }
+  ]
+ },
+ "docxml": "d6f8e9acd098fe9171f0343d670a0d3ec2b15b508ac41b0ae750d3ad0ec39a37",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

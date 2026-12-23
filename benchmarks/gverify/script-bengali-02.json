@@ -1,12 +1,39 @@
 {
- "at": "2026-12-19T04:13:54",
- "checks": "410325-1797651695",
+ "name": "script-bengali-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:30:05",
+ "passed": 36,
+ "total": 42,
+ "failed": [
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 80.0,
+  "worst_dy": 232.7,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": 80.0,
+  "runs_matched": 18,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 18,
+    "n_out": 17,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 232.68,
+    "worst_over_tolerance": 63.31
+   }
+  ],
   "n_out": 17,
   "out_runs": [
    {
@@ -111,43 +138,9 @@
     "size": 11.0,
     "text": " \u0995\u09b2\u0995\u09be\u09a4\u09be"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 17,
-    "page": 1,
-    "runs": 18,
-    "worst_over_tolerance": 63.31,
-    "worst_pt": 232.68
-   }
-  ],
-  "runs_matched": 18,
-  "worst_dy": 232.7
+  ]
  },
  "docxml": "ed74cbcfed1705c38085ab750dc59c825f5b692cf6006b849c6020736507d032",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins"
- ],
- "name": "script-bengali-02",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "e0215648bddd807cf8941cb0a14307881a07ad1f6cc990310e8bb1423e385b42",
- "pages": 1,
- "passed": 36,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

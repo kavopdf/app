@@ -1,195 +1,195 @@
 {
- "at": "2026-12-18T08:59:28",
- "checks": "410325-1797582387",
+ "name": "370_offer_letter",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:05:02",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 12.8,
+  "worst_dy": 15.8,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": 12.3,
-  "n_out": 25,
+  "runs_matched": 35,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 35,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 15.83,
+    "worst_over_tolerance": 4.65
+   }
+  ],
+  "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 15.35,
-    "dy": 15.35,
+    "abs_pt": 15.83,
+    "dy": 15.83,
     "size": 10.5,
     "text": "Director - Human Resources"
    },
    {
-    "abs_pt": 14.25,
-    "dy": 14.25,
+    "abs_pt": 14.73,
+    "dy": 14.73,
     "size": 10.5,
     "text": "Sd/-"
    },
    {
-    "abs_pt": 13.7,
-    "dy": 13.7,
+    "abs_pt": 14.18,
+    "dy": 14.18,
     "size": 10.5,
     "text": "Yours sincerely,"
    },
    {
-    "abs_pt": 13.34,
-    "dy": 13.34,
+    "abs_pt": 13.82,
+    "dy": 13.82,
     "size": 8.5,
     "text": "Performance bonus (target)"
    },
    {
-    "abs_pt": 13.34,
-    "dy": 13.34,
+    "abs_pt": 13.82,
+    "dy": 13.82,
     "size": 8.5,
     "text": "1,20,000"
    },
    {
-    "abs_pt": 13.32,
-    "dy": 13.32,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 8.5,
     "text": "Total fixed cost to company"
    },
    {
-    "abs_pt": 13.32,
-    "dy": 13.32,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 8.5,
     "text": "13,92,000"
    },
    {
-    "abs_pt": 13.15,
-    "dy": 13.15,
+    "abs_pt": 13.63,
+    "dy": 13.63,
     "size": 10.5,
     "text": "We look forward to welcoming you to the "
    },
    {
-    "abs_pt": 12.84,
-    "dy": 12.84,
+    "abs_pt": 13.32,
+    "dy": 13.32,
     "size": 8.5,
     "text": "Special allowance"
    },
    {
-    "abs_pt": 12.84,
-    "dy": 12.84,
+    "abs_pt": 13.32,
+    "dy": 13.32,
     "size": 8.5,
     "text": "3,40,800"
    },
    {
-    "abs_pt": 12.82,
-    "dy": 12.82,
-    "size": 8.5,
-    "text": "Conveyance allowance"
-   },
-   {
-    "abs_pt": 12.82,
-    "dy": 12.82,
-    "size": 8.5,
-    "text": "19,200"
-   },
-   {
-    "abs_pt": 12.82,
-    "dy": 12.82,
+    "abs_pt": 13.3,
+    "dy": 13.3,
     "size": 8.5,
     "text": "Provident fund (employer contribution)"
    },
    {
-    "abs_pt": 12.82,
-    "dy": 12.82,
+    "abs_pt": 13.3,
+    "dy": 13.3,
     "size": 8.5,
     "text": "72,000"
    },
    {
-    "abs_pt": 12.6,
-    "dy": 12.6,
+    "abs_pt": 13.3,
+    "dy": 13.3,
+    "size": 8.5,
+    "text": "Conveyance allowance"
+   },
+   {
+    "abs_pt": 13.3,
+    "dy": 13.3,
+    "size": 8.5,
+    "text": "19,200"
+   },
+   {
+    "abs_pt": 13.08,
+    "dy": 13.08,
     "size": 10.5,
     "text": "letter."
    },
    {
-    "abs_pt": 12.34,
-    "dy": 12.34,
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 8.5,
     "text": "House rent allowance"
    },
    {
-    "abs_pt": 12.34,
-    "dy": 12.34,
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 8.5,
     "text": "2,40,000"
    },
    {
-    "abs_pt": 12.32,
-    "dy": 12.32,
+    "abs_pt": 12.8,
+    "dy": 12.8,
     "size": 8.5,
     "text": "Basic salary"
    },
    {
-    "abs_pt": 12.32,
-    "dy": 12.32,
+    "abs_pt": 12.8,
+    "dy": 12.8,
     "size": 8.5,
     "text": "6,00,000"
    },
    {
-    "abs_pt": 12.05,
-    "dy": 12.05,
+    "abs_pt": 12.53,
+    "dy": 12.53,
     "size": 10.5,
     "text": "check. Please confirm acceptance by sign"
    },
    {
-    "abs_pt": 11.72,
-    "dy": 11.72,
+    "abs_pt": 12.2,
+    "dy": 12.2,
     "size": 8.5,
     "text": "Amount (INR per"
    },
    {
-    "abs_pt": 11.61,
-    "dy": 11.61,
+    "abs_pt": 12.09,
+    "dy": 12.09,
     "size": 10.5,
     "text": "This offer is subject to satisfactory ve"
    },
    {
-    "abs_pt": 11.34,
-    "dy": 11.34,
+    "abs_pt": 11.82,
+    "dy": 11.82,
     "size": 8.5,
     "text": "Component"
    },
    {
-    "abs_pt": 9.72,
-    "dy": 9.72,
+    "abs_pt": 10.2,
+    "dy": 10.2,
     "size": 8.5,
     "text": "annum)"
    },
    {
-    "abs_pt": 3.98,
-    "dy": 3.98,
+    "abs_pt": 4.46,
+    "dy": 4.46,
     "size": 10.5,
     "text": "The key terms of the offer are set out b"
-   }
-  ],
-  "pages": [
+   },
    {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 25,
-    "page": 1,
-    "runs": 35,
-    "worst_over_tolerance": 4.48,
-    "worst_pt": 15.35
+    "abs_pt": 3.91,
+    "dy": 3.91,
+    "size": 10.5,
+    "text": "12 April 2024."
    }
-  ],
-  "runs_matched": 35,
-  "worst_dy": 15.3
+  ]
  },
  "docxml": "41e83d4f77a2dc6bd9a8dd348e28b84626187f8c0eb4f571d0f7cdd19d6bde19",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement"
- ],
- "name": "370_offer_letter",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 46,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

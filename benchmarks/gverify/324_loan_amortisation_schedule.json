@@ -1,7 +1,22 @@
 {
- "at": "2026-12-19T04:18:54",
- "checks": "410325-1797651695",
+ "name": "324_loan_amortisation_schedule",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:09:19",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "44_header_footer"
+ ],
+ "want": 7,
+ "pages": 7,
  "displacement": {
+  "med_dy": 107.4,
+  "worst_dy": 721.3,
+  "med_dx": 0.2,
   "bad_pages": [
    0,
    1,
@@ -11,8 +26,72 @@
    5,
    6
   ],
-  "med_dx": 0.2,
-  "med_dy": 107.4,
+  "runs_matched": 1496,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 721.34,
+    "worst_over_tolerance": 303.08
+   },
+   {
+    "page": 2,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 706.75,
+    "worst_over_tolerance": 296.95
+   },
+   {
+    "page": 3,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 706.75,
+    "worst_over_tolerance": 296.95
+   },
+   {
+    "page": 4,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 706.75,
+    "worst_over_tolerance": 296.95
+   },
+   {
+    "page": 5,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 706.75,
+    "worst_over_tolerance": 296.95
+   },
+   {
+    "page": 6,
+    "runs": 249,
+    "n_out": 238,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 706.75,
+    "worst_over_tolerance": 296.95
+   },
+   {
+    "page": 7,
+    "runs": 2,
+    "n_out": 1,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 14.46,
+    "worst_over_tolerance": 5.51
+   }
+  ],
   "n_out": 1429,
   "out_runs": [
    {
@@ -255,95 +334,9 @@
     "size": 6.8,
     "text": "38,620.00"
    }
-  ],
-  "pages": [
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 1,
-    "runs": 249,
-    "worst_over_tolerance": 303.08,
-    "worst_pt": 721.34
-   },
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 2,
-    "runs": 249,
-    "worst_over_tolerance": 296.95,
-    "worst_pt": 706.75
-   },
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 3,
-    "runs": 249,
-    "worst_over_tolerance": 296.95,
-    "worst_pt": 706.75
-   },
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 4,
-    "runs": 249,
-    "worst_over_tolerance": 296.95,
-    "worst_pt": 706.75
-   },
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 5,
-    "runs": 249,
-    "worst_over_tolerance": 296.95,
-    "worst_pt": 706.75
-   },
-   {
-    "budget": 13,
-    "every_run_out": false,
-    "n_out": 238,
-    "page": 6,
-    "runs": 249,
-    "worst_over_tolerance": 296.95,
-    "worst_pt": 706.75
-   },
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 1,
-    "page": 7,
-    "runs": 2,
-    "worst_over_tolerance": 5.51,
-    "worst_pt": 14.46
-   }
-  ],
-  "runs_matched": 1496,
-  "worst_dy": 721.3
+  ]
  },
  "docxml": "37f6f6a38ade6ba6fd1afe72a03746c29d78582e15f973245263c4cd31d32e7f",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
-  "44_header_footer"
- ],
- "name": "324_loan_amortisation_schedule",
- "page_at": "2026-12-19T14:48Z",
- "page_engine": "a252139c6eb989ca",
- "page_restamped_from": "76ea28c21e01ef34",
- "page_sha": "9e19ecac66afd7c0e8c78b02f7c0dfb5ea6ae9d3852621f984d0256f02f65995",
- "pages": 7,
- "passed": 43,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 47,
- "want": 7
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

@@ -1,12 +1,35 @@
 {
- "at": "2026-12-18T08:56:25",
- "checks": "410325-1797582387",
+ "name": "304_package_insert_small_print",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:07:46",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 128.8,
+  "worst_dy": 243.2,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.1,
-  "med_dy": 128.8,
+  "runs_matched": 34,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 34,
+    "n_out": 34,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 243.2,
+    "worst_over_tolerance": 112.07
+   }
+  ],
   "n_out": 34,
   "out_runs": [
    {
@@ -213,38 +236,9 @@
     "size": 10.0,
     "text": "PACKAGE LEAFLET: INFORMATION FOR THE USE"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 34,
-    "page": 1,
-    "runs": 34,
-    "worst_over_tolerance": 112.07,
-    "worst_pt": 243.2
-   }
-  ],
-  "runs_matched": 34,
-  "worst_dy": 243.2
+  ]
  },
  "docxml": "fbb9d26ca4c3c642ec9f404c4ae03a13839b17f839203888df7bb73f4f44eedf",
- "engine": "a252139c6eb989ca",
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
- "name": "304_package_insert_small_print",
- "page_at": "2026-12-19T14:45Z",
- "page_from": "cc26032089ec6e51",
- "page_proof": "gpagecarry.py: content_sha256 of this document's .docx is identical to the bytes Google rendered on cc26032089ec6e51, so the page count 1 of 1 is true of this engine",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-20T06:58Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 76ea28c21e01ef34 and a252139c6eb989ca, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "76ea28c21e01ef34",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }

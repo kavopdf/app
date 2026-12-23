@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/delivery-challan.pdf",
- "render": "google",
+ "name": "delivery-challan",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-23T01:13:56",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -9,542 +11,272 @@
   "18_displacement",
   "26_text_overlap"
  ],
- "engine": "64b0ff96fafdab9b",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 33,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 11,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 5,
-   "render": 4,
-   "ok": false
-  },
-  "14_filled_shapes": {
-   "source": 729,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 86,
-   "render": 83,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -3.8,
-    "worst_dy": 13.5,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 83,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 83,
-      "n_out": 78,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 13.51,
-      "worst_over_tolerance": 5.68
-     }
-    ],
-    "n_out": 78,
-    "out_runs": [
-     {
-      "abs_pt": 13.51,
-      "dy": -13.51,
-      "size": 6.8,
-      "text": "Date of dispatch"
-     },
-     {
-      "abs_pt": 13.51,
-      "dy": -13.51,
-      "size": 6.8,
-      "text": "14 October 2026"
-     },
-     {
-      "abs_pt": 10.81,
-      "dy": -10.81,
-      "size": 7.0,
-      "text": "GSTIN 06AASCS7788L1ZB  \u00b7  Contact: R. Sh"
-     },
-     {
-      "abs_pt": 10.27,
-      "dy": -10.27,
-      "size": 6.8,
-      "text": "E-way bill no."
-     },
-     {
-      "abs_pt": 10.27,
-      "dy": -10.27,
-      "size": 6.8,
-      "text": "3410 2288 4471"
-     },
-     {
-      "abs_pt": 7.8,
-      "dy": -7.8,
-      "size": 7.0,
-      "text": "Unit 7, Sector 14, Industrial Estate, Gu"
-     },
-     {
-      "abs_pt": 7.49,
-      "dy": -7.49,
-      "size": 6.6,
-      "text": "Store in-charge, Deccan Precision Works "
-     },
-     {
-      "abs_pt": 7.49,
-      "dy": -7.49,
-      "size": 6.6,
-      "text": "For Sunrise Industrial Fasteners Pvt. Lt"
-     },
-     {
-      "abs_pt": 7.14,
-      "dy": -7.14,
-      "size": 6.8,
-      "text": "LR / docket no."
-     },
-     {
-      "abs_pt": 7.14,
-      "dy": -7.14,
-      "size": 6.8,
-      "text": "VT/2026/88412"
-     },
-     {
-      "abs_pt": 6.87,
-      "dy": -6.87,
-      "size": 6.6,
-      "text": "Prepared by"
-     },
-     {
-      "abs_pt": 6.87,
-      "dy": -6.87,
-      "size": 6.6,
-      "text": "Received by"
-     },
-     {
-      "abs_pt": 6.34,
-      "dy": -6.34,
-      "size": 6.8,
-      "text": "Received the above goods in good conditi"
-     },
-     {
-      "abs_pt": 5.62,
-      "dy": -5.62,
-      "size": 6.8,
-      "text": "The goods described above are being sent"
-     },
-     {
-      "abs_pt": 5.09,
-      "dy": -5.09,
-      "size": 6.8,
-      "text": "Declaration"
-     },
-     {
-      "abs_pt": 5.08,
-      "dy": -5.08,
-      "size": 6.4,
-      "text": "CONSIGNEE"
-     },
-     {
-      "abs_pt": 5.08,
-      "dy": -5.08,
-      "size": 6.8,
-      "text": "Vehicle no."
-     },
-     {
-      "abs_pt": 5.08,
-      "dy": -5.08,
-      "size": 6.8,
-      "text": "MH-12-KT-4471"
-     },
-     {
-      "abs_pt": 4.98,
-      "dy": -4.98,
-      "size": 6.8,
-      "text": "Transporter"
-     },
-     {
-      "abs_pt": 4.98,
-      "dy": -4.98,
-      "size": 6.8,
-      "text": "Vasudha Transport, Pune"
-     },
-     {
-      "abs_pt": 4.93,
-      "dy": -4.93,
-      "size": 6.8,
-      "text": "Against invoice DPW/26-27/0418"
-     },
-     {
-      "abs_pt": 4.56,
-      "dy": -4.56,
-      "size": 6.8,
-      "text": "GSTIN 27AABCD1234E1Z6  \u00b7  PAN AABCD1234E"
-     },
-     {
-      "abs_pt": 4.56,
-      "dy": -4.56,
-      "size": 6.8,
-      "text": "Date 14 October 2026"
-     },
-     {
-      "abs_pt": 4.37,
-      "dy": -4.37,
-      "size": 8.6,
-      "text": "Sunrise Industrial Fasteners Pvt. Ltd."
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Total"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "1,440"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "17.28"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "5"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "V-Belt A-42, wrapped"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "4010"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "80"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Carton of 20"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "0.96"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "6"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Solenoid Valve 1/2 inch, 24V DC"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "8481"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "60"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 7.2,
-      "text": "Carton of 20"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 18.4,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 3,
-   "render": 7,
-   "ok": false,
-   "detail": {
-    "wrap": 0,
-    "line_on_line": 7,
-    "anchored": 2
-   }
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 5,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 11,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 10,
-   "render": 10,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 97,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.5,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 11045,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 56,
-   "render": 53,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.5,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "delivery-challan",
- "name": "delivery-challan",
- "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
- "render_file": "/scratch/work/renders-live/delivery-challan.pdf",
- "docxml": "8f1d7b561ef5a717a783ed9ba3e21f74c490eedbcf0865fe43057d47c3527c7f",
  "want": 1,
- "pages": 1
+ "pages": 1,
+ "displacement": {
+  "med_dy": -3.8,
+  "worst_dy": 13.5,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 83,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 83,
+    "n_out": 78,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 13.51,
+    "worst_over_tolerance": 5.68
+   }
+  ],
+  "n_out": 78,
+  "out_runs": [
+   {
+    "abs_pt": 13.51,
+    "dy": -13.51,
+    "size": 6.8,
+    "text": "Date of dispatch"
+   },
+   {
+    "abs_pt": 13.51,
+    "dy": -13.51,
+    "size": 6.8,
+    "text": "14 October 2026"
+   },
+   {
+    "abs_pt": 10.81,
+    "dy": -10.81,
+    "size": 7.0,
+    "text": "GSTIN 06AASCS7788L1ZB  \u00b7  Contact: R. Sh"
+   },
+   {
+    "abs_pt": 10.27,
+    "dy": -10.27,
+    "size": 6.8,
+    "text": "E-way bill no."
+   },
+   {
+    "abs_pt": 10.27,
+    "dy": -10.27,
+    "size": 6.8,
+    "text": "3410 2288 4471"
+   },
+   {
+    "abs_pt": 7.8,
+    "dy": -7.8,
+    "size": 7.0,
+    "text": "Unit 7, Sector 14, Industrial Estate, Gu"
+   },
+   {
+    "abs_pt": 7.49,
+    "dy": -7.49,
+    "size": 6.6,
+    "text": "Store in-charge, Deccan Precision Works "
+   },
+   {
+    "abs_pt": 7.49,
+    "dy": -7.49,
+    "size": 6.6,
+    "text": "For Sunrise Industrial Fasteners Pvt. Lt"
+   },
+   {
+    "abs_pt": 7.14,
+    "dy": -7.14,
+    "size": 6.8,
+    "text": "LR / docket no."
+   },
+   {
+    "abs_pt": 7.14,
+    "dy": -7.14,
+    "size": 6.8,
+    "text": "VT/2026/88412"
+   },
+   {
+    "abs_pt": 6.87,
+    "dy": -6.87,
+    "size": 6.6,
+    "text": "Prepared by"
+   },
+   {
+    "abs_pt": 6.87,
+    "dy": -6.87,
+    "size": 6.6,
+    "text": "Received by"
+   },
+   {
+    "abs_pt": 6.34,
+    "dy": -6.34,
+    "size": 6.8,
+    "text": "Received the above goods in good conditi"
+   },
+   {
+    "abs_pt": 5.62,
+    "dy": -5.62,
+    "size": 6.8,
+    "text": "The goods described above are being sent"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": -5.09,
+    "size": 6.8,
+    "text": "Declaration"
+   },
+   {
+    "abs_pt": 5.08,
+    "dy": -5.08,
+    "size": 6.4,
+    "text": "CONSIGNEE"
+   },
+   {
+    "abs_pt": 5.08,
+    "dy": -5.08,
+    "size": 6.8,
+    "text": "Vehicle no."
+   },
+   {
+    "abs_pt": 5.08,
+    "dy": -5.08,
+    "size": 6.8,
+    "text": "MH-12-KT-4471"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": -4.98,
+    "size": 6.8,
+    "text": "Transporter"
+   },
+   {
+    "abs_pt": 4.98,
+    "dy": -4.98,
+    "size": 6.8,
+    "text": "Vasudha Transport, Pune"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": -4.93,
+    "size": 6.8,
+    "text": "Against invoice DPW/26-27/0418"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": -4.56,
+    "size": 6.8,
+    "text": "GSTIN 27AABCD1234E1Z6  \u00b7  PAN AABCD1234E"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": -4.56,
+    "size": 6.8,
+    "text": "Date 14 October 2026"
+   },
+   {
+    "abs_pt": 4.37,
+    "dy": -4.37,
+    "size": 8.6,
+    "text": "Sunrise Industrial Fasteners Pvt. Ltd."
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "1,440"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "17.28"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "4010"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "80"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Carton of 20"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "0.96"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Solenoid Valve 1/2 inch, 24V DC"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "8481"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "60"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 7.2,
+    "text": "Carton of 20"
+   }
+  ]
+ },
+ "docxml": "8f1d7b561ef5a717a783ed9ba3e21f74c490eedbcf0865fe43057d47c3527c7f",
+ "engine": "64b0ff96fafdab9b",
+ "checks_stamp": "sha1:ece2ca301a924641"
 }
