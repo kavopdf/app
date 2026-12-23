@@ -3004,3 +3004,13 @@
 {"t": 1798010883.603304, "ist": "12:58:03", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1798010883.6282408, "ist": "12:58:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798010883.6492953, "ist": "12:58:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011067.4247005, "ist": "13:01:07", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798011067.4541364, "ist": "13:01:07", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798011067.4749887, "ist": "13:01:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011080.6750402, "ist": "13:01:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011087.0999372, "ist": "13:01:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011093.8604949, "ist": "13:01:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011102.9347723, "ist": "13:01:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011121.7203476, "ist": "13:02:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011138.609689, "ist": "13:02:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798011209.455194, "ist": "13:03:29", "ev": "beat", "d": "Stage B: reading the 401_trifold_brochure blocker and the hairline-lineRule finding"}
