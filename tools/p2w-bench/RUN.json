@@ -6,12 +6,17 @@
  "attempts": 4,
  "class": "defect-group-big:ledger",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "(never)",
+ "ended_ts": 1798070134.224513,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "04:50",
  "started_ts": 1798068059.5179577,
- "window_for_claim": 1798068059.5179577
+ "window_for_claim": 1798068059.5179577,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 34.6,
+ "produced_nothing": true,
+ "why_nothing": "4 attempt(s), 0 document(s) improved"
 }

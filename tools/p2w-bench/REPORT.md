@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 04:50 → running IST · 36 min**
+**24 Dec 2026 · slot 04:50 → 05:25 IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **29** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 53 min |
+| Age of that measurement | 55 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 210 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-04, defeB-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 210 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gverify: 6 row(s) on an older engine, queued for re-measure (238 current: 238 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 26 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -60,6 +60,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -116,13 +118,16 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-04` | sweep all 219 tools for a third re-implementation of | 05:27 | 05:28 | 1 min |
+| `defeB-04` | is there a landable engine change for colour/header- | 05:27 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:50 → running · 36 min |
+| Slot window | 04:50 → 05:25 · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 106 |
 | Longest silence | **6.7 min** — from 04:52:36, after `corpus-slice: 1 of 1 converted` |
@@ -139,7 +144,7 @@
 | build - compiling the engine | **1 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **12 min** | `########` |
-| record - attempt, handoff, class rows | **3 min** | `##` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
