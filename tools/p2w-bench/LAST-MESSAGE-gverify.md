@@ -1,30 +1,27 @@
-# gverify — the Google side is complete
+**Google measurement complete — 244 of 244, both renderers on the tree engine**
 
-**Stage: fix.** Not this cron's stage. The measurement is finished; the next move belongs to the fixer.
+This run measured the one remaining document, `table-across-page-break-repeated-header`, through Google Docs (Google 44/47, LibreOffice 45/47 on it). `gverify.py --plan 0` now prints 244 of 244, 0 to go. The LibreOffice half had no backlog to clear: `--matrix` reports both halves at 244 of 244 pairs on engine `64b0ff96fafdab9b`.
 
-The corpus is 244 documents and all 244 now have a Google result on the engine in the tree
-(64b0ff96fafdab9b): 244 scored, 0 refused on page count. This run measured the last 3.
+| measure | value |
+|---|---:|
+| corpus | 244 |
+| Google results | 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| pass every check — Google | 27 |
+| pass every check — LibreOffice | 70 |
+| fail at least one check | 217 |
 
-## Where the corpus stands
+**Top five failing checks** (documents, Google side)
 
-27 documents pass every check offered. 217 fail at least one. LibreOffice passes 70 of 244 pairs,
-Google 27 of 244 — the same source, the same instrument, only the renderer differs.
+| check | docs |
+|---|---:|
+| 18\_displacement | 208 |
+| 59\_shape\_anchor | 75 |
+| 04\_chars\_missing | 61 |
+| 17\_matched\_runs | 57 |
+| 60\_text\_column\_right\_edge | 55 |
 
-## The classes, by how many documents each costs in Google
+**Committed** `benchmarks/gverify/` and `benchmarks/gverify-lo/` (244 results each) plus the regenerated `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, so the table now reads 27 rather than 26.
 
-| check | Google | LibreOffice |
-|---|---:|---:|
-| `18\_displacement` | 208 | 148 |
-| `59\_shape\_anchor` | 74 | 50 |
-| `04\_chars\_missing` | 61 | 9 |
-| `17\_matched\_runs` | 57 | 18 |
-| `60\_text\_column\_right\_edge` | 55 | 36 |
-| `23\_line\_pitch` | 53 | 17 |
-| `45\_char\_accuracy` | 45 | 2 |
-| `47\_margins` | 44 | 40 |
-| `13\_text\_colours` | 34 | 1 |
-| `43\_within\_10pt\_x` | 33 | 25 |
-| `44\_header\_footer` | 30 | 12 |
-
-Google is the stricter renderer on all of these. Nothing was changed in the engine: this run measured
-and committed, nothing else.
+**Next stage: `fix` — not this cron's stage.** `stage.py` moved from `measure-google` to `fix` the moment the last result landed; 217 documents still fail a check and the fixer owns them, one class at a time. No engine code was touched.
