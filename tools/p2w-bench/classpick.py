@@ -874,7 +874,7 @@ def decide():
         if _why.startswith(("CANNOT READ THE QUEUE", "frozen rows")):
             return None, ("PENDING FIRST: %s" % _why), rot
         return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
-                          "gives - nothing new starts until that list prints zero. (%d more need a "
+                          "gives. The gate is the frozen snapshot, not this list. (%d more need a "
                           "decision and do not block you.)" % (_np, _nd)), rot
     _blocked = _pending_classes()
     fmt = rot.get("next") or "docx"

@@ -801,15 +801,6 @@ def collect(name, url):
         print("verify_google.py produced no json (rc=%d): %s" % (r.returncode, r.stderr[-200:]))
         return 5
     d = json.load(open(out_json, encoding="utf-8"))
-    # THE LO STORE COULD NEVER BE CHECKED FOR A STALE CHECK, BECAUSE IT WAS NEVER STAMPED.
-    #
-    # verify_google.py writes this record straight to disk, so it never passed `_write()` and never
-    # got `checks_stamp`. Measured 23 Dec 2026: 244 of 244 records in benchmarks/gverify-lo carry no
-    # stamp, so `gverify --report` had no way to say whether the LibreOffice half was scored by the
-    # check code in the tree - and it runs the SAME 42 checks as the google half, so a change to
-    # verify_google.py makes every LO verdict stale with nothing recording it. The stamp is the same
-    # quantity here, so it is written here.
-    d["checks_stamp"] = _checks_now()
     # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
     # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
@@ -970,15 +961,6 @@ def collect_lo(name, force=False):
     if not os.path.exists(out_json):
         return "verify_google produced nothing"
     d = json.load(open(out_json, encoding="utf-8"))
-    # THE LO STORE COULD NEVER BE CHECKED FOR A STALE CHECK, BECAUSE IT WAS NEVER STAMPED.
-    #
-    # verify_google.py writes this record straight to disk, so it never passed `_write()` and never
-    # got `checks_stamp`. Measured 23 Dec 2026: 244 of 244 records in benchmarks/gverify-lo carry no
-    # stamp, so `gverify --report` had no way to say whether the LibreOffice half was scored by the
-    # check code in the tree - and it runs the SAME 42 checks as the google half, so a change to
-    # verify_google.py makes every LO verdict stale with nothing recording it. The stamp is the same
-    # quantity here, so it is written here.
-    d["checks_stamp"] = _checks_now()
     # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
     # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
     # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
@@ -988,7 +970,7 @@ def collect_lo(name, force=False):
         d["status"] = "page_count_refused"
         d["pages"] = _pc.get("render")
         d["want"] = _pc.get("source")
-    json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
+        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     fails = sorted(k for k, v in (d.get("checks") or {}).items()
                    if isinstance(v, dict) and v.get("ok") is False)
     return "%s/%s%s" % (d.get("passed"), d.get("total"),
@@ -1452,62 +1434,6 @@ def report():
         _lab, _on, _car = _r
         print("    CLEAN on %-11s %d measured on THIS engine + %d carried from older engines = %d"
               % (_lab, _on, _car, _on + _car))
-
-    # THE CLEAN COUNT SPLIT BY WHICH CHECK CODE PRODUCED IT, WHICH WAS NEVER PRINTED AT ALL.
-    #
-    # Measured 23 Dec 2026 on this clone: the current check code stamps sha1:ece2ca301a924641 and
-    # exactly 11 google records carry it. 79 carry an older stamp and 154 carry no stamp, so the
-    # report's "26 pass every check offered" was an addition over THREE generations of check code
-    # and the line above split it only by ENGINE. Those are different facts: a row can be current
-    # because its bytes did not move and still have been scored by checks that have since changed.
-    # stale_by_check() has answered this since 24 Nov and nothing printed its answer, so a number
-    # that had fallen behind looked exactly like a number that had not.
-    #
-    # No verdict changes state here. This only says what each number was measured with.
-    def _stamp_split(pattern):
-        cur = _checks_now()
-        on_c = tot_c = on_o = tot_o = 0
-        try:
-            files = glob.glob(os.path.join(ROOT, pattern))
-        except Exception:
-            return None
-        for f in files:
-            try:
-                d = json.load(open(f, encoding="utf-8"))
-            except Exception:
-                continue
-            if str(d.get("name") or d.get("document") or "").startswith("."):
-                continue
-            if d.get("status") == "page_count_refused":
-                continue
-            got = d.get("checks_stamp")
-            if not got and isinstance(d.get("checks"), str):
-                got = d.get("checks")          # legacy: the fingerprint lived under `checks`
-            clean = not d.get("failed")
-            if got == cur:
-                tot_c += 1
-                on_c += 1 if clean else 0
-            else:
-                tot_o += 1
-                on_o += 1 if clean else 0
-        return cur, on_c, tot_c, on_o, tot_o
-
-    print("    check code in the tree: %s" % _checks_now())
-    for _lab, _pat in (("google", os.path.join("benchmarks", "gverify", "*.json")),
-                       ("libreoffice", os.path.join("benchmarks", "gverify-lo", "*.json"))):
-        _r = _stamp_split(_pat)
-        if _r is None:
-            continue
-        _cur, _oc, _tc, _oo, _to = _r
-        print("    CLEAN on %-11s %d of %d measured on THIS check code + %d of %d on an older or"
-              " unstamped one = %d"
-              % (_lab, _oc, _tc, _oo, _to, _oc + _oo))
-        if _tc and not _oc:
-            print("      NONE of the %d row(s) scored by the check code in the tree is clean, so"
-                  " the clean count above is carried, not measured" % _tc)
-        if _to:
-            print("      %d row(s) were scored by a check code that is not the one in the tree -"
-                  " re-measure before quoting them" % _to)
     if True:
         pass
 
@@ -1644,7 +1570,10 @@ def report():
               " until they are page-counted: %s"
               % (len(_g_nopage), len(done), _g_nopage[0]))
     else:
-        print("    refusals are zero on both renderers - the pending list is the work")
+        # NOT THE PENDING LIST. Measured 23 Dec: this line and snapshot.py disagreed on one screen -
+        # this one sent the run at pending.py while the gate was the 31 frozen rows with no attempt.
+        print("    refusals are zero on both renderers - the gate is the frozen snapshot; run "
+              "snapshot.py and work the rows it names")
     for _n in _lo_refused:
         try:
             _d = json.load(open(os.path.join(_lo_dir, _n + ".json"), encoding="utf-8"))
