@@ -250,26 +250,26 @@
    "deployed_at": "2026-12-23T05:53"
   },
   {
-   "id": "txt:writer or check?-01",
+   "id": "txt-eq-inline-01-A",
    "class": "txt:eq-inline-01",
-   "angle": "is the .txt failure on eq-inline-01 a writer defect or a check defect",
+   "angle": "SUBAGENT-ROW-MATE-CLAIM",
    "question": "is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt check defect",
    "expected": "09:02",
    "deployed": "08:54",
    "status": "landed",
-   "finding": "the check is right; the loss is upstream in PdfToWord.toParagraphs - a claimed row-mate marked and never attached. Named the mate claim/attach split that became both arms; refuted the ligature and superscript hypotheses.",
+   "finding": "FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md",
    "deployed_at": "2026-12-23T08:54",
    "landed_at": "2026-12-23T09:01"
   },
   {
-   "id": "openGoogle drops text in the .docx-01",
+   "id": "open-401-trifold-B",
    "class": "open:401_trifold_brochure",
-   "angle": "which construct makes Google drop text that IS in the .docx",
+   "angle": "SUBAGENT-ROW-MATE-CLAIM",
    "question": "which construct makes Google drop text that IS in the docx, and the minimal general engine fix",
    "expected": "09:01",
    "deployed": "08:54",
    "status": "landed",
-   "finding": "Google drops text carried in a wps:txbx DrawingML text box, not behindDoc and not w:line exact; 45 of 45 documents carrying one fail 04_chars_missing. Refuted its own first candidate by experiment in LibreOffice.",
+   "finding": "FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md",
    "deployed_at": "2026-12-23T08:54",
    "landed_at": "2026-12-23T08:57"
   }

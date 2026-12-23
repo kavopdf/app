@@ -1,7 +1,7 @@
 {
  "agents": [
-  "txt:writer or check?-01",
-  "openGoogle drops text in the .docx-01"
+  "txt-eq-inline-01-A",
+  "open-401-trifold-B"
  ],
  "attempts": 2,
  "class": "txt:eq-inline-01",

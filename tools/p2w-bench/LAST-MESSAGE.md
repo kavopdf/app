@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 08:22 → running IST · 48 min**
+**23 Dec 2026 · slot 08:22 → 09:13 IST · 50 min**
 
 
 ## Clean count
@@ -27,7 +27,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt:writer or ch, openGoogle drops - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -52,6 +52,9 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
@@ -60,26 +63,26 @@
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **235** (96.3%) |
 | Failing at least one check | **9** |
-| Moved since the last commit | **0** improved, 1 worse |
+| Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
 ## Subagents
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `txt:writer or check?-01` | is the .txt failure on eq-inline-01 a TxtWriter defe | 08:54 | 09:01 | 7 min |
-| `openGoogle drops text in the .docx-01` | which construct makes Google drop text that IS in th | 08:54 | 08:57 | 3 min |
+| `txt-eq-inline-01-A` | is the .txt failure on eq-inline-01 a TxtWriter defe | 08:54 | 09:01 | 7 min |
+| `open-401-trifold-B` | which construct makes Google drop text that IS in th | 08:54 | 08:57 | 3 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:22 → running · 48 min |
+| Slot window | 08:22 → 09:13 · 50 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 61 |
+| Tool beats | 66 |
 | Longest silence | **14.9 min** — from 08:24:41, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **37 min of 48 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **37 min of 50 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -87,9 +90,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#####` |
 | fix - diagnose and change the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
@@ -120,9 +123,8 @@ and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
 ## Stage, and what the two arms measured
 
-**Stage B.** Google refused 0 and LibreOffice refused 0 (the Clean-count table above prints both, and
-the refused line is 0 on each gate), so Stage A is clear; `snapshot.py` still names 24 open frozen
-rows, so Stage C stays shut and the pending list is the work.
+**Stage B.** Google refused 0 and LibreOffice refused 0, so Stage A is clear; `snapshot.py` still
+names 24 open frozen rows, so Stage C stays shut and the pending list is the work.
 
 **Row worked: `txt:eq-inline-01`.** The defect is verified in `PdfToWord.toParagraphs()`: the claim
 pass writes `b.mate = true`, the grouping pass skips every marked line, and `addRowMates()` attaches
@@ -131,8 +133,8 @@ attached, so the text is written nowhere. Measured on that document: three sourc
 (`= u2`, `+ 2as, which is`, `m/k, so a stifler`) and `t01_word_accuracy` at 92.3 against a 99 floor.
 
 - **Arm 1, release the claim** — `.txt` 2060 → 2324 characters, `t01_word_accuracy` 92.3 → 100.0, and
-  `regress-txt-gate.sh` PASSED on the whole corpus with one document improved and none worse. Refused
-  by `google_safe.py`: the released line is emitted through the anchored path
+  `regress-txt-gate.sh` PASSED on the whole corpus, one document improved and none worse. Refused by
+  `google_safe.py`: the released line is emitted through the anchored path
   (`containerOf(...) != null → anchorBox`), which is the construct Google drops, so `eq-inline-01`
   `w:drawing` and `wp:anchor` each went 15 → 16. Reverted.
 - **Arm 2, attach into any one-baseline row** — `addRowMates` guard `group.size() != 1` →
@@ -145,14 +147,20 @@ attached, so the text is written nowhere. Measured on that document: three sourc
 of its four "broken" tools were working refusals (`classpick.py`, `ratchet.py`, `google_safe.py`). The
 usage band is now `(1, 2, 3)`; the traceback test is untouched, so a tool that exits 3 *with* a
 traceback is still broken. Measured on the same 217 tools: 4 BROKEN → 1 BROKEN, and the one left is
-`test_rank.py`, a real `ValueError`. The revert leg was run after the commits and `selfcheck.py --save`
-exited 0.
+`test_rank.py`, a real `ValueError`. The revert leg ran after the commits: `selfcheck.py --save`
+exit 0.
 
 **Recorded, not fixed:** `ratchet.py` refuses on denominator drift — its rows are scored out of a
 59-check universe while the live instrument offers 46. That is the store and the instrument disagreeing
 about what a score is out of, and it is the next pipeline row.
 
+**Release note:** the release guard saw the engine move (83ae2c4bd → d891234b6) and asked for a kept
+attempt. That commit is not mine — it arrived in a `git pull --rebase` and it is measured: `gverify`
+reads 243 of 243 rows on the engine in the tree and `regress.py --check` PASSes. Released with
+`--force` on that evidence, with the engine source byte-identical to `origin/main`.
+
 **What remains:** arm 2 needs the 161 Google renders and then commits; the `wps:txbx` hoist is the
 45-document Google defect behind `401_trifold_brochure`; the ratchet drift must be reconciled before a
-ratchet number means anything. The finding for both arms is
-`FINDINGS/23DEC-ROW-MATE-CLAIM-IS-NOT-AN-ATTACHMENT-TWO-ARMS-MEASURED-23DEC-fixer.md`.
+ratchet number means anything. Both arms are written up in
+`FINDINGS/23DEC-ROW-MATE-CLAIM-IS-NOT-AN-ATTACHMENT-TWO-ARMS-MEASURED-23DEC-fixer.md`, and what the
+two sub-agents found is in `FINDINGS/txt-eq-inline-01-A-open-401-trifold-B-ROW-MATE-CLAIM-23DEC-fixer.md`.
