@@ -1,3 +1,4 @@
+"""Tests gate.py's --advance. SUPERSEDED: gate.py is retired, the live measurement is benchmarks/p2w.py and the phase gate is measure_gate.py. Kept for the record only."""
 # gate.py IS SUPERSEDED. The live measurement is benchmarks/p2w.py and the phase gate is
 # tools/p2w-bench/measure_gate.py; BASELINE-BRIEF.md says in as many words "USE p2w.py, NOT gate.py.
 # THIS IS THE ONE THING THAT WAS WRONG FOR A DAY". This suite tests gate.py's own --advance against a

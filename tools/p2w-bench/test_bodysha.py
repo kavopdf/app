@@ -1,3 +1,4 @@
+"""Tests instrument.py's check-id marks. RETIRED: instrument.py is the old check-id instrument, the live pipeline has no check ids. Kept for the record only."""
 # instrument.py IS THE RETIRED CHECK-ID INSTRUMENT. It hashes the body of each verify_google check
 # and compares marks across engines; the live pipeline measures documents with p2w.py and has no check
 # ids at all. Its seven failures are against a 58-check fixture for a tool the crons never call.

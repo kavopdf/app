@@ -16,7 +16,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `19DEC-rowdiffuse.py` | rowdiffuse.py - declare table rows on Google's 0.75 pt lattice, DIFFUSING the rounding |
 | `19DEC-segfit.py` | Prototype: make every page segment fit the sheet Google lays, by shaving table row |
 | `19DEC-variant.py` | 19DEC-variant.py - the pagefit arms applied selectively, for measurement. |
-| `22DEC-pitch-declared-vs-source.py` | (no docstring) |
+| `22DEC-pitch-declared-vs-source.py` | Compare the pitch a row declares in the .docx against the source PDF's own text, for one document or the corpu |
 | `_assemble_report.py` | Assemble /tmp/report.md from report.py's own body plus this run's prose, in one pass. |
 | `allreports.py` | Every cron's last report, in one place, for the run that has to act on them. |
 | `anchors.py` | anchors.py - how much of the corpus's text is inside an anchored DrawingML text box. |
@@ -60,8 +60,8 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `docxtables.py` | Read the TABLE MODEL out of a .docx - the thing the 43 checks never open. |
 | `dy.py` | dy.py - per-run vertical displacement in the REAL Google render, for one document pair. |
 | `edgeprobe.py` | Print, per column, the source's right edge against Google's, and the slack 60 allows. |
-| `edit-rowheight.py` | (no docstring) |
-| `engine-bisect.py` | engine-bisect.py - measure ONE document at every Nth engine commit, with a CLEAN build each step |
+| `edit-rowheight.py` | Rewrite w:trHeight on chosen table rows of a .docx: edit-rowheight.py <src> <dst> "idx:height,idx:height". |
+| `engine-bisect.py` | engine-bisect.py - measure ONE document at every Nth engine commit, with a CLEAN build each step. |
 | `exempt.py` | Documents the pipeline is allowed to stop trying. |
 | `falsify.py` | falsify.py - THE FALSIFIABILITY GATE. Can every check be made to fail? |
 | `findings-group.py` | findings-group.py - one topic, one group, across both FINDINGS trees. |
@@ -71,8 +71,8 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `gate.py` | Per-document regression gate for PDF->Word. |
 | `gate_debt_test.py` | Falsification test for the debt-freeze in regress.py docx_regressions(). |
 | `gate_decompose.py` | Decompose the commit gate's refusal into the documents a candidate change would release. |
-| `gate_test.py` | (no docstring) |
-| `gcheck.py` | gcheck.py - run the WHOLE corpus through Google's renderer and the 42 checks, from a release tag |
+| `gate_test.py` | Tests gate.py's --advance. SUPERSEDED: gate.py is retired, the live measurement is benchmarks/p2w.py and the p |
+| `gcheck.py` | gcheck.py - run the WHOLE corpus through Google's renderer and the 42 checks, from a release tag. |
 | `gdisp.py` | gdisp.py - WHERE THE INK LANDED: matched-line displacement of a render against its source. |
 | `gh-to-drive.py` | gh-to-drive.py - put the corpus .docx into Drive from GitHub release assets, no human step. |
 | `gink.py` | gink.py - GOOGLE'S OWN INK, per page, beside the engine's judged height. |
@@ -87,7 +87,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `gpage.py` | gpage.py - how many pages Google Docs makes of a .docx, by a name nobody else is using. |
 | `gpagecarry.py` | gpagecarry.py - carry a MEASURED Google page count onto the engine in the tree, on a byte proof. |
 | `gprofile.py` | gprofile.py - WHERE the surplus height is, page by page, instead of only that there is one. |
-| `grefresh.py` | grefresh.py - put the built .docx into Drive as Google Docs, export Google's render, trash the d |
+| `grefresh.py` | grefresh.py - put the built .docx into Drive as Google Docs, export Google's render, trash the doc. |
 | `grender.py` | grender.py - render a .docx through Google Docs, the renderer the users actually open. |
 | `grestamp.py` | grestamp.py - carry a Google/LibreOffice verdict onto the engine in the tree, on a byte proof. |
 | `gstamp-docxml.py` | gstamp-docxml.py - write the `word/document.xml` hash into store records that provably carry it. |
@@ -108,7 +108,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `measure_gate.py` | Is the measure phase finished? One question, one answer. |
 | `merge-anchor-carriers.py` | merge-anchor-carriers.py - one line box per page instead of one per anchored box. |
 | `merge-baseline-paragraphs.py` | merge-baseline-paragraphs.py - one paragraph per baseline, instead of one per fragment. |
-| `minimal-repro.py` | minimal-repro.py - the smallest .docx that carries the ONE construct a check is known to fail on |
+| `minimal-repro.py` | minimal-repro.py - the smallest .docx that carries the ONE construct a check is known to fail on. |
 | `ocr-sidecar.py` | ocr-sidecar.py - give the measurement harness the OCR the app already has. |
 | `overrun-census.py` | overrun-census.py - which pages the ENGINE ITSELF says are over the paper. |
 | `page-fit.py` | page-fit.py - the third corpus post-pass: make a page segment fit the sheet Google lays. |
@@ -130,7 +130,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `probe-cellbox-exact.py` | probe-cellbox-exact.py - what a renderer charges a TABLE CELL line box written lineRule="exact". |
 | `probe-cellbox.py` | probe-cellbox.py - read the natural line height a renderer lays inside a TABLE CELL, per face. |
 | `probe-exact-line.py` | probe-exact-line.py - what an exact line box ACTUALLY does in LibreOffice. |
-| `probe-face-em.py` | probe-face-em.py - measure a face's single line height as a multiple of its font size, on this p |
+| `probe-face-em.py` | probe-face-em.py - measure a face's single line height as a multiple of its font size, on this pod. |
 | `probe-lo.py` | probe-lo.py - score a NAMED SET of documents on the LibreOffice leg, without the full corpus. |
 | `probe-rowpitch.py` | probe-rowpitch.py - ask Google and LibreOffice the same question about one construct. |
 | `probe-trheight.py` | probe-trheight.py - what LibreOffice does with w:trHeight, per value and per hRule. |
@@ -138,14 +138,14 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `progress.py` | progress.py - one dated row per day, so two months of work is visible as a trend. |
 | `prove_audit.py` | Prove audit.py both ways: does it catch a planted bug, and does it stay quiet otherwise? |
 | `prove_checks.py` | prove_checks.py - prove every check can fire, using real documents. |
-| `raise-line-probe.py` | (no docstring) |
+| `raise-line-probe.py` | Probe what a line's w:line and spacing do to a document: raise-line-probe.py <src> <dst> <outdir>. |
 | `rank.py` | rank.py -- publish benchmarks/RANKING.csv and benchmarks/STATE.json from a measured corpus. |
 | `ratchet.py` | ratchet.py - a document may improve freely; it may never go backwards. |
 | `ratchet_google.py` | ratchet_google.py - the ratchet, asked of the renderer the user opens. |
 | `realworld.py` | realworld.py - keep REALWORLD-RANKING.csv a live subset of RANKING.csv. |
 | `record-offered.py` | record-offered.py - make "clean" falsifiable by recording which checks were offered. |
 | `record.py` | record.py - keep the numbers the verifier already computed, so nobody measures twice. |
-| `reduce-repro.py` | reduce-repro.py - shrink a REAL corpus .docx that fails exactly one check, keeping its construct |
+| `reduce-repro.py` | reduce-repro.py - shrink a REAL corpus .docx that fails exactly one check, keeping its construct. |
 | `reflow.py` | The structure gate: is this a Word document, or a PDF wearing one? |
 | `refresh-google.py` | refresh-google.py - the whole Google loop in one command, with no human step. |
 | `refusal-map.py` | refusal-map.py - WHY each refused document refuses, measured off the two renders. |
@@ -167,7 +167,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `scope.py` | scope.py - which formats a change can move, proved rather than claimed. |
 | `score-slice.py` | score-slice.py - score the converted corpus in slices that each fit one 290 s call. |
 | `screen.py` | Measure one class's own documents, resuming across calls, and say if a corpus pass is worth it. |
-| `seed-dist.py` | Seed the per-document measurement cache from the published table, so a restamp costs only what c |
+| `seed-dist.py` | Seed the per-document measurement cache from the published table, so a restamp costs only what changed. |
 | `seed.py` | seed.py - every document in the corpus gets a row in BASELINE.md, or nothing measures it. |
 | `seed_test.py` | seed_test.py - does seed.py add exactly the missing rows and nothing else? |
 | `selfcheck.py` | Does every tool in tools/p2w-bench/ still start? |
@@ -178,7 +178,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `span-drift.py` | Measure real vertical growth: match text spans by their text, not by their index. |
 | `stage.py` | stage.py - the one file every cron reads to know what to do next. |
 | `status.py` | status.py - is the fixer actually working, or has it wedged? |
-| `step.py` | (no docstring) |
+| `step.py` | Everything mechanical in one call, so a run spends its turns on the work instead of on setup. |
 | `step_txt.py` | step_txt.py - what to fix in the .txt, worst class first, in one call. |
 | `tablecheck-mutations.py` | Mutation matrix for the table-geometry checks 61-65. |
 | `tablechecks.py` | The table-geometry checks the 43 never had. |
@@ -186,7 +186,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `tablegap.py` | tablegap.py - carry a table's placing gap in row 0 instead of an empty spacer paragraph. |
 | `tablegrid.py` | Reconstruct a page's TABLE GRID from the rules it draws. |
 | `tail-check-probes.py` | tail-check-probes.py - reproduce every constructed claim in the 13 Nov tail report. |
-| `test_bodysha.py` | (no docstring) |
+| `test_bodysha.py` | Tests instrument.py's check-id marks. RETIRED: instrument.py is the old check-id instrument, the live pipeline |
 | `test_checks.py` | test_checks.py - does each check in verify_google.py actually fire? |
 | `test_claim_needs_a_beat.py` | test_claim_needs_a_beat.py - a claim that never beat is not evidence the slot is alive. |
 | `test_claim_remote.py` | test_claim_remote.py - the claim must read the REMOTE, never its own working file. |
@@ -213,7 +213,7 @@ Grep it for the thing you need: `grep -i 'measure' tools/p2w-bench/TOOL-INDEX.md
 | `txt_gate.py` | txt_gate.py - the .txt half runs its own gate, and cannot move a .docx number. |
 | `txt_rank.py` | txt_rank.py - score the .txt the way the .docx is scored, so the fixer can see it. |
 | `unmeasured.py` | unmeasured.py - may a commit pass through a gap in the ratchet, and on what terms. |
-| `variant-convert.py` | (no docstring) |
+| `variant-convert.py` | Convert a set of PDFs through several engine variants in parallel and keep each variant's .docx for comparison |
 | `verify-change.py` | verify-change.py - measure only the documents an engine change actually moved. |
 | `verify.py` | Verify a finding against the PDF before anyone fixes anything. |
 | `verify_commit.py` | Measure a sample of the corpus at one engine commit, using p2w.py's own conversion and scoring. |

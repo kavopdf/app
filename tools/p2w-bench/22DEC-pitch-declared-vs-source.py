@@ -1,3 +1,4 @@
+"""Compare the pitch a row declares in the .docx against the source PDF's own text, for one document or the corpus."""
 import sys, os, re, zipfile, statistics, json, unicodedata
 import pymupdf as fitz
 CORPUS="/scratch/work/p2w/corpus"; OUT="/scratch/work/p2w/out"

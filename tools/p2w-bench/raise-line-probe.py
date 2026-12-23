@@ -1,3 +1,4 @@
+"""Probe what a line's w:line and spacing do to a document: raise-line-probe.py <src> <dst> <outdir>."""
 import sys, os, re, zipfile, shutil
 SRC, DST, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)

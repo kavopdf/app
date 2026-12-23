@@ -1,3 +1,4 @@
+"""Rewrite w:trHeight on chosen table rows of a .docx: edit-rowheight.py <src> <dst> "idx:height,idx:height"."""
 import sys, zipfile, re, shutil, os
 
 src, dst, spec = sys.argv[1], sys.argv[2], sys.argv[3]

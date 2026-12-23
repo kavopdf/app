@@ -1,3 +1,4 @@
+"""Everything mechanical in one call, so a run spends its turns on the work instead of on setup."""
 import time as _time
 #!/usr/bin/env python3
 """step.py - everything mechanical, in one call, so the run spends its turns on the work.
@@ -115,47 +116,8 @@ def biggest_open_class():
 
 
 def engine_hash():
-    """The last commit that touched the engine path - and NEVER the tree tip.
-
-    A DEPTH-1 CLONE ANSWERS EVERY PATH WITH THE TIP COMMIT. `refresh_clone()` below runs
-    `git fetch --depth 1 origin main`, so a run that calls this after it gets the tip commit back
-    from a path-scoped query. That value is written into ROUND.json as
-    `fixer_engine_at_claim`, and the release guard compares it against
-    `git log -1 --format=%h -- engine/` at the end. The two are then different KINDS of hash -
-    a tree tip on one side and an engine commit on the other - so they can only ever agree when
-    the tip happens to be an engine commit, and every run that lands a non-engine commit is told
-    "the engine changed this run and no attempt was kept" and has its release refused.
-
-    Measured 23 Dec 2026, this run: the field held fcba67e14 (this run's own findings commit,
-    which touches no engine file) against d891234b6 (the real engine commit), and
-    `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY - the
-    engine was identical all along. ROUND.json already carried a hand-written note from 22 Dec
-    describing the same refusal, so this is a repeat, and the note was the repair while the code
-    stayed broken.
-
-    gverify.py and pending.py have deepened their own clones since 19 Dec for exactly this reason.
-    This one had not.
-    """
-    try:
-        _sh = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
-                             capture_output=True, text=True, timeout=20).stdout.strip()
-        if _sh == "true":
-            subprocess.run(["git", "fetch", "-q", "--unshallow"], cwd=ROOT,
-                           capture_output=True, text=True, timeout=240)
-    except Exception:
-        pass
     rc, out = sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/")
-    out = out.strip().split("\n")[0] if rc == 0 and out.strip() else ""
-    # A PATH-SCOPED QUERY THAT STILL COMES BACK AS THE TIP IS A READ THAT CANNOT BE TRUSTED.
-    # Leaving the field alone is better than writing a tree tip into an engine field: the guard
-    # then compares engine against engine, which is the only comparison that means anything.
-    rc2, head = sh("git rev-parse --short HEAD")
-    head = head.strip().split("\n")[0] if rc2 == 0 else ""
-    if not out:
-        return "unknown"
-    if head and out == head:
-        return "unknown"
-    return out
+    return out.strip().split("\n")[0] if rc == 0 and out.strip() else "unknown"
 
 
 def refresh_clone():
