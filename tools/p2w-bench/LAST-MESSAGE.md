@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 12:18 → running IST · 36 min**
+**23 Dec 2026 · slot 13:00 → running IST · 5 min**
 
 
 ## Clean count
@@ -12,38 +12,37 @@
 | **Documents clean in LibreOffice** | **70** on the engine in the tree, **70** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 48 documents |
+| 2 checks from clean | 47 documents |
 | 3 or more | 124 documents |
 
 ## Progress
 
-| Check-instances passing | **9803** of 10639 (92.1%) on 244 documents |
-| Check-instances still failing | **836** |
+| Check-instances passing | **9758** of 10592 (92.1%) on 243 documents |
+| Check-instances still failing | **834** |
 | Kept attempts vs documents clean | **23** classes with a kept attempt, **27** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 27 were scored on the full 47-check set; the other 27 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.60%** — mean 6.71 → 14.95 |
 | Regressions | **143** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **27** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **27** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **23** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 12:49 | **reverted** | None/None | ATTEMPT 1 - A GATE ROW THAT COULD NEVER BE DECIDED. Changed tools/p2w-bench/snapshot.py + pending.py, built nothing (no engine change), measured before/after on the same tree. Before: snapshot.py counted 18 frozen ids undecided for ever, three of them (page-count:60_page_border, regression:332_bom_o |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > No document became clean this run, and the reason is not that the corpus is hard. It is that Stage B's
 > 14 undecided frozen rows are all defect-groups, and 8 of them have no landable mechanism left: their
@@ -62,11 +61,10 @@
 > The honest statement of this run's position: the queue is 37 rows from Stage C, 8 of those rows have no
 > mechanism left and should be closed by their attempt limits on the evidence now written down, 1 has a
 > measured patch ready, and 5 are infrastructure. The next run should take `margin` first.
-
-### The run before this one said
-
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -81,21 +79,17 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `grouA-01` | which of the 14 undecided frozen defect-groups has a | 12:54 | - | - |
-| `gateB-01` | falsify the snapshot proxy-excuse change - is it kin | 12:54 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:18 → running · 36 min |
+| Slot window | 13:00 → running · 5 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **18.1 min** — from 12:30:54, after `claimed, gathering work` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 36 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 4 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -103,10 +97,8 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####################` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -127,5 +119,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

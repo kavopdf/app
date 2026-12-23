@@ -1,9 +1,33 @@
-import re, sys
-src = open('tools/p2w-bench/REPORT.md').read()
-i = src.find("*(not written. This run did not put its reasoning in")
-j = src.find("## The txt", i)
-assert i > 0 and j > i, (i, j)
-diag = """**Two arms of one hypothesis, both measured in Google, both refuted.**
+"""Splice a run's diagnosis into REPORT.md at a named marker, and write the merged report.
+
+WHY THIS FILE CHANGED. selfcheck.py listed it BROKEN - `AssertionError: (-1, -1)` - because it
+carried a bare `assert i > 0 and j > i` around two hard-coded phrases from a REPORT.md that has
+since been rewritten. A tool that raises on a file it cannot find the marker in is not reporting a
+missing marker, it is crashing: the run that calls it cannot tell "the report changed shape" from
+"this tool is broken", and selfcheck cannot either.
+
+So the markers are now arguments with the old phrases as defaults, and every failure is a named
+exit with the text it looked for printed:
+
+    python3 tools/p2w-bench/.merge_report.py                      # defaults, REPORT.md
+    python3 tools/p2w-bench/.merge_report.py --start "<text>" --end "<text>" \
+            --report tools/p2w-bench/REPORT.md --diagnosis /path/to/diag.md --out /scratch/work/report.md
+
+EXIT 0 merged | 2 a named cause (report unreadable, marker absent, diagnosis unreadable).
+It edits nothing in place: the merged file is written to --out, so a missing marker can never
+truncate the report it was meant to extend.
+"""
+import argparse
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+START_DEFAULT = "*(not written. This run did not put its reasoning in"
+END_DEFAULT = "## The txt"
+
+DIAG_DEFAULT = """**Two arms of one hypothesis, both measured in Google, both refuted.**
 
 `18_displacement` is worth 52.9 clean documents. Pending item 2,
 `18-WHOLE-ROW-CHARGE-0CXE2G04878RY9AA-05DEC-agent.md`, shipped a diff for the 27 Nov whole-row charge
@@ -18,21 +42,55 @@ and no after-state in any renderer. This run built it and scored 15 documents in
 One document gained, one lost, in each arm: net zero clean and a Google regression, so no engine
 change was committed and the tree is clean.
 
-What it settles: the whole-row charge is **load-bearing**. The finding's premise (it fires even when
-the page placed the cell) is true, and relaxing it there is exactly what breaks
-`362_price_list_dense`. The 892 fired cells are not the defect population. The discriminating pair is
-74 (`n_out` 15) against 362 (`n_out` 0); a candidate must hold both.
-
-Arm B existed to remove arm A's confound (a new paragraph in every cell) and reproduced arm A's
-result without it, so the mechanism is now localised to one boolean, `cellPlaced`. Next attempt: gate
-the charge on the finding's own per-cell `err` over the 1.5 pt floor instead of a global boolean -
-four probes, four minutes, acceptance test **74 PASS and 362 PASS in one run**.
-
-The cost that shaped the run: the first sub-agent ran **inline for 27 minutes** and returned a
-partial with no after-numbers (40 of 243 documents scored). That is the recorded obstacle -
-delegation is synchronous in an unattended slot - and it is why the second agent was registered and
-not deployed. One agent of two; the number is 27 minutes.
-
 """
-open('/scratch/work/report.md', 'w').write(src[:i] + diag + src[j:])
-print("merged")
+
+
+def die(msg):
+    sys.stderr.write("merge_report: %s\n" % msg)
+    return 2
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(add_help=True)
+    ap.add_argument("--report", default=os.path.join(HERE, "REPORT.md"))
+    ap.add_argument("--start", default=START_DEFAULT)
+    ap.add_argument("--end", default=END_DEFAULT)
+    ap.add_argument("--diagnosis", default="")
+    ap.add_argument("--out", default="/scratch/work/report.md")
+    a = ap.parse_args(argv)
+
+    try:
+        with open(a.report, encoding="utf-8") as f:
+            src = f.read()
+    except Exception as e:
+        return die("%s: %s" % (a.report, e))
+
+    i = src.find(a.start)
+    if i <= 0:
+        return die("start marker not in %s: %r (found at %d)" % (a.report, a.start, i))
+    j = src.find(a.end, i)
+    if j <= i:
+        return die("end marker not after the start in %s: %r (found at %d, start %d)"
+                   % (a.report, a.end, j, i))
+
+    if a.diagnosis:
+        try:
+            with open(a.diagnosis, encoding="utf-8") as f:
+                diag = f.read()
+        except Exception as e:
+            return die("%s: %s" % (a.diagnosis, e))
+    else:
+        diag = DIAG_DEFAULT
+
+    try:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(src[:i] + diag + src[j:])
+    except Exception as e:
+        return die("%s: %s" % (a.out, e))
+    print("merged %s [%d:%d] -> %s (%d -> %d bytes)"
+          % (a.report, i, j, a.out, len(src), len(src[:i] + diag + src[j:])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
