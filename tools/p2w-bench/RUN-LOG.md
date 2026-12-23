@@ -1,4 +1,3 @@
-| 22 Dec 20:22 | fixer | slot claimed - fixer running |
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
 | 22 Dec 20:24 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 23 Dec 05:47 | fixer | slot claimed - fixer running |
 | 23 Dec 05:47 | fixer | slot claimed - fixer running |
 | 23 Dec 05:47 | fixer | slot claimed - fixer running |
+| 23 Dec 05:58 | fixer | attempt t12_word_invention -> kept (1/? moved) |

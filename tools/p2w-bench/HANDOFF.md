@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:48` attempt 1 on open:balance-sheet-and-profit-loss -> reverted (1/1 moved)
 - `17:50` agent deployed: open:balance-sheet-and-profit-loss / A - which engine code places the header band, the body table start and the foot line
 - `19:39` agent deployed: open:balance-sheet-and-profit-loss / A - which XML construct makes Google lay a taller table row than the writer declares
 - `19:40` agent deployed: txt / B - inventory of the 11 failing .txt documents
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:41` attempt 4 on t01_word_accuracy -> kept
 - `05:53` agent deployed: Tamil glyph diff / 1 - which of the 2 missing Tamil characters is a real .txt loss - no corpus files in
 - `05:53` agent deployed: Tamil deficit verdict / 2 - both missing chars are census false positives: /ActualText naming a cluster base
+- `05:58` attempt 1 on t12_word_invention -> kept
 
 ## Where the rest of the state lives
 

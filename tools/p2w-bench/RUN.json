@@ -4,17 +4,21 @@
   "Tami2-01"
  ],
  "attempts": 3,
- "class": "t01_word_accuracy",
+ "class": "t12_word_invention",
  "counted": [
   [
    "t01_word_accuracy",
    1
+  ],
+  [
+   "t12_word_invention",
+   1
   ]
  ],
- "docs_improved": 1,
+ "docs_improved": 2,
  "ended": null,
  "ended_ts": null,
- "kept": 1,
+ "kept": 2,
  "started": "05:14",
  "started_ts": 1797983093.2723663,
  "window_for_claim": 1797983093.2723663

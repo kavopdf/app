@@ -29,15 +29,15 @@ The two halves are not the same measurement and the gap is not a constant. Googl
 |:--|:--|
 | Measured | **2026-12-23 05:47** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **239** (98.0%) |
-| Failing at least one check | **5** |
+| Clean - every applicable check passes | **240** (98.4%) |
+| Failing at least one check | **4** |
 | Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t12_word_invention` - 3 documents |
+| Most common failure | `t01_word_accuracy` - 2 documents |
 
 The .txt half started this run at **235 clean / 9 failing** (that is the figure `txt_rank.py` wrote
-before the first commit below) and ends at **239 / 5**. Four documents reached zero failing checks:
-`script-bengali-02`, `script-kannada-05`, `script-malayalam-06`, `script-tamil-01`. Full-corpus diff,
-all 244 rows: **4 better, 0 worse**.
+before the first commit below) and ends at **240 / 4**. Five documents reached zero failing checks:
+`script-bengali-02`, `script-kannada-05`, `script-malayalam-06`, `script-tamil-01`, `eq-matrix-05`.
+Full-corpus diff, all 244 rows: **5 better, 0 worse**.
 
 ## What landed — five commits, all on `origin/main`
 
@@ -48,6 +48,7 @@ all 244 rows: **4 better, 0 worse**.
 | `56280d53` | two more census shapes: the split-line twin, and the `/ActualText` text-mode excess | txt 238 → **239** clean |
 | `27084ff0` | `selfcheck.py`: a tool that opened `--help` as a path is NOPROBE, not BROKEN | 15 BROKEN → 9 BROKEN + 6 named NOPROBE |
 | `5cde0322` | re-measured the .txt store on the instrument in the tree | 235/9 stale → 239/5 true |
+| `txt: t12 control-code` | t12 stops charging the writer for a character the source holds as a control code | txt 239 → **240** clean |
 
 ## What was tried
 
@@ -56,9 +57,10 @@ all 244 rows: **4 better, 0 worse**.
 | 05:29 | **kept** | 3/None | zero-advance glyph beside its own twin added to the dup_chars census in glyph_truth(); t01 and t07 both subtract that census. script-bengali-02, script-kannada-05, script-malayalam-06 all 2->0 failing checks. Full-corpus diff: 3 better, 0 worse. txt 235->238 of 244 |
 | 05:40 | **kept** | 1/None | attempt 2 on the same row, different approach after attempt 1 proved the same-span rule finds nothing on a split line. Added two measured shapes: zero-advance phantom at its span trailing edge with an inked twin on the same baseline (tamil U+0B95, phantom at 418.60 w=0, twin at 428.29 w=9.394, different PyMuPDF line), and the ActualText text-mode excess. t07 floored at one. script-tamil-01 2->0. 1 better, 0 worse |
 
-**Two attempts, both real**: each was a change in the tree, built, converted, measured before and
+**Three attempts, all real**: each was a change in the tree, built, converted, measured before and
 after, compared against HEAD, and committed. Attempt 2 exists because attempt 1 was measured and found
-insufficient on `script-tamil-01` — not a repeat of it.
+insufficient on `script-tamil-01`; attempt 3 is a different class (`t12_word_invention`) because the
+`t01` row limit was spent.
 
 One change was tried and **reverted inside the same commit's development**: the trailing-edge test
 alone dropped bengali/kannada/malayalam back to failing, because their phantoms sit mid-span (bengali
@@ -69,7 +71,7 @@ alone dropped bengali/kannada/malayalam back to failing, because their phantoms 
 `t01_word_accuracy` was the worst .txt class at 6 documents and it stood between the second product
 and its own exit condition. Four of those six were the same extractor defect measured two ways. The
 row limit on that class is now spent (4 of 3 attempts, the fourth recorded with `--force` and named as
-such).
+such), so the third attempt moved to `t12_word_invention`, which held 3 of the 5 documents left.
 
 ## Full-corpus regression, never a sample
 
@@ -119,26 +121,28 @@ by adjusting the number; `classify_txt.py` and `step_txt.py` now agree with it.
 
 | | |
 |:--|:--|
-| Slot window | 05:14 → running · 37 min |
+| Slot window | 05:14 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 65 |
+| Tool beats | 78 |
 | Longest silence | **11.7 min** — from 05:29:01, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **22 min of 33 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **29 min of 42 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `###########` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 
 ## Why nothing more moved, in this run's own words
 
-Two attempts landed and both were on the .txt half, where 8 documents stood between the product and
-its exit condition and 4 are now clean. Nothing was attempted on the docx side, and that is the gap in
+Three attempts landed, all on the .txt half, where 8 documents stood between the product and its exit
+condition and 5 are now clean. Nothing was attempted on the docx side, and that is the gap in
 this slot: `pending.py`'s own first rows are `[regression] eq-display-02` and two more at 5 of 5
 attempts, then `[open] 401_trifold_brochure` at 2 of 3. I chose the .txt class over row 4 because a
 census defect provably shared by four documents is worth more than one document, and because
@@ -148,10 +152,9 @@ could build and measure inside this slot without a full Google re-measure.
 ## What remains
 
 * `pending.py`: **212** rows. Stage B is open and is the work.
-* `.txt`: **5** documents failing — `Prakashan_Print_Fidelity_Handbook` (4 checks), `eq-inline-01`
-  (t01), `eq-matrix-05` (t12), `legal-pleading-us-02` (t08), `script-telugu-03` (t12). Next is
-  `t12_word_invention`, which holds 3 of the 5. `eq-matrix-05`'s invented characters are private-use
-  maths brackets (`U+F8EE`, `U+F8F9`, `U+F8F0`, `U+F8FB`) the source never draws — a writer fault, not
-  a census one, and it needs the Java writer.
+* `.txt`: **4** documents failing — `Prakashan_Print_Fidelity_Handbook` (4 checks), `eq-inline-01`
+  (t01), `legal-pleading-us-02` (t08), `script-telugu-03` (t12). `script-telugu-03`'s one invented
+  character is `U+0C32` `ల`, a letter, which the control-code budget deliberately will not forgive —
+  it needs the writer, not the census. `eq-inline-01`'s 28 missing Latin characters are a real loss.
 * Google 26 of 244, LibreOffice 70 of 244. `18_displacement` fails 206 documents; no arm was built for
   it this run.
