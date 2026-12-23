@@ -1,12 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render": "/scratch/tmp/lo-one-6rpvt0tj/600_reviewed_invoice_with_annotations.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-28wovkfz/600_reviewed_invoice_with_annotations.pdf",
+  "passed": 39,
   "total": 44,
   "failed": [
     "18_displacement",
     "47_margins",
-    "50_annotation_text",
     "59_shape_anchor",
     "60_text_column_right_edge",
     "62_table_columns"
@@ -446,9 +445,9 @@
       "ok": true
     },
     "50_annotation_text": {
-      "source": 3,
+      "source": 2,
       "render": 2,
-      "ok": false
+      "ok": true
     },
     "51_field_values": {
       "source": 0,
@@ -531,5 +530,5 @@
   "document": "600_reviewed_invoice_with_annotations",
   "name": "600_reviewed_invoice_with_annotations",
   "source_file": "/scratch/work/p2w/corpus/600_reviewed_invoice_with_annotations.pdf",
-  "render_file": "/scratch/tmp/lo-one-6rpvt0tj/600_reviewed_invoice_with_annotations.pdf"
+  "render_file": "/scratch/tmp/lo-one-28wovkfz/600_reviewed_invoice_with_annotations.pdf"
 }

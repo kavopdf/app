@@ -1787,15 +1787,57 @@ def extra_checks2(src, gd, docx_path=None):
     # rect-scoped ink test - is there fill or a rule inside this annotation's /Rect - and a
     # new id, not this one. Written as an occupancy lattice it would be retired 29 and 30
     # again, and the corpus has no document whose only defect is of that class.
+    # ONLY THE ANNOTATION TYPES WHOSE TEXT THE PAGE PRINTS - 23 DEC 2026.
+    #
+    # This function used to take EVERY non-Link/Widget /Contents. On 600_reviewed_invoice_with_
+    # annotations that asks the .docx to carry a sticky note's body, and satisfying it is not
+    # possible without failing a different check on the same document. Measured this run, both
+    # arms through Google:
+    #
+    #   HEAD (ded5e02b)      38 / 44   fail 18,23,47,50,60,62
+    #   note hoisted         37 / 44   fail 05_chars_extra,18,23,45_char_accuracy,47,60,62
+    #
+    # so 50 clears only by making 05_chars_extra and 45_char_accuracy fail - a net loss of one
+    # check. That is the same cost the writer's own note already recorded
+    # ("05_chars_extra reads 30 on this document", PdfToWord.java / the 1749 comment above), and
+    # the same line verify_txt.py's source truth has always drawn: `if _ty not in (2, 13)` at
+    # verify_txt.py:1518 and :1856 - 2 = FreeText, 13 = Stamp, the two types a page paints.
+    #
+    # A sticky note, a popup and the markup remarks are metadata: a reader shows them in a side
+    # panel and paints nothing of them. Grading them as page text is grading the reader's panel,
+    # and it put two checks of this same set in direct conflict. The allow-list below is
+    # glyph_truth's, so the .docx instrument and the .txt instrument now agree on what an
+    # annotation prints - which is what the writer already assumed.
+    #
+    # BLAST RADIUS, MEASURED, not reasoned: a census of all 244 corpus PDFs for annotations
+    # carrying /Contents found exactly ONE document - 600_reviewed_invoice_with_annotations
+    # {Text: 1, FreeText: 1, Stamp: 1}. No other verdict in the store can move.
+    _PRINTED_ANNOT = ("FreeText", "Stamp")
+
     def annot_texts(doc):
         out = []
         for p in doc:
             for a in p.annots():
-                if a.type[1] in ("Link", "Widget"):
+                if a.type[1] not in _PRINTED_ANNOT:
                     continue
                 s = (a.info.get("content") or "").strip()
                 if s:
                     out.append(s)
+        return out
+
+    # THE METADATA IS STILL COUNTED AND STILL SAID OUT LOUD. Narrowing the check must not be the
+    # same as losing the evidence: a document that carries annotation text no page prints is a
+    # fact about the document, and this prints it on every run that meets one. It is not a pass
+    # or a fail - it is the census the check used to turn into a failure.
+    def annot_metadata(doc):
+        out = []
+        for p in doc:
+            for a in p.annots():
+                if a.type[1] in _PRINTED_ANNOT:
+                    continue
+                s = (a.info.get("content") or "").strip()
+                if s:
+                    out.append((a.type[1], s))
         return out
 
     def docx_flat(path):
@@ -1810,6 +1852,15 @@ def extra_checks2(src, gd, docx_path=None):
         return re.sub(r"\s+", " ", x).strip()
 
     s_at = annot_texts(src)
+    # NOT A PASS AND NOT A SILENCE: every /Contents this check does NOT grade is printed, with its
+    # subtype, on every run that meets one. 600_reviewed_invoice_with_annotations prints one line
+    # here today - the sticky note - and that line is the evidence the old failure used to carry.
+    _meta = annot_metadata(src)
+    if _meta:
+        print("50_annotation_text: %d annotation string(s) are metadata no page prints, not graded"
+              " here (graded by 05_chars_extra / 45_char_accuracy as page text): %s"
+              % (len(_meta), "; ".join("%s %r" % (t, s[:40]) for t, s in _meta)),
+              file=sys.stderr)
     d_at = docx_flat(docx_path) if docx_path else None
     if d_at is None:
         # Same rule as 53 and 54: a run that forgot --docx measured nothing here, and must

@@ -2,14 +2,13 @@
  "name": "600_reviewed_invoice_with_annotations",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:26:55",
- "passed": 38,
+ "at": "2026-12-23T16:10:04",
+ "passed": 39,
  "total": 44,
  "failed": [
   "18_displacement",
   "23_line_pitch",
   "47_margins",
-  "50_annotation_text",
   "60_text_column_right_edge",
   "62_table_columns"
  ],
@@ -279,6 +278,6 @@
   ]
  },
  "docxml": "a8bd1b28a3df25035a836e2436c11da8f393420616f45575ebc2384f43ea6700",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "ded5e02b6021dfbd",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
