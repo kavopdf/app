@@ -738,8 +738,10 @@ def _pending():
         # A failure to measure is not a measurement. This returns a non-zero count with the reason in
         # the head, so PENDING FIRST refuses and the run reports that it could not read the queue
         # instead of reporting that there was nothing to read.
-        return (1, 0, "CANNOT READ THE QUEUE: %s: %s - the gate cannot certify zero, so it stays shut"
-                % (type(_e).__name__, str(_e)[:70]))
+        # NOTHING WRITTEN HERE EITHER: the type and the message are what happened, and that is all
+        # this can honestly say. The sentence that used to follow them ("the gate cannot certify
+        # zero") was a hard-coded claim about behaviour; the behaviour is visible in the return.
+        return (1, 0, "%s: %s" % (type(_e).__name__, str(_e)[:90]))
     # ONE RULE, ONE COPY. This used to test the literal string "can i fix it: no", so an item that
     # answered "n/a", "not needed" or "no action - it is a record, not a lock" counted as work a fixer
     # could close and held this gate shut. pending.py.fixer_can() is the single definition.
@@ -787,9 +789,8 @@ def _pending():
                 #
                 # Actionable is set to a non-zero count and the names go in the head string, so the
                 # existing PENDING FIRST refusal carries them without a second code path.
-                return (len(_und), 0,
-                        "frozen rows with no attempt record (they did not close, they stopped being "
-                        "listed): " + ", ".join(_und[:3]))
+                return (len(_und), 0, "%s: %s" % (_ss.get("reason") or _ss.get("verdict") or "",
+                                                  ", ".join(_und[:3])))
             # AN OPEN FROZEN ROW BLOCKS WHETHER OR NOT THE LIVE LIST MENTIONS IT.
             #
             # Measured 23 Dec by driving this function with a readable queue and three snapshot
