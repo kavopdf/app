@@ -1,4 +1,4 @@
-# Fixer run — 23 Dec 2026, slot 11:23 -> running IST - 33 min
+# Fixer run — 23 Dec 2026, slot 11:23 -> running IST - 39 min
 
 ## Stage: B. Both refusal counts are zero, so Stage A is closed and the frozen snapshot is the work.
 
@@ -29,10 +29,21 @@ exact age that had just been declared dead. The fix never fired on the case it w
 | `round.py`: a beacon older than the beacon contract is not a heartbeat | **yes**, `c3d7e9833` | claim failed before, succeeded after; `test_claim_remote.py` 11 of 11 cases agree, including *"rival beacon also stale -> free"* and *"rival beacon 2 min old -> busy"* |
 | `ATTEMPTS.json`: two frozen rows decided, with the measurement in the reason | **yes**, `2aa05f3e8` | `snapshot.py` 20 undecided -> 18 |
 | two Google records re-measured after a rebuild retired them | **yes**, `4e40e920d` | `gverify --report` 242 verified -> 244 verified |
+| `step.py`: a path-scoped query in a shallow clone answers with the tree tip | **yes**, `eecb33190` | old query in a fresh `clone --depth 1` returns `2027ad0` (the tip); new `engine_hash()` unshallows and returns `d891234b6` (the engine commit) |
+| `ROUND.json`: the fossil engine stamp corrected to the true engine commit | **yes** | `git diff fcba67e14 d891234b6 -- app/.../engine/` is EMPTY, so the engine never changed; the release guard's refusal was false |
 
 `regress.py --check` PASS on the full corpus before each commit, 244 of 244 on the engine in the
 tree on both renderers. `selfcheck.py --save`: 218 tools, 195 start, **0 do not** — nothing I
 touched broke a tool.
+
+The release was refused twice before it went through, and both refusals were the pipeline's own
+fault, not this run's. The second is worth naming because it is the same refusal ROUND.json already
+carried a hand-written note about from 22 Dec: `step.py`'s `engine_hash()` asks
+`git log -1 --format=%h -- <engine path>` and `refresh_clone()` in the same file runs
+`git fetch --depth 1`, and a depth-1 clone answers every path with the tip commit. So the field held
+`fcba67e14` — this run's own findings commit, which touches no engine file — against `d891234b6`.
+The engine was identical all along. The note from 22 Dec was the repair and the code stayed broken;
+this run fixed the code.
 
 ## Rows closed: 2
 
@@ -122,12 +133,12 @@ carried: GOOGLE 45/47 and 45/47, LIBRE 45/47 and 45/47. Neither verdict moved; o
 
 | | |
 |:--|:--|
-| Slot window | 11:23 → running · 34 min |
+| Slot window | 11:23 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 45 |
 | Longest silence | **17.0 min** — from 11:31:50, after `heartbeat from a run that does not hold fixer: gverify: measure very-l` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **25 min of 32 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **31 min of 38 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,6 +146,6 @@ carried: GOOGLE 45/47 and 45/47, LIBRE 45/47 and 45/47. Neither verdict moved; o
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
 | measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
