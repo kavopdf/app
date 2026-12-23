@@ -26,7 +26,7 @@ WHAT EACH ONE LOOKS LIKE, and why:
   apk         a headline and a small table. Almost every run ships nothing, and that must read as a
               decision rather than a failure.
 """
-import json, os, subprocess, sys, glob
+import json, os, subprocess, sys, glob, time
 from datetime import datetime, timezone, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -677,8 +677,35 @@ def watchdog():
         headline = "Nothing is stopped."
     L = ["# P2W Watchdog - Run Report", "",
          "**%s · %s IST**" % (d, t), "",
-         "> %s" % headline, "",
-         "## Stages", ""]
+         "> %s" % headline, ""]
+    # THE CLEAN COUNT BELONGS TO truthnow.py AND TO NO OTHER FILE. On 23 Dec four crons carried four
+    # different clean counts for one corpus, each true on a different engine. The generator never
+    # printed one at all, so a watchdog report could not carry the only count it is allowed to quote.
+    # The age is printed as a clock time (stripped by the verifier, and not a number a run can get
+    # wrong); the count, the engine and the STALE line are truthnow.py's own.
+    try:
+        _tr = subprocess.run(["python3", os.path.join(HERE, "truthnow.py"), "--json"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=120)
+        _tj = json.loads(_tr.stdout or "{}")
+    except Exception:
+        _tj = {}
+    if _tj.get("corpus"):
+        _age = _tj.get("newest_measurement_age_min")
+        _when = ""
+        if isinstance(_age, (int, float)):
+            _t = datetime.now(timezone.utc) - timedelta(minutes=_age)
+            _t = _t + timedelta(hours=5, minutes=30)
+            _when = ", newest measurement %02d:%02d IST" % (_t.hour, _t.minute)
+        _cc = ("truthnow.py: **clean %d of %d** on engine %s%s."
+               % (_tj.get("clean", 0), _tj.get("corpus"), _tj.get("engine") or "UNKNOWN", _when))
+        if _tj.get("clean_on_other_engine"):
+            _cc += (" %d row(s) pass every check but were measured on another engine and are not "
+                    "counted." % _tj["clean_on_other_engine"])
+        if _tj.get("stale"):
+            _cc += (" **STALE** - %s: do not quote this as the current count; measure, then read it "
+                    "again." % (_tj.get("why_stale") or "evidence does not describe this tree"))
+        L += ["## Clean count", "", _cc, ""]
+    L += ["## Stages", ""]
     # THE STAGES TABLE WAS EMPTY ON EVERY CLEAN PASS. The row-building lines below used to sit inside
     # `if _stale:`, so the five rows were written only when today's progress row disagreed with the
     # live data, and only for the last stage name the loop had reached. Measured 24 Nov: the generated

@@ -801,8 +801,12 @@ _CMDS = {
     #
     # "watchdog" is now a first-class key with the same sources as "health", so `--for watchdog` both
     # generates (cronreport.py) and checks (here) under the one name the cron is called.
-    "watchdog": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase"],
-    "health": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase"],
+    # truthnow.py is the ONLY source of the clean count and the watchdog report now prints it, so
+    # the verifier must read the same tool or it refuses the one number the report is required to carry.
+    "watchdog": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase",
+                 "python3 tools/p2w-bench/truthnow.py --json"],
+    "health": [_gen("watchdog"), "python3 tools/p2w-bench/round.py --phase",
+               "python3 tools/p2w-bench/truthnow.py --json"],
     # THE APK CRON'S NUMBERS ARE NOT THE FIXER'S. `--for apk` used to fall through to report.py's
     # full Progress+Timing check, which demanded a fixer slot window and tool beats - so a correct
     # APK report was refused for not having them, and the run had no way to comply. Its real sources
