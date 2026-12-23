@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       27
-    failing at least one     174
+    failing at least one     173
     not scored (page count)  0
-    on another engine        43   <- their verdict is not this engine's
+    on another engine        44   <- their verdict is not this engine's
     of which clean           1   <- no failing check on their own engine
         44_coloured_underlined_hyperlinks
     engine                   64b0ff96fafdab9b
@@ -24,7 +24,7 @@ A document with one check left is finished outright by one class fix. This is th
 | 3 | 36 |
 | 4 | 14 |
 | 5 | 18 |
-| 6 | 8 |
+| 6 | 7 |
 | 7 | 10 |
 | 8 | 4 |
 | 9 | 4 |
@@ -179,7 +179,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `14_stamp_chars_positioned_td` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `20_numbered_list_separate_column_txtpos` | **6** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
 | `371_experience_certificate` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
-| `600_reviewed_invoice_with_annotations` | **6** | `18_displacement`, `23_line_pitch`, `47_margins`, `50_annotation_text`, `60_text_column_right_edge`, `62_table_columns` |
 | `78_mixed_english_devanagari_line` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `script-bengali-02` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
@@ -285,6 +284,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `43_red_stamp_over_black_text` | `ded5e02b6021dfbd` |
 | `44_coloured_underlined_hyperlinks` | `f4e0d0b33f6d2398` |
 | `52_one_cm_margin_wide_body` | `ded5e02b6021dfbd` |
+| `600_reviewed_invoice_with_annotations` | `ded5e02b6021dfbd` |
 | `73_marksheet_subject_marks_grade` | `ded5e02b6021dfbd` |
 | `79_inr_indian_digit_grouping_table` | `ded5e02b6021dfbd` |
 | `balance-sheet-two-columns-of-figures` | `f4e0d0b33f6d2398` |
