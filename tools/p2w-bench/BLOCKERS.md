@@ -351,3 +351,22 @@ not parking a class. The movement on the docx axis is one kept arm, `open:bank-s
 and three refuted arms on `401_trifold_brochure` at 03:20. What overturns this: a second kept `open:`
 arm that moves a Google document, or `docx open` still 161 after three more `open:` arms, at which
 point `classpick.py --exhaust` parks the top `open` class naming what those arms proved.
+
+## 2026-12-23 15:34 IST - fixer run 14:16: zero subagents, and a second fixer run took the slot mid-run
+
+**Row: this run deployed 0 subagents, against a floor of two.** Not because there was no work but
+because there was no second *question*: the slot went into one complete attempt on
+`defect-group-big:text-position` - build, 244-document conversion, 244 LibreOffice measurements, 25
+Google exports through `gcheck.py` - and the attempt itself was the whole of the run's evidence. The
+one question a subagent could have carried (does the 0.75 pt staircase law still hold on the engine in
+the tree, three weeks after it was measured) was answered directly by the attempt instead.
+
+**Row: a second fixer run claimed this slot at 15:10 IST while this run was measuring, and its pushes
+put the clone into an interactive rebase with five conflicted state files** (`HANDOFF.json`,
+`HANDOFF.md`, `ROUND.json`, `RUN.json`, `TRACE.md`). Resolved by taking the upstream side of every one
+of those files - they are run-state that `round.py` owns - and skipping the beacon-only commits, which
+carry nothing but timestamps. Nothing of another run's work was reverted, and the engine tree was
+clean before the resolution. **This row is unresolved in the sense the release rule means**: a slot
+shared by two live runs is a coordination defect, not a document defect, and it is why this run does
+not release the slot - the later claim is live and releasing would yank it from a run that is still
+working.
