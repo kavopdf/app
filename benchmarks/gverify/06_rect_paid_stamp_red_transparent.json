@@ -2,14 +2,13 @@
  "name": "06_rect_paid_stamp_red_transparent",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T13:07:03",
- "passed": 37,
+ "at": "2026-12-23T12:13:13",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "35_rotation",
   "59_shape_anchor"
  ],
  "want": 1,
@@ -277,7 +276,7 @@
    }
   ]
  },
- "docxml": "5f55864715c79fb04a4ae97032c1f58c506eb199c3de49e758b44022a6122eb2",
- "engine": "f4e0d0b33f6d2398",
+ "docxml": "04fa284f758b39a0c3545b35443027894dd4ef3566e02b6bfde962d0e06c1633",
+ "engine": "be4f88c03f897888",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

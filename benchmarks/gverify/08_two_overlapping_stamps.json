@@ -2,15 +2,14 @@
  "name": "08_two_overlapping_stamps",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:25:53",
- "passed": 35,
+ "at": "2026-12-23T12:13:34",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "35_rotation",
   "45_char_accuracy",
   "59_shape_anchor"
  ],
@@ -123,7 +122,7 @@
    }
   ]
  },
- "docxml": "93a5adc0a7fc74ffaa3318600321372c605c99ffb8d472eb820e993a6a652ab0",
- "engine": "64b0ff96fafdab9b",
+ "docxml": "cf5638e9affba7fbe8fa7720d46789bb89eac67f1d36dfeac50327df85964dbc",
+ "engine": "be4f88c03f897888",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

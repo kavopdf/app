@@ -2,14 +2,13 @@
  "name": "01_stamp_rotated_15deg_upright",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:01:45",
- "passed": 37,
+ "at": "2026-12-23T12:13:17",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "35_rotation",
   "59_shape_anchor"
  ],
  "want": 1,
@@ -277,7 +276,7 @@
    }
   ]
  },
- "docxml": "bbe5b0391582695b54bcacf91c8277c9cc0713716e071ebde3bf6387efe42e3a",
- "engine": "64b0ff96fafdab9b",
+ "docxml": "ef9e5adb0181b6007d9271169fc577e86d28a896f32553185b2976b472fcb45f",
+ "engine": "be4f88c03f897888",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

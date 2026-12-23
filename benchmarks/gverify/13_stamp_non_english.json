@@ -2,15 +2,14 @@
  "name": "13_stamp_non_english",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:07:03",
- "passed": 35,
+ "at": "2026-12-23T12:13:51",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "35_rotation",
   "45_char_accuracy",
   "59_shape_anchor"
  ],
@@ -129,7 +128,7 @@
    }
   ]
  },
- "docxml": "1c921507a2266e6ecc7547c42798e1d070c5e83bf723636fe9d5a78722b0094d",
- "engine": "64b0ff96fafdab9b",
+ "docxml": "7b3390a426a71a336ab39961cfbe391843b496381882a7f90cf8c6075189a57b",
+ "engine": "be4f88c03f897888",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

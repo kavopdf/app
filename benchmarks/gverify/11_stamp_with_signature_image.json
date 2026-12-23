@@ -2,14 +2,13 @@
  "name": "11_stamp_with_signature_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:12:00",
- "passed": 37,
+ "at": "2026-12-23T12:13:53",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
-  "35_rotation",
   "45_char_accuracy"
  ],
  "want": 1,
@@ -24,7 +23,7 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "0f74731f3c982ba18803ce27fa9d3cb9c9f5601d145b2cb7854fcaf9bf4182b7",
- "engine": "64b0ff96fafdab9b",
+ "docxml": "5363a813c6fad6e6147b09e044173dbafa04627d250b7f3bf0d35e50224062ba",
+ "engine": "be4f88c03f897888",
  "checks_stamp": "sha1:ece2ca301a924641"
 }
