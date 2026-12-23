@@ -265,6 +265,22 @@ def main(argv):
                                   "error": live_err or ""},
                    "marks": marks},
                   open(MARKS, "w", encoding="utf-8"), indent=1, sort_keys=True)
+    # A MEASUREMENT THAT FAILED MUST NOT OVERWRITE A MEASUREMENT THAT WORKED.
+    #
+    # Measured 23 Dec: every one of the 244 documents came back `error:BlockingIOError` - the sandbox
+    # would not start a process - and this block still wrote RANKING-TXT.csv with 244 error rows over
+    # the good file. `git status` showed it modified. The next reader would have found a ranking that
+    # says 0 clean, 244 errors, and no way to tell that the corpus was fine and the pod was not.
+    #
+    # So: if EVERY row errored, nothing is written. The file on disk is the last real measurement and
+    # it stays that way. A partial failure still writes, because those rows carry real verdicts.
+    _errs = len([r for r in rows if r["failed"] < 0])
+    if rows and _errs == len(rows):
+        print()
+        print("  NOT WRITTEN - all %d row(s) errored (first: %s)." % (_errs, rows[0].get("failed_ids")))
+        print("  The file on disk is the last real measurement and is left untouched. Fix the")
+        print("  environment, then measure again - do not read this pass as a corpus result.")
+        return 3
     import csv as _c
     fields = ["document", "applicable", "passed", "failed", "abstained", "failed_ids"]
     with open(OUT, "w", encoding="utf-8", newline="") as fh:
