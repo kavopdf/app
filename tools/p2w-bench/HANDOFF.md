@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 21:18 |
+| started | 22:58 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 187 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regrA-04 | regression:02_stamp_rotated_15deg_upleft | A | every attempt already recorded on this row, what 35_rotation measures, | 12:02 | 11:26 | running |  |
-| regrB-01 | regression:02_stamp_rotated_15deg_upleft | B | landed: the stamp angle written in a:xfrm rot - 10 docs +35_rotation i | 12:02 | 12:00 | running |  |
 | 18_dExplore-03 | 18_displacement | Explore | is 18_displacement (216 documents) a real rendering defect or a measur | 16:38 | 11:01 | running |  |
 | openA-01 | open:balance-sheet-and-profit-loss | A | which engine code places the header band, the body table start and the | 17:50 | 17:26 | landed | FINDINGS/22DEC-ROW1-THREE-NEGATIVE-ARMS-AND-SELFCHECK-EXIT3-22DEC-fixer.md |
 | openA-02 | open:balance-sheet-and-profit-loss | A | which XML construct makes Google lay a taller table row than the write | 19:39 | 14:20 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | txtcB-01 | txtcount | B | is the txt leg at 149, 233 or something else, and which tool owns the  | 15:41 | 15:24 | running |  |
 | textA-01 | text-position | A | is the auto rewrite what displaces the lines on a rewritten page | 20:50 | 14:50 | running |  |
 | tablB-02 | table | B | which single check clears the most documents besides 18_displacement | 20:50 | 15:40 | running |  |
+| charA-01 | chars-missing | A | which hypotheses the 33 recorded findings already measured and refuted | 22:09 | 21:20 | running |  |
+| eighB-01 | eight-frozen-rows | B | is each of the 8 undecided rows already decided, and its cheapest deci | 22:09 | 21:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:37` attempt 2 on txt:Prakashan_Print_Fidelity_Handbook -> reverted
-- `01:41` attempt 1 on txt:eq-matrix-05 -> reverted
 - `03:20` attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)
 - `03:21` attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)
 - `05:41` attempt 4 on t01_word_accuracy -> kept
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:08` attempt 1 on 35_rotation -> kept (10/244 moved)
 - `20:50` agent deployed: text-position / A - is the auto rewrite what displaces the lines on a rewritten page
 - `20:50` agent deployed: table / B - which single check clears the most documents besides 18_displacement
+- `22:09` agent deployed: chars-missing / A - which hypotheses the 33 recorded findings already measured and refuted
+- `22:09` agent deployed: eight-frozen-rows / B - is each of the 8 undecided rows already decided, and its cheapest decisive attem
 
 ## Where the rest of the state lives
 

@@ -3782,3 +3782,12 @@
 {"t": 1798045614.9703526, "ist": "22:36:54", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798045615.8397636, "ist": "22:36:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798045615.9845142, "ist": "22:36:55", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798046925.6158092, "ist": "22:58:45", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798046925.6520483, "ist": "22:58:45", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 18 min, last heartbeat"}
+{"t": 1798046925.6768792, "ist": "22:58:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798046925.6989553, "ist": "22:58:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798046938.515667, "ist": "22:58:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798046943.585502, "ist": "22:59:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798046950.923837, "ist": "22:59:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798046957.5776668, "ist": "22:59:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798047048.9450116, "ist": "23:00:48", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}

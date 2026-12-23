@@ -5,7 +5,6 @@
 | 23 Dec 04:17 | fixer | slot claimed - fixer running |
 | 23 Dec 04:17 | fixer | slot claimed - fixer running |
 | 23 Dec 04:17 | fixer | slot claimed - fixer running |
-| 23 Dec 04:17 | fixer | slot claimed - fixer running |
 - 23 Dec 04:20 fixer released with 0 agent(s), fewer than the two the brief requires.
 | 23 Dec 05:41 | fixer | attempt t01_word_accuracy -> kept (1/? moved) |
 | 23 Dec 05:42 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 23 Dec 20:40 | fixer | slot claimed - fixer running |
 | 23 Dec 21:18 | fixer | slot claimed - fixer running |
 | 23 Dec 21:22 | fixer | slot claimed - fixer running |
+| 23 Dec 22:58 | fixer | slot claimed - fixer running |
