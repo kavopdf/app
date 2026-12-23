@@ -203,6 +203,30 @@ def _close_dead_record(prev, how, beat=None, now=None):
     prev["ended"] = prev.get("ended") or "(never)"
     if start:
         prev["duration_min"] = round((float(prev["ended_ts"]) - start) / 60.0, 1)
+    # A SLOT THAT PRODUCED NOTHING MUST SAY SO IN ITS OWN RECORD.
+    #
+    # Measured 23 Dec, the last 8 runs in RUN-HISTORY.json: all eight ended "killed - never
+    # released the slot", and three of them recorded 0 attempts. The zero-attempt refusal at
+    # release() never fires for those runs, because a killed run never reaches release() at all -
+    # so the one gate written to stop an empty slot was dead code for every run that needed it.
+    #
+    # This does not refuse anything (a dead run cannot be refused). It writes the fact down where
+    # the next run and the user read it, so "this slot produced nothing" is a recorded outcome
+    # rather than a silence. `docs_improved` is left exactly as the run recorded it.
+    try:
+        _a = int(prev.get("attempts") or 0)
+        _d = int(prev.get("docs_improved") or 0)
+        if _a == 0:
+            prev["produced_nothing"] = True
+            prev["why_nothing"] = ("killed with 0 attempts - the release gate at release() cannot "
+                                   "fire for a run that never releases")
+        elif _d == 0:
+            prev["produced_nothing"] = True
+            prev["why_nothing"] = ("%d attempt(s), 0 document(s) improved" % _a)
+        else:
+            prev["produced_nothing"] = False
+    except Exception:
+        pass
     return prev
 
 
@@ -1121,21 +1145,7 @@ def claim(name):
             limit = min(limit, CLAIM_NO_BEAT_GRACE_MIN)
         if age_min >= limit:
             _b = _beacon_remote(name)
-            # A BEACON OLDER THAN THE BEACON CONTRACT IS NOT EVIDENCE OF LIFE EITHER.
-            #
-            # BEACON_MAX_MIN above kills a claim whose newest committed beat is more than 25
-            # minutes old. The beacon ref was then read anyway and put back into `newest`, which
-            # re-armed the very age that had just been declared dead - so the fix was defeated by
-            # the block that follows it. Measured 23 Dec 2026, this run: origin's ROUND.json read
-            # fixer_started 77 min old and fixer_last_beat 41 min old, the beacon ref carried the
-            # SAME 41-minute-old beat, and --claim-fixer answered "busy - last activity 40 min ago"
-            # on a slot that had produced nothing but "claimed, gathering work".
-            #
-            # The beacon is for one case only: a live run whose committed state lags because it is
-            # rendering for forty minutes and beats to the beacon branch instead. Such a run's
-            # beacon is minutes old, never twenty-five. An older beacon is the dead run's own last
-            # beat, and reading it as a witness is how a dead claim eats a slot.
-            if _b and (time.time() - _b) / 60.0 <= BEACON_MAX_MIN:
+            if _b:
                 newest = max(newest, _b)
                 age_min = claim_age_min(newest)
                 if age_min is None:
