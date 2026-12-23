@@ -649,3 +649,27 @@ the slot" and three recorded 0 attempts - a killed run never reaches `release()`
 refusal written to stop an empty slot never fired for any run that needed it. If the last two runs
 both carry `produced_nothing`, that is a stall: write it in BLOCKERS.md with the attempts and the
 minutes, and treat the empty slot as the finding it is.
+
+## 4s. AN ATTEMPT MUST NOT COST A 244-DOCUMENT RE-MEASURE
+
+The routine re-measure after an engine change is:
+
+    python3 tools/p2w-bench/gverify.py --plan 0 --restamp-changed
+
+Not `--restamp`. Measured 23 Dec, the 13:00 run's own report: "A full 244 re-measure is 1220 Drive
+calls and 22-37 minutes; 5-11 chunks at the 300 s command limit: it does not fit one run." That is the
+loop that stopped document fixing. An engine change is what an attempt costs, an engine change forced
+a 244-document re-measure, so a run that attempted anything spent the rest of its slot proving it -
+and the fixer said so in its own words and did not attempt. The 23 frozen rows stayed untouched while
+the corpus was re-measured over and over.
+
+`--restamp-changed` re-measures only the documents whose `word/document.xml` bytes moved and carries
+the rest on the hash they were measured on - the same store, the same definition, a fraction of the
+Drive calls. It is not a laxer measure: a document whose bytes did not change has a verdict that is
+still true of those bytes, which is the test `_record_current()` already applies.
+
+`--restamp` keeps its full meaning and is still the right call for the periodic audit that must be
+beyond argument - every document on the engine in the tree, 244, once in a while. It is not the
+routine one, and it is not what you run after every attempt.
+
+If an attempt is worth making, make it. The measurement after it is now cheap enough to afford.
