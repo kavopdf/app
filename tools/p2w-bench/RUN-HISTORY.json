@@ -1085,6 +1085,8 @@
   "started": "00:16",
   "started_ts": 1798051587.8342667,
   "window_for_claim": 1798051587.8342667,
+  "obstacles_cleared": 0,
+  "needs_human": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 91.3,
