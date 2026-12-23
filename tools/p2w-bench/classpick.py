@@ -696,16 +696,15 @@ def _pending():
         import snapshot as _snap_first
         _sf = _snap_first.status()
         if _sf.get("available"):
-            _u = list(_sf.get("undecided_ids") or [])
-            if _u:
-                return (len(_u), 0,
-                        "frozen rows with no attempt record - work these, they did not close, they "
-                        "stopped being listed: " + ", ".join(_u[:3]))
-            _o = list(_sf.get("open_ids") or [])
-            if _o:
-                return (len(_o), 0,
-                        "frozen rows still open - the snapshot is the authority, not the live list: "
-                        + ", ".join(_o[:3]))
+            _n = int(_sf.get("undecided") or 0) + int(_sf.get("open") or 0)
+            if _n:
+                # NOTHING HERE IS WRITTEN. The count and the reason come from snapshot.status(),
+                # which owns both; this only forwards them with the first names. A hard-coded
+                # sentence would go stale the moment the snapshot moved - the same disease as a
+                # number written into a prompt.
+                _ids = (list(_sf.get("undecided_ids") or []) + list(_sf.get("open_ids") or []))[:3]
+                return (_n, 0, "%s: %s" % (_sf.get("reason") or _sf.get("verdict") or "",
+                                           ", ".join(_ids)))
     except Exception:
         pass
 
@@ -898,8 +897,13 @@ def decide():
         #
         # The reason travels in _nw. When it is one of the two refusal shapes it is printed as the
         # reason; otherwise the message is the plain count it always was.
+        # NO PREFIX LIST. A reader that recognises its own sentences by their opening words is a
+        # reader with a second hard-coded copy of them - and that copy is what let this line print
+        # "31 item(s) you can close" while _pending() was returning the snapshot's own reason.
+        # Whatever _pending() put in the head IS the reason; if it put nothing there, the plain
+        # count is the truth.
         _why = (_nw or "").strip()
-        if _why.startswith(("CANNOT READ THE QUEUE", "frozen rows")):
+        if _why:
             return None, ("PENDING FIRST: %s" % _why), rot
         return None, ("PENDING FIRST: %d item(s) you can close. Take them in the order pending.py "
                           "gives. The gate is the frozen snapshot, not this list. (%d more need a "

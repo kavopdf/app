@@ -188,6 +188,17 @@ def status():
         "closed_ids": _closed,
         "undecided_ids": _undecided,
         "undecided": len(_undecided),
+        # THE REASON LIVES WITH THE DATA THAT PRODUCES IT, NOT IN THE CONSUMER.
+        #
+        # 23 Dec: classpick.py was given a hard-coded sentence naming the frozen rows, and a
+        # hard-coded sentence goes stale the moment the state changes - the same disease as a number
+        # written into a prompt. So the verdict is composed here, from the fields themselves, and a
+        # reader that wants to say why says whatever this returns. No sentence is copied anywhere.
+        "verdict": ("CLEAR" if not _undecided and not open_ids
+                    else "NOT CLEAR: %d undecided, %d open" % (len(_undecided), len(open_ids))),
+        "reason": ("nothing owed by the snapshot" if not _undecided and not open_ids else
+                   ("%d frozen row(s) carry no attempt record" % len(_undecided) if _undecided
+                    else "%d frozen row(s) still open" % len(open_ids))),
     }
 
 
