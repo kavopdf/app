@@ -763,6 +763,20 @@ def _pending():
                 return (len(_und), 0,
                         "frozen rows with no attempt record (they did not close, they stopped being "
                         "listed): " + ", ".join(_und[:3]))
+            # AN OPEN FROZEN ROW BLOCKS WHETHER OR NOT THE LIVE LIST MENTIONS IT.
+            #
+            # Measured 23 Dec by driving this function with a readable queue and three snapshot
+            # states. undecided=31 refused (31), undecided=0 proceeded (0) - both correct - and
+            # open=1 ALSO returned 0. The filter below keeps only live items whose id is in open_ids,
+            # so a frozen row that pending.py does not list - a class id like `regression:xyz` rather
+            # than a document - was filtered out and the gate read as clear while a frozen row was
+            # still owed. Owed is owed: the snapshot is the authority on what is owed, and the live
+            # list only decides what to work next.
+            _open = list(_ss.get("open_ids") or [])
+            if _open:
+                return (len(_open), 0,
+                        "frozen rows still open (the snapshot is the authority, not the live list): "
+                        + ", ".join(_open[:3]))
             _frozen = set(_ss.get("open_ids") or [])
             items = [it for it in items if _snap.row_id(it) in _frozen]
     except Exception:
