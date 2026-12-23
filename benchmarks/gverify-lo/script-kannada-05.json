@@ -1,10 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render": "/scratch/tmp/lo-one-t2z4hzz_/script-kannada-05.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-d0z154_0/script-kannada-05.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
     "18_displacement",
+    "26_text_overlap",
     "43_within_10pt_x",
     "47_margins"
   ],
@@ -57,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 40.5,
+        "worst_dy": 39.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,15 +71,15 @@
             "n_out": 5,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 40.5,
+            "worst_pt": 39.8,
             "worst_over_tolerance": 11.37
           }
         ],
         "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 40.5,
-            "dy": -40.5,
+            "abs_pt": 39.8,
+            "dy": -39.8,
             "size": 11.0,
             "text": "\u0c86\u0ca1\u0cb3\u0cbf\u0ca4\u0cbe\u0cbe\u0ca7\u0cbf\u0c95\u0cbe\u0cbe\u0cb0\u0cbf"
           },
@@ -111,7 +112,7 @@
     },
     "23_line_pitch": {
       "source": 29.0,
-      "render": 29.0,
+      "render": 25.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -121,8 +122,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 0,
+        "anchored": 3
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -199,7 +205,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 89,
+      "render": 91,
       "ok": false
     },
     "44_header_footer": {
@@ -219,7 +225,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 10,
+      "render": 9,
       "ok": false
     },
     "48_image_area": {
@@ -294,13 +300,13 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 10,
+      "worst_unregistered": 9,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 10,
-          "worst_pt": 285.3
+          "unregistered": 9,
+          "worst_pt": 29.3
         }
       ]
     }
@@ -308,5 +314,5 @@
   "document": "script-kannada-05",
   "name": "script-kannada-05",
   "source_file": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-t2z4hzz_/script-kannada-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-d0z154_0/script-kannada-05.pdf"
 }

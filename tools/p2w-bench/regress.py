@@ -1389,9 +1389,45 @@ def docx_regressions(gbase=None):
     #
     # A document counts as newly refused only when it HAD a row in the previous table - so a
     # document that was never measured, or a new document, is not blamed on this change.
+    # A ROW WITH NO BASELINE FOR THESE BYTES CANNOT BECOME A REGRESSION BY BEING MEASURED.
+    #
+    # The NO BASELINE clause below drops a HEAD row whose `word/document.xml` this build does not
+    # emit from `g_before`, because a verdict taken on bytes no build emits is not a "before".
+    # The refusal clause was left behind, and it is the same defect one field over. Measured
+    # 24 Dec: 305_vaccination_certificate was scored 0.75 at HEAD on docxml 110fce4e, the tree
+    # emits 7647966d, and Google refuses the new bytes at 2 pages - so the gate called the first
+    # true measurement of this build a regression and refused the store. HEAD_STALE is filled by
+    # google_failed_committed(), so it is read here (the call is the same one made further down)
+    # and the stale rows are named by the NO BASELINE loop below, never dropped silently.
     _refused_base = google_refused_at(gbase)
+    g_before = google_failed_committed()
+    # THE BASE VERDICT MUST DESCRIBE THESE BYTES TOO - the same NO BASELINE rule, read at the
+    # commit the change is judged against. Pre-commit (base HEAD) and post-commit (base HEAD~1)
+    # must answer the same way: at HEAD~1 the record for 305_vaccination_certificate was a SCORE
+    # taken on docxml 110fce4e while this build emits 7647966d, so its absence from the refusal
+    # set at the base is not evidence that this change refused it. Only a base verdict that
+    # describes the bytes this build emits can make a refusal a regression.
+    _base_stale = set()
+    if gbase:
+        for _d in refused_pc:
+            if _d in _refused_base or _d not in prev:
+                continue
+            _txt = _file_at(gbase, "benchmarks/gverify/%s.json" % _d)
+            if not _txt:
+                continue
+            try:
+                _bj = json.loads(_txt)
+            except Exception:
+                continue
+            if not _verdict_on_this_build(_d, _bj):
+                _base_stale.add(_d)
+                print("  docx: NO BASELINE %-34s the verdict at %s is on engine %s / document.xml %s,"
+                      " which this build does not emit" % (_d[:34], gbase, _bj.get("engine") or "?",
+                                                           (_bj.get("docxml") or "")[:8]))
+                print("        - a refusal of these bytes is not a regression")
     _newly_refused = sorted(d for d in refused_pc
-                            if d in prev and d not in _refused_base)
+                            if d in prev and d not in _refused_base
+                            and d not in _base_stale and d not in HEAD_STALE)
     worse = []
     # THE DEBT THE TREE ALREADY CARRIES IS FROZEN, AND IT MAY ONLY SHRINK.
     #

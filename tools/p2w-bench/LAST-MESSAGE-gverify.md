@@ -1,31 +1,39 @@
-# gverify — the Google measurement is complete: 244 of 244
+# P2W Google Verify - Run Report
 
-The last Google result landed this run. `stage.py` now reads **fix**; the measuring stage is finished and the fixer takes it from here.
+**24 Dec 2026 · 04:34 IST · stage fix**
+
+> 244 of 244 measured in Google (243 scored, 1 refused on page count). Google passes every check on 28 of the 243 scored; LibreOffice on 75 of the 243 pairs measured on the same engine.
+
+This run re-measured the six documents whose Google result was on an older engine: five scored and one was refused on page count. No engine code was changed; stage.py now reads fix and the fixer takes over.
+
+truthnow.py: clean 29 of 244 on engine f909929be1cbc03c, measured 0 min ago.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **78 of 243** |
+## Measured
 
 | | |
 |:--|--:|
-| measured through Google | 244 of 244 (244 scored, 0 refused) |
-| added this run | 2 documents |
-| clean in Google (truthnow) | 28 of 244, engine f909929be1cbc03c, measured 2 min ago |
-| clean in LibreOffice | 74 of 244 pairs |
-| documents failing at least one check | 216 |
+| scored | **243** |
+| refused on page count | **1** |
+| clean in Google | **28** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **75** of 243 |
 
-The two documents measured this run were `very-long-single-column-table` (Google 45/47, failing `18\_displacement` and `44\_header\_footer`) and `32\_serif\_nondefault\_body` (42/42 — the one clean row that still carried an older engine stamp, now stamped on the tree engine, so truthnow no longer reports STALE).
-
-## Top five checks Google fails
+## Checks Google fails and LibreOffice does not
 
 | check | Google | LibreOffice |
 |:--|--:|--:|
-| `18\_displacement` | 208 | 148 |
-| `59\_shape\_anchor` | 75 | 51 |
-| `04\_chars\_missing` | 61 | 9 |
-| `17\_matched\_runs` | 57 | 18 |
-| `60\_text\_column\_right\_edge` | 55 | 36 |
+| `18\_displacement` | **207** | 147 |
+| `04\_chars\_missing` | **60** | 9 |
+| `45\_char\_accuracy` | **44** | 2 |
+| `17\_matched\_runs` | **55** | 17 |
+| `23\_line\_pitch` | **53** | 17 |
+| `13\_text\_colours` | **33** | 1 |
+| `59\_shape\_anchor` | **75** | 50 |
+| `60\_text\_column\_right\_edge` | **55** | 34 |
 
-The class to take first is `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
+The first row is the class to take: `18\_displacement`, 207 documents in Google against 147 in LibreOffice.
 
-## What this run committed
-
-`benchmarks/gverify/` and `benchmarks/gverify-lo/` carry both new results; `benchmarks/GOOGLE-VS-LIBREOFFICE.md` was regenerated from `gverify.py --matrix` and now reads 74 of 244 LibreOffice and 28 of 244 Google on engine f909929be1cbc03c.
-
-No engine code was changed. Stage is now fix — not this cron's stage.

@@ -1,25 +1,26 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 4a221af43 measure: the LibreOffice leg re-measured on the engine in the tree, 244 of 244 current
-date:   2026-12-23T12:01Z
+commit: 82c383411 gverify: 6 stale docs re-measured through Google (5 scored, 1 refused); 244 of 244, stage fix
+date:   2026-12-23T23:06Z
 
-  engine fingerprint : b0b281cd1027101c
-  scope of the change: docx, txt   (scope.py: both)
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 64b0ff96fafdab9b, the tree is f4e0d0b33f6d2398 - a list from another build names a different set of documents)
+  engine fingerprint : e87a947e15f2c98a
+  scope of the change: docx   (scope.py: scope: docx)
+  txt: out of scope - scope.py proved this change cannot move it
+  docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
                a rise is judged as a regression, as before
-  docx: NO BASELINE table-across-page-break-repeated-h HEAD verdict is on engine 64b0ff96fafdab9b / document.xml dab66ccb, which this
-        build does not emit - the new number is the first true one, not a regression
-  google-leg : 243 of 244 results carry the engine in the tree, 1 do not
-  docx: no document got worse, and no new one joined the debt
-  docx: 170 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
-  txt : no document worse than baseline
-  debt ratchet: 170 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
-    65_two_col_full_width_figure_caption     JOINED   4.91 -> 12.16
-               A stamp may record a new engine. It may not record a new debt: a
-               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
-               commit with the reason, and the level is frozen with --freeze-debt.
+  google-leg : all 244 results carry the engine in the tree
+  docx: 66 committed row(s) not compared for displacement - measured by a check code that is not the one in the tree
+        318_court_summons_form                 sha1:ece2ca301a924641
+        324_loan_amortisation_schedule         sha1:ece2ca301a924641
+        326_itr_computation                    sha1:ece2ca301a924641
+        330_cad_drawing_sheet                  sha1:ece2ca301a924641
+        331_pid_diagram                        sha1:ece2ca301a924641
+        332_bom_on_drawing                     sha1:ece2ca301a924641
+        ... and 60 more
+  docx: 1 REGRESSION(S)
+    305_vaccination_certificate                  0.75 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+  txt : not re-measured - the tree is the engine the table was measured on (869a5d96fa0b516d)
+  debt ratchet: 171 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt ratchet: no document joined or deepened the debt
 
   google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.

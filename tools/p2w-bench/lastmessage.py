@@ -783,9 +783,14 @@ def _gen(cron):
 
 
 _CMDS = {
+    # truthnow.py is the ONLY source of the clean count the gverify report must quote, and the
+    # prompt requires that line in the message. Without it here the verifier refused the one number
+    # the report is told to carry (measured 24 Dec: "29 is not in the gverify output"). Same rule as
+    # the watchdog entry below: the verifier must read the same tool the report quotes.
     "gverify": [_gen("gverify"), "python3 tools/p2w-bench/gverify.py --report",
                 "python3 tools/p2w-bench/stage.py --json",
-                "python3 tools/p2w-bench/gverify.py --matrix"],
+                "python3 tools/p2w-bench/gverify.py --matrix",
+                "python3 tools/p2w-bench/truthnow.py --json"],
     # health.py --json and progress.py --json were listed here too, and the watchdog generator already
     # calls both - so the verifier ran health.py twice and timed out at 180 s (exit 124). The generator
     # is the authority for what its own report can contain; the tools behind it do not need repeating.

@@ -2,7 +2,7 @@
  "name": "script-kannada-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T21:01:33",
+ "at": "2026-12-23T23:04:10",
  "passed": 34,
  "total": 42,
  "failed": [
@@ -19,7 +19,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 55.9,
-  "worst_dy": 215.5,
+  "worst_dy": 233.1,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -32,27 +32,27 @@
     "n_out": 32,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 215.48,
-    "worst_over_tolerance": 61.57
+    "worst_pt": 233.07,
+    "worst_over_tolerance": 66.59
    }
   ],
   "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 215.48,
-    "dy": 215.48,
+    "abs_pt": 233.07,
+    "dy": 233.07,
     "size": 10.0,
     "text": ", "
    },
    {
-    "abs_pt": 215.48,
-    "dy": 215.48,
+    "abs_pt": 233.07,
+    "dy": 233.07,
     "size": 11.0,
     "text": "\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 "
    },
    {
-    "abs_pt": 215.48,
-    "dy": 215.48,
+    "abs_pt": 233.07,
+    "dy": 233.07,
     "size": 10.0,
     "text": "560041"
    },
@@ -232,7 +232,7 @@
    }
   ]
  },
- "docxml": "c4c712cb9ce15058788fbafa8beda8f8286f0a973cec807159330a3af6ab5ddc",
+ "docxml": "628195d9c8305b62fafd2383350a733e3b630ef99d507068479c948be0d27fb9",
  "engine": "f909929be1cbc03c",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
