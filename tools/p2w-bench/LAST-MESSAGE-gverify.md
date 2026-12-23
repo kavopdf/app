@@ -1,10 +1,12 @@
 # P2W Google Verify - Run Report
 
-**23 Dec 2026 · 19:33 IST · stage fix**
+**23 Dec 2026 · 20:58 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-**This run measured nothing, and that is the finding.** The plan's own build step finished the documents that had no .docx on this pod, and every stored Google record then matched the word/document.xml bytes this build emits - so there was no document left to send to Drive. No result was written; the only commit is this report. The stage has moved on to fix, which is the fixer cron's, not this one's.
+This run measured the last documents the Google side was missing, one Drive round trip each, and every one of them scored rather than refused. One row could not be written: the gate refuses a Google verdict that reads as a rise against a record taken on older bytes, so that document is named in BLOCKERS.md with its evidence instead of being typed into the store.
+
+**Clean count, from truthnow.py (the only tool that owns it):** clean 0 of 244, engine ded5e02b6021dfbd, measured 3 min ago. NOT COUNTED 28 rows pass every check but were measured on another engine. STALE 28 rows carry a different engine. Do not quote this as the current count.
 
 | check set | |
 |:--|--:|
