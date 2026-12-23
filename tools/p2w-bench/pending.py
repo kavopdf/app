@@ -1785,8 +1785,24 @@ def main(argv):
         # reads THIS path, counted 15 rows closed by a measurement as a fixer's work.
         _jproxy = [i for i in _jitems if i.get("kind") == "regression-proxy"]
         _jwork = [i for i in _jitems if i.get("kind") != "regression-proxy"]
+        # THE PROXY ROWS' NAMES, NOT ONLY THEIR COUNT, BECAUSE THE GATE HAS TO READ THEM.
+        #
+        # A `regression-proxy` row is DECIDED BY A MEASUREMENT, not by an attempt: skip.py's
+        # LIMITS gives the kind 0 attempts in as many words ("re-measurement is not an attempt"),
+        # and the row's own `why` says "the row is closed by that comparison, not by a revert".
+        # This path reported only `proxy: <n>`, so snapshot.py - which reads this JSON to find the
+        # live queue - could not see which documents those were. It then counted a frozen
+        # `page-count:`/`regression:` id whose document had since become a proxy row as "carrying
+        # no attempt record" for ever, because an attempt record is something that kind can never
+        # have. Measured 23 Dec: page-count:60_page_border, regression:332_bom_on_drawing and
+        # regression:333_datasheet_spec_tables were all in this state - current Google verdict,
+        # no check lost, so proxy rows - and all three were counted undecided, holding the gate
+        # shut on work the pipeline had already decided. The count stays as it was; the names are
+        # added beside it, and `proxy_docs` is additive so no existing reader changes behaviour.
+        _jproxy_docs = sorted({i.get("who") for i in _jproxy if i.get("who")})
         print(json.dumps({"pending": _jwork, "count": len(_jwork),
-                          "proxy": len(_jproxy), "skipped": _n_skip,
+                          "proxy": len(_jproxy), "proxy_docs": _jproxy_docs,
+                          "skipped": _n_skip,
                           "all": len(_jitems)}, indent=1))
         return 0 if not _jwork else 1
 

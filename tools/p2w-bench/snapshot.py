@@ -45,16 +45,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SNAP = os.path.join(HERE, "GATE-SNAPSHOT.json")
 
 
-def _pending_rows():
-    """The queue as pending.py sees it right now. [] when the queue cannot be read."""
+def _pending_payload():
+    """The whole queue payload from pending.py --json, or {} when it cannot be read.
+
+    THE PROXY NAMES LIVE IN THIS PAYLOAD AND NOWHERE ELSE. `pending` is the work list; `proxy_docs`
+    names the documents whose row is a `regression-proxy` - a kind that takes zero attempts by the
+    ledger's own rule. status() needs both, so it reads the payload once rather than shelling out
+    twice. An unreadable queue returns {}, which makes every caller fall back to "cannot tell" and
+    leaves the gate shut, the same direction every other guard in this file fails.
+    """
     import subprocess
     import sys
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "pending.py"), "--json"],
                            capture_output=True, text=True, timeout=180)
-        return (json.loads(r.stdout or "{}").get("pending") or [])
+        d = json.loads(r.stdout or "{}")
+        return d if isinstance(d, dict) else {}
     except Exception:
-        return []
+        return {}
+
+
+def _pending_rows():
+    """The queue as pending.py sees it right now. [] when the queue cannot be read."""
+    return (_pending_payload().get("pending") or [])
 
 
 def row_id(r):
@@ -97,7 +110,7 @@ def take(reason=""):
 
 
 
-def _undecided_rows(frozen):
+def _undecided_rows(frozen, decided_by_measurement=()):
     """Frozen ids that carry NO attempt record at all - the rows nobody worked.
 
     WHY THIS EXISTS. A frozen id closes when it leaves the live queue. Measured 23 Dec: all 68 frozen
@@ -114,7 +127,25 @@ def _undecided_rows(frozen):
     Matching is by the trailing name, because a frozen id is `kind:who` while the ledger is keyed by
     the problem name alone (`00_page_count`) or by `kind:who`. A row is undecided only when neither
     form exists, so a real record can never be missed by a naming difference.
+
+    AND A ROW THAT CANNOT HAVE AN ATTEMPT IS NOT A ROW THAT NEVER GOT ONE.
+
+    `decided_by_measurement` carries the documents the live queue currently holds as
+    `regression-proxy` rows. That kind takes ZERO attempts by the ledger's own rule - skip.py's
+    LIMITS says so in as many words, "re-measurement is not an attempt" - and pending.py builds it
+    for a document whose Google verdict lost no check since the rung, with the row's own `why`
+    reading "the row is closed by that comparison, not by a revert". Demanding an attempt record
+    from such a row is demanding something its kind can never produce, so the gate would count it
+    undecided for ever.
+
+    Measured 23 Dec: `page-count:60_page_border`, `regression:332_bom_on_drawing` and
+    `regression:333_datasheet_spec_tables` were exactly this case - each had a CURRENT Google
+    verdict on the engine in the tree, each had lost no check against the pre-rung verdict, so each
+    was a proxy row - and all three were counted "carrying no attempt record". This loosens nothing:
+    a row still has to show either an attempt, or the live evidence that its work is a measurement
+    the pipeline has already made. A document absent from both is still undecided.
     """
+    _decided = {str(_n) for _n in (decided_by_measurement or ()) if _n}
     try:
         with open(os.path.join(HERE, "ATTEMPTS.json"), encoding="utf-8") as f:
             att = json.load(f)
@@ -133,6 +164,8 @@ def _undecided_rows(frozen):
     for i in frozen:
         if i in names or i.split(":", 1)[-1] in names:
             continue
+        if i.split(":", 1)[-1] in _decided:
+            continue          # a proxy row: its work is a measurement, and the measurement is made
         out.append(i)
     return sorted(out)
 
@@ -216,7 +249,9 @@ def status():
     if not d or "ids" not in d:
         return {"available": False}
     frozen = list(d.get("ids") or [])
-    rows = _pending_rows()
+    payload = _pending_payload()
+    rows = payload.get("pending") or []
+    _proxy_docs = payload.get("proxy_docs") or []
     live = {row_id(r): r for r in rows}
     # A FROZEN ROW WHOSE DOCUMENT IS STILL IN THE QUEUE UNDER ANOTHER KIND IS THE SAME ROW.
     #
@@ -236,7 +271,7 @@ def status():
     # NOTHING IS DROPPED BEFORE THE WORK LIST IS BUILT, SO THE SPLIT CANNOT HIDE A ROW: the non-work
     # ids are returned in their own field and printed by main() below.
     _work, _nonwork = _split_nonwork(frozen)
-    _undecided = [i for i in _undecided_rows(frozen) if i in set(_work)]
+    _undecided = [i for i in _undecided_rows(frozen, _proxy_docs) if i in set(_work)]
     for i in frozen:
         if i not in set(_work):
             continue          # not a document and not a defect class: nothing to work, nothing owed
