@@ -713,3 +713,20 @@ is a fact about the renderers, not a reason to stop. So:
 
 Report both counts always, Google first. Never quote the LibreOffice number alone, and never let a
 LibreOffice number decide an arm on its own.
+
+## 4u. THERE ARE 216 TOOLS AND YOUR BRIEF NAMES THIRTEEN. THE INDEX IS HOW YOU FIND THE REST
+
+Measured 23 Dec: `ls tools/p2w-bench/*.py` gives 216 files. OWNERSHIP.md names 13 of them and
+TOOLBOX.md names 22. So 194 tools existed that no brief ever pointed at, and a run that needed one
+wrote a new one instead - which is how the count got to 216.
+
+    grep -i '<the thing you need>' tools/p2w-bench/TOOL-INDEX.md
+
+That file is a LOOKUP, one line per tool, generated from each file's own docstring. Do not read it
+whole: 216 lines is small but it is a directory, not a brief, and reading it start to finish spends
+context on tools you will not use. Grep it, read the two or three lines that matched, then open the
+tool you picked.
+
+Before you write a new tool, grep the index. If something close exists, read it and use it or fix it.
+A tool written because the run did not know one already existed is the most expensive kind: it costs
+the writing, the testing, and the next run's confusion about which of the two is real.
