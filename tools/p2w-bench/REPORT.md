@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 18:01 → running IST · 1h 07m**
+**23 Dec 2026 · slot 18:01 → 19:08 IST · 1h 06m**
 
 > **08_two_overlapping_stamps** improved — 0.90 → 0.97. Corpus ratchet clean across 244 documents.
 
@@ -14,7 +14,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | ded5e02b6021dfbd |
-| Age of that measurement | 30 min |
+| Age of that measurement | 37 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
@@ -62,6 +62,8 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
@@ -85,9 +87,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:01 → running · 1h 07m |
+| Slot window | 18:01 → 19:08 · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
+| Tool beats | 89 |
 | Longest silence | **28.5 min** — from 18:10:59, after `stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0` |
 | Silences over 2 min | 6 |
 | Time with no tool call | **51 min of 66 = 77%** - every minute outside a tool call; a run that is working calls tools |
@@ -102,7 +104,7 @@
 | build - compiling the engine | **5 min** | `##` |
 | fix - diagnose and change the engine | **28 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###` |
-| record - attempt, handoff, class rows | **5 min** | `##` |
+| record - attempt, handoff, class rows | **4 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

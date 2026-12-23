@@ -6,20 +6,6 @@
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
 | 22 Dec 22:48 | fixer | build-engine | started |
 | 22 Dec 22:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:32 | fixer | build-engine | started |
-| 23 Dec 10:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:32 | fixer | build-engine | started |
-| 23 Dec 10:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:32 | fixer | build-engine | started |
-| 23 Dec 10:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:32 | fixer | build-engine | started |
-| 23 Dec 10:32 | fixer | build-engine | engine built in 8s |
-| 23 Dec 10:34 | fixer | build-engine | started |
-| 23 Dec 10:34 | fixer | build-engine | engine built in 8s |
-| 23 Dec 10:38 | fixer | build-engine | started |
-| 23 Dec 10:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 23 Dec 10:38 | fixer | build-engine | started |
-| 23 Dec 10:38 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 10:39 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
 | 23 Dec 10:40 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
 | 23 Dec 10:41 | fixer | build-engine | started |
@@ -406,3 +392,17 @@
 | 23 Dec 19:09 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 19:14 | fixer | build-engine | started |
 | 23 Dec 19:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:14 | fixer | build-engine | started |
+| 23 Dec 19:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:14 | fixer | build-engine | started |
+| 23 Dec 19:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:14 | fixer | build-engine | started |
+| 23 Dec 19:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:14 | baseline | build-engine | started |
+| 23 Dec 19:14 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:15 | baseline | build-engine | started |
+| 23 Dec 19:15 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:15 | baseline | build-engine | started |
+| 23 Dec 19:15 | baseline | build-engine | engine unchanged, compile skipped |
+| 23 Dec 19:15 | baseline | build-engine | started |
+| 23 Dec 19:15 | baseline | build-engine | engine unchanged, compile skipped |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**23 Dec 2026 · slot 18:01 → running IST · 1h 06m**
+**23 Dec 2026 · slot 18:01 → 19:08 IST · 1h 06m**
 
 > **08_two_overlapping_stamps** improved — 0.90 → 0.97. Corpus ratchet clean across 244 documents.
 
@@ -11,7 +11,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | ded5e02b6021dfbd |
-| Age of that measurement | 29 min |
+| Age of that measurement | 37 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
@@ -31,7 +31,7 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries row-pitch constr, frozen-row triag - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **10** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **10** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -59,6 +59,8 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
@@ -82,9 +84,9 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:01 → running · 1h 06m |
+| Slot window | 18:01 → 19:08 · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
+| Tool beats | 89 |
 | Longest silence | **28.5 min** — from 18:10:59, after `stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0` |
 | Silences over 2 min | 6 |
 | Time with no tool call | **51 min of 66 = 77%** - every minute outside a tool call; a run that is working calls tools |
@@ -99,7 +101,7 @@
 | build - compiling the engine | **5 min** | `##` |
 | fix - diagnose and change the engine | **28 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###` |
-| record - attempt, handoff, class rows | **5 min** | `##` |
+| record - attempt, handoff, class rows | **4 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -120,7 +122,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
 ## What this run did, in its own words
 
 **STAGE B.** Both refusal counts are zero - `google 0 of 244, libreoffice 0 of 244` - so Stage A is
@@ -181,3 +182,13 @@ this run was measuring. The work was rebased onto it, rebuilt, re-converted and 
 merged tree rather than pushed onto a stale lineage - which is why the engine here is
 `ded5e02b6021dfbd` and not the one the first measurement used. `selfcheck.py --save` after the
 commits: **219 tools, 0 broken** - no revert needed.
+
+## One correction to the table above, because a report that contradicts itself is a defect
+
+The row at **18:57 reads "reverted"** and that word is wrong. `skip.py --attempt` hardcodes
+`'outcome': 'reverted'` in the history line it writes for *every* recorded attempt, whatever happened,
+so the ledger cannot say "this one landed". The true record is the row at **19:08: kept, 10/244**,
+written by `attempt.py` with the numbers. The stamp fix **landed** - `2449c5171` and `6cfe2fd88` are
+on `main` and `regress.py --check` passes on them. The hardcoded outcome is a defect in the recorder,
+not in the work, and the next run should give `skip.py` an `--outcome` flag rather than let a landed
+fix read as a refutation.
