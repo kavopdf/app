@@ -5,10 +5,10 @@
  "failing": 156,
  "engine": "64b0ff96fafdab9b",
  "records": 244,
- "txt_clean": 235,
- "txt_failing": 9,
+ "txt_clean": 238,
+ "txt_failing": 6,
  "txt_measured": 244,
  "txt_unavailable": false,
- "measured_newest": "2026-12-22 21:02 UTC",
- "at": "2026-12-22 21:02 UTC"
+ "measured_newest": "2026-12-23 00:01 UTC",
+ "at": "2026-12-23 00:01 UTC"
 }
