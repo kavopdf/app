@@ -681,6 +681,34 @@ def _pending():
     authority on what is outstanding, and a second copy of that logic is how two answers to one question
     start.
     """
+    # THE SNAPSHOT IS READ FIRST, BEFORE ANY SUBPROCESS, BECAUSE IT NEEDS NO SUBPROCESS.
+    #
+    # Measured 23 Dec: the refusal printed "CANNOT READ THE QUEUE: BlockingIOError" while the real,
+    # stable answer was 31 frozen rows with no attempt record. The snapshot check sat AFTER the
+    # pending.py subprocess, so when the sandbox could not fork, the run never reached the real
+    # reason and was told about a fork error instead - a cause it cannot act on and cannot reproduce,
+    # because the same fork succeeds on the next call. A reason that changes between two runs of the
+    # same command is not a reason, it is noise.
+    #
+    # The snapshot is a file read. It cannot fail the way a fork fails. So it goes first, and the
+    # answer it gives is the one the run acts on.
+    try:
+        import snapshot as _snap_first
+        _sf = _snap_first.status()
+        if _sf.get("available"):
+            _u = list(_sf.get("undecided_ids") or [])
+            if _u:
+                return (len(_u), 0,
+                        "frozen rows with no attempt record - work these, they did not close, they "
+                        "stopped being listed: " + ", ".join(_u[:3]))
+            _o = list(_sf.get("open_ids") or [])
+            if _o:
+                return (len(_o), 0,
+                        "frozen rows still open - the snapshot is the authority, not the live list: "
+                        + ", ".join(_o[:3]))
+    except Exception:
+        pass
+
     import subprocess, json as _json
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "pending.py"), "--json"],
