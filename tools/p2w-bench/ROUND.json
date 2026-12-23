@@ -4,15 +4,28 @@
   "classifier_last_beat": 1798042876.4724486,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "04:01",
+        "claim": 1798062839.0098665,
+        "result": "5 undecided frozen rows: no landable engine patch applies; encoding residue is t12_word_invention on script-telugu-03; ledger and audit are infra-only; colour refuted at every fill dose; header-footer needs cellGrowPinnedTw instrument first",
+        "role": "Explore",
+        "title": "undecided frozen rows triage"
+      },
+      {
+        "at": "04:01",
+        "claim": 1798062839.0098665,
+        "result": "round.py:1605-1610 and 2115-2117 call git log -1 --format=%h -- engine/ with no unshallow, so in a shallow clone they return the tree tip (f70462f59) - the false 'engine changed this run' refusal; minimal fix is an unshallow before both",
+        "role": "Explore",
+        "title": "release guard engine hash"
+      }
+    ],
     "agents_for_claim": 1798062839.0098665
   },
-  "fixer_doing": "report written and pushed; releasing",
-  "fixer_doing_since": 1798064884.5084295,
   "fixer_engine_at_claim": "f70462f59",
   "fixer_engine_at_claim_note": "corrected 23 Dec 11:5x by the run that found the cause. The field held fcba67e14, which is a TREE TIP (this run's own findings commit) and touches no engine file; step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, and a depth-1 clone answers every path with the tip. `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along and the release guard's refusal was false. step.py now unshallows before asking, and returns 'unknown' rather than a tree tip. This is the second time this exact refusal has been recorded (see the 22 Dec note) - the note was the repair and the code stayed broken.",
   "fixer_last_beat": 1798064884.50843,
-  "fixer_started": 1798062839.0098665,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
