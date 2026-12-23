@@ -3353,3 +3353,4 @@
 {"t": 1798029228.2271988, "ist": "18:03:48", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
 {"t": 1798029238.406495, "ist": "18:03:58", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1798029248.3392212, "ist": "18:04:08", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1798029659.8520734, "ist": "18:10:59", "ev": "beat", "d": "stage B: frozen rows; corpus built 244 on f4e0d0b, refusals 0/0"}
