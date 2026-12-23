@@ -1,11 +1,3 @@
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:01 | fixer | slot claimed - fixer running |
-| 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
 | 22 Dec 22:00 | fixer | slot claimed - fixer running |
@@ -199,3 +191,11 @@
 | 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
 | 23 Dec 08:46 | fixer | attempt txt:eq-inline-01 -> lead |
 | 23 Dec 08:55 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |
+| 23 Dec 09:06 | fixer | slot claimed - fixer running |

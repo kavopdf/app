@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 160 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 0411A-01 | 041122 page count | A | does a page-count-neutral variant of the tmScale size fix exist - repr | 02:44 | 21:10 | running |  |
-| 18_dB-02 | 18_displacement residual | B | shape of the 217-document residual from the committed store - 31 flat  | 02:44 | 21:40 | running |  |
 | regrA-01 | regression:041122-Account_Opening_Form | A | diagnose the +83 line wrap and the 1 pt body, and propose a patch | 03:38 | 03:36 | running |  |
 | regrA-03 | regr | A | what each regression row already tried, and whether the 15 Nov baselin | 04:13 | 04:05 | landed | FINDINGS/21DEC-THE-SPACER-W-LINE-CHARGE-IS-2.4X-LO-NOT-A-FIFTH-AND-THE-HAIRLINE-STILL-LEAVES-4.08PT-21DEC-fixer.md |
 | 18diB-01 | 18di | B | is the 18_displacement population instrument-artefact or real damage,  | 04:13 | 04:08 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | tablB-01 | txt:Prakashan_Print_Fidelity_Handbook | B | given the 712-line table-detector excerpt, which builder emits table B | 01:31 | 01:31 | landed | proved table B cannot come from the row-table detector: buildRowTable returns null below 2 columns, keyValuePanels returns t below 4, and i=max(j,i+1) forbids overlapping runs; named the hole - the input filter checks `ruled` but never the `claimed` glyphs the detector records, and `claimed` is local to rowTables |
 | Tami1-01 | Tamil glyph diff | 1 | which of the 2 missing Tamil characters is a real .txt loss - no corpu | 05:53 | 05:31 | running |  |
 | Tami2-01 | Tamil deficit verdict | 2 | both missing chars are census false positives: /ActualText naming a cl | 05:53 | 05:44 | running |  |
+| txt:writer or check?-01 | txt:eq-inline-01 | is the .txt failure on eq-inline-01 a writer defect or a check defect | is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt | 08:54 | 09:02 | landed | the check is right; the loss is upstream in PdfToWord.toParagraphs - a claimed row-mate marked and never attached. Named the mate claim/attach split that became both arms; refuted the ligature and superscript hypotheses. |
+| openGoogle drops text in the .docx-01 | open:401_trifold_brochure | which construct makes Google drop text that IS in the .docx | which construct makes Google drop text that IS in the docx, and the mi | 08:54 | 09:01 | landed | Google drops text carried in a wps:txbx DrawingML text box, not behindDoc and not w:line exact; 45 of 45 documents carrying one fail 04_chars_missing. Refuted its own first candidate by experiment in LibreOffice. |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:40` agent deployed: txt / B - inventory of the 11 failing .txt documents
-- `19:40` agent landed: open:balance-sheet-and-profit-loss / A -> FINDINGS/22DEC-ROW1-THREE-NEGATIVE-ARMS-AND-SELFCHECK-EXIT3-22DEC-fixer.md
 - `19:40` agent landed: txt / B -> tools/p2w-bench/txt/RANKING-TXT.csv
 - `22:18` attempt 1 on t09_page_furniture -> kept (2/2 moved)
 - `23:09` attempt 1 on t06_encoding -> kept (2/2 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:58` attempt 1 on t12_word_invention -> kept
 - `08:46` attempt 1 on txt:eq-inline-01 -> lead
 - `08:46` attempt 1 on txt:eq-inline-01 -> lead
+- `09:08` agent deployed: txt:eq-inline-01 / writer or check? - is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt check def
+- `09:08` agent deployed: open:401_trifold_brochure / Google drops text in the .docx - which construct makes Google drop text that IS in the docx, and the minimal gene
 
 ## Where the rest of the state lives
 

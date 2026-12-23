@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "txt:writer or check?-01",
+  "openGoogle drops text in the .docx-01"
+ ],
  "attempts": 2,
  "class": "txt:eq-inline-01",
  "docs_improved": 0,
