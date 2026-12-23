@@ -4002,3 +4002,17 @@
 {"t": 1798052331.4645457, "ist": "00:28:51", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798052332.3268964, "ist": "00:28:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798052332.466611, "ist": "00:28:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798051639.2270317, "ist": "00:17:19", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798051646.8664653, "ist": "00:17:26", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat"}
+{"t": 1798051646.8888113, "ist": "00:17:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798051646.9105346, "ist": "00:17:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051656.0157378, "ist": "00:17:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051662.535965, "ist": "00:17:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051669.3449783, "ist": "00:17:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051678.3091083, "ist": "00:17:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051686.3784564, "ist": "00:18:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051693.2013662, "ist": "00:18:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051707.1585267, "ist": "00:18:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798051715.944554, "ist": "00:18:35", "ev": "beat", "d": "Stage B: 7 undecided frozen rows, reading fixer brief"}
+{"t": 1798053355.2092166, "ist": "00:45:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798053702.437315, "ist": "00:51:42", "ev": "beat", "d": "pending.py: reading the pending gate"}

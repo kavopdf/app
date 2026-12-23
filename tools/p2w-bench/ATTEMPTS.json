@@ -2353,6 +2353,18 @@
   "last_attempt": "2026-12-23T18:17Z",
   "state": "open"
  },
+ "defect-group-big:column": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 00:46",
+    "outcome": "reverted",
+    "reason": "Applied TXT-RESIDUAL-REBASED (81 lines, PdfToWord.mergeRaisedFragments). Full-corpus A/B, both trees converted by corpus-convert: .txt clean 240->241, legal-pleading-us-02 t08_line_order fail->pass, 0 documents worse, non-space chars identical 1415/1415 (0 lost, 0 invented), lines 75->52 as 23 raised line-number fragments merged onto host lines. REVERTED because the docx leg is not certifiable: 22 documents' word/document.xml moved, eq-mixed-06 w:drawing/wp:anchor 12->36 and XML 59.6KB->86KB, and w:before-any grew on eq-mixed-06 65->73, form16-part-b 153->154, table-of-contents-dot-leaders 54->57, text-held-twice-shadow-text 46->47; regress.py --check REFUSED. Landing needs a Google re-measure of the 22 changed documents, which this run could not do."
+   }
+  ],
+  "last_attempt": "2026-12-23T19:16Z",
+  "state": "open"
+ },
  "defect-group-big:field": {
   "attempts": 2,
   "history": [],
@@ -2620,6 +2632,18 @@
   "reset_at": "2026-12-23T05:13Z",
   "state": "open",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
+ },
+ "defect-group:image": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 00:51",
+    "outcome": "reverted",
+    "reason": "Applied FINDINGS/docx-zip-clock-reproducibility-30NOV.patch (DocxWriter.entry() + FIXED_ZIP_TIME=1980-01-01Z, 27 added lines). Measured same PDF converted twice 2s apart: HEAD ded5e02b gave two different sha256 (bcf65fe4 vs ee125305), patched f909929b gave the SAME sha256 (36d234c1) both runs. corpus-changed.py --record: 0 of 244 .docx moved; regress.py --stamp then --check exit 0, no new debt, google-safe clean. LANDED. The group owns no Google check, so no document can go clean from it - but this removes the timestamp that made every before/after instrument answer 'changed' for all 244 documents regardless of content."
+   }
+  ],
+  "last_attempt": "2026-12-23T19:21Z",
+  "state": "open"
  },
  "defect-group:instrument_failure_retirement": {
   "attempts": 1,
