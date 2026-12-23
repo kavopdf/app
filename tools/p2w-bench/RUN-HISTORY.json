@@ -1,25 +1,6 @@
 [
  {
   "agents": [
-   "00_pA-02",
-   "00_pB-02"
-  ],
-  "attempts": 3,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797561575.4655526,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "07:58",
-  "started_ts": 1797560884.223817,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
-  "duration_min": 11.5
- },
- {
-  "agents": [
    "00_pA-03",
    "00_pB-04"
   ],
@@ -1079,5 +1060,21 @@
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved",
   "corrected": "23 Dec 21:0x watchdog: this record was sealed 'found dead, no beat' at 20:03, 3.4 min into a run that was still working. Its own live record (RUN.json, same started_ts) carried attempts 2 and agents textA-01/tablB-02, and it committed four times between 20:18 and 20:59, the last being 'release: fixer frees the slot'. attempts, agents, ended_ts, duration and ended_how are restored from that record; docs_improved stays 0 as the run recorded it."
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798043883.78059,
+  "kept": 0,
+  "started": "21:50",
+  "started_ts": 1798042808.3135493,
+  "window_for_claim": 1798042808.3135493,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 17.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
