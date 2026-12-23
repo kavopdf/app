@@ -29,6 +29,7 @@ Full evidence: `FINDINGS/22DEC-ROW1-364-IS-GOOGLE-ONLY-AND-NEITHER-CONSTRUCT-SER
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
 | 2026-12-22 | Stage B, rows 1 and 2 (`364_event_ticket`, `401_trifold_brochure`) | the hairline-`lineRule="exact"` class needs an engine change in what gets anchored, not a property; the four cheap levers are measured and spent, and landing a construct change inside the remaining minutes would risk a corpus-wide regression | yes |
+| 2026-12-23 | Stage B, `defect-group:margin` (the 47_margins cell-border subtraction) | measured in Google on all 82 documents it moved and REFUTED - 2 new page-count refusals on the two Account Opening Forms; reverted. The score-slice.py docx leg (43 min) was not run this slot, so `regress.py --check` compares the .txt only | yes |
 
 ## 23 Dec 2026 00:05 IST, watchdog
 

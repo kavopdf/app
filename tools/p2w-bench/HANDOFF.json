@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01",
-   "class": "regression:22_invoice_four_columns_txtpos",
-   "angle": "audit DEBT-JUSTIFIED.json for expired grounds, read-only",
-   "question": "found 151 entries are free text with no ground field; 50 lean on a Google page-count refusal and 0 of 244 are refused",
-   "expected": "23:44",
-   "deployed": "04:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T04:52"
-  },
-  {
-   "id": "read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01",
-   "class": "read-only-01",
-   "angle": "18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites",
-   "question": "completed",
-   "expected": "05:22",
-   "deployed": "05:52",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-22T05:52"
-  },
-  {
    "id": "readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01",
    "class": "read-only-02",
    "angle": "pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts",
@@ -271,15 +249,34 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-23T12:54"
+  },
+  {
+   "id": "margwhich of the 14 undecided defect groups has a live landable fix-01",
+   "class": "margin",
+   "angle": "which of the 14 undecided defect groups has a live landable fix",
+   "question": "read 1163 findings; rank the 14 groups by leverage and name the one with an unlanded measured patch",
+   "expected": "15 min",
+   "deployed": "14:19",
+   "status": "landed",
+   "finding": "FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md",
+   "deployed_at": "2026-12-23T14:19",
+   "landed_at": "2026-12-23T14:19"
+  },
+  {
+   "id": "0411why an in-cell indent reduction adds two Google sheets-01",
+   "class": "041122",
+   "angle": "why an in-cell indent reduction adds two Google sheets",
+   "question": "read the Account Opening Form census files; name the surplus sheets and the untried experiment",
+   "expected": "15 min",
+   "deployed": "14:19",
+   "status": "landed",
+   "finding": "FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md",
+   "deployed_at": "2026-12-23T14:19",
+   "landed_at": "2026-12-23T14:20"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
  "history": [
-  {
-   "at": "13:45",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "16:54",
    "how": "forced",
@@ -374,6 +371,11 @@
    "at": "12:58",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "14:20",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -384,25 +386,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "04:47",
-   "text": "attempt 5 on regression:041122-Account_Opening_Form -> reverted (0/1 moved)"
-  },
-  {
-   "at": "04:49",
-   "text": "attempt 2 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)"
-  },
-  {
-   "at": "04:52",
-   "text": "agent deployed: regression:041122-Account_Opening_Form / bisect which commit moved the score, read-only - git archaeology over 105 RANKING revisions and 149 engine commits; named 88337c4"
-  },
-  {
-   "at": "04:52",
-   "text": "agent deployed: regression:22_invoice_four_columns_txtpos / audit DEBT-JUSTIFIED.json for expired grounds, read-only - found 151 entries are free text with no ground field; 50 lean on a Google page-c"
-  },
   {
    "at": "04:53",
    "text": "attempt 3 on regression:22_invoice_four_columns_txtpos -> reverted (0/1 moved)"
@@ -626,12 +612,28 @@
   {
    "at": "12:54",
    "text": "agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable"
+  },
+  {
+   "at": "14:19",
+   "text": "agent deployed: margin / which of the 14 undecided defect groups has a live landable fix - read 1163 findings; rank the 14 groups by leverage and name the one with an unla"
+  },
+  {
+   "at": "14:19",
+   "text": "agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr"
+  },
+  {
+   "at": "14:19",
+   "text": "agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md"
+  },
+  {
+   "at": "14:20",
+   "text": "agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md"
   }
  ],
  "plan": "",
  "run": {
   "started": "13:01",
-  "ended": null,
-  "ended_how": null
+  "ended": "14:20",
+  "ended_how": "forced"
  }
 }

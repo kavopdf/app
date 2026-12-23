@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 13:01 |
-| ended | still running |
-| how it ended | - |
+| ended | 14:20 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01 | regression:22_invoice_four_columns_txtpos | audit DEBT-JUSTIFIED.json for expired grounds, read-only | found 151 entries are free text with no ground field; 50 lean on a Goo | 04:52 | 23:44 | running |  |
-| read18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites-01 | read-only-01 | 18_displacement: group the 39 class-level attempts by mechanism family, state what the check measures, rank 3-5 untried mechanisms with code sites | completed | 05:52 | 05:22 | running |  |
 | readpending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts-01 | read-only-02 | pending-list audit: rank rows, test the share5 blindness claim against benchmarks/p2w.py, count stale verdicts | completed | 05:52 | 05:26 | running |  |
 | deadA-01 | dead-ends | A | what has already been refuted on the top 25 pending rows | 09:27 | 09:20 | landed | FINDINGS/22DEC-DEAD-ENDS-BRIEF-WHAT-IS-ALREADY-REFUTED-ON-THE-TOP-25-PENDING-ROWS-22DEC-agent.md |
 | regrA-02 | regression-rows | A | are the top 8 [regression] rows real damage or instrument | 09:27 | 09:26 | landed | FINDINGS/22DEC-PENDING-REGRESSION-FIRST8-VERDICT-22DEC-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | GoogA-01 | Google-leg regression cost | A | can a Google-only engine change be regression-checked cheaply - answer | 11:55 | 12:24 | running |  |
 | grouA-01 | group | A | which of the 14 undecided frozen defect-groups has a landable patch, a | 12:54 | 12:33 | running |  |
 | gateB-01 | gate | B | falsify the snapshot proxy-excuse change - is it kind-blind or non-dur | 12:54 | 12:40 | running |  |
+| margwhich of the 14 undecided defect groups has a live landable fix-01 | margin | which of the 14 undecided defect groups has a live landable fix | read 1163 findings; rank the 14 groups by leverage and name the one wi | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
+| 0411why an in-cell indent reduction adds two Google sheets-01 | 041122 | why an in-cell indent reduction adds two Google sheets | read the Account Opening Form census files; name the surplus sheets an | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:05` agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching
-- `01:05` agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers
-- `01:05` agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md
-- `01:05` agent landed: open:bank-statement-5-pages / B -> FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md
 - `01:08` attempt 1 on txt:script-tamil-01 -> error
 - `01:08` txt row localised: TxtWriter.appendPara's row join splits Indic words the docx keeps whole (FINDINGS/TXT-INDIC-WORD-SPLIT-IN-TXTWRITER-22DEC-fixer.md); second defect found - சென்னை arrives in the docx as செ்னனை, marks reordered, shared model not TxtWriter
 - `01:34` agent deployed: table-split-root-cause /  - 
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:55` agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via 
 - `12:54` agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec
 - `12:54` agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable
+- `14:19` agent deployed: margin / which of the 14 undecided defect groups has a live landable fix - read 1163 findings; rank the 14 groups by leverage and name the one with an unla
+- `14:19` agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr
+- `14:19` agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
+- `14:20` agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md
 
 ## Where the rest of the state lives
 

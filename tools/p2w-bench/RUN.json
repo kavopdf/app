@@ -1,13 +1,16 @@
 {
  "started_ts": 1798011025.7084115,
  "started": "13:00",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1798015840.458206,
+ "ended": "14:20",
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "agents": [
+  "margwhich of the 14 undecided defect groups has a live landable fix-01",
+  "0411why an in-cell indent reduction adds two Google sheets-01"
+ ],
  "obstacles_cleared": 0,
  "needs_human": 0
 }
