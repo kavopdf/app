@@ -2462,6 +2462,18 @@
   "last_attempt": "2026-12-23T06:03Z",
   "state": "open"
  },
+ "defect-group:margin": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-23 14:05",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 (23 Dec, this run) - THE CELL-BORDER SUBTRACTION, MEASURED IN GOOGLE ON ALL 82 DOCUMENTS IT MOVED, REFUTED. Change: patches/47-margins-cell-border-inset.patch re-derived at the current emission sites (the patch no longer applied - the engine moved from line 6363 to 10507). insetTw measures a cell's text x from the cell's page edge and the writer then draws its own w:left/w:insideV rule on that same edge, so a renderer that insets inside its border pays it twice; leftBorderTw = (col 0 ? sideSz[1] : sideSz[5]) * 5/2 is now subtracted AT THE w:ind EMISSION (not from insetTw itself, which would change which cells get widened). BUILT: javac, engine 3d2970f25816719f, corpus reconverted - 82 of 244 word/document.xml moved. MEASURED IN GOOGLE (gcheck.py, release margin47-23dec, 82 documents, 80 measured): Google clean 27 -> 27 (0 gained), and TWO DOCUMENTS NEWLY REFUSED ON PAGE COUNT - 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled, both 9-sheet sources drawn at 11 pages. LibreOffice clean 70 -> 71. REFUTED by the primary renderer: a change that adds Google page-count refusals is not a fix (OWNERSHIP 4.1, google is primary), and regress.py --check would refuse it on 'a document refused that was not refused before'. REVERTED, corpus reconverted at HEAD 64b0ff96fafdab9b, all 82 re-measured at HEAD, store back to google 243 of 243 current / 0 refused and libreoffice 244 of 244 / 0 refused, regress.py --check PASS. WHAT THIS SETTLES: the 29 Nov prose claim ('24 worse on 210') had no ledger entry; this run gives the group a real corpus measurement instead - the margin subtraction is not the lever, and it costs the two Account_Opening_Form documents a page each."
+   }
+  ],
+  "last_attempt": "2026-12-23T08:35Z",
+  "state": "open"
+ },
  "defect-group:p2w_general_purpose_01_instrument_failur": {
   "attempts": 1,
   "history": [

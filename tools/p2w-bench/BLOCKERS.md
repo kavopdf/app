@@ -286,3 +286,28 @@ wrong gate. It refused on the **23 frozen open rows** — its own release line s
 correct: 23 frozen rows are still open. The `--force` is therefore a real admission that the slot
 stopped with Stage B open, not a complaint about a miscount. Recorded here rather than quietly
 edited out, because a blocker file that misdescribes its own refusal is worse than none.
+
+## 23 Dec 2026, 14:16 IST — THE HISTORY ON `main` WAS REPLACED BY A SINGLE ROOT COMMIT
+
+Not a document blocker, and it must be written down because nothing else records it.
+
+At 14:16 IST a run pushed `7088bea54 "claim: fixer takes the slot"` to `main` as an **orphan root
+commit** — `git rev-list --count origin/main` is **1**, `git rev-list --parents -1` shows no parent,
+and `git merge-base HEAD origin/main` reports **no common ancestor** against a clone taken the same
+day with 15,148 commits in it. The tree content survived (4,271 files, and a diff against the
+pre-push tree is 193 state files), so no file was lost — but the history was, and with it every
+`git log` question this pipeline asks: `git revert` for the selfcheck leg, `engine_hash()`'s
+path-scoped `git diff`, the "last engine commit" in every attempt record, and `corpus-changed.py`'s
+before/after.
+
+**What this run did about it.** It did not force-push its own history over the remote (that would
+have deleted the other run's tree). It checked out `origin/main`, restored only its own deliverables
+on top — `.merge_report.py`, the two `23DEC-*` findings, `LAST-MESSAGE.md`, and its
+`defect-group:margin` entry merged into the remote's `ATTEMPTS.json` rather than replacing it — and
+committed on top of the orphan.
+
+**What the next run should do.** Before trusting any `git`-history-based tool, run
+`git rev-list --count origin/main`; if it reads 1, the tools that answer questions from history are
+answering from nothing, and `engine_hash()` should be read as `unknown` rather than as a tree tip —
+the same failure `step.py` was patched for on 23 Dec at 11:5x. Nothing was deleted to fix this and
+nothing should be: the fix is a gate that refuses an orphan push, not a rewrite.

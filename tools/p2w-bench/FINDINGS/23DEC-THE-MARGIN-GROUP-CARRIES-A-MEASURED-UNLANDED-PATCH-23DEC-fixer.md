@@ -104,3 +104,39 @@ The 14 undecided frozen rows are all defect-groups, and 8 of them have no landab
 their files refute every arm. Without a file like this, each run re-reads the same 1,199 finding files
 to discover that, and the queue never moves. `margin` is the one group in the set with a written,
 measured, unlanded patch. It should be the next attempt.
+
+---
+
+## 23 Dec, later the same day — THE PATCH WAS BUILT AND MEASURED IN GOOGLE ON ALL 82 DOCUMENTS IT MOVED. IT IS REFUTED. DO NOT APPLY IT AGAIN.
+
+`git apply` no longer takes the patch (the engine moved from line 6363 to 10507), so it was re-derived
+at the current `w:ind` emission sites exactly as this file specifies: `leftBorderTw = (col 0 ?
+sideSz[1] : sideSz[5]) * 5/2`, subtracted at the emission and NOT from `insetTw` itself. Built
+(`javac`, engine `3d2970f25816719f`), corpus reconverted, **82 of 244 `word/document.xml` moved**.
+
+Measured in Google through `gcheck.py` (release `margin47-23dec`, 80 of the 82 scored):
+
+    Google clean         27 -> 27        (0 gained, 0 lost)
+    LibreOffice clean    70 -> 71        (1 gained)
+    Google page-count refusals   0 -> 2
+
+The two new refusals are the pair this group's own documents are about:
+
+    041122-Account_Opening_Form              9-sheet source, 11 pages drawn
+    Account_Opening_Form_Fillable_filled     9-sheet source, 11 pages drawn
+
+A change that adds a Google page-count refusal is not a fix (OWNERSHIP 4.1 — Google is primary), and
+`regress.py --check` refuses a document that became refused when it was not. Reverted; corpus
+reconverted at HEAD `64b0ff96fafdab9b`; all 82 re-measured at HEAD (release `margin47-head`); the
+store is back to **google 243 of 243 current, 0 refused; libreoffice 244 of 244, 0 refused**; and
+`regress.py --check` PASS. Recorded as attempt 1/6 on `defect-group:margin` in `ATTEMPTS.json` with
+the full numbers.
+
+**What this settles and what it does not.** It settles the 29 Nov prose claim — there was no ledger
+entry for "24 worse on 210", and this is a real corpus measurement instead: the cell-border
+subtraction is not the lever, and it costs both Account Opening Forms a page. It does NOT explain
+*why* a reduction of 1–2.5 pt per cell adds two sheets, and that is the open question the next run
+inherits: the files' only measured direction for an in-cell `w:ind` reduction is the opposite one
+(`THE-WRAP-CLAMP-IS-LOAD-BEARING-AND-THE-037-IS-ITS-PRICE-22DEC-relay.md` — less reduction, taller
+row, page lost). Row 33 of the table at `w:body` child 407 is 111.0 pt against 109 pt of room, so a
+2 pt change is the right order of magnitude; the sign is what is unexplained.
