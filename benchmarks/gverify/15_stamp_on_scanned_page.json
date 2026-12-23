@@ -2,7 +2,7 @@
  "name": "15_stamp_on_scanned_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T12:13:59",
+ "at": "2026-12-23T15:25:10",
  "passed": 34,
  "total": 42,
  "failed": [
@@ -28,6 +28,6 @@
   "out_runs": []
  },
  "docxml": "4f324ce9d742cba5ee52febb2077d4b591d91309fc54d5d8ba45c9fa9e62836f",
- "engine": "be4f88c03f897888",
+ "engine": "ded5e02b6021dfbd",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

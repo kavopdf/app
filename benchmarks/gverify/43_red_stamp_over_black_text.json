@@ -2,7 +2,7 @@
  "name": "43_red_stamp_over_black_text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T12:14:17",
+ "at": "2026-12-23T15:25:00",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -23,6 +23,6 @@
   "out_runs": []
  },
  "docxml": "fa10cccb8d96ff01ec2c5818d24144ee315afbfac411c4e26aca302a6028a5a5",
- "engine": "be4f88c03f897888",
+ "engine": "ded5e02b6021dfbd",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

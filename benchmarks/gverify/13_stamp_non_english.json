@@ -2,7 +2,7 @@
  "name": "13_stamp_non_english",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T12:13:51",
+ "at": "2026-12-23T15:24:58",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -129,6 +129,6 @@
   ]
  },
  "docxml": "7b3390a426a71a336ab39961cfbe391843b496381882a7f90cf8c6075189a57b",
- "engine": "be4f88c03f897888",
+ "engine": "ded5e02b6021dfbd",
  "checks_stamp": "sha1:ece2ca301a924641"
 }

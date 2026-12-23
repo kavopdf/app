@@ -2191,3 +2191,34 @@ still carrying no attempt record, and the next targets measured and named:
 - the `.txt` leg is 240 of 244 and its four failing documents are named with their numbers in
   `FINDINGS/23DEC-THE-TXT-LEG-IS-THREE-DOCUMENTS-FROM-ITS-TARGET-23DEC-fixer.md`; three of the four
   fail exactly one check, and the cheapest loop in this repo is that one (no Drive, no rendering).
+
+## GVERIFY 23 DEC, 15:25 UTC - one Google row cannot be corrected, and the reason is in its own rels
+
+`44_coloured_underlined_hyperlinks` fails `40_link_targets` in Google on the engine in the tree
+(`ded5e02b6021dfbd`), 41 of 42. The committed Google row for it says 42 of 42, measured at 11:25 on
+engine `f4e0d0b33f6d2398`. Both records carry the same `word/document.xml` hash
+(`eeb00f658a7a...`), so the `docxml` rule in `gverify._record_current()` calls the old row current -
+but the two docx are not the same document: `word/_rels/document.xml.rels` differs, and the hyperlink
+targets the check looks for are carried there, not in `document.xml`. The Google-exported PDF holds
+0 link annotations; the LibreOffice row, already committed on `ded5e02b6021dfbd`, fails the same
+check, so both renderers agree on the current bytes.
+
+Recording the true verdict was refused by the commit gate:
+
+    docx: 1 document(s) fail MORE of Google's 42 checks than the committed results:
+      44_coloured_underlined_hyperlinks  0 -> 1 failing
+
+That is the same wall `FINDINGS/20DEC-THE-FIT-BUYS-NOTHING-AND-A-STALE-GOOGLE-ROW-CANNOT-BE-
+CORRECTED-20DEC-fixer.md` section 7 hit: `g_before` for a row whose committed record is on another
+engine is the committed number, so the honest measurement reads as a regression and the truth cannot
+be committed. The row is left exactly as it was, and the other eleven measurements of this pass are
+committed beside it.
+
+Two things for whoever owns the next engine change:
+
+* The regression is real and it is in the bytes: `document.xml` unchanged, the rels changed, and both
+  renderers lose the link targets on the new bytes. A fix belongs in whatever writes
+  `document.xml.rels`, and it should be measured on this document first.
+* `docxml` is not a sufficient identity for a verdict. A record whose `document.xml` matches but
+  whose package does not is called current by `_record_current()`, and that is how a stale 42 of 42
+  survived an engine change that dropped every hyperlink target in the document.

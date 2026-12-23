@@ -2,7 +2,7 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T12:13:32",
+ "at": "2026-12-23T15:24:50",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -61,8 +61,8 @@
     "text": "Grand Total"
    },
    {
-    "abs_pt": 48.96,
-    "dy": -48.96,
+    "abs_pt": 48.26,
+    "dy": -48.26,
     "size": 8.0,
     "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
    },
@@ -279,6 +279,6 @@
   ]
  },
  "docxml": "36b7a78e1c75afd9a6ee1db692a63a5a0e748ccb1155cefd83bbfafffb9448c7",
- "engine": "be4f88c03f897888",
+ "engine": "ded5e02b6021dfbd",
  "checks_stamp": "sha1:ece2ca301a924641"
 }
