@@ -98,6 +98,25 @@ def run_one(name):
     _err = p.stderr or ""
     if "Traceback (most recent call last)" not in _err and ((p.stdout or "") or _err):
         return True, ""
+    # A TOOL THAT OPENED OUR PROBE AS A PATH DID NOT RAISE IN ITS OWN CODE.
+    #
+    # Measured 23 Dec: five tools - gpage-ink.py, merge-anchor-carriers.py, ocr-sidecar.py,
+    # pgcensus.py, pgfloor.py - came back BROKEN with the identical traceback
+    # `FileNotFoundError: [Errno 2] No such file or directory: '--help'`. None of them has a
+    # --help flag: each takes a PDF or a corpus directory as its first positional argument and
+    # tries to OPEN it, so the traceback is the probe's fault and not the tool's. That is the
+    # same class as the exit-2 usage line above - a tool that did not accept the flag we happened
+    # to pick - and it is the difference between "this tool is broken" and "we asked it the wrong
+    # question", which is the distinction this whole file exists to keep.
+    #
+    # NOTHING IS SILENCED. This is a NAMED state (`noprobe`), it is printed with the reason, and
+    # the test is the exception's own filename being the argument we passed - not the absence of
+    # a traceback. A tool that raises anywhere else still fails below.
+    _probe_missing = ("No such file or directory: '--help'",
+                      'No such file or directory: "--help"',
+                      "cannot find the file specified: '--help'")
+    if any(_m in _err for _m in _probe_missing):
+        return "noprobe", "opened --help as a path - the tool takes a file, not a flag"
     err = _err.strip().splitlines()
     why = err[-1][:120] if err else "exit %d with no message" % p.returncode
     # A TOOL THAT COULD NOT BE STARTED IS NOT A TOOL THAT IS BROKEN.
@@ -134,7 +153,7 @@ def scan(jobs=JOBS):
     here; that question is separate and is not this edit's business.
     """
     names = _tools()
-    bad, good, unknown, slow = {}, [], {}, {}
+    bad, good, unknown, slow, noprobe = {}, [], {}, {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
         futs = {ex.submit(run_one, n): n for n in names}
         for f in concurrent.futures.as_completed(futs):
@@ -148,11 +167,13 @@ def scan(jobs=JOBS):
                 good.append(n)
             elif ok is None:
                 unknown[n] = why
+            elif ok == "noprobe":
+                noprobe[n] = why
             elif ok == "slow":
                 slow[n] = why
             else:
                 bad[n] = why
-    return bad, sorted(good), unknown, slow
+    return bad, sorted(good), unknown, slow, noprobe
 
 
 def main():
@@ -163,7 +184,7 @@ def main():
     a = ap.parse_args()
 
     t0 = time.time()
-    bad, good, unknown, slow = scan()
+    bad, good, unknown, slow, noprobe = scan()
     took = time.time() - t0
 
     # A FIRST RUN HAS NO PREVIOUS STATE, SO NOTHING IS "NEWLY BROKEN" ON IT.
@@ -196,6 +217,11 @@ def main():
             print("  SLOW    %d tool(s) took longer than %ds to answer --help. NOT judged - see"
                   " the note on TIMEOUT:" % (len(slow), TIMEOUT))
             for n in sorted(slow)[:8]:
+                print("          %s" % n)
+        if noprobe:
+            print("  NOPROBE %d tool(s) opened --help as a file path - they take a positional"
+                  " argument and have no --help, so this probe cannot judge them:" % len(noprobe))
+            for n in sorted(noprobe)[:8]:
                 print("          %s" % n)
         if unknown:
             print("  UNKNOWN %d tool(s) could not be started at all - the environment refused a"
