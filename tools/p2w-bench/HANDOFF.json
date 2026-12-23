@@ -385,10 +385,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "15:19",
-   "text": "attempt 2 on open:form16-part-b -> reverted (0/1 moved)"
-  },
-  {
    "at": "16:24",
    "text": "attempt 3 on open:form16-part-b -> reverted (0/47 moved)"
   },
@@ -623,6 +619,10 @@
   {
    "at": "04:25",
    "text": "agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change"
+  },
+  {
+   "at": "05:10",
+   "text": "attempt 1 on defect-group-big:ledger -> lead"
   }
  ],
  "plan": "",

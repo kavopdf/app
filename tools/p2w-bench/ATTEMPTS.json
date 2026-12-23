@@ -2454,7 +2454,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2468,16 +2468,30 @@
     "outcome": "lead",
     "reason": "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
     "total": 0
+   },
+   {
+    "at": "2026-12-24 05:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measurement'. Measured before: skip.count_refusals()=1 (305_vaccination_certificate, refusal recorded 23:04 on docxml 7647966d... while this build emits 110fce4e...), gverify --report 'google 0 of 238' - and attempt.py printed '1 Google refused, HARD RULE 0 orders those rows' over a clean gate and admitted page-count rows past the frozen watermark. Change: skip.py gained _current_refused(store), delegating to gverify._record_current; count_refusals/count_refusals_by_store read it; attempt.py _refusal_names delegates to skip._current_refused and _count_refusals sums the same sets. Measured after: skip 0, by_store (0,0,0), attempt 0/'0 refusals', equal to gverify --report. Sanity test both directions: a copy of the 305 record with docxml set to the current build hash IS counted, the real stale record is not. regress.py --check PASS; no engine or corpus change.",
+    "total": 0
    }
   ],
-  "last": "24 Dec 05:10",
+  "last": "24 Dec 05:13",
   "last_engine": "6ba32cd79",
   "outcomes": [
+   "lead",
    "lead"
   ],
-  "reason": "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
+  "reason": "ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measurement'. Measured before: skip.count_refusals()=1 (305_vaccination_certificate, refusal recorded 23:04 on docxml 7647966d... while this build emits 110fce4e...), gverify --report 'google 0 of 238' - and attempt.py printed '1 Google refused, HARD RULE 0 orders those rows' over a clean gate and admitted page-count rows past the frozen watermark. Change: skip.py gained _current_refused(store), delegating to gverify._record_current; count_refusals/count_refusals_by_store read it; attempt.py _refusal_names delegates to skip._current_refused and _count_refusals sums the same sets. Measured after: skip 0, by_store (0,0,0), attempt 0/'0 refusals', equal to gverify --report. Sanity test both directions: a copy of the 305 record with docxml set to the current build hash IS counted, the real stale record is not. regress.py --check PASS; no engine or corpus change.",
   "reasons": [
-   "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect."
+   "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
+   "ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measurement'. Measured before: skip.count_refusals()=1 (305_vaccination_certificate, refusal recorded 23:04 on docxml 7647966d... while this build emits 110fce4e...), gverify --report 'google 0 of 238' - and attempt.py printed '1 Google refused, HARD RULE 0 orders those rows' over a clean gate and admitted page-count rows past the frozen watermark. Change: skip.py gained _current_refused(store), delegating to gverify._record_current; count_refusals/count_refusals_by_store read it; attempt.py _refusal_names delegates to skip._current_refused and _count_refusals sums the same sets. Measured after: skip 0, by_store (0,0,0), attempt 0/'0 refusals', equal to gverify --report. Sanity test both directions: a copy of the 305 record with docxml set to the current build hash IS counted, the real stale record is not. regress.py --check PASS; no engine or corpus change."
   ],
   "requeues": 0,
   "status": "OPEN"
