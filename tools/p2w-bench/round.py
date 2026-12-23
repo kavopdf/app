@@ -278,6 +278,22 @@ CLAIM_STALE_MIN = {"fixer": 45, "baseline": 45, "classifier": 20}
 # from the last real beat so the normal stale path reaps it.
 CLAIM_NO_BEAT_GRACE_MIN = 15
 
+# THE BEACON CONTRACT IS 25 MINUTES, SO 25 MINUTES OF SILENCE IS DEATH.
+#
+# Forensic read, 23 Dec. The 09:59 run claimed at 10:05, beat until 10:44:49, and then stopped -
+# no release, no kill, nothing in TIMELINE.jsonl after that line. At 10:59 the next fire called
+# claim-fixer, found `fixer_last_beat` only 18 minutes old against CLAIM_STALE_MIN's 45, read the
+# slot as busy, and stopped on its first step. The platform recorded that fire as "suppressed" and
+# the UI showed it as "succeeded", because nothing had errored - two names for one wasted slot, and
+# the slot was still held at 11:20 (claim 74.5 min old, last beat 38.9 min old) so the 11:50 fire
+# was going to be suppressed the same way.
+#
+# The prompt orders a beacon every 25 minutes. A window of 45 therefore keeps a dead run looking
+# alive for twenty minutes longer than the run itself was ever required to stay silent. This is that
+# twenty minutes, removed: a claim whose newest beat is older than the beacon contract is dead,
+# whatever the claim's own age says.
+BEACON_MAX_MIN = 25
+
 
 def load():
     if os.path.exists(STATE):
@@ -1028,6 +1044,15 @@ def claim(name):
         # Measure from the last real beat instead, which is what the next line already does.
         _claim_ts = float(s.get(key) or 0)
         _beats = [float(s.get(o) or 0) for o in ("%s_last_beat" % name, "%s_doing_since" % name)]
+        # SILENCE LONGER THAN THE BEACON CONTRACT IS DEATH - see BEACON_MAX_MIN.
+        #
+        # Checked before the window, because the window is measured from this same beat: a dead run
+        # and a live one both look "recent" until the beat itself ages out, and the beat is the only
+        # thing that says whether anyone is home.
+        if _beats and max(_beats) > 0:
+            _beat_age = (time.time() - max(_beats)) / 60.0
+            if _beat_age > BEACON_MAX_MIN:
+                newest = 0            # no live witness: the claim is reclaimable now
         _no_beat_since_claim = False
         if (_claim_ts and max(_beats) < _claim_ts
                 and (time.time() - _claim_ts) / 60.0 > CLAIM_NO_BEAT_GRACE_MIN):
