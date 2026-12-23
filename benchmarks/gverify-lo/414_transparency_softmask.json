@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/414_transparency_softmask.pdf",
-  "render": "/scratch/tmp/lo-one-brxtbwkm/414_transparency_softmask.pdf",
+  "render": "/scratch/tmp/lo-one-2q3bwla8/414_transparency_softmask.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "ded5e02b6021dfbd",
+  "engine": "f909929be1cbc03c",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -255,5 +255,5 @@
   "document": "414_transparency_softmask",
   "name": "414_transparency_softmask",
   "source_file": "/scratch/work/p2w/corpus/414_transparency_softmask.pdf",
-  "render_file": "/scratch/tmp/lo-one-brxtbwkm/414_transparency_softmask.pdf"
+  "render_file": "/scratch/tmp/lo-one-2q3bwla8/414_transparency_softmask.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render": "/scratch/tmp/lo-one-_uijdy0m/policy-2col-spanning-section-heading.pdf",
+  "render": "/scratch/tmp/lo-one-eomkxc73/policy-2col-spanning-section-heading.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "ded5e02b6021dfbd",
+  "engine": "f909929be1cbc03c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -276,5 +276,5 @@
   "document": "policy-2col-spanning-section-heading",
   "name": "policy-2col-spanning-section-heading",
   "source_file": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
-  "render_file": "/scratch/tmp/lo-one-_uijdy0m/policy-2col-spanning-section-heading.pdf"
+  "render_file": "/scratch/tmp/lo-one-eomkxc73/policy-2col-spanning-section-heading.pdf"
 }
