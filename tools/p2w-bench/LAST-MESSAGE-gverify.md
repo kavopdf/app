@@ -1,44 +1,41 @@
-# P2W Google Verify — run report
+# P2W Google Verify - Run Report
 
-**24 Dec 2026 · stage: fix** — the Google measurement is complete, and measure-google is no longer this cron's stage.
+**25 Dec 2026 · 00:34 IST · stage fix**
 
-> 244 of 244 documents measured through Google on engine f909929be1cbc03c: 243 scored, 1 refused on page count. This run measured the last documents in the plan — 2 scored, 1 refused.
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
+
+What this run did: the three documents still without a Google result were staged from a pushed branch, converted in Drive, exported and collected, closing the Google side on the whole corpus. The LibreOffice side was already complete, so no backlog needed filling. The stage has moved on to fix.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
 | | |
 |:--|--:|
-| documents measured through Google | 244 |
-| scored | 243 |
-| refused (page count) | 1 |
-| pass every check offered, Google | 28 |
-| fail at least one check | 215 |
-| pass every check offered, LibreOffice, same engine | 75 |
-| Google results carrying the engine stamp itself | 212 of 244 |
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **28** |
+| of those, clean against the full current set | **28** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
 
 The clean count, from the tool that owns it:
 
-    truthnow.py: clean 29 of 244, engine f909929be1cbc03c, measured 0 min ago
+truthnow.py: clean 28 of 244, engine f909929be1cbc03c, measured 1 min ago
 
-## What this run did
+## Checks Google fails and LibreOffice does not
 
-The plan was the last documents without a current Google result. Each was staged, converted to a Google Doc, exported to PDF and collected; the LibreOffice half was measured in the same collect. `gst-invoice-horizontal-rules-only` and `script-gujarati-04` scored; `305_vaccination_certificate` was refused — Google rendered it to 2 pages where the source has 1 — and a refusal is not a pass.
-
-## Checks failing most in Google (gverify.py --report)
-
-| check | Google fails | LibreOffice fails |
+| check | Google | LibreOffice |
 |:--|--:|--:|
-| `18\_displacement` | 207 | 147 |
-| `59\_shape\_anchor` | 75 | 50 |
-| `04\_chars\_missing` | 60 | 9 |
-| `17\_matched\_runs` | 55 | 17 |
-| `60\_text\_column\_right\_edge` | 55 | 34 |
-| `23\_line\_pitch` | 53 | 17 |
-| `45\_char\_accuracy` | 44 | 2 |
-| `47\_margins` | 43 | 39 |
+| `18\_displacement` | **208** | 148 |
+| `04\_chars\_missing` | **61** | 9 |
+| `45\_char\_accuracy` | **45** | 2 |
+| `17\_matched\_runs` | **57** | 18 |
+| `23\_line\_pitch` | **53** | 17 |
+| `13\_text\_colours` | **34** | 1 |
+| `59\_shape\_anchor` | **75** | 51 |
+| `60\_text\_column\_right\_edge` | **55** | 36 |
 
-## The capability table (gverify.py --matrix)
+The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
 
-Both halves are measured on the bytes this tree builds: Google 243 of 243 pairs, LibreOffice 243 of 243 pairs. On the engine in the tree, LibreOffice passes every check offered on 75 of 243 pairs and Google on 28 of 243.
-
-## Next
-
-stage.py: **fix** — fix one class at a time; 215 documents still fail a check.
