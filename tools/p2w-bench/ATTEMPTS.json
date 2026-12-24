@@ -2679,7 +2679,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2727,10 +2727,15 @@
     "outcome": "reverted",
     "reason": "autoEm 1.15->1.20 (the reader's single-line height is 1.20 em on the face Google substitutes, not the 1.15 the engine assumes) measured on all 244 in Google. The pure per-line-drift family clears exactly: 313_power_of_attorney, 310_court_judgment and 321_auditors_report all reach 42/42, and the 0.5 pt/line residual disappears as predicted (w:before 70 -> 60 twips at 10 pt). Corpus-wide it loses 20 documents that were clean and adds 4 page-count refusals - Google clean 28 -> 12. The constant is a per-face quantity: 1.20 is right for the ArialMT substitute and wrong by 0.03-0.05 em for the faces most of the corpus uses. Reverted; store restored to HEAD truth, 28 clean, 0 refused.",
     "total": 244
+   },
+   {
+    "at": "2026-12-24 08:14",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6 (24 Dec, this run) - THE AUTO LINE HEIGHT KEYED ON THE FACE IS ALSO REFUTED, BUT IT IS THE FIRST ARM THAT CLEARS THREE DOCUMENTS. Change: DocxWriter gained a property-gated per-face table (-Dp2w.autoEmFace=Face=em,...): autoEmFor(face) replaces AUTO_LINE_EM inside spacingFace(), and all four call sites pass the paragraph's face (flowRow faceOf(first), flowFromBox faceOf(b), table() face, cellParaXml cp.face). Built; with no property the bytes are identical to HEAD (verified on 3 documents, word/document.xml hashes equal). Arm: -Dp2w.autoEmFace=DejaVuSerif=1.20, whole corpus converted (variant-convert, 73 s), 63 of 244 .docx moved. Measured in Google on all 63 (gcheck, release p2w-autoemface-24dec, suffix aemface24, --build-from). RESULT: GAINED clean 3 - 310_court_judgment, 313_power_of_attorney, 321_auditors_report (the same three the global 1.20 arm cleared); LOST clean 1 - 315_gazette_notification; PAGE-COUNT REFUSED 5 - 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, eq-matrix-05, 370_offer_letter; 11 documents lost a check (23_line_pitch, 59_shape_anchor, 25_invisible_text, 43_within_10pt_x, 47_margins, 60_text_column_right_edge, 17_matched_runs), 5 gained one. REFUTED ON THE REFUSAL AND THE LOST CLEAN DOCUMENT: 0 -> 5 page-count refusals is a Stage A breach whatever the clean count does. CAVEAT, MEASURED: 4 of the 5 refusals (041122, Fillable, Prakashan, eq-matrix-05) are NOT caused by the property - ConvertAll with and without -Dp2w.autoEmFace emits the same word/document.xml for all four, so their bytes moved for another reason (the conversion environment differs between corpus-convert and variant-convert on these documents) and 370_offer_letter is the only refusal the property itself produced. The refutation stands on 370 (prop-changed and refused) plus 315 (lost clean). Reverted: source restored, engine rebuilt f909929be1cbc03c, corpus re-converted 244, Google store restored from the pre-arm copy, regress.py --check PASS. Next: the face is the right axis (3 gains, 1 loss against the global arm's 3 gains, 20 losses) but the change needs a scope that keeps 370_offer_letter on its page."
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-23T14:54Z",
+  "last_attempt": "2026-12-24T02:44Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
