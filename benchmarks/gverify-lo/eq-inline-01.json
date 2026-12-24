@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render": "/scratch/tmp/lo-one-k4sn1un9/eq-inline-01.pdf",
+  "render": "/scratch/tmp/lo-one-t2bfy871/eq-inline-01.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -495,5 +495,5 @@
   "document": "eq-inline-01",
   "name": "eq-inline-01",
   "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-k4sn1un9/eq-inline-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-t2bfy871/eq-inline-01.pdf"
 }
