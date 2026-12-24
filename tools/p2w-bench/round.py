@@ -667,11 +667,25 @@ def _snapshot_open():
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "snapshot.py")],
                            capture_output=True, text=True, timeout=90)
-        for line in (r.stdout or "").split("\n"):
+        _out = r.stdout or ""
+        _open = None
+        for line in _out.split("\n"):
             m = re.search(r"(\d+) still open", line)
             if m:
-                return int(m.group(1))
-        return None
+                _open = int(m.group(1))
+                break
+        if _open is None:
+            return None
+        # BOTH COUNTS ARE THE GATE. snapshot.py's own verdict says CLEAR only when there are no
+        # undecided rows AND no open rows; this reader took only the "still open" number, so a
+        # snapshot with 0 open and 5 undecided read as clear. Measured 24 Dec, BLOCKERS.md 1: the
+        # 22:58 run was refused with "160 item(s) still pending" while the frozen backlog owed 5.
+        # Two counts, one verdict - read the same two.
+        _und = 0
+        _m2 = re.search(r"(\d+) frozen row\(s\) carry no attempt record", _out)
+        if _m2:
+            _und = int(_m2.group(1))
+        return _open + _und
     except Exception:
         return None
 
@@ -2302,7 +2316,9 @@ def release(name, force=False, reason="", dead=False):
         _owed = _snapshot_open()
         if (left > 0 and not force and not (_owed == 0) and not (_stage_a and _stage_a > 0)
                 and not _foreign_dead):
-            print("refused: %d item(s) still pending. The slot is not spent while work is left." % left)
+            print("refused: %d frozen row(s) still owed by the snapshot (open + undecided)."
+                  " The slot is not spent while work is left." % _owed)
+            print("pending.py lists %d item(s); that list is deferred and is not this gate." % left)
             print("A run that stops here hands back a slot the scheduler will not fill for up to an")
             print("hour, and the next run pays its setup again before touching the work. Keep going:")
             print("pending.py lists what is outstanding, in the order it should be taken.")
