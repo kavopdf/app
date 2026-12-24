@@ -1,11 +1,3 @@
-| 24 Dec 01:09 | fixer | slot claimed - fixer running |
-| 24 Dec 01:12 | fixer | attempt defect-group:image -> lead (0/6 moved) |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
-| 24 Dec 01:17 | fixer | slot claimed - fixer running |
 | 24 Dec 01:17 | fixer | slot claimed - fixer running |
 | 24 Dec 01:58 | fixer | slot claimed - fixer running |
 | 24 Dec 02:01 | fixer | slot claimed - fixer running |
@@ -199,3 +191,10 @@
 | 24 Dec 17:38 | fixer | slot FORCED released - no reason given |
 | 24 Dec 17:57 | fixer | slot claimed - fixer running |
 | 24 Dec 18:01 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |
+| 24 Dec 18:02 | fixer | slot claimed - fixer running |

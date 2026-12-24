@@ -3698,3 +3698,5 @@
 {"t": 1798115485.52131, "ist": "18:01:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798115508.3394358, "ist": "18:01:48", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798115508.3970513, "ist": "18:01:48", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798115607.93549, "ist": "18:03:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798115981.3974004, "ist": "18:09:41", "ev": "beat", "d": "Stage B row defect-group:symbol - verify_txt CMap-omitted code arm applied, scoring all 244 .txt"}
