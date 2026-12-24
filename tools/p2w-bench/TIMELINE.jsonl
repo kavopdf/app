@@ -2146,3 +2146,5 @@
 {"t": 1798145849.37411, "ist": "02:27:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1798145861.6737266, "ist": "02:27:41", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 4 of 4 converted"}
 {"t": 1798145906.013566, "ist": "02:28:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring the last 2 documents through Google"}
+{"t": 1798148489.3790398, "ist": "03:11:29", "ev": "release", "d": "fixer released (forced) (dead claim, not this run's)"}
+{"t": 1798148489.3817744, "ist": "03:11:29", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 2 min"}

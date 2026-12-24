@@ -504,3 +504,66 @@ cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, 
 prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
 `cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
 this pass. This is a missing tool, not a decision waiting for a person.
+
+## Watchdog pass, 25 Dec 03:1x IST — the fixer slot was held by a dead run and was released; nothing is stopped after it; the trend row is flat on all four columns; the last two fixer records produced nothing; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 43 min ago.
+No STALE line. The 00:0x pass read 29 on the same engine; the 20:58 UTC re-measure (10 stale Google
+records) put it at 28, so the 29 was a reading of the pre-re-measure record, not a drop.
+
+**Stages before the release** (`health.py`, `health.py --stalled` exit 1, "STOPPED: fix"):
+measure-google `unreadable`, 212 of 244, 0.7 h (32 verdicts carry a word/document.xml hash whose .docx
+is not on this pod - a corpus that is not built here, not a stopped stage); matrix `done`, 244 of 244,
+0.7 h; classify `waiting`, 1.6 h; fix `stopped`, 4 attempt(s) in 3 h, 1.6 h; txt `moving`, 238 clean,
+4 failing, 0.7 h.
+
+**The stop and what was done (STEP 4 D).** ROUND.json `fixer_started` 1798144428 (02:03:48 IST),
+`fixer_last_beat` 1798144527 (02:05:27 IST) - 66 min with no beat against a 45-min stale window.
+`status.py` verdict LIKELY DEAD. RUN-HISTORY.json closed the 02:03 record "killed - never released the
+slot", attempts 0, docs_improved 0, duration 1.7 min, produced_nothing true. The slot was never
+handed back, so it was released:
+
+    python3 tools/p2w-bench/round.py --release-dead-fixer --force --reason "watchdog 25 Dec 03:1x IST: ..."
+
+It answered "fixer: releasing a DEAD claim this sandbox does not hold - claimed 02:03, last activity
+58 min ago" then "fixer released (forced)". ROUND.json `fixer_started` is 0, `status.py` says IDLE,
+and `health.py` now reads fix `moving`, 4 attempt(s) in 3 h, 1.6 h - `health.py --stalled` exits 0.
+
+Record defect carried over, still present: the claim commits at 02:05:32 and 02:10:00 IST rewrote
+`fixer_last_beat` back to 02:05:27, so the record understates the last activity the TIMELINE holds
+(a beat at 02:10:02, "claimed, gathering work"). The last fixer event in TIMELINE.jsonl before this
+release was that 02:10:02 beat; nothing after it.
+
+**STEP 4 C.** Not applicable: `round.py --phase` is `fix`, not `done`, so `--reopen` was not run.
+
+**Wasted slots (STEP 2b).** The last two closed records both carry produced_nothing true:
+00:55 -> 01:39 IST, "released the slot itself (forced)", 43.4 min, attempts 3, docs_improved 0;
+02:03 -> never, "killed - never released the slot", 1.7 min, attempts 0, docs_improved 0. Before them
+23:01 -> 23:47, 46.2 min, 1 attempt, 0 docs; 21:17 -> never, 1.0 min, 0 attempts. Four records in a
+row, 92.3 min of slot, 4 attempts, 0 documents improved. The last record that did improve documents
+is the 18:56 slot (docs_improved 2), which ended about 20:10 IST.
+
+**Trend (STEP 2).** `progress.py` appended nothing - today already has a row (the tool dates the row
+in UTC, so today's row is 2026-12-24). It warned the row disagreed with the live tables (google
+stored 243 vs live 244), so `progress.py --amend` rewrote today's row from the live tables and noted
+"amended: was google 4/28, docx 161, txt 243". Row: google clean 28, google measured 244, docx open
+161, txt failing 4. 23 Dec -> 24 Dec: no change on all four columns. With the fixer's attempt count
+beside it: 4 attempt(s) in 3 h (`health.py`).
+
+**Phase.** `round.py --phase`: round 1 of 3, phase fix, 243 of 244 documents scored, 139 open classes.
+
+**STEP 5.** Not triggered: the clean count moved on the 23 Dec row and the 18:56 slot kept a change
+2 documents (about 7 h ago), so nothing has been stopped for more than 24 hours with nothing moving.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Netlify, Hugging Face, Google Drive and Google Sheets operations. STEP 3 and STEP 4 A/B did not run
+and could not run; no cron was created, paused or resumed. The exact calls that are not available:
+`cron(action="list")` to read `last_run_status`, `last_run_at` and `next_fire_at` for the fixer cron
+01M7Y5WNJ9E0N78KRHX2TRJGQ6 and the relay 01M7Y6DSBB2KBYAREFVMHYAB4D;
+`cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether a run is still listed
+`running`; if it is a zombie, `cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`; if only `next_fire_at` is stale,
+`cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. This is a missing
+tool, not a decision waiting for a person. Whether the platform still lists the 02:03 run as running,
+and so whether the next fixer fire is blocked, is unknown from this pass.
