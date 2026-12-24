@@ -6,6 +6,8 @@
 
 This run measured the last documents still missing a Google result, using the staging-branch route: the three remaining documents were uploaded, exported and collected on both renderers and committed. The Google side is now complete, and the stage has moved on to fix.
 
+Truth: clean 28 of 244, engine f909929be1cbc03c, measured 0 min ago.
+
 
 | check set | |
 |:--|--:|
