@@ -6,7 +6,7 @@
 
 This run re-measured table-across-page-break-repeated-header through Google Docs, because the record on disk had been made against a build of that document the tree no longer emits. The record now matches the document this tree builds, and the stage is fix, which belongs to the fixer.
 
-truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, newest measurement 1.6 min ago.
+truthnow.py: clean 28 of 244 on engine f909929be1cbc03c.
 
 | check set | |
 |:--|--:|
