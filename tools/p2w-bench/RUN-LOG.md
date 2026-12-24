@@ -8,6 +8,9 @@
 | 23 Dec 11:22 | fixer | slot claimed - fixer running |
 | 23 Dec 11:22 | fixer | slot claimed - fixer running |
 | 23 Dec 11:22 | fixer | slot claimed - fixer running |
+| 23 Dec 11:22 | fixer | slot claimed - fixer running |
+| 23 Dec 11:22 | fixer | slot claimed - fixer running |
+| 23 Dec 11:22 | fixer | slot claimed - fixer running |
 | 23 Dec 11:23 | fixer | slot claimed - fixer running |
 | 23 Dec 11:27 | fixer | slot claimed - fixer running |
 | 23 Dec 11:51 | fixer | slot claimed - fixer running |
