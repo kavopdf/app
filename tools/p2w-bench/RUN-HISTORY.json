@@ -1104,7 +1104,7 @@
   "started_ts": 1798151104.9679692,
   "started": "03:55",
   "window_for_claim": 1798151104.9679692,
-  "ended_ts": 1798154783.379963,
+  "ended_ts": 1798155018.8068082,
   "ended": "(never)",
   "attempts": 2,
   "kept": 0,
@@ -1113,9 +1113,12 @@
    "defeA-02"
   ],
   "docs_improved": 0,
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "class": "",
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 61.3,
+  "duration_min": 65.2,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
