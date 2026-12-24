@@ -3137,7 +3137,7 @@
   "why": "reached 3 attempts without closing"
  },
  "open:401_trifold_brochure": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 03:20",
@@ -3167,10 +3167,15 @@
     "outcome": "reverted",
     "reason": "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS.",
     "total": 1
+   },
+   {
+    "at": "2026-12-24 23:33",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "23 Dec 03:20",
-  "last_attempt": "2026-12-22T21:50Z",
+  "last_attempt": "2026-12-24T18:03Z",
   "last_engine": "d891234b6",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3184,8 +3189,9 @@
    "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
    "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS."
   ],
-  "state": "open",
-  "suspect": 1
+  "state": "skipped",
+  "suspect": 1,
+  "why": "reached 3 attempts without closing"
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
