@@ -1,12 +1,12 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 06:31 IST · stage fix**
+**24 Dec 2026 · 07:35 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-This run measured the last document still lacking a Google result, table-across-page-break-repeated-header, through Google Docs and committed it. The Google side is now complete and the stage has moved to fix, which belongs to the fixer.
+This run re-measured table-across-page-break-repeated-header through Google Docs, because the record on disk had been made against a build of that document the tree no longer emits. The record now matches the document this tree builds, and the stage is fix, which belongs to the fixer.
 
-truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, newest measurement 06:31 IST.
+truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, newest measurement 1.6 min ago.
 
 | check set | |
 |:--|--:|
@@ -32,7 +32,7 @@ truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, newest measurement 06:3
 | `17\_matched\_runs` | **57** | 18 |
 | `23\_line\_pitch` | **53** | 17 |
 | `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **74** | 51 |
+| `59\_shape\_anchor` | **75** | 51 |
 | `60\_text\_column\_right\_edge` | **55** | 36 |
 
 The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
