@@ -2598,15 +2598,36 @@
   "status": "OPEN"
  },
  "defect-group-big:measurement": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 20:24",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 - A PROPERTY-BUILT ARM COULD NOT BE MEASURED AT ALL. Every arm in this pipeline is a -D property ('the props ARE the change and the compiled classes are identical between HEAD and the arm'), so its .docx live in the arm's own output directory. gcheck.py's foreign-asset guard compared the release asset against /scratch/work/p2w/out only, so the arm's own build read as 'asset-is-not-this-build' and was refused: measured this run, gcheck --tag arm2-noautopage --stems 313,310 answered 'measured 0 of 2 (2 not measured, 2 refused-or-failed)'. The only way through was to overwrite the corpus build with the arm's bytes and copy the HEAD bytes back by hand afterwards - which is how a store gets a record that describes bytes nobody built. LANDED: gcheck.py --build-from DIR compares the asset against the arm's own build. Verified on the same asset: without it the guard returns 'asset-is-not-this-build ... 5958641b68a9518f vs 688c0c6a9bec940c'; with --build-from /scratch/work/arm2 it returns None (accepted). No verdict was written by the verification - the function was called directly, no Drive call, no store write."
+   },
+   {
+    "at": "2026-12-25 01:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: the column reorder is admitted only when the natural order alternates - t16 clears on"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ATTEMPT 2/10 (25 Dec 01:3x IST) - THE GATE COULD NOT CERTIFY BECAUSE 10 GOOGLE RECORDS WERE ON AN OLDER ENGINE. Measured before: gverify --report '234 verified | 20 pass every check offered | 214 fail at least one | 0 refused', 'current against the engine in the tree: google 234 of 244', '10 record(s) in the store are on an older engine and are queued for re-measure'; regress.py --check printed 'CANNOT CERTIFY - nothing got worse in the .txt only, but 8 document(s) that were CLEAN are not measured on this engine (google 8)' and named hand-note-mixed-03, scan-form-clean-05, scan-form-shadow-06, hand-note-ruled-01, hand-note-stamp-04, scan-receipt-07 + 2. So the push gate could not certify the corpus and a new refusal could have hidden in those 8. Change: none to the engine - the measurement was TAKEN. gverify --plan 0 named exactly 10 documents; gh release create p2w-stale10-25dec with those 10 .docx from /scratch/work/p2w/out (the tree build, engine f909929be1cbc03c); gcheck.py --tag p2w-stale10-25dec --suffix stale10-25dec --stems-from stale10.txt --jobs 4 -> 'measured 10 of 10 (0 not measured, 0 refused-or-failed)'. Measured after: gverify --report '244 verified | 28 pass every check offered | 216 fail at least one | 0 refused', google 244 of 244 current, libreoffice 244 of 244, refusals 0 of 244 both; regress.py --check PASS instead of CANNOT CERTIFY. Google clean 28 -> 28, LO clean 74 -> 74, no document worse: this closes a measurement gap, not a document.",
+    "total": 0
    }
   ],
+  "last": "25 Dec 01:21",
   "last_attempt": "2026-12-23T14:54Z",
+  "last_engine": "7e51a9136",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "ATTEMPT 2/10 (25 Dec 01:3x IST) - THE GATE COULD NOT CERTIFY BECAUSE 10 GOOGLE RECORDS WERE ON AN OLDER ENGINE. Measured before: gverify --report '234 verified | 20 pass every check offered | 214 fail at least one | 0 refused', 'current against the engine in the tree: google 234 of 244', '10 record(s) in the store are on an older engine and are queued for re-measure'; regress.py --check printed 'CANNOT CERTIFY - nothing got worse in the .txt only, but 8 document(s) that were CLEAN are not measured on this engine (google 8)' and named hand-note-mixed-03, scan-form-clean-05, scan-form-shadow-06, hand-note-ruled-01, hand-note-stamp-04, scan-receipt-07 + 2. So the push gate could not certify the corpus and a new refusal could have hidden in those 8. Change: none to the engine - the measurement was TAKEN. gverify --plan 0 named exactly 10 documents; gh release create p2w-stale10-25dec with those 10 .docx from /scratch/work/p2w/out (the tree build, engine f909929be1cbc03c); gcheck.py --tag p2w-stale10-25dec --suffix stale10-25dec --stems-from stale10.txt --jobs 4 -> 'measured 10 of 10 (0 not measured, 0 refused-or-failed)'. Measured after: gverify --report '244 verified | 28 pass every check offered | 216 fail at least one | 0 refused', google 244 of 244 current, libreoffice 244 of 244, refusals 0 of 244 both; regress.py --check PASS instead of CANNOT CERTIFY. Google clean 28 -> 28, LO clean 74 -> 74, no document worse: this closes a measurement gap, not a document.",
+  "reasons": [
+   "ATTEMPT 2/10 (25 Dec 01:3x IST) - THE GATE COULD NOT CERTIFY BECAUSE 10 GOOGLE RECORDS WERE ON AN OLDER ENGINE. Measured before: gverify --report '234 verified | 20 pass every check offered | 214 fail at least one | 0 refused', 'current against the engine in the tree: google 234 of 244', '10 record(s) in the store are on an older engine and are queued for re-measure'; regress.py --check printed 'CANNOT CERTIFY - nothing got worse in the .txt only, but 8 document(s) that were CLEAN are not measured on this engine (google 8)' and named hand-note-mixed-03, scan-form-clean-05, scan-form-shadow-06, hand-note-ruled-01, hand-note-stamp-04, scan-receipt-07 + 2. So the push gate could not certify the corpus and a new refusal could have hidden in those 8. Change: none to the engine - the measurement was TAKEN. gverify --plan 0 named exactly 10 documents; gh release create p2w-stale10-25dec with those 10 .docx from /scratch/work/p2w/out (the tree build, engine f909929be1cbc03c); gcheck.py --tag p2w-stale10-25dec --suffix stale10-25dec --stems-from stale10.txt --jobs 4 -> 'measured 10 of 10 (0 not measured, 0 refused-or-failed)'. Measured after: gverify --report '244 verified | 28 pass every check offered | 216 fail at least one | 0 refused', google 244 of 244 current, libreoffice 244 of 244, refusals 0 of 244 both; regress.py --check PASS instead of CANNOT CERTIFY. Google clean 28 -> 28, LO clean 74 -> 74, no document worse: this closes a measurement gap, not a document."
+  ],
   "state": "open"
  },
  "defect-group-big:ocr": {
