@@ -6,18 +6,6 @@
 | 24 Dec 19:03 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:04 | fixer | build-engine | started |
 | 24 Dec 19:04 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 19:18 | fixer | build-engine | started |
-| 24 Dec 19:18 | fixer | build-engine | engine built in 7s |
-| 24 Dec 19:18 | fixer | build-engine | started |
-| 24 Dec 19:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 19:23 | fixer | build-engine | started |
-| 24 Dec 19:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 19:23 | fixer | build-engine | started |
-| 24 Dec 19:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 19:23 | fixer | build-engine | started |
-| 24 Dec 19:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 19:23 | fixer | build-engine | started |
-| 24 Dec 19:23 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:24 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
 | 24 Dec 19:25 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
 | 24 Dec 19:26 | fixer | build-engine | started |
@@ -406,3 +394,15 @@
 | 25 Dec 00:56 | fixer | build-engine | started |
 | 25 Dec 00:57 | fixer | build-engine | started |
 | 25 Dec 00:57 | fixer | build-engine | engine built in 7s |
+| 25 Dec 00:58 | fixer | build-engine | started |
+| 25 Dec 00:58 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 00:58 | fixer | build-engine | started |
+| 25 Dec 00:58 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 00:59 | fixer | build-engine | started |
+| 25 Dec 00:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 00:59 | fixer | build-engine | started |
+| 25 Dec 00:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:02 | fixer | build-engine | started |
+| 25 Dec 01:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:07 | fixer | build-engine | started |
+| 25 Dec 01:07 | fixer | build-engine | engine unchanged, compile skipped |
