@@ -1,11 +1,3 @@
-| 23 Dec 19:04 | fixer | slot claimed - fixer running |
-| 23 Dec 19:08 | fixer | attempt 35_rotation -> kept (10/244 moved) |
-| 23 Dec 19:15 | fixer | slot FORCED released - no reason given |
-| 23 Dec 19:59 | fixer | slot claimed - fixer running |
-| 23 Dec 20:02 | fixer | slot claimed - fixer running |
-| 23 Dec 20:03 | fixer | slot claimed - fixer running |
-| 23 Dec 20:03 | fixer | slot claimed - fixer running |
-| 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
@@ -198,4 +190,11 @@
 | 24 Dec 11:51 | fixer | slot claimed - fixer running |
 | 24 Dec 11:54 | fixer | slot FORCED released - no reason given |
 | 24 Dec 13:25 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:30 | fixer | slot claimed - fixer running |
 | 24 Dec 13:30 | fixer | slot claimed - fixer running |
