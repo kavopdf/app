@@ -1,14 +1,12 @@
 {
 "changed": [
-"one-page-rotated-180-degrees",
-"table-across-page-break-repeated-header"
+"one-page-rotated-180-degrees"
 ],
 "unmeasured": [],
 "todo": [
-"one-page-rotated-180-degrees",
-"table-across-page-break-repeated-header"
+"one-page-rotated-180-degrees"
 ],
 "of": 244,
-"at": "2026-12-24T08:56:57",
+"at": "2026-12-24T13:34:11",
 "engine": "f909929be1cbc03c"
 }

@@ -2987,7 +2987,7 @@
   "state": "open"
  },
  "defect-group:txt-structure": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 10:34",
@@ -2998,9 +2998,14 @@
     },
     "outcome": "reverted",
     "reason": "t16 prose-edge patch applied, built, corpus converted, txt gate run: clears t16 on both documents it names (315_gazette_notification, magazine-2col-pullquote-spanning now PASS t15/t16/t17/t18) and BREAKS row integrity on 3 (315_gazette 12/21 -> 8/21 intact, 62_two_col_newsletter_pull_quote 28/31 -> 26/31, magazine-2col 29/35 -> 27/35). gate_compare: GATE FAIL, 3 regressed, 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). A t16 clear bought with broken rows is a trade, so it does not land. Engine reverted to HEAD."
+   },
+   {
+    "at": "2026-12-24 19:23",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/6 (24 Dec, fixer slot 18:50 IST) - THE FURNITURE + STRADDLE ARM. Built on attempt 1's finding (the 3 rows attempt 1 broke are running heads, foot lines and stamp lines). Change in TxtWriter.pageOrderByColumn: (a) colEdge = the modal right-column left edge; a right-side line whose x is not within 2pt of colEdge is FURNITURE; (b) a paragraph with lines on BOTH sides of the gutter (straddlesGutter) is one row and is emitted whole instead of split into a left Piece and a right Piece; (c) the 0.8 modal-edge guard counts colParas (column paragraphs only, furniture and straddling excluded) instead of rightParas; (d) an alternation gate - the page is only reordered when the natural order alternates >= 8 consecutive lines between the two sides. Built (build-engine.sh, engine built), corpus converted 244/244. MEASURED, same tree: 315_gazette_notification t16_columns FAIL -> PASS (alternation 17 -> 2), rows_intact 12/21 = baseline 12/21, t02 100 pass, t08 26 pass; magazine-2col-pullquote-spanning t16 FAIL -> PASS (3), rows 29/35 = baseline, t08 38 pass; 62_two_col_newsletter_pull_quote not reordered (alt 5) and unchanged. FULL-CORPUS TXT GATE (regress-txt-gate.sh, 244 docs): GATE FAILED - 9 documents REGRESSED, all on t08_line_order: 27_two_column_left_short_txtpos 33 -> 28 fail, 54_two_column_body_full_width_header_footer 29 -> 26 fail, 55_sidebar_box_beside_body 41 -> 37 fail, 61_two_col_abstract_spanning 39 -> 36 fail, 66_two_col_footnotes_bottom 31 -> 26 fail, 67_two_col_with_sidebar 47 -> 39, annual-review-2col-uneven-columns 44 -> 40, journal-2col-with-footnotes 68 -> 66, newspaper-2col-fullwidth-headline 62 -> 58. 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). The 9 are documents the 0.8 guard used to block and the colParas relaxation now reorders (their ALT 10, 13, 19, 5 ... - no threshold separates them from 315 at 22 and magazine at 12: 66_two_col_footnotes_bottom has ALT 19 and 61 has 13, both above magazine's 12). REFUTED as written: the furniture/straddle rule is not what breaks them - the colParas relaxation that lets the edge guard pass is. Engine reverted to HEAD (git checkout TxtWriter.java), rebuilt, corpus reconverted at f909929be1cbc03c. Next angle: keep the ORIGINAL 0.8*rightParas guard untouched (so exactly the pages that reorder today still reorder) and apply only the straddle/furniture whole-para rule to those pages; that cannot reach 315/magazine (11/16 and 6/10 fail 0.8) and would need a separate discriminator for the edge test that does not admit the 9."
    }
   ],
-  "last_attempt": "2026-12-23T05:04Z",
+  "last_attempt": "2026-12-24T13:53Z",
   "state": "open"
  },
  "ocr-vanish-hidden": {
