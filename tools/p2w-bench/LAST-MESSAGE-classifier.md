@@ -38,3 +38,5 @@ This run was not the classify phase - the fixer holds it. It stood in only for t
 
 The top class is `18\_displacement` at 208 documents. Take one class at a time and let the gate decide.
 
+
+## 24 Dec 17:53 IST - stood down: phase is fix. Nothing classified this run. Google table current (classify_google.py --check exit 0).
