@@ -157,6 +157,28 @@ def topic_of(name, body):
     return None
 
 
+# A POINTER IS NOT A FINDING, AND A GROUP BUILT FROM ONE IS NOT A DEFECT.
+#
+# Measured 24 Dec: `defect-group:instrument_failure_retirement` and
+# `defect-group:p2w_general_purpose_01_instrument_failur` were two of the 23 frozen snapshot rows
+# still owed, and each was a group built from exactly ONE file: a `# Moved` stub whose whole body
+# is a pointer to the file the finding was really written in. The work they name is landed -
+# `FINDINGS/p2wA-01-INSTRUMENT-FAILURE-RETIREMENT-01DEC-fixer.md` is the real finding and its
+# change is committed as `7059f34c` - so no attempt on either row can ever close anything: the
+# group has no defect, no check and no document. The row could only leave the queue by its kind's
+# limit, which is six attempts spent on a file that says `# Moved`.
+#
+# The stub exists so the agent id stays in a filename for report.py's subagent check. It is a
+# redirect, not a measurement, so the group build does not read it. The file itself is untouched.
+def _is_pointer_stub(body):
+    """True when the file's whole content is a `# Moved` pointer to another finding."""
+    for line in (body or "").splitlines():
+        if not line.strip():
+            continue
+        return line.strip().lower() == "# moved"
+    return False
+
+
 def build():
     """{topic: {...}} - one entry per thing a document does wrong."""
     groups = {}
@@ -165,6 +187,8 @@ def build():
             body = open(os.path.join(d, name), encoding="utf-8", errors="replace").read()
         except Exception:
             body = ""
+        if _is_pointer_stub(body):
+            continue
         key = topic_of(name, body) or _stem(name)[:40] or "unfiled"
         low = body.lower()
         g = groups.setdefault(key, {"key": key, "items": 0, "patches": 0, "landable": False,
