@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-24 08:03
+# Fixer report - 2026-12-24 06:54
 
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 08:03 → running IST · 11 min**
+**24 Dec 2026 · slot 06:54 → running IST · 1h 22m**
 
 
 ## Clean count
@@ -13,40 +13,50 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 41 min |
+| Age of that measurement | 44 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **44** documents - one class fix finishes each outright |
 | 2 checks from clean | 48 documents |
-| 3 or more | 123 documents |
+| 3 or more | 124 documents |
 
 ## Progress
 
-| Check-instances passing | **9771** of 10592 (92.2%) on 243 documents |
-| Check-instances still failing | **821** |
+| Check-instances passing | **9815** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **824** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 28 were scored on the full 47-check set; the other 28 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (26 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries deferead-01, closread-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       0 clean of 14 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (26 h ago); gate watermark: 21 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 07:00 | **reverted** | None/None | ATTEMPT 2 (24 Dec, this run) - THE MATE-ATTACH FIX RECOVERS ALL 19 LOST TOKENS AND PUSHES t01 92.3 -> 100.0, AND THE .txt STILL FAILS ON t04_structure. Change: PdfToWord.toParagraphs - record which row-mates addRowMates() actually attaches (new Line.mateAttached) and let the grouping loop skip a lin |
+| 07:21 | **lead** | None/None | ATTEMPT 5 (24 Dec, this run) - THE RELEASE GATE READ ONE OF THE SNAPSHOT'S TWO COUNTS. Change: snapshot.py main() printed the 'N frozen row(s) carry no attempt record' block only in an elif, i.e. only when open_ids was empty, so with 23 open + 3 undecided the line round.py:_snapshot_open() parses wa |
+| 08:14 | **reverted** | None/None | ATTEMPT 6 (24 Dec, this run) - THE AUTO LINE HEIGHT KEYED ON THE FACE IS ALSO REFUTED, BUT IT IS THE FIRST ARM THAT CLEARS THREE DOCUMENTS. Change: DocxWriter gained a property-gated per-face table (-Dp2w.autoEmFace=Face=em,...): autoEmFor(face) replaces AUTO_LINE_EM inside spacingFace(), and all fo |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -61,18 +71,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `deferead-01` | does the frozen audit group have any landable change | 07:05 | - | - |
+| `closread-01` | is defect-group-closed:symbol mis-filed against the  | 07:05 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:03 → running · 11 min |
+| Slot window | 06:54 → running · 1h 22m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **2.2 min** — from 08:10:31, after `landed the '# Moved' stub fix; snapshot open 23 -> 21` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 6 = 32%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 147 |
+| Longest silence | **13.2 min** — from 07:05:48, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 9 |
+| Time with no tool call | **51 min of 78 = 65%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,15 +93,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#############` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
-| other - not attributed to a tool | **1 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **35 min** | `###########` |
+| build - compiling the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#########` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `heartbeat from a run that does not hold fixer: landed the '# Moved' stub fix: snapshot open 23 -> 21`
-- `fixer: dead claim cleared by a new claim - ran 21 min, found dead, no beat`
-- `landed the '# Moved' stub fix; snapshot open 23 -> 21`
+- `fixer: dead claim cleared by a new claim - ran 25 min, found dead, no beat`
+- `fixer: dead claim cleared by a new claim - ran 29 min, found dead, no beat`
+- `fixer: dead claim cleared by a new claim - ran 8 min, found dead, no beat`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
