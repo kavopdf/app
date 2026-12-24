@@ -9,8 +9,6 @@
 | 24 Dec 05:13 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:13 | fixer | build-engine | started |
 | 24 Dec 05:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:13 | fixer | build-engine | started |
-| 24 Dec 05:13 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:13 | fixer | attempt | defect-group-big:ledger -> lead (0/? moved) |
 | 24 Dec 05:19 | fixer | build-engine | started |
 | 24 Dec 05:19 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +404,5 @@
 | 24 Dec 14:53 | classifier | build-engine | engine unchanged, compile skipped |
 | 24 Dec 14:53 | classifier | build-engine | started |
 | 24 Dec 14:53 | classifier | build-engine | engine unchanged, compile skipped |
+| 24 Dec 14:54 | classifier | build-engine | started |
+| 24 Dec 14:54 | classifier | build-engine | engine unchanged, compile skipped |
