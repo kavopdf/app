@@ -1328,6 +1328,32 @@ def claim(name):
                 if _b >= _claim_ts:
                     _no_beat_since_claim = False
                     limit = _limit_full
+    # A RUN THAT RE-ENTERS ITS OWN CLAIM MUST NOT READ ITSELF AS BUSY.
+    #
+    # Measured 24 Dec 23:01 IST, this slot: --claim-fixer wrote the claim locally and was killed
+    # by the call timeout before its push landed; the run then beated (--heartbeat pushes the
+    # beat to refs/heads/beacon-fixer), and the next --claim-fixer answered
+    # "fixer busy - last activity 1 min ago (stale after 45 min)" - on its OWN claim, its OWN
+    # beacon, from the very sandbox whose marker matches the claim. The marker was read for
+    # _own but the busy test never consulted it, so a re-entry after any beat was refused for
+    # the full 45 minutes: a run that held the slot could not re-claim it to push a claim that
+    # had not reached origin.
+    #
+    # `_own` is the witness (the sandbox-local marker, written only by this function). It is not
+    # sufficient alone: a rival's live claim on origin must still win, so a fresh rival claim or
+    # rival beat on origin turns the re-entry back into an ordinary busy test.
+    if age_min < limit and _own:
+        _rival_live = False
+        if _remote and _remote.get(key):
+            _rc = float(_remote.get(key) or 0)
+            _ra = claim_age_min(_rc)
+            _rb = float(_remote.get("%s_last_beat" % name) or 0)
+            _rba = claim_age_min(_rb) if _rb else None
+            if abs(_rc - float(_local_claim or 0)) >= 1 and (
+                    (_ra is not None and _ra < limit) or (_rba is not None and _rba < limit)):
+                _rival_live = True
+        if not _rival_live:
+            age_min = 1e9
     if age_min < limit and _phantom_claim(name, float(s.get(key) or 0)):
         # The record says a run is beating here; origin's history says the claim was released
         # after this stamp was written, so the beating record is a value written back over the
