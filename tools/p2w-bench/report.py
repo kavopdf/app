@@ -2331,6 +2331,23 @@ def main(argv):
                     import gverify as _gv_h
                     if not _gv_h._record_current(_fn_h[:-5], _r_h):
                         continue
+                    # AND THE VERDICT MUST BE ONE THE CHECK CODE IN THE TREE PRODUCED.
+                    #
+                    # `_record_current` answers by the document's own bytes; it does not read the
+                    # check-code stamp. Measured 24 Dec: 4 of the 44 "one check from clean" records
+                    # (341_shipping_manifest, 334_patent_document, 362_price_list_dense,
+                    # 342_packing_list) carry checks_stamp sha1:ece2ca301a924641 - the PREVIOUS
+                    # verify_google.py - so they are current by bytes and have never been asked the
+                    # question the check code in the tree asks. gverify.stale_by_check() is the tool
+                    # that owns this test; the same rule is now used here.
+                    _ck_h = _gv_h._checks_now() or ""
+                    if _ck_h:
+                        _gs = _r_h.get("checks_stamp")
+                        if not _gs:
+                            _lg = _r_h.get("checks")
+                            _gs = _lg if isinstance(_lg, str) else None
+                        if _gs != _ck_h:
+                            continue
                 except Exception:
                     _now_h = engine_now()
                     _e_h = str(_r_h.get("engine") or "")

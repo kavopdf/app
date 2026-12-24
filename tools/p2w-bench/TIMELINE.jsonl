@@ -3584,3 +3584,4 @@
 {"t": 1798113244.9591186, "ist": "17:24:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798113267.3942628, "ist": "17:24:27", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798113267.4439762, "ist": "17:24:27", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798113350.760883, "ist": "17:25:50", "ev": "beat", "d": "pending.py: reading the pending gate"}

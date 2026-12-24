@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 17:02 → running IST · 15 min**
+**24 Dec 2026 · slot 17:02 → running IST · 25 min**
 
 
 ## Clean count
@@ -10,13 +10,13 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 103 min |
+| Age of that measurement | 113 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **44** documents - one class fix finishes each outright |
-| 2 checks from clean | 48 documents |
-| 3 or more | 124 documents |
+| **1 check from clean** | **40** documents - one class fix finishes each outright |
+| 2 checks from clean | 41 documents |
+| 3 or more | 103 documents |
 
 ## Progress
 
@@ -29,7 +29,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (35 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -38,7 +38,13 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:ledger` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:20 | **lead** | None/None | ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply |
 
 ## Why nothing moved, in this run's own words
 
@@ -46,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing landed because the one arm this run built clears a check and then fails the construct
 > ratchet.
 >
@@ -72,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 16:02** |
+| Measured | **2026-12-24 17:25** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -87,11 +95,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 15 min |
+| Slot window | 17:02 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 7 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 64 |
+| Longest silence | **8.4 min** — from 17:10:34, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 22 = 37%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,10 +108,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `##########` |
 | build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `############` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `#######` |
+| record - attempt, handoff, class rows | **3 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
