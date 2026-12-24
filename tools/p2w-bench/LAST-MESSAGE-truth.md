@@ -1,6 +1,6 @@
 # P2W truth - clean count
 
-Measured 2026-12-24 05:02 UTC. The numbers changed since the last run.
+Measured 2026-12-24 05:02 UTC. No change since the last run - the chat stayed silent, this file did not.
 
 TRUTH: 28 clean of 211 scored
 
@@ -9,7 +9,7 @@ Failing   183
 Refused   1
 Engine    f909929b
 Set aside 32 on another engine
-Measured  05:02 UTC (10 min ago)
+Measured  05:02 UTC (41 min ago)
 
 TXT
 Clean     240 of 244 measured
