@@ -1,12 +1,12 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 05:36 IST · stage fix**
+**24 Dec 2026 · 05:37 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
 This run re-measured the remaining documents whose Google result described an older build: each one scored this time and none was refused. No engine code was changed; the Google half is complete on the engine in the tree and stage.py now reads fix.
 
-truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, measured 1 min ago.
+truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, measured 2 min ago.
 
 
 | check set | |
