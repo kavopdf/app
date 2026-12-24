@@ -4046,3 +4046,17 @@
 {"t": 1798129009.530216, "ist": "21:46:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798129061.8950675, "ist": "21:47:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798129077.932738, "ist": "21:47:57", "ev": "beat", "d": "report: stage B, gverify collect docxml fix landed, colour attempt 2 refuted"}
+{"t": 1798129084.1124804, "ist": "21:48:04", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798129100.2313666, "ist": "21:48:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798129158.928585, "ist": "21:49:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129158.9553418, "ist": "21:49:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129170.0812936, "ist": "21:49:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129170.1131525, "ist": "21:49:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129176.3294218, "ist": "21:49:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129176.3573122, "ist": "21:49:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129184.4422946, "ist": "21:49:44", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129184.4700274, "ist": "21:49:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129190.7871137, "ist": "21:49:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129190.8166351, "ist": "21:49:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129217.3135018, "ist": "21:50:17", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798129233.0877056, "ist": "21:50:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

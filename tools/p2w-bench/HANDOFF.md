@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| charA-01 | chars-missing | A | which hypotheses the 33 recorded findings already measured and refuted | 22:09 | 21:20 | running |  |
-| eighB-01 | eight-frozen-rows | B | is each of the 8 undecided rows already decided, and its cheapest deci | 22:09 | 21:22 | running |  |
 | defeA-01 | defect-group-big:chars-missing | A | which group of chars-missing/column/encoding/ledger has an unrefuted l | 23:54 | 23:20 | landed | FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md |
 | defeB-01 | defect-group-big:measurement | B | does the Google render leg run from this pod, and what does one docume | 23:54 | 23:25 | running |  |
 | defeA-02 | defect-group-big:encoding | A | whether t12_word_invention measures a real defect or an instrument art | 01:13 | 00:20 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeB-07 | defect-group-big:ledger | B | independent verification of the checks_stamp claim | 17:31 | claim TRUE: 28 of 28 clean carry the current stamp | running |  |
 | txt-A-01 | txt-structure | A | is the .txt row-integrity metric structurally in conflict with any two | 19:39 | 10:05 | landed | FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md |
 | fielA-01 | field | A | is there a landable change in defect-group-big:field that clears a Goo | 19:40 | 10:05 | landed | FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md |
+| defeA-07 | defect-group:colour | A | which of the 19 open frozen rows is closest to closable, and what is u | 21:49 | 22:12 | landed | FINDINGS/24DEC-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
+| gverB-01 | gverify:docxml | B | does collect() stamp the bytes it measured, and where else does the re | 21:49 | 22:12 | landed | FINDINGS/24DEC-THE-VERDICT-NAMED-THE-TREES-BYTES-AND-THE-FIX-IS-IN-COLLECT-24DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:27` agent deployed: defect-group:colour / B - is there a landable engine change for colour/header-footer/audit that makes a do
-- `05:28` agent landed: defect-group-big:ledger / A -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
-- `05:28` agent landed: defect-group:colour / B -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
-- `07:05` agent deployed: defect-group:audit / read - does the frozen audit group have any landable change left
 - `07:05` agent deployed: closed-classification / read - is defect-group-closed:symbol mis-filed against the stores
 - `09:45` agent deployed: defect-group:colour / B - does a flow-text arm clear the 34 Google-only 13_text_colours failures
 - `09:45` agent deployed: defect-group:audit / read - is there any landable change left in the audit findings group
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `19:40` agent deployed: field / A - is there a landable change in defect-group-big:field that clears a Google check
 - `19:40` agent landed: txt-structure / A -> FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md
 - `19:40` agent landed: field / A -> FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md
+- `21:49` agent deployed: defect-group:colour / A - which of the 19 open frozen rows is closest to closable, and what is untried on 
+- `21:49` agent deployed: gverify:docxml / B - does collect() stamp the bytes it measured, and where else does the record ident
+- `21:49` agent landed: gverify:docxml / B -> FINDINGS/24DEC-THE-VERDICT-NAMED-THE-TREES-BYTES-AND-THE-FIX-IS-IN-COLLECT-24DEC-fixer.md
+- `21:49` agent landed: defect-group:colour / A -> FINDINGS/24DEC-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md
 
 ## Where the rest of the state lives
 
