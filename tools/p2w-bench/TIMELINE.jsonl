@@ -3407,3 +3407,11 @@
 {"t": 1798105515.5878377, "ist": "15:15:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798105515.6218467, "ist": "15:15:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798105526.4980824, "ist": "15:15:26", "ev": "watchdog", "d": "nothing stopped; trend row flat second day; 13:24 slot archived 0 attempts; 14:52 record is the classifier window; slot claimed 09:36 UTC; no cron tool"}
+{"t": 1798106608.947105, "ist": "15:33:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798106608.9757729, "ist": "15:33:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798106616.8594654, "ist": "15:33:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798106616.887645, "ist": "15:33:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798107136.584193, "ist": "15:42:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798107136.61938, "ist": "15:42:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798107145.6824212, "ist": "15:42:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798107145.7111413, "ist": "15:42:25", "ev": "beat", "d": "pending.py: reading the pending gate"}

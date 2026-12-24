@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 156 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| margwhich of the 14 undecided defect groups has a live landable fix-01 | margin | which of the 14 undecided defect groups has a live landable fix | read 1163 findings; rank the 14 groups by leverage and name the one wi | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
-| 0411why an in-cell indent reduction adds two Google sheets-01 | 041122 | why an in-cell indent reduction adds two Google sheets | read the Account Opening Form census files; name the surplus sheets an | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
 | stagA-01 | stageB | A | which of the 12 undecided frozen rows can actually be closed, and in w | 15:41 | 15:20 | running |  |
 | txtcB-01 | txtcount | B | is the txt leg at 149, 233 or something else, and which tool owns the  | 15:41 | 15:24 | running |  |
 | textA-01 | text-position | A | is the auto rewrite what displaces the lines on a rewritten page | 20:50 | 14:50 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | deferead-02 | defect-group:audit | read | is there any landable change left in the audit findings group | 09:45 | 09:25 | landed | tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md |
 | defeA-05 | defect-group:header-footer | A | census of the 30 documents failing 44_header_footer: single vs multi p | 13:56 | 08:20 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
 | defeB-06 | defect-group:header-footer | B | does the DocxWriter model carry the continuation-page top gap, and whi | 13:56 | 08:52 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
+| defeA-06 | defect-group-big:ocr | A | which single unlanded change is the most promising next attempt on the | 15:33 | 25 min | landed | tools/p2w-bench/FINDINGS/24DEC-OCR-GROUP-READ-NO-LANDABLE-CHECK-MOVING-CHANGE-AND-MY-CLOSED-FLAG-RULE-RE-OPENED-IT-ON-A-FALSE-POSITIVE-24DEC-agent.md |
+| defeB-07 | defect-group:symbol | B | why does t03_symbols/t07_symbol_counts fail on Prakashan and what sing | 15:42 | 30 min | landed | tools/p2w-bench/FINDINGS/24DEC-SYMBOL-TXT-T03-T07-ARE-THE-SOURCE-SIDE-UNNAMED-CODES-NOT-THE-WRITER-24DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:56` attempt 5 on defect-group-big:text-position -> reverted (3/244 moved)
-- `03:09` agent deployed: 18_displacement / A - is the per-line drift a function of the substitute face or of the run size?
-- `03:09` agent deployed: DocxWriter / B - is a per-face line-height table implementable at the spacing write site?
-- `04:15` attempt 1 on defect-group-big:encoding -> reverted
 - `04:25` agent deployed: defect-group-big:encoding / A - is a census rebuilt from get_texttrace plus /ActualText feasible, and what is th
 - `04:25` agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change
 - `05:10` attempt 1 on defect-group-big:ledger -> lead
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:56` agent deployed: defect-group:header-footer / B - does the DocxWriter model carry the continuation-page top gap, and which Ctx fie
 - `13:56` agent landed: defeA-05 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
 - `13:56` agent landed: defeB-06 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
+- `15:33` agent deployed: defect-group-big:ocr / A - which single unlanded change is the most promising next attempt on the ocr row, 
+- `15:33` agent landed: defect-group-big:ocr / A -> tools/p2w-bench/FINDINGS/24DEC-OCR-GROUP-READ-NO-LANDABLE-CHECK-MOVING-CHANGE-AND-MY-CLOSED-FLAG-RULE-RE-OPENED-IT-ON-A-FALSE-POSITIVE-24DEC-agent.md
+- `15:42` agent deployed: defect-group:symbol / B - why does t03_symbols/t07_symbol_counts fail on Prakashan and what single change 
+- `15:42` agent landed: defect-group:symbol / B -> tools/p2w-bench/FINDINGS/24DEC-SYMBOL-TXT-T03-T07-ARE-THE-SOURCE-SIDE-UNNAMED-CODES-NOT-THE-WRITER-24DEC-agent.md
 
 ## Where the rest of the state lives
 
