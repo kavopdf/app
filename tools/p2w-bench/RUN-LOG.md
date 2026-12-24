@@ -1,12 +1,3 @@
-| 24 Dec 17:04 | fixer | slot claimed - fixer running |
-| 24 Dec 17:20 | fixer | attempt defect-group-big:ledger -> lead |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
-| 24 Dec 17:24 | fixer | slot claimed - fixer running |
 | 24 Dec 17:24 | fixer | slot claimed - fixer running |
 | 24 Dec 17:29 | fixer | attempt defect-group-big:ledger -> lead |
 | 24 Dec 17:35 | fixer | slot claimed - fixer running |
@@ -198,4 +189,12 @@
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
 | 25 Dec 05:06 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
+| 25 Dec 05:21 | fixer | slot claimed - fixer running |
 | 25 Dec 05:21 | fixer | slot claimed - fixer running |
