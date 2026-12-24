@@ -235,7 +235,7 @@
 "script-mixed-indian-07": "ce051aa599cedbfea741cac11f56eb7089ed50cc62a57ae033d2a5f27d932dc1",
 "script-tamil-01": "39b1cf94a20ebfab0d9a31f2646f8e3a42d9c895aa8d4a0ad2d12eb6ee495a6d",
 "script-telugu-03": "e0ab7fbabca10b6ac0164a21decbe101c2212f92dccb55eb01105da6daf1fbf7",
-"table-across-page-break-repeated-header": "52181ee5e9a6c536e08afd1511fc782b13b234e3555c03f28b2e0a8fb444d833",
+"table-across-page-break-repeated-header": "dab66ccbab1c57ed353be080d950cd59b40f830b12278a5f49b1f831a9e05da9",
 "table-inside-two-column-page": "8934bb06fdc447a4aa19a49af44d0cfc404bd21b4a77f193c20c2e5d28b6b6be",
 "table-of-contents-dot-leaders": "4ab254dfcbb90ac82477ea6ec2c07199a90c2f0b6449d9a7974268ce9117d744",
 "table-with-merged-cells": "8a325c438c202c3e0359b53e321103e4fbdafdf443db6137c734942df88c4e28",
@@ -245,5 +245,5 @@
 "two-tables-stacked-with-no-gap": "d7c55416db6a6c8de4fa7cbffded49fac92e8b2c6f83d69d1bbbdfdf044b31d1",
 "very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2026-12-24T02:01:26"
+"at": "2026-12-24T07:55:26"
 }

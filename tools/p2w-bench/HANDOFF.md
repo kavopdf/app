@@ -26,7 +26,7 @@ unfinished work, not as a result.
 
 ## The picture, in the words of the run that left it
 
-> Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.
+> STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).
 
 ## What the next run should do first
 
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| grouA-01 | group | A | which of the 14 undecided frozen defect-groups has a landable patch, a | 12:54 | 12:33 | running |  |
-| gateB-01 | gate | B | falsify the snapshot proxy-excuse change - is it kind-blind or non-dur | 12:54 | 12:40 | running |  |
 | margwhich of the 14 undecided defect groups has a live landable fix-01 | margin | which of the 14 undecided defect groups has a live landable fix | read 1163 findings; rank the 14 groups by leverage and name the one wi | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
 | 0411why an in-cell indent reduction adds two Google sheets-01 | 041122 | why an in-cell indent reduction adds two Google sheets | read the Account Opening Form census files; name the surplus sheets an | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
 | stagA-01 | stageB | A | which of the 12 undecided frozen rows can actually be closed, and in w | 15:41 | 15:20 | running |  |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | closread-01 | closed-classification | read | is defect-group-closed:symbol mis-filed against the stores | 07:05 | 00:55 | running |  |
 | defeB-05 | defect-group:colour | B | does a flow-text arm clear the 34 Google-only 13_text_colours failures | 09:45 | 09:25 | landed | tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md |
 | deferead-02 | defect-group:audit | read | is there any landable change left in the audit findings group | 09:45 | 09:25 | landed | tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md |
+| defeA-05 | defect-group:header-footer | A | census of the 30 documents failing 44_header_footer: single vs multi p | 13:56 | 08:20 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
+| defeB-06 | defect-group:header-footer | B | does the DocxWriter model carry the continuation-page top gap, and whi | 13:56 | 08:52 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:54` agent deployed: defect-group-big:measurement / B - does the Google render leg run from this pod, and what does one document cost in
-- `23:54` agent landed: defect-group-big:chars-missing / A -> FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md
-- `01:12` attempt 2 on defect-group:image -> lead (0/6 moved)
-- `01:13` agent deployed: defect-group-big:encoding / A - whether t12_word_invention measures a real defect or an instrument artefact
-- `01:13` agent deployed: defect-group:header-footer / B - whether the group is mis-named, empty or undecidable, and which document decides
 - `02:56` attempt 5 on defect-group-big:text-position -> reverted (3/244 moved)
 - `03:09` agent deployed: 18_displacement / A - is the per-line drift a function of the substitute face or of the run size?
 - `03:09` agent deployed: DocxWriter / B - is a per-face line-height table implementable at the spacing write site?
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:45` agent deployed: defect-group:audit / read - is there any landable change left in the audit findings group
 - `09:45` agent landed: defeB-05 /  -> tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md
 - `09:46` agent landed: deferead-02 /  -> tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md
+- `13:52` attempt 1 on defect-group:header-footer -> reverted (0/30 moved)
+- `13:56` agent deployed: defect-group:header-footer / A - census of the 30 documents failing 44_header_footer: single vs multi page, near-
+- `13:56` agent deployed: defect-group:header-footer / B - does the DocxWriter model carry the continuation-page top gap, and which Ctx fie
+- `13:56` agent landed: defeA-05 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
+- `13:56` agent landed: defeB-06 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
 
 ## Where the rest of the state lives
 

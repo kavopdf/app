@@ -2679,7 +2679,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2732,10 +2732,15 @@
     "at": "2026-12-24 08:14",
     "outcome": "reverted",
     "reason": "ATTEMPT 6 (24 Dec, this run) - THE AUTO LINE HEIGHT KEYED ON THE FACE IS ALSO REFUTED, BUT IT IS THE FIRST ARM THAT CLEARS THREE DOCUMENTS. Change: DocxWriter gained a property-gated per-face table (-Dp2w.autoEmFace=Face=em,...): autoEmFor(face) replaces AUTO_LINE_EM inside spacingFace(), and all four call sites pass the paragraph's face (flowRow faceOf(first), flowFromBox faceOf(b), table() face, cellParaXml cp.face). Built; with no property the bytes are identical to HEAD (verified on 3 documents, word/document.xml hashes equal). Arm: -Dp2w.autoEmFace=DejaVuSerif=1.20, whole corpus converted (variant-convert, 73 s), 63 of 244 .docx moved. Measured in Google on all 63 (gcheck, release p2w-autoemface-24dec, suffix aemface24, --build-from). RESULT: GAINED clean 3 - 310_court_judgment, 313_power_of_attorney, 321_auditors_report (the same three the global 1.20 arm cleared); LOST clean 1 - 315_gazette_notification; PAGE-COUNT REFUSED 5 - 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, eq-matrix-05, 370_offer_letter; 11 documents lost a check (23_line_pitch, 59_shape_anchor, 25_invisible_text, 43_within_10pt_x, 47_margins, 60_text_column_right_edge, 17_matched_runs), 5 gained one. REFUTED ON THE REFUSAL AND THE LOST CLEAN DOCUMENT: 0 -> 5 page-count refusals is a Stage A breach whatever the clean count does. CAVEAT, MEASURED: 4 of the 5 refusals (041122, Fillable, Prakashan, eq-matrix-05) are NOT caused by the property - ConvertAll with and without -Dp2w.autoEmFace emits the same word/document.xml for all four, so their bytes moved for another reason (the conversion environment differs between corpus-convert and variant-convert on these documents) and 370_offer_letter is the only refusal the property itself produced. The refutation stands on 370 (prop-changed and refused) plus 315 (lost clean). Reverted: source restored, engine rebuilt f909929be1cbc03c, corpus re-converted 244, Google store restored from the pre-arm copy, regress.py --check PASS. Next: the face is the right axis (3 gains, 1 loss against the global arm's 3 gains, 20 losses) but the change needs a scope that keeps 370_offer_letter on its page."
+   },
+   {
+    "at": "2026-12-24 11:45",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 7/10 (24 Dec) - THE DOWNWARD AUTO LINE BOX. Every autoEm arm in the ledger went UP (1.18 in the comment, 1.20 global, 1.20 per-face); none went below 1.15. The five documents whose 18_displacement ramp implies em 1.112-1.132 (cluster B: legal-pleading-us-01, 61_two_col_abstract_spanning, 27_two_column_left_short_txtpos, 53_single_space_body_15_headings, annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns) need the box SMALLER. Arm: -Dp2w.autoEm=1.12, property only, no source edit; variant-convert, 215 of 244 word/document.xml moved. Measured through Google Drive (gcheck, release p2w-autoem112-s72-24dec, suffix autoem112s72-24dec, jobs 4, 54 of the 72 sent completed before the 300s call limit): of the 44 documents failing ONLY 18_displacement plus the 28 currently clean, 3 gained (27 42/42, 53 42/42, 61 42/42) and 18 clean documents LOST (17, 18, 19, 24, 26, 315_gazette_notification, 31, 32, 37, 44, 45, 47, 48, 49, 51, 62, 70, checkbox-mixed-07) - net 28 -> 13 on the 54 measured. REFUTED. The tree is untouched (the property is the arm); the 54 arm records gcheck wrote were restored to the tree's own records (git checkout benchmarks/gverify benchmarks/gverify-lo), report back to 244 of 244 current, google 28 clean, libreoffice 74 clean. NOTE for the next run: gverify.collect() stamps an arm record with the TREE build's docxml, so an arm measured with --build-from reads as current on the tree - 31 clean was printed from arm bytes."
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-24T02:44Z",
+  "last_attempt": "2026-12-24T06:15Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
@@ -2785,6 +2790,18 @@
   "reset_at": "2026-12-23T05:13Z",
   "state": "open",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
+ },
+ "defect-group:audit": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 11:35",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1/6 (24 Dec) - defect-group:audit is an INFRA keyword bucket, and its only unlanded candidate is its own debug print. Changed DocxWriter.java:3539: the FLOW line printed overTw=ctx.flowTw-ctx.budgetTw beside writtenTw, two numbers that contradict each other (sign flipped on 041122 p6, 4050 tw apart per the group's own 17DEC audit). Now overTw=(writtenTw-budgetTw) and flowOverTw=(flowTw-budgetTw), inside the -Dp2w.debugFlow branch only. Built (engine 25b30c35f4b4858a), corpus converted 244/244: ZERO of 244 word/document.xml changed, so the change moves no document. But it also costs: the LibreOffice store carries no docxml, so a debug-only engine change makes the LO half read 0 of 244 current (gverify --report) even though the bytes are identical - the LO half cannot be proved current by bytes. Reverted (DocxWriter.java back to HEAD, engine f909929be1cbc03c, corpus reconverted 244/244), because a change that makes no document clean and makes one half unprovable is not landable. The group's other 14 files are refuted or already landed."
+   }
+  ],
+  "last_attempt": "2026-12-24T06:05Z",
+  "state": "open"
  },
  "defect-group:colour": {
   "attempts": 1,
@@ -7795,7 +7812,7 @@
   "why": "reached 3 attempts without closing"
  },
  "txt:eq-inline-01": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -7838,25 +7855,41 @@
     "at": "2026-12-24 07:00",
     "outcome": "reverted",
     "reason": "ATTEMPT 2 (24 Dec, this run) - THE MATE-ATTACH FIX RECOVERS ALL 19 LOST TOKENS AND PUSHES t01 92.3 -> 100.0, AND THE .txt STILL FAILS ON t04_structure. Change: PdfToWord.toParagraphs - record which row-mates addRowMates() actually attaches (new Line.mateAttached) and let the grouping loop skip a line only when (line.mate && line.mateAttached), so a claimed mate whose owner never started a paragraph is emitted as an ordinary line instead of dropped. Built engine 5fdbdeaf9adc3561, corpus converted 244/244 (4.0 min): 37 of 244 .docx changed (word/document.xml moved on 3: 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, eq-inline-01). .txt: eq-inline-01 t01_word_accuracy 92.3 -> 100.0 (19 lost tokens recovered, 3 new lines), but t04_structure now FAILS (source 16 rows, txt 36 lines, above the drawn-segment ceiling) where it passed at 33 lines at HEAD - so the document still fails exactly one check, t04 instead of t01, and .txt clean stays 240 of 244. GOOGLE (gcheck.py, tag p2w-mate-5fdbdeaf-24dec, suffix m24mate, 3 docs): 32/42 -> 32/42 on eq-inline-01, 26/47 -> 26/47 on 041122, 24/47 -> 24/47 on Fillable - no check gained, none lost. LO: same, 31/42, 29/47, 28/47. regress.py --check after the measurement refused ONE clause: google-safe, eq-inline-01 w:drawing 15 -> 16 (the recovered line carries a drawing). REVERTED: the extra drawing trips the google-safe ratchet and the .txt is still not clean, so nothing was committed; source reverted, engine rebuilt to f909929be1cbc03c, corpus re-converted, the 3 docs re-measured (suffix m24rev) and regress.py --check PASS. NEXT: the t04 ceiling is the toLines fragmentation at PdfToWord:4444 (outlier = max(6, median*0.85) cuts one drawn baseline at every inline-equation gap, 19 cuts on this page) - take that arm, not this one alone."
+   },
+   {
+    "at": "2026-12-24 11:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted.",
+    "total": null
    }
   ],
-  "last": "23 Dec 08:46",
+  "last": "24 Dec 11:08",
   "last_attempt": "2026-12-24T01:30Z",
-  "last_engine": "d891234b6+6fcf3667a0",
+  "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates.",
+  "reason": "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted.",
   "reasons": [
    "ARM 1, built and measured, REFUSED and reverted. Change: PdfToWord claim loop wrote b.mate=true (a claim treated as an attachment); changed to b.claimed, with mate set only where addRowMates really attaches. MEASURED: eq-inline-01 .txt 2060 -> 2324 chars, t01_word_accuracy 92.3 -> 100.0; txt gate PASSED full corpus (1 improved 400_comic_page_speech_bubbles rows 14->15, 0 worse). REFUSED by google_safe: the released line is emitted by DocxWriter as an anchored text box (containerOf != null -> anchorBox) which is the construct Google drops - eq-inline-01 w:drawing 15 -> 16, wp:anchor 15 -> 16. 4 docx changed in total. Reverted; no commit.",
-   "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates."
+   "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates.",
+   "ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragraph is no longer skipped by the grouping loop. Built 8 s (engine 352e71db1a80d162), corpus converted 244/244 in 4.2 min: 6 .docx changed (041122-Account_Opening_Form, 67_two_col_with_sidebar, 69_two_col_legal_numbered_clauses, Account_Opening_Form_Fillable_filled, eq-inline-01, eq-integral-04). TXT GATE: 240 -> 238 clean of 244 (WORSE). eq-inline-01 t01_word_accuracy is FIXED but t04_structure now FAILS (36 lines vs 33 at HEAD, ceiling 34.5), and two new failures appear: 69_two_col_legal_numbered_clauses and eq-integral-04 both t12_word_invention. Reverted."
   ],
   "requeues": 0,
-  "state": "open",
+  "skipped_at": "24 Dec 11:08",
+  "state": "skipped",
   "status": "OPEN",
-  "suspect": 1
+  "suspect": 1,
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "txt:eq-matrix-05": {
   "attempts": 2,

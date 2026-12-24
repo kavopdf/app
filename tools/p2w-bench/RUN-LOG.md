@@ -1,7 +1,6 @@
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:03 | fixer | slot claimed - fixer running |
-| 23 Dec 20:03 | fixer | slot claimed - fixer running |
 | 23 Dec 20:32 | fixer | slot claimed - fixer running |
 | 23 Dec 20:33 | fixer | slot claimed - fixer running |
 | 23 Dec 20:33 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 24 Dec 13:30 | fixer | slot claimed - fixer running |
 | 24 Dec 13:30 | fixer | slot claimed - fixer running |
 | 24 Dec 13:30 | fixer | slot claimed - fixer running |
+| 24 Dec 13:52 | fixer | attempt defect-group:header-footer -> reverted (0/30 moved) |

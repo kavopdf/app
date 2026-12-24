@@ -6,26 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:03 | fixer | build-engine | started |
-| 24 Dec 05:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:03 | fixer | build-engine | started |
-| 24 Dec 05:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:03 | fixer | claim | fixer claimed the slot |
-| 24 Dec 05:03 | fixer | build-engine | started |
-| 24 Dec 05:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:03 | fixer | build-engine | started |
-| 24 Dec 05:03 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:05 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 24 Dec 05:06 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
-| 24 Dec 05:07 | fixer | build-engine | started |
-| 24 Dec 05:07 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:07 | fixer | build-engine | started |
-| 24 Dec 05:07 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:07 | fixer | claim | fixer claimed the slot |
-| 24 Dec 05:07 | fixer | build-engine | started |
-| 24 Dec 05:07 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:07 | fixer | build-engine | started |
-| 24 Dec 05:07 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:09 | fixer | build-engine | started |
 | 24 Dec 05:09 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:10 | fixer | build-engine | started |
@@ -406,3 +386,23 @@
 | 24 Dec 13:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 13:30 | fixer | build-engine | started |
 | 24 Dec 13:30 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:36 | fixer | build-engine | started |
+| 24 Dec 13:36 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:41 | fixer | build-engine | started |
+| 24 Dec 13:41 | fixer | build-engine | started |
+| 24 Dec 13:41 | fixer | build-engine | engine built in 7s |
+| 24 Dec 13:41 | fixer | build-engine | started |
+| 24 Dec 13:41 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:46 | fixer | build-engine | started |
+| 24 Dec 13:46 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:47 | fixer | build-engine | started |
+| 24 Dec 13:47 | fixer | build-engine | engine built in 8s |
+| 24 Dec 13:47 | fixer | build-engine | started |
+| 24 Dec 13:47 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:51 | fixer | build-engine | started |
+| 24 Dec 13:51 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:51 | fixer | build-engine | started |
+| 24 Dec 13:51 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:52 | fixer | build-engine | started |
+| 24 Dec 13:52 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 13:52 | fixer | attempt | defect-group:header-footer -> reverted (0/30 moved) |

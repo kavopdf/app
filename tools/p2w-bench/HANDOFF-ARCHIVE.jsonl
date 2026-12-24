@@ -1989,3 +1989,10 @@
 {"_list": "notes", "_entry": {"at": "01:05", "text": "agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching"}}
 {"_list": "notes", "_entry": {"at": "01:05", "text": "agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers"}}
 {"_list": "notes", "_entry": {"at": "01:05", "text": "agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "01:05", "text": "agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "01:05", "text": "agent landed: open:bank-statement-5-pages / B -> FINDINGS/ROW-PITCH-DITHER-15TWIP-PERIOD-22DEC-agent.md"}}
+{"_list": "agents", "_entry": {"id": "grouA-01", "class": "group", "angle": "A", "question": "which of the 14 undecided frozen defect-groups has a landable patch, and the mechanism", "expected": "12:33", "deployed": "12:54", "status": "running", "finding": "", "deployed_at": "2026-12-23T12:54"}}
+{"_list": "notes", "_entry": {"at": "01:08", "text": "attempt 1 on txt:script-tamil-01 -> error"}}
+{"_list": "agents", "_entry": {"id": "gateB-01", "class": "gate", "angle": "B", "question": "falsify the snapshot proxy-excuse change - is it kind-blind or non-durable", "expected": "12:40", "deployed": "12:54", "status": "running", "finding": "", "deployed_at": "2026-12-23T12:54"}}
+{"_list": "notes", "_entry": {"at": "01:08", "text": "txt row localised: TxtWriter.appendPara's row join splits Indic words the docx keeps whole (FINDINGS/TXT-INDIC-WORD-SPLIT-IN-TXTWRITER-22DEC-fixer.md); second defect found - சென்னை arrives in the docx as செ்னனை, marks reordered, shared model not TxtWriter"}}
+{"_list": "notes", "_entry": {"at": "01:34", "text": "agent deployed: table-split-root-cause /  - "}}

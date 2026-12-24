@@ -1,59 +1,6 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 11:00 -> 11:03 IST · 3 min** (report.py's own window)
-
-## Stage: B (the frozen snapshot)
-
-| | |
-|---|---:|
-| Google refused | **0** of 244 |
-| LibreOffice refused | **0** of 244 |
-| `snapshot.py` frozen rows | 68 · **20 open · 1 undecided** (was 24 open · 2 undecided at the start of this run) |
-| `classpick.py` | refused: PENDING FIRST - 1 frozen row carries no attempt record (`defect-group:header-footer`) |
-
-Stage A is clear (0 refused on both renderers). Stage B is the work: the 68 rows frozen on 07 Dec.
-This run closed 4 of them, decided 1, and attempted 1 more.
-
-## What this run did
-
-**1. Five Google rows were stale behind a refusal record that was not the bytes the tree emits.**
-`305_vaccination_certificate` carried `page_count_refused` (2 pages for 1, `word/document.xml`
-`7647966d`) while the tree builds `110fce4e` - so `_done()` excluded it and `gverify --report` read
-"239 verified ... 0 refused" over a store holding a refusal. The same stale record made
-`pending.py`'s spent-row rule inert (`_refusals` was 1), which is why three regression rows at 5 of 5
-attempts were still being handed out as work. Four more rows carried docxml the 05:41 corpus rebuild
-no longer emitted. `gcheck.py` over release `p2w-remeas5-24dec` (suffix `remeas5-24dec`):
-**5 of 5 scored, 0 refused, 0 became clean.** Google now **244 of 244 current**, 0 refused, 28 clean;
-LibreOffice 244 of 244, 0 refused, 74 clean. Open frozen rows 24 -> 20 with no skip recorded.
-
-**2. `defect-group:audit` attempt 1 of 6** - the group is an INFRA keyword bucket; its only unlanded
-candidate is its own debug print (`DocxWriter.java:3539` printed `overTw = flowTw - budgetTw` beside
-`writtenTw`). Changed to the written height, built, corpus converted 244/244: **0 of 244
-`word/document.xml` moved**. It also cost the LO half its currency (LO records carry no `docxml`, so a
-debug-only engine edit turns libreoffice from 244 of 244 current to 0 of 244). **Reverted.**
-
-**3. `defect-group-big:text-position` attempt 7 of 10** - the downward auto line box,
-`-Dp2w.autoEm=1.12` (every earlier arm went up). 215 of 244 document.xml moved; 54 of the 72 key
-54 of the 72 key documents were scored before the 300 s call limit: **3 gained, 18 lost**
-(the 18 passed every check before the arm and no longer do; net 28 -> 13 on the 54).
-**REFUTED**, tree untouched.
-
-**4. One instrument bug found, not fixed:** `gverify.collect()` stamps an arm record with the TREE
-build's `docxml`, so an arm measured with `--build-from` reads as current on the tree - the report
-printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were restored from git.
-
-**Patches in hand: 0. Landed: 0.** No engine byte changed this run; the tree is
-`f909929be1cbc03c`.
-
-## Sub-agents: 2 deployed
-
-| Question | What it found |
-|:--|:--|
-| Is there a sub-family among the 44 docs failing only `18_displacement` that one safe change clears? | 4 clusters; cluster B (5 docs) needs the auto box SMALLER (em 1.112-1.132). No unrefuted lever in the ledger. The untried direction was autoEm below 1.15 - measured as attempt 3 and refuted. |
-| What is left in `defect-group:audit` and `defect-group:header-footer`? | audit is an INFRA keyword bucket, 0 patches, its only candidate is its own debug print; header-footer's one patch is a JUnit guard, not engine. Neither has a landable engine change. |
-
-
-
+**24 Dec 2026 · slot 13:24 → running IST · 32 min**
 
 
 ## Clean count
@@ -63,7 +10,7 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 11 min |
+| Age of that measurement | 140 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -80,9 +27,9 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 401 trifold thir, header-footer an - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (29 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-05, defeB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (31 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -92,13 +39,13 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group:header-footer` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:08 | **reverted** | 0/None | ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragrap |
+| 13:51 | **reverted** | 0/30 | ATTEMPT 1 (24 Dec, this run) - THE FOOTERGAP SHAVE LIFTS THE FOOT LINE OUT OF THE BAND, AND THE BAND CAP CLEARS PAGE 1 BUT NOT PAGE 2. Before: Google export of the tree's own build of balance-sheet-and-profit-loss (/scratch/work/exp/bsp-measure-24dec.pdf) - page 1 content ends 640.8 pt of 842 (sourc |
 
 ## Why nothing moved, in this run's own words
 
@@ -106,6 +53,8 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -128,7 +77,7 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 11:14** |
+| Measured | **2026-12-24 13:31** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -139,20 +88,19 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `eq-inline-01 txt third variant` |  | - | - | not recorded |
-| `401 trifold third arm` |  | - | - | not recorded |
-| `18_displacement sub-family cluster read` | Research | 11:47 | - | not recorded |
-| `header-footer and audit group read` | Explore | 11:47 | - | not recorded |
+| `defeA-05` | census of the 30 documents failing 44_header_footer: | 13:56 | 13:56 | not recorded |
+| `defeB-06` | does the DocxWriter model carry the continuation-pag | 13:56 | 13:56 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:00 → 11:03 · 3 min |
+| Slot window | 13:24 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **15.0 min** — from 13:36:43, after `Stage B: header-footer frozen row, measuring the foot gap mechanism` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 31 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,7 +108,10 @@ printed "31 clean, 244 of 244 current" from arm bytes. The 54 arm records were r
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
+| fix - diagnose and change the engine | **15 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `####` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -181,3 +132,43 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+
+## This run's own account - Stage B, `defect-group:header-footer` attempt 1 (reverted)
+
+**STAGE B.** Refusal counts, read from the store this run: **Google 0 of 243 refused (page count),
+LibreOffice 0 of 244** - Stage A is clear, so the work is the frozen snapshot, not a new class.
+Google clean **28**, LibreOffice clean **74** (both on the engine in the tree, f909929be1cbc03c).
+
+- **Frozen snapshot: 68 frozen, 20 still open, 0 undecided** - was 1 undecided when this run
+  claimed (`defect-group:header-footer` carried no attempt record and blocked `classpick.py` with
+  PENDING FIRST). It now carries attempt 1 and is decided.
+- **Row worked: `defect-group:header-footer`, attempt 1 of 6. Outcome reverted, 0 of 30 documents
+  moved. No row closed.**
+- **Two sub-agents deployed** (read-only, both recorded): `defeA-05` censused the 30 documents
+  failing `44_header_footer` - 13 single-page, 17 multi-page, and the 6 nearest-clean ones are all
+  multi-page, so `footPart()`'s single-page guard reaches at most 13 of the 30; `defeB-06` read the
+  engine for the continuation-page top gap and found the model carries it only as a local in four
+  writers (`DocxWriter.java:7207-7218`, `:7288-7297`, `:6194-6201`, `:6245-6251`, `:6799-6807`), with
+  `foldTopGapIntoMargin` single-page only (`:3549-3550`).
+
+### What was measured (Google, one Drive round trip per variant, exports kept in /scratch/work/exp/)
+
+| variant | Google pages | page 1 content ends | 44_header_footer |
+|---|---|---|---|
+| HEAD build | 2 (matches source) | 640.8 of 842 | FAIL - 4 of 8 repeating band lines lost |
+| shave removed (byte arm) | 3, empty page 2 | 840.8 | REFUSED |
+| page 1 capped, page 2 unshaved (byte arm) | 2 | 793.8 | PASS |
+| engine band cap (31 docx changed) | 2 | 782.0 | FAIL - only the 2 page-2 lines lost |
+
+The mechanism: the FOOTERGAP arm gives the whole `cellGrowTw` (4000 tw) out of the foot band's
+placement gap and Google lays the foot line at 635.8 instead of 811.4 (frac 0.75). The engine change
+capped the shave at `footBottomPt - 0.90*pageBudgetTw`; it cleared page 1 and not page 2 because
+`ctx.footBottomPt` is 816.46625 on both pages while Google lays the continuation page 17 pt higher.
+Reverted: it does not close the row and leaves 31 documents on an unmeasured engine. Corpus
+reconverted at HEAD (f909929be1cbc03c), `regress.py --check` PASS.
+
+Finding: `FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md`.
+Next attempt on this row: the same cap plus the continuation-page top gap (17 pt here).

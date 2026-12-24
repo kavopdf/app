@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-24 11:00
+# Fixer report - 2026-12-24 13:24
 
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 11:00 → 11:03 IST · 3 min**
+**24 Dec 2026 · slot 13:24 → running IST · 32 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 13 min |
+| Age of that measurement | 140 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 4 deployed vs no FINDINGS filename carries 401 trifold thir, header-footer an - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (29 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-05, defeB-06 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (31 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,13 +42,13 @@
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group:header-footer` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:08 | **reverted** | 0/None | ATTEMPT 3 of 3 (24 Dec, this run) - THE CLAIMED FLAG. Change: PdfToWord.toParagraphs claim loop set b.mate=true (a CLAIM treated as an attachment) -> new Line.claimed; mate is set only in addRowMates where a row-mate is really attached, so a claimed line whose owner never started a one-line paragrap |
+| 13:51 | **reverted** | 0/30 | ATTEMPT 1 (24 Dec, this run) - THE FOOTERGAP SHAVE LIFTS THE FOOT LINE OUT OF THE BAND, AND THE BAND CAP CLEARS PAGE 1 BUT NOT PAGE 2. Before: Google export of the tree's own build of balance-sheet-and-profit-loss (/scratch/work/exp/bsp-measure-24dec.pdf) - page 1 content ends 640.8 pt of 842 (sourc |
 
 ## Why nothing moved, in this run's own words
 
@@ -80,7 +80,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 11:14** |
+| Measured | **2026-12-24 13:31** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -91,20 +91,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `eq-inline-01 txt third variant` |  | - | - | not recorded |
-| `401 trifold third arm` |  | - | - | not recorded |
-| `18_displacement sub-family cluster read` | Research | 11:47 | - | not recorded |
-| `header-footer and audit group read` | Explore | 11:47 | - | not recorded |
+| `defeA-05` | census of the 30 documents failing 44_header_footer: | 13:56 | 13:56 | not recorded |
+| `defeB-06` | does the DocxWriter model carry the continuation-pag | 13:56 | 13:56 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:00 → 11:03 · 3 min |
+| Slot window | 13:24 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 51 |
+| Longest silence | **15.0 min** — from 13:36:43, after `Stage B: header-footer frozen row, measuring the foot gap mechanism` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 31 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,7 +111,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
+| fix - diagnose and change the engine | **15 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `####` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
