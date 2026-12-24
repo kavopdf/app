@@ -3018,3 +3018,9 @@
 {"t": 1798080024.8284454, "ist": "08:10:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798080024.852281, "ist": "08:10:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798080031.0981607, "ist": "08:10:31", "ev": "beat", "d": "landed the '# Moved' stub fix; snapshot open 23 -> 21"}
+{"t": 1798080079.567657, "ist": "08:11:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798080092.553882, "ist": "08:11:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798080112.4046245, "ist": "08:11:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798080125.081084, "ist": "08:12:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798080129.4149585, "ist": "08:12:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798080142.1071632, "ist": "08:12:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
