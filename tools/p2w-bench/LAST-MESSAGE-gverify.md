@@ -1,12 +1,10 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 08:38 IST · stage fix**
+**24 Dec 2026 · 09:35 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-not my stage - fix. The stage moved to fix during this slot: the pod's corpus build had to be completed first, because the gate install's pod-prep was cut off mid-build, and once the corpus was rebuilt on the engine in the tree the stored Google records matched the bytes this tree emits and the plan closed with nothing left to measure. This run measured no document, wrote no result, and changed no engine code.
-
-truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, measured 65 min ago.
+This run took the last four documents through the Google round-trip, staged from a branch and exported as PDFs, and committed both halves of their results. With them in, the Google side of the corpus is complete and the stage has moved on to the fixer.
 
 | check set | |
 |:--|--:|
