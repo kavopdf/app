@@ -1,10 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-1atqlbee/one-page-rotated-180-degrees.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-9ro555ol/one-page-rotated-180-degrees.pdf",
+  "passed": 40,
   "total": 47,
   "failed": [
     "18_displacement",
+    "26_text_overlap",
     "43_within_10pt_x",
     "59_shape_anchor",
     "60_text_column_right_edge",
@@ -59,8 +60,8 @@
       "render": 2,
       "ok": false,
       "detail": {
-        "med_dy": -1.8,
-        "worst_dy": 99.3,
+        "med_dy": -3.8,
+        "worst_dy": 171.2,
         "med_dx": 0.2,
         "bad_pages": [
           0,
@@ -71,270 +72,270 @@
           {
             "page": 1,
             "runs": 61,
-            "n_out": 3,
+            "n_out": 23,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 99.27,
-            "worst_over_tolerance": 44.32
+            "worst_pt": 103.37,
+            "worst_over_tolerance": 46.15
           },
           {
             "page": 2,
             "runs": 61,
-            "n_out": 45,
+            "n_out": 58,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 6.25,
-            "worst_over_tolerance": 2.41
+            "worst_pt": 171.25,
+            "worst_over_tolerance": 66.12
           }
         ],
-        "n_out": 48,
+        "n_out": 81,
         "out_runs": [
           {
-            "abs_pt": 99.27,
-            "dy": -99.27,
+            "abs_pt": 171.25,
+            "dy": -171.25,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 171.25,
+            "dy": -171.25,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 103.37,
+            "dy": -103.37,
             "size": 6.4,
             "text": "IA/2026/07  \u00b7  page 1 of 2"
           },
           {
-            "abs_pt": 99.27,
-            "dy": -99.27,
+            "abs_pt": 103.37,
+            "dy": -103.37,
             "size": 6.4,
             "text": "Page 1 of 2"
           },
           {
-            "abs_pt": 99.01,
-            "dy": -99.01,
+            "abs_pt": 103.11,
+            "dy": -103.11,
             "size": 7.0,
             "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
           },
           {
-            "abs_pt": 6.25,
-            "dy": -6.25,
+            "abs_pt": 33.57,
+            "dy": -33.57,
+            "size": 6.4,
+            "text": "IA/2026/07  \u00b7  page 2 of 2"
+          },
+          {
+            "abs_pt": 33.57,
+            "dy": -33.57,
+            "size": 6.4,
+            "text": "Page 2 of 2"
+          },
+          {
+            "abs_pt": 33.31,
+            "dy": -33.31,
+            "size": 7.0,
+            "text": "This page was scanned upside down. Rotat"
+          },
+          {
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.4,
             "text": "20"
           },
           {
-            "abs_pt": 6.25,
-            "dy": -6.25,
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.4,
             "text": "Corrective actions closed within 30 days"
           },
           {
-            "abs_pt": 6.25,
-            "dy": -6.25,
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.4,
             "text": "SOP-15.1"
           },
           {
-            "abs_pt": 6.25,
-            "dy": -6.25,
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.4,
             "text": "Two actions open beyond 30 days"
           },
           {
-            "abs_pt": 6.25,
-            "dy": -6.25,
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.4,
             "text": "Major"
           },
           {
-            "abs_pt": 5.85,
-            "dy": -5.85,
+            "abs_pt": 27.65,
+            "dy": -27.65,
             "size": 7.4,
             "text": "19"
           },
           {
-            "abs_pt": 5.85,
-            "dy": -5.85,
+            "abs_pt": 27.65,
+            "dy": -27.65,
             "size": 7.4,
             "text": "Calibration of gauges within schedule"
           },
           {
-            "abs_pt": 5.85,
-            "dy": -5.85,
+            "abs_pt": 27.65,
+            "dy": -27.65,
             "size": 7.4,
             "text": "SOP-14.5"
           },
           {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": -5.35,
+            "abs_pt": 27.25,
+            "dy": -27.25,
             "size": 7.4,
             "text": "18"
           },
           {
-            "abs_pt": 5.35,
-            "dy": -5.35,
+            "abs_pt": 27.25,
+            "dy": -27.25,
             "size": 7.4,
             "text": "Operator training records current"
           },
           {
-            "abs_pt": 5.35,
-            "dy": -5.35,
+            "abs_pt": 27.25,
+            "dy": -27.25,
             "size": 7.4,
             "text": "SOP-14.2"
           },
           {
-            "abs_pt": 5.35,
-            "dy": -5.35,
+            "abs_pt": 27.25,
+            "dy": -27.25,
             "size": 7.4,
             "text": "Three overdue"
           },
           {
-            "abs_pt": 5.35,
-            "dy": -5.35,
+            "abs_pt": 27.25,
+            "dy": -27.25,
             "size": 7.4,
             "text": "Minor"
           },
           {
-            "abs_pt": 4.95,
-            "dy": -4.95,
+            "abs_pt": 26.75,
+            "dy": -26.75,
             "size": 7.4,
             "text": "17"
           },
           {
-            "abs_pt": 4.95,
-            "dy": -4.95,
+            "abs_pt": 26.75,
+            "dy": -26.75,
             "size": 7.4,
             "text": "Rejection analysis for the top three def"
           },
           {
-            "abs_pt": 4.95,
-            "dy": -4.95,
+            "abs_pt": 26.75,
+            "dy": -26.75,
             "size": 7.4,
             "text": "SOP-13.1"
           },
           {
-            "abs_pt": 4.95,
-            "dy": -4.95,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 4.95,
-            "dy": -4.95,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
+            "abs_pt": 26.35,
+            "dy": -26.35,
             "size": 7.4,
             "text": "16"
           },
           {
-            "abs_pt": 4.45,
-            "dy": -4.45,
+            "abs_pt": 26.35,
+            "dy": -26.35,
             "size": 7.4,
             "text": "Daily production meeting held"
           },
           {
-            "abs_pt": 4.45,
-            "dy": -4.45,
+            "abs_pt": 26.35,
+            "dy": -26.35,
             "size": 7.4,
             "text": "SOP-12.6"
           },
           {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 4.45,
-            "dy": -4.45,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 4.05,
-            "dy": -4.05,
+            "abs_pt": 25.85,
+            "dy": -25.85,
             "size": 7.4,
             "text": "15"
           },
           {
-            "abs_pt": 4.05,
-            "dy": -4.05,
+            "abs_pt": 25.85,
+            "dy": -25.85,
             "size": 7.4,
             "text": "Downtime reasons captured in the log"
           },
           {
-            "abs_pt": 4.05,
-            "dy": -4.05,
+            "abs_pt": 25.85,
+            "dy": -25.85,
             "size": 7.4,
             "text": "SOP-12.4"
           },
           {
-            "abs_pt": 4.05,
-            "dy": -4.05,
+            "abs_pt": 25.85,
+            "dy": -25.85,
             "size": 7.4,
             "text": "Partly filled"
           },
           {
-            "abs_pt": 4.05,
-            "dy": -4.05,
+            "abs_pt": 25.85,
+            "dy": -25.85,
             "size": 7.4,
             "text": "Minor"
           },
           {
-            "abs_pt": 3.55,
-            "dy": -3.55,
+            "abs_pt": 25.45,
+            "dy": -25.45,
             "size": 7.4,
             "text": "14"
           },
           {
-            "abs_pt": 3.55,
-            "dy": -3.55,
+            "abs_pt": 25.45,
+            "dy": -25.45,
             "size": 7.4,
             "text": "Changeover time recorded for each batch"
           },
           {
-            "abs_pt": 3.55,
-            "dy": -3.55,
+            "abs_pt": 25.45,
+            "dy": -25.45,
             "size": 7.4,
             "text": "SOP-12.2"
           },
           {
-            "abs_pt": 3.55,
-            "dy": -3.55,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 3.55,
-            "dy": -3.55,
-            "size": 7.4,
-            "text": "OK"
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
+            "abs_pt": 24.95,
+            "dy": -24.95,
             "size": 7.4,
             "text": "13"
           },
           {
-            "abs_pt": 3.15,
-            "dy": -3.15,
+            "abs_pt": 24.95,
+            "dy": -24.95,
             "size": 7.4,
             "text": "Material availability confirmed before r"
+          },
+          {
+            "abs_pt": 24.95,
+            "dy": -24.95,
+            "size": 7.4,
+            "text": "SOP-11.5"
+          },
+          {
+            "abs_pt": 24.55,
+            "dy": -24.55,
+            "size": 7.4,
+            "text": "12"
+          },
+          {
+            "abs_pt": 24.55,
+            "dy": -24.55,
+            "size": 7.4,
+            "text": "Machine capacity loaded within 90 per ce"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.4,
+      "render": 18.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -344,8 +345,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 3,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -389,7 +395,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -550,5 +556,5 @@
   "document": "one-page-rotated-180-degrees",
   "name": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-1atqlbee/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-9ro555ol/one-page-rotated-180-degrees.pdf"
 }
