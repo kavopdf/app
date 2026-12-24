@@ -1,10 +1,12 @@
 # P2W Google Verify - Run Report
 
-**25 Dec 2026 · 00:34 IST · stage fix**
+**25 Dec 2026 · 01:41 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-What this run did: the three documents still without a Google result were staged from a pushed branch, converted in Drive, exported and collected, closing the Google side on the whole corpus. The LibreOffice side was already complete, so no backlog needed filling. The stage has moved on to fix.
+This run re-measured the documents whose stored Google verdict described bytes this tree does not build - the release the previous run measured from carried a skeleton document.xml. They were re-measured from the tree's own build, the results committed, and the Google side is now complete on the whole corpus; the stage has moved off measure-google.
+
+truthnow.py: clean 28 of 244, engine f909929be1cbc03c, measured 0 min ago.
 
 | check set | |
 |:--|--:|
@@ -19,10 +21,6 @@ What this run did: the three documents still without a Google result were staged
 | clean in Google | **28** |
 | of those, clean against the full current set | **28** |
 | passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
-
-The clean count, from the tool that owns it:
-
-truthnow.py: clean 28 of 244, engine f909929be1cbc03c, measured 1 min ago
 
 ## Checks Google fails and LibreOffice does not
 
