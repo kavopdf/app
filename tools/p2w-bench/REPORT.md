@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 17:02 → running IST · 25 min**
+**24 Dec 2026 · slot 17:02 → running IST · 29 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 113 min |
+| Age of that measurement | 117 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (35 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,13 +48,24 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:20 | **lead** | None/None | ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply |
+| 17:28 | **lead** | None/None | ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement rec |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved a document this run because the two attempts this slot made are pipeline-accounting
+> fixes on `defect-group-big:ledger`, not engine changes: report.py printed "Clean against the full
+> current set: 0 of those 28" and "1 check from clean: 44" while the store says 28 of 28 and 40. The
+> engine (`f909929be1cbc03c`) and the converted corpus were not touched, so no verdict changed - and
+> the document-side levers left on the frozen rows are the ones the findings already measure and
+> refute (per-face autoEm clears 3 and loses 1 clean + 1 refusal; flowBox clears 1 clean and loses 1
+> LO check on admit-card; 401's table-row construct is unbuilt with 1 attempt left).
+>
+> The frozen gate is still 20 of 68 rows open. `defect-group-big:ledger` moved 5 -> 7 of 10.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing landed because the one arm this run built clears a check and then fails the construct
@@ -79,6 +90,8 @@
 > loses almost the whole shave. Cap at min(cellGrowTw, overrunTw, room) with
 > overrunTw = autoTw + cellGrowTw - pageBudgetTw, and measure 326 and 381 in Google first.
 
+Accounts share 13% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -92,18 +105,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-06` | is there a landable candidate left in the annotation | 17:31 | - | - |
+| `defeB-07` | independent verification of the checks_stamp claim | 17:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 25 min |
+| Slot window | 17:02 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
+| Tool beats | 79 |
 | Longest silence | **8.4 min** — from 17:10:34, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 22 = 37%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **11 min of 28 = 39%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,10 +127,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `#########` |
 | build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **8 min** | `#######` |
-| record - attempt, handoff, class rows | **3 min** | `###` |
+| fix - diagnose and change the engine | **11 min** | `#########` |
+| record - attempt, handoff, class rows | **4 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

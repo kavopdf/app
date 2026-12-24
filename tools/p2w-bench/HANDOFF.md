@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 157 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| stagA-01 | stageB | A | which of the 12 undecided frozen rows can actually be closed, and in w | 15:41 | 15:20 | running |  |
-| txtcB-01 | txtcount | B | is the txt leg at 149, 233 or something else, and which tool owns the  | 15:41 | 15:24 | running |  |
 | textA-01 | text-position | A | is the auto rewrite what displaces the lines on a rewritten page | 20:50 | 14:50 | running |  |
 | tablB-02 | table | B | which single check clears the most documents besides 18_displacement | 20:50 | 15:40 | running |  |
 | charA-01 | chars-missing | A | which hypotheses the 33 recorded findings already measured and refuted | 22:09 | 21:20 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | defeB-06 | defect-group:header-footer | B | does the DocxWriter model carry the continuation-page top gap, and whi | 13:56 | 08:52 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
 | frozA-01 | frozen-row readiness audit | A | which of the 21 open frozen rows is closest to closable: header-footer | 15:56 | 15:47 | running |  |
 | contB-01 | continuation-page top gap in DocxWriter | B | read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block | 15:56 | 15:49 | running |  |
+| defeA-06 | defect-group-big:annotation | A | is there a landable candidate left in the annotation group | 17:31 | no landable candidate: .txt side and markup ink already in the tree | running |  |
+| defeB-07 | defect-group-big:ledger | B | independent verification of the checks_stamp claim | 17:31 | claim TRUE: 28 of 28 clean carry the current stamp | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:25` agent deployed: defect-group-big:encoding / A - is a census rebuilt from get_texttrace plus /ActualText feasible, and what is th
-- `04:25` agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change
 - `05:10` attempt 1 on defect-group-big:ledger -> lead
 - `05:13` attempt 2 on defect-group-big:ledger -> lead
 - `05:20` attempt 3 on defect-group-big:ledger -> lead
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:56` agent deployed: continuation-page top gap in DocxWriter / B - read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block; no Ctx f
 - `17:20` attempt 6 on defect-group-big:ledger -> lead
 - `17:29` attempt 7 on defect-group-big:ledger -> lead
+- `17:31` agent deployed: defect-group-big:annotation / A - is there a landable candidate left in the annotation group
+- `17:31` agent deployed: defect-group-big:ledger / B - independent verification of the checks_stamp claim
 
 ## Where the rest of the state lives
 

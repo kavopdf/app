@@ -1,16 +1,58 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 17:02 → running IST · 25 min**
+**24 Dec 2026 · slot 17:02 → running IST · 29 min**
 
+## Stage: B - the frozen snapshot
 
-## Clean count
+| | count |
+|---|---:|
+| Google refused (page count) | **0** of 244 |
+| LibreOffice refused (page count) | **0** of 244 |
+| Frozen snapshot | 68 frozen, **20 still open**, 0 undecided |
+
+Both refusal counts are 0, so no [page-count] row is the work; `classpick.py` refuses with
+`PENDING FIRST: 20 frozen row(s) still open`.
+
+## Clean count, both renderers
+
+| | on the engine in the tree | across all engines |
+|---|---:|---:|
+| **Google (primary)** | **28** of 244 | **28** of 244 |
+| **LibreOffice (secondary)** | **74** of 244 | **74** of 244 |
+
+## Attempts: 2, both on `defect-group-big:ledger` (5/10 -> 7/10)
+
+| attempt | what was wrong | before -> after |
+|---|---|---|
+| 6/10 | report.py and cronreport.py judged "the full current set" as total == max(totals); the same check code yields total 41/42/44/47 per document | "Clean against the full current set" **0 of 28 -> 28 of 28** |
+| 6/10 | FIXER-BRIEF charter said 211 scored in Google, the stores say 212 | charter.py --check exit 1 -> exit 0; self-check "1 disagreement" -> every field agrees with its second source |
+| 7/10 | the distance-to-clean row scoped by the docxml byte proof only and never read checks_stamp; 4 of 44 solo-18_displacement records carry the PREVIOUS verify_google.py stamp | 1 check from clean **44 -> 40**, 2 checks **48 -> 41**, 3 or more **124 -> 103** |
+
+**Patches in hand: 0. Engine patches landed: 0.** Commits `b41c77a64`, `f84f648a7`; finding
+`FINDINGS/24DEC-THE-REPORT-SAID-0-OF-28-ON-THE-CURRENT-CHECK-SET-AND-THE-ANSWER-WAS-28-24DEC-fixer.md`.
+`regress.py --check` PASS after each (no document worse); `selfcheck.py --save`: 219 tools, 195
+start, 0 broken, 24 unknown.
+
+**Rows closed: 0 frozen rows.** 20 of 68 still open.
+
+**Sub-agents: 2** - `defeA-06` read `defect-group-big:annotation` and found no landable candidate
+(.txt side and markup ink already in the tree; no check grades markup ink); `defeB-07` independently
+re-derived the checks_stamp numbers from a fresh clone and confirmed 28 of 28 clean carry the
+current stamp (claim TRUE).
+
+## What remains
+
+20 frozen rows open (17 defect-groups + `open:401_trifold_brochure`); `18_displacement` is the solo
+class on 40 documents; the remaining engine levers are the refuted ones the findings name (per-face
+autoEm, flowBox, 401 table-row construct). `.txt` is 240 of 244.
+
 
 | | |
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 113 min |
+| Age of that measurement | 116 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -29,7 +71,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (35 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -45,13 +87,24 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 17:20 | **lead** | None/None | ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply |
+| 17:28 | **lead** | None/None | ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement rec |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved a document this run because the two attempts this slot made are pipeline-accounting
+> fixes on `defect-group-big:ledger`, not engine changes: report.py printed "Clean against the full
+> current set: 0 of those 28" and "1 check from clean: 44" while the store says 28 of 28 and 40. The
+> engine (`f909929be1cbc03c`) and the converted corpus were not touched, so no verdict changed - and
+> the document-side levers left on the frozen rows are the ones the findings already measure and
+> refute (per-face autoEm clears 3 and loses 1 clean + 1 refusal; flowBox clears 1 clean and loses 1
+> LO check on admit-card; 401's table-row construct is unbuilt with 1 attempt left).
+>
+> The frozen gate is still 20 of 68 rows open. `defect-group-big:ledger` moved 5 -> 7 of 10.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing landed because the one arm this run built clears a check and then fails the construct
@@ -76,6 +129,8 @@
 > loses almost the whole shave. Cap at min(cellGrowTw, overrunTw, room) with
 > overrunTw = autoTw + cellGrowTw - pageBudgetTw, and measure 326 and 381 in Google first.
 
+Accounts share 13% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -89,18 +144,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-06` | is there a landable candidate left in the annotation | 17:31 | - | - |
+| `defeB-07` | independent verification of the checks_stamp claim | 17:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:02 → running · 25 min |
+| Slot window | 17:02 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
+| Tool beats | 79 |
 | Longest silence | **8.4 min** — from 17:10:34, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 22 = 37%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **11 min of 28 = 39%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,10 +166,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `#########` |
 | build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **8 min** | `#######` |
-| record - attempt, handoff, class rows | **3 min** | `###` |
+| fix - diagnose and change the engine | **11 min** | `#########` |
+| record - attempt, handoff, class rows | **4 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

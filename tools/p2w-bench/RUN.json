@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 3,
+ "agents": [
+  "defeA-06",
+  "defeB-07"
+ ],
+ "attempts": 2,
  "class": "defect-group-big:ledger",
  "docs_improved": 0,
  "ended": null,

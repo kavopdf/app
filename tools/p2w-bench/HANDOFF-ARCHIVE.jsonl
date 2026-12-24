@@ -2002,3 +2002,7 @@
 {"_list": "agents", "_entry": {"id": "0411why an in-cell indent reduction adds two Google sheets-01", "class": "041122", "angle": "why an in-cell indent reduction adds two Google sheets", "question": "read the Account Opening Form census files; name the surplus sheets and the untried experiment", "expected": "15 min", "deployed": "14:19", "status": "landed", "finding": "FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md", "deployed_at": "2026-12-23T14:19", "landed_at": "2026-12-23T14:20"}}
 {"_list": "notes", "_entry": {"at": "01:37", "text": "attempt 2 on txt:Prakashan_Print_Fidelity_Handbook -> reverted"}}
 {"_list": "notes", "_entry": {"at": "01:41", "text": "attempt 1 on txt:eq-matrix-05 -> reverted"}}
+{"_list": "notes", "_entry": {"at": "03:20", "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"}}
+{"_list": "agents", "_entry": {"id": "stagA-01", "class": "stageB", "angle": "A", "question": "which of the 12 undecided frozen rows can actually be closed, and in what order", "expected": "15:20", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-23T15:41"}}
+{"_list": "notes", "_entry": {"at": "03:21", "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"}}
+{"_list": "agents", "_entry": {"id": "txtcB-01", "class": "txtcount", "angle": "B", "question": "is the txt leg at 149, 233 or something else, and which tool owns the true number", "expected": "15:24", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-23T15:41"}}
