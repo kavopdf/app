@@ -2437,7 +2437,7 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 12:49",
@@ -2453,9 +2453,30 @@
     "at": "2026-12-25 00:20",
     "outcome": "reverted",
     "reason": "ATTEMPT 3 (24 Dec) - THE 415 EXACT-HAIRLINE PROBE, RENDERED ON BOTH LEGS. Hand-edited 415_inline_images.docx (no engine change, no verdict written: gone.py --no-collect, releases p2w-arm415-exactbox-24dec / p2w-arm415b-autobox-24dec). Probe A: both flow paragraphs w:line=240 lineRule=auto, before 311/147 -> Google gap 31.99 -> 20.00 pt (source 19.99) but med_dy 27.23 (worse; the raised before), LO 28.43. Probe B: A plus w:pgMar w:top 5230 -> 5004 tw (250.2 pt = source first text top 250.18) -> Google med_dy 0.39, verify_google.compare with its own docx 42/42 failed [] (HEAD 41/42, 18_displacement only), LO 3.02 -> 1.52. So the falsifier did not fire: Google lays the declared auto pitch; the exact hairline is the charge. NOT LANDED: one document, hand-edited; the class fix is the engine's flow-line emitter (line=240 auto, before = pitch - 1.149em) plus the ink ascent at the first-line sites (DocxWriter.java:6195/6246/6803/7215/7292, agent read: 44 of 44 hairline-exact-first-para docs fail 18_displacement, median first-line dy 11.10 pt), then full corpus convert + regress + gverify --restamp-changed. FINDINGS/24DEC-415-EXACT-HAIRLINE-PROBE-SAYS-LINE-AUTO-AND-TOP-MARGIN-24DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 01:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: the column reorder is admitted only when the natural order alternates - t16 clears on"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ATTEMPT 4/10 (25 Dec 01:2x IST) - THE SLOT COULD NOT BE CLAIMED. Measured 24 Dec 19:25 UTC: api.adoptium.net served an HTML 'Adoptium API temporarily offline' page; curl exited 0; build-engine.sh's tar xzf died 'Error is not recoverable'; regress.py --check printed 'corpus : could not be built (1)'; the pre-push hook refused every push; round.py --claim-fixer reported 'the claim never reached origin' four times over 15 minutes on a free slot. Cause: a fresh pod has no javac, and both build-engine.sh and jdk-fetch.sh fetched the JDK from ONE url with no fallback and no check that the download was a tar. Change: jdk-fetch.sh tries adoptium -> Oracle 17.0.12 archive -> Temurin GitHub release (all three probed HTTP 206 on this pod), rejects any download 'tar tzf' cannot read; build-engine.sh's duplicate inline download replaced by a call to jdk-fetch.sh. Measured after: with the JDK removed jdk-fetch.sh printed the adoptium HTML, fell through to Oracle, installed 17.0.12, exit 0; build-engine.sh exit 0; regress.py --check PASS; claim succeeded at 01:10. Pipeline-only: no engine source touched, 0 documents moved. Outcome lead because this is a pipeline fix, not a document fix.",
+    "total": 0
    }
   ],
+  "last": "25 Dec 01:16",
   "last_attempt": "2026-12-24T18:50Z",
+  "last_engine": "7e51a9136",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "ATTEMPT 4/10 (25 Dec 01:2x IST) - THE SLOT COULD NOT BE CLAIMED. Measured 24 Dec 19:25 UTC: api.adoptium.net served an HTML 'Adoptium API temporarily offline' page; curl exited 0; build-engine.sh's tar xzf died 'Error is not recoverable'; regress.py --check printed 'corpus : could not be built (1)'; the pre-push hook refused every push; round.py --claim-fixer reported 'the claim never reached origin' four times over 15 minutes on a free slot. Cause: a fresh pod has no javac, and both build-engine.sh and jdk-fetch.sh fetched the JDK from ONE url with no fallback and no check that the download was a tar. Change: jdk-fetch.sh tries adoptium -> Oracle 17.0.12 archive -> Temurin GitHub release (all three probed HTTP 206 on this pod), rejects any download 'tar tzf' cannot read; build-engine.sh's duplicate inline download replaced by a call to jdk-fetch.sh. Measured after: with the JDK removed jdk-fetch.sh printed the adoptium HTML, fell through to Oracle, installed 17.0.12, exit 0; build-engine.sh exit 0; regress.py --check PASS; claim succeeded at 01:10. Pipeline-only: no engine source touched, 0 documents moved. Outcome lead because this is a pipeline fix, not a document fix.",
+  "reasons": [
+   "ATTEMPT 4/10 (25 Dec 01:2x IST) - THE SLOT COULD NOT BE CLAIMED. Measured 24 Dec 19:25 UTC: api.adoptium.net served an HTML 'Adoptium API temporarily offline' page; curl exited 0; build-engine.sh's tar xzf died 'Error is not recoverable'; regress.py --check printed 'corpus : could not be built (1)'; the pre-push hook refused every push; round.py --claim-fixer reported 'the claim never reached origin' four times over 15 minutes on a free slot. Cause: a fresh pod has no javac, and both build-engine.sh and jdk-fetch.sh fetched the JDK from ONE url with no fallback and no check that the download was a tar. Change: jdk-fetch.sh tries adoptium -> Oracle 17.0.12 archive -> Temurin GitHub release (all three probed HTTP 206 on this pod), rejects any download 'tar tzf' cannot read; build-engine.sh's duplicate inline download replaced by a call to jdk-fetch.sh. Measured after: with the JDK removed jdk-fetch.sh printed the adoptium HTML, fell through to Oracle, installed 17.0.12, exit 0; build-engine.sh exit 0; regress.py --check PASS; claim succeeded at 01:10. Pipeline-only: no engine source touched, 0 documents moved. Outcome lead because this is a pipeline fix, not a document fix."
+  ],
   "state": "open"
  },
  "defect-group-big:header-footer": {
@@ -3021,13 +3042,13 @@
    },
    {
     "at": "2026-12-24 19:36",
-    "outcome": "kept",
-    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED. || RECORD CORRECTED 25 Dec: this attempt LANDED. TxtWriter.java lines 890-911 carry the alternation gate (bestCount >= 0.8f*rightParas, else colParas>=3 && bestCount>=0.8*colParas && bestAlt>=8), the run's own report records 'kept 2/7' and 'full .txt gate PASSED', and regress.py --check passed on scope txt. The outcome field said reverted while the code carried the change, so the next run would have re-proposed a landed arm.",
     "moved": {
      "documents_moved": 2,
      "of": 7,
      "t16_cleared": 2
-    }
+    },
+    "outcome": "kept",
+    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED. || RECORD CORRECTED 25 Dec: this attempt LANDED. TxtWriter.java lines 890-911 carry the alternation gate (bestCount >= 0.8f*rightParas, else colParas>=3 && bestCount>=0.8*colParas && bestAlt>=8), the run's own report records 'kept 2/7' and 'full .txt gate PASSED', and regress.py --check passed on scope txt. The outcome field said reverted while the code carried the change, so the next run would have re-proposed a landed arm."
    }
   ],
   "last_attempt": "2026-12-24T14:06Z",

@@ -1341,34 +1341,6 @@
   "failed": 0,
   "failed_ids": []
  },
- "hand-note-mixed-03": {
-  "applicable": 3,
-  "baseline_failed": 0,
-  "cause": "clean",
-  "failed": 0,
-  "failed_ids": []
- },
- "hand-note-plain-02": {
-  "applicable": 5,
-  "baseline_failed": 0,
-  "cause": "clean",
-  "failed": 0,
-  "failed_ids": []
- },
- "hand-note-ruled-01": {
-  "applicable": 3,
-  "baseline_failed": 0,
-  "cause": "clean",
-  "failed": 0,
-  "failed_ids": []
- },
- "hand-note-stamp-04": {
-  "applicable": 3,
-  "baseline_failed": 0,
-  "cause": "clean",
-  "failed": 0,
-  "failed_ids": []
- },
  "insurance-policy-schedule": {
   "applicable": 10,
   "baseline_failed": 0,

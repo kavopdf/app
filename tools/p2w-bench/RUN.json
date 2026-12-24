@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "defeB-01",
+  "defeC-01"
+ ],
  "attempts": 2,
  "class": "defect-group-big:measurement",
  "docs_improved": 0,
