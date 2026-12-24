@@ -391,10 +391,6 @@
  "notes": [
   {
    "at": "15:41",
-   "text": "agent deployed: stageB / A - which of the 12 undecided frozen rows can actually be closed, and in what order"
-  },
-  {
-   "at": "15:41",
    "text": "agent deployed: txtcount / B - is the txt leg at 149, 233 or something else, and which tool owns the true numbe"
   },
   {
@@ -628,6 +624,10 @@
   {
    "at": "01:37",
    "text": "attempt 5 on defect-group-big:gate -> lead"
+  },
+  {
+   "at": "04:25",
+   "text": "attempt 3 on defect-group:colour -> reverted"
   }
  ],
  "plan": "",

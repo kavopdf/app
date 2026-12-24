@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:56` agent deployed: defect-group:header-footer / B - does the DocxWriter model carry the continuation-page top gap, and which Ctx fie
 - `13:56` agent landed: defeA-05 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
 - `13:56` agent landed: defeB-06 /  -> FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md
 - `15:56` agent deployed: frozen-row readiness audit / A - which of the 21 open frozen rows is closest to closable: header-footer (measured
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:33` agent deployed: defect-group-big:gate / B - is the frozen snapshot count right and are any of the 18 open rows already close
 - `01:33` agent deployed: defect-group-big:measurement / C - is the 18_displacement check measuring the right quantity on the 44 one-check do
 - `01:37` attempt 5 on defect-group-big:gate -> lead
+- `04:25` attempt 3 on defect-group:colour -> reverted
 
 ## Where the rest of the state lives
 
