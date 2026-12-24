@@ -1236,7 +1236,19 @@ def claim(name):
         # Checked before the window, because the window is measured from this same beat: a dead run
         # and a live one both look "recent" until the beat itself ages out, and the beat is the only
         # thing that says whether anyone is home.
-        if _beats and max(_beats) > 0:
+        # A BEAT THAT PREDATES THE CLAIM SAYS NOTHING ABOUT THIS CLAIM.
+        #
+        # Measured 24 Dec, TIMELINE.jsonl: 00:17:19 "fixer claimed the slot" and 00:17:26 "dead
+        # claim cleared by a new claim - ran 1 min, found dead, no beat" - seven seconds. Same at
+        # 05:03:33 -> 05:03:41. A fresh claim has no beat of its own yet (the run clones, installs,
+        # reads the briefs first), so max(_beats) is the PREVIOUS run's last beat, already older
+        # than BEACON_MAX_MIN - and this branch read that as "no live witness" and handed the slot
+        # to the next fire immediately. The 15-minute start-up grace on the next line never got a
+        # chance to apply, because `newest` had already been zeroed here.
+        #
+        # So the beacon test is only about a beat this claim actually made. When the newest beat
+        # predates the claim, there is nothing to age out and the grace below decides.
+        if _beats and max(_beats) > 0 and max(_beats) >= _claim_ts:
             _beat_age = (time.time() - max(_beats)) / 60.0
             if _beat_age > BEACON_MAX_MIN:
                 newest = 0            # no live witness: the claim is reclaimable now
