@@ -1099,5 +1099,24 @@
   "duration_min": 1.7,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "started_ts": 1798151104.9679692,
+  "started": "03:55",
+  "window_for_claim": 1798151104.9679692,
+  "ended_ts": 1798154783.379963,
+  "ended": "(never)",
+  "attempts": 2,
+  "kept": 0,
+  "agents": [
+   "defeA-01",
+   "defeA-02"
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 61.3,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
