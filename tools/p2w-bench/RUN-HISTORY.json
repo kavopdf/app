@@ -1100,7 +1100,7 @@
   "started_ts": 1798071390.8842077,
   "started": "05:46",
   "window_for_claim": 1798071390.8842077,
-  "ended_ts": 1798073893.393433,
+  "ended_ts": 1798073908.8739896,
   "ended": "(never)",
   "attempts": 0,
   "kept": 0,
@@ -1111,7 +1111,7 @@
   "class": "",
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 41.7,
+  "duration_min": 42.0,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
