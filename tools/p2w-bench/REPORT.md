@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 17:56 → running IST · 26 min**
+**24 Dec 2026 · slot 17:56 → running IST · 38 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 46 min |
+| Age of that measurement | 59 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing moved a document this run because the two attempts this slot made are pipeline-accounting
 > fixes on `defect-group-big:ledger`, not engine changes: report.py printed "Clean against the full
 > current set: 0 of those 28" and "1 check from clean: 44" while the store says 28 of 28 and 40. The
@@ -98,7 +100,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 18:22** |
+| Measured | **2026-12-24 18:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -113,7 +115,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:56 → running · 26 min |
+| Slot window | 17:56 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 65 |
 | Longest silence | **6.2 min** — from 18:03:27, after `pending.py: reading the pending gate` |
@@ -126,10 +128,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **15 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#############` |
 | build - compiling the engine | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

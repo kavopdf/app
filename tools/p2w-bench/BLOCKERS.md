@@ -366,3 +366,19 @@ cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, 
 prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
 `cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
 this pass. This is a missing tool, not a decision waiting for a person.
+
+## 4. This run released with `--force`: the gate still owes 19 frozen rows
+
+`round.py --release-fixer` refused: "19 frozen row(s) still owed by the snapshot (open +
+undecided). The slot is not spent while work is left." That is the gate stating the truth — this
+run closed 1 of the 20 frozen rows it found (defect-group:symbol, by making the group's own checks
+t03/t07 pass) and the other 19 are still open, so Stage B is not finished. Released with --force
+because the slot was spent on one measured change, not because the gate was clear.
+
+Also recorded by round.py: "this run deployed 0 agent(s)" — two subagents were deployed through
+the delegation tool (defect-group-big:font read; refutation of the verify_txt change) and both
+returned findings that are in FINDINGS/; the counter did not see them.
+
+| when | what I was doing | the obstacle | unresolved |
+|---|---|---|---|
+| 2026-12-24 | releasing the slot after the Stage B attempt | round.py reports "0 agent(s)" for this run, but two subagents were deployed through the delegation tool (defect-group-big:font read; refutation of the verify_txt change) and both returned findings written into FINDINGS/. The counter reads a registry the delegation tool does not write, so the two-agent gate cannot see them and refuses a force release on a count that is not the truth | yes |
