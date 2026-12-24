@@ -1,22 +1,5 @@
 [
  {
-  "started_ts": 1797783825.949869,
-  "started": "21:53",
-  "window_for_claim": 1797783825.949869,
-  "ended_ts": 1797786603.8523877,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [
-   "regrB-05",
-   "writB-01"
-  ],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 46.3
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "",
@@ -1129,5 +1112,21 @@
   "ended_source": "found dead, no beat",
   "duration_min": 74.3,
   "produced_nothing": false
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "docs_improved": 0,
+  "ended": "20:54",
+  "ended_ts": 1798125872.1046202,
+  "kept": 0,
+  "started": "20:12",
+  "started_ts": 1798123358.4584255,
+  "window_for_claim": 1798123358.4584255,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 41.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
