@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 04:56 → running IST · 20 min**
+**25 Dec 2026 · slot 04:56 → running IST · 22 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 43 min |
+| Age of that measurement | 45 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -64,6 +64,8 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
@@ -78,17 +80,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-09` | does the attempt tally count every attempt a re-keye | 05:17 | 05:17 | not recorded |
+| `defeB-02` | is the construct ratchet w:before-any a quality chec | 05:17 | 05:17 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 20 min |
+| Slot window | 04:56 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 18 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 84 |
+| Longest silence | **2.8 min** — from 05:14:21, after `ledger re-key tally fix landed; writing report` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 21 = 13%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,7 +102,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 | other - not attributed to a tool | **2 min** | `###` |
 

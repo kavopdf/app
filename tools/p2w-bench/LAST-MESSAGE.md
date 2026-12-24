@@ -1,6 +1,8 @@
+# P2W Fixer - 25 Dec: Stage B, one patch landed (defect-group-big:ledger attempt 8/10, kept)
+
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 04:56 → running IST · 20 min**
+**25 Dec 2026 · slot 04:56 → running IST · 21 min**
 
 
 ## Clean count
@@ -10,7 +12,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 43 min |
+| Age of that measurement | 44 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -61,6 +63,8 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
@@ -75,17 +79,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-09` | does the attempt tally count every attempt a re-keye | 05:17 | 05:17 | not recorded |
+| `defeB-02` | is the construct ratchet w:before-any a quality chec | 05:17 | 05:17 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:56 → running · 20 min |
+| Slot window | 04:56 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 18 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 84 |
+| Longest silence | **2.8 min** — from 05:14:21, after `ledger re-key tally fix landed; writing report` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 21 = 13%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -93,7 +101,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **17 min** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 | other - not attributed to a tool | **2 min** | `###` |
 
@@ -122,3 +130,22 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+
+---
+
+## This run, in its own words
+
+**Stage B.** Google refused **0 of 243** and LibreOffice refused **0 of 244** - both refusal counts zero, so the gate is the frozen snapshot and it is NOT clear: 18 of the 68 frozen rows still open, 0 undecided (`snapshot.py`).
+
+**One patch landed** - `defect-group-big:ledger`, attempt 8 of 10, kept. The attempt tally read one ledger key of a RE-KEYED findings group: `defect-group-big:header-footer` read 1 of 10 with 2 recorded, `defect-group-big:margin` read 0 of 10 with 1 recorded. `skip.py` gained `GROUP_KINDS` / `sibling_keys` / `attempts_for` (scoped to the two size tiers of one findings group, so `page-count:X` is never folded into `regression:X`), and `pending.py`'s spent-rule uses the same sum. Measured before and after: header-footer 1/10 -> 2/10, margin 0/10 -> 1/10; `pending.py --json` 151 pending / 39 skipped and the id list element-by-element IDENTICAL; snapshot 18 open / 0 undecided unchanged; `regress.py --check` PASS; no engine change, corpus untouched. Commits `17c8024b5` and `43a578abb` (rebased), pushed.
+
+**Rows closed: 0.** Attempts: 1, on `defect-group-big:ledger` (kept). Still owed: the same 18 frozen rows (annotation, chars-missing, column, encoding, field, font, gate, ledger, measurement, table, text-position, header-footer, margin, stamp, audit, colour, image, txt-structure).
+
+**Subagents: 2 deployed, both named, both landed** (read-only).
+- `defeA-09` - "does the attempt tally count every attempt a re-keyed group row has had?" Answer: split across two ledger keys; the gate read one key (header-footer 1 vs 2 true, margin 0 vs 1). It also corrected two numbers in the 25 Dec 01:55 finding: no `defect-group:stamp` key exists, and margin is read under a limit of 10, not 6. That answer is the patch landed above.
+- `defeB-02` - "is the construct ratchet's `w:before-any` refusal a quality check or a proxy?" Answer: a proxy - `google_safe.py:403-411` compares the emitted bytes to a mark and never reads the Google verdict, and there is no override. So the 24 Dec header-footer arm's rise on 326_itr_computation and 381_incident_report_timeline (Google verdict unchanged) is not a worse document.
+
+**Next lever named, with its caveat:** `defect-group-big:header-footer` attempt 4, the 24 Dec attempt-3 formula `cap = min(cellGrowTw, overrunTw, footBottomTw - bandFloorTw - topGapTw)`. The attempt-2 measurement puts the band term at 288 - 350 < 0 on 326_itr_computation page 1, which would give a cap of 0 and restore the `w:before` the ratchet counts - measure 326 and 381 in Google before building it.
+
+**This run took 34 minutes** (claimed 04:56 IST).
