@@ -6,12 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 23:04 | fixer | build-engine | started |
-| 24 Dec 23:04 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 23:05 | fixer | build-engine | started |
-| 24 Dec 23:05 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 23:05 | fixer | build-engine | started |
-| 24 Dec 23:05 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 23:05 | fixer | claim | fixer claimed the slot |
 | 24 Dec 23:05 | fixer | stale-claim | fixer slot was stale (1000000000 min) - the previous run ended without releasing it |
 | 24 Dec 23:07 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
@@ -406,3 +400,9 @@
 | 25 Dec 04:30 | fixer | build-engine | started |
 | 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 04:30 | fixer | attempt | defect-group:colour -> reverted (0/? moved) |
+| 25 Dec 04:35 | fixer | build-engine | started |
+| 25 Dec 04:35 | fixer | build-engine | engine built in 7s |
+| 25 Dec 04:35 | fixer | build-engine | started |
+| 25 Dec 04:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 04:40 | fixer | build-engine | started |
+| 25 Dec 04:40 | fixer | build-engine | engine unchanged, compile skipped |
