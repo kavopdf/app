@@ -1104,13 +1104,22 @@
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  },
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
+  "agents": [
+   "txt-A-01",
+   "fielA-01"
+  ],
+  "attempts": 3,
+  "class": "t16_columns",
+  "counted": [
+   [
+    "t16_columns",
+    2
+   ]
+  ],
+  "docs_improved": 2,
   "ended": "(never)",
-  "ended_ts": 1798120584.653961,
-  "kept": 0,
+  "ended_ts": 1798123252.3677218,
+  "kept": 1,
   "needs_human": 0,
   "obstacles_cleared": 0,
   "started": "18:56",
@@ -1118,8 +1127,7 @@
   "window_for_claim": 1798118795.9122343,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 29.8,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
+  "duration_min": 74.3,
+  "produced_nothing": false
  }
 ]

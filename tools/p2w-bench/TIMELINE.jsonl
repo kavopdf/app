@@ -3944,3 +3944,5 @@
 {"t": 1798124595.8483558, "ist": "20:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798124595.993475, "ist": "20:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798124596.4036875, "ist": "20:33:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798123528.5566497, "ist": "20:15:28", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798125106.7947202, "ist": "20:41:46", "ev": "beat", "d": "pending.py: reading the pending gate"}

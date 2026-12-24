@@ -2719,7 +2719,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2777,10 +2777,15 @@
     "at": "2026-12-24 11:45",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (24 Dec) - THE DOWNWARD AUTO LINE BOX. Every autoEm arm in the ledger went UP (1.18 in the comment, 1.20 global, 1.20 per-face); none went below 1.15. The five documents whose 18_displacement ramp implies em 1.112-1.132 (cluster B: legal-pleading-us-01, 61_two_col_abstract_spanning, 27_two_column_left_short_txtpos, 53_single_space_body_15_headings, annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns) need the box SMALLER. Arm: -Dp2w.autoEm=1.12, property only, no source edit; variant-convert, 215 of 244 word/document.xml moved. Measured through Google Drive (gcheck, release p2w-autoem112-s72-24dec, suffix autoem112s72-24dec, jobs 4, 54 of the 72 sent completed before the 300s call limit): of the 44 documents failing ONLY 18_displacement plus the 28 currently clean, 3 gained (27 42/42, 53 42/42, 61 42/42) and 18 clean documents LOST (17, 18, 19, 24, 26, 315_gazette_notification, 31, 32, 37, 44, 45, 47, 48, 49, 51, 62, 70, checkbox-mixed-07) - net 28 -> 13 on the 54 measured. REFUTED. The tree is untouched (the property is the arm); the 54 arm records gcheck wrote were restored to the tree's own records (git checkout benchmarks/gverify benchmarks/gverify-lo), report back to 244 of 244 current, google 28 clean, libreoffice 74 clean. NOTE for the next run: gverify.collect() stamps an arm record with the TREE build's docxml, so an arm measured with --build-from reads as current on the tree - 31 clean was printed from arm bytes."
+   },
+   {
+    "at": "2026-12-24 20:41",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (24 Dec, this run) - THE PER-FACE autoEm TABLE AT THE FLOW CALL SITES ONLY IS INERT: 0 OF 244 word/document.xml MOVED. Change (property-gated -Dp2w.autoEmFace=1): spacing() gained a String face overload, autoLineEm(face) returns 1.20 for DejaVuSerif else AUTO_LINE_EM, firstFace(runs) reads the first non-empty Run.font; ONLY flowRow (6395) and flowFromBox (7383) pass a face, the two cell sites keep the 5-arg call. BUILT (engine 4c98d639b4264316), corpus converted P2W_PROPS=-Dp2w.autoEmFace=1 (corpus-convert --ensure -j 6, 244/244, 4.5 min), diffed against a corpus converted at HEAD in this same pod (engine f909929be1cbc03c): moved 0 of 244. So attempt 6's 63 moved documents are entirely the CELL path (cellParaXml/table()), not the flow, and a flow-scoped face table is a no-op on this corpus. REVERTED: source restored, rebuilt f909929be1cbc03c, corpus reconverted 244/244, 0 of 244 differ from the same-session HEAD corpus. ALSO MEASURED: corpus-convert --status on a cold pod read 240 cached with stamp none; those 240 were an older engine - after --ensure rebuilt them at f909929be1cbc03c, 3 documents changed bytes (one-page-rotated-180-degrees, table-across-page-break-repeated-header, very-long-single-column-table) and repeat conversions are then byte-identical. A docxml diff against an UNSTAMPED cache reports old-engine movement, not the arm's. Finding: FINDINGS/24DEC-PER-FACE-AUTOEM-AT-THE-FLOW-SITES-IS-INERT-0-OF-244-MOVED-24DEC-fixer.md"
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-24T06:15Z",
+  "last_attempt": "2026-12-24T15:11Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
