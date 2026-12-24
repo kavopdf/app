@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "txt-eq-inline-01-A",
-   "class": "txt:eq-inline-01",
-   "angle": "SUBAGENT-ROW-MATE-CLAIM",
-   "question": "is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt check defect",
-   "expected": "09:02",
-   "deployed": "08:54",
-   "status": "landed",
-   "finding": "FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md",
-   "deployed_at": "2026-12-23T08:54",
-   "landed_at": "2026-12-23T09:01"
-  },
-  {
-   "id": "open-401-trifold-B",
-   "class": "open:401_trifold_brochure",
-   "angle": "SUBAGENT-ROW-MATE-CLAIM",
-   "question": "which construct makes Google drop text that IS in the docx, and the minimal general engine fix",
-   "expected": "09:01",
-   "deployed": "08:54",
-   "status": "landed",
-   "finding": "FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md",
-   "deployed_at": "2026-12-23T08:54",
-   "landed_at": "2026-12-23T08:57"
-  },
-  {
    "id": "18_dA-01",
    "class": "18_displacement mechanism census",
    "angle": "A",
@@ -270,6 +246,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-24T05:27"
+  },
+  {
+   "id": "deferead-01",
+   "class": "defect-group:audit",
+   "angle": "read",
+   "question": "does the frozen audit group have any landable change left",
+   "expected": "00:55",
+   "deployed": "07:05",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T07:05"
+  },
+  {
+   "id": "closread-01",
+   "class": "closed-classification",
+   "angle": "read",
+   "question": "is defect-group-closed:symbol mis-filed against the stores",
+   "expected": "00:55",
+   "deployed": "07:05",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T07:05"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -386,14 +384,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 158 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "19:40",
-   "text": "agent landed: txt / B -> tools/p2w-bench/txt/RANKING-TXT.csv"
-  },
-  {
-   "at": "22:18",
-   "text": "attempt 1 on t09_page_furniture -> kept (2/2 moved)"
-  },
   {
    "at": "23:09",
    "text": "attempt 1 on t06_encoding -> kept (2/2 moved)"
@@ -625,6 +615,14 @@
   {
    "at": "05:28",
    "text": "agent landed: defect-group:colour / B -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md"
+  },
+  {
+   "at": "07:05",
+   "text": "agent deployed: defect-group:audit / read - does the frozen audit group have any landable change left"
+  },
+  {
+   "at": "07:05",
+   "text": "agent deployed: closed-classification / read - is defect-group-closed:symbol mis-filed against the stores"
   }
  ],
  "plan": "",

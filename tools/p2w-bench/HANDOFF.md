@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| txt-eq-inline-01-A | txt:eq-inline-01 | SUBAGENT-ROW-MATE-CLAIM | is the .txt failure on eq-inline-01 a TxtWriter defect or a verify_txt | 08:54 | 09:02 | landed | FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md |
-| open-401-trifold-B | open:401_trifold_brochure | SUBAGENT-ROW-MATE-CLAIM | which construct makes Google drop text that IS in the docx, and the mi | 08:54 | 09:01 | landed | FINDINGS/SUBAGENT-ROW-MATE-CLAIM-23DEC-fixer.md |
 | 18_dA-01 | 18_displacement mechanism census | A | which of the 44 one-check-away documents can the live face-box lever c | 11:55 | 12:18 | running |  |
 | GoogA-01 | Google-leg regression cost | A | can a Google-only engine change be regression-checked cheaply - answer | 11:55 | 12:24 | running |  |
 | grouA-01 | group | A | which of the 14 undecided frozen defect-groups has a landable patch, a | 12:54 | 12:33 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | defeB-03 | defect-group:colour | B | are the colour and header-footer frozen rows closable by a real change | 04:25 | 04:25 | landed | FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md |
 | defeA-04 | defect-group-big:ledger | A | sweep all 219 tools for a third re-implementation of the frozen-open o | 05:27 | 23:35 | landed | FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md |
 | defeB-04 | defect-group:colour | B | is there a landable engine change for colour/header-footer/audit that  | 05:27 | 23:35 | running |  |
+| deferead-01 | defect-group:audit | read | does the frozen audit group have any landable change left | 07:05 | 00:55 | running |  |
+| closread-01 | closed-classification | read | is defect-group-closed:symbol mis-filed against the stores | 07:05 | 00:55 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:08` attempt 1 on 35_rotation -> kept (10/244 moved)
-- `20:50` agent deployed: text-position / A - is the auto rewrite what displaces the lines on a rewritten page
 - `20:50` agent deployed: table / B - which single check clears the most documents besides 18_displacement
 - `22:09` agent deployed: chars-missing / A - which hypotheses the 33 recorded findings already measured and refuted
 - `22:09` agent deployed: eight-frozen-rows / B - is each of the 8 undecided rows already decided, and its cheapest decisive attem
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:27` agent deployed: defect-group:colour / B - is there a landable engine change for colour/header-footer/audit that makes a do
 - `05:28` agent landed: defect-group-big:ledger / A -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
 - `05:28` agent landed: defect-group:colour / B -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
+- `07:05` agent deployed: defect-group:audit / read - does the frozen audit group have any landable change left
+- `07:05` agent deployed: closed-classification / read - is defect-group-closed:symbol mis-filed against the stores
 
 ## Where the rest of the state lives
 
