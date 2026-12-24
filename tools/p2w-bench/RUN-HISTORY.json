@@ -1095,5 +1095,21 @@
   "duration_min": 34.6,
   "produced_nothing": true,
   "why_nothing": "4 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798071390.8842077,
+  "started": "05:46",
+  "window_for_claim": 1798071390.8842077,
+  "ended_ts": 1798072083.813101,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 11.5,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
