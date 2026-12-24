@@ -6,15 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 07:37 | fixer | build-engine | started |
-| 24 Dec 07:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 08:08 | fixer | build-engine | started |
-| 24 Dec 08:08 | fixer | build-engine | engine built in 7s |
-| 24 Dec 08:08 | fixer | build-engine | started |
-| 24 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 08:13 | fixer | build-engine | started |
-| 24 Dec 08:13 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 08:14 | fixer | build-engine | started |
 | 24 Dec 08:14 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 08:14 | fixer | build-engine | started |
 | 24 Dec 08:14 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +397,12 @@
 | 24 Dec 17:09 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
 | 24 Dec 17:19 | fixer | build-engine | started |
 | 24 Dec 17:19 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 17:19 | fixer | build-engine | started |
+| 24 Dec 17:19 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 17:19 | fixer | build-engine | started |
+| 24 Dec 17:19 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 17:20 | fixer | build-engine | started |
+| 24 Dec 17:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 17:20 | fixer | build-engine | started |
+| 24 Dec 17:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 17:20 | fixer | attempt | defect-group-big:ledger -> lead |

@@ -387,10 +387,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "01:37",
-   "text": "attempt 2 on txt:Prakashan_Print_Fidelity_Handbook -> reverted"
-  },
-  {
    "at": "01:41",
    "text": "attempt 1 on txt:eq-matrix-05 -> reverted"
   },
@@ -625,6 +621,10 @@
   {
    "at": "15:56",
    "text": "agent deployed: continuation-page top gap in DocxWriter / B - read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block; no Ctx f"
+  },
+  {
+   "at": "17:20",
+   "text": "attempt 6 on defect-group-big:ledger -> lead"
   }
  ],
  "plan": "",
