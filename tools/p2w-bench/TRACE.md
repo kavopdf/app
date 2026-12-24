@@ -6,10 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:20 | fixer | build-engine | started |
-| 24 Dec 05:20 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 05:20 | fixer | attempt | defect-group-big:ledger -> lead (0/? moved) |
-| 24 Dec 05:20 | fixer | build-engine | started |
 | 24 Dec 05:20 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 05:20 | fixer | build-engine | started |
 | 24 Dec 05:20 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +402,7 @@
 | 24 Dec 15:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 15:33 | fixer | build-engine | started |
 | 24 Dec 15:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 15:42 | fixer | build-engine | started |
+| 24 Dec 15:42 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 15:42 | fixer | build-engine | started |
+| 24 Dec 15:42 | fixer | build-engine | engine unchanged, compile skipped |

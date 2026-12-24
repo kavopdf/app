@@ -257,7 +257,7 @@
    "expected": "25 min",
    "deployed": "15:33",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/24DEC-OCR-GROUP-READ-NO-LANDABLE-CHECK-MOVING-CHANGE-AND-MY-CLOSED-FLAG-RULE-RE-OPENED-IT-ON-A-FALSE-POSITIVE-24DEC-agent.md",
+   "finding": "tools/p2w-bench/FINDINGS/defeA-06-24DEC-OCR-GROUP-READ-NO-LANDABLE-CHECK-MOVING-CHANGE-24DEC-agent.md",
    "deployed_at": "2026-12-24T15:33",
    "landed_at": "2026-12-24T15:33"
   },
@@ -269,7 +269,7 @@
    "expected": "30 min",
    "deployed": "15:42",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/24DEC-SYMBOL-TXT-T03-T07-ARE-THE-SOURCE-SIDE-UNNAMED-CODES-NOT-THE-WRITER-24DEC-agent.md",
+   "finding": "tools/p2w-bench/FINDINGS/defeB-07-24DEC-SYMBOL-TXT-T03-T07-ARE-THE-SOURCE-SIDE-UNNAMED-CODES-24DEC-agent.md",
    "deployed_at": "2026-12-24T15:42",
    "landed_at": "2026-12-24T15:42"
   }
