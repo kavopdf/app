@@ -1,8 +1,65 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 18:56 → running IST · 42 min**
+**24 Dec 2026 · slot 18:56 → running IST · 44 min**
 
-> **2 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
+## Stage
+
+**Stage B - the frozen snapshot.** Google refused **0 of 244**, LibreOffice refused **0 of 244**
+(gverify.py --report), so Stage A is clear. The gate is the snapshot: **19 of 68 frozen rows still
+open** (unchanged from the start of this run), 0 undecided. Stage C has not opened.
+
+| | |
+|---|---:|
+| Google clean (every applicable check) | **28 of 244** |
+| LibreOffice clean (every applicable check) | **74 of 244** |
+| .txt clean (its own gate) | **240 of 244** |
+
+Google is primary; LibreOffice is the second gate and not the same measurement.
+
+## What landed
+
+Two commits on main, both pushed, no docx change (docx engine `f909929be1cbc03c` unchanged; the
+.txt stamp is `482daeb44865cb91` after re-scoring):
+
+* `app/src/main/java/com/kavopdf/app/engine/TxtWriter.java` - `pageOrderByColumn` admits the
+  two-column reorder only when the natural order alternates >= 8 consecutive lines, and only on a
+  second branch reached when the original `0.8 * rightParas` guard FAILS (`colParas >= 3 &&
+  bestCount >= 0.8 * colParas && alt >= 8`). On that relaxed branch only, a straddling paragraph
+  and a furniture line are emitted whole instead of being split.
+* Measured: `txt-structure.py --corpus` 28 -> **26** documents failing at least one of t15-t18;
+  `315_gazette_notification` and `magazine-2col-pullquote-spanning` `t16_columns` FAIL -> PASS, rows
+  intact 12/21 and 29/35 (baseline); full .txt gate `regress-txt-gate.sh` **GATE PASSED** (244
+  documents compared, 0 worse, 1 improved: `400_comic_page_speech_bubbles` rows 14 -> 15);
+  `regress.py --check` PASS (scope txt); .txt clean 240 of 244 unchanged.
+
+## Rows closed
+
+**0 frozen rows closed.** `defect-group:txt-structure` stays open (attempt 3 of 6): 26 documents
+still fail at least one of t15-t18.
+
+## Attempts
+
+| Row | Attempt | Outcome |
+|---:|---:|---|
+| `defect-group:txt-structure` | 2 | reverted - furniture + straddle rule cleared t16 with rows intact, but the `colParas` relaxation reordered nine documents the 0.8 guard blocks (t08_line_order fell on 27, 54, 55, 61, 66, 67, annual-review, journal-2col, newspaper-2col); full .txt gate FAILED |
+| `defect-group:txt-structure` | 3 | **landed** - the relaxation gated on the alternation, straddle/furniture scoped to that branch only; full .txt gate PASSED |
+| `t16_columns` (class ledger) | 4 | **kept** - 2 of 7 moved |
+
+## Subagents (2)
+
+* **t16 row integrity** - the .txt row metric and `t16_columns` are not in conflict: a row-merged
+  shape passes both; the broken rows are the ones `appendPara`'s same-baseline merge welds at HEAD
+  (`TxtWriter.java:1349`). That is what the landed arm acts on.
+* **defect-group-big:field read** - NOT LANDABLE: the group owns no Google check; all 31 documents
+  its files name still fail `18_displacement`; two unapplied patches are an instrument and a
+  justified-line rule, neither measured to clear a Google check.
+
+## What remains
+
+19 frozen rows open. `classpick.py` still refuses with PENDING FIRST. The .txt half stands at 240
+of 244; the docx half at 28 of 244 Google clean.
+
+---
 
 ## Clean count
 
@@ -11,7 +68,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 4 min |
+| Age of that measurement | 5 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,9 +85,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt-A-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (37 h ago); gate watermark: 19 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **2** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **2** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -51,10 +108,33 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved a Google clean document this run, and the reason is the row, not the slot.
+>
+> The frozen row this slot worked is `defect-group:txt-structure`, a .txt row: its defect is
+> `t16_columns` in txt-structure.py, which is not one of the twelve checks the .txt clean count
+> (240 of 244) is scored on and not a docx check at all. The arm that landed - the two-column reorder
+> is admitted only when the natural order alternates >= 8 consecutive lines, on a second branch
+> reached only when the original 0.8*rightParas guard fails - clears t16_columns on
+> 315_gazette_notification and magazine-2col-pullquote-spanning (txt-structure failures 28 -> 26) and
+> passes the full .txt gate, but no document can become "clean" from it, because clean means all
+> twelve verify_txt checks and those two documents were already clean there.
+>
+> The Google clean count (28 of 244) did not move because no docx byte changed: the engine's docx
+> fingerprint is f909929be1cbc03c before and after, and scope.py scoped the change to txt.
+>
+> What would move Google is the 44 documents that fail 18_displacement and nothing else. The
+> text-position group that owns it is at 7 of 10 attempts and every autoEm dose has been measured and
+> refuted (1.20 global loses 20 clean, per-face 1.20 clears 3 and refuses 370, 1.12 gains 3 and
+> loses 18). This slot did not re-propose a refuted dose.
+>
+> The other frozen rows: defect-group-big:field was read by a sub-agent this run and has no landable
+> Google-check-moving change (it owns no Google check; all 31 documents it names fail 18_displacement
+> plus others). The remaining 17 frozen rows are untouched.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -98,6 +178,8 @@
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
+Accounts share 14% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -111,18 +193,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `txt-A-01` | is the .txt row-integrity metric structurally in con | 19:39 | 19:40 | 1 min |
+| `fielA-01` | is there a landable change in defect-group-big:field | 19:40 | 19:40 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:56 → running · 42 min |
+| Slot window | 18:56 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
+| Tool beats | 64 |
 | Longest silence | **17.4 min** — from 19:05:28, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 42 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **29 min of 43 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | round.py reports "0 agent(s)" for this run, but two subagents were deployed through the delegation tool (defec |
 
@@ -131,10 +216,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#######` |
 | build - compiling the engine | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -155,3 +240,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

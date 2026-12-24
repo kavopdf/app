@@ -4,7 +4,6 @@
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
-| 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:32 | fixer | slot FORCED released - no reason given |
 | 24 Dec 05:03 | fixer | slot claimed - fixer running |
 | 24 Dec 05:07 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 24 Dec 19:26 | fixer | slot claimed - fixer running |
 | 24 Dec 19:26 | fixer | slot claimed - fixer running |
 | 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:38 | fixer | attempt t16_columns -> kept (2/7 moved) |
