@@ -1,11 +1,12 @@
 {
  "agents": [],
- "attempts": 1,
+ "attempts": 2,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "00:55",
  "started_ts": 1798140348.8990903,
- "window_for_claim": 1798140348.8990903
+ "window_for_claim": 1798140348.8990903,
+ "class": "defect-group-big:gate"
 }
