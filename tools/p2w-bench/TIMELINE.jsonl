@@ -2112,3 +2112,5 @@
 {"t": 1798144488.098285, "ist": "02:04:48", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
 {"t": 1798144504.8443062, "ist": "02:05:04", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1798144527.3444088, "ist": "02:05:27", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1798144532.3434505, "ist": "02:05:32", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798144546.432175, "ist": "02:05:46", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
