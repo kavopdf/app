@@ -2278,3 +2278,5 @@ phone shows; a proxy that does not move while the target renderer's clean count 
 different question. So movement is read from google clean and txt failing. What would overturn this:
 google clean and txt failing also flat for 24 h, or the pipeline's declared renderer changing back to
 LibreOffice.
+
+- 24 Dec fixer (11:04 IST): release guard fired "engine changed this run (7065c12d14 -> 6ba32cd790)" although no engine byte changed. The claim recorded `fixer_engine_at_claim` = 7065c12d14, a classify commit that touched only benchmarks/DEFECT-CLASSES-GOOGLE.md, because the sandbox cloned with --depth 1 and `git log -1 -- engine/` returns the tip of a one-commit history. `git diff HEAD -- app/src/main/java/com/kavopdf/app/engine/` is empty; the engine commit is 6ba32cd790 (23 Dec 19:37) before and after. Released with --force.

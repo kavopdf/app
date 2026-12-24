@@ -275,11 +275,6 @@
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
  "history": [
   {
-   "at": "09:28",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "12:06",
    "how": "forced",
    "plan": ""
@@ -371,6 +366,11 @@
   },
   {
    "at": "11:16",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "11:53",
    "how": "forced",
    "plan": ""
   }
@@ -630,7 +630,7 @@
  "plan": "",
  "run": {
   "started": "11:51",
-  "ended": null,
-  "ended_how": null
+  "ended": "11:53",
+  "ended_how": "forced"
  }
 }
