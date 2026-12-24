@@ -6,17 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:38 | fixer | build-engine | started |
-| 24 Dec 11:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:38 | fixer | build-engine | started |
-| 24 Dec 11:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:39 | fixer | build-engine | started |
-| 24 Dec 11:39 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:39 | fixer | build-engine | started |
-| 24 Dec 11:39 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:39 | fixer | build-engine | started |
-| 24 Dec 11:39 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 11:39 | fixer | build-engine | started |
 | 24 Dec 11:39 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 11:46 | fixer | build-engine | started |
 | 24 Dec 11:46 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +395,14 @@
 | 24 Dec 18:10 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 18:11 | fixer | build-engine | started |
 | 24 Dec 18:11 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 18:14 | fixer | build-engine | started |
+| 24 Dec 18:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 18:14 | fixer | build-engine | started |
+| 24 Dec 18:14 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 18:15 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
+| 24 Dec 18:16 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 24 Dec 18:17 | fixer | build-engine | started |
+| 24 Dec 18:17 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 18:17 | fixer | build-engine | started |
+| 24 Dec 18:17 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 18:17 | fixer | claim | fixer claimed the slot |
