@@ -1,31 +1,20 @@
 {
   "baseline_last_beat": 1797745501.4874191,
   "baseline_started": 0,
-  "classifier_last_beat": 1798075592.4068332,
+  "classifier_doing": "corpus-slice: 1 of 1 converted",
+  "classifier_doing_since": 1798078891.425029,
+  "classifier_last_beat": 1798078891.4250293,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "08:14",
-        "claim": 1798076975.2392814,
-        "result": "The em changes the writer's own page sum and re-decides fit/shave/rewrite; 4 of the 5 refusals carry no DejaVuSerif run so the face key leaves them byte-identical; 370_offer_letter is the one real refusal (AUTOPAGE rewrite dropped, +314.6 pt)",
-        "role": "general-purpose",
-        "title": "autoEm per-face refusal mechanism"
-      },
-      {
-        "at": "08:14",
-        "claim": 1798076975.2392814,
-        "result": "Google's importer does not export the text of an anchored wps:txbx (rasterises the box); every colour these documents lose is boxed text. Candidate edit DocxWriter.java:5943 anchorAt -> flowParagraph",
-        "role": "general-purpose",
-        "title": "13_text_colours Google-only mechanism"
-      }
-    ],
-    "agents_for_claim": 1798076975.2392814
+    "agents": [],
+    "agents_for_claim": 1798079591.667305
   },
-  "fixer_engine_at_claim": "ff0e035ac",
+  "fixer_doing": "landed the '# Moved' stub fix; snapshot open 23 -> 21",
+  "fixer_doing_since": 1798080031.0982163,
+  "fixer_engine_at_claim": "6ba32cd79",
   "fixer_engine_at_claim_note": "corrected 23 Dec 11:5x by the run that found the cause. The field held fcba67e14, which is a TREE TIP (this run's own findings commit) and touches no engine file; step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, and a depth-1 clone answers every path with the tip. `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along and the release guard's refusal was false. step.py now unshallows before asking, and returns 'unknown' rather than a tree tip. This is the second time this exact refusal has been recorded (see the 22 Dec note) - the note was the repair and the code stayed broken.",
-  "fixer_last_beat": 1798070134.224513,
-  "fixer_started": 1798076975.2392814,
+  "fixer_last_beat": 1798080031.0982168,
+  "fixer_started": 1798079591.667305,
   "history": [
     {
       "at": "2026-12-04 22:08",
