@@ -1,38 +1,37 @@
 # P2W Google Verify - Run Report
 
-**25 Dec 2026 · 02:30 IST · stage fix**
+**25 Dec 2026 · 03:33 IST · stage fix**
 
-244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
+> 244 of 244 measured in Google (243 scored, 1 refused on page count). Google passes every check on 28 of the 243 scored; LibreOffice on 75 of the 243 pairs measured on the same engine.
 
-## Clean count
+This run closed the Google side: the remaining documents were staged on a branch, uploaded from URL, exported and collected, and the last one was refused on page count rather than scored. The capability table was regenerated from the committed results.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **78 of 243** |
+## Measured
 
 | | |
 |:--|--:|
-| TRUTH clean | **28** of 244 |
-| engine | f909929be1cbc03c |
-| measured | 0 min ago |
+| scored | **243** |
+| refused on page count | **1** |
+| clean in Google | **28** |
+| of those, clean against the full current set | **28** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **75** of 243 |
 
-## What this run added
-
-The last **2** documents still without a Google result were measured through Google Docs and collected (both sides). Nothing is left to measure: **244** of **244** carry a Google result, **244** scored, **0** refused.
-
-## Checks Google fails, worst five
+## Checks Google fails and LibreOffice does not
 
 | check | Google | LibreOffice |
 |:--|--:|--:|
-| `18\_displacement` | **208** | 148 |
-| `59\_shape\_anchor` | **75** | 51 |
-| `04\_chars\_missing` | **61** | 9 |
-| `17\_matched\_runs` | **57** | 18 |
-| `60\_text\_column\_right\_edge` | **55** | 36 |
+| `18\_displacement` | **207** | 147 |
+| `04\_chars\_missing` | **60** | 9 |
+| `45\_char\_accuracy` | **44** | 2 |
+| `17\_matched\_runs` | **55** | 17 |
+| `23\_line\_pitch` | **53** | 17 |
+| `13\_text\_colours` | **33** | 1 |
+| `59\_shape\_anchor` | **75** | 50 |
+| `60\_text\_column\_right\_edge` | **55** | 34 |
 
-## Stage and next
+The first row is the class to take: `18\_displacement`, 207 documents in Google against 147 in LibreOffice.
 
-| | |
-|:--|:--|
-| stage | **fix** |
-| next | fix one class at a time; 216 documents still fail a check |
-
-## Capability table
-
-Written and current: both halves measured on the engine in the tree (f909929be1cbc03c), 244 of 244 pairs - LibreOffice 74 of 244, Google Docs 28 of 244. Measuring is finished; the next stage belongs to the fixer.
