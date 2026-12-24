@@ -1,11 +1,3 @@
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:12 | fixer | slot claimed - fixer running |
-| 24 Dec 04:15 | fixer | attempt defect-group-big:encoding -> reverted (0/? moved) |
-| 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
 | 24 Dec 04:29 | fixer | slot claimed - fixer running |
@@ -198,3 +190,11 @@
 | 24 Dec 19:03 | fixer | slot claimed - fixer running |
 | 24 Dec 19:03 | fixer | slot claimed - fixer running |
 | 24 Dec 19:03 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |
+| 24 Dec 19:26 | fixer | slot claimed - fixer running |

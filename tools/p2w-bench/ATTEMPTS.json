@@ -2987,7 +2987,7 @@
   "state": "open"
  },
  "defect-group:txt-structure": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 10:34",
@@ -3003,9 +3003,14 @@
     "at": "2026-12-24 19:23",
     "outcome": "reverted",
     "reason": "ATTEMPT 2/6 (24 Dec, fixer slot 18:50 IST) - THE FURNITURE + STRADDLE ARM. Built on attempt 1's finding (the 3 rows attempt 1 broke are running heads, foot lines and stamp lines). Change in TxtWriter.pageOrderByColumn: (a) colEdge = the modal right-column left edge; a right-side line whose x is not within 2pt of colEdge is FURNITURE; (b) a paragraph with lines on BOTH sides of the gutter (straddlesGutter) is one row and is emitted whole instead of split into a left Piece and a right Piece; (c) the 0.8 modal-edge guard counts colParas (column paragraphs only, furniture and straddling excluded) instead of rightParas; (d) an alternation gate - the page is only reordered when the natural order alternates >= 8 consecutive lines between the two sides. Built (build-engine.sh, engine built), corpus converted 244/244. MEASURED, same tree: 315_gazette_notification t16_columns FAIL -> PASS (alternation 17 -> 2), rows_intact 12/21 = baseline 12/21, t02 100 pass, t08 26 pass; magazine-2col-pullquote-spanning t16 FAIL -> PASS (3), rows 29/35 = baseline, t08 38 pass; 62_two_col_newsletter_pull_quote not reordered (alt 5) and unchanged. FULL-CORPUS TXT GATE (regress-txt-gate.sh, 244 docs): GATE FAILED - 9 documents REGRESSED, all on t08_line_order: 27_two_column_left_short_txtpos 33 -> 28 fail, 54_two_column_body_full_width_header_footer 29 -> 26 fail, 55_sidebar_box_beside_body 41 -> 37 fail, 61_two_col_abstract_spanning 39 -> 36 fail, 66_two_col_footnotes_bottom 31 -> 26 fail, 67_two_col_with_sidebar 47 -> 39, annual-review-2col-uneven-columns 44 -> 40, journal-2col-with-footnotes 68 -> 66, newspaper-2col-fullwidth-headline 62 -> 58. 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). The 9 are documents the 0.8 guard used to block and the colParas relaxation now reorders (their ALT 10, 13, 19, 5 ... - no threshold separates them from 315 at 22 and magazine at 12: 66_two_col_footnotes_bottom has ALT 19 and 61 has 13, both above magazine's 12). REFUTED as written: the furniture/straddle rule is not what breaks them - the colParas relaxation that lets the edge guard pass is. Engine reverted to HEAD (git checkout TxtWriter.java), rebuilt, corpus reconverted at f909929be1cbc03c. Next angle: keep the ORIGINAL 0.8*rightParas guard untouched (so exactly the pages that reorder today still reorder) and apply only the straddle/furniture whole-para rule to those pages; that cannot reach 315/magazine (11/16 and 6/10 fail 0.8) and would need a separate discriminator for the edge test that does not admit the 9."
+   },
+   {
+    "at": "2026-12-24 19:36",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED."
    }
   ],
-  "last_attempt": "2026-12-24T13:53Z",
+  "last_attempt": "2026-12-24T14:06Z",
   "state": "open"
  },
  "ocr-vanish-hidden": {

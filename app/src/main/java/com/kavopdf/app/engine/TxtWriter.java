@@ -860,6 +860,8 @@ public final class TxtWriter {
         // as different. A column is where MOST of its lines start, so the reference must be the
         // most common left edge, not the first encountered.
         if (System.getProperty("p2w.gdbg")!=null) System.err.println("[G547] se=" + sameEdge + " rp=" + rightParas);
+        float colEdge = Float.NaN;
+        boolean relaxed = false;
         if (rightParas >= 4) {
             int bestCount = 0;
             float bestEdge = Float.NaN;
@@ -875,7 +877,53 @@ public final class TxtWriter {
                 }
                 if (c2 > bestCount) { bestCount = c2; bestEdge = e2; }
             }
-            if (bestCount < 0.8f * rightParas) return natural;
+            // FURNITURE AND STRADDLING PARAGRAPHS ARE NOT PART OF THE COLUMN (24 Dec, attempt 2 of
+            // defect-group:txt-structure).
+            //
+            // Measured on 315_gazette_notification: rightParas=16 but the column's own left edge
+            // holds 11 - the other right-side lines are the running head at x=337 ("No. 142] NEW
+            // DELHI..."), the column labels "(1) (2) (3)" at 394, the signature line at 474 and the
+            // centred headings at 217/225/259. Those are FURNITURE: single lines at a different x
+            // from the column they belong to, and the 0.8 modal-edge test must count the column's
+            // paragraphs, not the furniture that happens to sit right of the gutter.
+            //
+            // THE RELAXATION IS GATED ON THE ALTERNATION, NOT ON THE RATIO.
+            // Measured 24 Dec (full-corpus .txt gate): the same relaxation WITHOUT this gate reordered
+            // 62_two_col_newsletter_pull_quote (col 5/9 = 0.56, the same ratio as 315) and its
+            // t08_line_order fell 30 -> 29, pass -> fail. 62's natural order already reads (longest
+            // alternation 5) and 315's does not (22) - so the relaxed branch is taken only when the
+            // natural order actually alternates for eight consecutive lines or more. A page the
+            // original 0.8 * rightParas test already admits is untouched: it reorders as it did.
+            colEdge = bestEdge;
+            boolean admitted = bestCount >= 0.8f * rightParas;
+            if (!admitted) {
+                int colParas = 0;
+                for (PdfToWord.Para p2 : paras) {
+                    int[] r2 = sideLines(p2, gutter, true);
+                    if (r2 == null) continue;
+                    if (straddlesGutter(p2, gutter) || hasFurniture(p2, gutter, colEdge)) continue;
+                    colParas++;
+                }
+                int bestAlt = 0, run = 1, prev = -1;
+                for (PdfToWord.Para p2 : paras) {
+                    if (p2.lineX == null || p2.lines == null) continue;
+                    int n = Math.min(p2.lineX.size(), p2.lines.size());
+                    for (int i = 0; i < n; i++) {
+                        Float x = p2.lineX.get(i);
+                        String ln = p2.lines.get(i);
+                        if (x == null || Float.isNaN(x) || ln == null || ln.trim().isEmpty()) continue;
+                        int band = x >= gutter ? 1 : 0;
+                        if (prev == -1) { prev = band; run = 1; }
+                        else if (band != prev) { run++; prev = band; }
+                        else { run = 1; prev = band; }
+                        if (run > bestAlt) bestAlt = run;
+                    }
+                }
+                if (System.getProperty("p2w.gdbg") != null) System.err.println("[FURN] rp=" + rightParas + " col=" + colParas + " best=" + bestCount + " alt=" + bestAlt + " edge=" + colEdge);
+                admitted = colParas >= 3 && bestCount >= 0.8f * colParas && bestAlt >= 8;
+                relaxed = admitted;
+            }
+            if (!admitted) return natural;
         } else if (sameEdge < 1) {
             return natural;
         }
@@ -1003,16 +1051,42 @@ public final class TxtWriter {
         // The whole left column in model order, then the whole right column. Splitting the
         // left column around the sidebar's top edge instead would write intro, sidebar,
         // body - which alternates just as badly as the input did, one run further along.
+        // A PARAGRAPH THAT STRADDLES THE GUTTER IS ONE ROW AND IS WRITTEN WHOLE.
+        // Measured 23 Dec (attempt 1 of this row): the edge-fraction patch broke exactly the rows
+        // whose lines sit on BOTH sides of the gutter on one baseline ("PUBLISHED BY AUTHORITY"
+        // x=28 + "No. 142] NEW DELHI..." x=337; "further to amend the Warehousing" x=28 + "months",
+        // the words..." x=211) - appendPara welds them into one row at HEAD, and splitting the
+        // paragraph into a left piece and a right piece is what tears the row apart.
         List<Object> out = new ArrayList<>(natural.size());
         for (PdfToWord.Para p : paras) {
+            if (relaxed && (straddlesGutter(p, gutter) || hasFurniture(p, gutter, colEdge))) { out.add(p); continue; }
             int[] l = sideLines(p, gutter, false);
             if (l != null) out.add(new Piece(p, l));
         }
         for (PdfToWord.Para p : paras) {
+            if (relaxed && (straddlesGutter(p, gutter) || hasFurniture(p, gutter, colEdge))) continue;
             int[] r = sideLines(p, gutter, true);
             if (r != null) out.add(new Piece(p, r));
         }
         return out;
+    }
+
+    /** True when one paragraph has lines on BOTH sides of the gutter - one row, not two pieces. */
+    private static boolean straddlesGutter(PdfToWord.Para p, float gutter) {
+        return sideLines(p, gutter, false) != null && sideLines(p, gutter, true) != null;
+    }
+
+    /** True when a right-side line does not start at the column's own left edge: furniture. */
+    private static boolean hasFurniture(PdfToWord.Para p, float gutter, float colEdge) {
+        if (Float.isNaN(colEdge)) return false;
+        int[] r = sideLines(p, gutter, true);
+        if (r == null) return false;
+        for (int i : r) {
+            Float x = i < p.lineX.size() ? p.lineX.get(i) : null;
+            if (x == null || Float.isNaN(x)) continue;
+            if (Math.abs(x - colEdge) > 2f) return true;
+        }
+        return false;
     }
 
     /** How many lines sit left of the gutter - the page's "row" count for this comparison. */
