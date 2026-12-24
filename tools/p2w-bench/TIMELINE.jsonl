@@ -2245,3 +2245,7 @@
 {"t": 1798152930.8223016, "ist": "04:25:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798152930.8489351, "ist": "04:25:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798152936.946523, "ist": "04:25:36", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798153191.3966024, "ist": "04:29:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798153191.441695, "ist": "04:29:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798153197.5300674, "ist": "04:29:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798153203.631689, "ist": "04:30:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
