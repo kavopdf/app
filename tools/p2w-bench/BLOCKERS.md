@@ -269,3 +269,13 @@ cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, 
 prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
 `cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
 this pass. This is a missing tool, not a decision waiting for a person.
+
+## 24 Dec 15:55 IST - release refused on a FALSE "the engine changed this run" (fixer)
+
+`round.py --release-fixer` answered "the engine changed this run (6ba32cd79 -> a6149fb1b) and no
+attempt was kept". No engine file changed: `git diff 6ba32cd79 HEAD -- app/src/main/java/com/kavopdf/app/engine/`
+is empty and the engine hash in the tree is still `f909929be1cbc03c` (gverify --report). The guard
+is comparing commit tips, not the engine tree - the same shallow-clone defect ROUND.json records on
+23 Dec ("step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, a depth-1
+clone answers every path with the tip"). This run's commits touch tools/p2w-bench only.
+Released with --force for that reason.
