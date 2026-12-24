@@ -1,24 +1,5 @@
 [
  {
-  "agents": [
-   "diagA-01",
-   "riskB-01"
-  ],
-  "attempts": 4,
-  "class": "",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797764944.7134068,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "16:03",
-  "started_ts": 1797762802.1974277,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 35.7
- },
- {
   "started_ts": 1797783825.949869,
   "started": "21:53",
   "window_for_claim": 1797783825.949869,
@@ -1121,5 +1102,21 @@
   "duration_min": 44.8,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798118795.9122343,
+  "started": "18:56",
+  "window_for_claim": 1798118795.9122343,
+  "ended_ts": 1798118857.6765447,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 1.0,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
