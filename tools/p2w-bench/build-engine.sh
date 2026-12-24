@@ -35,15 +35,17 @@ cd "$(dirname "$0")/../engine-verify"
 JDK_DIR=/scratch/work/.p2w-jdk
 if ! command -v javac >/dev/null 2>&1; then
   echo "== no javac on this image, fetching a JDK ==" >&2
-  mkdir -p "$JDK_DIR"
-  if [ ! -x "$JDK_DIR/jdk/bin/javac" ]; then
-    curl -sSL --max-time 240 -o "$JDK_DIR/jdk.tar.gz" \
-      "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
-    tar xzf "$JDK_DIR/jdk.tar.gz" -C "$JDK_DIR"
-    rm -f "$JDK_DIR/jdk.tar.gz"
-    rm -rf "$JDK_DIR/jdk"
-    mv "$JDK_DIR"/jdk-* "$JDK_DIR/jdk"
-  fi
+  # ONE DOWNLOADER, NOT TWO. This block used to be a copy of jdk-fetch.sh's download - same single
+  # adoptium URL, same blind `tar xzf`. On 24 Dec 2026 adoptium served an HTML "temporarily
+  # offline" page, curl exited 0, and this block's tar died with "Error is not recoverable", which
+  # the pre-push gate reported as "build-engine.sh failed (2)" and refused every push with. A run
+  # could not even claim its slot. jdk-fetch.sh now tries three verified sources and rejects a
+  # non-tar download; calling it here means the fallback reaches this path too, and there is one
+  # place to fix the next time a mirror moves.
+  bash "$HERE_SELF/jdk-fetch.sh" || {
+    echo "no JDK could be fetched - the engine cannot be built" >&2
+    exit 1
+  }
   export JAVA_HOME="$JDK_DIR/jdk"
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
