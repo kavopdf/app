@@ -2138,3 +2138,11 @@
 {"t": 1798144777.153472, "ist": "02:09:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798144800.4397335, "ist": "02:10:00", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798144802.2951832, "ist": "02:10:02", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798145672.6378646, "ist": "02:24:32", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1798145688.453581, "ist": "02:24:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1798145688.7508414, "ist": "02:24:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1798145689.129891, "ist": "02:24:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1798145822.1605818, "ist": "02:27:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1798145849.37411, "ist": "02:27:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1798145861.6737266, "ist": "02:27:41", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 4 of 4 converted"}
+{"t": 1798145906.013566, "ist": "02:28:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring the last 2 documents through Google"}
