@@ -1077,7 +1077,7 @@
   "class": "",
   "docs_improved": 0,
   "ended": "(never)",
-  "ended_ts": 1798077218.260477,
+  "ended_ts": 1798077234.1977518,
   "kept": 0,
   "needs_human": 0,
   "obstacles_cleared": 0,
@@ -1086,7 +1086,7 @@
   "window_for_claim": 1798075491.9796734,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 28.8,
+  "duration_min": 29.0,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  },
