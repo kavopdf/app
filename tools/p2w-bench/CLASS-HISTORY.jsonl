@@ -901,3 +901,4 @@
 {"at": "2026-12-24 05:13", "attempt": 2, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-24 05:20", "attempt": 3, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-24 05:25", "attempt": 4, "class": "defect-group-big:ledger", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-24 11:08", "attempt": 3, "class": "txt:eq-inline-01", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

@@ -1988,3 +1988,4 @@
 {"_list": "agents", "_entry": {"id": "GoogA-01", "class": "Google-leg regression cost", "angle": "A", "question": "can a Google-only engine change be regression-checked cheaply - answer: yes via the byte proof, 244 -> 5-9 documents, ~1 min", "expected": "12:24", "deployed": "11:55", "status": "running", "finding": "", "deployed_at": "2026-12-23T11:55"}}
 {"_list": "notes", "_entry": {"at": "01:05", "text": "agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching"}}
 {"_list": "notes", "_entry": {"at": "01:05", "text": "agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers"}}
+{"_list": "notes", "_entry": {"at": "01:05", "text": "agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md"}}

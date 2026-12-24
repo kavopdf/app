@@ -2454,7 +2454,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2492,22 +2492,43 @@
     "outcome": "lead",
     "reason": "ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where '_stage_a and _stage_a > 0' lets a slot be released with the pending list uncleared. Measured before: round._stage_a_refusals()=1 while gverify --report printed 'google 0 of 238' (305_vaccination_certificate, docxml 7647966d vs the build's 110fce4e). Change: it now delegates to skip._current_refused -> gverify._record_current, the same one implementation attempt.py uses. Measured after: round._stage_a_refusals()=0; round._snapshot_open()=26 unchanged. A read-only sub-agent sweep of all 219 tools/p2w-bench/*.py found the remaining raw readers: pending.py:838 _page_count_refused and :874 _lo_page_count_refused, classpick.py:45-111 refusals(), cronreport.py:148-168 google_state(), charter.py:103-107, classify_google.py:127-138, docs-rank.py:88-90, health.py:194-195 - all still raw, none fixed this run. regress.py --check PASS.",
     "total": 0
+   },
+   {
+    "at": "2026-12-24 05:25",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ATTEMPT 4 (24 Dec) - THE REPORT'S OWN LIVE-STAGE SENTENCE USED A WEAKER REFUSAL RULE THAN ITS OWN REFUSAL COUNT. report.py's 'Live stage now: ...' loop kept a refusal whose engine string matched the tree and ignored the docxml route gverify._record_current applies. Measured before: gverify --report 'google 0 of 238' while the report's Next-run block printed 'Live stage now: A - refusals first. Google refused 1, LibreOffice refused 0 of 244' (305_vaccination_certificate, docxml 7647966d vs build 110fce4e) - the one sentence a run decides the stage from said Stage A. Change: report.py reads skip._current_refused for both stores (old loop kept as fallback). Measured after: 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 163'. regress.py --check PASS.",
+    "total": 0
+   },
+   {
+    "at": "2026-12-24 07:21",
+    "outcome": "lead",
+    "reason": "ATTEMPT 5 (24 Dec, this run) - THE RELEASE GATE READ ONE OF THE SNAPSHOT'S TWO COUNTS. Change: snapshot.py main() printed the 'N frozen row(s) carry no attempt record' block only in an elif, i.e. only when open_ids was empty, so with 23 open + 3 undecided the line round.py:_snapshot_open() parses was never emitted and _und stayed 0. Measured before: snapshot.status() verdict 'NOT CLEAR: 3 undecided, 23 open' (26 owed) while round._snapshot_open() returned 23 - the gate round.py --release-fixer refuses on read 3 fewer rows than the snapshot it claims to read. After the patch (undecided block printed whenever undecided_ids is non-empty, CLEAR only when both are empty): _snapshot_open() returns 26, equal to the snapshot verdict. regress.py --check PASS, txt gate PASS, no engine or corpus byte changed; the 3 undecided rows named are defect-group:audit, defect-group:colour, defect-group:header-footer. Commit 84f75602c."
    }
   ],
-  "last": "24 Dec 05:20",
+  "last": "24 Dec 05:25",
+  "last_attempt": "2026-12-24T01:51Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where '_stage_a and _stage_a > 0' lets a slot be released with the pending list uncleared. Measured before: round._stage_a_refusals()=1 while gverify --report printed 'google 0 of 238' (305_vaccination_certificate, docxml 7647966d vs the build's 110fce4e). Change: it now delegates to skip._current_refused -> gverify._record_current, the same one implementation attempt.py uses. Measured after: round._stage_a_refusals()=0; round._snapshot_open()=26 unchanged. A read-only sub-agent sweep of all 219 tools/p2w-bench/*.py found the remaining raw readers: pending.py:838 _page_count_refused and :874 _lo_page_count_refused, classpick.py:45-111 refusals(), cronreport.py:148-168 google_state(), charter.py:103-107, classify_google.py:127-138, docs-rank.py:88-90, health.py:194-195 - all still raw, none fixed this run. regress.py --check PASS.",
+  "reason": "ATTEMPT 4 (24 Dec) - THE REPORT'S OWN LIVE-STAGE SENTENCE USED A WEAKER REFUSAL RULE THAN ITS OWN REFUSAL COUNT. report.py's 'Live stage now: ...' loop kept a refusal whose engine string matched the tree and ignored the docxml route gverify._record_current applies. Measured before: gverify --report 'google 0 of 238' while the report's Next-run block printed 'Live stage now: A - refusals first. Google refused 1, LibreOffice refused 0 of 244' (305_vaccination_certificate, docxml 7647966d vs build 110fce4e) - the one sentence a run decides the stage from said Stage A. Change: report.py reads skip._current_refused for both stores (old loop kept as fallback). Measured after: 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 163'. regress.py --check PASS.",
   "reasons": [
    "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
    "ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measurement'. Measured before: skip.count_refusals()=1 (305_vaccination_certificate, refusal recorded 23:04 on docxml 7647966d... while this build emits 110fce4e...), gverify --report 'google 0 of 238' - and attempt.py printed '1 Google refused, HARD RULE 0 orders those rows' over a clean gate and admitted page-count rows past the frozen watermark. Change: skip.py gained _current_refused(store), delegating to gverify._record_current; count_refusals/count_refusals_by_store read it; attempt.py _refusal_names delegates to skip._current_refused and _count_refusals sums the same sets. Measured after: skip 0, by_store (0,0,0), attempt 0/'0 refusals', equal to gverify --report. Sanity test both directions: a copy of the 305 record with docxml set to the current build hash IS counted, the real stale record is not. regress.py --check PASS; no engine or corpus change.",
-   "ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where '_stage_a and _stage_a > 0' lets a slot be released with the pending list uncleared. Measured before: round._stage_a_refusals()=1 while gverify --report printed 'google 0 of 238' (305_vaccination_certificate, docxml 7647966d vs the build's 110fce4e). Change: it now delegates to skip._current_refused -> gverify._record_current, the same one implementation attempt.py uses. Measured after: round._stage_a_refusals()=0; round._snapshot_open()=26 unchanged. A read-only sub-agent sweep of all 219 tools/p2w-bench/*.py found the remaining raw readers: pending.py:838 _page_count_refused and :874 _lo_page_count_refused, classpick.py:45-111 refusals(), cronreport.py:148-168 google_state(), charter.py:103-107, classify_google.py:127-138, docs-rank.py:88-90, health.py:194-195 - all still raw, none fixed this run. regress.py --check PASS."
+   "ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where '_stage_a and _stage_a > 0' lets a slot be released with the pending list uncleared. Measured before: round._stage_a_refusals()=1 while gverify --report printed 'google 0 of 238' (305_vaccination_certificate, docxml 7647966d vs the build's 110fce4e). Change: it now delegates to skip._current_refused -> gverify._record_current, the same one implementation attempt.py uses. Measured after: round._stage_a_refusals()=0; round._snapshot_open()=26 unchanged. A read-only sub-agent sweep of all 219 tools/p2w-bench/*.py found the remaining raw readers: pending.py:838 _page_count_refused and :874 _lo_page_count_refused, classpick.py:45-111 refusals(), cronreport.py:148-168 google_state(), charter.py:103-107, classify_google.py:127-138, docs-rank.py:88-90, health.py:194-195 - all still raw, none fixed this run. regress.py --check PASS.",
+   "ATTEMPT 4 (24 Dec) - THE REPORT'S OWN LIVE-STAGE SENTENCE USED A WEAKER REFUSAL RULE THAN ITS OWN REFUSAL COUNT. report.py's 'Live stage now: ...' loop kept a refusal whose engine string matched the tree and ignored the docxml route gverify._record_current applies. Measured before: gverify --report 'google 0 of 238' while the report's Next-run block printed 'Live stage now: A - refusals first. Google refused 1, LibreOffice refused 0 of 244' (305_vaccination_certificate, docxml 7647966d vs build 110fce4e) - the one sentence a run decides the stage from said Stage A. Change: report.py reads skip._current_refused for both stores (old loop kept as fallback). Measured after: 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 163'. regress.py --check PASS."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "defect-group-big:measurement": {
@@ -2658,7 +2679,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2706,10 +2727,15 @@
     "outcome": "reverted",
     "reason": "autoEm 1.15->1.20 (the reader's single-line height is 1.20 em on the face Google substitutes, not the 1.15 the engine assumes) measured on all 244 in Google. The pure per-line-drift family clears exactly: 313_power_of_attorney, 310_court_judgment and 321_auditors_report all reach 42/42, and the 0.5 pt/line residual disappears as predicted (w:before 70 -> 60 twips at 10 pt). Corpus-wide it loses 20 documents that were clean and adds 4 page-count refusals - Google clean 28 -> 12. The constant is a per-face quantity: 1.20 is right for the ArialMT substitute and wrong by 0.03-0.05 em for the faces most of the corpus uses. Reverted; store restored to HEAD truth, 28 clean, 0 refused.",
     "total": 244
+   },
+   {
+    "at": "2026-12-24 08:14",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6 (24 Dec, this run) - THE AUTO LINE HEIGHT KEYED ON THE FACE IS ALSO REFUTED, BUT IT IS THE FIRST ARM THAT CLEARS THREE DOCUMENTS. Change: DocxWriter gained a property-gated per-face table (-Dp2w.autoEmFace=Face=em,...): autoEmFor(face) replaces AUTO_LINE_EM inside spacingFace(), and all four call sites pass the paragraph's face (flowRow faceOf(first), flowFromBox faceOf(b), table() face, cellParaXml cp.face). Built; with no property the bytes are identical to HEAD (verified on 3 documents, word/document.xml hashes equal). Arm: -Dp2w.autoEmFace=DejaVuSerif=1.20, whole corpus converted (variant-convert, 73 s), 63 of 244 .docx moved. Measured in Google on all 63 (gcheck, release p2w-autoemface-24dec, suffix aemface24, --build-from). RESULT: GAINED clean 3 - 310_court_judgment, 313_power_of_attorney, 321_auditors_report (the same three the global 1.20 arm cleared); LOST clean 1 - 315_gazette_notification; PAGE-COUNT REFUSED 5 - 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, eq-matrix-05, 370_offer_letter; 11 documents lost a check (23_line_pitch, 59_shape_anchor, 25_invisible_text, 43_within_10pt_x, 47_margins, 60_text_column_right_edge, 17_matched_runs), 5 gained one. REFUTED ON THE REFUSAL AND THE LOST CLEAN DOCUMENT: 0 -> 5 page-count refusals is a Stage A breach whatever the clean count does. CAVEAT, MEASURED: 4 of the 5 refusals (041122, Fillable, Prakashan, eq-matrix-05) are NOT caused by the property - ConvertAll with and without -Dp2w.autoEmFace emits the same word/document.xml for all four, so their bytes moved for another reason (the conversion environment differs between corpus-convert and variant-convert on these documents) and 370_offer_letter is the only refusal the property itself produced. The refutation stands on 370 (prop-changed and refused) plus 315 (lost clean). Reverted: source restored, engine rebuilt f909929be1cbc03c, corpus re-converted 244, Google store restored from the pre-arm copy, regress.py --check PASS. Next: the face is the right axis (3 gains, 1 loss against the global arm's 3 gains, 20 losses) but the change needs a scope that keeps 370_offer_letter on its page."
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-23T14:54Z",
+  "last_attempt": "2026-12-24T02:44Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
@@ -2759,6 +2785,18 @@
   "reset_at": "2026-12-23T05:13Z",
   "state": "open",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
+ },
+ "defect-group:colour": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-24 09:38",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1 of 6 (24 Dec) - THE FLOW-TEXT ARM. Change: DocxWriter.anchorBox() gains a property gate -Dp2w.flowBox: every anchored box is written by flowFromBox() instead of anchor(), because Google's importer does not export the text of an anchored wps:wsp text box (FINDINGS/21DEC-GOOGLE-DOES-NOT-EXPORT-TEXTBOX-TEXT-AT-ALL-21DEC-agent.md). Built (7 s), corpus converted with P2W_PROPS=-Dp2w.flowBox=1 (244 docs, engine e033a520680c87ca), docxml sha256 vs HEAD: 5 of 244 moved, 239 byte-identical. MEASURED BEFORE AND AFTER IN GOOGLE (gcheck --tag p2w-flowbox-24dec --suffix fb24, all 5 scored): 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN (gained 04_chars_missing,17_matched_runs,18_displacement,23_line_pitch,44_header_footer,45_char_accuracy); admit-card 42/47 -> 43/47 (gained 45_char_accuracy; 13_text_colours still fails); 041122-Account_Opening_Form 26/47 -> 26/47; Account_Opening_Form_Fillable_filled 24/47 -> 24/47; table-across-page-break-repeated-header 44/47 -> 44/47. NO GOOGLE REGRESSION. REFUTED ON THE SECONDARY GATE: LibreOffice admit-card 46/47 -> 45/47, 59_shape_anchor newly failing - a document got worse, so it is not landed. ALSO REFUTED AS THE COLOUR ROW'S MECHANISM: only 1 of the 34 Google-only 13_text_colours failures (admit-card) is written through anchorBox at all; the coloured stamp text goes out through anchorAt/frameOf. Source, stores and corpus build restored to HEAD (f909929be1cbc03c); regress.py --check PASS."
+   }
+  ],
+  "last_attempt": "2026-12-24T04:08Z",
+  "state": "open"
  },
  "defect-group:image": {
   "attempts": 2,
@@ -7757,7 +7795,7 @@
   "why": "reached 3 attempts without closing"
  },
  "txt:eq-inline-01": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -7795,9 +7833,15 @@
     "outcome": "lead",
     "reason": "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates.",
     "total": null
+   },
+   {
+    "at": "2026-12-24 07:00",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 (24 Dec, this run) - THE MATE-ATTACH FIX RECOVERS ALL 19 LOST TOKENS AND PUSHES t01 92.3 -> 100.0, AND THE .txt STILL FAILS ON t04_structure. Change: PdfToWord.toParagraphs - record which row-mates addRowMates() actually attaches (new Line.mateAttached) and let the grouping loop skip a line only when (line.mate && line.mateAttached), so a claimed mate whose owner never started a paragraph is emitted as an ordinary line instead of dropped. Built engine 5fdbdeaf9adc3561, corpus converted 244/244 (4.0 min): 37 of 244 .docx changed (word/document.xml moved on 3: 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, eq-inline-01). .txt: eq-inline-01 t01_word_accuracy 92.3 -> 100.0 (19 lost tokens recovered, 3 new lines), but t04_structure now FAILS (source 16 rows, txt 36 lines, above the drawn-segment ceiling) where it passed at 33 lines at HEAD - so the document still fails exactly one check, t04 instead of t01, and .txt clean stays 240 of 244. GOOGLE (gcheck.py, tag p2w-mate-5fdbdeaf-24dec, suffix m24mate, 3 docs): 32/42 -> 32/42 on eq-inline-01, 26/47 -> 26/47 on 041122, 24/47 -> 24/47 on Fillable - no check gained, none lost. LO: same, 31/42, 29/47, 28/47. regress.py --check after the measurement refused ONE clause: google-safe, eq-inline-01 w:drawing 15 -> 16 (the recovered line carries a drawing). REVERTED: the extra drawing trips the google-safe ratchet and the .txt is still not clean, so nothing was committed; source reverted, engine rebuilt to f909929be1cbc03c, corpus re-converted, the 3 docs re-measured (suffix m24rev) and regress.py --check PASS. NEXT: the t04 ceiling is the toLines fragmentation at PdfToWord:4444 (outlier = max(6, median*0.85) cuts one drawn baseline at every inline-equation gap, 19 cuts on this page) - take that arm, not this one alone."
    }
   ],
   "last": "23 Dec 08:46",
+  "last_attempt": "2026-12-24T01:30Z",
   "last_engine": "d891234b6+6fcf3667a0",
   "outcomes": [
    "lead",
@@ -7810,6 +7854,7 @@
    "ARM 2, built and measured, CLEAN ON EVERY GATE, blocked only by the measurement budget. Change: addRowMates guard was group.size() != 1 -> !isRow(group), i.e. a line joining a group that is still ONE BASELINE (a row) now brings the mates it claimed; previously those mates were marked and never attached, so the text was written nowhere. MEASURED: regress.py --check - google-safe: no construct Google ignores has spread (arm 1's failure is gone); txt: no document worse than baseline; debt ratchet: 170 frozen, no document joined or deepened. Only refusal left: ENGINE CHANGED, re-measure then stamp - 161 of 244 .docx changed bytes (corpus-changed.py --record), so 161 Google renders (about 483 Drive calls) are owed before this can commit. Not landed: the gate refuses an unmeasured engine and 161 renders do not fit one slot. Arm is prepared and reproducible: the one-line guard change in PdfToWord.addRowMates."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN",
   "suspect": 1
  },

@@ -3176,3 +3176,18 @@
 {"t": 1798090560.4670787, "ist": "11:06:00", "ev": "beat", "d": "corpus-slice: 90 of 92 converted"}
 {"t": 1798090562.6646209, "ist": "11:06:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798090570.4667459, "ist": "11:06:10", "ev": "beat", "d": "corpus-slice: 92 of 92 converted"}
+{"t": 1798090708.0058625, "ist": "11:08:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798090712.3184602, "ist": "11:08:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798090712.3737817, "ist": "11:08:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090717.103853, "ist": "11:08:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090721.7607358, "ist": "11:08:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090737.0640433, "ist": "11:08:57", "ev": "attempt", "d": "txt:eq-inline-01 -> reverted"}
+{"t": 1798090737.0845869, "ist": "11:08:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798090737.10552, "ist": "11:08:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090741.763944, "ist": "11:09:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798090746.5306516, "ist": "11:09:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798090746.583876, "ist": "11:09:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090751.2898922, "ist": "11:09:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090764.0386815, "ist": "11:09:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798090764.08702, "ist": "11:09:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798090768.7269416, "ist": "11:09:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
