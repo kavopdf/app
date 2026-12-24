@@ -1,32 +1,32 @@
 {
- "baseline_last_beat": 1797745501.4874191,
- "baseline_started": 0,
- "classifier_last_beat": 1798104272.257952,
- "classifier_started": 0,
- "fixer": {
-  "agents": [],
-  "agents_for_claim": 1798127223.84405
- },
- "fixer_doing": "report: stage B, gverify collect docxml fix landed, colour attempt 2 refuted",
- "fixer_doing_since": 1798129077.9328167,
- "fixer_engine_at_claim": "7e51a9136",
- "fixer_engine_at_claim_note": "corrected 23 Dec 11:5x by the run that found the cause. The field held fcba67e14, which is a TREE TIP (this run's own findings commit) and touches no engine file; step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, and a depth-1 clone answers every path with the tip. `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along and the release guard's refusal was false. step.py now unshallows before asking, and returns 'unknown' rather than a tree tip. This is the second time this exact refusal has been recorded (see the 22 Dec note) - the note was the repair and the code stayed broken.",
- "fixer_last_beat": 1798129077.932817,
- "fixer_started": 1798127223.84405,
- "history": [
-  {
-   "at": "2026-12-04 22:08",
-   "phase": "measure",
-   "round": 1
+  "baseline_last_beat": 1797745501.4874191,
+  "baseline_started": 0,
+  "classifier_last_beat": 1798104272.257952,
+  "classifier_started": 0,
+  "fixer": {
+    "agents": [],
+    "agents_for_claim": 1798133480.4876854
   },
-  {
-   "at": "2026-12-04 23:13",
-   "phase": "classify",
-   "round": 1
-  }
- ],
- "phase": "fix",
- "round": 1,
- "rounds_total": 3,
- "started": 1796395645.3263934
+  "fixer_doing": "corpus-slice: 10 of 16 converted",
+  "fixer_doing_since": 1798133514.4111729,
+  "fixer_engine_at_claim": "7e51a9136",
+  "fixer_engine_at_claim_note": "corrected 23 Dec 11:5x by the run that found the cause. The field held fcba67e14, which is a TREE TIP (this run's own findings commit) and touches no engine file; step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, and a depth-1 clone answers every path with the tip. `git diff fcba67e14 d891234b6 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along and the release guard's refusal was false. step.py now unshallows before asking, and returns 'unknown' rather than a tree tip. This is the second time this exact refusal has been recorded (see the 22 Dec note) - the note was the repair and the code stayed broken.",
+  "fixer_last_beat": 1798133514.4111738,
+  "fixer_started": 1798133480.4876854,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-12-04 23:13",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934
 }
