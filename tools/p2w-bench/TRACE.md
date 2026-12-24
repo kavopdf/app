@@ -6,57 +6,6 @@
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 23 Dec 16:21 | fixer | build-engine | started |
 | 23 Dec 16:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:45 | fixer | build-engine | started |
-| 24 Dec 01:45 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:45 | fixer | build-engine | started |
-| 24 Dec 01:45 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:46 | fixer | build-engine | started |
-| 24 Dec 01:46 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:46 | fixer | build-engine | started |
-| 24 Dec 01:46 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:46 | fixer | build-engine | started |
-| 24 Dec 01:46 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:47 | fixer | build-engine | started |
-| 24 Dec 01:47 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:47 | fixer | build-engine | started |
-| 24 Dec 01:47 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:48 | fixer | build-engine | started |
-| 24 Dec 01:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:48 | fixer | build-engine | started |
-| 24 Dec 01:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:49 | fixer | build-engine | started |
-| 24 Dec 01:49 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:29 | fixer | build-engine | started |
-| 24 Dec 02:29 | fixer | build-engine | engine built in 7s |
-| 24 Dec 02:32 | fixer | build-engine | started |
-| 24 Dec 02:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:33 | fixer | build-engine | started |
-| 24 Dec 02:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:42 | fixer | build-engine | started |
-| 24 Dec 02:42 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:42 | fixer | build-engine | started |
-| 24 Dec 02:42 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:42 | fixer | build-engine | started |
-| 24 Dec 02:42 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 01:58 | fixer | claim | fixer claimed the slot |
-| 24 Dec 01:59 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 24 Dec 02:01 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
-| 24 Dec 02:01 | fixer | claim | fixer claimed the slot |
-| 24 Dec 02:03 | fixer | build-engine | started |
-| 24 Dec 02:04 | fixer | build-engine | engine built in 7s |
-| 24 Dec 02:08 | fixer | build-engine | started |
-| 24 Dec 02:08 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 02:56 | fixer | attempt | defect-group-big:text-position -> reverted (3/244 moved) |
-| 24 Dec 03:02 | fixer | build-engine | started |
-| 24 Dec 03:02 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 03:04 | fixer | build-engine | started |
-| 24 Dec 03:04 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 03:04 | fixer | build-engine | started |
-| 24 Dec 03:04 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 03:05 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 24 Dec 03:06 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
-| 24 Dec 03:07 | fixer | claim | fixer claimed the slot |
-| 24 Dec 03:11 | fixer | build-engine | started |
 | 24 Dec 03:11 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 03:19 | ? | build-engine | started |
 | 24 Dec 03:19 | ? | build-engine | engine built in 7s |
@@ -406,3 +355,54 @@
 | 24 Dec 07:51 | classifier | build-engine | engine unchanged, compile skipped |
 | 24 Dec 07:51 | classifier | build-engine | started |
 | 24 Dec 07:51 | classifier | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:52 | classifier | build-engine | started |
+| 24 Dec 07:52 | classifier | build-engine | engine built in 7s |
+| 24 Dec 07:56 | classifier | build-engine | started |
+| 24 Dec 07:56 | classifier | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | claim | fixer claimed the slot |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | build-engine | started |
+| 24 Dec 07:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 07:57 | fixer | stale-claim | fixer slot was stale (152 min) - the previous run ended without releasing it |
+| 24 Dec 08:01 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
+| 24 Dec 08:02 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
+| 24 Dec 08:02 | fixer | build-engine | started |
+| 24 Dec 08:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:02 | fixer | build-engine | started |
+| 24 Dec 08:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:02 | fixer | claim | fixer claimed the slot |
+| 24 Dec 08:02 | fixer | build-engine | started |
+| 24 Dec 08:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:03 | fixer | build-engine | started |
+| 24 Dec 08:03 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:07 | fixer | build-engine | started |
+| 24 Dec 08:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:07 | fixer | build-engine | started |
+| 24 Dec 08:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:08 | fixer | build-engine | started |
+| 24 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:08 | fixer | build-engine | started |
+| 24 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:08 | fixer | build-engine | started |
+| 24 Dec 08:08 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:10 | fixer | build-engine | started |
+| 24 Dec 08:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:10 | fixer | build-engine | started |
+| 24 Dec 08:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:10 | fixer | claim | fixer claimed the slot |
+| 24 Dec 08:10 | fixer | build-engine | started |
+| 24 Dec 08:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:10 | fixer | build-engine | started |
+| 24 Dec 08:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 24 Dec 08:10 | fixer | stale-claim | fixer slot was stale (221 min) - the previous run ended without releasing it |
