@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1797666230.2752986,
-  "started": "13:13",
-  "ended_ts": 1797667361.0745928,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 18.8
- },
- {
   "agents": [
    {
     "findings": "FINDINGS/350-question-paper-auto-construct-provenance.md",
@@ -1112,6 +1096,22 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 42.0,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "started_ts": 1798075491.9796734,
+  "started": "06:54",
+  "window_for_claim": 1798075491.9796734,
+  "ended_ts": 1798076048.2719939,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 9.3,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
