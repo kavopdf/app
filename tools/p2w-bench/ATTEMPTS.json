@@ -2437,7 +2437,7 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 12:49",
@@ -2448,9 +2448,14 @@
     "at": "2026-12-23 15:23",
     "outcome": "reverted",
     "reason": "23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's first text top. Both quantities measured; neither leg re-rendered this run, so no engine change landed. FINDINGS/23DEC-EXACT-RULE-HAIRLINE-CHARGED-AS-A-FULL-LINE-BOX-413-414-415-fixer.md names the one-document probe that decides it."
+   },
+   {
+    "at": "2026-12-25 00:20",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 (24 Dec) - THE 415 EXACT-HAIRLINE PROBE, RENDERED ON BOTH LEGS. Hand-edited 415_inline_images.docx (no engine change, no verdict written: gone.py --no-collect, releases p2w-arm415-exactbox-24dec / p2w-arm415b-autobox-24dec). Probe A: both flow paragraphs w:line=240 lineRule=auto, before 311/147 -> Google gap 31.99 -> 20.00 pt (source 19.99) but med_dy 27.23 (worse; the raised before), LO 28.43. Probe B: A plus w:pgMar w:top 5230 -> 5004 tw (250.2 pt = source first text top 250.18) -> Google med_dy 0.39, verify_google.compare with its own docx 42/42 failed [] (HEAD 41/42, 18_displacement only), LO 3.02 -> 1.52. So the falsifier did not fire: Google lays the declared auto pitch; the exact hairline is the charge. NOT LANDED: one document, hand-edited; the class fix is the engine's flow-line emitter (line=240 auto, before = pitch - 1.149em) plus the ink ascent at the first-line sites (DocxWriter.java:6195/6246/6803/7215/7292, agent read: 44 of 44 hairline-exact-first-para docs fail 18_displacement, median first-line dy 11.10 pt), then full corpus convert + regress + gverify --restamp-changed. FINDINGS/24DEC-415-EXACT-HAIRLINE-PROBE-SAYS-LINE-AUTO-AND-TOP-MARGIN-24DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-23T09:53Z",
+  "last_attempt": "2026-12-24T18:50Z",
   "state": "open"
  },
  "defect-group-big:header-footer": {
