@@ -6,6 +6,8 @@
 
 This run measured the last document still lacking a Google result, table-across-page-break-repeated-header, through Google Docs and committed it. The Google side is now complete and the stage has moved to fix, which belongs to the fixer.
 
+truthnow.py: clean 28 of 244 on engine f909929be1cbc03c, newest measurement 06:31 IST.
+
 | check set | |
 |:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
