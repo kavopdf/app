@@ -2,7 +2,7 @@
 
 **24 Dec 2026 · stage `fix`**
 
-This run measured the last outstanding document through Google and committed both result halves. The Google measurement is now complete for the whole corpus.
+This run closed the Google measurement: the last remaining documents were rendered through Google Docs, scored and committed with their LibreOffice halves. `stage.py` now reads `fix`, which is the fixer's stage - the measuring pass stops here.
 
 | | |
 |:--|--:|
@@ -13,9 +13,11 @@ This run measured the last outstanding document through Google and committed bot
 | clean in Google | 28 |
 | clean in LibreOffice | 74 |
 
-**Clean count, from truthnow.py:** TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 0 min ago (not stale).
+**Clean count, from truthnow.py:** TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 4 min ago.
 
-**Stage:** `fix` - 216 documents still fail a check; next is to fix one class at a time. That is the fixer's stage, not this cron's, so the measuring pass stops here.
+**Stage:** `fix` - 216 documents still fail a check; next is to fix one class at a time.
+
+**Added this run:** 305\_vaccination\_certificate, 311\_fir\_police\_form, gst-invoice-horizontal-rules-only.
 
 ## Top failing checks (Google)
 
@@ -29,7 +31,7 @@ This run measured the last outstanding document through Google and committed bot
 
 ## Capability table (both renderers)
 
-Both halves are 244 of 244 on the tree engine f909929be1cbc03c. Where they disagree most:
+Both halves are 244 of 244 pairs on the tree engine f909929be1cbc03c. Where they disagree most:
 
 | check | LibreOffice fails | Google fails |
 |---|---:|---:|
