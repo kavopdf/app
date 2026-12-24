@@ -1104,7 +1104,7 @@
   "started_ts": 1798151104.9679692,
   "started": "03:55",
   "window_for_claim": 1798151104.9679692,
-  "ended_ts": 1798155375.575157,
+  "ended_ts": 1798155391.001154,
   "ended": "(never)",
   "attempts": 2,
   "kept": 0,
@@ -1118,7 +1118,7 @@
   "class": "",
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 71.2,
+  "duration_min": 71.4,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  }

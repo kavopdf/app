@@ -224,8 +224,8 @@ salary-slip-corporate,10,10,0,2,-
 salary-slip-factory-wages,10,10,0,2,-
 scan-form-clean-05,5,5,0,7,-
 scan-form-shadow-06,5,5,0,7,-
-scan-receipt-07,0,0,0,12,-
-scan-tilted-08,0,0,0,12,-
+scan-receipt-07,5,5,0,7,-
+scan-tilted-08,5,5,0,7,-
 script-bengali-02,9,9,0,3,-
 script-devanagari-heavy-08,9,9,0,3,-
 script-gujarati-04,10,10,0,2,-

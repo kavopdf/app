@@ -1,6 +1,6 @@
 # .txt defect classes
 
-Documents measured: **240 of 240** - 236 clean, 4 failing at least one check.
+Documents measured: **244 of 244** - 240 clean, 4 failing at least one check.
 
 Grouped from `tools/p2w-bench/txt/RANKING-TXT.csv` only. A document's class is the check
 that fails it; a document failing several is counted under each and its own row names all

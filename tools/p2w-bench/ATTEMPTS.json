@@ -2555,7 +2555,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 7,
+  "attempts": 8,
   "first_seen": null,
   "history": [
    {
@@ -2634,10 +2634,15 @@
     "outcome": "lead",
     "reason": "ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement records (341_shipping_manifest, 334_patent_document, 362_price_list_dense, 342_packing_list) carry checks_stamp sha1:ece2ca301a924641, the PREVIOUS verify_google.py. Change: the block now also requires checks_stamp == gverify._checks_now() (legacy checks string accepted), the same rule gverify.stale_by_check() owns. Measured before: 1 check from clean 44, 2 checks 48, 3+ 124; after: 40, 41, 103 (the 32 stale-by-check records leave the distance table). regress.py --check PASS; engine untouched f909929be1cbc03c; google 28 clean, libreoffice 74 clean, refusals 0/0.",
     "total": null
+   },
+   {
+    "at": "2026-12-25 05:14",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (25 Dec) - THE RE-KEYED GROUP ROW NOW COUNTS ITS OLD TALLY. Change: skip.py gains GROUP_KINDS/sibling_keys/attempts_for and cmd_attempt+cmd_status use the sum over the group's two tier keys; pending.py _apply_skip's spent-rule uses the same function. Measured: defect-group-big:header-footer 1/10 -> 2/10, defect-group-big:margin 0/10 -> 1/10; pending.py --json 151 pending/39 skipped and the id list element-by-element identical before and after; snapshot 18 open 0 undecided unchanged; regress.py --check PASS; no engine change, corpus untouched. Kept, commit 17c8024b5."
    }
   ],
   "last": "24 Dec 17:28",
-  "last_attempt": "2026-12-24T01:51Z",
+  "last_attempt": "2026-12-24T23:44Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
