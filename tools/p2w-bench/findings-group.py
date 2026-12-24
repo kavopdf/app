@@ -216,6 +216,56 @@ def build():
     return groups
 
 
+def bodies_by_topic():
+    """{topic: [body, ...]} - every finding body, grouped by the topic build() gives it.
+
+    WHY THIS EXISTS. `closed` is derived from a keyword scan of prose (`refuted and not landable`),
+    and pending.py consumed it as if it were a measurement. Measured 23 Dec: the `symbol` group is
+    filed closed while `Prakashan_Print_Fidelity_Handbook` - a document its own files name - still
+    fails t03_symbols and t07_symbol_counts in the .txt store, so the group was carried as
+    `defect-group-closed` with ONE attempt, and that attempt's verification failed.
+    """
+    out = {}
+    for d, name in _files():
+        try:
+            body = open(os.path.join(d, name), encoding="utf-8", errors="replace").read()
+        except Exception:
+            body = ""
+        if _is_pointer_stub(body):
+            continue
+        key = topic_of(name, body) or _stem(name)[:40] or "unfiled"
+        out.setdefault(key, []).append(body)
+    return out
+
+
+def closed_is_measured(bodies, failing, docs, checks):
+    """[(document, [check, ...])] that refute a prose-`closed` group, from the stores alone.
+
+    A CLOSED GROUP IS A CLAIM, NOT A RESULT. Every file refuting is a statement about what the
+    files say; the corpus is the thing that decides. A document the group's own files name, still
+    failing a check the group's own files name, is positive evidence that the group is NOT closed -
+    and the caller must carry it as an open defect group so it gets the attempts its size earns.
+
+    Matching is on the corpus document list and the check ids the stores actually emit, never on
+    free text: a token is a document only when it IS one of the 244 names, and a check only when
+    some verdict in the store carries it.
+    """
+    text = "\n".join(bodies or ())
+    if not text:
+        return []
+    named_checks = {c for c in checks if c in text}
+    if not named_checks:
+        return []
+    out = []
+    for d in sorted(docs):
+        if d not in text:
+            continue
+        hit = sorted(set(failing.get(d) or ()) & named_checks)
+        if hit:
+            out.append((d, hit))
+    return out
+
+
 def ranked(groups):
     """Product topics before infrastructure, landable first, then size."""
     def k(g):

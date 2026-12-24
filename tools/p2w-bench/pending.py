@@ -568,6 +568,64 @@ RANKING = os.path.join(ROOT, "benchmarks", "RANKING.csv")
 BASELINE = os.path.join(ROOT, "benchmarks", "RANKING-BASELINE.csv")
 
 
+_CLOSED_STORE_INDEX = None
+
+
+def _closed_group_refuted(_fg, _key):
+    """[(document, [check, ...])] that refute a prose-`closed` group, read from the stores.
+
+    A FINDING'S OWN WORDS ARE NOT A MEASUREMENT OF THE CORPUS. `findings-group.py` marks a group
+    closed when every file contains a refute word and none a land word - a keyword scan of prose.
+    pending.py then emitted it as `defect-group-closed`, a kind skip.py gives ONE attempt ("the work
+    is to VERIFY the refutation"), so the first attempt auto-skipped the row.
+
+    Measured 23 Dec: the `symbol` group is filed closed while `Prakashan_Print_Fidelity_Handbook`,
+    a document its own files name, still fails t03_symbols and t07_symbol_counts in the .txt store.
+    The verification attempt recorded exactly that and reset the skip to avoid silencing the check.
+
+    So before trusting `closed`, ask the stores: does a document the group's own files name still
+    fail a check the group's own files name? A hit means the group is NOT closed and the caller
+    carries it as an open defect group, with the attempts its size earns.
+    """
+    global _CLOSED_STORE_INDEX
+    if _CLOSED_STORE_INDEX is None:
+        _fail = {}
+        try:
+            for _n, _rec in _google_store().items():
+                _fail.setdefault(_n, set()).update(_rec.get("failed") or ())
+        except Exception:
+            pass
+        try:
+            import csv as _csv
+            for _r in _csv.DictReader(open(TXT_RANK, encoding="utf-8")):
+                _fl = {x for x in (_r.get("failed_ids") or "").split() if x and x != "-"}
+                if _fl:
+                    _fail.setdefault(_r.get("document") or "", set()).update(_fl)
+        except Exception:
+            pass
+        _docs = set()
+        try:
+            import csv as _csv2
+            for _r in _csv2.DictReader(open(RANKING, encoding="utf-8")):
+                if _r.get("document"):
+                    _docs.add(_r["document"])
+        except Exception:
+            _docs = set(_fail)
+        _checks = set()
+        for _s in _fail.values():
+            _checks.update(_s)
+        try:
+            _bodies = _fg.bodies_by_topic()
+        except Exception:
+            _bodies = {}
+        _CLOSED_STORE_INDEX = (_fail, _docs, _checks, _bodies)
+    _fail, _docs, _checks, _bodies = _CLOSED_STORE_INDEX
+    try:
+        return _fg.closed_is_measured(_bodies.get(_key), _fail, _docs, _checks)
+    except Exception:
+        return []
+
+
 def _regressions():
     """Documents worse than the 15 Nov baseline on share5, worst first."""
     import csv
@@ -1438,17 +1496,29 @@ def collect():
             # twenty or more findings is not one defect seen once - it is a defect that has resisted several
             # angles already, and three attempts on it is the same three that already failed. skip.py gives
             # this kind five.
-            if _g.get("closed"):
+            # A CLOSED GROUP IS A CLAIM ABOUT THE FILES, NOT A RESULT ABOUT THE CORPUS.
+            # Before trusting `closed`, ask the stores whether a document the group's own files
+            # name still fails a check the group's own files name. A hit re-files it as an open
+            # defect group, so it keeps the attempts its size earns instead of one verification
+            # attempt that auto-skips it. See _closed_group_refuted().
+            _refuted = _closed_group_refuted(_fg, _g["key"]) if _g.get("closed") else []
+            if _g.get("closed") and not _refuted:
                 _kind = "defect-group-closed"
             elif _g["items"] >= BIG_GROUP:
                 _kind = "defect-group-big"
             else:
                 _kind = "defect-group"
+            _why_refuted = ("" if not _refuted else
+                            "FILED CLOSED BUT THE STORE REFUTES IT - %s still fails %s. "
+                            % (_refuted[0][0], ", ".join(_refuted[0][1]))
+                            + "%d document(s) in this group's own files still fail a check its own "
+                              "files name. " % len(_refuted))
             items.append({"kind": _kind,
                           "who": _g["key"],
                           "what": "%d item(s), %d patch(es), %d doc(s) named"
                                   % (_g["items"], _g["patches"], len(_g.get("docs") or [])),
-                          "why": ("a PATCH is ready in this group - apply it, run the full-corpus "
+                          "why": _why_refuted
+                                 + ("a PATCH is ready in this group - apply it, run the full-corpus "
                                   "regression, commit. " if _g.get("patches") else
                                   "measured diagnoses, no patch yet. ")
                                  + "One fix here serves every item in the group; do not work them "
