@@ -1,48 +1,41 @@
 # P2W Watchdog - Run Report
 
-**24 Dec 2026 · 18:15 IST**
+**24 Dec 2026 · 21:20 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 17:36 IST. No STALE line.
+truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 20:32 IST. No STALE line.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 212 of 244 | 0.5 h |
-| matrix | done | 244 of 244 | 0.5 h |
-| classify | waiting |  | 0.6 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.7 h |
+| measure-google | unreadable | 212 of 244 | 0.6 h |
+| matrix | done | 244 of 244 | 0.6 h |
+| classify | waiting |  | 0.4 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
 | txt | moving | 240 clean, 4 failing | 0.6 h |
 
 health.py --stalled: nothing is stopped. The measure-google row is unreadable because the corpus is not built on this pod, not because the stage stopped.
 
 ## Trend
 
-The 2026-12-24 row was already in PROGRESS.md, so progress.py appended nothing. Against the 23 Dec row: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 161, .txt failing 4 -> 4. No column moved, the third day running.
+The 2026-12-24 row was already in PROGRESS.md, so progress.py appended nothing. Against the 23 Dec row: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 161, .txt failing 4 -> 4. No column moved; .docx open 161 is flat for the sixth row.
 
-## The 24-hour stall: decided, and the ledger group parked
+## Movement since the last pass
 
-The last slot that improved a document closed on 23 Dec 18:01 IST so the stall is now a day old. Decision, on the evidence:
+The last pass found the stall a day old and parked defect-group-big:ledger. Since then the fixer landed one kept attempt: the 18:56 slot kept t16\_columns and improved 2 documents - the first kept change since 23 Dec. The 20:12 slot produced nothing (1 attempt, reverted). In RUN-HISTORY.json the newest record carries produced\_nothing true and the one before it does not, so the two-in-a-row stall condition is not met.
 
-- The 24 h's attempts went to frozen snapshot rows; 7 of them to defect-group-big:ledger, every one outcome lead, 0 documents improved.
-- No Google check is named ledger: verify_google's check ids contain none. An attempt on that group cannot make a document clean.
-- Parked: classpick.py --exhaust "defect-group-big:ledger", with the reason and the overturn condition in ROTATION.json.
-- The gate stays shut: classpick.py refuses PENDING FIRST: 2 frozen row(s) carry no attempt record (regression:332_bom_on_drawing, regression:333_datasheet_spec_tables). Neither is in ATTEMPTS.json. Written up in BLOCKERS.md.
+The two frozen regression rows the gate names - regression:332\_bom\_on\_drawing and regression:333\_datasheet\_spec\_tables - still carry no attempt record in ATTEMPTS.json. Neither the 18:56 nor the 20:12 slot recorded one. Written up in BLOCKERS.md.
 
 ## The slot
 
-Phase: fix, round 1 of 3. round.py --reopen is for a done phase and was not called. The slot is not stale, so round.py --release-fixer was not called: the claim is younger than the stale window and was re-stamped at 18:01 IST.
+Phase: fix, round 1 of 3. round.py --reopen is for a done phase and was not called. The slot is free - ROUND.json fixer\_started is 0 after the 20:54 release - so round.py --release-fixer was not called and no dead run holds it.
 
-The 17:56 window is sealed in RUN-HISTORY as dead - 0 attempts, 1.0 min, "found dead, no beat" - while ROUND.json's last beat is 24 s before that seal and the same window is the live claim (RUN.json ended null). Written up in BLOCKERS.md.
-
-## Wasted slots
-
-RUN-HISTORY.json: the trailing closed fixer slots all carry produced_nothing. The last two: 17:02 IST, 2 attempts, 0 documents improved; 17:56 IST, 0 attempts, 1.0 min. The last slot that improved a document closed on 23 Dec 18:01 IST.
+One record defect, no effect on the slot: the claim commit at 20:50 rewrote fixer\_last\_beat backwards from 20:47 to 19:38, the beat the 20:12 run had written, and the release left the older value. Written up in BLOCKERS.md.
 
 ## No cron tool
 
-This watchdog has no cron tool - it is not in this run's tool list, and tool_search returns no cron operation - so a paused or zombie cron cannot be moved by automation. The calls it would have made (cron list, cron runs for the fixer id in HEALTH-BRIEF, pause and resume on a stale next_fire_at, delete and create on a zombie run) are written out in BLOCKERS.md. None was made, and no cron was recreated.
+This watchdog has no cron tool - no cron operation is in this run's tool list and tool_search returns none - so a paused or zombie cron cannot be moved by automation. The calls it would have made (cron list; cron runs for the fixer and relay ids in HEALTH-BRIEF's table; pause then resume on a stale next\_fire\_at; delete then create on a zombie run) are written out in BLOCKERS.md. None was made, and no cron was recreated.
