@@ -3116,3 +3116,5 @@
 {"t": 1798083439.919563, "ist": "09:07:19", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798083444.7250757, "ist": "09:07:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798083444.7600408, "ist": "09:07:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798083583.9882853, "ist": "09:09:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: stage B: reading the three undecided frozen rows"}
+{"t": 1798083685.3896425, "ist": "09:11:25", "ev": "beat", "d": "stage B: found selfcheck rewrites the own-claim marker"}
