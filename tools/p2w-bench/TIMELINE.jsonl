@@ -2308,3 +2308,92 @@
 {"t": 1798155626.5926955, "ist": "05:10:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798155632.6966493, "ist": "05:10:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798155638.8833401, "ist": "05:10:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154529.9284258, "ist": "04:52:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1798154545.7828662, "ist": "04:52:25", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1798154546.1254125, "ist": "04:52:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1798154546.5580318, "ist": "04:52:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1798154711.9728012, "ist": "04:55:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1798154712.1042154, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1798154712.2167778, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1798154712.3403392, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1798154712.445538, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1798154712.5607893, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1798154712.67388, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1798154712.8084204, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1798154712.9089296, "ist": "04:55:12", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1798154713.0228157, "ist": "04:55:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1798154713.14122, "ist": "04:55:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1798154713.2524617, "ist": "04:55:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1798154713.379835, "ist": "04:55:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1798154746.1551397, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1798154746.2160745, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1798154746.2780197, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1798154746.340887, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1798154746.372635, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1798154746.4041827, "ist": "04:55:46", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1798154760.6687925, "ist": "04:56:00", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1798154783.373394, "ist": "04:56:23", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798154791.2151785, "ist": "04:56:31", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 61 min, found dead, no beat"}
+{"t": 1798154791.2430544, "ist": "04:56:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798154791.2660494, "ist": "04:56:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154803.3732064, "ist": "04:56:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154809.707857, "ist": "04:56:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154817.8895562, "ist": "04:56:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154826.614318, "ist": "04:57:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154836.0197823, "ist": "04:57:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154848.6002247, "ist": "04:57:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154862.4704368, "ist": "04:57:42", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798154862.5034652, "ist": "04:57:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798154888.174288, "ist": "04:58:08", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798154889.173862, "ist": "04:58:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154897.9963088, "ist": "04:58:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154906.2741315, "ist": "04:58:26", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798154912.664106, "ist": "04:58:32", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798154916.949541, "ist": "04:58:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798154916.9706964, "ist": "04:58:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154925.8206406, "ist": "04:58:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798154992.3636882, "ist": "04:59:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155017.2695498, "ist": "05:00:17", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798155026.9044237, "ist": "05:00:26", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 65 min, found dead, no beat"}
+{"t": 1798155026.9268894, "ist": "05:00:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798155026.948648, "ist": "05:00:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155061.915199, "ist": "05:01:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155069.9910483, "ist": "05:01:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155078.3671627, "ist": "05:01:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155088.3521874, "ist": "05:01:28", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798155088.3829865, "ist": "05:01:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798155114.001042, "ist": "05:01:54", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798155114.9242692, "ist": "05:01:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155123.4102664, "ist": "05:02:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155131.4900794, "ist": "05:02:11", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798155137.7003837, "ist": "05:02:17", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798155141.8399973, "ist": "05:02:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798155141.8603976, "ist": "05:02:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155150.4146857, "ist": "05:02:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155222.4290547, "ist": "05:03:42", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798155222.4603677, "ist": "05:03:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798155248.0851343, "ist": "05:04:08", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798155249.0098588, "ist": "05:04:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155257.579524, "ist": "05:04:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155265.7285764, "ist": "05:04:25", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798155271.917617, "ist": "05:04:31", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798155276.0577242, "ist": "05:04:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798155276.0780523, "ist": "05:04:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155284.6826613, "ist": "05:04:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155350.4441326, "ist": "05:05:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155374.0518458, "ist": "05:06:14", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798155383.5831609, "ist": "05:06:23", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 71 min, found dead, no beat"}
+{"t": 1798155383.6046178, "ist": "05:06:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798155383.6260495, "ist": "05:06:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155428.263362, "ist": "05:07:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155473.4229977, "ist": "05:07:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798155473.4453752, "ist": "05:07:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155758.54523, "ist": "05:12:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155775.1678894, "ist": "05:12:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155782.1118224, "ist": "05:13:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155791.9694324, "ist": "05:13:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155798.141978, "ist": "05:13:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155812.4434783, "ist": "05:13:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155820.1734595, "ist": "05:13:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155850.6556742, "ist": "05:14:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798155861.2980964, "ist": "05:14:21", "ev": "beat", "d": "ledger re-key tally fix landed; writing report"}
