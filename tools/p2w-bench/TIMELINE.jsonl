@@ -4041,3 +4041,8 @@
 {"t": 1798128979.2668166, "ist": "21:46:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798129003.3316135, "ist": "21:46:43", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798129003.3885345, "ist": "21:46:43", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798129009.4684143, "ist": "21:46:49", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798129009.5023894, "ist": "21:46:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798129009.530216, "ist": "21:46:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129061.8950675, "ist": "21:47:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798129077.932738, "ist": "21:47:57", "ev": "beat", "d": "report: stage B, gverify collect docxml fix landed, colour attempt 2 refuted"}
