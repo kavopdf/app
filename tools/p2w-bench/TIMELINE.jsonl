@@ -2010,3 +2010,13 @@
 {"t": 1798141415.3216465, "ist": "01:13:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798141437.7259982, "ist": "01:13:57", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798141437.7814667, "ist": "01:13:57", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798141443.892948, "ist": "01:14:03", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798141443.9170587, "ist": "01:14:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798141443.9426258, "ist": "01:14:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798141525.5801914, "ist": "01:15:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798141548.521871, "ist": "01:15:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798141548.576658, "ist": "01:15:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798141556.8297255, "ist": "01:15:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798141556.8839302, "ist": "01:15:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798141565.6095295, "ist": "01:16:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798141565.6587195, "ist": "01:16:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
