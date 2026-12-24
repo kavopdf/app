@@ -3330,3 +3330,6 @@
 {"t": 1798099578.1227598, "ist": "13:36:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798099584.86843, "ist": "13:36:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798099603.724403, "ist": "13:36:43", "ev": "beat", "d": "Stage B: header-footer frozen row, measuring the foot gap mechanism"}
+{"t": 1798100505.6473594, "ist": "13:51:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798100511.176917, "ist": "13:51:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798100511.2298846, "ist": "13:51:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
