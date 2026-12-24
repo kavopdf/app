@@ -1,24 +1,5 @@
 [
  {
-  "agents": [
-   "regrA-02",
-   "regrB-01"
-  ],
-  "attempts": 3,
-  "class": "regression:mutual-fund-statement",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797721790.4113991,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "04:16",
-  "started_ts": 1797720401.0207849,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 23.2
- },
- {
   "started_ts": 1797744274.1130097,
   "started": "10:54",
   "window_for_claim": 1797744274.1130097,
@@ -1107,6 +1088,22 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 5.7,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "started_ts": 1798104177.818617,
+  "started": "14:52",
+  "window_for_claim": 1798104177.818617,
+  "ended_ts": 1798104987.449499,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 13.5,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
