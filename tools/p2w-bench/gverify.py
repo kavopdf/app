@@ -267,16 +267,25 @@ def _same_engine(e, now):
 # A record with no `docxml` field keeps the old behaviour exactly: it is current only when its
 # engine is the engine in the tree. Nothing is assumed about a record that does not carry the fact.
 
-def _docxml_sha(name):
+def _docxml_sha(name, path=None):
     """sha256 of `word/document.xml` in the .docx this build emits for `name`, or None.
 
     None when the document is not built, or the archive cannot be read - and None never matches.
     Cached: `--report` asks this question once per record and there are 244 of them.
+
+    `path` NAMES THE .DOCX THE VERDICT IS ABOUT WHEN IT IS NOT THE CORPUS BUILD.
+    `collect()` used to hash `OUT/<name>.docx` unconditionally, so a verdict measured on an arm
+    build (gcheck.py --build-from) was written with the TREE build's hash and `_record_current()`
+    then read it as current for ever. Measured 24 Dec: gverify.collect() stamped the tree docxml
+    over 54 arm records and --report printed 31 clean where the tree's own bytes were 28.
+    The cache is keyed on the path too, so a named path can never answer with OUT's hash.
     """
-    if name in _DOCXML_CACHE:
-        return _DOCXML_CACHE[name]
+    _default = os.path.join(OUT, name + ".docx")
+    p = path or _default
+    _key = name if p == _default else (name, p)
+    if _key in _DOCXML_CACHE:
+        return _DOCXML_CACHE[_key]
     v = None
-    p = os.path.join(OUT, name + ".docx")
     if os.path.exists(p):
         try:
             import zipfile
@@ -284,7 +293,7 @@ def _docxml_sha(name):
                 v = hashlib.sha256(z.read("word/document.xml")).hexdigest()
         except Exception:
             v = None
-    _DOCXML_CACHE[name] = v
+    _DOCXML_CACHE[_key] = v
     return v
 
 
@@ -722,7 +731,13 @@ def _stamp_vs_tree():
     return stamp, tree
 
 
-def collect(name, url):
+def collect(name, url, docx=None, docxml=None):
+    """Score one document. `docx` / `docxml` NAME THE BYTES THAT WERE ACTUALLY RENDERED.
+
+    Both default to the corpus build in OUT, which is what every non-arm caller measures. An arm
+    build (gcheck.py --build-from) passes its own .docx path, so the 42 checks are computed against
+    the arm's docx and the record's `docxml` is the arm's hash - not the tree's.
+    """
     # THE VERDICT IS ABOUT A .DOCX, SO THE ENGINE THAT BUILT IT IS PART OF THE RECORD.
     # Checked before the work, not after: a refusal costs a second, a misattributed verdict costs
     # the next run a re-measurement it does not know it owes. See _stamp_vs_tree().
@@ -733,7 +748,7 @@ def collect(name, url):
         print("          Rebuild the corpus (tools/p2w-bench/pod-prep.sh), then collect.")
         return 5
     src = os.path.join(CORPUS, name + ".pdf")
-    docx = os.path.join(OUT, name + ".docx")
+    docx = docx or os.path.join(OUT, name + ".docx")
     if not os.path.exists(src) or not os.path.exists(docx):
         print("missing source or docx for %s" % name)
         return 2
@@ -807,6 +822,7 @@ def collect(name, url):
         # "superseded", so the history is recoverable and nothing is silently lost.
         _rec = {"name": name, "status": "page_count_refused", "pages": got, "want": want,
                 "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "docxml": docxml or _docxml_sha(name, docx),
                 "extra_pages": census,
                 "export": os.path.basename(refused) if refused else None}
         try:
@@ -840,7 +856,7 @@ def collect(name, url):
     # `word/document.xml` without moving the engine, the Google side was correctly re-scored, and
     # every `--lo` for those five answered "already have it" - a verdict attached to bytes that no
     # longer exist. The stamp is what makes the next comparison possible at all.
-    d["docxml"] = _docxml_sha(name)
+    d["docxml"] = docxml or _docxml_sha(name, docx)
     d["engine"] = _engine_now()
     if _pc.get("ok") is False:
         d["status"] = "page_count_refused"
@@ -861,6 +877,7 @@ def collect(name, url):
     # 43 kept verdicts stamped with the same engine and looked current, because nothing recorded WHEN
     # they were taken. A timestamp cannot be wrong about that.
     rec = {"name": name, "status": "ok", "rc": r.returncode, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "docxml": d.get("docxml"),
            "passed": d.get("passed"), "total": d.get("total"), "failed": fails}
     # A PASS MUST RECORD THE PAGE COUNT IT PASSED ON. Only the refusal branch above wrote `pages`
     # and `want`, so a document that rendered the right number of pages stored no number at all -

@@ -54,6 +54,23 @@ def _docxml(data):
         return None
 
 
+def _docxml_full(data):
+    """The FULL 64-char sha256 of `word/document.xml` in .docx bytes - the form the store carries.
+
+    `_docxml` truncates to 16 and is only the asset-vs-build comparison. The record's `docxml` is
+    compared with `gverify._docxml_sha`, which returns the whole hexdigest, so the two must not be
+    mixed: a 16-char value in the record matches nothing and reads as a stale verdict for ever.
+    """
+    import hashlib
+    import io
+    import zipfile
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+        return hashlib.sha256(z.read("word/document.xml")).hexdigest()
+    except Exception:
+        return None
+
+
 def _foreign_asset(stem, asset, build_from=None):
     """A reason string when the release asset is not the bytes this tree emits, else None.
 
@@ -147,7 +164,19 @@ async def measure(stem, suffix, tag, repo, folder, keep, allow_foreign=False, bu
         # gverify.collect() takes a local path, verifies it is a PDF, counts its pages against the
         # source, refuses on a mismatch and runs the 42 checks. It is the same entry point
         # `--collect` uses, so this writes the same record a manual collect would.
-        code = gverify.collect(stem, arts[0]["workspace_path"])
+        #
+        # THE RECORD MUST NAME THE BYTES THAT WERE RENDERED, AND AN ARM IS NOT THE CORPUS BUILD.
+        # Measured 24 Dec: `--build-from` uploaded the arm's .docx, collect() hashed OUT's .docx,
+        # and the record said "arm verdict, tree docxml" - so `_record_current()` read it as current
+        # for ever and --report printed 31 clean where the tree's own bytes were 28. Passing the arm
+        # path here (and the asset's own hash under --allow-foreign, where the uploaded bytes are the
+        # in-memory asset and not any file on disk) makes the record describe what was measured.
+        _docx = os.path.join(build_from, stem + ".docx") if build_from else None
+        _docxml = None
+        if allow_foreign and _asset is not None:
+            _docxml = _docxml_full(_asset)
+            _docx = None
+        code = gverify.collect(stem, arts[0]["workspace_path"], docx=_docx, docxml=_docxml)
         return stem, code, None
     except Exception as ex:
         return stem, None, type(ex).__name__ + ":" + str(ex)[:100]
