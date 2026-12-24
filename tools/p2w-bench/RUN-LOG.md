@@ -5,7 +5,6 @@
 | 24 Dec 05:07 | fixer | slot claimed - fixer running |
 | 24 Dec 05:07 | fixer | slot claimed - fixer running |
 | 24 Dec 05:07 | fixer | slot claimed - fixer running |
-| 24 Dec 05:07 | fixer | slot claimed - fixer running |
 | 24 Dec 05:10 | fixer | attempt defect-group-big:ledger -> lead (0/? moved) |
 | 24 Dec 05:13 | fixer | attempt defect-group-big:ledger -> lead (0/? moved) |
 | 24 Dec 05:20 | fixer | attempt defect-group-big:ledger -> lead (0/? moved) |
