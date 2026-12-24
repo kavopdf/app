@@ -1,19 +1,11 @@
 {
- "started_ts": 1798144428.088724,
- "started": "02:03",
- "window_for_claim": 1798144428.088724,
- "ended_ts": 1798144527.3444524,
- "ended": "(never)",
+ "started_ts": 1798151045.0137434,
+ "started": "03:54",
+ "window_for_claim": 1798151045.0137434,
+ "ended_ts": null,
+ "ended": null,
  "attempts": 0,
  "kept": 0,
  "agents": [],
- "docs_improved": 0,
- "obstacles_cleared": 0,
- "needs_human": 0,
- "class": "",
- "ended_source": "last heartbeat",
- "ended_how": "killed - released by a later run",
- "duration_min": 1.7,
- "produced_nothing": true,
- "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ "docs_improved": 0
 }
