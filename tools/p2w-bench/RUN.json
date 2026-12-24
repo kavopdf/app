@@ -1,15 +1,11 @@
 {
- "agents": [
-  "defeB-01",
-  "defeC-01"
- ],
- "attempts": 3,
- "class": "defect-group-big:gate",
- "docs_improved": 0,
- "ended": "01:39",
- "ended_ts": 1798142953.5120773,
+ "started_ts": 1798144428.088724,
+ "started": "02:03",
+ "window_for_claim": 1798144428.088724,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "started": "00:55",
- "started_ts": 1798140348.8990903,
- "window_for_claim": 1798140348.8990903
+ "agents": [],
+ "docs_improved": 0
 }
