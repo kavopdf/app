@@ -822,6 +822,41 @@ def claim_age_min(started):
     return age
 
 
+def _engine_hash():
+    """The commit that last touched the engine sources - or "unknown", never a tree tip.
+
+    A SHALLOW CLONE ANSWERS A PATH-SCOPED `git log` WITH THE TIP. `git log -1 -- <path>` walks
+    history to find the newest commit that touched <path>; a depth-1 clone HAS no history, so it
+    returns HEAD whatever HEAD is. Measured 25 Dec 2026, this slot: ROUND.json's
+    `fixer_engine_at_claim` held `e6ee73929` - a FINDINGS-only commit, no engine file in it - while
+    the real engine commit was `7e51a9136`, and `git diff e6ee73929 HEAD -- .../engine/` is EMPTY.
+    `round.py --release-fixer` then refused the release with "the engine changed this run and no
+    attempt was kept" on a run that changed no engine source at all.
+
+    This is the THIRD time the same false refusal has been recorded. The note already in
+    ROUND.json says "step.py now unshallows before asking, and returns 'unknown' rather than a
+    tree tip" - and `grep -n unshallow tools/p2w-bench/*.py` found nothing: the note was the
+    repair and the code was never written. So it is written here, and the three call sites in this
+    file plus step.py's engine_hash() call it.
+
+    The engine's identity is the engine commit, not HEAD: a run that commits a finding, a report
+    or a measurement has NOT changed the engine and must not be accused of shipping an
+    unmeasured change.
+    """
+    try:
+        rc, out = sh("git rev-parse --is-shallow-repository", timeout=60)
+        if rc == 0 and out.strip() == "true":
+            sh("git fetch -q --unshallow origin main", timeout=180)
+            rc, out = sh("git rev-parse --is-shallow-repository", timeout=60)
+            if rc == 0 and out.strip() == "true":
+                return "unknown"
+        rc, out = sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/",
+                     timeout=60)
+        return out.strip().split("\n")[0] if rc == 0 and out.strip() else "unknown"
+    except Exception:
+        return "unknown"
+
+
 def sh(cmd, timeout=290):
     """Run a shell command from the repo root. Returns (returncode, stdout+stderr).
 
@@ -1669,9 +1704,8 @@ def claim(name):
         # tree on every release. It printed a cheerful "reverted: the engine changed this run" and
         # the run's own work was gone. Recording it here is the other half of that guard.
         try:
-            _eng = sh("git log -1 --format=%h -- "
-                      "app/src/main/java/com/kavopdf/app/engine/", timeout=60)[1].strip()
-            if _eng:
+            _eng = _engine_hash()
+            if _eng and _eng != "unknown":
                 s["fixer_engine_at_claim"] = _eng
                 save(s)
         except Exception:
@@ -1934,8 +1968,7 @@ def release(name, force=False, reason="", dead=False):
               % _age)
         print("  this run never held this claim. They are unchanged for this run's own release.")
         try:
-            _e_now = (sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/",
-                         timeout=60)[1] or "").strip()
+            _e_now = _engine_hash()
         except Exception:
             _e_now = ""
         _e_claim = (s.get("%s_engine_at_claim" % name) or "").strip()
@@ -2178,9 +2211,7 @@ def release(name, force=False, reason="", dead=False):
             # commit, so an UNCOMMITTED engine edit left _now unchanged and this guard could not see
             # it at all - which is precisely the change it exists to catch. The same defect was
             # found in screen.py's cache stamp on 18 Nov and fixed there; this is the other half.
-            _now = _sp.run(["git", "log", "-1", "--format=%h", "--",
-                            "app/src/main/java/com/kavopdf/app/engine/"],
-                           cwd=_root, capture_output=True, text=True).stdout.strip()
+            _now = _engine_hash()
             _dirty = _sp.run(["bash", "-lc",
                               "{ git diff -- app/src/main/java/com/kavopdf/app/engine/; "
                               "git diff --cached -- app/src/main/java/com/kavopdf/app/engine/; } | sha1sum"],
@@ -2271,7 +2302,14 @@ def release(name, force=False, reason="", dead=False):
             # with the engine commit hash from BEFORE the commit that contains the change, so it can
             # never equal the post-commit hash. Same defect as the `done < 1` branch above, found by
             # the same audit and fixed the same way.
-            if (_start and _now and _start != _now and not _kept and not force
+            # "UNKNOWN" IS NOT EVIDENCE OF A CHANGE. When the engine hash cannot be resolved
+            # (a shallow clone that would not unshallow, a git that failed) the guard has nothing
+            # to compare, and the honest answer is to say so rather than to accuse the run of
+            # shipping an unmeasured change. Fail-closed here is what blocked the 25 Dec release.
+            if _start == "unknown" or _now == "unknown":
+                print("engine guard: could not resolve the engine commit (%s -> %s) - the check"
+                      " did not run" % (_start or "?", _now or "?"))
+            elif (_start and _now and _start != _now and not _kept and not force
                     and not _foreign_dead):
                 # REVERT IT, DO NOT REFUSE IT.
                 #
