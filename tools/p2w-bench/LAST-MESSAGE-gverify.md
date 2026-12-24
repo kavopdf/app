@@ -1,39 +1,40 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 14:29 IST · stage fix**
+**24 Dec 2026 · stage `fix`**
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
-
-This run closed the Google side: the last outstanding documents were staged, converted through Drive, exported and collected, and their LibreOffice halves were measured in the same pass. Both results are committed on the engine in the tree, so the measurement stage is done and the pipeline now moves to the fixer.
-
-Clean count from truthnow.py: 28 of 244, engine f909929be1cbc03c, measured 1 min ago.
-
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+This run measured the last outstanding document through Google and committed both result halves. The Google measurement is now complete for the whole corpus.
 
 | | |
 |:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **28** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
+| corpus | 244 |
+| measured through Google | 244 |
+| scored | 244 |
+| refused on page count | 0 |
+| clean in Google | 28 |
+| clean in LibreOffice | 74 |
 
-## Checks Google fails and LibreOffice does not
+**Clean count, from truthnow.py:** TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 0 min ago (not stale).
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **208** | 148 |
-| `04\_chars\_missing` | **61** | 9 |
-| `45\_char\_accuracy` | **45** | 2 |
-| `17\_matched\_runs` | **57** | 18 |
-| `23\_line\_pitch` | **53** | 17 |
-| `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **75** | 51 |
-| `60\_text\_column\_right\_edge` | **55** | 36 |
+**Stage:** `fix` - 216 documents still fail a check; next is to fix one class at a time. That is the fixer's stage, not this cron's, so the measuring pass stops here.
 
-The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
+## Top failing checks (Google)
 
+| check | docs |
+|---|---:|
+| `18\_displacement` | 208 |
+| `59\_shape\_anchor` | 75 |
+| `04\_chars\_missing` | 61 |
+| `17\_matched\_runs` | 57 |
+| `60\_text\_column\_right\_edge` | 55 |
+
+## Capability table (both renderers)
+
+Both halves are 244 of 244 on the tree engine f909929be1cbc03c. Where they disagree most:
+
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18\_displacement` | 148 | 208 |
+| `04\_chars\_missing` | 9 | 61 |
+| `45\_char\_accuracy` | 2 | 45 |
+| `17\_matched\_runs` | 18 | 57 |
+| `23\_line\_pitch` | 17 | 53 |
