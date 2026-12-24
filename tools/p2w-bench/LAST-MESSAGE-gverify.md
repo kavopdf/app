@@ -1,10 +1,10 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 11:37 IST · stage fix**
+**24 Dec 2026 · 14:29 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-This run re-measured the one Google row whose bytes moved with the rebuilt corpus build: staged from a release, converted and exported from Drive, then collected against both renderers. It scored, a check it had failed now passes, and the Google side has a result for every document in the corpus; the stage has moved on to fix.
+This run closed the Google side: the last outstanding documents were staged, converted through Drive, exported and collected, and their LibreOffice halves were measured in the same pass. Both results are committed on the engine in the tree, so the measurement stage is done and the pipeline now moves to the fixer.
 
 | check set | |
 |:--|--:|
@@ -30,21 +30,8 @@ This run re-measured the one Google row whose bytes moved with the rebuilt corpu
 | `17\_matched\_runs` | **57** | 18 |
 | `23\_line\_pitch` | **53** | 17 |
 | `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **74** | 51 |
+| `59\_shape\_anchor` | **75** | 51 |
 | `60\_text\_column\_right\_edge` | **55** | 36 |
 
 The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
 
-## Clean count (truthnow.py)
-
-| | |
-|:--|:--|
-| clean | **28** of **244** |
-| engine | f909929be1cbc03c |
-| measured | 2 min ago |
-
-## Stage
-
-`stage fix` - next: fix one class at a time; 216 documents still fail a check.
-
-Capability table: `gverify.py --matrix`, both halves on the tree engine, 244 of 244 pairs.
