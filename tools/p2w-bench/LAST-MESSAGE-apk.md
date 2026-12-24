@@ -1,12 +1,24 @@
-## KavoPDF APK - nothing shipped
+# KavoPDF APK - Run Report
 
-No release was published today: the round is still in fix, so the corpus is not finished and the ship check refuses.
+**24 Dec 2026 · 22:06 IST**
 
-| item | value |
-|---|---|
-| apk-status | phase is fix - not done |
-| round.py --phase | fix |
-| version on main | 3.53.26 (versionCode 316) |
-| latest tag | p2w-nudge1200 |
+> Nothing shipped. Round 1 of 3 is in phase `fix`, and the APK ships only when every round is done.
 
-No tag, no release, no workflow dispatch, no push. Nothing was written outside this checkout.
+## Release
+
+| | |
+|:--|:--|
+| Latest tag | `p2w-faceem-24dec` |
+| versionName | `3.53.26` |
+| Rounds | 1 of 3 |
+| Phase | `fix` |
+| Shipped this run | **no** |
+
+## Gates
+
+| gate | result |
+|:--|:--|
+| signed build | required, never skipped |
+| no asset label | required |
+| engine change measured | required |
+
