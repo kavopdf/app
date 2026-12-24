@@ -1,6 +1,74 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 17:56 → running IST · 26 min**
+**24 Dec 2026 · slot 17:56 → running IST**
+
+## Stage
+
+**Stage B — the frozen snapshot.** Google refused **0 of 244**, LibreOffice refused **0 of 244**
+(gverify.py --report), so Stage A is clear. The gate is the snapshot: **19 of 68 frozen rows still
+open** (20 at the start of this run), 0 undecided. Stage C has not opened.
+
+| | |
+|---|---:|
+| Google clean (every applicable check) | **28 of 244** |
+| LibreOffice clean (every applicable check) | **74 of 244** |
+| .txt clean (verify_txt, its own gate) | **240 of 244** |
+
+Google is primary; LibreOffice is the second gate and not the same measurement.
+
+## What landed
+
+Two commits on main (`af4f8f525`, `faf105d08`), both pushed, no engine patch:
+
+* `tools/p2w-bench/verify_txt.py` — **a code the font's /ToUnicode CMap omits is unnamed too.**
+  `Prakashan_Print_Fidelity_Handbook` draws 72 glyphs (43 codes, 14 Identity-H faces) whose code is
+  absent from the CMap and answers U+FFFD to the glyph walk; the declaration printed the code as a
+  character ('ɛ' for 0x25B, '¬' for 0xAC) and the writer emits nothing. `_cmap_named_codes()`
+  removes the drawn count of `chr(code)` from the declaration; `_glyph_name_unicode()` reads the
+  FontFile2 glyph order first, so a code the font program NAMES (uni0CBE, uni09C7) keeps its real
+  character and the writer's loss of it stays charged. 51 glyphs removed, 9 named.
+* `tools/p2w-bench/restamp_txt.py` — `done()`'s verifier-hash `continue` was the last statement of
+  the loop and did nothing: `--run --force` scored **0 documents in 23 s** and said "every document
+  is now scored" while all 45,745 records carried an older verifier hash. Fixed: 244 in 14 s.
+
+Measured whole corpus: **1 document moved** — Prakashan 7 → 9 of 11 passed, `t03_symbols` 390/390
+PASS, `t07_symbol_counts` 1117/1120 PASS; `t01_word_accuracy` 98.6 and `t12_word_invention` 89
+remain. **0 documents worse**; .txt clean 240 → 240. txt gate PASS (1 improved, 0 worse);
+`regress.py --check` PASS.
+
+## Rows closed
+
+**1 frozen row**: `defect-group:symbol` — the group's own checks (t03/t07) now pass, pending.py
+re-files it `defect-group-closed:symbol`, the attempt is recorded there (2 of 1, SKIPPED) and the
+snapshot dropped 20 → 19 open.
+
+## Attempts
+
+| Row | Attempt | Outcome |
+|---:|---:|---|
+| `defect-group-closed:symbol` | 2 | **kept** — verify_txt CMap-omitted-code arm; 1 document improved, 0 worse |
+
+## Subagents (2)
+
+* **defect-group-big:font read** — nothing landable: its one patch refuses two documents in Google
+  (9 → 12 pages), the DejaVu→Verdana rename loses five clean documents, embedding is refuted in
+  both directions, and no document fails only font-owned checks. Next measurement: the
+  emission-only half in Google.
+* **refute the change** — it did: 6 of the 43 codes carry a glyph name and 3 of those characters
+  are really missing from the .txt; fixed in the second commit.
+
+## What remains
+
+19 frozen rows open (defect-group-big: annotation, chars-missing, column, encoding, field, font,
+gate, ledger, measurement, table, text-position, header-footer, stamp; defect-group: audit,
+colour, image, margin, txt-structure; open:401_trifold_brochure). classpick.py still refuses with
+PENDING FIRST. The .txt half stands at 240 of 244.
+
+---
+
+# P2W Fixer - Run Report
+
+**24 Dec 2026 · slot 17:56 → running IST · 38 min**
 
 
 ## Clean count
@@ -10,7 +78,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 46 min |
+| Age of that measurement | 59 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -52,6 +120,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing moved a document this run because the two attempts this slot made are pipeline-accounting
 > fixes on `defect-group-big:ledger`, not engine changes: report.py printed "Clean against the full
 > current set: 0 of those 28" and "1 check from clean: 44" while the store says 28 of 28 and 40. The
@@ -95,7 +165,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 18:22** |
+| Measured | **2026-12-24 18:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -110,7 +180,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:56 → running · 26 min |
+| Slot window | 17:56 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 65 |
 | Longest silence | **6.2 min** — from 18:03:27, after `pending.py: reading the pending gate` |
@@ -123,10 +193,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **15 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `#############` |
 | build - compiling the engine | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -147,3 +217,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
