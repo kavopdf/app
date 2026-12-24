@@ -508,6 +508,44 @@ def _ink_on_ray(edges, x):
     return [(ys[i], ys[i + 1]) for i in range(0, len(ys) - 1, 2)]
 
 
+def _cmap_named_codes(doc, xref):
+    """The codes this font's /ToUnicode CMap names, or None when it carries no CMap.
+
+    `_unnameable_codes` reads the same stream and keeps only the codes that answer
+    U+FFFD - the font saying, in its own words, that the code has no Unicode. A CMap can
+    also simply OMIT a code, and for that code the font says nothing at all. The two are
+    the same admission to a reader: there is no Unicode for it. Measured 24 Dec on
+    Prakashan_Print_Fidelity_Handbook: 72 drawn glyphs on pages 1 and 8 in 14 Identity-H
+    faces, 43 distinct codes (0x25B, 0x3CC, ...), none of them named by its CMap and none
+    answering U+FFFD, so `_unnameable_codes` never saw one of them.
+    """
+    codes = set()
+    try:
+        kind, val = doc.xref_get_key(xref, "ToUnicode")
+    except Exception:
+        return None
+    if kind != "xref":
+        return None
+    m = re.match(r"\s*(\d+)\s+\d+\s+R", val or "")
+    if not m:
+        return None
+    try:
+        raw = doc.xref_stream(int(m.group(1)))
+    except Exception:
+        return None
+    if not raw:
+        return None
+    body = raw.decode("latin-1", "replace")
+    for blk in re.findall(r"beginbfchar(.*?)endbfchar", body, re.S):
+        for src, dst in re.findall(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
+            codes.add(int(src, 16))
+    for blk in re.findall(r"beginbfrange(.*?)endbfrange", body, re.S):
+        for lo, hi, dst in re.findall(
+                r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
+            codes.update(range(int(lo, 16), int(hi, 16) + 1))
+    return codes
+
+
 def _stem_signature(edges, run):
     """(intervals on the ray through the stem, top of the lowest interval)."""
     iv = _ink_on_ray(edges, run[0] + 0.1 * (run[1] - run[0]))
@@ -1225,6 +1263,67 @@ def glyph_truth(path):
                         stats["unnameable"] += n
                         if u in lig_by_gid:
                             stats["ligature"] = stats.get("ligature", 0) + n
+            # A CODE THE FONT'S CMap OMITS IS UNNAMED TOO, AND THE DECLARATION STILL ASSERTS IT.
+            #
+            # Measured 24 Dec on Prakashan_Print_Fidelity_Handbook: 72 drawn glyphs on pages
+            # 1 and 8, 43 distinct codes in 14 Identity-H faces (Noto-Serif-Devanagari
+            # 0x25B, Noto-Nastaliq-Urdu 0x3CC, ...), every one of them absent from its
+            # font's /ToUnicode and answering U+FFFD to the glyph walk. The declaration
+            # prints the CODE as a character - '\u025b' where the page drew a Devanagari
+            # conjunct - and the writer, which also cannot name the glyph, emits nothing.
+            # Charging the writer for those characters accuses it of losing text neither
+            # side can name: t01 98.3, t03 421 against 390, t07 1169 against 1120.
+            #
+            # The rule is the one the U+FFFD arm above already states: a character the page
+            # did not draw is not text the .txt owes. Scoped three ways, all from the page:
+            # only a face that CARRIES a /ToUnicode (a face with no CMap is another
+            # question), only a glyph the walk itself could not name (U+FFFD or nothing),
+            # and only a code its CMap does not name - so a code the font names is left to
+            # `named_by` above, and a face whose CMap answers U+FFFD to it is left to the
+            # ligature arm. The removal is the one the arm above already uses: the count of
+            # drawn glyphs must equal the count of that character in the declaration, or
+            # the page is left alone rather than guessed at.
+            try:
+                _cm_named = {}
+                for _name, _f in fonts.items():
+                    _cs = _cmap_named_codes(d, _f[0])
+                    if _cs is None:
+                        continue
+                    _bf = _f[3] or ""
+                    for _k in (_name, _bf, _bf.lstrip("/"),
+                               re.sub(r"^[A-Z]{6}\+", "", _bf.lstrip("/"))):
+                        _cm_named[_k] = _cs
+                _om_drawn = {}
+                for span in trace:
+                    _cs = _cm_named.get((span.get("font") or "").lstrip("/"))
+                    if _cs is None:
+                        continue
+                    for c in span.get("chars", ()):
+                        _u = c[0]
+                        _gid = c[1] if len(c) > 1 else None
+                        if _gid is not None and (_u == 0 or _u == 0xFFFD) and _gid not in _cs:
+                            _om_drawn[_gid] = _om_drawn.get(_gid, 0) + 1
+                for _code, _n in _om_drawn.items():
+                    _ch = chr(_code)
+                    if _ch.isspace():
+                        continue
+                    _have = declared_page.count(_ch)
+                    # The page's own count is the guard, exactly as in the U+FFFD arm: the
+                    # declaration must hold as many of the character as the walk drew. A
+                    # character the .txt legitimately carries in its own right can make the
+                    # declaration hold MORE - measured on this document, '\u03cc' is drawn
+                    # 13 times by an Urdu face's omitted code and once as Greek text, so the
+                    # declaration holds 14. For a character above ASCII the census is a
+                    # multiset, so taking the walk's own n copies leaves the real ones in
+                    # place and lands the count on the .txt's. An ASCII code is left alone
+                    # when the counts disagree: a digit the page also sets as text cannot be
+                    # told from the code, and removing it would invent a surplus instead.
+                    if _have != _n and not (ord(_ch) > 127 and _have > _n):
+                        continue
+                    declared_page = declared_page.replace(_ch, "", _n)
+                    stats["omitted_codes"] = stats.get("omitted_codes", 0) + _n
+            except Exception:
+                pass
             # THE LAYOUT IS THE DECLARATION'S; ONLY THE CHARACTERS ARE THE GLYPHS'.
             #
             # A span's declared text and its glyph-decoded text are the same length - one

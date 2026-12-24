@@ -120,8 +120,16 @@ def done():
         except Exception:
             continue
         out[r["document"]] = r
-        if (r.get("verifier") or "") != verifier_hash():
-            continue    # scored by a different verify_txt.py - re-score it
+    # THE CHECK HAS TO REMOVE THE ROW IT REFUSES. `continue` here was the last statement of the
+    # loop, so it was a no-op: the row stayed in `out` and a document scored by an older
+    # verify_txt.py was still counted as scored. Measured 24 Dec: after a verifier change,
+    # `restamp_txt.py --run --force --budget 250` scored 0 documents in 23 s and answered
+    # "every document is now scored", while all 45,745 records in RESTAMP-TXT.jsonl carried an
+    # older verifier hash - so a verifier fix could never be measured, the same defect this
+    # docstring's own paragraph says the verifier field was added to end.
+    _vh = verifier_hash()
+    for _d in [d for d, r in out.items() if (r.get("verifier") or "") != _vh]:
+        del out[_d]
     return out
 
 
