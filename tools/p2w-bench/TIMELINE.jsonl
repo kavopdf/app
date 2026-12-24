@@ -2397,3 +2397,11 @@
 {"t": 1798155820.1734595, "ist": "05:13:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798155850.6556742, "ist": "05:14:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798155861.2980964, "ist": "05:14:21", "ev": "beat", "d": "ledger re-key tally fix landed; writing report"}
+{"t": 1798156028.1948056, "ist": "05:17:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798156028.2243989, "ist": "05:17:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798156034.3739336, "ist": "05:17:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798156034.4010067, "ist": "05:17:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798156046.815772, "ist": "05:17:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798156046.8449893, "ist": "05:17:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798156052.997253, "ist": "05:17:32", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798156053.0238304, "ist": "05:17:33", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 152 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-03 | defect-group-big:encoding | A | is a census rebuilt from get_texttrace plus /ActualText feasible, and  | 04:25 | 04:20 | running |  |
-| defeB-03 | defect-group:colour | B | are the colour and header-footer frozen rows closable by a real change | 04:25 | 04:25 | landed | FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md |
 | defeA-04 | defect-group-big:ledger | A | sweep all 219 tools for a third re-implementation of the frozen-open o | 05:27 | 23:35 | landed | FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md |
 | defeB-04 | defect-group:colour | B | is there a landable engine change for colour/header-footer/audit that  | 05:27 | 23:35 | running |  |
 | deferead-01 | defect-group:audit | read | does the frozen audit group have any landable change left | 07:05 | 00:55 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeC-01 | defect-group-big:measurement | C | is the 18_displacement check measuring the right quantity on the 44 on | 01:33 | real defect with a 7-document fringe | running |  |
 | defeA-01 | defect-group-big:ledger | A | are the 18 frozen rows' attempt counts keyed correctly - split keys, m | 04:39 |  | landed | two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split |
 | defeA-02 | defect-group-big:chars-missing | A | which of chars-missing/column/field/margin has a concrete untried engi | 04:39 |  | landed | levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far) |
+| defeA-09 | defect-group-big:ledger | A | does the attempt tally count every attempt a re-keyed group row has ha | 05:17 | 05:00 | landed | FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md |
+| defeB-02 | defect-group-big:header-footer | B | is the construct ratchet w:before-any a quality check or a proxy that  | 05:17 | 05:05 | landed | FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:29` attempt 7 on defect-group-big:ledger -> lead
-- `17:31` agent deployed: defect-group-big:annotation / A - is there a landable candidate left in the annotation group
-- `17:31` agent deployed: defect-group-big:ledger / B - independent verification of the checks_stamp claim
-- `19:38` attempt 4 on t16_columns -> kept (2/7 moved)
 - `19:39` agent deployed: txt-structure / A - is the .txt row-integrity metric structurally in conflict with any two-column re
 - `19:40` agent deployed: field / A - is there a landable change in defect-group-big:field that clears a Google check
 - `19:40` agent landed: txt-structure / A -> FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:39` agent deployed: defect-group-big:chars-missing / A - which of chars-missing/column/field/margin has a concrete untried engine lever i
 - `04:39` agent landed: defect-group-big:ledger / A -> two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split
 - `04:39` agent landed: defect-group-big:chars-missing / A -> levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far)
+- `05:17` agent deployed: defect-group-big:ledger / A - does the attempt tally count every attempt a re-keyed group row has had, or are 
+- `05:17` agent deployed: defect-group-big:header-footer / B - is the construct ratchet w:before-any a quality check or a proxy that ignores th
+- `05:17` agent landed: defect-group-big:ledger / A -> FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md
+- `05:17` agent landed: defect-group-big:header-footer / B -> FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md
 
 ## Where the rest of the state lives
 

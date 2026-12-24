@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-25 03:55
+# Fixer report - 2026-12-25 04:56
 
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 03:55 → running IST · 45 min**
+**25 Dec 2026 · slot 04:56 → running IST · 20 min**
 
 
 ## Clean count
@@ -13,31 +13,32 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 7 min |
+| Age of that measurement | 43 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **40** documents - one class fix finishes each outright |
 | 2 checks from clean | 41 documents |
-| 3 or more | 103 documents |
+| 3 or more | 102 documents |
 
 ## Progress
 
-| Check-instances passing | **9815** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **824** |
+| Check-instances passing | **9771** of 10592 (92.2%) on 243 documents |
+| Check-instances still failing | **821** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01, defeA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (46 h ago); gate watermark: 18 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Self-check | **every field agrees with its second source** |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (47 h ago); gate watermark: 18 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **28** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
@@ -47,8 +48,8 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:04 | **reverted** | 24/None | ATTEMPT 7/10 (25 Dec) - THE FLOW-ONLY AUTO BOX (-Dp2w.lineRule=autoflow, no source edit) ON THE 44 HAIRLINE-EXACT DOCUMENTS, MEASURED IN GOOGLE: CLEAN 0 -> 8, BUT 12 DOCUMENTS LOST A CHECK. Arm: variant-convert P2W_PROPS=-Dp2w.lineRule=autoflow (LINE_MODE 1, flow lines only, autoEm default 1.15) ->  |
-| 04:30 | **reverted** | 0/None | ATTEMPT 3 of 6 (25 Dec, this run) - THE FLOWBOX ARM AS A DEFAULT, WITH THE RECURSION GUARD, IS REFUTED IN GOOGLE: FIVE PAGE-COUNT REFUSALS. Change: DocxWriter.anchorBox() routes every box to flowFromBox() by default (the 24 Dec attempt-1 arm, property-gated then) plus a ThreadLocal FLOWBOX_IN guard. |
+| 05:10 | **reverted** | None/None | probe live key |
+| 05:14 | **reverted** | None/None | ATTEMPT 8/10 (25 Dec) - THE RE-KEYED GROUP ROW NOW COUNTS ITS OLD TALLY. Change: skip.py gains GROUP_KINDS/sibling_keys/attempts_for and cmd_attempt+cmd_status use the sum over the group's two tier keys; pending.py _apply_skip's spent-rule uses the same function. Measured: defect-group-big:header-fo |
 
 ## Why nothing moved, in this run's own words
 
@@ -61,12 +62,14 @@
 >
 >
 >
+>
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 04:37** |
+| Measured | **2026-12-25 05:06** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -75,21 +78,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defeA-01` | are the 18 frozen rows' attempt counts keyed correct | 04:39 | 04:39 | not recorded |
-| `defeA-02` | which of chars-missing/column/field/margin has a con | 04:39 | 04:39 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:55 → running · 45 min |
+| Slot window | 04:56 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
-| Longest silence | **17.7 min** — from 04:07:17, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **28 min of 44 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 76 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 18 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -97,10 +96,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **15 min** | `########` |
-| build - compiling the engine | **4 min** | `##` |
-| fix - diagnose and change the engine | **21 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **16 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
+| other - not attributed to a tool | **2 min** | `###` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 61 min, found dead, no beat`
+- `fixer: dead claim cleared by a new claim - ran 65 min, found dead, no beat`
+- `fixer: dead claim cleared by a new claim - ran 71 min, found dead, no beat`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
