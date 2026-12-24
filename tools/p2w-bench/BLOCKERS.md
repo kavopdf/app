@@ -449,3 +449,58 @@ edit was reverted before the commit). `ec914bd23` is the commit the shallow clon
 `fixer_engine_at_claim` describes); after the rebase the same question answers the real
 engine-touching commit `7e51a9136`. The guard compares the two hashes and reads a change that
 never happened. Fix: compare the engine TREE, not the path-scoped log hash.
+
+## Watchdog pass, 25 Dec 00:0x IST — clean count moved 28 -> 29; the last three fixer records produced nothing; a live run holds the slot; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 29 of 244, engine f909929be1cbc03c, measured 34 min ago.
+No STALE line. The 21:2x pass read 28 on the same engine, so this is the first rise in the count since
+then.
+
+**Stages** (`health.py`). measure-google `unreadable`, 212 of 244, 0.6 h — 32 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so the row is a corpus that is not built here,
+not a stage that stopped. matrix `done`, 244 of 244, 0.6 h. classify `waiting`, 0.4 h. fix `moving`,
+2 attempt(s) in 3 h, 0.0 h. txt `moving`, 240 clean, 4 failing, 0.4 h. `health.py --stalled` prints
+"nothing is stopped".
+
+**Trend.** The 2026-12-24 row was already in PROGRESS.md. `progress.py` warned that the row disagreed
+with the live tables (google stored 244 vs live 243), so `progress.py --amend` was run; it rewrote
+today's row from the live tables and recorded "amended: was google 4/28, docx 161, txt 244". Row now
+reads google 243, clean 28, docx open 161, txt failing 4. 23 -> 24 Dec: docx open 161 -> 161, txt
+failing 4 -> 4, google 244 -> 243, google clean 28 -> 28. No column of consequence moved, and the
+fixer's attempt count beside the two flat columns is 2 attempt(s) in 3 h (health.py). The clean count
+in truthnow.py (29) is a later measurement than the row and is quoted from truthnow.py, not from the
+row.
+
+**Wasted slots — three closed records in a row carry produced_nothing true.** RUN-HISTORY.json, newest
+first: 23:01 -> 23:47 IST, "released the slot itself (forced)", attempts 1, docs_improved 0, 46.2 min,
+why_nothing "1 attempt(s), 0 document(s) improved"; 21:17 -> never, "killed - never released the slot",
+attempts 0, docs_improved 0, 1.0 min, why_nothing "killed with 0 attempts - the release gate at
+release() cannot fire for a run that never releases"; 20:12 -> 20:54 IST, "released the slot itself
+(forced)", attempts 1, docs_improved 0, 41.9 min. That is 88.1 min of slot across the three and 2
+recorded attempts, 0 documents improved. The last record that did improve documents is 18:56 -> 20:10
+IST, docs_improved 2 (t16_columns kept at 19:38, moved 2). ATTEMPTS.json entries after 20:00 are all
+reverted with moved None: 20:41 defect-group-big:text-position, 21:39 defect-group:colour, 23:33
+open:401_trifold_brochure. Record defect: the 21:17 record says attempts 0 while ATTEMPTS.json carries
+a 21:39 attempt (defect-group:colour, reverted); the record and the attempt log disagree on who owns
+it. Not repaired from this reader's view.
+
+**Slot.** Phase `fix`, round 1 of 3, 243 of 244 documents scored, 139 open classes (round.py --phase).
+ROUND.json `fixer_started` 1798137062 (00:01:02 IST), `fixer_last_beat` 1798137451 (00:07:31 IST,
+2.5 min old at this pass), `fixer_doing` "Stage B: reading frozen rows, choosing the attempt". A run
+holds the slot and is beating, so the slot is not held by a dead run and `round.py --release-fixer
+--force` was NOT called. `round.py --reopen` not applicable (phase is fix, not done).
+
+**STEP 5.** Not triggered: the clean count moved and the 18:56 slot kept a change, so there is no
+24-hour stall to decide.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Netlify, Hugging Face, Google Drive and Google Sheets operations. STEP 3 and STEP 4 A/B did not run
+and could not run. The exact calls that are not available: `cron(action="list")` to read
+`last_run_status`, `last_run_at` and `next_fire_at` for the fixer cron 01M7Y5WNJ9E0N78KRHX2TRJGQ6 and
+the relay 01M7Y6DSBB2KBYAREFVMHYAB4D; `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to
+see whether a run is still listed `running`; if it is a zombie, `cron(action="delete",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
+`cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
+this pass. This is a missing tool, not a decision waiting for a person.
