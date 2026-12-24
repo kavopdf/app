@@ -3386,3 +3386,8 @@
 {"t": 1798102786.5972326, "ist": "14:29:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798102786.7448642, "ist": "14:29:46", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1798102787.149029, "ist": "14:29:47", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798103978.9984012, "ist": "14:49:38", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1798103995.0482955, "ist": "14:49:55", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1798103995.370699, "ist": "14:49:55", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1798103995.7267175, "ist": "14:49:55", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1798104211.637752, "ist": "14:53:31", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}

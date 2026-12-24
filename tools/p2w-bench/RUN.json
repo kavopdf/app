@@ -1,16 +1,11 @@
 {
- "agents": [
-  "defeA-05",
-  "defeB-06"
- ],
- "attempts": 1,
- "class": "defect-group:header-footer",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798104177.818617,
+ "started": "14:52",
+ "window_for_claim": 1798104177.818617,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "13:24",
- "started_ts": 1798098897.1800172
+ "agents": [],
+ "docs_improved": 0
 }
