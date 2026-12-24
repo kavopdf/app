@@ -1,20 +1,3 @@
-| 24 Dec 11:51 | fixer | slot claimed - fixer running |
-| 24 Dec 11:51 | fixer | slot claimed - fixer running |
-| 24 Dec 11:54 | fixer | slot FORCED released - no reason given |
-| 24 Dec 13:25 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:30 | fixer | slot claimed - fixer running |
-| 24 Dec 13:52 | fixer | attempt defect-group:header-footer -> reverted (0/30 moved) |
-| 24 Dec 15:47 | fixer | slot claimed - fixer running |
-| 24 Dec 15:47 | fixer | slot claimed - fixer running |
-| 24 Dec 15:47 | fixer | slot claimed - fixer running |
-| 24 Dec 15:47 | fixer | slot claimed - fixer running |
 | 24 Dec 15:47 | fixer | slot claimed - fixer running |
 | 24 Dec 15:47 | fixer | slot claimed - fixer running |
 | 24 Dec 15:47 | fixer | slot claimed - fixer running |
@@ -198,3 +181,21 @@
 | 25 Dec 04:00 | fixer | slot claimed - fixer running |
 | 25 Dec 04:25 | fixer | attempt defect-group:colour -> reverted (0/? moved) |
 | 25 Dec 04:30 | fixer | attempt defect-group:colour -> reverted (0/? moved) |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:33 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
+| 25 Dec 04:37 | fixer | slot claimed - fixer running |
