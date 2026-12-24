@@ -1,11 +1,19 @@
 {
- "agents": [],
+ "agents": [
+  "eq-inline-01 txt third variant",
+  "401 trifold third arm"
+ ],
  "attempts": 1,
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "(never)",
+ "ended_ts": 1798090436.3750608,
  "kept": 0,
  "started": "11:00",
  "started_ts": 1798090239.0859983,
- "window_for_claim": 1798090239.0859983
+ "window_for_claim": 1798090239.0859983,
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 3.3,
+ "produced_nothing": true,
+ "why_nothing": "1 attempt(s), 0 document(s) improved"
 }

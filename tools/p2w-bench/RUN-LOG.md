@@ -1,11 +1,3 @@
-| 23 Dec 18:45 | fixer | slot claimed - fixer running |
-| 23 Dec 18:45 | fixer | slot claimed - fixer running |
-| 23 Dec 18:45 | fixer | slot claimed - fixer running |
-| 23 Dec 18:45 | fixer | slot claimed - fixer running |
-| 23 Dec 18:45 | fixer | slot claimed - fixer running |
-| 23 Dec 19:00 | fixer | slot claimed - fixer running |
-| 23 Dec 19:00 | fixer | slot claimed - fixer running |
-| 23 Dec 19:00 | fixer | slot claimed - fixer running |
 | 23 Dec 19:00 | fixer | slot claimed - fixer running |
 | 23 Dec 19:00 | fixer | slot claimed - fixer running |
 | 23 Dec 19:00 | fixer | slot claimed - fixer running |
@@ -205,3 +197,5 @@
 | 24 Dec 11:13 | fixer | slot claimed - fixer running |
 | 24 Dec 11:13 | fixer | slot claimed - fixer running |
 | 24 Dec 11:13 | fixer | slot claimed - fixer running |
+- 24 Dec 11:16 fixer released with 0 agent(s), fewer than the two the brief requires.
+| 24 Dec 11:16 | fixer | slot FORCED released - engine false positive: fixer_engine_at_claim reads e9ee5bd0b (truth-watch: state, touches only TRUTH-LAST.json) while the last engine commit is 6ba32cd79 from 23 Dec 19:37, before this claim - the eng |
