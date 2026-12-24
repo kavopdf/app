@@ -3246,3 +3246,17 @@
 {"t": 1798093056.294781, "ist": "11:47:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798093096.6836736, "ist": "11:48:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798093109.2301931, "ist": "11:48:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798093135.2694077, "ist": "11:48:55", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798093135.300911, "ist": "11:48:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798093160.9199166, "ist": "11:49:20", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798093161.8530245, "ist": "11:49:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798093168.807195, "ist": "11:49:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798093175.2742424, "ist": "11:49:35", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798093181.691518, "ist": "11:49:41", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798093185.9212306, "ist": "11:49:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798093185.9432096, "ist": "11:49:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798093193.207334, "ist": "11:49:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798093256.565924, "ist": "11:50:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798093287.851367, "ist": "11:51:27", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798093287.8838408, "ist": "11:51:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798093287.9050038, "ist": "11:51:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
