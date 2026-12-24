@@ -1,36 +1,5 @@
 [
  {
-  "agents": [
-   {
-    "findings": "FINDINGS/350-question-paper-auto-construct-provenance.md",
-    "id": "7E57YY1MBK8ZESBAWDVYQD87C4",
-    "outcome": "named e46dc8b21 (10 Dec) as the commit that first let the per-page auto construct reach the page; matched the repo's own 14 Dec bisect",
-    "role": "Explore",
-    "task": "bisect the auto-line commit for 350_question_paper"
-   },
-   {
-    "findings": "FINDINGS/350-question-paper-segmentation-map-19DEC-relay.md",
-    "id": "2SGYRX3E2J8MQAYTXNA16FMAC7",
-    "outcome": "the 2.0 pt same-baseline tolerance already passes; the split comes from the 0.62 spanning-slice ordering rule, sameRow's left-hand rejection and prev.hardEnd - and a fold REMOVES line boxes, so it cannot restore the 80.7 pt",
-    "role": "Explore",
-    "task": "where the segmenter decides a same-baseline fragment is a new paragraph"
-   }
-  ],
-  "attempts": 4,
-  "class": "regression:33_sans_nondefault_body",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797672049.5577242,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "14:18",
-  "started_ts": 1797670090.8522434,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 32.6
- },
- {
   "agents": [],
   "attempts": 3,
   "class": "",
@@ -1120,5 +1089,21 @@
   "duration_min": 24.9,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798078772.3594627,
+  "started": "07:49",
+  "window_for_claim": 1798078772.3594627,
+  "ended_ts": 1798079257.9864795,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 8.1,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
