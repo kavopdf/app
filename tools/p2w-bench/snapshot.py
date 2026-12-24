@@ -363,7 +363,7 @@ def main(argv):
             print("    %s" % i)
         if len(s["open_ids"]) > 12:
             print("    ... and %d more" % (len(s["open_ids"]) - 12))
-    elif s.get("undecided_ids"):
+    if s.get("undecided_ids"):
         # A ROW THAT VANISHED IS NOT A ROW THAT CLOSED.
         #
         # Measured 23 Dec: open was 0 and this branch printed CLEAR, while 31 of the 68 frozen ids had
@@ -379,7 +379,7 @@ def main(argv):
             print("    %s" % i)
         if len(s["undecided_ids"]) > 12:
             print("    ... and %d more" % (len(s["undecided_ids"]) - 12))
-    else:
+    if not s["open_ids"] and not s.get("undecided_ids"):
         print("the snapshot is CLEAR - the gate is open, new document work may start")
     if s["deferred_ids"]:
         print("added since the snapshot (do not block, pick up when the snapshot clears):")
