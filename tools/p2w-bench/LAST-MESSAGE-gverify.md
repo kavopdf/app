@@ -1,42 +1,38 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · stage `fix`**
+**24 Dec 2026 · 19:36 IST · stage fix**
 
-This run closed the Google measurement: the last remaining documents were rendered through Google Docs, scored and committed with their LibreOffice halves. `stage.py` now reads `fix`, which is the fixer's stage - the measuring pass stops here.
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
+
+This run measured the last documents still missing a Google result, using the staging-branch route: the three remaining documents were uploaded, exported and collected on both renderers and committed. The Google side is now complete, and the stage has moved on to fix.
+
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **79 of 244** |
+## Measured
 
 | | |
 |:--|--:|
-| corpus | 244 |
-| measured through Google | 244 |
-| scored | 244 |
-| refused on page count | 0 |
-| clean in Google | 28 |
-| clean in LibreOffice | 74 |
+| scored | **244** |
+| refused on page count | **0** |
+| clean in Google | **28** |
+| of those, clean against the full current set | **28** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
 
-**Clean count, from truthnow.py:** TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 4 min ago.
+## Checks Google fails and LibreOffice does not
 
-**Stage:** `fix` - 216 documents still fail a check; next is to fix one class at a time.
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **208** | 148 |
+| `04\_chars\_missing` | **61** | 9 |
+| `45\_char\_accuracy` | **45** | 2 |
+| `17\_matched\_runs` | **57** | 18 |
+| `23\_line\_pitch` | **53** | 17 |
+| `13\_text\_colours` | **34** | 1 |
+| `59\_shape\_anchor` | **75** | 51 |
+| `60\_text\_column\_right\_edge` | **55** | 36 |
 
-**Added this run:** 305\_vaccination\_certificate, 311\_fir\_police\_form, gst-invoice-horizontal-rules-only.
+The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
 
-## Top failing checks (Google)
-
-| check | docs |
-|---|---:|
-| `18\_displacement` | 208 |
-| `59\_shape\_anchor` | 75 |
-| `04\_chars\_missing` | 61 |
-| `17\_matched\_runs` | 57 |
-| `60\_text\_column\_right\_edge` | 55 |
-
-## Capability table (both renderers)
-
-Both halves are 244 of 244 pairs on the tree engine f909929be1cbc03c. Where they disagree most:
-
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18\_displacement` | 148 | 208 |
-| `04\_chars\_missing` | 9 | 61 |
-| `45\_char\_accuracy` | 2 | 45 |
-| `17\_matched\_runs` | 18 | 57 |
-| `23\_line\_pitch` | 17 | 53 |
