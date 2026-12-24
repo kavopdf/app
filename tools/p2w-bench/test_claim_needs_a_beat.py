@@ -69,10 +69,22 @@ def busy_for(claim_age_min, beat_age_min, name="fixer"):
 
     mod.load = lambda: dict(state)
     mod._own_claim_stamp = lambda _n: 0
+    # A TEST THAT CALLS claim() MUST NOT WRITE THIS SANDBOX'S OWN CLAIM MARKER.
+    #
+    # Measured 24 Dec 2026, in a live fixer run: selfcheck.py runs every .py in this directory with
+    # --help, this file ignores argv, and its claim() call ended in round._write_own_claim(), which
+    # writes /tmp/p2w-own-claim-fixer.json - the ONE witness owned_slot() reads to decide whether
+    # this sandbox holds the fixer slot. The marker was restamped with the test's own time.time()
+    # while ROUND.json still carried the run's real fixer_started, so abs(own - claimed) > 1 and
+    # round.py --heartbeat answered "no fixer claim held by this sandbox - beacon written, slot
+    # untouched" for the rest of the run: the beacon stopped landing and a live run read as dead
+    # to the next one. The docstring above says every side effect outside the decision is stubbed;
+    # this one was not, and it is the one that destroys the claim.
+    mod._own_claim_first = lambda _n: 0.0
     mod._remote_json = lambda: {}
     mod._beacon_remote = lambda _n: 0
     mod.sh = lambda *a, **k: ""
-    for stub in ("save", "_write", "_commit", "commit", "push", "_push"):
+    for stub in ("save", "_write", "_commit", "commit", "push", "_push", "_write_own_claim"):
         if hasattr(mod, stub):
             setattr(mod, stub, lambda *a, **k: None)
 
