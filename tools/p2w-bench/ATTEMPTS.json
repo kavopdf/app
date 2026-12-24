@@ -6691,7 +6691,9 @@
    }
   ],
   "last_attempt": "2026-12-08T13:19Z",
-  "state": "closed"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (attempt 2 landed cc0e28669 and restored the 15 Nov baseline 2.19; the row is still listed because the document fails 18_displacement and 59_shape_anchor on this engine, 40/42). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:360_restaurant_menu": {
   "attempts": 2,
@@ -6824,8 +6826,10 @@
    "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (last 2026-12-22, probes: autoFirst=0 and cellUnpaidTw - the latter fixes the row 0.01->0.00 but costs 370_offer_letter 6.14->8.58). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:59_landscape_mixed_portrait": {
   "attempts": 5,
@@ -7174,7 +7178,9 @@
    }
   ],
   "last_attempt": "2026-12-08T14:40Z",
-  "state": "open"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (last 2026-12-08, attempt 5 reverted: the rowParts==1 hardening raised eq-display-02 2.35->17.58). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:eq-fraction-03": {
   "attempts": 5,
