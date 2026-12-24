@@ -3231,3 +3231,4 @@
 {"t": 1798090813.5165377, "ist": "11:10:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798090834.3053114, "ist": "11:10:34", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798090834.3639767, "ist": "11:10:34", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798092417.2357178, "ist": "11:36:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring the 1 remaining Google row (table-across-page-break-repeated-header)"}
