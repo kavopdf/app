@@ -75,3 +75,31 @@ markup ink) - so no attempt was spent there.
 attempt resolved one live disagreement (two, counting the charter). The two clean-count rows of
 `report.py` (on the engine in the tree, and across all engines) were checked and agree with
 `truthnow.py` (28 of 244) and `gverify.py --report` (28 measured on this engine + 0 carried).
+
+---
+
+## Attempt 7 (same row, same run): the distance-to-clean row counted verdicts the tree's check code did not produce
+
+After attempt 6 the report's "Clean against the full current set" was right, so the next row down
+was read against the same rule. `report.py`'s "1 check from clean / 2 checks / 3 or more" block
+scoped its records by `gverify._record_current()` only - the `word/document.xml` byte proof - and
+never read `checks_stamp`.
+
+Measured on `benchmarks/gverify/*.json`: 4 of the 44 records failing exactly `18_displacement` carry
+`checks_stamp` `sha1:ece2ca301a924641`, the PREVIOUS `verify_google.py` (341_shipping_manifest,
+334_patent_document, 362_price_list_dense, 342_packing_list). They are current by bytes and have
+never been asked the question the check code in the tree asks; `gverify.stale_by_check()` already
+names that state.
+
+Change: the distance block also requires `checks_stamp == gverify._checks_now()` (legacy `checks`
+string accepted), the same rule as attempt 6 and as `stale_by_check()`.
+
+| | before | after |
+|:--|--:|--:|
+| 1 check from clean | 44 | **40** |
+| 2 checks from clean | 48 | **41** |
+| 3 or more | 124 | **103** |
+| records on the current check code | 212 | 212 |
+
+`regress.py --check` PASS, engine untouched (`f909929be1cbc03c`), google 28 clean, libreoffice 74
+clean, refusals 0 / 0. Recorded as attempt 7/10 on `defect-group-big:ledger`, outcome `lead`.

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:15` attempt 1 on defect-group-big:encoding -> reverted
 - `04:25` agent deployed: defect-group-big:encoding / A - is a census rebuilt from get_texttrace plus /ActualText feasible, and what is th
 - `04:25` agent deployed: defect-group:colour / B - are the colour and header-footer frozen rows closable by a real change
 - `05:10` attempt 1 on defect-group-big:ledger -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:56` agent deployed: frozen-row readiness audit / A - which of the 21 open frozen rows is closest to closable: header-footer (measured
 - `15:56` agent deployed: continuation-page top gap in DocxWriter / B - read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block; no Ctx f
 - `17:20` attempt 6 on defect-group-big:ledger -> lead
+- `17:29` attempt 7 on defect-group-big:ledger -> lead
 
 ## Where the rest of the state lives
 

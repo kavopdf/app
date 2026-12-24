@@ -387,10 +387,6 @@
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
   {
-   "at": "01:41",
-   "text": "attempt 1 on txt:eq-matrix-05 -> reverted"
-  },
-  {
    "at": "03:20",
    "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"
   },
@@ -625,6 +621,10 @@
   {
    "at": "17:20",
    "text": "attempt 6 on defect-group-big:ledger -> lead"
+  },
+  {
+   "at": "17:29",
+   "text": "attempt 7 on defect-group-big:ledger -> lead"
   }
  ],
  "plan": "",
