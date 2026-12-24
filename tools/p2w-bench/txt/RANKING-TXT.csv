@@ -190,10 +190,10 @@ gst-invoice-3line-items,10,10,0,2,-
 gst-invoice-horizontal-rules-only,10,10,0,2,-
 gst-invoice-multipage-item-table,12,12,0,0,-
 gst-invoice-with-qr-code,10,10,0,2,-
-hand-note-mixed-03,3,3,0,9,-
-hand-note-plain-02,5,5,0,7,-
-hand-note-ruled-01,3,3,0,9,-
-hand-note-stamp-04,3,3,0,9,-
+hand-note-mixed-03,0,0,0,12,-
+hand-note-plain-02,0,0,0,12,-
+hand-note-ruled-01,0,0,0,12,-
+hand-note-stamp-04,0,0,0,12,-
 insurance-policy-schedule,10,10,0,2,-
 invoice-line-items-qty-rate-amount,10,10,0,2,-
 itr-computation-with-slab-table,10,10,0,2,-

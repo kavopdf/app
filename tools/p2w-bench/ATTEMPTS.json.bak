@@ -2437,7 +2437,7 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 12:49",
@@ -2448,9 +2448,14 @@
     "at": "2026-12-23 15:23",
     "outcome": "reverted",
     "reason": "23DEC: measured the 18_displacement mechanism on 413/414/415 from the source PDF, the emitted .docx and the committed verdict. w:line=13 exact hairline is charged by Google as a 1.149 em box (render gap 31.99 pt vs declared 20.00 pt, source 19.99 pt); plus a top margin 11.32 pt below the source's first text top. Both quantities measured; neither leg re-rendered this run, so no engine change landed. FINDINGS/23DEC-EXACT-RULE-HAIRLINE-CHARGED-AS-A-FULL-LINE-BOX-413-414-415-fixer.md names the one-document probe that decides it."
+   },
+   {
+    "at": "2026-12-25 00:20",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3 (24 Dec) - THE 415 EXACT-HAIRLINE PROBE, RENDERED ON BOTH LEGS. Hand-edited 415_inline_images.docx (no engine change, no verdict written: gone.py --no-collect, releases p2w-arm415-exactbox-24dec / p2w-arm415b-autobox-24dec). Probe A: both flow paragraphs w:line=240 lineRule=auto, before 311/147 -> Google gap 31.99 -> 20.00 pt (source 19.99) but med_dy 27.23 (worse; the raised before), LO 28.43. Probe B: A plus w:pgMar w:top 5230 -> 5004 tw (250.2 pt = source first text top 250.18) -> Google med_dy 0.39, verify_google.compare with its own docx 42/42 failed [] (HEAD 41/42, 18_displacement only), LO 3.02 -> 1.52. So the falsifier did not fire: Google lays the declared auto pitch; the exact hairline is the charge. NOT LANDED: one document, hand-edited; the class fix is the engine's flow-line emitter (line=240 auto, before = pitch - 1.149em) plus the ink ascent at the first-line sites (DocxWriter.java:6195/6246/6803/7215/7292, agent read: 44 of 44 hairline-exact-first-para docs fail 18_displacement, median first-line dy 11.10 pt), then full corpus convert + regress + gverify --restamp-changed. FINDINGS/24DEC-415-EXACT-HAIRLINE-PROBE-SAYS-LINE-AUTO-AND-TOP-MARGIN-24DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-23T09:53Z",
+  "last_attempt": "2026-12-24T18:50Z",
   "state": "open"
  },
  "defect-group-big:header-footer": {
@@ -2719,7 +2724,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2777,10 +2782,15 @@
     "at": "2026-12-24 11:45",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (24 Dec) - THE DOWNWARD AUTO LINE BOX. Every autoEm arm in the ledger went UP (1.18 in the comment, 1.20 global, 1.20 per-face); none went below 1.15. The five documents whose 18_displacement ramp implies em 1.112-1.132 (cluster B: legal-pleading-us-01, 61_two_col_abstract_spanning, 27_two_column_left_short_txtpos, 53_single_space_body_15_headings, annual-review-2col-uneven-columns, report-2col-table-spanning-both-columns) need the box SMALLER. Arm: -Dp2w.autoEm=1.12, property only, no source edit; variant-convert, 215 of 244 word/document.xml moved. Measured through Google Drive (gcheck, release p2w-autoem112-s72-24dec, suffix autoem112s72-24dec, jobs 4, 54 of the 72 sent completed before the 300s call limit): of the 44 documents failing ONLY 18_displacement plus the 28 currently clean, 3 gained (27 42/42, 53 42/42, 61 42/42) and 18 clean documents LOST (17, 18, 19, 24, 26, 315_gazette_notification, 31, 32, 37, 44, 45, 47, 48, 49, 51, 62, 70, checkbox-mixed-07) - net 28 -> 13 on the 54 measured. REFUTED. The tree is untouched (the property is the arm); the 54 arm records gcheck wrote were restored to the tree's own records (git checkout benchmarks/gverify benchmarks/gverify-lo), report back to 244 of 244 current, google 28 clean, libreoffice 74 clean. NOTE for the next run: gverify.collect() stamps an arm record with the TREE build's docxml, so an arm measured with --build-from reads as current on the tree - 31 clean was printed from arm bytes."
+   },
+   {
+    "at": "2026-12-24 20:41",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (24 Dec, this run) - THE PER-FACE autoEm TABLE AT THE FLOW CALL SITES ONLY IS INERT: 0 OF 244 word/document.xml MOVED. Change (property-gated -Dp2w.autoEmFace=1): spacing() gained a String face overload, autoLineEm(face) returns 1.20 for DejaVuSerif else AUTO_LINE_EM, firstFace(runs) reads the first non-empty Run.font; ONLY flowRow (6395) and flowFromBox (7383) pass a face, the two cell sites keep the 5-arg call. BUILT (engine 4c98d639b4264316), corpus converted P2W_PROPS=-Dp2w.autoEmFace=1 (corpus-convert --ensure -j 6, 244/244, 4.5 min), diffed against a corpus converted at HEAD in this same pod (engine f909929be1cbc03c): moved 0 of 244. So attempt 6's 63 moved documents are entirely the CELL path (cellParaXml/table()), not the flow, and a flow-scoped face table is a no-op on this corpus. REVERTED: source restored, rebuilt f909929be1cbc03c, corpus reconverted 244/244, 0 of 244 differ from the same-session HEAD corpus. ALSO MEASURED: corpus-convert --status on a cold pod read 240 cached with stamp none; those 240 were an older engine - after --ensure rebuilt them at f909929be1cbc03c, 3 documents changed bytes (one-page-rotated-180-degrees, table-across-page-break-repeated-header, very-long-single-column-table) and repeat conversions are then byte-identical. A docxml diff against an UNSTAMPED cache reports old-engine movement, not the arm's. Finding: FINDINGS/24DEC-PER-FACE-AUTOEM-AT-THE-FLOW-SITES-IS-INERT-0-OF-244-MOVED-24DEC-fixer.md"
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-24T06:15Z",
+  "last_attempt": "2026-12-24T15:11Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
@@ -2850,15 +2860,20 @@
   "state": "open"
  },
  "defect-group:colour": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 09:38",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 of 6 (24 Dec) - THE FLOW-TEXT ARM. Change: DocxWriter.anchorBox() gains a property gate -Dp2w.flowBox: every anchored box is written by flowFromBox() instead of anchor(), because Google's importer does not export the text of an anchored wps:wsp text box (FINDINGS/21DEC-GOOGLE-DOES-NOT-EXPORT-TEXTBOX-TEXT-AT-ALL-21DEC-agent.md). Built (7 s), corpus converted with P2W_PROPS=-Dp2w.flowBox=1 (244 docs, engine e033a520680c87ca), docxml sha256 vs HEAD: 5 of 244 moved, 239 byte-identical. MEASURED BEFORE AND AFTER IN GOOGLE (gcheck --tag p2w-flowbox-24dec --suffix fb24, all 5 scored): 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN (gained 04_chars_missing,17_matched_runs,18_displacement,23_line_pitch,44_header_footer,45_char_accuracy); admit-card 42/47 -> 43/47 (gained 45_char_accuracy; 13_text_colours still fails); 041122-Account_Opening_Form 26/47 -> 26/47; Account_Opening_Form_Fillable_filled 24/47 -> 24/47; table-across-page-break-repeated-header 44/47 -> 44/47. NO GOOGLE REGRESSION. REFUTED ON THE SECONDARY GATE: LibreOffice admit-card 46/47 -> 45/47, 59_shape_anchor newly failing - a document got worse, so it is not landed. ALSO REFUTED AS THE COLOUR ROW'S MECHANISM: only 1 of the 34 Google-only 13_text_colours failures (admit-card) is written through anchorBox at all; the coloured stamp text goes out through anchorAt/frameOf. Source, stores and corpus build restored to HEAD (f909929be1cbc03c); regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-24 21:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 of 6 (24 Dec, this run) - THE FLOW-TEXT ARM WITH THE SHAPE KEPT IS REFUTED ON LIBREOFFICE, AND THE SHAPE-KEEPING ADDITION DID NOT RESTORE admit-card. Change (property-gated, no property = no byte): DocxWriter.anchorBox() routes a non-empty anchored box to flowFromBox() under -Dp2w.flowBox, and under -Dp2w.flowBoxShape also writes an EMPTY anchored box (inner '<w:p/>') at the same geometry so a renderer that counts anchored shapes still sees one; a ThreadLocal FLOWBOX_IN guard stops the flowFromBox -> anchorBox recursion (without it 23 of 244 documents die with StackOverflowError, measured). Built (javac, 8 s), corpus converted 244/244 with P2W_PROPS='-Dp2w.flowBox=1 -Dp2w.flowBoxShape=1' (variant-convert), word/document.xml sha256 vs HEAD: 44 of 244 MOVED - not the 5 attempt 1 reported, so the gate as attempt 1 described it is not what attempt 1 measured. MEASURED IN LIBREOFFICE on all 44 (soffice render + verify_google.py --docx the arm build, compared with benchmarks/gverify-lo): 10 documents GAIN a check, 12 documents LOSE one - 311_fir_police_form 18_displacement, 330_cad_drawing_sheet 59_shape_anchor, 400_comic_page_speech_bubbles 18_displacement, 66_two_col_footnotes_bottom 23_line_pitch, 80_gstin_pan_cin_ifsc_table 17_matched_runs+23_line_pitch+59_shape_anchor, admit-card 59_shape_anchor (45/47 - the empty anchor did NOT restore it), gst-invoice-horizontal-rules-only 23_line_pitch, legal-lineno-table-04 18_displacement+26_text_overlap+59_shape_anchor, magazine-2col-pullquote-spanning 01_page_count + 4 more (its LO page count moves), policy-2col-spanning-section-heading 26_text_overlap, script-kannada-05 26_text_overlap, script-mixed-indian-07 26_text_overlap. 12 documents worse on the secondary gate = refused under the no-regression rule; Google not measured because the arm cannot land on the LO leg. Engine reverted to HEAD (f909929be1cbc03c), rebuilt, corpus build untouched."
    }
   ],
-  "last_attempt": "2026-12-24T04:08Z",
+  "last_attempt": "2026-12-24T16:09Z",
   "state": "open"
  },
  "defect-group:header-footer": {
@@ -3006,8 +3021,13 @@
    },
    {
     "at": "2026-12-24 19:36",
-    "outcome": "reverted",
-    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED."
+    "outcome": "kept",
+    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED. || RECORD CORRECTED 25 Dec: this attempt LANDED. TxtWriter.java lines 890-911 carry the alternation gate (bestCount >= 0.8f*rightParas, else colParas>=3 && bestCount>=0.8*colParas && bestAlt>=8), the run's own report records 'kept 2/7' and 'full .txt gate PASSED', and regress.py --check passed on scope txt. The outcome field said reverted while the code carried the change, so the next run would have re-proposed a landed arm.",
+    "moved": {
+     "documents_moved": 2,
+     "of": 7,
+     "t16_cleared": 2
+    }
    }
   ],
   "last_attempt": "2026-12-24T14:06Z",
@@ -3127,7 +3147,7 @@
   "why": "reached 3 attempts without closing"
  },
  "open:401_trifold_brochure": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 03:20",
@@ -3157,10 +3177,15 @@
     "outcome": "reverted",
     "reason": "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS.",
     "total": 1
+   },
+   {
+    "at": "2026-12-24 23:33",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "23 Dec 03:20",
-  "last_attempt": "2026-12-22T21:50Z",
+  "last_attempt": "2026-12-24T18:03Z",
   "last_engine": "d891234b6",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3174,8 +3199,9 @@
    "ARM A REFUTED ON LIBREOFFICE - -Dp2w.lineRule=auto (autoScope=single, autoEm=1.15) on 401_trifold_brochure. Built with javac on engine 64b0ff96fafdab9b, converted by ConvertOne, rendered by soffice, baselines read with PyMuPDF and matched to the source PDF by span text. HEAD: 24/24 runs matched, LO mean |dy| 1.22 pt, max 7.52 (the 5 rotated-textbox runs only; all 19 flow runs exactly 0.00). AUTO: mean |dy| 2.26, max 7.52 - every flow run moves UP by 0.9 to 4.3 pt (MERIDIAN -4.30, WHY CHAKAN -2.30). The auto construct makes LibreOffice worse on this document, so it cannot land under the no-regression rule. Page count 1/1 both arms.",
    "ARM B REFUTED ON LIBREOFFICE - a NEW construct (-Dp2w.lineBox=natural): write the face's NATURAL line height in w:line (20*natural twips, lineRule stays exact) and take exactly that box out of w:before, so before+line/20 is invariant and LibreOffice cannot see the parameter while Google stops substituting its own box. Arithmetic from the HEAD Google verdict: 8.5 pt flow lines over-advance by exactly 9.60 pt (predicted 1.20*8.5-0.6=9.60) and 7.5 pt atLeast-13pt table rows by 6.11 (predicted 10+1.215*7.5-13=6.11). Two builds measured: (B1) correction only where the engine's pageFirst flag is set - LO mean |dy| 2.80 vs HEAD 1.22, MERIDIAN -4.60 (predicted -(1-0.8)*(480-13)/20 = -4.67); (B2) correction on every paragraph - LO mean |dy| 7.13, the 7.5 pt table rows move +10.00. Diagnosis: the engine places a flow paragraph's first line absolutely at before + LINE_BASE*box (which is what pageFirst corrects for) but a table-cell paragraph's line at before alone, so one correction cannot serve both and spacing() is not given the distinction. Refuted as implemented; the missing input is a per-paragraph flag for cell placement. Engine reverted to 64b0ff96fafdab9b, regress.py --check PASS."
   ],
-  "state": "open",
-  "suspect": 1
+  "state": "skipped",
+  "suspect": 1,
+  "why": "reached 3 attempts without closing"
  },
  "open:Prakashan_Print_Fidelity_Handbook": {
   "attempts": 3,
@@ -6675,7 +6701,9 @@
    }
   ],
   "last_attempt": "2026-12-08T13:19Z",
-  "state": "closed"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (attempt 2 landed cc0e28669 and restored the 15 Nov baseline 2.19; the row is still listed because the document fails 18_displacement and 59_shape_anchor on this engine, 40/42). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:360_restaurant_menu": {
   "attempts": 2,
@@ -6808,8 +6836,10 @@
    "autoBox=240 constant box in the auto line box. Fixed the row in isolation (share5 0.01->0.00, share1 31.04->1.37, the document's own pre-regression numbers) but broke the corpus: 145 documents worse, 48_form_coloured_border_coloured_values 0.00->100.00. Cause: lineRule=auto advances by the FACE line height r*size, not 12 pt, so a constant 240-twip box is exact only near 10.4 pt text. Reverted. The residual on this document is not the box."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (last 2026-12-22, probes: autoFirst=0 and cellUnpaidTw - the latter fixes the row 0.01->0.00 but costs 370_offer_letter 6.14->8.58). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:59_landscape_mixed_portrait": {
   "attempts": 5,
@@ -7158,7 +7188,9 @@
    }
   ],
   "last_attempt": "2026-12-08T14:40Z",
-  "state": "open"
+  "skipped_at": "2026-12-24T18:38Z",
+  "state": "skipped",
+  "why": "reached its kind's limit: 5 attempts of 5 recorded (last 2026-12-08, attempt 5 reverted: the rowParts==1 hardening raised eq-display-02 2.35->17.58). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
  },
  "regression:eq-fraction-03": {
   "attempts": 5,
@@ -7784,7 +7816,7 @@
   "status": "OPEN"
  },
  "t16_columns": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-07 08:47",
@@ -7821,28 +7853,43 @@
     "outcome": "kept",
     "reason": "the 0.5 prose-column edge test (eeab1df6e) measured as a trade over the whole corpus: it buys one t16_columns pass (magazine-2col-pullquote-spanning) and breaks the rows of three documents - 315_gazet",
     "total": 3
+   },
+   {
+    "at": "2026-12-24 19:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: the column reorder is admitted only when the natural order alternates - t16 clears on"
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "24 Dec, defect-group:txt-structure attempt 3: TxtWriter.pageOrderByColumn admits the two-column reorder only when the natural order alternates >= 8 consecutive lines, on a second branch reached only when the original 0.8*rightParas guard FAILS (colParas>=3 && bestCount>=0.8*colParas && alt>=8); on that branch only, a straddling paragraph and a furniture line are emitted whole. txt-structure.py --corpus 28 -> 26 documents failing at least one of t15-t18: 315_gazette_notification and magazine-2col-pullquote-spanning t16_columns FAIL -> PASS; full .txt gate regress-txt-gate.sh PASS (244 docs, 0 worse, 1 improved); .txt clean 240 of 244 unchanged; regress.py --check PASS.",
+    "total": 7
    }
   ],
-  "last": null,
+  "last": "24 Dec 19:38",
   "last_attempt": "2026-12-06T13:07Z",
-  "last_engine": "ddcd11a83",
-  "last_moved": 3,
+  "last_engine": "7e51a9136",
+  "last_moved": 2,
   "last_moved_from": "proxy",
-  "last_total": 3,
+  "last_total": 7,
   "outcomes": [
+   "kept",
    "kept",
    "kept",
    "kept"
   ],
-  "reason": "the 0.5 prose-column edge test (eeab1df6e) measured as a trade over the whole corpus: it buys one t16_columns pass (magazine-2col-pullquote-spanning) and breaks the rows of three documents - 315_gazette_notification 12/21->8/21, 62_two_col_newsletter_pull_quote 28/31->26/31, magazine-2col-pullquote-spanning 29/35->27/35 - with the .txt clean count 233 of 244 either way. Bisected by building both writers: eeab1df6e^ passes txt-gate/regress-txt-gate.sh, HEAD fails it. Reverted to 0.8, table re-measured (244 scored) and restamped, both gates green.",
+  "reason": "24 Dec, defect-group:txt-structure attempt 3: TxtWriter.pageOrderByColumn admits the two-column reorder only when the natural order alternates >= 8 consecutive lines, on a second branch reached only when the original 0.8*rightParas guard FAILS (colParas>=3 && bestCount>=0.8*colParas && alt>=8); on that branch only, a straddling paragraph and a furniture line are emitted whole. txt-structure.py --corpus 28 -> 26 documents failing at least one of t15-t18: 315_gazette_notification and magazine-2col-pullquote-spanning t16_columns FAIL -> PASS; full .txt gate regress-txt-gate.sh PASS (244 docs, 0 worse, 1 improved); .txt clean 240 of 244 unchanged; regress.py --check PASS.",
   "reasons": [
    "A prose right column passes the G547 modal-edge test at 0.5 instead of 0.8. This is the change 6fc99307 landed on 06 Dec and 74c75c8d removed as a side effect of an unrelated gverify time-budget commit; restored here with its own measurement. Measured on the rebuilt 244-document corpus: txt-structure 29 documents failing a structure check -> 28; t16_columns 7 -> 6; magazine-2col-pullquote-spanning now passes (rightParas=10, modalEdge=6 = 0.60 against the 0.8 gate); 315_gazette_notification still fails (16/11 = 0.69) and was not claimed. t15 22, t17 0, t18 2 unchanged, no document newly failing. restamp_txt: 244 scored, 233 clean, 0 newly clean, 0 newly failing, 244 unchanged on t01-t13. regress.py --check PASS on scope.txt; docx out of scope by scope.py; google-safe clean.",
    "engine commit for the t16 modal-edge restoration (the same attempt recorded above; this line carries the COMMIT so round.py --release-fixer can see that the engine in the tree is the one the corpus was measured on). txt-structure on the rebuilt 244: 29 -> 28 failing; t16_columns 7 -> 6; magazine-2col-pullquote-spanning passes; restamp_txt 244 scored 233 clean 0 moved; regress.py --check PASS.",
-   "the 0.5 prose-column edge test (eeab1df6e) measured as a trade over the whole corpus: it buys one t16_columns pass (magazine-2col-pullquote-spanning) and breaks the rows of three documents - 315_gazette_notification 12/21->8/21, 62_two_col_newsletter_pull_quote 28/31->26/31, magazine-2col-pullquote-spanning 29/35->27/35 - with the .txt clean count 233 of 244 either way. Bisected by building both writers: eeab1df6e^ passes txt-gate/regress-txt-gate.sh, HEAD fails it. Reverted to 0.8, table re-measured (244 scored) and restamped, both gates green."
+   "the 0.5 prose-column edge test (eeab1df6e) measured as a trade over the whole corpus: it buys one t16_columns pass (magazine-2col-pullquote-spanning) and breaks the rows of three documents - 315_gazette_notification 12/21->8/21, 62_two_col_newsletter_pull_quote 28/31->26/31, magazine-2col-pullquote-spanning 29/35->27/35 - with the .txt clean count 233 of 244 either way. Bisected by building both writers: eeab1df6e^ passes txt-gate/regress-txt-gate.sh, HEAD fails it. Reverted to 0.8, table re-measured (244 scored) and restamped, both gates green.",
+   "24 Dec, defect-group:txt-structure attempt 3: TxtWriter.pageOrderByColumn admits the two-column reorder only when the natural order alternates >= 8 consecutive lines, on a second branch reached only when the original 0.8*rightParas guard FAILS (colParas>=3 && bestCount>=0.8*colParas && alt>=8); on that branch only, a straddling paragraph and a furniture line are emitted whole. txt-structure.py --corpus 28 -> 26 documents failing at least one of t15-t18: 315_gazette_notification and magazine-2col-pullquote-spanning t16_columns FAIL -> PASS; full .txt gate regress-txt-gate.sh PASS (244 docs, 0 worse, 1 improved); .txt clean 240 of 244 unchanged; regress.py --check PASS."
   ],
   "reset_at": "2026-12-07T03:23Z",
-  "skipped_at": "07 Dec 08:52",
-  "state": "open"
+  "skipped_at": "24 Dec 19:38",
+  "state": "skipped",
+  "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "t17_token_split": {
   "attempts": 3,

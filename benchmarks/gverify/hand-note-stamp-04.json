@@ -2,7 +2,8 @@
  "name": "hand-note-stamp-04",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-23T20:57:58",
+ "at": "2026-12-24T19:49:04",
+ "docxml": "2578c1fe0dd6c0c713d928e7e5e4b3ba5856cadff993f41f640f7c9896c81e45",
  "passed": 41,
  "total": 41,
  "failed": [],
@@ -18,7 +19,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "docxml": "480b08dc3e29a2a7911c7c814268e25a1cf3e6db7a99c09d31af9e94b03ce186",
  "engine": "f909929be1cbc03c",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
