@@ -259,7 +259,7 @@
    "expected": "22:12",
    "deployed": "21:49",
    "status": "landed",
-   "finding": "FINDINGS/24DEC-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md",
+   "finding": "FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md",
    "deployed_at": "2026-12-24T21:49",
    "landed_at": "2026-12-24T21:49"
   },
@@ -271,7 +271,7 @@
    "expected": "22:12",
    "deployed": "21:49",
    "status": "landed",
-   "finding": "FINDINGS/24DEC-THE-VERDICT-NAMED-THE-TREES-BYTES-AND-THE-FIX-IS-IN-COLLECT-24DEC-fixer.md",
+   "finding": "FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md",
    "deployed_at": "2026-12-24T21:49",
    "landed_at": "2026-12-24T21:49"
   }

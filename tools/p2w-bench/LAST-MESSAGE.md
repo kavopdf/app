@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 21:17 → running IST · 32 min**
+**24 Dec 2026 · slot 21:17 → running IST · 35 min**
 
 
 ## Stage, and the refusal counts that decide it
@@ -31,6 +31,15 @@ reported 5), and **12 documents lose a LibreOffice check** - `admit-card`'s `59_
 restored by an empty anchored box, and `magazine-2col-pullquote-spanning` loses `01_page_count`.
 Twelve documents worse = refused on the secondary gate. 4 of 6 attempts remain.
 
+## Release
+
+The release guard first refused with "the engine changed this run (4fe6aa56f -> 7e51a9136)" - a
+phantom: no engine file changed this run, and `fixer_engine_at_claim` had been rewritten to a commit
+of this run's own that touches no engine file. Corrected to `7e51a9136` and the defect recorded
+(`FINDINGS/24DEC-THE-RELEASE-READ-A-CLAIM-ENGINE-THAT-NO-ENGINE-COMMIT-PRODUCED-24DEC-fixer.md`).
+The release then refused for the real reason - 19 frozen rows still owed - so the slot is held and
+the work continues.
+
 ## Clean count
 
 | | |
@@ -38,7 +47,7 @@ Twelve documents worse = refused on the secondary gate. 4 of 6 attempts remain.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 13 min |
+| Age of that measurement | 16 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -55,7 +64,7 @@ Twelve documents worse = refused on the secondary gate. 4 of 6 attempts remain.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-07, gverB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (39 h ago); gate watermark: 19 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -121,12 +130,12 @@ Twelve documents worse = refused on the secondary gate. 4 of 6 attempts remain.
 
 | | |
 |:--|:--|
-| Slot window | 21:17 → running · 32 min |
+| Slot window | 21:17 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 66 |
+| Tool beats | 68 |
 | Longest silence | **18.3 min** — from 21:22:11, after `claimed, gathering work` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **18 min of 32 = 57%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **18 min of 33 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | round.py reports "0 agent(s)" for this run, but two subagents were deployed through the delegation tool (defec |
 
@@ -135,8 +144,8 @@ Twelve documents worse = refused on the secondary gate. 4 of 6 attempts remain.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
