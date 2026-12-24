@@ -3561,3 +3561,9 @@
 {"t": 1798112418.5315719, "ist": "17:10:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798112434.0112154, "ist": "17:10:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798112940.687702, "ist": "17:19:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798112985.658753, "ist": "17:19:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798112985.7080007, "ist": "17:19:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798112996.1033251, "ist": "17:19:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798112996.1488786, "ist": "17:19:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798113002.3162172, "ist": "17:20:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798113008.479485, "ist": "17:20:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
