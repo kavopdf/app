@@ -40,3 +40,4 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
+## 24 Dec 10:10 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
