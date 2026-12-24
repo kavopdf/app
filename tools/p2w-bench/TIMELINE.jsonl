@@ -3782,3 +3782,4 @@
 {"t": 1798118782.9562335, "ist": "18:56:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
 {"t": 1798118783.0225158, "ist": "18:56:23", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1798118810.5163054, "ist": "18:56:50", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1798118833.545866, "ist": "18:57:13", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
