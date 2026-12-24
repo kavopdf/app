@@ -3731,3 +3731,6 @@
 {"t": 1798116648.5131812, "ist": "18:20:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798116673.370916, "ist": "18:21:13", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798116673.4360604, "ist": "18:21:13", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798116679.6973405, "ist": "18:21:19", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798116679.722068, "ist": "18:21:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798116679.746746, "ist": "18:21:19", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -2827,10 +2827,11 @@
    },
    {
     "at": "2026-12-24 18:13",
-    "outcome": "reverted",
+    "outcome": "kept",
     "reason": "ATTEMPT 2 of the row (24 Dec) - LANDED, and it closes the group by measurement. verify_txt.py: a code the font's /ToUnicode CMap OMITS is unnamed too - new _cmap_named_codes() + per-code removal of chr(code) from the declaration, guarded on the drawn count (and count>n for a char above ASCII). Prakashan_Print_Fidelity_Handbook: 72 drawn glyphs / 43 codes in 14 Identity-H faces, none in its CMap and none answering U+FFFD, so the existing unnamed arm never fired. Measured whole corpus (restamp_txt --run --force 244 scored, --apply): 1 document moved, Prakashan 7->9 passed, t03_symbols 390/390 PASS and t07_symbol_counts PASS; t01 98.6 and t12 89 remain (other defects). clean 240->240, 0 worse. txt gate GATE: PASS (1 improved, 0 worse); regress.py --check PASS (no engine change). CONSEQUENCE: the group's OWN checks now pass, so pending.py re-files it defect-group-closed:symbol again (it had been re-filed defect-group:symbol because the store refuted the prose closed flag). Also fixed restamp_txt.py done(): the verifier-hash continue was a no-op, so a stale record counted as scored - 0 documents re-scored before the fix, 244 in 14 s after."
    }
   ],
+  "landed_at": "2026-12-24 18:13",
   "last_attempt": "2026-12-24T12:43Z",
   "reset_at": "2026-12-23T05:13Z",
   "state": "skipped",

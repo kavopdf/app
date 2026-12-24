@@ -159,7 +159,7 @@ document,applicable,passed,failed,abstained,failed_ids,cause,baseline_failed
 79_inr_indian_digit_grouping_table,10,10,0,2,,clean,0
 80_gstin_pan_cin_ifsc_table,9,9,0,3,,clean,0
 Account_Opening_Form_Fillable_filled,9,9,0,3,,clean,2
-Prakashan_Print_Fidelity_Handbook,11,7,4,1,t01_word_accuracy t03_symbols t07_symbol_counts t12_word_invention,4 checks,4
+Prakashan_Print_Fidelity_Handbook,11,9,2,1,t01_word_accuracy t12_word_invention,t01_word_accuracy + t12_word_invention,4
 academic-paper-ieee-2col-abstract,10,10,0,2,,clean,0
 admission-form-labels-left-boxes-right,9,9,0,3,,clean,0
 admit-card,9,9,0,3,,clean,0

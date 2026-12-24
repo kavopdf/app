@@ -546,6 +546,80 @@ def _cmap_named_codes(doc, xref):
     return codes
 
 
+def _glyph_name_unicode(doc, font_xref, codes):
+    """{code: chr} for the codes whose GLYPH NAME names a Unicode, from the font program.
+
+    A code its /ToUnicode omits is not always unnameable: the embedded program can still name
+    the glyph (`uni0CBE`, `uni09C7`, `uni0AA4`, ...). Measured 24 Dec on
+    Prakashan_Print_Fidelity_Handbook: 6 of the 43 CMap-omitted codes are named this way, and
+    the page draws 3 characters through them that the .txt is genuinely missing (Kannada matra
+    U+0CBE twice, Bengali vowel sign U+09C7 once) - the writer drops the glyph. Removing those
+    from the source census as well would silence a real loss, so they are named here and the
+    source keeps asserting a character for them.
+    """
+    out = {}
+    if not codes:
+        return out
+    try:
+        from fontTools.ttLib import TTFont
+        import io as _io
+        fd = doc.xref_get_key(font_xref, "DescendantFonts")
+        desc_xref = None
+        m = re.match(r"\s*\[?\s*(\d+)\s+\d+\s+R", fd[1] or "") if fd[0] in ("xref", "array") else None
+        if m:
+            desc_xref = int(m.group(1))
+            try:
+                obj = doc.xref_object(desc_xref) or ""
+            except Exception:
+                obj = ""
+            if obj.strip().startswith("["):
+                m2 = re.search(r"(\d+)\s+\d+\s+R", obj)
+                if m2:
+                    desc_xref = int(m2.group(1))
+        fd_xref = None
+        for cand in (desc_xref, font_xref):
+            if cand is None:
+                continue
+            k = doc.xref_get_key(cand, "FontDescriptor")
+            mm = re.match(r"\s*(\d+)\s+\d+\s+R", k[1] or "")
+            if mm:
+                fd_xref = int(mm.group(1))
+                break
+        if fd_xref is None:
+            return out
+        k = doc.xref_get_key(fd_xref, "FontFile2")
+        mm = re.match(r"\s*(\d+)\s+\d+\s+R", k[1] or "")
+        if not mm:
+            return out
+        raw = doc.xref_stream(int(mm.group(1)))
+        if not raw:
+            return out
+        order = TTFont(_io.BytesIO(raw)).getGlyphOrder()
+        gl = _glyph_names()
+        for c in codes:
+            if c is None or c < 0 or c >= len(order):
+                continue
+            nm = order[c] or ""
+            u = None
+            if nm.startswith("uni") and len(nm) == 7:
+                try:
+                    u = int(nm[3:], 16)
+                except ValueError:
+                    u = None
+            elif nm.startswith("u") and 5 <= len(nm) <= 7:
+                try:
+                    u = int(nm[1:], 16)
+                except ValueError:
+                    u = None
+            if u is None:
+                u = gl.get(nm)
+            if u:
+                out[c] = chr(u)
+    except Exception:
+        pass
+    return out
+
+
 def _stem_signature(edges, run):
     """(intervals on the ray through the stem, top of the lowest interval)."""
     iv = _ink_on_ray(edges, run[0] + 0.1 * (run[1] - run[0]))
@@ -1274,15 +1348,28 @@ def glyph_truth(path):
             # Charging the writer for those characters accuses it of losing text neither
             # side can name: t01 98.3, t03 421 against 390, t07 1169 against 1120.
             #
-            # The rule is the one the U+FFFD arm above already states: a character the page
-            # did not draw is not text the .txt owes. Scoped three ways, all from the page:
-            # only a face that CARRIES a /ToUnicode (a face with no CMap is another
-            # question), only a glyph the walk itself could not name (U+FFFD or nothing),
+            # TWO ANSWERS, BOTH FROM THE PAGE, AND THEY ARE NOT THE SAME ANSWER.
+            #
+            #   * the glyph NAME still names a Unicode (uni0CBE, uni09C7, ...): the character
+            #     IS recoverable, the writer really did lose it, and the source must keep
+            #     asserting it - `_glyph_name_unicode` names it and the declaration takes
+            #     that character. Measured 24 Dec: 6 of the 43 codes are named this way and
+            #     3 of them are characters the .txt is missing (Kannada U+0CBE twice,
+            #     Bengali U+09C7 once); removing those would silence a real loss.
+            #   * the glyph name names nothing (glyph00603, glyph00xxx): no reader can name
+            #     the glyph, so the character the declaration printed is the CODE, not text.
+            #     It is removed from the source census.
+            #
+            # Scoped three ways, all read from the page: only a face that CARRIES a
+            # /ToUnicode, only a glyph the walk itself could not name (U+FFFD or nothing),
             # and only a code its CMap does not name - so a code the font names is left to
-            # `named_by` above, and a face whose CMap answers U+FFFD to it is left to the
-            # ligature arm. The removal is the one the arm above already uses: the count of
-            # drawn glyphs must equal the count of that character in the declaration, or
-            # the page is left alone rather than guessed at.
+            # `named_by` above and a U+FFFD code to the ligature arm. The count guard is the
+            # one the arm above already uses: the declared count must equal the drawn count,
+            # or exceed it for a character above ASCII (measured: '\u03cc' is drawn 13 times
+            # by an Urdu omitted code and once as Greek text, declaration 14 - a multiset
+            # census, so taking the walk's own 13 leaves the real one). An ASCII code whose
+            # counts disagree is left alone: a digit the page also sets as text cannot be
+            # told from the code.
             try:
                 _cm_named = {}
                 for _name, _f in fonts.items():
@@ -1292,36 +1379,38 @@ def glyph_truth(path):
                     _bf = _f[3] or ""
                     for _k in (_name, _bf, _bf.lstrip("/"),
                                re.sub(r"^[A-Z]{6}\+", "", _bf.lstrip("/"))):
-                        _cm_named[_k] = _cs
-                _om_drawn = {}
+                        _cm_named[_k] = (_cs, _f[0])
+                _om_by_font = {}
                 for span in trace:
-                    _cs = _cm_named.get((span.get("font") or "").lstrip("/"))
-                    if _cs is None:
+                    _hit = _cm_named.get((span.get("font") or "").lstrip("/"))
+                    if _hit is None:
                         continue
+                    _cs, _fx = _hit
                     for c in span.get("chars", ()):
                         _u = c[0]
                         _gid = c[1] if len(c) > 1 else None
                         if _gid is not None and (_u == 0 or _u == 0xFFFD) and _gid not in _cs:
-                            _om_drawn[_gid] = _om_drawn.get(_gid, 0) + 1
-                for _code, _n in _om_drawn.items():
-                    _ch = chr(_code)
-                    if _ch.isspace():
-                        continue
-                    _have = declared_page.count(_ch)
-                    # The page's own count is the guard, exactly as in the U+FFFD arm: the
-                    # declaration must hold as many of the character as the walk drew. A
-                    # character the .txt legitimately carries in its own right can make the
-                    # declaration hold MORE - measured on this document, '\u03cc' is drawn
-                    # 13 times by an Urdu face's omitted code and once as Greek text, so the
-                    # declaration holds 14. For a character above ASCII the census is a
-                    # multiset, so taking the walk's own n copies leaves the real ones in
-                    # place and lands the count on the .txt's. An ASCII code is left alone
-                    # when the counts disagree: a digit the page also sets as text cannot be
-                    # told from the code, and removing it would invent a surplus instead.
-                    if _have != _n and not (ord(_ch) > 127 and _have > _n):
-                        continue
-                    declared_page = declared_page.replace(_ch, "", _n)
-                    stats["omitted_codes"] = stats.get("omitted_codes", 0) + _n
+                            _d = _om_by_font.setdefault(_fx, {})
+                            _d[_gid] = _d.get(_gid, 0) + 1
+                for _fx, _om_drawn in _om_by_font.items():
+                    _named = _glyph_name_unicode(d, _fx, set(_om_drawn))
+                    for _code, _n in _om_drawn.items():
+                        _ch = chr(_code)
+                        _have = declared_page.count(_ch)
+                        if _code in _named:
+                            # the glyph names its character: assert it, and the writer's
+                            # loss of it is charged as before
+                            if _have != _n and not (ord(_ch) > 127 and _have > _n):
+                                continue
+                            declared_page = declared_page.replace(_ch, _named[_code], _n)
+                            stats["omitted_named"] = stats.get("omitted_named", 0) + _n
+                            continue
+                        if _ch.isspace():
+                            continue
+                        if _have != _n and not (ord(_ch) > 127 and _have > _n):
+                            continue
+                        declared_page = declared_page.replace(_ch, "", _n)
+                        stats["omitted_codes"] = stats.get("omitted_codes", 0) + _n
             except Exception:
                 pass
             # THE LAYOUT IS THE DECLARATION'S; ONLY THE CHARACTERS ARE THE GLYPHS'.

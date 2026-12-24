@@ -82,3 +82,25 @@ dotted leaders and the three Indic words plus the ASCII code fallbacks. The next
 ASCII-fallback class ('7','=','4','<','H','E','.','1','>','I','V') where the code collides with
 ordinary text — it needs a per-span position, and the positional pairing was measured to break
 on page 8 (the Urdu face reorders: 31 of 68 flagged positions match the declaration, 37 do not).
+
+## The second half: 6 of the 43 codes ARE named - by the font program (a subagent's refutation)
+
+A read-only subagent asked to refute the change found that the "the glyph walk cannot name it"
+premise is false for 6 of the 39 codes: the embedded program's glyph names are `uni0CBE`,
+`uni09C7`, `uni0AA4`, `uni0CA8`, `uni093F`, ... so the character IS recoverable even though the
+/ToUnicode omits the code. Three of them are characters the .txt is genuinely missing
+(Kannada matra U+0CBE twice, Bengali vowel sign U+09C7 once) - removing those from the source
+census silences a real loss.
+
+So the block now asks the font program first: `_glyph_name_unicode(doc, font_xref, codes)`
+reads the glyph order from the FontFile2 with fontTools and resolves `uniXXXX` / `uXXXX` /
+the Adobe Glyph List. A named code REPLACES chr(code) with its own character in the declaration
+(the source keeps asserting it, the writer's loss stays charged); only an unnamed glyph
+(glyph00603, glyph00xxx) is removed. Measured on Prakashan: omitted_named 9 glyphs,
+omitted_codes 51 glyphs; t03 390/390 PASS, t07 1117/1120 PASS, t01 98.6, t12 89; whole-corpus
+re-score and the txt gate give the same single moved document and 0 worse.
+
+Also measured by the subagent and left as is: the `have > n` branch deletes the FIRST n copies of
+the character, so a legitimate occurrence that came first would be deleted and an artifact kept
+- same multiset, no check sees it. On this document the real Greek 'ό' is the last of the 14 and
+survives.

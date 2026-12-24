@@ -4,11 +4,11 @@
  "failing": 4,
  "pct": 98.4,
  "docx_rank_sha": "fbe0dd03b89ef754",
- "at": "2026-12-24 18:10",
+ "at": "2026-12-24 18:32",
  "docx_moved_during_txt": false,
  "engine": "869a5d96fa0b516d",
  "not_measured": 0,
  "note": "counted from RANKING-TXT.csv: 244 rows, 0 zero-applicable (not_measured), 240 clean, 4 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran.",
- "instrument": "8f93160d3e10c9dd",
+ "instrument": "c113823e90fd729d",
  "engine_note": "09 Dec: restamp_txt.py wrote the docx fingerprint here; the .txt table was re-scored on this exact tree (244 rows, 233 clean) and this is the .txt fingerprint regress.py compares against."
 }

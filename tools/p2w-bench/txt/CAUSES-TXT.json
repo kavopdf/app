@@ -1122,12 +1122,10 @@
  "Prakashan_Print_Fidelity_Handbook": {
   "applicable": 11,
   "baseline_failed": 4,
-  "cause": "4 checks",
-  "failed": 4,
+  "cause": "t01_word_accuracy + t12_word_invention",
+  "failed": 2,
   "failed_ids": [
    "t01_word_accuracy",
-   "t03_symbols",
-   "t07_symbol_counts",
    "t12_word_invention"
   ]
  },
