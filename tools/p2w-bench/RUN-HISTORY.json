@@ -1098,12 +1098,15 @@
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  },
  {
-  "agents": [],
-  "attempts": 1,
+  "agents": [
+   "defeA-06",
+   "defeB-07"
+  ],
+  "attempts": 2,
   "class": "defect-group-big:ledger",
   "docs_improved": 0,
   "ended": "(never)",
-  "ended_ts": 1798113283.8715076,
+  "ended_ts": 1798113945.6343188,
   "kept": 0,
   "needs_human": 0,
   "obstacles_cleared": 0,
@@ -1112,8 +1115,8 @@
   "window_for_claim": 1798111969.9901826,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 21.9,
+  "duration_min": 32.9,
   "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
