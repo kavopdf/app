@@ -1197,6 +1197,20 @@ def claim(name):
         for _k in (key, "%s_last_beat" % name, "%s_doing_since" % name):
             if _k in _remote:
                 s[_k] = _remote[_k]
+            elif _k != key and key in _remote:
+                # ORIGIN HOLDS THE CLAIM AND HAS NO SUCH BEAT: THE LOCAL VALUE IS OUR OWN.
+                #
+                # Measured 25 Dec 03:5x IST, this slot. --claim-fixer wrote a claim locally and
+                # was killed by the call timeout before its push landed; the rival claim on
+                # origin (21:49Z) was a dead run - last beat 20:35, beacon 20:43, never beat
+                # after its claim. The next --claim-fixer read origin's claim but kept THIS
+                # sandbox's local fixer_doing_since (22:26:46, its own unpublished claim), and
+                # `newest` took it as the rival's beat: "fixer busy - last activity 1 min ago
+                # (stale after 45 min)". The dead claim could not be reaped, --release-dead-fixer
+                # refused it as "this sandbox's own", and the slot was held for 45 minutes by a
+                # run that was already dead. A beat origin does not have is not the rival's
+                # activity; drop it and let the record on origin decide.
+                s.pop(_k, None)
     # THE SLOTS THIS RUN IS NOT CLAIMING ARE ORIGIN'S TO DECIDE, NOT THIS TREE'S - see
     # _other_slots_merge. Without this, claiming one slot erases a release made on another.
     _other_slots_merge(s, name)

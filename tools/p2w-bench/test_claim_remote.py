@@ -205,6 +205,19 @@ def main():
                    {"fixer_started": fresh}, {"fixer_started": fresh}, True, 0,
                    "(identical value = ours)", own=fresh)
 
+    # 4b. OUR OWN UNPUSHED CLAIM'S BEAT IS NOT THE RIVAL'S ACTIVITY - measured 25 Dec 03:5x IST.
+    # This sandbox claimed at 03:55, was killed before the push landed, and re-entered. origin's
+    # claim was a dead rival's (21:49Z, last beat 20:35Z, no fixer_doing_since key at all). The
+    # merge kept the local fixer_doing_since (03:56) as if origin had it, so `newest` read "last
+    # activity 1 min ago" and the dead claim could not be reaped: "fixer busy - last activity 1
+    # min ago (stale after 45 min)" against a slot whose holder had been dead for an hour.
+    dead_rival = now - 40 * 60
+    ok &= run_case("dead rival on origin, our own unpushed beat locally",
+                   {"fixer_started": fresh, "fixer_last_beat": now - 60,
+                    "fixer_doing_since": now - 60},
+                   {"fixer_started": dead_rival, "fixer_last_beat": dead_rival - 10 * 60},
+                   True, 0, "(our beat is not the rival's)", own=fresh)
+
     # 5. the claim never lands
     ok &= run_case("push refused and no rival - must not claim",
                    {"fixer_started": fresh}, {"fixer_started": 0}, False, 1,
