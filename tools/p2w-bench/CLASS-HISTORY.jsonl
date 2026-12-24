@@ -908,3 +908,4 @@
 {"at": "2026-12-24 19:38", "attempt": 4, "class": "t16_columns", "outcome": "kept", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-25 01:16", "attempt": 4, "class": "defect-group-big:gate", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-25 01:21", "attempt": 2, "class": "defect-group-big:measurement", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-25 01:37", "attempt": 5, "class": "defect-group-big:gate", "outcome": "lead", "requeues": 0, "round": 1, "status": null}

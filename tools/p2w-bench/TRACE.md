@@ -6,23 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:32 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:33 | fixer | build-engine | started |
-| 24 Dec 20:33 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:43 | fixer | build-engine | started |
-| 24 Dec 20:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 24 Dec 20:44 | fixer | build-engine | started |
-| 24 Dec 20:44 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 20:44 | fixer | build-engine | started |
 | 24 Dec 20:44 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 20:44 | fixer | build-engine | started |
@@ -406,3 +389,20 @@
 | 25 Dec 01:31 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:31 | fixer | build-engine | started |
 | 25 Dec 01:31 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:35 | fixer | build-engine | started |
+| 25 Dec 01:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:35 | fixer | build-engine | started |
+| 25 Dec 01:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:35 | fixer | build-engine | started |
+| 25 Dec 01:35 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:36 | fixer | build-engine | started |
+| 25 Dec 01:36 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:36 | fixer | build-engine | started |
+| 25 Dec 01:36 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:37 | fixer | build-engine | started |
+| 25 Dec 01:37 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:37 | fixer | build-engine | started |
+| 25 Dec 01:37 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:37 | fixer | build-engine | started |
+| 25 Dec 01:37 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 01:37 | fixer | attempt | defect-group-big:gate -> lead (0/? moved) |

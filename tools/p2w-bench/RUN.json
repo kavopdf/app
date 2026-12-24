@@ -4,7 +4,7 @@
   "defeC-01"
  ],
  "attempts": 3,
- "class": "defect-group-big:measurement",
+ "class": "defect-group-big:gate",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
