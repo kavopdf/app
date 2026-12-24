@@ -89,3 +89,65 @@ see whether a run is still listed `running`; if it is a zombie,
 `cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. Nothing about either
 fixer cron's platform health is known from this pass. This is a missing tool, not a decision waiting
 for a person.
+
+---
+
+## Watchdog pass, 24 Dec 06:1x IST — nothing stopped; the trend row is flat on all four columns for a sixth row; the fixer slot is being re-claimed with no attempt between claims; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 31 min ago.
+No STALE line on this read.
+
+**Stages.** measure-google `unreadable`, 211 of 244, 0.5 h (33 of 244 verdicts carry a
+`word/document.xml` hash whose `.docx` is not on this pod - a pod that has not built the corpus, not a
+stopped stage); matrix `done`, 244 of 244, 0.5 h; classify `waiting`, 0.3 h; fix `moving`, 6
+attempt(s) in 3 h, 0.7 h; txt `moving`, 240 clean, 4 failing, 0.7 h. `health.py --stalled` prints
+"nothing is stopped". The documents table reads up to date.
+
+**Trend.** `progress.py` appended the 2026-12-24 row: docx open 161, txt failing 4, google 244,
+google clean 28 - no change from 23 Dec on any of the four columns. `docx open` has now been 161 for
+six rows (19-24 Dec), while the last four closed slots made 1, 1, 4 and 0 attempts for 0 documents
+improved.
+
+**STEP 2b - the stall condition.** The last two closed slots both carry `produced_nothing`: 04:50,
+"killed - cleared by a force release", 4 attempt(s), 0 document(s) improved, 34.6 min; 05:46, "killed -
+never released the slot", 0 attempts, 0 document(s) improved, 15.3 min. Recorded, not parked - these
+are slots, not a class.
+
+**THE FIXER SLOT IS BEING RE-CLAIMED, NOT WORKED.** The last three commits before this pass are
+`claim: fixer takes the slot` at 05:57:54, 06:01:40 and 06:05:03 IST; the 05:57:54 and 06:01:40 claims
+are each followed within 10 s by `run-history: archive a dead fixer claim`, which re-seals the same
+occupancy (RUN.json started 05:46, ended null, attempts 0) as "killed - never released the slot", 0
+attempts. `status.py` says WORKING "beacon 5 min ago" and "0 attempt(s)", 20 min elapsed - but that
+beacon is the claim restamp itself (status.py takes the newest of fixer_started, fixer_last_beat and
+fixer_doing_since), so the verdict is driven by the re-claim and not by any work: no attempt commit
+sits between any two of these claims. **Not force-released:** the claim is minutes old and the same run
+is still calling in, so a release would not clear a loop, and the 03:1x pass's lesson was that a
+clone's view of the claim is not evidence of a dead run. **What would overturn it:** one attempt or one
+kept document from this occupancy, or the claims stopping for longer than the stale window.
+
+**STEP 4 C not applicable.** Phase is `fix`, not `done` - `round.py --reopen` has nothing to reopen.
+`classpick.py` also refuses: "PENDING FIRST: 5 frozen row(s) carry no attempt record" - that is the
+fixer's queue, not the watchdog's.
+
+**STEP 5 - the docx stall (flat six rows, more than 24 hours).** Decision recorded, not parked.
+Evidence: the instrument is not lying - `truthnow.py` (28 of 244 on engine f909929be1cbc03c) and
+`health.py` agree, and the txt side moved in the same window (9 -> 4 on 23 Dec). The fixer's own record
+(`WHY-NOTHING-MOVED-24DEC.md`) says the frozen queue's undecided rows are four that own no Google
+check or hold no live defect, and one (`defect-group-big:column`) whose .txt patch is refused by the
+docx gate pending a Google re-measure. That is a queue-composition claim from a report, not a
+measurement this pass can make, and the watchdog does not classify. Decision: no `classpick.py
+--exhaust` from this pass (it would park a class on the fixer's report rather than on a measurement),
+and no claim that the engine cannot emit. **What would overturn it:** a kept attempt that moves docx
+open above 161, or the five frozen rows closed and the next class picked.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Hugging Face, Google Sheets and Netlify operations. STEP 3 and STEP 4 A/B did not run and could not
+run. The exact calls that are not available: `cron(action="list")` to read `last_run_status`,
+`last_run_at` and `next_fire_at` for the fixer cron 01M7Y5WNJ9E0N78KRHX2TRJGQ6 and the relay
+01M7Y6DSBB2KBYAREFVMHYAB4D; `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether a
+run is still listed `running`; if it is a zombie, `cron(action="delete",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
+`cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
+this pass. This is a missing tool, not a decision waiting for a person.
