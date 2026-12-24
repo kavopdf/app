@@ -1,11 +1,14 @@
 {
- "started_ts": 1798133480.4876854,
- "started": "23:01",
- "window_for_claim": 1798133480.4876854,
- "ended_ts": null,
+ "agents": [
+  "defeA-08",
+  "defeB-08"
+ ],
+ "attempts": 1,
+ "docs_improved": 0,
  "ended": null,
- "attempts": 0,
+ "ended_ts": null,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "started": "23:01",
+ "started_ts": 1798133480.4876854,
+ "window_for_claim": 1798133480.4876854
 }

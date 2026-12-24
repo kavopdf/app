@@ -1,29 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-01",
-   "class": "defect-group-big:chars-missing",
-   "angle": "A",
-   "question": "which group of chars-missing/column/encoding/ledger has an unrefuted lever, and is the addRowMates guard the one",
-   "expected": "23:20",
-   "deployed": "23:54",
-   "status": "landed",
-   "finding": "FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md",
-   "deployed_at": "2026-12-23T23:54",
-   "landed_at": "2026-12-23T23:54"
-  },
-  {
-   "id": "defeB-01",
-   "class": "defect-group-big:measurement",
-   "angle": "B",
-   "question": "does the Google render leg run from this pod, and what does one document cost in Drive calls",
-   "expected": "23:25",
-   "deployed": "23:54",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-23T23:54"
-  },
-  {
    "id": "defeA-02",
    "class": "defect-group-big:encoding",
    "angle": "A",
@@ -274,6 +251,28 @@
    "finding": "FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md",
    "deployed_at": "2026-12-24T21:49",
    "landed_at": "2026-12-24T21:49"
+  },
+  {
+   "id": "defeA-08",
+   "class": "defect-group-big:text-position",
+   "angle": "A",
+   "question": "the 8 refuted attempts and one untried arm (per-face em, cell path only, downward) - row still workable",
+   "expected": "23:12",
+   "deployed": "23:43",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T23:43"
+  },
+  {
+   "id": "defeB-08",
+   "class": "defect-group-big:ledger",
+   "angle": "B",
+   "question": "all 7 attempts were instrument fixes; no corpus patch ever applied; 3 angles left",
+   "expected": "23:12",
+   "deployed": "23:43",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-24T23:43"
   }
  ],
  "context": "STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).",
@@ -387,17 +386,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 156 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "11:55",
-   "text": "agent deployed: Google-leg regression cost / A - can a Google-only engine change be regression-checked cheaply - answer: yes via "
-  },
-  {
-   "at": "12:54",
-   "text": "agent deployed: group / A - which of the 14 undecided frozen defect-groups has a landable patch, and the mec"
-  },
   {
    "at": "12:54",
    "text": "agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable"
@@ -629,6 +620,14 @@
   {
    "at": "21:49",
    "text": "agent landed: defect-group:colour / A -> FINDINGS/24DEC-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md"
+  },
+  {
+   "at": "23:43",
+   "text": "agent deployed: defect-group-big:text-position / A - the 8 refuted attempts and one untried arm (per-face em, cell path only, downwar"
+  },
+  {
+   "at": "23:43",
+   "text": "agent deployed: defect-group-big:ledger / B - all 7 attempts were instrument fixes; no corpus patch ever applied; 3 angles lef"
   }
  ],
  "plan": "",
