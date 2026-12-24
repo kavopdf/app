@@ -6,6 +6,8 @@
 
 This run closed the Google side: the last outstanding documents were staged, converted through Drive, exported and collected, and their LibreOffice halves were measured in the same pass. Both results are committed on the engine in the tree, so the measurement stage is done and the pipeline now moves to the fixer.
 
+Clean count from truthnow.py: 28 of 244, engine f909929be1cbc03c, measured 1 min ago.
+
 | check set | |
 |:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
