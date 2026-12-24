@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "18_dA-01",
-   "class": "18_displacement mechanism census",
-   "angle": "A",
-   "question": "which of the 44 one-check-away documents can the live face-box lever close - answer: 4, not 44",
-   "expected": "12:18",
-   "deployed": "11:55",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-23T11:55"
-  },
-  {
-   "id": "GoogA-01",
-   "class": "Google-leg regression cost",
-   "angle": "A",
-   "question": "can a Google-only engine change be regression-checked cheaply - answer: yes via the byte proof, 244 -> 5-9 documents, ~1 min",
-   "expected": "12:24",
-   "deployed": "11:55",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-23T11:55"
-  },
-  {
    "id": "grouA-01",
    "class": "group",
    "angle": "A",
@@ -268,6 +246,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-24T07:05"
+  },
+  {
+   "id": "defeB-05",
+   "class": "defect-group:colour",
+   "angle": "B",
+   "question": "does a flow-text arm clear the 34 Google-only 13_text_colours failures",
+   "expected": "09:25",
+   "deployed": "09:45",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md",
+   "deployed_at": "2026-12-24T09:45",
+   "landed_at": "2026-12-24T09:45"
+  },
+  {
+   "id": "deferead-02",
+   "class": "defect-group:audit",
+   "angle": "read",
+   "question": "is there any landable change left in the audit findings group",
+   "expected": "09:25",
+   "deployed": "09:45",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md",
+   "deployed_at": "2026-12-24T09:45",
+   "landed_at": "2026-12-24T09:46"
   }
  ],
  "context": "Landed this run: separator-run rPr (Google clean 21->26, LO 70->70, refusals 0/0, regress PASS) and drive-sweep.py (killed two false page-count refusals from stale Drive uploads). Next: pending row 1 is open:401_trifold_brochure with three arms already falsified by the previous run (lineRule exact vs auto is a complement, anchoring lever already spent); the txt cluster script-{bengali,kannada,malayalam,tamil} is ONE mechanism in TxtWriter's row assembly, localised but not fixed, and it is offline to measure.",
@@ -381,25 +383,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 156 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "23:09",
-   "text": "attempt 1 on t06_encoding -> kept (2/2 moved)"
-  },
-  {
-   "at": "00:52",
-   "text": "attempt 3 on open:bank-statement-5-pages -> kept (1/1 moved)"
-  },
-  {
-   "at": "01:05",
-   "text": "agent deployed: open:bank-statement-5-pages / A - is 18_displacement measuring displacement or matching"
-  },
-  {
-   "at": "01:05",
-   "text": "agent deployed: open:bank-statement-5-pages / B - what trHeight schedule tracks an arbitrary pitch in both renderers"
-  },
   {
    "at": "01:05",
    "text": "agent landed: open:bank-statement-5-pages / A -> FINDINGS/18DIS-POPULATION-AND-DENOMINATOR-22DEC-agent.md"
@@ -623,6 +609,22 @@
   {
    "at": "07:05",
    "text": "agent deployed: closed-classification / read - is defect-group-closed:symbol mis-filed against the stores"
+  },
+  {
+   "at": "09:45",
+   "text": "agent deployed: defect-group:colour / B - does a flow-text arm clear the 34 Google-only 13_text_colours failures"
+  },
+  {
+   "at": "09:45",
+   "text": "agent deployed: defect-group:audit / read - is there any landable change left in the audit findings group"
+  },
+  {
+   "at": "09:45",
+   "text": "agent landed: defeB-05 /  -> tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md"
+  },
+  {
+   "at": "09:46",
+   "text": "agent landed: deferead-02 /  -> tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md"
   }
  ],
  "plan": "",

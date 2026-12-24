@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 159 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 156 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement mechanism census | A | which of the 44 one-check-away documents can the live face-box lever c | 11:55 | 12:18 | running |  |
-| GoogA-01 | Google-leg regression cost | A | can a Google-only engine change be regression-checked cheaply - answer | 11:55 | 12:24 | running |  |
 | grouA-01 | group | A | which of the 14 undecided frozen defect-groups has a landable patch, a | 12:54 | 12:33 | running |  |
 | gateB-01 | gate | B | falsify the snapshot proxy-excuse change - is it kind-blind or non-dur | 12:54 | 12:40 | running |  |
 | margwhich of the 14 undecided defect groups has a live landable fix-01 | margin | which of the 14 undecided defect groups has a live landable fix | read 1163 findings; rank the 14 groups by leverage and name the one wi | 14:19 | 15 min | landed | FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeB-04 | defect-group:colour | B | is there a landable engine change for colour/header-footer/audit that  | 05:27 | 23:35 | running |  |
 | deferead-01 | defect-group:audit | read | does the frozen audit group have any landable change left | 07:05 | 00:55 | running |  |
 | closread-01 | closed-classification | read | is defect-group-closed:symbol mis-filed against the stores | 07:05 | 00:55 | running |  |
+| defeB-05 | defect-group:colour | B | does a flow-text arm clear the 34 Google-only 13_text_colours failures | 09:45 | 09:25 | landed | tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md |
+| deferead-02 | defect-group:audit | read | is there any landable change left in the audit findings group | 09:45 | 09:25 | landed | tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:50` agent deployed: table / B - which single check clears the most documents besides 18_displacement
-- `22:09` agent deployed: chars-missing / A - which hypotheses the 33 recorded findings already measured and refuted
-- `22:09` agent deployed: eight-frozen-rows / B - is each of the 8 undecided rows already decided, and its cheapest decisive attem
-- `23:54` agent deployed: defect-group-big:chars-missing / A - which group of chars-missing/column/encoding/ledger has an unrefuted lever, and 
 - `23:54` agent deployed: defect-group-big:measurement / B - does the Google render leg run from this pod, and what does one document cost in
 - `23:54` agent landed: defect-group-big:chars-missing / A -> FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md
 - `01:12` attempt 2 on defect-group:image -> lead (0/6 moved)
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:28` agent landed: defect-group:colour / B -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
 - `07:05` agent deployed: defect-group:audit / read - does the frozen audit group have any landable change left
 - `07:05` agent deployed: closed-classification / read - is defect-group-closed:symbol mis-filed against the stores
+- `09:45` agent deployed: defect-group:colour / B - does a flow-text arm clear the 34 Google-only 13_text_colours failures
+- `09:45` agent deployed: defect-group:audit / read - is there any landable change left in the audit findings group
+- `09:45` agent landed: defeB-05 /  -> tools/p2w-bench/FINDINGS/defect-group-colour-24DEC-AGENT-READ-NO-LANDABLE-CHANGE-24DEC-agent.md
+- `09:46` agent landed: deferead-02 /  -> tools/p2w-bench/FINDINGS/defect-group-audit-24DEC-AGENT-READ-KEYWORD-BUCKET-24DEC-agent.md
 
 ## Where the rest of the state lives
 
