@@ -2222,3 +2222,59 @@ Two things for whoever owns the next engine change:
 * `docxml` is not a sufficient identity for a verdict. A record whose `document.xml` matches but
   whose package does not is called current by `_record_current()`, and that is how a stale 42 of 42
   survived an engine change that dropped every hyperlink target in the document.
+
+## 2026-12-24 09:05 IST watchdog - the slot is live, and the fixer has closed twelve runs in a row with nothing produced
+
+**health.py, five rows.** corpus 244. measure-google unreadable, 212 of 244 at 1.5 h (32 of 244
+verdicts carry a word/document.xml hash whose .docx is not on this pod). matrix done, 244 of 244 at
+1.5 h. classify waiting at 0.9 h. fix moving, 3 attempt(s) in 3 h at 0.8 h. txt moving, 240 clean and
+4 failing at 0.4 h. The same command printed fix **stopped** at 09:00 IST and **moving** at 09:04 IST
+with no change in any store: the 09:02 IST claim is the only difference between the two reads.
+
+**The clean count.** truthnow.py: clean 28 of 244, engine f909929be1cbc03c, measured 91 min ago.
+
+**The trend row.** progress.py appended nothing - today's row exists - and reports no change on all
+four: docx open 161 -> 161, txt failing 4 -> 4, google 244 -> 244, google clean 28 -> 28.
+
+**Slot: not released, and the refusal is a measurement.** ROUND.json holds a fixer claim made 03:32
+UTC (09:02 IST) and the beacon ref refs/heads/beacon-fixer on origin is a commit stamped 03:32:52 UTC.
+This run called `round.py --release-dead-fixer --reason ...` and it refused: "the fixer claim is 0 min
+old and still beating (stale after 45 min)". OWNERSHIP.md section 5 forbids releasing a slot that is
+still beating, so `round.py --release-fixer --force` was not called. What would overturn this: a beat
+older than the 45-minute window with the phase still fix - then the slot is released with --force and
+this entry is amended with the release, not rewritten.
+
+**`round.py --reopen` refused**, correctly: "the phase is fix, not done - there is nothing to reopen."
+Round 1 of 3, phase fix, 243 of 244 documents scored, 141 open classes.
+
+**STEP 2b - twelve consecutive wasted slots.** RUN-HISTORY.json: the last twelve closed runs all carry
+produced_nothing, 507.7 minutes of slot between them, 15 attempts recorded across them, 3 of them with
+0 attempts, 0 documents improved. The last run that improved anything closed 2026-12-23 12:31 UTC with
+10 documents improved. The fixer's own last message says what the arms do: one gained 3 clean, lost 1
+and produced 5 page-count refusals, was refuted and reverted - "Patches in hand: 1. Landed: 0. Frozen
+rows closed: 0." So the runs are working and their arms are being refuted. That is a stall and not a
+dead cron, and the number that says so is the attempt count: 3 attempt(s) in 3 h.
+
+**No cron tool.** This watchdog has no cron tool: it is not in this run's tool list, and tool_search
+for cron scheduling returns only unrelated Google, Hugging Face and Netlify operations. So a paused or
+zombie cron cannot be moved by automation. The calls this run would have made, with the fixer id read
+from HEALTH-BRIEF's table and not from memory:
+
+cron(action="list")
+cron(action="runs", cron_id="<fixer id from HEALTH-BRIEF>")
+cron(action="pause", cron_id="<id>");  cron(action="resume", cron_id="<id>")   # stale next_fire_at
+cron(action="delete", cron_id="<id>")
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>)             # zombie run
+
+None was made, and this entry claims nothing about cron state. What this run can see instead is the
+slot and the beat, and both say the fixer is live.
+
+**STEP 5 decision on the docx open column, 161 on every row from 2026-12-19 to today.** The decision:
+docx open is the LibreOffice proxy count - RANKING.csv rows whose share5 is above 1.0 - and it is not
+the movement signal, so a flat docx open row is not a stop. Over the same six rows google clean moved
+13 -> 21 -> 21 -> 26 -> 28 and txt failing moved 11 -> 11 -> 11 -> 9 -> 4. The settled decision of
+21 Nov is that the renderer is Google Docs and LibreOffice is a local proxy that hides the faults the
+phone shows; a proxy that does not move while the target renderer's clean count rises is answering a
+different question. So movement is read from google clean and txt failing. What would overturn this:
+google clean and txt failing also flat for 24 h, or the pipeline's declared renderer changing back to
+LibreOffice.
