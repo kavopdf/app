@@ -1,43 +1,47 @@
 # P2W Watchdog - Run Report
 
-**24 Dec 2026 · 15:15 IST**
+**24 Dec 2026 · 18:15 IST**
 
 > **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 14:28 IST. No STALE line.
+truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 17:36 IST. No STALE line.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 212 of 244 | 0.7 h |
-| matrix | done | 244 of 244 | 0.7 h |
-| classify | waiting |  | 0.3 h |
-| fix | moving | 1 attempt(s) in 3 h | 1.4 h |
-| txt | moving | 240 clean, 4 failing | 0.7 h |
+| measure-google | unreadable | 212 of 244 | 0.5 h |
+| matrix | done | 244 of 244 | 0.5 h |
+| classify | waiting |  | 0.6 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.7 h |
+| txt | moving | 240 clean, 4 failing | 0.6 h |
 
 health.py --stalled: nothing is stopped. The measure-google row is unreadable because the corpus is not built on this pod, not because the stage stopped.
 
 ## Trend
 
-The 2026-12-24 row was already in PROGRESS.md, so progress.py appended nothing. Against the 23 Dec row: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 161, .txt failing 4 -> 4. No column moved, the second day running. Beside it the fixer's own count: 1 attempt in 3 h (health.py), 1 attempt on defect-group:header-footer in ATTEMPTS.json, 0 documents improved.
+The 2026-12-24 row was already in PROGRESS.md, so progress.py appended nothing. Against the 23 Dec row: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 161, .txt failing 4 -> 4. No column moved, the third day running.
+
+## The 24-hour stall: decided, and the ledger group parked
+
+The last slot that improved a document closed on 23 Dec 18:01 IST so the stall is now a day old. Decision, on the evidence:
+
+- The 24 h's attempts went to frozen snapshot rows; 7 of them to defect-group-big:ledger, every one outcome lead, 0 documents improved.
+- No Google check is named ledger: verify_google's check ids contain none. An attempt on that group cannot make a document clean.
+- Parked: classpick.py --exhaust "defect-group-big:ledger", with the reason and the overturn condition in ROTATION.json.
+- The gate stays shut: classpick.py refuses PENDING FIRST: 2 frozen row(s) carry no attempt record (regression:332_bom_on_drawing, regression:333_datasheet_spec_tables). Neither is in ATTEMPTS.json. Written up in BLOCKERS.md.
 
 ## The slot
 
-Phase: fix, round 1 of 3. round.py --reopen is for a done phase and was not called.
+Phase: fix, round 1 of 3. round.py --reopen is for a done phase and was not called. The slot is not stale, so round.py --release-fixer was not called: the claim is younger than the stale window and was re-stamped at 18:01 IST.
 
-The slot is not dead, so round.py --release-fixer was not called. A fixer claimed it at 09:36 UTC and again at 09:41 UTC; the claim was 12 min old when this pass read it. The previous slot (13:24 IST) died with its last beat at 08:22 UTC and was archived as produced_nothing.
+The 17:56 window is sealed in RUN-HISTORY as dead - 0 attempts, 1.0 min, "found dead, no beat" - while ROUND.json's last beat is 24 s before that seal and the same window is the live claim (RUN.json ended null). Written up in BLOCKERS.md.
 
 ## Wasted slots
 
-RUN-HISTORY.json: every one of the trailing closed fixer slots carries produced_nothing, 0 documents improved between them. The last two: 13:24 IST, 0 attempts, 5.7 min; 14:52 IST, 0 attempts, 13.5 min. The last slot that improved a document closed on 23 Dec 18:01 IST.
-
-Two record defects, both written up in BLOCKERS.md:
-
-- The 13:24 slot's RUN.json said attempts 1, class defect-group:header-footer, and the log holds its attempt commit at 08:21 UTC and its report at 08:27 UTC. RUN-HISTORY archives the same window as 0 attempts, ended 08:00 UTC, 5.7 min.
-- The 14:52 record is not a fixer slot at all: its start timestamp equals the classifier's run window, archived at 09:36 UTC as a dead fixer claim. That is one phantom in the trailing produced_nothing count.
+RUN-HISTORY.json: the trailing closed fixer slots all carry produced_nothing. The last two: 17:02 IST, 2 attempts, 0 documents improved; 17:56 IST, 0 attempts, 1.0 min. The last slot that improved a document closed on 23 Dec 18:01 IST.
 
 ## No cron tool
 

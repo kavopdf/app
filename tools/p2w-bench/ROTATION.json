@@ -1,6 +1,7 @@
 {
  "exhausted": {
-  "18_displacement": "2026-11-25 21:07 - watchdog STEP 5, 25 Nov: 20 recorded attempts have moved 1 document of this class's 122, and the last two measured attempts (20:36 and 20:42) moved none, while 59_shape_anchor (52 documents) and 17_matched_runs (36 documents) have no attempt at all. The fixer took this class four times today and kept nothing. Overturned by: one measured attempt that moves a document under this class on the current engine."
+  "18_displacement": "2026-11-25 21:07 - watchdog STEP 5, 25 Nov: 20 recorded attempts have moved 1 document of this class's 122, and the last two measured attempts (20:36 and 20:42) moved none, while 59_shape_anchor (52 documents) and 17_matched_runs (36 documents) have no attempt at all. The fixer took this class four times today and kept nothing. Overturned by: one measured attempt that moves a document under this class on the current engine.",
+  "defect-group-big:ledger": "2026-12-24 18:11 - watchdog STEP 5, 24 Dec 18:1x IST: 7 attempts on 24 Dec (05:10, 05:13, 05:20, 05:25, 07:21, 17:20, 17:28) all outcome lead, 0 documents improved; the group owns no Google check (46 check ids, none named ledger) and its attempts changed report.py, snapshot.py and round.py accounting, so no attempt on it can make a document clean. Overturned by: a kept attempt on it that makes a document clean, or one that moves a Google check."
  },
  "next": "docx",
  "docx": {

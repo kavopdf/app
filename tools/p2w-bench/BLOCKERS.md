@@ -302,3 +302,67 @@ lost on admit-card), the margin cell-border patch (0 gained, 2 refusals) and the
 Releasing with `--force` so the next hourly slot can claim; a run that held the slot would hand back
 nothing a scheduler will not refill for an hour. **What would overturn this:** a run that finds a
 new measured lever on one of the 20 rows before the slot is released.
+
+## Watchdog pass, 24 Dec 18:1x IST — nothing stopped; trend row flat a third day; the 24-hour stall decided and the ledger group parked; the 17:56 window sealed dead while it is the live slot; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 34 min ago.
+No STALE line.
+
+**Stages.** measure-google `unreadable`, 212 of 244, 0.5 h (the corpus is not built on this pod, not a
+stopped stage); matrix `done`, 244 of 244, 0.5 h; classify `waiting`, 0.6 h; fix `moving`, 4 attempt(s)
+in 3 h, 0.7 h; txt `moving`, 240 clean, 4 failing, 0.6 h. `health.py --stalled`: nothing is stopped.
+
+**Trend.** The 2026-12-24 row was already in PROGRESS.md, so `progress.py` appended nothing. 23 -> 24
+Dec: docx open 161 -> 161, txt failing 4 -> 4, google 244 -> 244, google clean 28 -> 28 - no change on
+any column, the third day the row has not moved.
+
+**STEP 2b.** RUN-HISTORY.json: the trailing closed fixer slots all carry `produced_nothing`. The last
+two: 17:02 IST, 2 attempts, 0 documents improved, released the slot itself (forced); 17:56 IST, 0
+attempts, 1.0 min, "killed - never released the slot". The last slot that improved a document closed
+on 23 Dec 18:01 IST (docs_improved 10).
+
+**THE 17:56 WINDOW IS SEALED DEAD AND IS THE LIVE SLOT.** RUN-HISTORY's newest record (started_ts
+1798115200.8540902, started 17:56) was written by commit bd109e47c "run-history: archive a dead fixer
+claim" at 12:27:43 UTC: ended_source "found dead, no beat", attempts 0, duration 1.0 min. ROUND.json's
+`fixer_last_beat` is 12:27:19 UTC - 24 s BEFORE that seal - and the same window is the live claim:
+commit 8c0f60eeb "claim: fixer takes the slot" at 12:31:38 UTC re-stamped it with `fixer_started`
+unchanged at 1798115200.8540902, and RUN.json still carries `ended` null and attempts 0. So the
+record calls a live window dead and says "no beat" where a beat exists. Same class as the record
+defects the 12:09 and 15:15 passes recorded. Not rewritten from this reader's view.
+
+**Slot.** Phase `fix`, round 1 of 3. Not stale, so `round.py --release-fixer` was not called:
+`fixer_started` 12:26:40 UTC, last beat 12:27:19 UTC, re-claimed 12:31:38 UTC - 16 min old at this
+pass, under the 45-minute stale window. `round.py --reopen` not applicable (phase is fix, not done).
+
+**STEP 5 - the stall is now 24 hours old. DECISION: the class is not winnable; parked.**
+
+- The last slot that improved a document closed 23 Dec 18:01 IST (docs_improved 10). 24 Dec 18:0x is
+  24 h later. Movement columns unchanged on the 24 Dec row.
+- What the 24 h were spent on (ATTEMPTS.json, entries dated from 23 Dec 18:01): 30 attempts, 0
+  documents improved, 7 of them on `defect-group-big:ledger`, every one outcome `lead`, moved 0 or
+  None. Their reasons are report.py, snapshot.py and round.py accounting.
+- No Google check is named ledger or audit: `verify_google.all_check_ids()` returns 46 ids and none
+  matches. No attempt on that group can make a document clean.
+- The gate: `classpick.py` refuses "PENDING FIRST: 2 frozen row(s) carry no attempt record:
+  regression:332_bom_on_drawing, regression:333_datasheet_spec_tables, defect-group-big:annotation".
+  `snapshot.py`: 68 frozen, 22 open, 2 undecided.
+- Action taken: `classpick.py --exhaust "defect-group-big:ledger"` (recorded in ROTATION.json, reason
+  and overturn condition in the entry). **What would overturn it:** a kept attempt on that group that
+  makes a document clean, or one that moves a Google check.
+- The approach that needs replacing: hand-picking a findings group whose work is instrument
+  bookkeeping. The only two frozen rows with no attempt record at all are live pending rows of kind
+  `regression` (limit 5 attempts each), `regression:332_bom_on_drawing` and
+  `regression:333_datasheet_spec_tables`, neither in ATTEMPTS.json. The next slot should record an
+  attempt on each.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Netlify, Hugging Face, Google Drive and Google Sheets operations. STEP 3 and STEP 4 A/B did not run
+and could not run. The exact calls that are not available: `cron(action="list")` to read
+`last_run_status`, `last_run_at` and `next_fire_at` for the fixer cron 01M7Y5WNJ9E0N78KRHX2TRJGQ6 and
+the relay 01M7Y6DSBB2KBYAREFVMHYAB4D; `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to
+see whether a run is still listed `running`; if it is a zombie, `cron(action="delete",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
+`cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
+this pass. This is a missing tool, not a decision waiting for a person.
