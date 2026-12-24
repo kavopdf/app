@@ -435,3 +435,17 @@ cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, 
 prompt=<same>)`; if only `next_fire_at` is stale, `cron(action="pause", cron_id=...)` then
 `cron(action="resume", cron_id=...)`. Nothing about either fixer cron's platform health is known from
 this pass. This is a missing tool, not a decision waiting for a person.
+
+## 3. `--release-fixer` engine guard false-positives after a mid-run rebase (24 Dec, 23:4x IST)
+
+Released with `--force`. The guard said:
+
+    refused: the engine changed this run (ec914bd23 -> 7e51a9136) and no attempt was kept.
+
+`git diff ec914bd23 7e51a9136 -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, and
+`git diff HEAD -- app/.../engine/` is empty: this run committed no engine change (its one engine
+edit was reverted before the commit). `ec914bd23` is the commit the shallow clone's path-scoped
+`git log -1 -- .../engine/` answered at claim time (the artifact the 23 Dec note in
+`fixer_engine_at_claim` describes); after the rebase the same question answers the real
+engine-touching commit `7e51a9136`. The guard compares the two hashes and reads a change that
+never happened. Fix: compare the engine TREE, not the path-scoped log hash.
