@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 23:01 → running IST · 44 min**
+**24 Dec 2026 · slot 23:01 → 23:47 IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **29** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 10 min |
+| Age of that measurement | 13 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -55,31 +55,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> Nothing moved a Google clean document this run, and the reason is the row.
->
-> **What this slot did that landed is a measurement fix, not a document fix.** `gverify.collect()`
-> stamped an arm verdict with the TREE build's `docxml`, so a record measured on an arm read as current
-> for ever — the 24 Dec finding measured the consequence: `--report` printed 31 clean where the tree's
-> own bytes were 28. Fixed in six places and committed (`3b497143a`), verified end to end on an arm
-> docx of `401_trifold_brochure`. It moves no document; it stops the clean count from lying.
->
-> **The attempt was on `defect-group:colour` (frozen row, 1 -> 2 of 6), and it is refuted.** The
-> flow-text arm (`anchorBox` -> `flowFromBox`) that attempt 1 left one LibreOffice check short was
-> re-tried with an empty anchored box added so the shape survives. Measured: the gate recurses without a
-> `ThreadLocal` guard — 23 of 244 documents die with `StackOverflowError`; with the guard, 44 of 244
-> `word/document.xml` move (attempt 1 reported 5, so its number does not describe this construct), and
-> 12 documents lose a LibreOffice check — `admit-card`'s `59_shape_anchor` is NOT restored by the empty
-> anchor, and `magazine-2col-pullquote-spanning` loses `01_page_count`. Twelve documents worse is a
-> refusal on the secondary gate, so the engine is reverted and the corpus build is untouched.
->
-> What would move Google is still the 44 documents that fail `18_displacement` and nothing else, and
-> the frozen rows that own it are measured and refuted (autoEm 1.20 global, 1.20 per-face, 1.12
-> downward, the per-face table at flow sites — 0 of 244 moved). This slot did not re-propose a refuted
-> dose. The other frozen rows are untouched, and the two sub-agent reads this run named which of the 19
-> are dead and which is cheapest to close (`open:401_trifold_brochure`, at limit-1).
-
 ## The txt
 
 | | |
@@ -102,12 +77,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:01 → running · 44 min |
+| Slot window | 23:01 → 23:47 · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 88 |
+| Tool beats | 93 |
 | Longest silence | **5.9 min** — from 23:11:01, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 41 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **20 min of 45 = 45%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | round.py reports "0 agent(s)" for this run, but two subagents were deployed through the delegation tool (defec |
 
@@ -117,7 +92,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **13 min** | `#######` |
-| build - compiling the engine | **19 min** | `###########` |
+| build - compiling the engine | **19 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round

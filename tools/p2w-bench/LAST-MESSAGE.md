@@ -4,7 +4,7 @@
 
     Google refused (page count)    0 refused (241 records verified)
     LibreOffice refused            0 of 244
-    frozen snapshot open           19 at claim -> 18 now
+    frozen snapshot open           19 at claim -> 21 at release (1 closed by this run: open:401_trifold_brochure; 3 frozen regression rows re-keyed into the live queue by another run)
 
 Stage A is clear on both renderers, so the gate is the snapshot, not the live list. `classpick.py`
 still answers PENDING FIRST (18 frozen rows open). Stage C is not open.
@@ -43,7 +43,7 @@ records are queued for re-measure after this run's engine rebuild (the known non
 ## ROWS CLOSED
 
     open:401_trifold_brochure      attempt 3 of 3 -> SKIPPED, row closed
-    frozen snapshot                19 open -> 18 open
+    frozen snapshot                19 open at claim -> 21 at release (this run closed 1; 3 regression rows re-keyed in)
 
 ## ATTEMPTS
 
@@ -57,7 +57,7 @@ Four arms measured in one build on the same document: correction added on every 
 
 ## WHAT REMAINS
 
-- 18 frozen Stage-B rows open: 12 `defect-group-big:*`, 6 `defect-group:*`. Nearest the limit:
+- 21 frozen Stage-B rows open: 12 `defect-group-big:*`, 6 `defect-group:*`. Nearest the limit:
   `defect-group-big:text-position` 8/10, `defect-group-big:ledger` 7/10.
 - The lineBox=natural patch needs a full-corpus measurement (convert, restamp, LO stale, Google leg
   for the moved documents) before it can land.
@@ -97,12 +97,12 @@ Claimed 23:05 IST, report written 23:15 IST - 40 minutes at the 60-minute checkp
 
 | | |
 |:--|:--|
-| Slot window | 23:01 → running · 42 min |
+| Slot window | 23:01 → 23:47 · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 88 |
+| Tool beats | 93 |
 | Longest silence | **5.9 min** — from 23:11:01, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 41 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **20 min of 45 = 45%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 1 parked, with the evidence to re-open them |
 | Still a wall | round.py reports "0 agent(s)" for this run, but two subagents were deployed through the delegation tool (defec |
 
@@ -112,6 +112,6 @@ Claimed 23:05 IST, report written 23:15 IST - 40 minutes at the 60-minute checkp
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **13 min** | `#######` |
-| build - compiling the engine | **19 min** | `###########` |
+| build - compiling the engine | **19 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **5 min** | `###` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
