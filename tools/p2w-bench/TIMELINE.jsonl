@@ -2010,3 +2010,4 @@
 {"t": 1798138530.9611528, "ist": "00:25:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798138553.1721866, "ist": "00:25:53", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798138553.2201667, "ist": "00:25:53", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798140467.9047484, "ist": "00:57:47", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
