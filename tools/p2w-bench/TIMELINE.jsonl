@@ -3933,3 +3933,14 @@
 {"t": 1798123234.719476, "ist": "20:10:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798123237.6479042, "ist": "20:10:37", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: Stage B: reading text-position group, per-face autoEm arm"}
 {"t": 1798123503.713954, "ist": "20:15:03", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1798124494.8851867, "ist": "20:31:34", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: measuring 3 remaining docs through Google"}
+{"t": 1798124591.6774738, "ist": "20:33:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124592.6174004, "ist": "20:33:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124593.5040214, "ist": "20:33:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124593.6500707, "ist": "20:33:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124594.061255, "ist": "20:33:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124594.0965717, "ist": "20:33:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124594.9647682, "ist": "20:33:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124595.8483558, "ist": "20:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124595.993475, "ist": "20:33:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798124596.4036875, "ist": "20:33:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

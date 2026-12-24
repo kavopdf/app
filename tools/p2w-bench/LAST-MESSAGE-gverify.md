@@ -1,12 +1,12 @@
 # P2W Google Verify - Run Report
 
-**24 Dec 2026 · 19:36 IST · stage fix**
+**24 Dec 2026 · 20:33 IST · stage fix**
 
 > 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
-This run measured the last documents still missing a Google result, using the staging-branch route: the three remaining documents were uploaded, exported and collected on both renderers and committed. The Google side is now complete, and the stage has moved on to fix.
+This run re-measured the three documents whose Google results predated the engine now in the tree, using the staging-branch route: uploaded from the branch, exported, collected on both renderers and committed. Every document now carries a Google result on the current engine, and the stage has moved on to fix.
 
-Truth: clean 28 of 244, engine f909929be1cbc03c, measured 0 min ago.
+Truth: clean 28 of 244, engine f909929be1cbc03c, measured 1 min ago.
 
 
 | check set | |
