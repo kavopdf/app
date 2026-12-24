@@ -238,22 +238,30 @@ def bodies_by_topic():
     return out
 
 
-def closed_is_measured(bodies, failing, docs, checks):
+def closed_is_measured(bodies, failing, docs, checks, key=""):
     """[(document, [check, ...])] that refute a prose-`closed` group, from the stores alone.
 
     A CLOSED GROUP IS A CLAIM, NOT A RESULT. Every file refuting is a statement about what the
     files say; the corpus is the thing that decides. A document the group's own files name, still
-    failing a check the group's own files name, is positive evidence that the group is NOT closed -
+    failing a check that is THE GROUP'S OWN, is positive evidence that the group is NOT closed -
     and the caller must carry it as an open defect group so it gets the attempts its size earns.
 
-    Matching is on the corpus document list and the check ids the stores actually emit, never on
-    free text: a token is a document only when it IS one of the 244 names, and a check only when
-    some verdict in the store carries it.
+    THE CHECK MUST BE THE GROUP'S OWN, AND ITS NAME IS HOW THAT IS PROVED. A group's files mention
+    a great many checks that belong to other rows: measured 24 Dec, the `ocr` group's 29 files
+    mention 18_displacement, 44_header_footer and 59_shape_anchor beside a table document, and a
+    rule that accepted any named check re-filed `ocr` open on a document that has a text layer and
+    is not one of the eight scans the group is about (the eight are 41/41 in both renderers). So a
+    check counts only when its id carries the group's own key - `t03_symbols` and
+    `t07_symbol_counts` for `symbol`, `t08_line_order` for `line-order` - with `_` and `-` read as
+    the same character. A document is matched only when its name IS one of the 244.
     """
     text = "\n".join(bodies or ())
     if not text:
         return []
+    _k = (key or "").lower().replace("_", "-")
     named_checks = {c for c in checks if c in text}
+    if _k:
+        named_checks = {c for c in named_checks if _k in c.lower().replace("_", "-")}
     if not named_checks:
         return []
     out = []

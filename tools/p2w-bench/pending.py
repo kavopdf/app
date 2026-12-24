@@ -621,7 +621,7 @@ def _closed_group_refuted(_fg, _key):
         _CLOSED_STORE_INDEX = (_fail, _docs, _checks, _bodies)
     _fail, _docs, _checks, _bodies = _CLOSED_STORE_INDEX
     try:
-        return _fg.closed_is_measured(_bodies.get(_key), _fail, _docs, _checks)
+        return _fg.closed_is_measured(_bodies.get(_key), _fail, _docs, _checks, _key)
     except Exception:
         return []
 

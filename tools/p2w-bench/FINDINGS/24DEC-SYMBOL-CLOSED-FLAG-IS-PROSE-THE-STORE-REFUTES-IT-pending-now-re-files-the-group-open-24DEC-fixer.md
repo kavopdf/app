@@ -32,13 +32,20 @@ and `t07_symbol_counts` in the .txt store.
 |---|---|---|
 | pending.py row for `symbol` | `defect-group-closed:symbol`, attempts 1 of 1 | `defect-group:symbol`, attempts 0 of 6 |
 | pending.py rows | 154 | 155 |
-| snapshot.py frozen rows still open | 20 | 21 |
+| snapshot.py frozen rows still open | 20 | 20 |
 | `defect-group-closed:line-order` | closed (skipped) | still closed — 0 hits |
+| `defect-group-closed:ocr` | closed (skipped) | still closed — see the tightening below |
 
-`defect-group-big:ocr` re-opens as well: 14 documents its own files name still fail checks its own
-files name (e.g. `041122-Account_Opening_Form` fails 04_chars_missing, 05_chars_extra,
-18_displacement, 44_header_footer, 59_shape_anchor). That is the honest reading — a closed flag no
-measurement stood behind.
+**The first cut of this change re-opened `defect-group-big:ocr` as well, and that was a false
+positive.** The first rule accepted any check id a group's files mention; the `ocr` group's 29 files
+mention `18_displacement`, `44_header_footer`, `59_shape_anchor` beside a table document, and none
+of the 14 documents it named is one of the eight scans the group is about (all eight are 41/41 in
+both renderers and 5/5 in `.txt` today — read from `benchmarks/gverify/*.json` and
+`RANKING-TXT.csv`). So the rule was tightened: the failing check must carry the group's own key in
+its id (`t03_symbols`, `t07_symbol_counts` for `symbol`; `t08_line_order` for `line-order`), with
+`_` and `-` read as one character. Under that rule `symbol` flips and `ocr` and `line-order` do not,
+and the snapshot reads 20 open again — the same count, with the row now carrying 6 attempts
+instead of a one-attempt verification.
 
 Gates: `regress.py --check` PASS (no document worse), txt gate PASS, `selfcheck.py --save` exit 0.
 
