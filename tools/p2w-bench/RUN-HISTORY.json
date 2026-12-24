@@ -1,19 +1,5 @@
 [
  {
-  "started_ts": 1797744274.1130097,
-  "started": "10:54",
-  "window_for_claim": 1797744274.1130097,
-  "ended_ts": 1797744619.0366538,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 5.7
- },
- {
   "agents": [
    "18_dA-02",
    "18_dB-02"
@@ -1109,5 +1095,24 @@
   "duration_min": 36.1,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798106035.0579178,
+  "started": "15:23",
+  "window_for_claim": 1798106035.0579178,
+  "ended_ts": 1798108279.6920779,
+  "ended": "(never)",
+  "attempts": 2,
+  "kept": 0,
+  "agents": [
+   "frozA-01",
+   "contB-01"
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 37.4,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]

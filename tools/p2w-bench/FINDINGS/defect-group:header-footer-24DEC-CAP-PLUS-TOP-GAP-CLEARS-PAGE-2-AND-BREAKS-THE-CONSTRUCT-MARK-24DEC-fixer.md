@@ -95,3 +95,21 @@ neither has a Google verdict on these bytes.
   sites, `firstGapCapTw`, the FOOTERGAP block, and confirmed no field on `Ctx` carries a page's top
   gap today (`foldTopGapIntoMargin` is single-page only, `topGapRow` does not exist in the file).
   Both facts held when built.
+
+## Measured after the revert: the two documents the ratchet flagged do NOT get worse
+
+The construct ratchet's rise on `326_itr_computation` and `381_incident_report_timeline` is a proxy
+alarm, not a document getting worse. Built the capped engine again, converted only those two, and put
+them through Google (`gmeasure.py --drive`; exports `/scratch/work/exp/exp24dec-326-cap.pdf`,
+`.../exp24dec-381-cap.pdf`), scored with `verify_google.py`:
+
+| document | HEAD (store) | capped build, Google |
+|---|---|---|
+| `326_itr_computation` | 44/47, failing 18, 60, 63 | **44/47, failing 18, 60, 63** — 1 page, 1 page |
+| `381_incident_report_timeline` | 45/47, failing 18, 60 | **45/47, failing 18, 60** — 1 page, 1 page |
+
+So the cap's cost on those two is a restored `w:before` the ratchet counts, and nothing else. The
+blocker is therefore the mark's rule, not a broken document: a future attempt on this row has to
+avoid adding a `w:before` instance where HEAD had none (on these two the cap cut the shave from
+2848 tw to 288 tw and the footer's gap came back), or the row stays open on the ratchet alone.
+Engine restored to HEAD, corpus untouched at `f909929be1cbc03c`.
