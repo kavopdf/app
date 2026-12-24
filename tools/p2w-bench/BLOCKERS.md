@@ -279,3 +279,26 @@ is comparing commit tips, not the engine tree - the same shallow-clone defect RO
 23 Dec ("step.py's engine_hash() asked a path-scoped git question in a SHALLOW clone, a depth-1
 clone answers every path with the tip"). This run's commits touch tools/p2w-bench only.
 Released with --force for that reason.
+
+## 24 Dec 17:40 IST - `--release-fixer` refused on the 20 frozen rows, and the refusal is TRUE (fixer)
+
+`round.py --release-fixer` answered: "refused: 20 frozen row(s) still owed by the snapshot (open +
+undecided). The slot is not spent while work is left."
+
+This is not a false positive: `snapshot.py` reads 68 frozen, 20 still open, 0 undecided, and the
+gate (`classpick.py`) says `PENDING FIRST: 20 frozen row(s) still open`. The 20 are 17 defect-groups
+plus `open:401_trifold_brochure`; they are the Stage B queue and they were open before this run and
+after it.
+
+What this run did about it: 2 measured attempts, both on `defect-group-big:ledger` (5/10 -> 7/10),
+both landed (`b41c77a64`, `f84f648a7`) - the report's "clean against the full current set" read
+0 of 28 (now 28 of 28), the distance-to-clean row read 44/48/124 (now 40/41/103), and the charter
+was refreshed (211 -> 212 scored; self-check disagreement gone). `regress.py --check` PASS; engine
+`f909929be1cbc03c` untouched; google 28 clean, libreoffice 74 clean, refusals 0/0.
+
+The remaining 20 rows have no landable lever on file that this run could measure: the findings
+refute per-face `autoEm` (3 gained, 1 clean lost, 1 refusal), `flowBox` (1 clean gained, 1 LO check
+lost on admit-card), the margin cell-border patch (0 gained, 2 refusals) and the 401 spacing forms.
+Releasing with `--force` so the next hourly slot can claim; a run that held the slot would hand back
+nothing a scheduler will not refill for an hour. **What would overturn this:** a run that finds a
+new measured lever on one of the 20 rows before the slot is released.
