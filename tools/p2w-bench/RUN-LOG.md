@@ -1,6 +1,5 @@
 | 23 Dec 20:40 | fixer | slot claimed - fixer running |
 | 23 Dec 20:40 | fixer | slot claimed - fixer running |
-| 23 Dec 20:40 | fixer | slot claimed - fixer running |
 | 23 Dec 21:18 | fixer | slot claimed - fixer running |
 | 23 Dec 21:22 | fixer | slot claimed - fixer running |
 | 23 Dec 22:58 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 24 Dec 16:01 | fixer | slot claimed - fixer running |
 | 24 Dec 16:01 | fixer | slot claimed - fixer running |
 | 24 Dec 16:01 | fixer | slot claimed - fixer running |
+| 24 Dec 17:04 | fixer | slot claimed - fixer running |

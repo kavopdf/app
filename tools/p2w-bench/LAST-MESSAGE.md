@@ -1,70 +1,7 @@
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 15:23 → running IST · 41 min**
+**24 Dec 2026 · slot 17:02 → running IST · 15 min**
 
-
-## Stage, and the arm this run carried
-
-**STAGE B - the frozen snapshot.** Google refused **0** of 243 and LibreOffice refused **0** of 244 on
-the page count, so no [page-count] row is the work; the gate is `GATE-SNAPSHOT.json`, which reads
-**21 of 68 frozen rows still open** (`snapshot.py`), and `classpick.py` refuses with PENDING FIRST on
-those 21. This run took one of them by name: **`defect-group-big:header-footer`** (the row re-keyed
-from `defect-group:header-footer` when the group passed 20 items; its 13:51 attempt 1 sits in the
-old key).
-
-**The arm: attempt 2 - the band cap plus the continuation-page top gap.**
-
-Attempt 1 (13:51, same day) capped the FOOTERGAP shave at `footBottomTw - 0.90*pageBudgetTw` and left
-one lead: subtract the continuation page's top gap. This run built exactly that:
-
-* `Ctx.pageTopGapTw` - the emitted `w:before` of the page's first paragraph (1040 tw asked, **777 tw**
-  emitted on `balance-sheet-and-profit-loss`), set at the four `topGap` sites and reset at
-  `breakPage`, the per-page reset block and both rewrite resets.
-* FOOTERGAP: `shaveCapTw = max(0, min(cellGrowTw, footBottomTw - 0.90*pageBudgetTw - (pageNo>1 ?
-  pageTopGapTw : 0)))`; the three shave calls take the cap.
-
-**Measured in Google (primary), `balance-sheet-and-profit-loss`, same source PDF, both builds through
-Drive:**
-
-| | HEAD | attempt 1 (cap only) | this attempt |
-|---|---|---|---|
-| pages source -> Google | 2 -> 2 | 2 -> 2 | **2 -> 2** |
-| checks, Google | 45 / 47 | not scored | **46 / 47** |
-| failing checks | 18, 44 | 18, 44, 23 | **18 only** |
-| page 1 last ink | 640.8 | 782.0 | **782.0** (frac 0.929, in band) |
-| page 2 last ink | 623.5 | 740.7 (out of band) | **788.4** (0.936, in band) |
-| `18_displacement` med / worst | -11.9 / 194.3 | - | **-11.9 / 40.0** |
-| FOOTERGAP gave, page 1 / 2 | 4000 / 3520 | 1177 / 1177 | **1177 / 137** |
-
-`44_header_footer` is cleared; nothing else on the document got worse. **The gate refuses it anyway:**
-`regress.py --check` says (1) **32 documents have no verdict on the bytes this build emits**, and
-(2) the construct ratchet: `w:before-any` rises **69->70** on `326_itr_computation` and **62->63** on
-`381_incident_report_timeline` - both one-page documents where the cap cuts the shave from 2848 tw to
-288 tw, so the footer's `w:before` comes back where HEAD had shaved it to nothing. There is no
-override, so the engine is reverted, the corpus reconverted at HEAD (`f909929be1cbc03c`), and
-`regress.py --check` is **PASS** again.
-
-**Patches in hand: 1 (the arm above). Landed: 0. Rows closed: 0.** The mechanism is banked as
-`FINDINGS/defect-group:header-footer-24DEC-CAP-PLUS-TOP-GAP-CLEARS-PAGE-2-AND-BREAKS-THE-CONSTRUCT-MARK-24DEC-fixer.md`
-and the row keeps 9 of its 10 attempts.
-
-**Attempts recorded this run: 1** (`defect-group-big:header-footer`, outcome reverted, measured).
-**Sub-agents: 2** - a frozen-row readiness audit (named header-footer, margin and
-`open:401_trifold_brochure` as the three closest rows) and a read-only code read of the
-continuation-page top gap (located the four `topGap` sites and confirmed no `Ctx` field carries a page
-top gap). Both are recorded in HANDOFF.
-
-**Measured after the revert, and it matters for the next run:** the two documents the ratchet
-flagged are not worse. Built the capped engine again, converted only `326_itr_computation` and
-`381_incident_report_timeline`, and scored them through Google - **326 44/47 (failing 18, 60, 63)**
-and **381 45/47 (failing 18, 60)**, both at one page, exactly their HEAD verdicts. So the refusal is
-the mark's rule (a restored `w:before` where HEAD had shaved it to nothing), not a broken document.
-
-**What remains:** the 21 frozen rows (20 after this one), the cap's formula (`max(0, ...)` is right
-only when the body ends well below the band line - next attempt: cap at
-`min(cellGrowTw, overrunTw, room)` with `overrunTw = autoTw + cellGrowTw - pageBudgetTw`), and the
-32-document measurement debt the cap creates. Clean counts unchanged: **Google 28 of 244, LibreOffice
-74 of 244**, refusals 0 and 0.
 
 ## Clean count
 
@@ -73,7 +10,7 @@ only when the body ends well below the band line - next attempt: cap at
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 30 min |
+| Age of that measurement | 103 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -86,13 +23,13 @@ only when the body ends well below the band line - next attempt: cap at
 | Check-instances passing | **9815** of 10639 (92.3%) on 244 documents |
 | Check-instances still failing | **824** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 28 were scored on the full 47-check set; the other 28 carry a verdict from an older, smaller set |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries frozA-01, contB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (34 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (35 h ago); gate watermark: 20 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -103,14 +40,11 @@ only when the body ends well below the band line - next attempt: cap at
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 15:23 | **lead** | None/None | ATTEMPT 1/6 (24 Dec) - A GROUP FILED CLOSED BY PROSE WHILE ITS OWN DOCUMENT STILL FAILS ITS OWN CHECK IS NOW RE-FILED OPEN FROM THE STORE. Change: findings-group.py gains bodies_by_topic() + closed_is_measured(); pending.py gains _closed_group_refuted() and consults it before trusting _g['closed'].  |
-| 15:53 | **reverted** | None/None | ATTEMPT 2 (24 Dec, this run; the row was re-keyed defect-group:header-footer -> defect-group-big:header-footer when the group passed 20 items, its 13:51 attempt 1 is in the old key) - THE BAND CAP PLUS THE CONTINUATION-PAGE TOP GAP CLEARS 44_header_footer ON balance-sheet-and-profit-loss (45/47 -> 4 |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing landed because the one arm this run built clears a check and then fails the construct
 > ratchet.
@@ -147,21 +81,17 @@ only when the body ends well below the band line - next attempt: cap at
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `frozA-01` | which of the 21 open frozen rows is closest to closa | 15:56 | - | - |
-| `contB-01` | read-only code read: four topGap sites, firstGapCapT | 15:56 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:23 → running · 41 min |
+| Slot window | 17:02 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **8.7 min** — from 15:33:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **21 min of 38 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 39 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 7 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,10 +99,10 @@ only when the body ends well below the band line - next attempt: cap at
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `###########` |
-| fix - diagnose and change the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `########` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `############` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

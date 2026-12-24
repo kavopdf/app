@@ -2419,16 +2419,40 @@ def main(argv):
                     _cl += 1
         if _totals:
             _full_total = max(_totals)
+        # "THE FULL CURRENT SET" IS THE CHECK CODE IN THE TREE, NOT THE LARGEST `total` IN THE STORE.
+        #
+        # Measured 24 Dec: this row read "0 of those 28 were scored on the full 47-check set; the
+        # other 28 carry a verdict from an older, smaller set" while all 28 clean records carried
+        # `checks_stamp` sha1:a0450d9e7ef144a0 = gverify._checks_now() (the check code in the tree).
+        # The set is per document - the same check code yields total 41, 42, 44 or 47 depending on
+        # which checks apply - so `total == max(totals)` can only be true for the documents that
+        # happen to have 47 applicable checks, and every clean document with 42 read as stale.
+        # gverify.stale_by_check() already answers this question by the stamp; ask it here too.
+        _chk_now = ""
+        try:
+            import gverify as _gv_ck
+            _chk_now = _gv_ck._checks_now() or ""
+        except Exception:
+            _chk_now = ""
         for _n in os.listdir(_gd):
             if not _n.endswith(".json"):
                 continue
             _r = json.load(open(os.path.join(_gd, _n), encoding="utf-8"))
-            if not _scored(_r) or _r.get("total") != _full_total:
+            if not _scored(_r):
+                continue
+            if _chk_now:
+                _got = _r.get("checks_stamp")
+                if not _got:
+                    _leg = _r.get("checks")
+                    _got = _leg if isinstance(_leg, str) else None
+                if _got != _chk_now:
+                    continue
+            elif _r.get("total") != _full_total:
                 continue
             if not (_r.get("failed") or []):
                 _cl_full += 1
         L.append("| Kept attempts vs documents clean | **%d** classes with a kept attempt, **%d** documents clean - a kept attempt is progress inside a class, not a finished document |" % (_ka, _cl))
-        L.append("| **Clean against the full current set** | **%d** of those %d were scored on the full %d-check set; the other %d carry a verdict from an older, smaller set |" % (_cl_full, _cl, _full_total, _cl - _cl_full))
+        L.append("| **Clean against the full current set** | **%d** of those %d were scored on the check code in the tree (%s); the other %d carry a verdict from an older check code |" % (_cl_full, _cl, (_chk_now or "unknown")[:14], _cl - _cl_full))
         # THE PIXEL SCORE ANSWERS "DOES IT LOOK LIKE THE ORIGINAL", which no boolean check does.
         try:
             import csv as _csvmod

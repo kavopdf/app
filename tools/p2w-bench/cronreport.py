@@ -214,6 +214,28 @@ def _clean_on_current():
     res = _gv_results()
     now = _current_engine()
     res = {k: v for k, v in res.items() if _is_current(v, now)}
+    # THE CURRENT CHECK SET IS THE CHECK CODE IN THE TREE, NOT THE LARGEST `total` IN THE STORE.
+    # The same check code yields total 41, 42, 44 or 47 per document (whichever checks apply), so
+    # `total == max(totals)` is true only for the documents that happen to have 47 applicable checks.
+    # Measured 24 Dec: report.py printed "0 of those 28 were scored on the full 47-check set" while
+    # all 28 clean records carried checks_stamp == gverify._checks_now(). Fixed there the same way.
+    chk = ""
+    try:
+        import gverify as _gv_ck
+        chk = _gv_ck._checks_now() or ""
+    except Exception:
+        chk = ""
+    if chk:
+        def _stamp(v):
+            g = v.get("checks_stamp")
+            if not g:
+                leg = v.get("checks")
+                g = leg if isinstance(leg, str) else None
+            return g
+        return sum(1 for v in res.values()
+                   if v.get("status") != "page_count_refused"
+                   and _stamp(v) == chk
+                   and not v.get("failed"))
     totals = [v.get("total") for v in res.values() if v.get("total")]
     if not totals:
         return 0
