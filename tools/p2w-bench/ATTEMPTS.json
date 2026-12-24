@@ -2855,15 +2855,20 @@
   "state": "open"
  },
  "defect-group:colour": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 09:38",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 of 6 (24 Dec) - THE FLOW-TEXT ARM. Change: DocxWriter.anchorBox() gains a property gate -Dp2w.flowBox: every anchored box is written by flowFromBox() instead of anchor(), because Google's importer does not export the text of an anchored wps:wsp text box (FINDINGS/21DEC-GOOGLE-DOES-NOT-EXPORT-TEXTBOX-TEXT-AT-ALL-21DEC-agent.md). Built (7 s), corpus converted with P2W_PROPS=-Dp2w.flowBox=1 (244 docs, engine e033a520680c87ca), docxml sha256 vs HEAD: 5 of 244 moved, 239 byte-identical. MEASURED BEFORE AND AFTER IN GOOGLE (gcheck --tag p2w-flowbox-24dec --suffix fb24, all 5 scored): 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN (gained 04_chars_missing,17_matched_runs,18_displacement,23_line_pitch,44_header_footer,45_char_accuracy); admit-card 42/47 -> 43/47 (gained 45_char_accuracy; 13_text_colours still fails); 041122-Account_Opening_Form 26/47 -> 26/47; Account_Opening_Form_Fillable_filled 24/47 -> 24/47; table-across-page-break-repeated-header 44/47 -> 44/47. NO GOOGLE REGRESSION. REFUTED ON THE SECONDARY GATE: LibreOffice admit-card 46/47 -> 45/47, 59_shape_anchor newly failing - a document got worse, so it is not landed. ALSO REFUTED AS THE COLOUR ROW'S MECHANISM: only 1 of the 34 Google-only 13_text_colours failures (admit-card) is written through anchorBox at all; the coloured stamp text goes out through anchorAt/frameOf. Source, stores and corpus build restored to HEAD (f909929be1cbc03c); regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-24 21:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2 of 6 (24 Dec, this run) - THE FLOW-TEXT ARM WITH THE SHAPE KEPT IS REFUTED ON LIBREOFFICE, AND THE SHAPE-KEEPING ADDITION DID NOT RESTORE admit-card. Change (property-gated, no property = no byte): DocxWriter.anchorBox() routes a non-empty anchored box to flowFromBox() under -Dp2w.flowBox, and under -Dp2w.flowBoxShape also writes an EMPTY anchored box (inner '<w:p/>') at the same geometry so a renderer that counts anchored shapes still sees one; a ThreadLocal FLOWBOX_IN guard stops the flowFromBox -> anchorBox recursion (without it 23 of 244 documents die with StackOverflowError, measured). Built (javac, 8 s), corpus converted 244/244 with P2W_PROPS='-Dp2w.flowBox=1 -Dp2w.flowBoxShape=1' (variant-convert), word/document.xml sha256 vs HEAD: 44 of 244 MOVED - not the 5 attempt 1 reported, so the gate as attempt 1 described it is not what attempt 1 measured. MEASURED IN LIBREOFFICE on all 44 (soffice render + verify_google.py --docx the arm build, compared with benchmarks/gverify-lo): 10 documents GAIN a check, 12 documents LOSE one - 311_fir_police_form 18_displacement, 330_cad_drawing_sheet 59_shape_anchor, 400_comic_page_speech_bubbles 18_displacement, 66_two_col_footnotes_bottom 23_line_pitch, 80_gstin_pan_cin_ifsc_table 17_matched_runs+23_line_pitch+59_shape_anchor, admit-card 59_shape_anchor (45/47 - the empty anchor did NOT restore it), gst-invoice-horizontal-rules-only 23_line_pitch, legal-lineno-table-04 18_displacement+26_text_overlap+59_shape_anchor, magazine-2col-pullquote-spanning 01_page_count + 4 more (its LO page count moves), policy-2col-spanning-section-heading 26_text_overlap, script-kannada-05 26_text_overlap, script-mixed-indian-07 26_text_overlap. 12 documents worse on the secondary gate = refused under the no-regression rule; Google not measured because the arm cannot land on the LO leg. Engine reverted to HEAD (f909929be1cbc03c), rebuilt, corpus build untouched."
    }
   ],
-  "last_attempt": "2026-12-24T04:08Z",
+  "last_attempt": "2026-12-24T16:09Z",
   "state": "open"
  },
  "defect-group:header-footer": {
