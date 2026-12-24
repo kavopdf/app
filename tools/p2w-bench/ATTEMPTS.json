@@ -2522,15 +2522,36 @@
   "state": "open"
  },
  "defect-group-big:header-footer": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 15:53",
     "outcome": "reverted",
     "reason": "ATTEMPT 2 (24 Dec, this run; the row was re-keyed defect-group:header-footer -> defect-group-big:header-footer when the group passed 20 items, its 13:51 attempt 1 is in the old key) - THE BAND CAP PLUS THE CONTINUATION-PAGE TOP GAP CLEARS 44_header_footer ON balance-sheet-and-profit-loss (45/47 -> 46/47) AND THE GATE REFUSES IT. Built Ctx.pageTopGapTw (the emitted w:before of the page's first paragraph: 1040 tw asked, 777 tw emitted) and capped the FOOTERGAP shave at footBottomTw - 0.90*pageBudgetTw - (pageNo>1 ? pageTopGapTw : 0). Google, measured: page 1 last ink 782.0 (frac 0.929, in band), page 2 788.4 (0.936, in band, was 623.5); 46/47 with 18_displacement the only failure; med_dy -11.9 unchanged, worst run 194.3 -> 40.0; 2 pages. 244 converted, 32 docx changed. WHY IT FAILED: regress.py --check REFUSED twice. (1) 32 documents carry no verdict on the bytes this build emits. (2) the construct ratchet: w:before-any rises 69->70 on 326_itr_computation and 62->63 on 381_incident_report_timeline, both ONE-PAGE documents where the cap cuts the shave to a tenth (326 debugFlow: footBottomPt=771.9795 against a 757.8 pt band line, cap=288, gave 2848 -> 288; the footer's w:before returns as 5681 where HEAD had shaved it to nothing). The max(0,...) form is the defect: right only when the body ends BELOW the band line; when it ends ABOVE it the cap is 0 and the shave the page count may need is given up. NEXT: cap = min(cellGrowTw, overrunTw, footBottomTw - bandFloorTw - topGapTw) with overrunTw = autoTw + cellGrowTw - pageBudgetTw, and measure 326 and 381 in Google first. Reverted: engine back to HEAD, corpus reconverted at f909929be1cbc03c, regress.py --check back to its pre-attempt verdict."
+   },
+   {
+    "at": "2026-12-25 05:10",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "txt: the column reorder is admitted only when the natural order alternates - t16 clears on"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "probe live key",
+    "total": null
    }
   ],
+  "last": "25 Dec 05:10",
   "last_attempt": "2026-12-24T10:23Z",
+  "last_engine": "7e51a9136",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "probe live key",
+  "reasons": [
+   "probe live key"
+  ],
   "state": "open"
  },
  "defect-group-big:ledger": {
