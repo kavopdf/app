@@ -3496,3 +3496,9 @@
 {"t": 1798107816.317577, "ist": "15:53:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798107830.7409594, "ist": "15:53:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798107855.1255324, "ist": "15:54:15", "ev": "beat", "d": "attempt 2 on defect-group-big:header-footer measured and reverted; writing the report"}
+{"t": 1798107975.0995152, "ist": "15:56:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798107975.1869638, "ist": "15:56:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798107981.4575007, "ist": "15:56:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798107981.4860685, "ist": "15:56:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798108016.5752919, "ist": "15:56:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798108032.175612, "ist": "15:57:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
