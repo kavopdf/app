@@ -2249,3 +2249,7 @@
 {"t": 1798153191.441695, "ist": "04:29:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798153197.5300674, "ist": "04:29:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798153203.631689, "ist": "04:30:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798153221.3337076, "ist": "04:30:21", "ev": "attempt", "d": "defect-group:colour -> reverted"}
+{"t": 1798153221.3579557, "ist": "04:30:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798153221.3833435, "ist": "04:30:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798153227.5056746, "ist": "04:30:27", "ev": "beat", "d": "classrow.py: refreshing the class file"}
