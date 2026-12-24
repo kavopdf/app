@@ -2422,3 +2422,5 @@
 {"t": 1798156276.4405026, "ist": "05:21:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798156299.5377765, "ist": "05:21:39", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798156301.177843, "ist": "05:21:41", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798156375.4890287, "ist": "05:22:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798156382.164959, "ist": "05:23:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
