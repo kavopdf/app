@@ -1,0 +1,83 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 5d3c5f1e5..64f0e19f9 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -344,8 +344,41 @@ public final class DocxWriter {
+     private static boolean autoCellBoxes() { return LINE_MODE == 2 && autoScopeOk(); }
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+-    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
++    /**
++     * ATTEMPT 3 on open:401_trifold_brochure (24 Dec). -Dp2w.lineBox=natural.
++     *
++     * Attempts 2 and 3 refuted two forms of this construct on LibreOffice: (B1) the correction
++     * applied only where pageFirst is set, and (B2) applied on every paragraph, cells included.
++     * The diagnosis B2 left: the engine places a FLOW paragraph's first line absolutely at
++     * before + LINE_BASE*box (the term pageFirst corrects for) but a TABLE-CELL paragraph's line
++     * at before alone - so one correction cannot serve both and spacing() was never told which
++     * site it is writing. This form carries that distinction: the correction is applied on every
++     * flow paragraph and on no cell paragraph.
++     *
++     * The construct itself: write the face's natural box in w:line (lineRule stays exact) and take
++     * exactly that box out of w:before, so before + line/20 is invariant - a reader that honours
++     * exact lays the page it laid at HEAD, and Google, which ignores exact and charges before on
++     * top of its own box, stops over-advancing by (r*size - hairline) a line.
++     */
++    private static boolean naturalBox() {
++        return "natural".equals(System.getProperty("p2w.lineBox"));
++    }
++    private static final float NATURAL_EM =
++            Float.parseFloat(System.getProperty("p2w.naturalEm", "1.20"));
++
++    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
++                                  boolean inCell) {
+         if (!auto) {
++            if (naturalBox()) {
++                int natTw = (int) Math.round(NATURAL_EM * Math.max(1f, size) * TWIPS_PER_PT);
++                long nb = (long) beforeTw + lineTw - natTw;
++                if (pageFirst) nb -= Math.round((1f - LINE_BASE) * (natTw - lineTw));
++                int nLine = natTw;
++                if (nb < 0) { nLine = (int) Math.max(1L, (long) beforeTw + lineTw); nb = 0; }
++                return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
++                        + nb + "\" w:after=\"0\" w:line=\"" + nLine
++                        + "\" w:lineRule=\"exact\"/>";
++            }
+             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
+             //
+             // The engine writes the pitch as `before` plus a hairline `line`, and LibreOffice
+@@ -6392,7 +6425,7 @@ public final class DocxWriter {
+                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
+                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
++                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage, false))
+                 // A row is laid out by its tab stops, so it must not also be centred or pushed
+                 // right: justification would move the first field off the indent the stops are
+                 // measured from.
+@@ -7380,7 +7413,7 @@ public final class DocxWriter {
+         }
+         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
++                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage, false))
+                 .append("<w:ind w:left=\"").append(pIndentTw)
+                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
+         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
+@@ -10668,7 +10701,7 @@ public final class DocxWriter {
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false, true));
+                 // THE CELL'S OWN MEASURE IS A POINT AND A HALF WIDER THAN THE READER GIVES IT.
+                 // See GOOGLE_CELL_SLACK_TW: a value the page drew on ONE line that fits its cell
+                 // with less than that to spare is broken in half by Google and by nothing else,
+@@ -10993,7 +11026,7 @@ public final class DocxWriter {
+         float sz = cp.size > 0f ? cp.size : cellSz;
+         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
++                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, true));
+         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+         inner.append("</w:pPr>");
+         if (!cp.text.isEmpty()) {
