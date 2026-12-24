@@ -278,11 +278,6 @@
  "context": "STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).",
  "history": [
   {
-   "at": "16:40",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "17:36",
    "how": "forced",
    "plan": ""
@@ -374,6 +369,11 @@
   },
   {
    "at": "18:41",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "23:47",
    "how": "forced",
    "plan": ""
   }
@@ -633,7 +633,7 @@
  "plan": "",
  "run": {
   "started": "21:18",
-  "ended": null,
-  "ended_how": null
+  "ended": "23:47",
+  "ended_how": "forced"
  }
 }
