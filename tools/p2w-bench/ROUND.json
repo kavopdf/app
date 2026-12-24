@@ -6,7 +6,22 @@
   "classifier_last_beat": 1798078891.4250293,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "11:47",
+        "claim": 1798090239.0859983,
+        "result": "44 docs fail only 18_displacement (40 on the tree engine). Clusters: A per-line ramp low (11), B per-line ramp high (5, implied em 1.112-1.132), C quantised table rows (20), D tiny (4). No unrefuted lever in the ledger; the one untried direction is autoEm BELOW 1.15 (1.12). Low confidence, predicts 2-3 clean.",
+        "role": "Research",
+        "title": "18_displacement sub-family cluster read"
+      },
+      {
+        "at": "11:47",
+        "claim": 1798090239.0859983,
+        "result": "defect-group:audit is an INFRA keyword bucket of 15 unrelated files, 0 patches; its only unlanded candidate is its own debug print. defect-group:header-footer has 1 patch (a JUnit guard, not engine); the quarter gate at DocxWriter.java:2814 was measured 22 Dec and refused on share5. Neither holds a landable engine change.",
+        "role": "Explore",
+        "title": "header-footer and audit group read"
+      }
+    ],
     "agents_for_claim": 1798090239.0859983
   },
   "fixer_engine_at_claim": "e9ee5bd0b",
