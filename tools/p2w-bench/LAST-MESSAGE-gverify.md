@@ -1,40 +1,38 @@
-# P2W Google Verify - Run Report
+# P2W Google Verify — run report
 
-**24 Dec 2026 · 20:33 IST · stage fix**
+**stage: fix** — the Google measurement is complete, and measure-google is no longer this cron's stage.
 
-> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
-
-This run re-measured the three documents whose Google results predated the engine now in the tree, using the staging-branch route: uploaded from the branch, exported, collected on both renderers and committed. Every document now carries a Google result on the current engine, and the stage has moved on to fix.
-
-Truth: clean 28 of 244, engine f909929be1cbc03c, measured 1 min ago.
-
-
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **79 of 244** |
-## Measured
+> 244 of 244 documents measured through Google on engine f909929be1cbc03c: 244 scored, 0 refused. Google passes every check offered on 28 of 244; LibreOffice on 74 of 244 pairs on the same engine.
 
 | | |
 |:--|--:|
-| scored | **244** |
-| refused on page count | **0** |
-| clean in Google | **28** |
-| of those, clean against the full current set | **28** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
+| documents measured through Google | 244 |
+| scored | 244 |
+| refused (page count) | 0 |
+| clean in Google (every check offered) | 28 |
+| fail at least one check | 216 |
+| clean in LibreOffice, same engine | 74 |
+| Google results carrying the engine stamp itself | 212 of 244 |
 
-## Checks Google fails and LibreOffice does not
+This run re-measured the remaining documents, whose stored Google results did not describe the engine in the tree: staged, converted in Google Drive, exported, collected on both renderers and committed.
 
-| check | Google | LibreOffice |
+## Checks failing most in Google (gverify.py --report)
+
+| check | Google fails | LibreOffice fails |
 |:--|--:|--:|
-| `18\_displacement` | **208** | 148 |
-| `04\_chars\_missing` | **61** | 9 |
-| `45\_char\_accuracy` | **45** | 2 |
-| `17\_matched\_runs` | **57** | 18 |
-| `23\_line\_pitch` | **53** | 17 |
-| `13\_text\_colours` | **34** | 1 |
-| `59\_shape\_anchor` | **75** | 51 |
-| `60\_text\_column\_right\_edge` | **55** | 36 |
+| `18\_displacement` | 208 | 148 |
+| `59\_shape\_anchor` | 75 | 51 |
+| `04\_chars\_missing` | 61 | 9 |
+| `17\_matched\_runs` | 57 | 18 |
+| `60\_text\_column\_right\_edge` | 55 | 36 |
+| `23\_line\_pitch` | 53 | 17 |
+| `45\_char\_accuracy` | 45 | 2 |
+| `47\_margins` | 44 | 40 |
 
-The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
+## The capability table (gverify.py --matrix)
 
+Both halves are measured on the bytes this tree builds: Google 244 of 244 pairs, LibreOffice 244 of 244 pairs. On the engine in the tree, LibreOffice passes every check offered on 74 of 244 pairs and Google on 28 of 244.
+
+## Next
+
+stage.py: **fix** — fix one class at a time; 216 documents still fail a check.
