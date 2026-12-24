@@ -3734,3 +3734,20 @@
 {"t": 1798116679.6973405, "ist": "18:21:19", "ev": "beat", "d": "archive.py: housekeeping"}
 {"t": 1798116679.722068, "ist": "18:21:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798116679.746746, "ist": "18:21:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117480.6975908, "ist": "18:34:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798117496.34938, "ist": "18:34:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798117523.7703867, "ist": "18:35:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798117539.3027666, "ist": "18:35:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798117556.8654435, "ist": "18:35:56", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798117556.896664, "ist": "18:35:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798117582.518348, "ist": "18:36:22", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798117583.451884, "ist": "18:36:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117591.9819303, "ist": "18:36:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117600.0349905, "ist": "18:36:40", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798117606.315983, "ist": "18:36:46", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798117610.5032432, "ist": "18:36:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798117610.52886, "ist": "18:36:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117619.263983, "ist": "18:36:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117685.7636275, "ist": "18:38:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798117710.7290154, "ist": "18:38:30", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798117710.7821038, "ist": "18:38:30", "ev": "beat", "d": "claimed, gathering work"}
