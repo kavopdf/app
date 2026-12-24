@@ -2019,3 +2019,5 @@
 {"t": 1798141142.9506247, "ist": "01:09:02", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
 {"t": 1798141151.1037142, "ist": "01:09:11", "ev": "beat", "d": "corpus-slice: 30 of 36 converted"}
 {"t": 1798141157.7980747, "ist": "01:09:17", "ev": "beat", "d": "corpus-slice: 36 of 36 converted"}
+{"t": 1798141203.0658047, "ist": "01:10:03", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798141207.329299, "ist": "01:10:07", "ev": "beat", "d": "read OWNERSHIP.md, reading live numbers"}
