@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**24 Dec 2026 · slot 08:03 → running IST · 8 min**
+**24 Dec 2026 · slot 08:03 → running IST · 11 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 39 min |
+| Age of that measurement | 41 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -48,9 +48,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-
 ## The txt
 
 | | |
@@ -70,11 +67,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:03 → running · 8 min |
+| Slot window | 08:03 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 14 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 3 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Longest silence | **2.2 min** — from 08:10:31, after `landed the '# Moved' stub fix; snapshot open 23 -> 21` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 6 = 32%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -82,8 +80,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `############` |
-| other - not attributed to a tool | **1 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
+| other - not attributed to a tool | **1 min** | `######` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
