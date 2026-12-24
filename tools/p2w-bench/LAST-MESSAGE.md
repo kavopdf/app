@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 00:55 → running IST · 42 min**
+**25 Dec 2026 · slot 00:55 → 01:39 IST · 43 min**
 
 ## Stage, and the two refusal counts that decide it
 
@@ -79,7 +79,7 @@ release stops at the frozen-snapshot gate instead, which is the true state.
 
 ## Attempts and rows closed
 
-**Attempts recorded: 2. Rows closed: 0. The snapshot still owes 18.**
+**Attempts recorded: 3. Rows closed: 0. The snapshot still owes 18.**
 
 | frozen row | attempts before -> after | limit | outcome |
 |---|---|---:|---|
@@ -87,7 +87,7 @@ release stops at the frozen-snapshot gate instead, which is the true state.
 | `defect-group-big:measurement` | 1 -> **2** | 10 | lead - the 10-document re-measure above |
 | `defect-group-big:gate` | 4 -> **5** | 10 | lead - the release-guard engine hash above |
 
-Both are pipeline fixes, so both are recorded as `lead`, not `kept`: no document became clean,
+All three are pipeline fixes, so all three are recorded as `lead`, not `kept`: no document became clean,
 and `attempt.py` refuses `kept` with `moved=0`.
 
 **Patches in hand: 3. Landed: 3** (`de7e51f7f`, `5f4fcf2ad`, `9334d2832`). No engine source was touched this run, so
@@ -129,7 +129,7 @@ what stopped the pipeline from being able to claim a slot and from certifying th
 
 # The tool-generated tables (report.py, run in this slot)
 
-**25 Dec 2026 · slot 00:55 → running IST · 42 min**
+**25 Dec 2026 · slot 00:55 → 01:39 IST · 43 min**
 
 
 ## Clean count
@@ -139,7 +139,7 @@ what stopped the pipeline from being able to claim a slot and from certifying th
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 17 min |
+| Age of that measurement | 19 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -183,6 +183,7 @@ what stopped the pipeline from being able to claim a slot and from certifying th
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -206,12 +207,12 @@ what stopped the pipeline from being able to claim a slot and from certifying th
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 42 min |
+| Slot window | 00:55 → 01:39 · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 82 |
+| Tool beats | 87 |
 | Longest silence | **10.4 min** — from 00:58:25, after `corpus-slice: 40 of 228 converted` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **23 min of 39 = 58%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **23 min of 41 = 56%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -219,7 +220,7 @@ what stopped the pipeline from being able to claim a slot and from certifying th
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **17 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `###########` |
 | build - compiling the engine | **1 min** | `#` |
 | fix - diagnose and change the engine | **3 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **10 min** | `######` |
