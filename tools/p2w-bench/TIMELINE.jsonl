@@ -2027,3 +2027,23 @@
 {"t": 1798141666.9251187, "ist": "01:17:46", "ev": "beat", "d": "Stage B: re-measuring the 10 stale Google records through gcheck"}
 {"t": 1798141895.5258384, "ist": "01:21:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798141895.583508, "ist": "01:21:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798141911.595169, "ist": "01:21:51", "ev": "attempt", "d": "defect-group-big:measurement -> lead"}
+{"t": 1798141911.6233807, "ist": "01:21:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798141911.6450944, "ist": "01:21:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798141917.8190305, "ist": "01:21:57", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798141925.4571524, "ist": "01:22:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142164.8418367, "ist": "01:26:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142176.3931186, "ist": "01:26:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142301.976574, "ist": "01:28:21", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798142302.0115335, "ist": "01:28:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798142327.6443639, "ist": "01:28:47", "ev": "beat", "d": "chain.py: deciding whether to chain"}
+{"t": 1798142328.6006386, "ist": "01:28:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142337.2435112, "ist": "01:28:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142345.3309035, "ist": "01:29:05", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798142351.6693265, "ist": "01:29:11", "ev": "beat", "d": "gaps.py: reading the timeline"}
+{"t": 1798142355.872714, "ist": "01:29:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798142355.8943484, "ist": "01:29:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142364.602523, "ist": "01:29:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142430.6648343, "ist": "01:30:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798142453.4939938, "ist": "01:30:53", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798142453.54749, "ist": "01:30:53", "ev": "beat", "d": "claimed, gathering work"}
