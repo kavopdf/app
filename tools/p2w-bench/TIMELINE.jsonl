@@ -3173,3 +3173,4 @@
 {"t": 1798090531.3050022, "ist": "11:05:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798090540.5452013, "ist": "11:05:40", "ev": "beat", "d": "corpus-slice: 70 of 92 converted"}
 {"t": 1798090550.4351895, "ist": "11:05:50", "ev": "beat", "d": "corpus-slice: 80 of 92 converted"}
+{"t": 1798090560.4670787, "ist": "11:06:00", "ev": "beat", "d": "corpus-slice: 90 of 92 converted"}
