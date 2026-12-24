@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| textA-01 | text-position | A | is the auto rewrite what displaces the lines on a rewritten page | 20:50 | 14:50 | running |  |
-| tablB-02 | table | B | which single check clears the most documents besides 18_displacement | 20:50 | 15:40 | running |  |
 | charA-01 | chars-missing | A | which hypotheses the 33 recorded findings already measured and refuted | 22:09 | 21:20 | running |  |
 | eighB-01 | eight-frozen-rows | B | is each of the 8 undecided rows already decided, and its cheapest deci | 22:09 | 21:22 | running |  |
 | defeA-01 | defect-group-big:chars-missing | A | which group of chars-missing/column/encoding/ledger has an unrefuted l | 23:54 | 23:20 | landed | FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | contB-01 | continuation-page top gap in DocxWriter | B | read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block | 15:56 | 15:49 | running |  |
 | defeA-06 | defect-group-big:annotation | A | is there a landable candidate left in the annotation group | 17:31 | no landable candidate: .txt side and markup ink already in the tree | running |  |
 | defeB-07 | defect-group-big:ledger | B | independent verification of the checks_stamp claim | 17:31 | claim TRUE: 28 of 28 clean carry the current stamp | running |  |
+| txt-A-01 | txt-structure | A | is the .txt row-integrity metric structurally in conflict with any two | 19:39 | 10:05 | landed | FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md |
+| fielA-01 | field | A | is there a landable change in defect-group-big:field that clears a Goo | 19:40 | 10:05 | landed | FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:10` attempt 1 on defect-group-big:ledger -> lead
-- `05:13` attempt 2 on defect-group-big:ledger -> lead
-- `05:20` attempt 3 on defect-group-big:ledger -> lead
-- `05:25` attempt 4 on defect-group-big:ledger -> lead
-- `05:27` agent deployed: defect-group-big:ledger / A - sweep all 219 tools for a third re-implementation of the frozen-open or refusal 
 - `05:27` agent deployed: defect-group:colour / B - is there a landable engine change for colour/header-footer/audit that makes a do
 - `05:28` agent landed: defect-group-big:ledger / A -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
 - `05:28` agent landed: defect-group:colour / B -> FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:29` attempt 7 on defect-group-big:ledger -> lead
 - `17:31` agent deployed: defect-group-big:annotation / A - is there a landable candidate left in the annotation group
 - `17:31` agent deployed: defect-group-big:ledger / B - independent verification of the checks_stamp claim
+- `19:38` attempt 4 on t16_columns -> kept (2/7 moved)
+- `19:39` agent deployed: txt-structure / A - is the .txt row-integrity metric structurally in conflict with any two-column re
+- `19:40` agent deployed: field / A - is there a landable change in defect-group-big:field that clears a Google check
+- `19:40` agent landed: txt-structure / A -> FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md
+- `19:40` agent landed: field / A -> FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md
 
 ## Where the rest of the state lives
 

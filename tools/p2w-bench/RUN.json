@@ -1,11 +1,20 @@
 {
- "agents": [],
+ "agents": [
+  "txt-A-01",
+  "fielA-01"
+ ],
  "attempts": 3,
- "class": "",
- "docs_improved": 0,
+ "class": "t16_columns",
+ "counted": [
+  [
+   "t16_columns",
+   2
+  ]
+ ],
+ "docs_improved": 2,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "18:56",

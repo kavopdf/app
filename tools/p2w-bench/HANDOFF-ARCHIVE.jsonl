@@ -2006,3 +2006,10 @@
 {"_list": "agents", "_entry": {"id": "stagA-01", "class": "stageB", "angle": "A", "question": "which of the 12 undecided frozen rows can actually be closed, and in what order", "expected": "15:20", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-23T15:41"}}
 {"_list": "notes", "_entry": {"at": "03:21", "text": "attempt 2 on open:401_trifold_brochure -> reverted (0/1 moved)"}}
 {"_list": "agents", "_entry": {"id": "txtcB-01", "class": "txtcount", "angle": "B", "question": "is the txt leg at 149, 233 or something else, and which tool owns the true number", "expected": "15:24", "deployed": "15:41", "status": "running", "finding": "", "deployed_at": "2026-12-23T15:41"}}
+{"_list": "notes", "_entry": {"at": "05:41", "text": "attempt 4 on t01_word_accuracy -> kept"}}
+{"_list": "notes", "_entry": {"at": "05:53", "text": "agent deployed: Tamil glyph diff / 1 - which of the 2 missing Tamil characters is a real .txt loss - no corpus files in"}}
+{"_list": "agents", "_entry": {"id": "textA-01", "class": "text-position", "angle": "A", "question": "is the auto rewrite what displaces the lines on a rewritten page", "expected": "14:50", "deployed": "20:50", "status": "running", "finding": "", "deployed_at": "2026-12-23T20:50"}}
+{"_list": "notes", "_entry": {"at": "05:53", "text": "agent deployed: Tamil deficit verdict / 2 - both missing chars are census false positives: /ActualText naming a cluster base"}}
+{"_list": "agents", "_entry": {"id": "tablB-02", "class": "table", "angle": "B", "question": "which single check clears the most documents besides 18_displacement", "expected": "15:40", "deployed": "20:50", "status": "running", "finding": "", "deployed_at": "2026-12-23T20:50"}}
+{"_list": "notes", "_entry": {"at": "05:58", "text": "attempt 1 on t12_word_invention -> kept"}}
+{"_list": "notes", "_entry": {"at": "08:46", "text": "attempt 1 on txt:eq-inline-01 -> lead"}}

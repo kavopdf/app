@@ -2466,7 +2466,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -2533,9 +2533,21 @@
     "outcome": "lead",
     "reason": "ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply), so only documents with 47 applicable checks counted and every clean document with 42 read as stale. Both now read checks_stamp == gverify._checks_now(). Measured before: report.py 'Clean against the full current set | 0 of those 28 ... full 47-check set'; after: '28 of those 28 were scored on the check code in the tree (sha1:a0450d9e7)'. Also charter.py --write: FIXER-BRIEF said 211 scored, stores say 212; self-check disagreement gone ('every field agrees with its second source'). regress.py --check PASS, engine untouched (f909929be1cbc03c).",
     "total": null
+   },
+   {
+    "at": "2026-12-24 17:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fixer 24 Dec: land zip-clock determinism; column residual patch measured and refused"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement records (341_shipping_manifest, 334_patent_document, 362_price_list_dense, 342_packing_list) carry checks_stamp sha1:ece2ca301a924641, the PREVIOUS verify_google.py. Change: the block now also requires checks_stamp == gverify._checks_now() (legacy checks string accepted), the same rule gverify.stale_by_check() owns. Measured before: 1 check from clean 44, 2 checks 48, 3+ 124; after: 40, 41, 103 (the 32 stale-by-check records leave the distance table). regress.py --check PASS; engine untouched f909929be1cbc03c; google 28 clean, libreoffice 74 clean, refusals 0/0.",
+    "total": null
    }
   ],
-  "last": "24 Dec 17:20",
+  "last": "24 Dec 17:28",
   "last_attempt": "2026-12-24T01:51Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
@@ -2543,15 +2555,17 @@
    "lead",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply), so only documents with 47 applicable checks counted and every clean document with 42 read as stale. Both now read checks_stamp == gverify._checks_now(). Measured before: report.py 'Clean against the full current set | 0 of those 28 ... full 47-check set'; after: '28 of those 28 were scored on the check code in the tree (sha1:a0450d9e7)'. Also charter.py --write: FIXER-BRIEF said 211 scored, stores say 212; self-check disagreement gone ('every field agrees with its second source'). regress.py --check PASS, engine untouched (f909929be1cbc03c).",
+  "reason": "ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement records (341_shipping_manifest, 334_patent_document, 362_price_list_dense, 342_packing_list) carry checks_stamp sha1:ece2ca301a924641, the PREVIOUS verify_google.py. Change: the block now also requires checks_stamp == gverify._checks_now() (legacy checks string accepted), the same rule gverify.stale_by_check() owns. Measured before: 1 check from clean 44, 2 checks 48, 3+ 124; after: 40, 41, 103 (the 32 stale-by-check records leave the distance table). regress.py --check PASS; engine untouched f909929be1cbc03c; google 28 clean, libreoffice 74 clean, refusals 0/0.",
   "reasons": [
    "ATTEMPT 1 (24 Dec) - THE REPORT'S GATE-WATERMARK NUMBER WAS A SECOND IMPLEMENTATION OF THE SNAPSHOT'S COUNT AND IT UNDER-READ IT. Change: report.py's 'gate watermark: N of 68 frozen row(s) still open' note matched a frozen id against the literal id: lines pending.py prints; snapshot.status() matches on the DOCUMENT as well, because a frozen row can be re-keyed. Measured before: report.py printed 23 of 68 while snapshot.py said 26 open; the 3 missing were defect-group:stamp (now defect-group-big:stamp), page-count:401_trifold_brochure (now open:401_trifold_brochure) and regression:eq-inline-01 (now txt:eq-inline-01) - exactly snapshot.status()['rekeyed']. After: the note reads 26 of 68, equal to the gate. regress.py --check PASS; the change is a report-only tool, no engine or corpus effect.",
    "ATTEMPT 2 (24 Dec) - 'A REFUSAL STANDS' HAD TWO ANSWERS. skip.py count_refusals() and attempt.py _count_refusals() read the raw page_count_refused records; gverify --report counts only rows _record_current() accepts (the bytes rule landed 19 Dec) and pending.py said '0 blocked on a Google measurement'. Measured before: skip.count_refusals()=1 (305_vaccination_certificate, refusal recorded 23:04 on docxml 7647966d... while this build emits 110fce4e...), gverify --report 'google 0 of 238' - and attempt.py printed '1 Google refused, HARD RULE 0 orders those rows' over a clean gate and admitted page-count rows past the frozen watermark. Change: skip.py gained _current_refused(store), delegating to gverify._record_current; count_refusals/count_refusals_by_store read it; attempt.py _refusal_names delegates to skip._current_refused and _count_refusals sums the same sets. Measured after: skip 0, by_store (0,0,0), attempt 0/'0 refusals', equal to gverify --report. Sanity test both directions: a copy of the 305 record with docxml set to the current build hash IS counted, the real stale record is not. regress.py --check PASS; no engine or corpus change.",
    "ATTEMPT 3 (24 Dec) - THE SAME REFUSAL NUMBER COMPUTED A THIRD TIME, ON THE RELEASE GATE. round.py _stage_a_refusals() counted every page_count_refused record in benchmarks/gverify (and even computed engine_fingerprint into a variable it never used); it is an input to the --release-fixer gate, where '_stage_a and _stage_a > 0' lets a slot be released with the pending list uncleared. Measured before: round._stage_a_refusals()=1 while gverify --report printed 'google 0 of 238' (305_vaccination_certificate, docxml 7647966d vs the build's 110fce4e). Change: it now delegates to skip._current_refused -> gverify._record_current, the same one implementation attempt.py uses. Measured after: round._stage_a_refusals()=0; round._snapshot_open()=26 unchanged. A read-only sub-agent sweep of all 219 tools/p2w-bench/*.py found the remaining raw readers: pending.py:838 _page_count_refused and :874 _lo_page_count_refused, classpick.py:45-111 refusals(), cronreport.py:148-168 google_state(), charter.py:103-107, classify_google.py:127-138, docs-rank.py:88-90, health.py:194-195 - all still raw, none fixed this run. regress.py --check PASS.",
    "ATTEMPT 4 (24 Dec) - THE REPORT'S OWN LIVE-STAGE SENTENCE USED A WEAKER REFUSAL RULE THAN ITS OWN REFUSAL COUNT. report.py's 'Live stage now: ...' loop kept a refusal whose engine string matched the tree and ignored the docxml route gverify._record_current applies. Measured before: gverify --report 'google 0 of 238' while the report's Next-run block printed 'Live stage now: A - refusals first. Google refused 1, LibreOffice refused 0 of 244' (305_vaccination_certificate, docxml 7647966d vs build 110fce4e) - the one sentence a run decides the stage from said Stage A. Change: report.py reads skip._current_refused for both stores (old loop kept as fallback). Measured after: 'Live stage now: B - the pending list. Google refused 0, LibreOffice refused 0 of 244, pending 163'. regress.py --check PASS.",
-   "ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply), so only documents with 47 applicable checks counted and every clean document with 42 read as stale. Both now read checks_stamp == gverify._checks_now(). Measured before: report.py 'Clean against the full current set | 0 of those 28 ... full 47-check set'; after: '28 of those 28 were scored on the check code in the tree (sha1:a0450d9e7)'. Also charter.py --write: FIXER-BRIEF said 211 scored, stores say 212; self-check disagreement gone ('every field agrees with its second source'). regress.py --check PASS, engine untouched (f909929be1cbc03c)."
+   "ATTEMPT 6/10 (24 Dec) - THE REPORT'S 'CLEAN AGAINST THE FULL CURRENT SET' READ 0 OF 28 WHILE ALL 28 WERE ON THE CHECK CODE IN THE TREE. Change: report.py and cronreport.py judged 'full current set' by total == max(totals); the same check code yields total 41/42/44/47 per document (which checks apply), so only documents with 47 applicable checks counted and every clean document with 42 read as stale. Both now read checks_stamp == gverify._checks_now(). Measured before: report.py 'Clean against the full current set | 0 of those 28 ... full 47-check set'; after: '28 of those 28 were scored on the check code in the tree (sha1:a0450d9e7)'. Also charter.py --write: FIXER-BRIEF said 211 scored, stores say 212; self-check disagreement gone ('every field agrees with its second source'). regress.py --check PASS, engine untouched (f909929be1cbc03c).",
+   "ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement records (341_shipping_manifest, 334_patent_document, 362_price_list_dense, 342_packing_list) carry checks_stamp sha1:ece2ca301a924641, the PREVIOUS verify_google.py. Change: the block now also requires checks_stamp == gverify._checks_now() (legacy checks string accepted), the same rule gverify.stale_by_check() owns. Measured before: 1 check from clean 44, 2 checks 48, 3+ 124; after: 40, 41, 103 (the 32 stale-by-check records leave the distance table). regress.py --check PASS; engine untouched f909929be1cbc03c; google 28 clean, libreoffice 74 clean, refusals 0/0."
   ],
   "requeues": 0,
   "state": "open",
@@ -2804,17 +2818,23 @@
   "why": "reached 1 attempts without closing"
  },
  "defect-group-closed:symbol": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 10:43",
     "outcome": "verification-failed",
     "reason": "VERIFICATION FAILS: the group is filed as CLOSED (every file refutes, none says land) but the check it owns still fails on a document it names. Measured on engine 64b0ff96fafdab9b, all 244 .txt converted and all twelve verify_txt checks run: Prakashan_Print_Fidelity_Handbook fails t03_symbols and t07_symbol_counts. So the refutation does not hold for the whole class and this row is NOT skipped - it is mis-filed as defect-group-closed and pending.py should carry it as an open defect group."
+   },
+   {
+    "at": "2026-12-24 18:13",
+    "outcome": "kept",
+    "reason": "ATTEMPT 2 of the row (24 Dec) - LANDED, and it closes the group by measurement. verify_txt.py: a code the font's /ToUnicode CMap OMITS is unnamed too - new _cmap_named_codes() + per-code removal of chr(code) from the declaration, guarded on the drawn count (and count>n for a char above ASCII). Prakashan_Print_Fidelity_Handbook: 72 drawn glyphs / 43 codes in 14 Identity-H faces, none in its CMap and none answering U+FFFD, so the existing unnamed arm never fired. Measured whole corpus (restamp_txt --run --force 244 scored, --apply): 1 document moved, Prakashan 7->9 passed, t03_symbols 390/390 PASS and t07_symbol_counts PASS; t01 98.6 and t12 89 remain (other defects). clean 240->240, 0 worse. txt gate GATE: PASS (1 improved, 0 worse); regress.py --check PASS (no engine change). CONSEQUENCE: the group's OWN checks now pass, so pending.py re-files it defect-group-closed:symbol again (it had been re-filed defect-group:symbol because the store refuted the prose closed flag). Also fixed restamp_txt.py done(): the verifier-hash continue was a no-op, so a stale record counted as scored - 0 documents re-scored before the fix, 244 in 14 s after."
    }
   ],
-  "last_attempt": "2026-12-23T05:13Z",
+  "landed_at": "2026-12-24 18:13",
+  "last_attempt": "2026-12-24T12:43Z",
   "reset_at": "2026-12-23T05:13Z",
-  "state": "open",
+  "state": "skipped",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
@@ -2967,7 +2987,7 @@
   "state": "open"
  },
  "defect-group:txt-structure": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 10:34",
@@ -2978,9 +2998,19 @@
     },
     "outcome": "reverted",
     "reason": "t16 prose-edge patch applied, built, corpus converted, txt gate run: clears t16 on both documents it names (315_gazette_notification, magazine-2col-pullquote-spanning now PASS t15/t16/t17/t18) and BREAKS row integrity on 3 (315_gazette 12/21 -> 8/21 intact, 62_two_col_newsletter_pull_quote 28/31 -> 26/31, magazine-2col 29/35 -> 27/35). gate_compare: GATE FAIL, 3 regressed, 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). A t16 clear bought with broken rows is a trade, so it does not land. Engine reverted to HEAD."
+   },
+   {
+    "at": "2026-12-24 19:23",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/6 (24 Dec, fixer slot 18:50 IST) - THE FURNITURE + STRADDLE ARM. Built on attempt 1's finding (the 3 rows attempt 1 broke are running heads, foot lines and stamp lines). Change in TxtWriter.pageOrderByColumn: (a) colEdge = the modal right-column left edge; a right-side line whose x is not within 2pt of colEdge is FURNITURE; (b) a paragraph with lines on BOTH sides of the gutter (straddlesGutter) is one row and is emitted whole instead of split into a left Piece and a right Piece; (c) the 0.8 modal-edge guard counts colParas (column paragraphs only, furniture and straddling excluded) instead of rightParas; (d) an alternation gate - the page is only reordered when the natural order alternates >= 8 consecutive lines between the two sides. Built (build-engine.sh, engine built), corpus converted 244/244. MEASURED, same tree: 315_gazette_notification t16_columns FAIL -> PASS (alternation 17 -> 2), rows_intact 12/21 = baseline 12/21, t02 100 pass, t08 26 pass; magazine-2col-pullquote-spanning t16 FAIL -> PASS (3), rows 29/35 = baseline, t08 38 pass; 62_two_col_newsletter_pull_quote not reordered (alt 5) and unchanged. FULL-CORPUS TXT GATE (regress-txt-gate.sh, 244 docs): GATE FAILED - 9 documents REGRESSED, all on t08_line_order: 27_two_column_left_short_txtpos 33 -> 28 fail, 54_two_column_body_full_width_header_footer 29 -> 26 fail, 55_sidebar_box_beside_body 41 -> 37 fail, 61_two_col_abstract_spanning 39 -> 36 fail, 66_two_col_footnotes_bottom 31 -> 26 fail, 67_two_col_with_sidebar 47 -> 39, annual-review-2col-uneven-columns 44 -> 40, journal-2col-with-footnotes 68 -> 66, newspaper-2col-fullwidth-headline 62 -> 58. 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). The 9 are documents the 0.8 guard used to block and the colParas relaxation now reorders (their ALT 10, 13, 19, 5 ... - no threshold separates them from 315 at 22 and magazine at 12: 66_two_col_footnotes_bottom has ALT 19 and 61 has 13, both above magazine's 12). REFUTED as written: the furniture/straddle rule is not what breaks them - the colParas relaxation that lets the edge guard pass is. Engine reverted to HEAD (git checkout TxtWriter.java), rebuilt, corpus reconverted at f909929be1cbc03c. Next angle: keep the ORIGINAL 0.8*rightParas guard untouched (so exactly the pages that reorder today still reorder) and apply only the straddle/furniture whole-para rule to those pages; that cannot reach 315/magazine (11/16 and 6/10 fail 0.8) and would need a separate discriminator for the edge test that does not admit the 9."
+   },
+   {
+    "at": "2026-12-24 19:36",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/6 (24 Dec, fixer slot 18:50 IST) - THE RELAXATION GATED ON THE ALTERNATION, AND THE STRADDLE RULE SCOPED TO IT. Attempt 2 proved the colParas relaxation reorders nine pages the 0.8 guard blocks and breaks their t08_line_order; attempt 2's own numbers also showed 67_two_col_with_sidebar (ALT 5) and journal-2col already reorder at HEAD, so a global alternation gate was wrong. This arm: (a) the ORIGINAL guard bestCount >= 0.8*rightParas is untouched and a page it admits reorders exactly as it does at HEAD - no straddle/furniture rule applied to it; (b) only when that guard FAILS is a second branch tried: colParas >= 3 && bestCount >= 0.8*colParas && natural alternation >= 8; (c) on that relaxed branch only, a straddling paragraph (lines on both sides of the gutter on one baseline) and a furniture line (right-side x not within 2pt of the modal column edge) are emitted whole instead of split. Built (build-engine.sh), corpus converted 244/244. MEASURED: full-corpus .txt gate (regress-txt-gate.sh, 244 docs) GATE PASSED - no document worse on rows, t02, t13, t08 or pushed cells; 1 improved (400_comic_page_speech_bubbles rows 14 -> 15). txt-structure.py --corpus: 28 -> 26 documents failing at least one of t15-t18; the two cleared are 315_gazette_notification and magazine-2col-pullquote-spanning (t16_columns FAIL -> PASS), no new failure. 62_two_col_newsletter_pull_quote not reordered (ALT 5) and unchanged. .txt ranking re-scored on the new txt engine: 240 of 244 clean, unchanged. regress.py --check PASS (txt scope, docx out of scope by scope.py). LANDED."
    }
   ],
-  "last_attempt": "2026-12-23T05:04Z",
+  "last_attempt": "2026-12-24T14:06Z",
   "state": "open"
  },
  "ocr-vanish-hidden": {
