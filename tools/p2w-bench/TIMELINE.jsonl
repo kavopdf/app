@@ -2205,3 +2205,10 @@
 {"t": 1798151024.4888659, "ist": "03:53:44", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1798151059.847186, "ist": "03:54:19", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1798151082.6601481, "ist": "03:54:42", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1798151776.121663, "ist": "04:06:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798151792.9592285, "ist": "04:06:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798151808.7379055, "ist": "04:06:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798151827.6596718, "ist": "04:07:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798151843.4496722, "ist": "04:07:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798151850.2292323, "ist": "04:07:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798151866.0830462, "ist": "04:07:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
