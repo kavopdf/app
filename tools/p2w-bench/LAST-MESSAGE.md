@@ -1,51 +1,45 @@
 # P2W Fixer — Run Report
 
-**26 Dec 2026 · slot 21:59 → running IST · 2h 38m**
+**26 Dec 2026 · slot 21:59 → 22:33 IST · 33 min**
+
+(this is `report.py`'s header for the slot record it reads; THIS run began at 00:10 IST, claimed
+the fixer slot at 00:14 IST, and was superseded at 01:02 IST when a concurrent fixer run
+force-released the slot and a new claim was taken - see "Pipeline note" below)
 
 ## Stage
 
-**STAGE B.** Both refusal counts read 0, so no `[page-count]` row is the work.
-`classpick.py` answers `PENDING FIRST: 13 frozen row(s) still open` and the gate is
-`snapshot.py`: 68 frozen, 13 still open, 134 deferred. The row this run took is
-`defect-group-big:margin`.
+**STAGE B.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on the page count
+(`gverify.py --report`), so Stage A is closed and the gate is the frozen snapshot:
+`snapshot.py` reads **68 frozen, 13 still open, 134 deferred**. `classpick.py` answers exit 3
+`PENDING FIRST: 13 frozen row(s) still open`. No row closed this run.
 
-## The attempt — margin 4/10, reverted
+## Two attempts, both measured and reverted
 
-The one untried arm the 25 Dec sub-agent audit named: extend the landed `w:sz >= 8` border-inset
-subtraction to `w:sz` 1-7 **with a no-rewrap guard** (the guard asks `wrapLinesOf` the same 0.5-em
-arithmetic `clampWrapInset` asks, and leaves a cell alone when the reduced measure would add a line).
+**1. `defect-group-big:margin` attempt 4/10** — the sz<8 border-inset with a no-rewrap guard (the
+arm the 25 Dec frozen-row audit ranked first). Engine `2f28c16f675650e8`, corpus converted
+244/244, `word/document.xml` moved on **80 of 244** (the unguarded form moved 82).
 
-Built (`2594a7176c06eea0`), corpus converted 244/244 in 1.7 min: **79 of 244 `word/document.xml`
-moved**. All 79 measured in Google (release `p2w-margininset-sz4-25dec`, suffix `msz4a`, 79 of 79
-measured, 0 refused) and in LibreOffice. Every one of the 79 HEAD store rows carried HEAD's own
-`docxml`, so this is a clean A/B:
-
-| | Google | LibreOffice |
+| Google, all 80 changed | HEAD | arm |
 |---|---:|---:|
-| checks gained | **0** | 1 (`76_devanagari_table` 47_margins) |
-| checks lost | **0** | 0 |
-| documents became clean | **0** | 0 |
+| table-with-rotated-header | 42/47 | **43/47** (+`47_margins`) |
+| table-with-merged-cells | 46/47 | **45/47** (lost `23_line_pitch`) |
+| the other 78 | same | same |
 
-Google flat, so per OWNERSHIP 4t the arm is **reverted**. Engine back at `108b18688a15b3fc`, corpus
-reconverted 244/244, store restored to HEAD, `regress.py --check` PASS.
+    gained 1 check, lost 1, refused 0 -> 0.  REVERTED — a document got worse.
 
-## The clean count, caught up
+**2. `defect-group-big:table` attempt 5/10** — the v2 pre-table spacer (`w:line` = 1 twip,
+`w:before` untouched) with the anchored-picture gate the 21 Dec finding named. Engine
+`608635dfa8502275`, corpus converted 244/244, `word/document.xml` moved on **127 of 244**
+(ungated: 138). All 127 measured in Google: **gained 11 checks, lost 13 checks, and 3 documents
+newly page-count REFUSED** (`330_cad_drawing_sheet`, `344_customs_declaration`,
+`406_passport_mrz_page`, 2 pages against 1).
 
-Before this run `truthnow.py` read `clean 0 of 244 ... STALE 28 row(s) carry a different engine`
-while `gverify.py --report` read `0 measured on THIS engine + 28 carried from older engines = 28`.
-`grestamp.py --stamp` refused because `RESTAMP-PROOF.json` described `a252139c6eb989ca`.
+    gained 11, lost 13, refused 0 -> 3.  REVERTED — refusals 0 -> 3 is forbidden outright.
 
-Re-proved by building and converting each old engine and comparing bytes entry by entry:
+Both reverted: source at HEAD `108b18688a15b3fc`, corpus reconverted 244/244 (0 documents differ
+from HEAD's bytes), both stores restored to HEAD, `regress.py --check` PASS.
 
-| from engine | commit | unchanged | changed | stamped |
-|---|---|---:|---:|---:|
-| `f909929be1cbc03c` | `7e51a9136` | 226 | 18 | 196 rows |
-| `1d44b3a95c7de533` | `0aec4aac0` | 235 | 9 | 9 rows |
-
-After: `truthnow.py` **clean 28 of 244**, engine `108b18688a15b3fc`, no STALE line;
-`gverify.py --report`: CLEAN google **28** (28 measured on THIS engine + 0 carried),
-CLEAN libreoffice **75** (75 measured on THIS engine + 0 carried); 243 of 244 Google rows carry the
-engine stamp itself. `regress.py --check` PASS — no verdict changed, only the stamp.
+**Rows closed: 0. Patches in hand: 0. Landed: 0. Attempts: 2 (margin, table), 0 kept.**
 
 ## Clean count
 
@@ -54,36 +48,39 @@ engine stamp itself. `regress.py --check` PASS — no verdict changed, only the 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 126 min |
+| Age of that measurement | 156 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **45** documents - one class fix finishes each outright |
+| **1 check from clean** | **45** documents |
 | 2 checks from clean | 47 documents |
 | 3 or more | 124 documents |
 
-## Progress
+## Subagents — two deployed, both read-only, both returned
 
-| Check-instances passing | **9818** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **821** |
-| Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Restamp proof | 205 restamped row(s): 205 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (46 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
-| Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Moved but still open | **23** — improved, not fixed |
-| Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+1. **23_line_pitch bucket-flip proof** — REFUTED the explanation this run had written into the
+   margin finding: `pitch_pairs(src, gd)` pairs from the SOURCE side, the render-side bucket key is
+   only the `bestn < 2` gate (verify_google.py:6641-6646), and with one paragraph per cell a 0.5 pt
+   shift can drop at most ~1 of ~78 pairs. The finding was corrected in the same run: the loss
+   mechanism is recorded as UNESTABLISHED, not guessed.
+2. **Attempt-counter audit** — `ATTEMPTS.json` `defect-group-big:margin` is internally consistent
+   (attempts 4, history 4) and under-counts by one; the `attempt 5/10` skip.py printed is a
+   cross-tier total (skip.py:232-251, 474-481) summing `defect-group-big:margin` 4 +
+   `defect-group:margin` 1. No counter malfunction.
+
+## What the two attempts proved for the next run
+
+* **margin**: the sz<8 extension is closed for this lever. The loss is NOT a re-wrap — 77
+  paragraphs differ by 10 twips of `w:ind` and nothing else, in a 980-tw cell whose measure
+  therefore GREW. What caused `23_line_pitch` to fall is not established.
+* **table**: the anchored-picture gate is NOT the discriminator — 9 of the 13 losses are
+  `59_shape_anchor` on pages the gate let through. The v2 spacer lever is closed.
+
+## Pipeline note
+
+A concurrent fixer run in the same hour built the same sz<8 margin idea (recorded 00:25 as its own
+"ATTEMPT 4/10", 79 docs moved, Google 0 gained / 0 lost), force-released this slot, and a new fixer
+claim was taken at 01:02 IST. This run's two records were rebased onto that history and pushed
+(`2ff2943e5`, `bf40c5a0c`); this run did not release the slot because it no longer holds it.
 
 ## The txt
 
@@ -100,53 +97,31 @@ engine stamp itself. `regress.py --check` PASS — no verdict changed, only the 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeT-25` |  | - | - | not recorded |
-| `gateC-25` |  | - | - | not recorded |
-| `defeA-25` |  | - | - | not recorded |
-| `txtA-25` |  | - | - | not recorded |
+| `bucket-flip proof` | is the 23_line_pitch column-bucket a check defect | yes | read-only | 87 s |
+| `counter audit` | does the ATTEMPTS counter over/under-count | yes | read-only | 52 s |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 2h 36m |
+| Slot window | 21:59 → 22:33 · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
-| Longest silence | **73.8 min** — from 22:49:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **141 min of 154 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 68 |
+| Longest silence | **10.9 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **22 min of 33 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+## Artifacts
+
+    release   p2w-marginsz4-25dec (80 .docx)     release   p2w-tablespacer-v2gate-25dec (127 .docx)
+    Google    gcheck --suffix msz4a - 80 measured, 0 unmeasured   gcheck --suffix tsv2a - 127 measured, 0 unmeasured
+    ledger    defect-group-big:margin 4/10 reverted    ledger  defect-group-big:table 5/10 reverted
+    findings  26DEC-MARGIN-SZ-LT-8-...-26DEC-fixer.md, 26DEC-TABLE-V2-SPACER-...-26DEC-fixer.md
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **22 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 01m** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
-
-- `closing out: report committed, 13 frozen rows still owed so the slot stays held`
-
-## What remains
-
-- 13 frozen rows still open: annotation, chars-missing, column, encoding, field, font, table, audit,
-  colour, header-footer, image, margin (now 4/10), stamp.
-- The margin border-inset family is exhausted: `sz >= 8` landed (the only lever that ever gained a
-  check), `sz 1-7` with the guard measured inert in Google.
-- One row (`two-tables-stacked-with-no-gap`) is still off the tree engine — its bytes changed
-  between the two builds and it needs a real Google render.
-- Rows closed this run: none. Patches in hand: 1 (the sz 1-7 guarded subtraction), landed 0.
-- Sub-agents deployed: 2 (truthnow-vs-byte-rule audit; margin group Google-failing documents).
-
-## Sub-agents, and what each found
-
-1. **truthnow vs the byte rule** — `truthnow.derive()` counts a row clean only when its engine stamp
-   equals the tree's; the 28 clean rows all carry a `docxml` equal to the hash this build emits and
-   `gverify._record_current()` returns True for all 28. OWNERSHIP 4b/4s makes those verdicts true of
-   this engine; the cure is the byte proof, which this run then ran.
-2. **margin group Google-failing documents** — 44 of 244 records fail `47_margins` and/or
-   `42_justification_edges`; 17 of those carry left cell borders of `w:sz` 1-7 on the repo copies. That
-   prediction was then tested: the sz 1-7 arm moved 79 documents and cleared nothing in Google.
+| setup - claim, housekeeping, reading the gate | **16 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#########` |
