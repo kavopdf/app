@@ -6,6 +6,11 @@
 
 This run measured the remaining documents through Google with the upload-from-url route, committed the results, and the stage has moved on to the fixer.
 
+## Clean count
+
+truthnow.py: **clean 29 of 244** on engine f909929be1cbc03c, measured 1 min ago.
+
+
 | check set | |
 |:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
