@@ -3046,3 +3046,8 @@
 {"t": 1798187914.7989092, "ist": "14:08:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798187930.6390774, "ist": "14:08:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798187977.2386494, "ist": "14:09:37", "ev": "beat", "d": "Stage B attempt recorded and reported; releasing the slot"}
+{"t": 1798188009.249992, "ist": "14:10:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798188015.9031613, "ist": "14:10:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798188025.8250906, "ist": "14:10:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798188032.5846636, "ist": "14:10:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798188527.265918, "ist": "14:18:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
