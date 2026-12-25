@@ -822,3 +822,43 @@ Record: a claim at 20:24:01 IST (7e3de6c03) has no RUN-HISTORY record; the newes
 **What would overturn this:** a document becoming clean in Google on the engine in the tree; a kept attempt on one of the 13 frozen rows that makes a document clean; or snapshot.py closing to 0 open. No state file was edited by this pass - the watchdog does not measure or fix, and classpick refuses every pick while the snapshot holds 13 open.
 
 **No `cron` tool.** This watchdog's tool list carries no cron operation (tool_search for one returns only unrelated Netlify, Hugging Face, Google Drive and Google Sheets operations), so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). A missing tool, not a decision waiting for a person: a paused or zombie cron cannot be moved by automation.
+
+## Fixer pass, 26 Dec 01:55 IST — Stage B, 12 frozen rows, no untried arm on any of them; released with --force after 0 attempts
+
+**Stage.** Refusals google 0 of 244, libreoffice 0 of 244 (`gverify.py --report`). `snapshot.py`:
+68 frozen, 12 still open, 135 deferred. `classpick.py`: "PENDING FIRST: 12 frozen row(s) still
+open". So Stage B is the only work, and the twelve rows are: chars-missing, column, encoding,
+field, font, table, audit, colour, header-footer, image, margin, stamp.
+
+**The blocker, measured this run by two read-only agent audits (both landed in FINDINGS).**
+
+- `FINDINGS/26DEC-closA-01-FROZEN-ROW-CLOSABILITY-NONE-OF-THE-12-CLOSABLE-26DEC-agent.md`: none of
+  the twelve is closable without a new attempt. No row's own check is at 0 of 244 (field 3,
+  font 10, table 15, header-footer 29, colour 34, margin 43, column 56, chars-missing 61); the
+  four rows with no own check at all (encoding, audit, image, stamp) are vacuous, not clean - no
+  check id carries their key, and the image row's own last attempt already says so. No row is at
+  its attempt limit (highest header-footer 8/10 by skip.py's tally; 7/10 by the audit's).
+- `FINDINGS/26DEC-hairB-01-THE-HAIRLINE-FLOOR-ARM-WAS-MEASURED-FIVE-TIMES-26DEC-agent.md`: the one
+  mechanism the fixer's own measurement this run pointed at - the flow-paragraph hairline
+  (`w:line` = 0.55-0.65 pt with `lineRule="exact"`, pitch in `w:before`) - has already been built
+  and measured five times: one doc 28 Nov, ten docs 16 Dec, full corpus 9 Dec, page counts 16 Dec,
+  and as a default on 25 Dec (99 of 244 changed, 99 measured in Google, 0 refusals, 35 checks
+  gained, 4 lost, clean 28 -> 29, reverted; the text-position row closed at 10/10).
+  `HAIRLINE_EM` = DocxWriter.java:288, `hairlinePt` at :6750, no minimum clamp exists.
+
+**The fixer's own measurement.** `defect-group-big:field` (3/10): `51_field_values` fails on 3 of
+244 and on none of them is a field value lost - the value is in the render, displaced (601: the
+`category` value `General` at y 341.6-358.4 against a source rect at 249-264; checkbox-acroform-08:
+the render's name sits at the `membership_no` rect; Account_Opening_Form_Fillable_filled: the 1-pt
+`w:sz` defect of the 041122 pair, refused in both renderers on font attempts 2 and 3). Written up
+in `FINDINGS/26DEC-FIELD-51-FIELD-VALUES-THREE-FAILURES-ARE-DISPLACEMENT-NOT-LOST-VALUES-26DEC-fixer.md`.
+No attempt was recorded for it: a measurement is not an attempt (the 25 Dec `probe live key`
+precedent).
+
+**Released with `--force`** because the release gate refuses a run with 0 attempts and the honest
+state is that there is no untried arm to attempt: the twelve rows close only at their kind's limit
+(10 for defect-group-big, 6 for defect-group) or by a landing. `round.py --release-fixer --force
+--reason "..."`.
+
+**What would re-open this:** an arm on one of the twelve that is not in the refuted list above -
+none is named in the record as of this run.
