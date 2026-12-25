@@ -784,11 +784,26 @@ public final class TxtWriter {
     private static List<Object> pageOrderByColumn(PdfToWord.Page page) {
         List<Object> natural = page.blocks;
         List<PdfToWord.Para> paras = new ArrayList<>();
+        List<PdfToWord.Table> tables = new ArrayList<>();
         for (Object b : natural) {
-            if (b instanceof PdfToWord.Table) return natural;
+            if (b instanceof PdfToWord.Table) { tables.add((PdfToWord.Table) b); continue; }
             if (b instanceof PdfToWord.Para) paras.add((PdfToWord.Para) b);
         }
         if (paras.size() < 6) return natural;
+        // ATTEMPT 6 (25 Dec, defect-group:txt-structure): A TABLE NO LONGER ENDS THE REORDER.
+        // Attempts 4 and 5 (25 Dec) showed the guard at :787 is what blocks the one document the
+        // band emission clears (report-2col-table-spanning-both-columns t16_columns) - and that the
+        // band emission is safe only when the table's own top is known and the tables are in order.
+        // Anything the model could not place (a NaN rowTopPt, tables out of y order, a paragraph
+        // with no line y) returns the page untouched, exactly as HEAD.
+        if (!tables.isEmpty()) {
+            float prevTop = -Float.MAX_VALUE;
+            for (PdfToWord.Table t : tables) {
+                if (Float.isNaN(t.rowTopPt) || t.rowTopPt < prevTop) return natural;
+                prevTop = t.rowTopPt;
+            }
+            for (PdfToWord.Para p : paras) if (Float.isNaN(paraTop(p))) return natural;
+        }
 
         List<Float> xs = new ArrayList<>();
         float minX = Float.MAX_VALUE, maxX = -1f, minY = Float.MAX_VALUE, maxY = -1f;
@@ -1058,17 +1073,86 @@ public final class TxtWriter {
         // the words..." x=211) - appendPara welds them into one row at HEAD, and splitting the
         // paragraph into a left piece and a right piece is what tears the row apart.
         List<Object> out = new ArrayList<>(natural.size());
-        for (PdfToWord.Para p : paras) {
-            if (relaxed && (straddlesGutter(p, gutter) || hasFurniture(p, gutter, colEdge))) { out.add(p); continue; }
-            int[] l = sideLines(p, gutter, false);
-            if (l != null) out.add(new Piece(p, l));
+        if (tables.isEmpty()) {
+            for (PdfToWord.Para p : paras) {
+                if (wholePara(p, gutter, colEdge, relaxed, false)) { out.add(p); continue; }
+                int[] l = sideLines(p, gutter, false);
+                if (l != null) out.add(new Piece(p, l));
+            }
+            for (PdfToWord.Para p : paras) {
+                if (wholePara(p, gutter, colEdge, relaxed, false)) continue;
+                int[] r = sideLines(p, gutter, true);
+                if (r != null) out.add(new Piece(p, r));
+            }
+            return out;
         }
-        for (PdfToWord.Para p : paras) {
-            if (relaxed && (straddlesGutter(p, gutter) || hasFurniture(p, gutter, colEdge))) continue;
-            int[] r = sideLines(p, gutter, true);
-            if (r != null) out.add(new Piece(p, r));
+        // A PAGE CARRYING A TABLE IS REORDERED IN Y-BANDS, WITH EACH TABLE IN ITS OWN BAND.
+        // Attempt 5 (25 Dec) measured this: it clears report-2col-table-spanning-both-columns
+        // t16_columns and tears 4 of that document's rows, because a straddling paragraph whose
+        // two halves share one baseline is split. This attempt adds the row weld back - scoped.
+        float bandStart = -Float.MAX_VALUE;
+        for (int k = 0; k <= tables.size(); k++) {
+            float bandEnd = k < tables.size() ? tables.get(k).rowTopPt : Float.MAX_VALUE;
+            for (PdfToWord.Para p : paras) {
+                float top = paraTop(p);
+                if (top < bandStart || top >= bandEnd) continue;
+                if (wholePara(p, gutter, colEdge, relaxed, true)) { out.add(p); continue; }
+                int[] l = sideLines(p, gutter, false);
+                if (l != null) out.add(new Piece(p, l));
+            }
+            for (PdfToWord.Para p : paras) {
+                float top = paraTop(p);
+                if (top < bandStart || top >= bandEnd) continue;
+                if (wholePara(p, gutter, colEdge, relaxed, true)) continue;
+                int[] r = sideLines(p, gutter, true);
+                if (r != null) out.add(new Piece(p, r));
+            }
+            if (k < tables.size()) out.add(tables.get(k));
+            bandStart = bandEnd;
         }
         return out;
+    }
+
+    /** Emitted whole instead of cut at the gutter: the relaxed branch's own rule, plus the row
+     *  weld for a paragraph whose two halves share one baseline - AND ONLY ON A PAGE CARRYING A
+     *  TABLE, the page this attempt reorders for the first time.
+     *
+     *  Attempt 5 (25 Dec) welded every straddler on every path: it repaired the four torn rows of
+     *  report-2col-table-spanning-both-columns and broke t08_line_order on nine documents. Measured
+     *  this attempt with -Dp2w.sdbg: the straddlers of those nine are ordinary two-column body
+     *  lines the model welded across the gutter (27: "to the taluk panchayat executive officer. The
+     *  scheme was" || "borewell, drilled in 2018, yields water ..."), NOT folios - the same shape as
+     *  report-2col's torn rows, so no shape test separates them. What separates the pages is the
+     *  table: those nine carry none and are reordered at HEAD already, while report-2col is a page
+     *  HEAD never reorders (the guard removed above). So the weld is scoped to the table page. */
+    private static boolean wholePara(PdfToWord.Para p, float gutter, float colEdge, boolean relaxed,
+                                     boolean weldRows) {
+        if (relaxed && (straddlesGutter(p, gutter) || hasFurniture(p, gutter, colEdge))) return true;
+        return weldRows && straddlesOneRow(p, gutter);
+    }
+
+    /** True when the paragraph has lines on both sides of the gutter on ONE baseline - one row. */
+    private static boolean straddlesOneRow(PdfToWord.Para p, float gutter) {
+        if (p.lineX == null || p.lineY == null || p.lines == null) return false;
+        int n = Math.min(Math.min(p.lineX.size(), p.lineY.size()), p.lines.size());
+        for (int i = 0; i < n; i++) {
+            Float xi = p.lineX.get(i), yi = p.lineY.get(i);
+            String li = p.lines.get(i);
+            if (xi == null || yi == null || li == null || li.trim().isEmpty()) continue;
+            if (Float.isNaN(xi) || Float.isNaN(yi) || xi >= gutter) continue;
+            float si = (p.lineSize != null && i < p.lineSize.size() && p.lineSize.get(i) != null
+                    && !Float.isNaN(p.lineSize.get(i))) ? p.lineSize.get(i) : 0f;
+            for (int j = 0; j < n; j++) {
+                Float xj = p.lineX.get(j), yj = p.lineY.get(j);
+                String lj = p.lines.get(j);
+                if (xj == null || yj == null || lj == null || lj.trim().isEmpty()) continue;
+                if (Float.isNaN(xj) || Float.isNaN(yj) || xj < gutter) continue;
+                float sj = (p.lineSize != null && j < p.lineSize.size() && p.lineSize.get(j) != null
+                        && !Float.isNaN(p.lineSize.get(j))) ? p.lineSize.get(j) : 0f;
+                if (Math.abs(yj - yi) <= ROW_TOL * Math.max(si, sj)) return true;
+            }
+        }
+        return false;
     }
 
     /** True when one paragraph has lines on BOTH sides of the gutter - one row, not two pieces. */
