@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 19:02 → running IST · 1h 42m**
+**25 Dec 2026 · slot 19:02 → running IST · 2h 03m**
 
 
 ## Clean count
@@ -12,28 +12,28 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
-| Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 252 min |
+| Engine the count describes | 108b18688a15b3fc |
+| Age of that measurement | 12 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **42** documents - one class fix finishes each outright |
-| 2 checks from clean | 41 documents |
-| 3 or more | 117 documents |
+| **1 check from clean** | **43** documents - one class fix finishes each outright |
+| 2 checks from clean | 40 documents |
+| 3 or more | 118 documents |
 
 ## Progress
 
-| Check-instances passing | **9817** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **822** |
+| Check-instances passing | **9818** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **821** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 0 were scored on the check code in the tree (sha1:a0450d9e7); the other -28 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (62 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 8 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (63 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -51,6 +51,7 @@
 | 19:21 | **kept** | None/None | ATTEMPT 6/6 (25 Dec, fixer slot 19:0x IST) - LANDED. The y-band table emission (attempt 5) with the row weld SCOPED TO THE PAGE THAT CARRIES A TABLE. TxtWriter.pageOrderByColumn: the 'Table -> return natural' guard replaced by a table list (NaN rowTopPt / out-of-order tables / a paragraph with no pa |
 | 19:36 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of |
 | 20:40 | **reverted** | None/None | ATTEMPT 6/10 (25 Dec, this run) - THE SHAVE CAP SCOPED TO CONTINUATION PAGES ONLY (ctx.pageNo > 1): 0 GAINED, 0 LOST. Change: Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flowFromBox) guarded on ctx.newPage, reset at breakPage and the per-page reset; in the FOO |
+| 21:02 | **kept** | None/None | ATTEMPT 7/10 (25 Dec, this run) - THE SHAVE CAP GATED ON THE BLOCK'S OWN PINNED-RATIO PREDICATE (cellGrowPinnedTw*4 < cellGrowTw), WITH ATTEMPT 4's topGap RULE (pageTopGapTw subtracted on pageNo>1 only): LANDED. Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flow |
 
 ## Why nothing moved, in this run's own words
 
@@ -58,6 +59,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -118,12 +121,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:02 → running · 1h 42m |
+| Slot window | 19:02 → running · 2h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
+| Tool beats | 76 |
 | Longest silence | **44.3 min** — from 19:37:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **89 min of 101 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **108 min of 120 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,8 +134,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 27m** | `###################` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 44m** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

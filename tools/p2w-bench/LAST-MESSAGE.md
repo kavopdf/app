@@ -5,64 +5,66 @@ Stage A is closed. `snapshot.py`: 68 frozen, **14 still open**, 137 deferred —
 `PENDING FIRST: 14 frozen row(s) still open`. Stage C is not open.
 
 **Google 28 of 244 pass every check offered · LibreOffice 75 of 244** (gverify.py --report, engine
-1d44b3a95c7de533). No document became clean this run; no document got worse.
+108b18688a15b3fc). No document became clean this run; no document got worse.
 
 ## This run
 
 | | |
 |:--|:--|
-| Row worked | `defect-group-big:header-footer`, attempt **6/10** (ledger now **7/10**) |
-| Patches in hand | 0 landed; 0 held. The one change built was measured and reverted. |
+| Row worked | `defect-group-big:header-footer` — two attempts, **6/10** (reverted) and **7/10 LANDED** |
+| Patches in hand | 1 landed: the FOOTERGAP shave cap gated on the pinned-ratio predicate |
 | Rows closed | **0** (snapshot open 14 → 14) |
-| Attempts | **1** real attempt (below) |
+| Attempts | **2** (one reverted, one kept) |
 | Sub-agents | **2** deployed, both landed a finding in `tools/p2w-bench/FINDINGS/` |
 
-### The attempt: the FOOTERGAP shave cap scoped to continuation pages only — 0 gained, 0 lost, reverted
+### Attempt 7/10 — LANDED: the FOOTERGAP shave cap gated on the block's own pinned-ratio predicate
 
-Attempt 5's finding said the `44_header_footer` gain is on `balance-sheet-and-profit-loss` page 2
-and that no `pageNo` scope can separate it from `360_restaurant_menu`. A sub-agent read said the
-opposite: 360 is a **one-page** document, so `ctx.pageNo > 1` keeps the cap off it.
+Attempt 4's cap (all pages) cleared `44_header_footer` on `balance-sheet-and-profit-loss` 45/47 →
+46/47 but refused `360_restaurant_menu` (1 → 2 pages). Attempt 5's gate (cap ≥ pinned) removed both.
+Attempt 6 (this run) scoped the cap to `pageNo > 1`: 0 gained, 0 lost — it refuted attempt 5's claim
+that the gain is on page 2: the gain needs the **page-1** cap too.
+
+The discriminator is the block's own band gate (`DocxWriter.java:2835`):
+`cellGrowPinnedTw * 4 < cellGrowTw` — pinned/grow is 0.112 (balance-sheet p1), 0.107 (p2) against
+0.858 (`360_restaurant_menu`), 0.823 (`326_itr_computation`), 0.693 (`381_incident_report_timeline`).
 
 Change: `Ctx.pageTopGapTw` = the emitted `fit[0]` of the page's first paragraph at both fit sites
 (`flowRow`, `flowFromBox`), reset at `breakPage` and the per-page reset; in the FOOTERGAP block
-`shaveBudgetTw = max(0, min(cellGrowTw, min(overrunTw, footBottomTw − round(0.90·pageBudgetTw) − pageTopGapTw)))`
-applied only when `ctx.pageNo > 1`. Built (8 s, engine 47ec1f76da083979), corpus converted 244/244
-(2.0 min), 10 of 244 docxml moved.
+`shaveBudgetTw = max(0, min(cellGrowTw, min(overrunTw, footBottomTw − round(0.90·pageBudgetTw) − (pageNo>1 ? pageTopGapTw : 0))))`
+applied only when `ctx.footBottomPt > 0 && ctx.cellGrowPinnedTw * 4 < cellGrowTw`. Built (8 s,
+engine 108b18688a15b3fc), corpus converted 244/244 (1.8 min), 8 of 244 docxml moved.
 
-Measured in Google (release `p2w-hfcap4-25dec`, `gcheck.py --suffix hfcap4a` + `hfcap4b`): **9 of 10
-scored, 0 gained, 0 lost, 0 refused.** `balance-sheet-and-profit-loss` is still **45/47**
-(`44_header_footer` still fails); `360_restaurant_menu` is byte-identical to HEAD (page 1 uncapped,
-no refusal). debugFlow: p1 grow=4000 gave=4000, p2 grow=3520 cap=137 gave=137.
+Measured in Google (release `p2w-hfcap6-25dec`, `gcheck.py --suffix hfcap6a`, 8 of 8 scored):
+**`balance-sheet-and-profit-loss` 45/47 → 46/47 (`44_header_footer` cleared), 0 lost, 0 refused**;
+the other 7 moved identical. LibreOffice: 8 of 8 identical; the whole LO leg re-measured on the
+tree engine (`gverify.py --lo-stale`, 236 → 0 stale), 0 documents changed verdict.
+`regress.py --check` PASS after `--stamp`; `google_safe` PASS (no `w:before-any` rise).
 
-**It refutes attempt 5's page-2 claim**: the gain needs the page-1 cap too (attempt 4 capped p1 at
-1177), and 360 is page 1 — so no `pageNo` scope separates them. Reverted: engine rebuilt, corpus
-reconverted at 1d44b3a95c7de533 (1.8 min), `gverify.py --report` back to 28 of 244 passing every check in Google and 75 of 244 in LO, 0 refused
-both, commit gate PASS.
+### Attempt 6/10 — reverted: the cap scoped to continuation pages only
+
+`ctx.pageNo > 1` cap: built, converted, 10 of 244 moved; Google 9 of 10 scored — **0 gained, 0
+lost, 0 refused**; `balance-sheet-and-profit-loss` stayed 45/47; `360_restaurant_menu` byte-identical
+to HEAD. Reverted.
 
 ### Sub-agents (2, both named questions)
 
 1. **headA-01** — is there a Ctx field in the FOOTERGAP block separating balance-sheet from 360?
-   → YES: `ctx.pageNo > 1` and `cellGrowPinnedTw·4 < cellGrowTw` both separate them on the recorded
-   numbers. `25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-…-agent.md`. The `pageNo` predicate was
-   this run's attempt and is now refuted; the ratio predicate is a different gate (it is the
-   block's own band gate).
+   → YES: `ctx.pageNo > 1` and `cellGrowPinnedTw·4 < cellGrowTw`. The first was attempt 6 (no gain);
+   the second is attempt 7 and it landed. `25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-…-agent.md`.
 2. **gateB-01** — is there a recorded property separating the 8 autoflow gainers from the 5 losers?
-   → NO: every candidate (w:line, pitch, size, pgMar top, dy, dy/size, pages, med_dy) collides;
-   the per-document count of rewritten paragraphs is recorded for 3 documents only.
+   → NO: every candidate collides; the per-document rewritten-paragraph count exists for 3 documents.
    `25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-…-agent.md`.
 
 ### What remains
 
-14 frozen rows still open (`defect-group-big:annotation/chars-missing/column/encoding/field/font/gate/table/margin/stamp/header-footer`,
-`defect-group:audit/colour/image`). Next on header-footer: the room test `pageInkBottomPt` /
-`pageRuledRowCount` (~DocxWriter.java:9294), the only discriminator named and not yet measured.
-Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
+14 frozen rows still open. `defect-group-big:header-footer` is at 7/10 attempts (4 left).
+Stage D: `selfcheck.py` — 219 tools, 0 broken.
 
 ---
 
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 19:02 → running IST · 1h 42m**
+**25 Dec 2026 · slot 19:02 → running IST · 2h 03m**
 
 
 ## Clean count
@@ -71,28 +73,28 @@ Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
-| Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 252 min |
+| Engine the count describes | 108b18688a15b3fc |
+| Age of that measurement | 12 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **42** documents - one class fix finishes each outright |
-| 2 checks from clean | 41 documents |
-| 3 or more | 117 documents |
+| **1 check from clean** | **43** documents - one class fix finishes each outright |
+| 2 checks from clean | 40 documents |
+| 3 or more | 118 documents |
 
 ## Progress
 
-| Check-instances passing | **9817** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **822** |
+| Check-instances passing | **9818** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **821** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 0 were scored on the check code in the tree (sha1:a0450d9e7); the other -28 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (62 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 8 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (63 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -110,6 +112,7 @@ Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
 | 19:21 | **kept** | None/None | ATTEMPT 6/6 (25 Dec, fixer slot 19:0x IST) - LANDED. The y-band table emission (attempt 5) with the row weld SCOPED TO THE PAGE THAT CARRIES A TABLE. TxtWriter.pageOrderByColumn: the 'Table -> return natural' guard replaced by a table list (NaN rowTopPt / out-of-order tables / a paragraph with no pa |
 | 19:36 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of |
 | 20:40 | **reverted** | None/None | ATTEMPT 6/10 (25 Dec, this run) - THE SHAVE CAP SCOPED TO CONTINUATION PAGES ONLY (ctx.pageNo > 1): 0 GAINED, 0 LOST. Change: Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flowFromBox) guarded on ctx.newPage, reset at breakPage and the per-page reset; in the FOO |
+| 21:02 | **kept** | None/None | ATTEMPT 7/10 (25 Dec, this run) - THE SHAVE CAP GATED ON THE BLOCK'S OWN PINNED-RATIO PREDICATE (cellGrowPinnedTw*4 < cellGrowTw), WITH ATTEMPT 4's topGap RULE (pageTopGapTw subtracted on pageNo>1 only): LANDED. Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flow |
 
 ## Why nothing moved, in this run's own words
 
@@ -117,6 +120,8 @@ Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -177,12 +182,12 @@ Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
 
 | | |
 |:--|:--|
-| Slot window | 19:02 → running · 1h 42m |
+| Slot window | 19:02 → running · 2h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
+| Tool beats | 76 |
 | Longest silence | **44.3 min** — from 19:37:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **89 min of 101 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **108 min of 120 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -190,8 +195,8 @@ Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 27m** | `###################` |
+| setup - claim, housekeeping, reading the gate | **15 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 44m** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
