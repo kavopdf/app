@@ -2,19 +2,20 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-25T03:01:45",
- "docxml": "dab66ccbab1c57ed353be080d950cd59b40f830b12278a5f49b1f831a9e05da9",
- "passed": 45,
+ "at": "2026-12-25T04:05:25",
+ "docxml": "52181ee5e9a6c536e08afd1511fc782b13b234e3555c03f28b2e0a8fb444d833",
+ "passed": 44,
  "total": 47,
  "failed": [
   "18_displacement",
-  "44_header_footer"
+  "44_header_footer",
+  "59_shape_anchor"
  ],
  "want": 3,
  "pages": 3,
  "displacement": {
-  "med_dy": -27.2,
-  "worst_dy": 377.0,
+  "med_dy": -14.0,
+  "worst_dy": 375.9,
   "med_dx": 0.3,
   "bad_pages": [
    0,
@@ -26,20 +27,20 @@
    {
     "page": 1,
     "runs": 215,
-    "n_out": 212,
+    "n_out": 205,
     "budget": 11,
     "every_run_out": false,
-    "worst_pt": 360.7,
-    "worst_over_tolerance": 151.55
+    "worst_pt": 374.6,
+    "worst_over_tolerance": 157.39
    },
    {
     "page": 2,
     "runs": 216,
-    "n_out": 216,
+    "n_out": 209,
     "budget": 11,
-    "every_run_out": true,
-    "worst_pt": 377.02,
-    "worst_over_tolerance": 158.41
+    "every_run_out": false,
+    "worst_pt": 375.87,
+    "worst_over_tolerance": 157.93
    },
    {
     "page": 3,
@@ -47,185 +48,65 @@
     "n_out": 37,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 62.26,
-    "worst_over_tolerance": 27.79
+    "worst_pt": 51.47,
+    "worst_over_tolerance": 21.63
    }
   ],
-  "n_out": 465,
+  "n_out": 451,
   "out_runs": [
    {
-    "abs_pt": 377.02,
-    "dy": -377.02,
+    "abs_pt": 375.87,
+    "dy": -375.87,
     "size": 6.8,
     "text": "Nos"
    },
    {
-    "abs_pt": 360.7,
-    "dy": 360.7,
+    "abs_pt": 374.6,
+    "dy": 374.6,
     "size": 6.8,
     "text": "Nos"
    },
    {
-    "abs_pt": 340.47,
-    "dy": -340.47,
-    "size": 6.8,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 193.01,
-    "dy": -193.01,
+    "abs_pt": 178.76,
+    "dy": -178.76,
     "size": 6.4,
     "text": "Nirvaan Packaging Industries  \u00b7  stock r"
    },
    {
-    "abs_pt": 193.01,
-    "dy": -193.01,
+    "abs_pt": 178.76,
+    "dy": -178.76,
     "size": 6.4,
     "text": "Page 2 of 3"
    },
    {
-    "abs_pt": 153.99,
-    "dy": -153.99,
+    "abs_pt": 139.74,
+    "dy": -139.74,
     "size": 6.4,
     "text": "Nirvaan Packaging Industries  \u00b7  stock r"
    },
    {
-    "abs_pt": 153.99,
-    "dy": -153.99,
+    "abs_pt": 139.74,
+    "dy": -139.74,
     "size": 6.4,
     "text": "Page 1 of 3"
    },
    {
-    "abs_pt": 62.26,
-    "dy": -62.26,
-    "size": 6.4,
-    "text": "Nirvaan Packaging Industries  \u00b7  stock r"
-   },
-   {
-    "abs_pt": 62.26,
-    "dy": -62.26,
-    "size": 6.4,
-    "text": "Page 3 of 3"
-   },
-   {
-    "abs_pt": 61.17,
-    "dy": -61.17,
+    "abs_pt": 51.47,
+    "dy": -51.47,
     "size": 6.8,
     "text": "Nos"
    },
    {
-    "abs_pt": 51.6,
-    "dy": -51.6,
-    "size": 7.4,
-    "text": "Closing stock value as on 30 September 2"
+    "abs_pt": 44.26,
+    "dy": -44.26,
+    "size": 6.4,
+    "text": "Nirvaan Packaging Industries  \u00b7  stock r"
    },
    {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "42"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "NPI-1041"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "Poly bag 12x16"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "3,040"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "2,437"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "1,042"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "4,435"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "276.05"
-   },
-   {
-    "abs_pt": 44.42,
-    "dy": -44.42,
-    "size": 6.8,
-    "text": "12,24,281.75"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "41"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "NPI-1040"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "Carton 5 ply 18x12x10"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "446"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "1,282"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "1,036"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "692"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "270.29"
-   },
-   {
-    "abs_pt": 42.77,
-    "dy": -42.77,
-    "size": 6.8,
-    "text": "1,87,040.68"
+    "abs_pt": 44.26,
+    "dy": -44.26,
+    "size": 6.4,
+    "text": "Page 3 of 3"
    },
    {
     "abs_pt": 39.13,
@@ -276,22 +157,142 @@
     "text": "Continued from the previous page \u2014 the h"
    },
    {
-    "abs_pt": 33.57,
-    "dy": -33.57,
+    "abs_pt": 33.6,
+    "dy": -33.6,
+    "size": 7.4,
+    "text": "Closing stock value as on 30 September 2"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "41"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "NPI-1040"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "Carton 5 ply 18x12x10"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "446"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "1,282"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "1,036"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "692"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "270.29"
+   },
+   {
+    "abs_pt": 33.07,
+    "dy": -33.07,
+    "size": 6.8,
+    "text": "1,87,040.68"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "42"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "NPI-1041"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "Poly bag 12x16"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "3,040"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "2,437"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "1,042"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "4,435"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "276.05"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "12,24,281.75"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
     "size": 6.8,
     "text": "Sl."
    },
    {
-    "abs_pt": 33.57,
-    "dy": -33.57,
+    "abs_pt": 27.02,
+    "dy": -27.02,
     "size": 6.8,
     "text": "Item code"
    },
    {
-    "abs_pt": 33.57,
-    "dy": -33.57,
+    "abs_pt": 27.02,
+    "dy": -27.02,
     "size": 6.8,
     "text": "Description"
+   },
+   {
+    "abs_pt": 27.02,
+    "dy": -27.02,
+    "size": 6.8,
+    "text": "UOM"
    }
   ]
  },
