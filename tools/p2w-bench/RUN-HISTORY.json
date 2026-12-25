@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "regression:351_omr_answer_sheet",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797858409.6428885,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "18:18",
-  "started_ts": 1797857311.1048625,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 18.3
- },
- {
   "started_ts": 1797864152.9696755,
   "started": "20:12",
   "window_for_claim": 1797864152.9696755,
@@ -1139,5 +1123,26 @@
   "duration_min": 49.2,
   "produced_nothing": true,
   "why_nothing": "5 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "frozen-row evidence audit",
+   "measurement determinism"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "11:33",
+  "ended_ts": 1798178596.0092692,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "10:56",
+  "started_ts": 1798176415.9273653,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 36.3,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
