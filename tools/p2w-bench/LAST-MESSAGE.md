@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:00 → running IST · 30 min**
+**25 Dec 2026 · slot 09:00 → running IST · 36 min**
 
 ## Stage, and what this run did
 
@@ -32,7 +32,15 @@ tool's main: 125 of the 195 tools do not answer `--help`, and `step.py --help` *
 only when its source names `--help`. Measured: one selfcheck run added 12+ TIMELINE lines and a
 claim before, **0** after; all 219 parse clean, 5 started, 0 broken; `--save` exit 0.
 
-Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
+**3. `defect-group-big:measurement`, attempt 3 of 10 — measurement, no engine change.**
+A fresh `variant-convert` build with no props is not the product on **1 of 244**:
+`table-across-page-break-repeated-header` differs in a layout number (`w:trHeight` 352 vs 360,
+`w:before` 179 vs 187) plus the DOM re-serialization signature — attempt 9's "matches the corpus
+build on 244 of 244" is 243 of 244. The re-serialization is written by `_merge_baselines`
+(measured pass by pass on `01_stamp_rotated_15deg_upright`: raw 58553 -> carriers 58553 ->
+baselines 56679).
+
+Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attempts this run: 3.
 
 ## Clean count
 
@@ -41,7 +49,7 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 58 min |
+| Age of that measurement | 65 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -60,7 +68,7 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (51 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -77,6 +85,7 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 |--:|:--|--:|:--|
 | 09:20 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 08:5x IST) - THE PITCH-SCOPED AUTOFLOW ARM IS INERT AND DOES NOT REMOVE THE EQ-MATRIX-05 SPLIT. Lead taken from attempt 9: "a pitch-scoped arm (rewrite only paragraphs whose pitch is hairline, <=13 tw) avoids the refusal and keeps all 8 cleans". Change: DocxWriter.s |
 | 09:29 | **reverted** | None/None | ATTEMPT 2/6 (25 Dec, fixer slot 09:3x IST) - THE SELF-CHECK RAN EVERY TOOL'S MAIN AND CLAIMED THE SLOT IN THE MIDDLE OF A RUN. selfcheck.py --json (195 tools) ran every tool with --help, and 125 of the 195 do not answer --help - they run their main. Proof, all inside that one 203.4 s run in TIMELINE |
+| 09:36 | **reverted** | None/None | ATTEMPT 3/10 (25 Dec, fixer slot 09:5x IST) - A FRESH variant-convert BUILD IS NOT THE PRODUCT ON 1 OF 244 DOCUMENTS, AND THE DIFFERENCE IS A LAYOUT NUMBER. Measured: variant-convert.py with NO props into /scratch/work/variant/headcheck (244 of 244 converted, 3m42s, carriers 1381, baselines 358, pag |
 
 ## Why nothing moved, in this run's own words
 
@@ -98,9 +107,36 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 > parse clean, 5 started, 0 broken.
 >
 > No document became clean this run: Google clean 28, LibreOffice clean 74, refused 0 on each.
+>
+> 3. defect-group-big:measurement, attempt 3 of 10 (measurement, no engine change). A fresh
+> variant-convert build with no props is NOT the product on 1 of 244: table-across-page-break-repeated-header
+> differs in a layout number (w:trHeight 352 vs 360, w:before 179 vs 187) plus the DOM re-serialization
+> signature, so attempt 9's "matches the corpus build on 244 of 244" is 243 of 244. The
+> re-serialization is written by _merge_baselines (merge-baseline-paragraphs.merge_docx), measured
+> pass by pass on 01_stamp_rotated_15deg_upright: raw 58553 -> carriers 58553 -> baselines 56679.
 
 ### The run before this one said
 
+> Two attempts this run, one landed.
+>
+> 1. defect-group-big:gate, attempt 10 of 10 (reverted). The pitch-scoped autoflow arm attempt 9's
+> finding left as its lead. The scope cannot fire: a paragraph whose pitch (before + line) is a
+> hairline has b = pitch - boxTw < 0 by construction, so the tight guard writes the exact spacing -
+> measured 0 lineRule="auto" paragraphs over 244 of 244 documents. And the eq-matrix-05 split that
+> attempt 9 measured as a 1 -> 2 Google page-count refusal is still in the bytes (109,569 -> 120,739
+> chars, 2 x w:ind w:right="6004"). The second reading (scope on w:line <= 13) is byte-identical to
+> attempt 9's arm, already refused. The row reached its kind's limit of 10 attempts with nothing
+> landed, so it is now SKIPPED and the gate's frozen open count fell 18 -> 17.
+>
+> 2. defect-group:audit, attempt 2 of 6 (LANDED). selfcheck.py ran every tool's main: 125 of the 195
+> tools do not answer --help, and step.py --help claimed the slot (TIMELINE 09:07:56, commit
+> 6d9f48c09) in the middle of this run's own gate read. It now asks a tool only when its source names
+> --help. Measured: one selfcheck run added 12+ TIMELINE lines and a claim before, 0 after; 219 files
+> parse clean, 5 started, 0 broken.
+>
+> No document became clean this run: Google clean 28, LibreOffice clean 74, refused 0 on each.
+>
+>
 > The frozen row taken was defect-group-big:gate, attempt 10 of 10 — the pitch-scoped autoflow arm
 > attempt 9's finding left as its lead.
 >
@@ -130,8 +166,10 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 > to paragraphs whose pitch is hairline (<=13 tw) - avoids the eq-matrix-05 refusal and keeps the 8.
 >
 > Accounts share 33% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 49% of their significant words - a different account (the cut is 50%).
 
-Accounts share 49% of their significant words - a different account (the cut is 50%).
+Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -152,12 +190,12 @@ Accounts share 49% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 09:00 → running · 29 min |
+| Slot window | 09:00 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 65 |
 | Longest silence | **8.9 min** — from 09:11:27, after `stage B: defect-group-big:gate attempt 10 - reading the pitch-scoped l` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **14 min of 28 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **21 min of 35 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -165,8 +203,8 @@ Accounts share 49% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **14 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **19 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `######` |
 | record - attempt, handoff, class rows | **2 min** | `##` |
 ## Best results this round
 

@@ -2687,7 +2687,7 @@
   "status": "OPEN"
  },
  "defect-group-big:measurement": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2705,10 +2705,15 @@
     "outcome": "lead",
     "reason": "ATTEMPT 2/10 (25 Dec 01:3x IST) - THE GATE COULD NOT CERTIFY BECAUSE 10 GOOGLE RECORDS WERE ON AN OLDER ENGINE. Measured before: gverify --report '234 verified | 20 pass every check offered | 214 fail at least one | 0 refused', 'current against the engine in the tree: google 234 of 244', '10 record(s) in the store are on an older engine and are queued for re-measure'; regress.py --check printed 'CANNOT CERTIFY - nothing got worse in the .txt only, but 8 document(s) that were CLEAN are not measured on this engine (google 8)' and named hand-note-mixed-03, scan-form-clean-05, scan-form-shadow-06, hand-note-ruled-01, hand-note-stamp-04, scan-receipt-07 + 2. So the push gate could not certify the corpus and a new refusal could have hidden in those 8. Change: none to the engine - the measurement was TAKEN. gverify --plan 0 named exactly 10 documents; gh release create p2w-stale10-25dec with those 10 .docx from /scratch/work/p2w/out (the tree build, engine f909929be1cbc03c); gcheck.py --tag p2w-stale10-25dec --suffix stale10-25dec --stems-from stale10.txt --jobs 4 -> 'measured 10 of 10 (0 not measured, 0 refused-or-failed)'. Measured after: gverify --report '244 verified | 28 pass every check offered | 216 fail at least one | 0 refused', google 244 of 244 current, libreoffice 244 of 244, refusals 0 of 244 both; regress.py --check PASS instead of CANNOT CERTIFY. Google clean 28 -> 28, LO clean 74 -> 74, no document worse: this closes a measurement gap, not a document.",
     "total": 0
+   },
+   {
+    "at": "2026-12-25 09:36",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/10 (25 Dec, fixer slot 09:5x IST) - A FRESH variant-convert BUILD IS NOT THE PRODUCT ON 1 OF 244 DOCUMENTS, AND THE DIFFERENCE IS A LAYOUT NUMBER. Measured: variant-convert.py with NO props into /scratch/work/variant/headcheck (244 of 244 converted, 3m42s, carriers 1381, baselines 358, page_fit 6579), word/document.xml sha256 compared with the product build /scratch/work/p2w/out (whose 244 hashes equal the committed gverify store docxml, checked): identical 243, differ 1 - table-across-page-break-repeated-header. The difference is not serialization only: w:trHeight w:val 352 (product) vs 360 (variant), w:spacing w:before 179 vs 187 on three paragraphs (same w:line=9 exact), plus the DOM re-serialization signature (product carries <?xml version='1.0' ...?> and self-closed <a:srgbClr val=\"...\"/>, the variant build carries the double-quoted declaration and the open/close pair). So attempt 9's claim \"a fresh variant-convert build matches the corpus build on 244 of 244\" is 243 of 244, and the one document an arm measures through variant-convert is not the document the store scores. Root cause not established this run (both paths run _merge_carriers, _merge_baselines, _page_fit, _rowgap, _linebox). Lead for the next attempt: the DOM re-serialization is written by _merge_baselines (merge-baseline-paragraphs.merge_docx) - measured on 01_stamp_rotated_15deg_upright, applying the five passes one at a time: raw 58553 -> carriers 58553 -> baselines 56679 (declaration flips to single quotes, <a:srgbClr/> self-closed). No engine change this attempt; no document became clean; regress.py --check PASS."
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-23T14:54Z",
+  "last_attempt": "2026-12-25T04:06Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"
