@@ -3359,3 +3359,11 @@
 {"t": 1798212987.4176197, "ist": "21:06:27", "ev": "beat", "d": "stage B: gate row attempt, reading spacing/first-line code"}
 {"t": 1798213723.2970686, "ist": "21:18:43", "ev": "beat", "d": "gate attempt: arm built+converted (autoflow+firstAscent), measuring 44 in Google"}
 {"t": 1798214111.0251787, "ist": "21:25:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798214385.5163639, "ist": "21:29:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798214421.6444418, "ist": "21:30:21", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798214429.914376, "ist": "21:30:29", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 20 min, last heartbeat"}
+{"t": 1798214429.9397304, "ist": "21:30:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798214429.9620404, "ist": "21:30:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798214465.4251554, "ist": "21:31:05", "ev": "beat", "d": "gate attempt 10/10: autoflow with autoEm=1.36 (Google's measured NotoSans box), converting"}
+{"t": 1798215224.602311, "ist": "21:43:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798215237.7648408, "ist": "21:43:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
