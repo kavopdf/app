@@ -1135,11 +1135,14 @@
    "18_displacement lever audit",
    "txt failing docs audit"
   ],
-  "attempts": 2,
+  "attempts": 5,
+  "class": "",
   "docs_improved": 0,
   "ended": "(never)",
   "ended_ts": 1798187977.2389061,
   "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
   "started": "13:27",
   "started_ts": 1798185455.270022,
   "window_for_claim": 1798185455.270022,
@@ -1147,6 +1150,6 @@
   "ended_source": "last heartbeat",
   "duration_min": 42.0,
   "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
+  "why_nothing": "5 attempt(s), 0 document(s) improved"
  }
 ]
