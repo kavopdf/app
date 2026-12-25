@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-06 | defect-group-big:annotation | A | is there a landable candidate left in the annotation group | 17:31 | no landable candidate: .txt side and markup ink already in the tree | running |  |
-| defeB-07 | defect-group-big:ledger | B | independent verification of the checks_stamp claim | 17:31 | claim TRUE: 28 of 28 clean carry the current stamp | running |  |
 | txt-A-01 | txt-structure | A | is the .txt row-integrity metric structurally in conflict with any two | 19:39 | 10:05 | landed | FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md |
 | fielA-01 | field | A | is there a landable change in defect-group-big:field that clears a Goo | 19:40 | 10:05 | landed | FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md |
 | defeA-07 | defect-group:colour | A | which of the 19 open frozen rows is closest to closable, and what is u | 21:49 | 22:12 | landed | FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | headB-01 | header-footer cap discriminator | B | is there a Ctx field in the FOOTERGAP block that separates balance-she | 18:34 | 19:55 | running |  |
 | headA-01 | header-footer | A | is there a Ctx field in the FOOTERGAP block that separates balance-she | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md |
 | gateB-01 | gate | B | is there a document-level property separating the 8 autoflow gainers f | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md |
+| chargapcap-discriminator-01 | chars-missing | gapcap-discriminator | is there a Ctx field or page property separating the 7 gap-cap gainers | 04:32 | 04:22 | landed | tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md |
+| headnext-arm-01 | header-footer | next-arm | is there ONE untried lever left for the 29 documents still failing 44_ | 04:32 | 04:38 | landed | tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:39` agent deployed: defect-group-big:ledger / A - are the 18 frozen rows' attempt counts keyed correctly - split keys, missing key
-- `04:39` agent deployed: defect-group-big:chars-missing / A - which of chars-missing/column/field/margin has a concrete untried engine lever i
-- `04:39` agent landed: defect-group-big:ledger / A -> two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split
-- `04:39` agent landed: defect-group-big:chars-missing / A -> levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far)
 - `05:17` agent deployed: defect-group-big:ledger / A - does the attempt tally count every attempt a re-keyed group row has had, or are 
 - `05:17` agent deployed: defect-group-big:header-footer / B - is the construct ratchet w:before-any a quality check or a proxy that ignores th
 - `05:17` agent landed: defect-group-big:ledger / A -> FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:42` agent deployed: gate / B - is there a document-level property separating the 8 autoflow gainers from the 5 
 - `20:42` agent landed: header-footer / A -> tools/p2w-bench/FINDINGS/25DEC-headB-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md
 - `20:42` agent landed: gate / B -> tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md
+- `04:32` agent deployed: chars-missing / gapcap-discriminator - is there a Ctx field or page property separating the 7 gap-cap gainers from its 
+- `04:32` agent deployed: header-footer / next-arm - is there ONE untried lever left for the 29 documents still failing 44_header_foo
+- `04:32` agent landed: chargapcap-discriminator-01 /  -> tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md
+- `04:32` agent landed: headnext-arm-01 /  -> tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md
 
 ## Where the rest of the state lives
 
