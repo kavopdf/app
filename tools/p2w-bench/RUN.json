@@ -1,5 +1,22 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "id": "defeT-25",
+   "question": "next construct on defect-group-big:table after attempt 4",
+   "found": "the w:sz rule-width probe (tblBorders sz 1/6 vs 341 sz 3); flags the DocxWriter.java:9510 comment that says a trHeight-driven row is 13.0 pt either way, which laidTw(260)=270 contradicts; szOf clamps to TABLE_RULE_SZ_MIN=2",
+   "deployed": "2026-12-25 22:0x IST",
+   "returned": "2026-12-25 22:0x IST",
+   "landed": true
+  },
+  {
+   "id": "gateC-25",
+   "question": "which of the 13 open frozen rows can close by proof",
+   "found": "none - skip.py has only limit-reached or zero-limit exits; defect-group-big:field (2/10) is NOT LANDABLE by its own 24 Dec finding and must spend its remaining 8; the 25 Dec ledger audit's unbacked field tally confirmed",
+   "deployed": "2026-12-25 22:0x IST",
+   "returned": "2026-12-25 22:0x IST",
+   "landed": true
+  }
+ ],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,

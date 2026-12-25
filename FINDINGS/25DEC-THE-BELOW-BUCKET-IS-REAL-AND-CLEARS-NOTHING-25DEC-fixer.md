@@ -89,3 +89,16 @@ re-measured at HEAD (release `p2w-belowbucket-25dec-head`, suffix `bb25head`). S
   (2/10), is declared NOT LANDABLE by its own 24 Dec finding ("the group owns no Google check"), so
   its remaining 8 attempts must be spent honestly - the first measurement it names is whether
   `TXT-P3-JUSTIFIED` clears `23_line_pitch` on `journal-2col-with-footnotes`.
+
+## What this also proves about `341_shipping_manifest` - the residual is NOT row pitch
+
+The greedy alternation keeps the running laid sum within **5 tw = 0.25 pt** of the page's own pitch
+at every row (255, 270, 255, ... against 260 each). `18_displacement`'s tolerance at 6.2 pt text is
+`clamp(0.35*6.2, 1.5, 4.5) = 2.17 pt`. So if 341's failure were the row pitch, the arm would have
+cleared it. It did not: `med_dy` fell only 20.8 -> 17.3 and `n_out` ROSE 274 -> 303.
+
+So 341's `18_displacement` is dominated by something that is not the per-row pitch - a rigid step at
+the table top (a cluster of runs at exactly +17.51 pt in the arm's out-run list) and the column
+content itself (`INNSA` at dy 316, `Auto components` at 43). The next attempt on this row should
+measure the table's TOP edge and the cell text placement, not the row height: the row-height family
+(declaration, bucket, dither, rung, hRule) is now closed on measurement.
