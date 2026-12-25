@@ -567,3 +567,71 @@ and could not run; no cron was created, paused or resumed. The exact calls that 
 `cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. This is a missing
 tool, not a decision waiting for a person. Whether the platform still lists the 02:03 run as running,
 and so whether the next fixer fire is blocked, is unknown from this pass.
+
+## Watchdog pass, 25 Dec 06:1x IST — fix stopped: the slot is stale and held by the 04:56 run, left to round.py for the relay fire; trend row flat a second day; the last two fixer records produced nothing; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 96 min ago.
+No STALE line.
+
+**Stages** (`health.py`; `health.py --stalled` exits 1, "STOPPED: fix"). measure-google `unreadable`,
+212 of 244, 1.6 h (32 verdicts carry a word/document.xml hash whose .docx is not on this pod - a corpus
+that is not built here, not a stopped stage); matrix `done`, 244 of 244, 1.6 h; classify `waiting`,
+0.8 h; fix `stopped`, 5 attempt(s) in 3 h, 0.9 h; txt `moving`, 240 clean, 4 failing, 0.6 h.
+
+**The stop.** The fixer slot is held by the 04:56 run. ROUND.json `fixer_started` 1798154773 (04:56
+IST), `fixer_last_beat` 1798156301 (05:21:41 IST) - 49 min with no beat at this pass, past the 45-min
+stale window. `status.py` verdict LIKELY DEAD, `fixer_doing` "claimed, gathering work". RUN.json
+`ended` null, attempts 2, docs_improved 0. RUN-HISTORY's newest record: 04:56, ended_how "killed -
+never released the slot", attempts 2, docs_improved 0, duration 25.7 min, produced_nothing true,
+why_nothing "2 attempt(s), 0 document(s) improved", ended_ts 1798156318 (05:21:58 IST).
+
+**What was done: nothing forced; the slot left to round.py.** Per the 03 Dec rule in HEALTH-BRIEF,
+claim age alone is not evidence of a wedged slot - the evidence is a missed fire, with both the fixer
+fire and the relay fire come and gone. The :50 fire came and went at a claim 29 min old, inside the
+stale window, so a run before then stands down (that is the design working). The :10 relay fire
+(06:10 IST) is the one that takes over: round.py frees a fixer claim 45 min after the run last did
+anything, and 05:21:41 + 45 min is 06:06:41, so the relay finds it stale. `round.py --release-fixer
+--force` was NOT called; `round.py --reopen` not applicable (phase is fix, not done). No claim commit
+from the relay had appeared in origin/main by the end of this pass.
+
+**Record defect carried over.** RUN-HISTORY closed the 04:56 record at 05:21:58 IST while
+TIMELINE.jsonl holds fixer beats at 05:22:55 and 05:23:02 ("pending.py: reading the pending gate")
+after that seal, and ROUND.json `fixer_last_beat` is 05:21:41. The record calls the window closed 17 s
+after the last recorded beat and 64 s before the last beat the timeline holds. Not repaired from this
+reader's view.
+
+**Wasted slots (STEP 2b).** The last two closed records both carry produced_nothing true: 03:55 ->
+never, "killed - never released the slot", 71.4 min, attempts 2, docs_improved 0; 04:56 -> never,
+"killed - never released the slot", 25.7 min, attempts 2, docs_improved 0. Both why_nothing "2
+attempt(s), 0 document(s) improved". Before them 02:03 -> never, "killed - released by a later run",
+1.7 min, attempts 0, docs_improved 0. The last record that did improve documents is the 18:56 slot,
+docs_improved 2.
+
+**Trend (STEP 2).** `progress.py` appended a new row, 2026-12-25. 24 -> 25 Dec: google clean 28 -> 28,
+google measured 244 -> 244, docx open 161 -> 161, txt failing 4 -> 4 - no change on all four columns,
+the second consecutive flat day. .docx open 161 is flat for the seventh row (19-25 Dec) and .txt
+failing 4 for the third row (23-25 Dec). Said plainly, as the brief requires when three days pass on
+the same docx open and the same txt failing: the pipeline is running and producing nothing. The
+fixer's attempt count beside it: 5 attempt(s) in 3 h (`health.py`).
+
+**Phase.** `round.py --status`: round 1 of 3, phase fix, 243 of 244 documents scored, 139 open
+classes.
+
+**STEP 5.** Not triggered: the last slot that improved documents (18:56, docs_improved 2) closed on
+24 Dec about 20:10 IST, about 10 h ago - under 24 h. **What would overturn it:** if the 25 Dec row is
+still flat at the next pass, the stall passes 24 h with nothing moving and the decision falls to that
+pass.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Netlify, Hugging Face, Google Drive and Google Sheets operations. STEP 3 and STEP 4 A/B did not run
+and could not run; no cron was created, paused or resumed. The exact calls that are not available:
+`cron(action="list")` to read `last_run_status`, `last_run_at` and `next_fire_at` for the fixer cron
+01M7Y5WNJ9E0N78KRHX2TRJGQ6 and the relay 01M7Y6DSBB2KBYAREFVMHYAB4D;
+`cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether a run is still listed
+`running`; if it is a zombie, `cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`; if only `next_fire_at` is stale,
+`cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. This is a missing
+tool, not a decision waiting for a person. Whether the platform still lists the 04:56 run as running,
+and so whether the next :50 fire is blocked, is unknown from this pass; the :10 relay is a different
+cron and is not blocked by it.
