@@ -72,6 +72,33 @@ def run_one(name):
     if not ok:
         return False, why
     path = os.path.join(HERE, name)
+    # A DETECTOR MUST NOT DO THE TOOL'S JOB WHEN IT ASKS WHAT THE TOOL DOES.
+    #
+    # Measured 25 Dec 2026, this slot: `selfcheck.py --json` ran 195 tools with `--help` and 125 of
+    # them do not answer `--help` at all - they run their main with argv `--help`. TIMELINE.jsonl
+    # carries the proof, all inside the one 200-second selfcheck run: "archive.py: housekeeping"
+    # 09:05:24, "attempt.py: recording an attempt" 09:05:24, chain.py, classrow.py, gaps.py,
+    # handoff.py, pending.py, and at 09:07:56 **"fixer claimed the slot"** with the beat
+    # "claimed, gathering work" two seconds later - step.py's whole session, started by
+    # `step.py --help`, which committed `claim: fixer takes the slot` (6d9f48c09) in the middle of
+    # the run that was reading the gate. The prompt tells EVERY fixer run to call this tool early
+    # and again at the end (`--save`), so every run was re-claiming its own slot, recording
+    # attempts, running housekeeping and reading the pending gate by asking a detector what it does.
+    #
+    # So a tool that does not mention `--help` (or argparse) is NOT STARTED. Its compile check
+    # still runs - a syntax error is still broken - and it is reported as not started, never as ok:
+    # "could not be asked" is not "fine", and the `--save` comparison reads the broken set, which
+    # this leaves exactly as it was.
+    try:
+        _src = open(path, encoding="utf-8", errors="replace").read()
+    except Exception:
+        _src = ""
+    # `argparse` alone is NOT enough: attempt.py builds a parser and writes its beat BEFORE it
+    # parses, so `attempt.py --help` still recorded "attempt.py: recording an attempt" on every
+    # selfcheck run (measured 09:28:28, 09:28:35, 09:28:45 - one beat per run). Only a source that
+    # names `--help` itself is asked.
+    if "--help" not in _src:
+        return None, "does not answer --help (no --help in source) - not started, main not run"
     try:
         p = subprocess.run([sys.executable, path, "--help"], capture_output=True, text=True,
                            timeout=TIMEOUT, cwd=os.path.dirname(os.path.dirname(HERE)))
@@ -190,10 +217,23 @@ def main():
             _ok_parsed = len(good) + len(unknown)
             print("  %d of %d parse clean - a file that will not compile is broken beyond any"
                   " argument, and none of these failed that test." % (_ok_parsed, len(good) + len(bad) + len(unknown)))
-            print("  UNKNOWN %d tool(s) could not be started at all - the environment refused a"
-                  " thread, so this run cannot judge them:" % len(unknown))
-            for n in sorted(unknown)[:6]:
-                print("          %s" % n)
+            # TWO DIFFERENT REASONS, TWO DIFFERENT SENTENCES. A tool that was not started because it
+            # does not answer --help is not a tool the environment refused to start, and printing the
+            # thread sentence over it is a label that does not describe the thing it is printed
+            # against (measured 25 Dec: 214 "the environment refused a thread" when the real reason
+            # was "does not answer --help").
+            _nohelp = sorted(n for n, w in unknown.items() if w.startswith("does not answer --help"))
+            _env = sorted(n for n, w in unknown.items() if not w.startswith("does not answer --help"))
+            if _nohelp:
+                print("  NOT ASKED %d tool(s) do not answer --help, so they were NOT STARTED - asking"
+                      " would run their main (25 Dec: step.py --help claimed the slot):" % len(_nohelp))
+                for n in _nohelp[:6]:
+                    print("          %s" % n)
+            if _env:
+                print("  UNKNOWN %d tool(s) could not be started at all - the environment refused a"
+                      " thread, so this run cannot judge them:" % len(_env))
+                for n in _env[:6]:
+                    print("          %s" % n)
         if prev is None:
             print("  (no previous run to compare against - this is the baseline)")
         if newly:
