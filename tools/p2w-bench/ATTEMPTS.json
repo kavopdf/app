@@ -2937,7 +2937,7 @@
   "state": "open"
  },
  "defect-group-big:table": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -2953,9 +2953,14 @@
     "at": "2026-12-20 03:20",
     "outcome": "reverted",
     "reason": "third arm, and the first that moves the document: the spacer paragraph before the table. Engine writes w:before=172 w:line=75 exact; LO lays 12.35 pt, Google lays the paragraph mark's line box and the"
+   },
+   {
+    "at": "2026-12-25 22:20",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4/10 (25 Dec, fixer slot 21:0x IST) - THE DECLARATION INSIDE THE 12.75 PT BUCKET (247 tw), THE ONE BUCKET NEVER REQUESTED, IS REAL AND CLEARS NOTHING. Arm -Dp2w.belowBucket=1 in DocxWriter: on a uniform w:trHeight grid longer than ROW_RUNG_MAX_ROWS that Google lays one bucket too tall (laidTw(rowHeightTw) > pitchTwHere), each row takes the bucket BELOW the page pitch or the one above, whichever keeps the running LAID sum nearer the page's own running pitch (declForLaidTw(B) = 15*(B/15-1)+7: 247 lays 255, 262 lays 270). Scoped: rungGridRows && keepRows>10 && pitchBinds && rowCapTw<=0 && squeeze==1 && !recut && rowParts==1. Built (engine e2deda606b488a3e), corpus converted 244/244 (engine 7fb1aed7c14ceb26 with the prop), 18 of 244 word/document.xml moved. 341_shipping_manifest declares 17 rows 247 + 8 rows 262 (laid 255/270, sum 6495 tw against 25x260 = 6500) - the pattern the 23 Dec dither never reached (it emitted 262 on every row because dBelow=247 < rowLineTw=252). MEASURED IN GOOGLE on all 18 (release p2w-belowbucket-25dec, gcheck --suffix bb25, 18 of 18 scored): clean 28 -> 28, 0 documents gained a check, 3 LOST one each (320_balance_sheet_statutory 25_invisible_text, 390_wide_data_appendix 59_shape_anchor, bus-timetable-station-left-times-right 46_text_crossing_rule), failing checks 66 -> 69 on the 18, 0 page-count refusals. THE BUCKET IS REAL: the laid pitch moved - 341 med_dy 20.8 -> 17.3, 06_rect_paid_stamp_red_transparent 7.0 -> 1.7 (n_out 90 -> 53), 351_omr_answer_sheet 7.6 -> 2.6, 320 18.3 -> 11.3, price-list 10.3 -> 7.8 - so Google honours a 247 declaration at 12.75 pt and the content-floor story is dead; what is refuted is the alternation as a fix: a 2:1 mix of 12.75 and 13.5 leaves the accumulated displacement inside 18_displacement's budget on none of the 18 and breaks three checks. Reverted: source restored, engine rebuilt at HEAD 108b18688a15b3fc, corpus reconverted, all 18 re-measured at HEAD (release p2w-belowbucket-25dec-head) - store 244 verified, 28 clean, 0 refused, LO 75."
    }
   ],
-  "last_attempt": "2026-12-19T21:50Z",
+  "last_attempt": "2026-12-25T16:50Z",
   "state": "open"
  },
  "defect-group-big:text-position": {

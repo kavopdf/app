@@ -2,7 +2,8 @@
  "name": "306_clinical_protocol_synopsis",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:45:43",
+ "at": "2026-12-25T16:48:44",
+ "docxml": "7b3bbdfe0e24ce4cc247680a7c41d0cf55783580636f1d94bc7bcae47d35900f",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -275,7 +276,6 @@
    }
   ]
  },
- "docxml": "7b3bbdfe0e24ce4cc247680a7c41d0cf55783580636f1d94bc7bcae47d35900f",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

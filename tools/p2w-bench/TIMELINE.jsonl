@@ -3429,3 +3429,4 @@
 {"t": 1798216315.6451573, "ist": "22:01:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798216325.6812239, "ist": "22:02:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798216458.8596325, "ist": "22:04:18", "ev": "beat", "d": "Stage B: reading the row-height code for the 247-tw below-bucket arm on defect-group-big:table"}
+{"t": 1798217449.187163, "ist": "22:20:49", "ev": "beat", "d": "pending.py: reading the pending gate"}

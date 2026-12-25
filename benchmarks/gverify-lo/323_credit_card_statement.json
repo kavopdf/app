@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/323_credit_card_statement.pdf",
-  "render": "/scratch/tmp/lo-one-lis1__ls/323_credit_card_statement.pdf",
+  "render": "/scratch/tmp/lo-one-icvf41v4/323_credit_card_statement.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -544,5 +544,5 @@
   "document": "323_credit_card_statement",
   "name": "323_credit_card_statement",
   "source_file": "/scratch/work/p2w/corpus/323_credit_card_statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-lis1__ls/323_credit_card_statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-icvf41v4/323_credit_card_statement.pdf"
 }

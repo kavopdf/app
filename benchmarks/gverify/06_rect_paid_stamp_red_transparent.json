@@ -2,7 +2,8 @@
  "name": "06_rect_paid_stamp_red_transparent",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:42:38",
+ "at": "2026-12-25T16:48:15",
+ "docxml": "04fa284f758b39a0c3545b35443027894dd4ef3566e02b6bfde962d0e06c1633",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -276,7 +277,6 @@
    }
   ]
  },
- "docxml": "04fa284f758b39a0c3545b35443027894dd4ef3566e02b6bfde962d0e06c1633",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

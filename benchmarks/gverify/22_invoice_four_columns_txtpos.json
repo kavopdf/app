@@ -2,7 +2,8 @@
  "name": "22_invoice_four_columns_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:43:47",
+ "at": "2026-12-25T16:48:36",
+ "docxml": "0e0e3a6dbbe194bfca4c6754da8bef30cdb49375d285aa046a1c546702cf481d",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -273,7 +274,6 @@
    }
   ]
  },
- "docxml": "0e0e3a6dbbe194bfca4c6754da8bef30cdb49375d285aa046a1c546702cf481d",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
