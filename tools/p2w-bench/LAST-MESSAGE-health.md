@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**25 Dec 2026 · 06:11 IST**
+**25 Dec 2026 · 09:09 IST**
 
-> **1 stage(s) stopped: fix**
+> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
-This pass found the fix stage stopped because the fixer slot is held by the last run and its claim is stale. It left the slot to round.py, whose stale window hands it to the relay fire, so no force release was made. It appended the trend row and recorded the flat row, the two empty fixer records and the stopped stage in BLOCKERS.md. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
+Nothing needed moving this pass: no stage is stopped, the fix slot is held by a live run claimed minutes ago, and no force release was called. The trend row is flat again and the last two fixer slots produced nothing, both written up in BLOCKERS.md. This watchdog has no cron tool, so the platform's cron state could not be checked.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 04:33 IST.
+truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 08:31 IST.
 
 ## Stages
 
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 212 of 244 | 1.6 h |
-| matrix | done | 244 of 244 | 1.6 h |
-| classify | waiting |  | 0.8 h |
-| fix | **stopped** | 5 attempt(s) in 3 h | 0.9 h |
+| measure-google | unreadable | 212 of 244 | 0.6 h |
+| matrix | done | 244 of 244 | 0.6 h |
+| classify | waiting |  | 0.3 h |
+| fix | moving | 3 attempt(s) in 3 h | 1.1 h |
 | txt | moving | 240 clean, 4 failing | 0.6 h |
 
 ## Trend
@@ -33,5 +33,5 @@ truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 
 ## What this pass did
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
 
