@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-25 09:57
+# Fixer report - 2026-12-25 10:56
 
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:57 → 10:46 IST · 49 min**
+**25 Dec 2026 · slot 10:56 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,31 +13,32 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 73 min |
+| Age of that measurement | 116 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **40** documents - one class fix finishes each outright |
 | 2 checks from clean | 41 documents |
-| 3 or more | 103 documents |
+| 3 or more | 102 documents |
 
 ## Progress
 
-| Check-instances passing | **9815** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **824** |
+| Check-instances passing | **9771** of 10592 (92.2%) on 243 documents |
+| Check-instances still failing | **821** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (52 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (53 h ago); gate watermark: 16 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **28** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
@@ -47,11 +48,8 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:24 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec) - skip.py --status PRINTED A ROW ID THE RECORDER REFUSES. Change: skip.py gains gate_id()/gate_open_ids() - a group-kind key resolves to the id the snapshot's open_ids carry (checking the ledger's sibling keys AND the two tier spellings, because defect-group-big:margin is in th |
-| 10:25 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec) - THE 25 DEC ATTEMPT-3 CLAIM THAT variant-convert IS NOT THE PRODUCT DOES NOT REPRODUCE. Measured: a fresh full variant-convert.py with NO props into /scratch/work/variant/headcheck2 (244 of 244 converted, 3m50s, carriers 1381, baselines 358, page_fit 6579) compared word/docume |
-| 10:25 | **reverted** | None/None | ATTEMPT 3/6 (25 Dec) - THE CHARTER EVERY RUN READS FIRST CARRIED A STALE SCORED COUNT, AND report.py's OWN SELF-CHECK WAS THE DETECTOR THAT SAID SO. Change: charter.py --write, one line - FIXER-BRIEF.md 'today 28 clean of 211 scored in Google' -> '212 scored'. Measured before: report.py Self-check r |
-| 10:36 | **reverted** | None/None | ATTEMPT 5/10 (25 Dec) - THE ARM CONVERTER RE-APPLIED ALL FIVE PASSES TO A DIRECTORY IT HAD NOT CONVERTED, AND THAT IS WHAT MADE AN ARM BUILD 'NOT THE PRODUCT'. Change: variant-convert.py's post-pass loop is scoped to the files this run converted (todo), and the tool now compares its output with the  |
-| 10:45 | **reverted** | None/None | ATTEMPT 6/10 (25 Dec) - THE BRANCH THAT SILENTLY DECIDES A DOCUMENT'S BYTES. Change: corpus-convert.py _share5 retries measure_doc once when share5 comes back None (a 280 s LibreOffice render timeout), and _fit_costs writes a stderr line naming the document when it keeps the fit because a render cou |
+| 11:25 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec) - THE GATE WAS A PROPERTY OF THE POD, NOT OF THE REPOSITORY. A fresh clone and a built pod read two different frozen-row counts for ONE commit (engine f909929be1cbc03c). Measured on a cold-pod simulation (gverify.OUT pointed at an empty dir, cache cleared): _record_current 212 |
+| 11:29 | **reverted** | None/None | ATTEMPT 7/10 (25 Dec) - THE PAGE-FIT DECISION IS RE-DERIVED ON EVERY CONVERSION AND NEVER WRITTEN DOWN, SO THE SAME BYTES GET TWO ANSWERS. _fit_costs() answers 'does undoing the fit cost share5' with two LibreOffice renders on every conversion; a render that does not come back returns False (keep th |
 
 ## Why nothing moved, in this run's own words
 
@@ -59,6 +57,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -186,21 +186,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defeA-25` |  | - | - | not recorded |
-| `defeB-25` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → 10:46 · 49 min |
+| Slot window | 10:56 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 82 |
-| Longest silence | **14.6 min** — from 10:02:06, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 48 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Longest silence | **18.0 min** — from 11:09:25, after `corpus-slice: 7 of 7 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 30 = 77%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -208,9 +205,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **19 min** | `#########` |
-| build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
+| build - compiling the engine | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#############` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `Stage B; snapshot 17 open; taking defect-group-big:ledger attempt 10; 2 subagents`
+- `landed gverify manifest fallback (commit 7b6713a56); defect-group-big:ledger attempt 10/10 -> row SKIPPED, sna`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
