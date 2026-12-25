@@ -1,23 +1,5 @@
 [
  {
-  "agents": [
-   "acco-01"
-  ],
-  "attempts": 2,
-  "class": "regression:Account_Opening_Form_Fillable_filled",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797844644.3154418,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "14:21",
-  "started_ts": 1797843092.1333673,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 25.9
- },
- {
   "started_ts": 1797852723.0947568,
   "started": "17:02",
   "ended_ts": 1797854561.5306938,
@@ -1116,7 +1098,7 @@
   "started_ts": 1798165116.907444,
   "started": "07:48",
   "window_for_claim": 1798165116.907444,
-  "ended_ts": 1798166992.7622738,
+  "ended_ts": 1798165902.5169218,
   "ended": "(never)",
   "attempts": 0,
   "kept": 0,
@@ -1128,9 +1110,9 @@
   "obstacles_cleared": 0,
   "needs_human": 0,
   "class": "",
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 31.3,
+  "ended_source": "last heartbeat",
+  "ended_how": "killed - cleared by a force release",
+  "duration_min": 13.1,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
