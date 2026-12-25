@@ -1119,19 +1119,25 @@
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  },
  {
-  "started_ts": 1798172863.9945884,
-  "started": "09:57",
-  "window_for_claim": 1798172863.9945884,
-  "ended_ts": 1798172915.9176643,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
+  "agents": [
+   "verify variant-convert equals the product on 244 of 244",
+   "audit the gate accounting of the 17 open frozen rows"
+  ],
+  "attempts": 5,
+  "class": "",
   "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 0.9,
+  "ended": "10:46",
+  "ended_ts": 1798175817.454544,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "09:57",
+  "started_ts": 1798172863.9945884,
+  "window_for_claim": 1798172863.9945884,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 49.2,
   "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  "why_nothing": "5 attempt(s), 0 document(s) improved"
  }
 ]
