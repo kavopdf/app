@@ -1,12 +1,3 @@
-| 24 Dec 17:38 | fixer | slot FORCED released - no reason given |
-| 24 Dec 17:57 | fixer | slot claimed - fixer running |
-| 24 Dec 18:01 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
-| 24 Dec 18:02 | fixer | slot claimed - fixer running |
 | 24 Dec 18:02 | fixer | slot claimed - fixer running |
 | 24 Dec 18:17 | fixer | slot claimed - fixer running |
 | 24 Dec 18:17 | fixer | slot claimed - fixer running |
