@@ -640,6 +640,69 @@ def _share5(docx):
         return None
 
 
+def _pf_key(path):
+    """sha256 of word/document.xml in `path` - the key a page-fit decision is recorded under.
+
+    THE DECISION IS A FUNCTION OF THESE BYTES. `_fit_costs` asks one question: does undoing the fit
+    on THIS document score worse in the pixel metric? It answers it with two LibreOffice renders and
+    a share5 comparison, on every conversion, and the answer is never written down - so the same
+    bytes can be answered "restore" today and "keep" tomorrow, and the store's docxml flips with it.
+
+    Measured 25 Dec 2026 (read-only audit): the committed store's record for
+    `table-across-page-break-repeated-header` alternated between two word/document.xml hashes
+    (52181ee5 = fit restored, dab66ccb = fit kept) for 50 consecutive measurements across 8 engine
+    stamps, one-for-one with the score (44/47 restored, 45/47 kept). The decision is not a property
+    of the document if it is taken again every time.
+
+    The key is the WRITER's bytes (the unfitted document), not the fitted ones: the fit is applied
+    before this is called, and the question "what does the fit cost" belongs to the document the
+    writer produced.
+    """
+    try:
+        import zipfile, hashlib
+        with zipfile.ZipFile(path) as z:
+            return hashlib.sha256(z.read("word/document.xml")).hexdigest()
+    except Exception:
+        return None
+
+
+_PF_DECISIONS = None
+
+
+def _pf_decisions():
+    """{key: bool} from the committed PAGE-FIT-DECISIONS.jsonl, loaded once per process."""
+    global _PF_DECISIONS
+    if _PF_DECISIONS is None:
+        _PF_DECISIONS = {}
+        try:
+            with open(os.path.join(HERE, "PAGE-FIT-DECISIONS.jsonl"), encoding="utf-8") as _f:
+                for _line in _f:
+                    try:
+                        _j = json.loads(_line)
+                        if _j.get("key"):
+                            _PF_DECISIONS[_j["key"]] = bool(_j.get("costs"))
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+    return _PF_DECISIONS
+
+
+def _pf_record(key, costs, doc, a, b):
+    """Append one measured decision. A key already recorded is not rewritten (first measurement wins)."""
+    if not key or key in _pf_decisions():
+        return
+    try:
+        import time as _time
+        _rec = {"key": key, "costs": bool(costs), "doc": doc, "a": a, "b": b,
+                "at": _time.strftime("%Y-%m-%dT%H:%M:%S")}
+        with open(os.path.join(HERE, "PAGE-FIT-DECISIONS.jsonl"), "a", encoding="utf-8") as _f:
+            _f.write(json.dumps(_rec) + "\n")
+        _PF_DECISIONS[key] = bool(costs)
+    except Exception:
+        pass
+
+
 def _fit_costs(unfitted, fitted):
     """True when the fitted bytes score worse than the writer's own bytes on the pixel metric.
 
@@ -653,7 +716,17 @@ def _fit_costs(unfitted, fitted):
     the restored bytes while gaining 31.86 share5, and OWNERSHIP 4d refuses a worsening on either
     renderer in either direction. So that document is left exactly as the writer plus the fit makes
     it, and the trade is written down rather than taken.
+
+    AND A DECISION ALREADY MEASURED IS NOT MEASURED AGAIN. The answer is a fact about the writer's
+    bytes, so it is recorded under their hash in PAGE-FIT-DECISIONS.jsonl and reused; without that,
+    a conversion whose render does not come back answers the same question a different way and the
+    document's bytes move with no commit touching the pass.
     """
+    _key = _pf_key(unfitted)
+    if _key:
+        _dec = _pf_decisions().get(_key)
+        if _dec is not None:
+            return bool(_dec)
     a = _share5(unfitted)
     b = _share5(fitted)
     if a is None or b is None:
@@ -670,13 +743,16 @@ def _fit_costs(unfitted, fitted):
             pass
         return False
     if b <= a + 0.05:
+        _pf_record(_key, False, os.path.basename(fitted)[:-5], a, b)
         return False
     try:
         cost = json.load(open(os.path.join(HERE, "page-fit-restore-cost.json"), encoding="utf-8"))
         if os.path.basename(fitted)[:-5] in (cost.get("documents") or {}):
+            _pf_record(_key, False, os.path.basename(fitted)[:-5], a, b)
             return False
     except Exception:
         pass
+    _pf_record(_key, True, os.path.basename(fitted)[:-5], a, b)
     return True
 
 
