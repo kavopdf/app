@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1797852723.0947568,
-  "started": "17:02",
-  "ended_ts": 1797854561.5306938,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 30.6
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "regression:351_omr_answer_sheet",
@@ -1133,5 +1117,21 @@
   "duration_min": 25.8,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798172863.9945884,
+  "started": "09:57",
+  "window_for_claim": 1798172863.9945884,
+  "ended_ts": 1798172915.9176643,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 0.9,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
