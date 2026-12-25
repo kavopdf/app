@@ -2696,6 +2696,18 @@
   "status": "OPEN",
   "why": "reached 10 attempts without closing"
  },
+ "defect-group-big:margin": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-25 15:33",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 1/10 - the 23DEC unlanded patch patches/47-margins-cell-border-inset.patch REBASED onto HEAD (DocxWriter.java table(): leftBorderTw = sz*2.5 on the cell's own left border; indTw = max(0,insetTw-leftBorderTw) used for the emitted w:ind; pInsetA for wrap arithmetic kept on page geometry). Engine built, corpus converted, 82 changed word/document.xml re-measured in Google (gcheck release p2w-margininset-25dec) and LibreOffice. Google: 3 gained (330_cad_drawing_sheet 47_margins, Prakashan_Print_Fidelity_Handbook 42_justification_edges, table-with-rotated-header 47_margins) and 1 LOST (table-with-merged-cells 46/47 -> 45/47, 23_line_pitch), 78 unchanged, refused 0/244. LO: 3 gained (404_sudoku_grid 47_margins, 76_devanagari_table 47_margins, Prakashan 42_justification_edges), 0 lost. 404_sudoku_grid Google 43/47 -> 43/47: the 23DEC claim that 47_margins flipped there DID NOT reproduce. NOT LANDED: one document got worse in Google; engine reverted."
+   }
+  ],
+  "last_attempt": "2026-12-25T10:03Z",
+  "state": "open"
+ },
  "defect-group-big:measurement": {
   "attempts": 10,
   "history": [
