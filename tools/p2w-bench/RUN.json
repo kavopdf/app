@@ -17,23 +17,23 @@
    "returned": "2026-12-25 22:0x IST"
   },
   {
-   "id": "defeA-25",
-   "question": "for each of the 13 open frozen defect-group rows, is there one untried mechanism that could clear a Google check, or is the row exhausted",
    "deployed": "2026-12-25 22:0x IST",
-   "returned": "2026-12-25 22:0x IST",
+   "found": "8 of 13 rows EXHAUSTED (annotation, chars-missing, encoding, field, font, audit, header-footer, image, stamp); 3 name one untried arm - margin (extend the landed indTw subtraction below w:sz 8 with a no-rewrap guard), table (v2 pre-table spacer gated on no anchored drawing), column (FINDINGS/TXT-P2-RAISED.patch, unapplied and unmeasured). Top-3 order: margin -> table -> column. Could not fully judge column, colour, stamp.",
+   "id": "defeA-25",
    "landed": true,
-   "found": "8 of 13 rows EXHAUSTED (annotation, chars-missing, encoding, field, font, audit, header-footer, image, stamp); 3 name one untried arm - margin (extend the landed indTw subtraction below w:sz 8 with a no-rewrap guard), table (v2 pre-table spacer gated on no anchored drawing), column (FINDINGS/TXT-P2-RAISED.patch, unapplied and unmeasured). Top-3 order: margin -> table -> column. Could not fully judge column, colour, stamp."
+   "question": "for each of the 13 open frozen defect-group rows, is there one untried mechanism that could clear a Google check, or is the row exhausted",
+   "returned": "2026-12-25 22:0x IST"
   },
   {
-   "id": "txtA-25",
-   "question": "which .txt documents still fail, on which check, and is a class-level fix named",
    "deployed": "2026-12-25 22:0x IST",
-   "returned": "2026-12-25 22:0x IST",
+   "found": "240 of 244 clean, 4 failing: eq-inline-01 t01_word_accuracy (row skipped 3/3), legal-pleading-us-02 t08_line_order (pending row DEFERRED, outside the snapshot), script-telugu-03 t12_word_invention (verify_txt census gap, deferred), Prakashan_Print_Fidelity_Handbook t01+t12 (no pending row). Flags tools/p2w-bench/RANKING-TXT.csv as STALE - live store is tools/p2w-bench/txt/.",
+   "id": "txtA-25",
    "landed": true,
-   "found": "240 of 244 clean, 4 failing: eq-inline-01 t01_word_accuracy (row skipped 3/3), legal-pleading-us-02 t08_line_order (pending row DEFERRED, outside the snapshot), script-telugu-03 t12_word_invention (verify_txt census gap, deferred), Prakashan_Print_Fidelity_Handbook t01+t12 (no pending row). Flags tools/p2w-bench/RANKING-TXT.csv as STALE - live store is tools/p2w-bench/txt/."
+   "question": "which .txt documents still fail, on which check, and is a class-level fix named",
+   "returned": "2026-12-25 22:0x IST"
   }
  ],
- "attempts": 2,
+ "attempts": 3,
  "class": "",
  "docs_improved": 0,
  "ended": null,
