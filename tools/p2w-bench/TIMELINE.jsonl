@@ -3223,3 +3223,5 @@
 {"t": 1798206668.0317364, "ist": "19:21:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798206677.7410698, "ist": "19:21:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798206723.5679805, "ist": "19:22:03", "ev": "beat", "d": "attempt 6/6 on defect-group:txt-structure LANDED (t16 5->4, gate PASS); row skipped, snapshot 15->14; now scoping the gap-cap arm for defect-group-big:chars-missing"}
+{"t": 1798207575.9251266, "ist": "19:36:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798207594.6566532, "ist": "19:36:34", "ev": "beat", "d": "pending.py: reading the pending gate"}

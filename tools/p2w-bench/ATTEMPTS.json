@@ -2342,15 +2342,20 @@
   "state": "open"
  },
  "defect-group-big:chars-missing": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 23:47",
     "outcome": "reverted",
     "reason": "ATTEMPT 1 (23 Dec, this run) - THE ROW-MATE ATTACHMENT LEVER IS INERT ON ALL 244 DOCUMENTS, MEASURED, AND THE MECHANISM THE LAST FINDING NAMED DOES NOT OCCUR. Change A (the exact one-liner the 23 Dec finding proposed): addRowMates guard 'group.size() != 1' -> 'line.rowMates == null || !isRow(group)'. Built (engine 20097051ab5cba90), corpus converted 244/244, corpus-changed --record: 0 of 244 word/document.xml changed - because addRowMates() is only ever CALLED where a new group starts (group.size()==1), so the old guard was never the thing refusing a mate. Change B (the same guard plus addRowMates(group,line) after group.add(line) in the sameRow branch, so a line joining a row brings its claims): also 0 of 244 word/document.xml changed. Why, measured with -Dp2w.debugMate on eq-inline-01: the claim pass fires (4 claims: '= u2', '+ 2as, which is', 'm/k, so a stiber', 'and the'), all 4 are MATE-SKIPped by the grouping pass, and NOT ONE claimer reaches either attachment site - 'time t is s = ut +' and 'is U' never START a group and never JOINROW one; they join a PROSE paragraph through sameParagraph(), where attaching a field is refused by design ('a field from another column belongs beside its own line, not at the end of a sentence'). So the lost text is lost at the claim/prose boundary, not at the row boundary, and the row-mate construct cannot reach it. No document moved, Google clean stayed 28, LO clean stayed 74, refusals 0/0, tree reverted to ded5e02b6021dfbd and regress.py --check PASS. Arm 1 (release the claim) stays refuted by measurement: the released line is anchored as wps:txbx and Google drops the box."
+   },
+   {
+    "at": "2026-12-25 19:36",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of 244 word/document.xml moved, gcheck measured 8 + 2 REFUSED (Prakashan 11 pages want 10, newspaper-2col-fullwidth-headline 2 pages want 1); gains 20_numbered_list 36/42->42/42 CLEAN, 66 35->40, gst-invoice 32->38, magazine-2col 33->38, 330 43->45, 331 33->34, 400 35->36, 65 unchanged. Dose 4000: 7 moved, 5 scored + the SAME 2 REFUSED. Google refused 0 -> 2 at both doses -> not landable. Reverted: DocxWriter restored, engine 1d44b3a95c7de533, corpus reconverted, gverify store restored, report 28 clean google / 75 LO / 0 refused, regress PASS."
    }
   ],
-  "last_attempt": "2026-12-23T18:17Z",
+  "last_attempt": "2026-12-25T14:06Z",
   "state": "open"
  },
  "defect-group-big:column": {
