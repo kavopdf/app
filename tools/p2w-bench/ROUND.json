@@ -4,30 +4,15 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "14:10",
-        "claim": 1798185455.270022,
-        "result": "every recorded lever for 18_displacement; 6 untried leads; the 13 reachable solo-18 docs were never measured in Google - the lead this run took",
-        "role": "Explore",
-        "title": "18_displacement lever audit"
-      },
-      {
-        "at": "14:10",
-        "claim": 1798185455.270022,
-        "result": "4 failing .txt docs and their last attempts; one untried lever for defect-group:txt-structure at TxtWriter.java:788 (the table early-return)",
-        "role": "Explore",
-        "title": "txt failing docs audit"
-      }
-    ],
-    "agents_for_claim": 1798185455.270022
+    "agents": [],
+    "agents_for_claim": 1798190833.1682696
   },
   "fixer_doing": "Stage B attempt recorded and reported; releasing the slot",
   "fixer_doing_since": 1798187977.238906,
   "fixer_engine_at_claim": "7e51a9136",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798187977.2389061,
-  "fixer_started": 1798185455.270022,
+  "fixer_started": 1798190833.1682696,
   "history": [
     {
       "at": "2026-12-04 22:08",
