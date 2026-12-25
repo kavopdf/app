@@ -1,23 +1,24 @@
 # P2W Watchdog - Run Report
 
-**25 Dec 2026 · 15:12 IST**
+**25 Dec 2026 · 18:15 IST**
 
-> Nothing is stopped. The fix slot is held by a live claim; the trend row is flat again; the stall clock is not yet a day old.
+> One stage is stopped: txt. The .txt table predates the engine that landed at 17:32 IST, and its only feeder, the hourly gverify cron, stood down at 09:36 while the stage was fix.
 
 ## Clean count
 
-truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 12:32 IST.
+truthnow.py: **clean 0 of 244** on engine 1d44b3a95c7de533, newest measurement 16:32 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) carry a different engine: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.7 h |
-| matrix | done | 244 of 244 | 2.7 h |
-| classify | moving |  | 4.4 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.9 h |
-| txt | moving | 240 clean, 4 failing | 5.6 h |
+| measure-google | unreadable | 9 of 244 | 0.7 h |
+| matrix | done | 244 of 244 | 0.7 h |
+| classify | waiting |  | 0.5 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.7 h |
+| txt | **stopped** | 240 clean, 4 failing | 13.0 h |
+
+health.py --stalled exits 1: STOPPED: txt. measure-google reads unreadable in this pod only because the corpus is not built here (no corpus PDFs on this pod); health.py says that is a corpus that is not built here, not a stage that stopped.
 
 ## Trend
 
@@ -28,13 +29,13 @@ truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 
 | .docx open | 161 | **161** | no change |
 | .txt failing | 4 | **4** | no change |
 
-health.py --stalled exits 0: nothing is stopped. progress.py appended nothing - today already has a row. All four columns are unchanged, the second flat day in a row. With the fixer's attempt count beside it: 4 attempt(s) in 3 h, and no document improved.
+progress.py appended nothing - today already has a row. All four columns are unchanged, the third flat day in a row. With the fixer's attempt count beside it: 3 attempt(s) in 3 h.
 
 ## What this pass did
 
-* The fix slot is held by a live claim: the 13:27 run re-claimed at 14:57 after its claim went stale, keeping its open record (2 attempts, 0 kept). Its last beacon is 14:09:37 and the last timeline beat 14:20:27, so status.py reads SILENT, 15 min since the claim - inside the stale window, not a dead claim. No force release was called; round.py --phase is fix, so --reopen does not apply.
-* The last two closed fixer records both carry produced_nothing true: the 10:56 run (attempts 2) and the 11:57 run (0 attempts), both docs_improved 0. Recorded in BLOCKERS.md.
-* Phase: round 1 of 3, phase fix.
-* The day-old stall decision is not triggered: the last slot that improved documents closed on 24 Dec, under a day ago. If the next row is still flat and the clock passes a day, that pass decides - park a class with classpick.py --exhaust, or name the approach that is wrong.
-* No cron tool: this watchdog's tool list carries none, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The calls that are not available are recorded in BLOCKERS.md: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create").
-
+* **txt is stopped** (240 clean, 4 failing, 13.0 h old, inputs 0.7 h old, current false). The .txt table was last scored 05:16 IST. The engine moved at 17:32 IST, when the fixer landed its margin change (commit a4720e876), so the table now describes an engine that is not in the tree. The .txt table has one feeder: the hourly gverify cron, whose plan path runs txt_gate.py --score 60. gverify's last report (09:36 IST) said the stage had moved to fix and stopped. stage.py now reads measure-google again, so the next gverify fire is the next chance to re-score the table. Recorded in BLOCKERS.md with what would overturn the decision.
+* **The fix slot is held by a live claim.** ROUND.json fixer_started 18:02:38 IST; status.py reads SILENT, no beacon since the claim, inside the stale window - not a dead claim, so round.py --release-fixer --force was not called. A baseline claim is stamped at 18:08:24 IST. round.py --phase is fix, so --reopen does not apply.
+* **Wasted slots.** The last two closed RUN-HISTORY records both carry produced_nothing true: the 11:57 record (attempts 0, killed - never released the slot) and the 13:27 record (attempts 2, killed - never released the slot), both docs_improved 0. The last slot that improved documents is the 18:56 slot on 24 Dec (docs_improved 2), closed about 20:10 IST.
+* **Phase.** round.py --phase: fix, round 1 of 3.
+* **The day-old stall decision is not triggered yet:** the last slot that improved documents closed on 24 Dec about 20:10 IST, under a day ago. If the next row is still flat and the clock passes a day, that pass decides - park a class with classpick.py --exhaust, or name the approach that is wrong.
+* **No cron tool.** This watchdog's tool list carries no cron operation, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed, and whether the gverify cron fires at 18:20 IST is unknown from this pass. The calls that are not available are recorded in BLOCKERS.md: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create").
