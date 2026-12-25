@@ -297,6 +297,65 @@ def _docxml_sha(name, path=None):
     return v
 
 
+# A POD THAT HAS NOT BUILT THE CORPUS CAN STILL SAY WHICH BYTES THIS BUILD EMITS.
+#
+# THE GATE WAS A PROPERTY OF THE POD, NOT OF THE REPOSITORY.
+#
+# Measured 25 Dec 2026 on two clones of one commit (engine f909929be1cbc03c):
+#
+#   pod with the corpus built   gverify._record_current: 244 of 244 Google records current
+#                               pending.py: 153 rows, 66 regression rows
+#                               snapshot.status(): 17 frozen rows open
+#   fresh clone, no .docx       gverify._record_current: 212 of 244 current
+#                               pending.py: 154 rows, 75 regression rows
+#                               snapshot.status(): 19 frozen rows open
+#
+# The two extra frozen rows are regression:332_bom_on_drawing and
+# regression:333_datasheet_spec_tables. Both carry a store `docxml` that IS the hash the tree's
+# build emits (ec9c1c63... and ccb75243..., measured on this pod), so on a built pod they are
+# proxy rows and are not work; on a cold pod `_docxml_sha` answers None, `_record_current` falls
+# back to the engine string, the record's engine is 64b0ff96 and the tree's is f909929b, and the
+# document re-enters the queue as a fresh regression. Nine documents do that, two of them frozen -
+# so the gate a run reads says 19 on a fresh clone and 17 on a warm pod for one commit.
+#
+# benchmarks/DOCX-HASHES.json IS THE MISSING EVIDENCE. corpus-changed.py --record writes it after a
+# corpus build, committed, holding the sha256 of word/document.xml per document - the same
+# quantity `_docxml_sha` hashes out of the build and `_record_current` compares with the record's
+# `docxml`. regress.py:moved_vs_head() already reads it as "the manifest of the last landed build".
+# It is a fact about the bytes, committed, and it does not depend on which pod is asking.
+#
+# FRESHNESS, AND WHY IT FAILS CLOSED. A manifest is a statement about the build that wrote it. If
+# the engine source has moved since, the manifest describes bytes this build no longer emits and
+# using it would report a record current on bytes that moved - exactly the fault the 19 Dec bytes
+# rule was written to stop. So the manifest is trusted only when its `at` is at or after the newest
+# commit touching the engine source (git, on this clone); otherwise this answers None and the
+# engine rule decides, exactly as before. A pod with no git gets None too - never a guess.
+_MANIFEST_CACHE = {}
+
+
+def _manifest_docxml(name):
+    """sha256 of word/document.xml for `name` from HEAD's committed build manifest, or None."""
+    if "map" not in _MANIFEST_CACHE:
+        _MANIFEST_CACHE["map"] = {}
+        try:
+            import datetime as _dt
+            _p = os.path.join(ROOT, "benchmarks", "DOCX-HASHES.json")
+            _j = json.load(open(_p, encoding="utf-8"))
+            _docs = _j.get("docx") or {}
+            _at = (_j.get("at") or "").strip()
+            _t = _dt.datetime.strptime(_at, "%Y-%m-%dT%H:%M:%S").replace(
+                tzinfo=_dt.timezone.utc).timestamp() if _at else None
+            _r = subprocess.run(
+                ["git", "-C", ROOT, "log", "-1", "--format=%ct", "--", "app/src"],
+                capture_output=True, text=True, timeout=60)
+            _eng = float((_r.stdout or "").strip()) if _r.returncode == 0 and _r.stdout.strip() else None
+            if _t is not None and _eng is not None and _t >= _eng:
+                _MANIFEST_CACHE["map"] = _docs if isinstance(_docs, dict) else {}
+        except Exception:
+            _MANIFEST_CACHE["map"] = {}
+    return _MANIFEST_CACHE["map"].get(name)
+
+
 def _record_current(name, d):
     """Does this stored record describe the document as this build emits it now?
 
@@ -356,6 +415,17 @@ def _record_current(name, d):
         # this pod has, exactly as a record from before `docxml` existed already does. The report
         # prints how many rows are current on that weaker evidence, so nobody reads it as a byte
         # proof. When the document IS built nothing changes: the bytes still decide.
+        #
+        # AND BEFORE THE ENGINE STRING, THE COMMITTED MANIFEST OF THE BUILD - because the engine
+        # string is the weakest evidence in the room and it made the GATE pod-dependent. Measured
+        # 25 Dec on two clones of one commit: 17 frozen rows open on a built pod, 19 on a fresh
+        # clone, the two extra being regression rows whose `docxml` is the hash the tree's build
+        # emits. `_manifest_docxml` answers with that hash from HEAD's committed manifest when the
+        # manifest is not older than the newest engine commit; None otherwise, and the engine rule
+        # below still decides exactly as it did. Nothing changes when the document IS built.
+        mf = _manifest_docxml(name)
+        if mf:
+            return mf == was
         return _same_engine(d.get("engine"), _engine_now())
     return _same_engine(d.get("engine"), _engine_now())
 
