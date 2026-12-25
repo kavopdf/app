@@ -1125,6 +1125,9 @@
    "defeB-03"
   ],
   "docs_improved": 0,
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "class": "",
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 13.1,
