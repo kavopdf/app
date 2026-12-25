@@ -10,5 +10,8 @@
   "defeA-03",
   "defeB-03"
  ],
- "docs_improved": 0
+ "docs_improved": 0,
+ "obstacles_cleared": 0,
+ "needs_human": 0,
+ "class": ""
 }
