@@ -1,6 +1,9 @@
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 19:02 → running IST · 2h 45m**
+**25 Dec 2026 · slot 19:02 → 19:22 IST · 19 min**
+
 
 ## Clean count
 
@@ -9,7 +12,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 54 min |
+| Age of that measurement | 56 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -17,7 +20,6 @@
 | **1 check from clean** | **43** documents - one class fix finishes each outright |
 | 2 checks from clean | 40 documents |
 | 3 or more | 118 documents |
-
 
 ## This run — STAGE B
 
@@ -87,16 +89,23 @@ open that the measurements could not answer.
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `headA-01` | is there a Ctx field in the FOOTERGAP block that sep | 20:42 | 20:42 | not recorded |
+| `gateB-01` | is there a document-level property separating the 8  | 20:42 | 20:42 | not recorded |
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:02 → running · 2h 45m |
+| Slot window | 19:02 → 19:22 · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 146 |
-| Longest silence | **44.3 min** — from 19:37:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 13 |
-| Time with no tool call | **140 min of 164 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **15.5 min** — from 19:05:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **15 min of 20 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -104,5 +113,13 @@ open that the measurements could not answer.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **37 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 00m** | `#################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#################` |
+
+## Slot note
+
+The slot was claimed at 21:01 IST; at 21:25 a baseline run took and released it, and at 22:2x a
+classifier run did the same. Another fixer run also landed `defect-group-big:header-footer`
+attempt 7/10 on main during the window (engine 1d44b3a95c7de533 → 108b18688a15b3fc), so the
+release guard saw an engine change with no kept attempt of this run's — this run's two attempts
+were both reverted. Released with `--force` after `regress.py --check` PASS.

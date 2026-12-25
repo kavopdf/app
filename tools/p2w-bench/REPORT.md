@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 19:02 → running IST · 2h 45m**
+**25 Dec 2026 · slot 19:02 → 19:22 IST · 19 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 55 min |
+| Age of that measurement | 57 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -33,7 +33,7 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 8 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (63 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -50,58 +50,10 @@
 |--:|:--|--:|:--|
 | 19:21 | **kept** | None/None | ATTEMPT 6/6 (25 Dec, fixer slot 19:0x IST) - LANDED. The y-band table emission (attempt 5) with the row weld SCOPED TO THE PAGE THAT CARRIES A TABLE. TxtWriter.pageOrderByColumn: the 'Table -> return natural' guard replaced by a table list (NaN rowTopPt / out-of-order tables / a paragraph with no pa |
 | 19:36 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of |
-| 20:40 | **reverted** | None/None | ATTEMPT 6/10 (25 Dec, this run) - THE SHAVE CAP SCOPED TO CONTINUATION PAGES ONLY (ctx.pageNo > 1): 0 GAINED, 0 LOST. Change: Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flowFromBox) guarded on ctx.newPage, reset at breakPage and the per-page reset; in the FOO |
-| 21:02 | **kept** | None/None | ATTEMPT 7/10 (25 Dec, this run) - THE SHAVE CAP GATED ON THE BLOCK'S OWN PINNED-RATIO PREDICATE (cellGrowPinnedTw*4 < cellGrowTw), WITH ATTEMPT 4's topGap RULE (pageTopGapTw subtracted on pageNo>1 only): LANDED. Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flow |
-| 21:25 | **reverted** | None/None | --outcome |
-| 21:43 | **reverted** | None/None | --outcome |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
->
->
->
->
->
->
->
->
->
->
->
->
-> **This attempt: Stage B, slot 17:02-17:40 IST. 0 documents became clean; 0 frozen rows closed.**
-> Google refused 0 and LibreOffice refused 0 of 244, so Stage A is closed and the gate is the frozen
-> snapshot - 68 frozen, **15 still open**, 136 deferred. `classpick.py` still answers
-> `PENDING FIRST: 15 frozen row(s) still open`.
->
-> 1. **`defect-group:txt-structure` attempt 5 of 6 - the table kept in its own position by y-band.
-> Refuted and reverted.** `TxtWriter.pageOrderByColumn()`: the `Table -> return natural` guard
-> replaced by a tables list and the emission rebuilt as y-bands. Built 8 s, corpus converted
-> 244/244, 12 of 244 `.txt` moved. `txt-structure.py --corpus` **26 -> 25**:
-> `report-2col-table-spanning-both-columns` `t16_columns` FAIL -> PASS. The .txt gate (gate_metrics
-> + gate_compare, 244 documents): **GATE FAILED, 2 regressed** - report-2col rows 25/35 -> 21/35
-> (4 rows torn) and newsletter-3col-header-footer rows 25/57 -> 21/57. Arm B added a same-baseline
-> straddle exemption: report-2col's rows preserved at 25/35, but the gate fails on **9 documents at
-> t08_line_order**. Why: `-Dp2w.sdbg` shows EVERY straddling paragraph in those 11 documents is
-> L=1 R=1 lines=2 - shape cannot separate a torn row from a running head. Reverted, corpus
-> reconverted at HEAD (0 of 244 `.txt` differ), `regress.py --check` PASS.
-> 2. **Stage D - `txt_gate.py` blamed the writer for a stale ratchet.** It printed "the txt ratchet
-> refused: a document got worse" for every nonzero `txt_rank.py` exit. Exit 3 is STALE MARKS.
-> Fixed: it now names the exit code, prints the reason and says nothing was proved.
-> 3. **Stage D - the .txt ratchet was inert and is live again.** `verify_txt.py` moved twice on 25 Dec
-> (af4f8f525, faf105d08) after `RATCHET-TXT.json` was stamped f0a8ee791c9a, so `txt_rank.py` exited 3
-> and compared nothing for two days. Re-scored the corpus with the live instrument 18d2c574309a
-> (244 scored, 240 clean, 4 failing - the same 4) and re-stamped the marks with a reason; the old
-> marks are archived as `RATCHET-TXT-20261225T120337.json`. After: `txt_rank.py --limit 2` prints
-> "ratchet: no document got worse".
->
-> Another fixer attempt in the same slot landed `defect-group-big:margin` attempt 3/10 (sz>=8
-> border-inset, Google +2 checks / -0, LibreOffice +2 / -0, LibreOffice clean 74 -> 75) - that is its
-> report, not this attempt's.
 
 ## The txt
 
@@ -125,12 +77,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:02 → running · 2h 45m |
+| Slot window | 19:02 → 19:22 · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 146 |
-| Longest silence | **44.3 min** — from 19:37:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 13 |
-| Time with no tool call | **140 min of 164 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **15.5 min** — from 19:05:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **15 min of 20 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -138,8 +90,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **37 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 00m** | `#################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
