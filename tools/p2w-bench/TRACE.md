@@ -8,8 +8,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:16 | fixer | build-engine | started |
 | 25 Dec 01:16 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:16 | fixer | build-engine | started |
-| 25 Dec 01:16 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:16 | fixer | attempt | defect-group-big:gate -> lead (0/? moved) |
 | 25 Dec 01:16 | fixer | build-engine | started |
 | 25 Dec 01:16 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +404,5 @@
 | 25 Dec 07:45 | fixer | build-engine | engine built in 7s |
 | 25 Dec 07:48 | classifier | build-engine | started |
 | 25 Dec 07:48 | classifier | build-engine | engine unchanged, compile skipped |
+| 25 Dec 07:49 | classifier | build-engine | started |
+| 25 Dec 07:49 | classifier | build-engine | engine unchanged, compile skipped |
