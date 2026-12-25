@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 04:00 → running IST · 32 min**
+**26 Dec 2026 · slot 04:00 → running IST · 39 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 146 min |
+| Age of that measurement | 152 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,7 +33,7 @@
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries chargapcap-discr, headnext-arm-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (50 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -49,6 +49,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 04:28 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, this run) - THE BANDROW-GATED GAP-CAP ARM (new approach; attempt 2's ungated gap-cap refused 2 docs at every dose). Change: gapCapTwEff reading -Dp2w.gapcap plus a new Ctx.bandRow latched true in columnPage() (n>=2) and cleared in the per-page reset; gapCapTwEff returns the old |
+| 04:39 | **reverted** | None/None | ATTEMPT 8/10 (26 Dec, this run) - THE MULTI-PAGE SECTION-FOOTER HOIST (the lever the 26 Dec agent read named as the one untried arm; attempts 1-7 were all shave-cap variants). Change: footPartMulti() - for a multi-page document, split the body at the w:br w:type=page paragraphs, take each page's las |
 
 ## Why nothing moved, in this run's own words
 
@@ -56,6 +57,8 @@
 
 ### The run before this one said
 
+>
+>
 > Why nothing moved this run.
 >
 > I took the smallest own-check set among the twelve frozen rows - the field row, whose check
@@ -110,12 +113,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 32 min |
+| Slot window | 04:00 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 30 |
 | Longest silence | **15.0 min** — from 04:13:13, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 32 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **33 min of 38 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,8 +126,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

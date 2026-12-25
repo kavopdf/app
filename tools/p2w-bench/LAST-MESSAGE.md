@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 04:00 → running IST · 32 min**
+**26 Dec 2026 · slot 04:00 → running IST · 39 min**
 
 ## Stage
 
@@ -10,44 +10,52 @@ gates: google 0 of 244, libreoffice 0 of 244"), so Stage A is clear. `classpick.
 open** — the same twelve as the run before: chars-missing, column, encoding, field, font, table,
 audit, colour, header-footer, image, margin, stamp.
 
-## The attempt this run — `defect-group-big:chars-missing` attempt 3/10 (reverted)
+## The attempts this run — two, both reverted
 
-**The bandRow-gated gap-cap arm.** `gapCapTwEff` (`-Dp2w.gapcap=20000`, re-derived onto HEAD) plus a
-new `Ctx.bandRow` latched in `columnPage()` and cleared per page; `gapCapTwEff` returns the old
-`GAP_CAP_TW` on a band-row page. Engine `8bde57489fa5a25a`, corpus converted 244/244.
+**1. `defect-group-big:chars-missing` attempt 3/10 — the bandRow-gated gap-cap arm.** `gapCapTwEff`
+(`-Dp2w.gapcap=20000`, re-derived onto HEAD) plus a new `Ctx.bandRow` latched in `columnPage()`;
+`gapCapTwEff` returns the old `GAP_CAP_TW` on a band-row page. Engine `8bde57489fa5a25a`, 244
+converted. **Only 2 of 244 `word/document.xml` moved** — the gate blocks 8 of the 10 carriers,
+because the gainers are band-row pages too. Google (`gcheck` `p2w-gapcap-bandrow-26dec`, suffix
+`gcapbr26`, 2 of 2 scored, 0 refused): `330_cad_drawing_sheet` 43/47 → **45/47**;
+`Prakashan_Print_Fidelity_Handbook` 29/47 → **28/47** (LOST `23_line_pitch`). One document worse →
+reverted.
 
-Measured: **only 2 of 244 `word/document.xml` moved** — the gate blocks 8 of the 10 carriers,
-because the gainers are band-row pages too (`debugCols`: bandRow=1 on 1 page of `20_numbered_list`,
-1 of `magazine-2col`, 2 of `newspaper`). Google (`gcheck` release `p2w-gapcap-bandrow-26dec`,
-suffix `gcapbr26`, 2 of 2 scored, 0 refused): `330_cad_drawing_sheet` 43/47 → **45/47** (gained
-`04_chars_missing`, `45_char_accuracy`); `Prakashan_Print_Fidelity_Handbook` 29/47 → **28/47**
-(LOST `23_line_pitch`). Refusals 0 → 0, clean 28 → 28, **one document worse → reverted**, engine
-back at `108b18688a15b3fc`, `regress.py --check` PASS.
+**2. `defect-group-big:header-footer` attempt 9/10 — the multi-page section-footer hoist** (the
+lever the 26 Dec agent read named). `footPartMulti()`: per page, the last flow-text paragraph is a
+running foot when its digit-normalised text repeats on every page and it sits in the foot band; all
+are removed from the body and one footer part is emitted. Engine `68e2e26dceefaf72`, 4 of 244 moved.
+Google (`gcheck` `p2w-footpart-multi-26dec`, suffix `fpm26a`, 4 of 4 scored, 0 refused): **all four
+gained `44_header_footer` and all four lost `04_chars_missing` + `05_chars_extra`** —
+`form16-part-b` 44/47 → 43/47, `gst-invoice-multipage-item-table` 44/47 → 43/47,
+`mutual-fund-statement` 42/47 → 41/47, `table-across-page-break-repeated-header` 44/47 → 43/47.
+The footer part's text is not in Google's export text layer. Net −1 check on each → reverted.
 
-**A duplicate attempt, recorded and then undone.** Before that this run rebuilt the **ungated**
-gap-cap arm — which is exactly attempt 2/10 (25 Dec 19:36). I had read the 25 Dec agent finding,
-which predates attempt 2, and did not check the ledger's last history entry first. Same result at
-doses 20000 and 4800 (`20_numbered_list` 6 → **0 CLEAN**, `magazine-2col` 9 → 4, `330` 4 → 2;
-`newspaper-2col-fullwidth-headline` 1 → 2 pages and `Prakashan` 10 → 11 pages **REFUSED** at both
-doses). `skip.py --attempt` was called and undone (`git checkout HEAD -- ATTEMPTS.json`): the
-ledger stays at 2 before attempt 3, because an attempt must be a different approach. Written up in
+**A duplicate attempt, recorded and then undone.** Before attempt 3 this run rebuilt the **ungated**
+gap-cap arm — exactly attempt 2/10 (25 Dec 19:36). I had read the 25 Dec agent finding, which
+predates attempt 2, and did not check the ledger's last history entry first. Same result at doses
+20000 and 4800 (`20_numbered_list` 6 → **0 CLEAN**; `newspaper-2col-fullwidth-headline` 1 → 2 pages
+and `Prakashan` 10 → 11 pages **REFUSED** at both doses). `skip.py --attempt` was called and undone
+(`git checkout HEAD -- ATTEMPTS.json`): the ledger stayed at 2 before attempt 3. Written up in
 `FINDINGS/26DEC-CHARS-MISSING-GAP-CAP-ARM-REPLICATED-SAME-AS-ATTEMPT-2-26DEC-fixer.md`.
+
+Both arms reverted; the tree is at HEAD (`108b18688a15b3fc`), `regress.py --check` PASS.
 
 ## Subagents — two, both read-only, both landed
 
 | Agent | Question | What it found |
 |---|---|---|
-| `chargapcap-discriminator-01` | is there a Ctx field / page property that separates the 7 gainers of the gap-cap arm from its 2 refusers? | **YES: the page is written by `columnPage()` as a fixed-height column-band layout-table row** (`w:cantSplit` + `w:hRule="exact"`), needs one `Ctx.bandRow`. The structural claim was then **measured false** by attempt 3 — the gainers are band-row pages too. |
-| `headnext-arm-01` | `defect-group-big:header-footer` (8/10) — is there ONE untried lever left for the 29 documents still failing `44_header_footer`? | **YES: the multi-page section-footer hoist** — widen `footPart()` (`DocxWriter.java:3616`) past its single-page guard (`:3568`) with a per-page measured foot band. No attempt 1–7 touched it (all seven are shave-cap variants). Caveat: accidentally un-gated once (row `open:form16-part-b` attempt 3, 22 Dec, reverted) and collapsed 4 documents' page counts, so the four guards must be re-derived per page. Untried this run — the next attempt on that row. |
+| `chargapcap-discriminator-01` | is there a Ctx field / page property that separates the 7 gainers of the gap-cap arm from its 2 refusers? | **YES: the page is written by `columnPage()` as a fixed-height column-band layout-table row** (`w:cantSplit` + `w:hRule="exact"`), needs one `Ctx.bandRow`. Measured false by attempt 3 — the gainers are band-row pages too. |
+| `headnext-arm-01` | `defect-group-big:header-footer` — is there ONE untried lever left for the 29 documents still failing `44_header_footer`? | **YES: the multi-page section-footer hoist** — widen `footPart()` past its single-page guard with a per-page measured foot band. Acted on as attempt 9/10: it clears `44_header_footer` on 4 of 4 and costs `04`/`05` on the same 4. |
 
 ## What remains
 
-12 frozen rows still open (unchanged). Attempts: chars-missing 3/10 (this run), column 3/10,
-encoding 1/10, field 3/10, font 3/10, table 5/10, audit 3/6, colour 3/6, header-footer 8/10,
-image 2/6, margin 5/10, stamp 1/10. The next run's first arm is named:
-`defect-group-big:header-footer` attempt 8/10 — the multi-page section-footer hoist
-(`FINDINGS/26DEC-headerfooter-next-arm-agent.md`). `chars-missing` must not re-spend the ungated
-gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
+12 frozen rows still open (unchanged). Attempts: chars-missing 3/10, column 3/10, encoding 1/10,
+field 3/10, font 3/10, table 5/10, audit 3/6, colour 3/6, header-footer 9/10, image 2/6,
+margin 5/10, stamp 1/10. Named next arms: the header-footer hoist must keep the foot text in the
+body (a body paragraph placed by a measured per-page `w:before`, not a footer part);
+`chars-missing` must not re-spend the ungated gap-cap (attempt 2), its dose sweep, or the bandRow
+gate (attempt 3).
 
 
 
@@ -59,7 +67,7 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 146 min |
+| Age of that measurement | 152 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -79,7 +87,7 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries chargapcap-discr, headnext-arm-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (50 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -95,6 +103,7 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 04:28 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, this run) - THE BANDROW-GATED GAP-CAP ARM (new approach; attempt 2's ungated gap-cap refused 2 docs at every dose). Change: gapCapTwEff reading -Dp2w.gapcap plus a new Ctx.bandRow latched true in columnPage() (n>=2) and cleared in the per-page reset; gapCapTwEff returns the old |
+| 04:39 | **reverted** | None/None | ATTEMPT 8/10 (26 Dec, this run) - THE MULTI-PAGE SECTION-FOOTER HOIST (the lever the 26 Dec agent read named as the one untried arm; attempts 1-7 were all shave-cap variants). Change: footPartMulti() - for a multi-page document, split the body at the w:br w:type=page paragraphs, take each page's las |
 
 ## Why nothing moved, in this run's own words
 
@@ -102,6 +111,8 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 
 ### The run before this one said
 
+>
+>
 > Why nothing moved this run.
 >
 > I took the smallest own-check set among the twelve frozen rows - the field row, whose check
@@ -156,12 +167,12 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 32 min |
+| Slot window | 04:00 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
+| Tool beats | 30 |
 | Longest silence | **15.0 min** — from 04:13:13, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 32 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **33 min of 38 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,8 +180,8 @@ gap-cap (attempt 2), its dose sweep, or the bandRow gate (attempt 3).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
