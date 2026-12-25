@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-05 | defect-group:header-footer | A | census of the 30 documents failing 44_header_footer: single vs multi p | 13:56 | 08:20 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
-| defeB-06 | defect-group:header-footer | B | does the DocxWriter model carry the continuation-page top gap, and whi | 13:56 | 08:52 | landed | FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md |
 | frozA-01 | frozen-row readiness audit | A | which of the 21 open frozen rows is closest to closable: header-footer | 15:56 | 15:47 | running |  |
 | contB-01 | continuation-page top gap in DocxWriter | B | read-only code read: four topGap sites, firstGapCapTw, FOOTERGAP block | 15:56 | 15:49 | running |  |
 | defeA-06 | defect-group-big:annotation | A | is there a landable candidate left in the annotation group | 17:31 | no landable candidate: .txt side and markup ink already in the tree | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | defeB-04 | defect-group-big:chars-missing | B | what is the one unrefuted engine change in the chars-missing group | 09:48 | gap-cap-alone arm re-derived onto HEAD | running |  |
 | measA-01 | measurement | A | is the page-fit decision record committed and does a fresh clone re-de | 12:34 | 06:33 | landed | tools/p2w-bench/FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md |
 | textB-01 | textposition | B | what is the one next unrefuted arm for defect-group-big:text-position | 12:34 | 06:33 | landed | tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md |
+| defeA-10 | defect-group-big:header-footer ratchet audit | A | does google_safe --check refuse the w:before-any rise 69->70 / 62->63  | 18:34 | 18:10 | running |  |
+| headB-01 | header-footer cap discriminator | B | is there a Ctx field in the FOOTERGAP block that separates balance-she | 18:34 | 19:55 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:21` attempt 2 on defect-group-big:measurement -> lead
-- `01:33` agent deployed: defect-group-big:gate / B - is the frozen snapshot count right and are any of the 18 open rows already close
 - `01:33` agent deployed: defect-group-big:measurement / C - is the 18_displacement check measuring the right quantity on the 44 one-check do
 - `01:37` attempt 5 on defect-group-big:gate -> lead
 - `04:25` attempt 3 on defect-group:colour -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:34` agent deployed: textposition / B - what is the one next unrefuted arm for defect-group-big:text-position
 - `12:34` agent landed: measA-01 /  -> tools/p2w-bench/FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md
 - `12:34` agent landed: textB-01 /  -> tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md
+- `18:34` agent deployed: defect-group-big:header-footer ratchet audit / A - does google_safe --check refuse the w:before-any rise 69->70 / 62->63 and is --m
+- `18:34` agent deployed: header-footer cap discriminator / B - is there a Ctx field in the FOOTERGAP block that separates balance-sheet (gain) 
 
 ## Where the rest of the state lives
 

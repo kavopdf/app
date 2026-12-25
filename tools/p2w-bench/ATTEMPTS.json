@@ -2537,7 +2537,7 @@
   "state": "open"
  },
  "defect-group-big:header-footer": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-24 15:53",
@@ -2565,10 +2565,15 @@
     "at": "2026-12-25 18:21",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (25 Dec, fixer slot 18:0x IST) - THE FOOTERGAP SHAVE CAP (attempt 3's change) REBUILT AND MEASURED ON ALL 31 MOVED DOCUMENTS IN GOOGLE: IT CLEARS 44_header_footer ON balance-sheet-and-profit-loss (45/47 -> 46/47) AND TURNS 360_restaurant_menu INTO A GOOGLE PAGE-COUNT REFUSAL (1 -> 2 pages, want 1). Change: Ctx.pageTopGapTw = the emitted fit[0] of the page's first paragraph (set at both fit sites guarded on ctx.newPage; reset at breakPage, the per-page reset and both rewrite resets); in the FOOTERGAP block shaveCapTw = max(0, min(cellGrowTw, min(overrunTw, footBottomTw - round(0.90*pageBudgetTw) - (pageNo>1 ? pageTopGapTw : 0)))) handed to shaveBandGap, shaveLastGap, shaveFootRow. Built (engine b1959e5a5a0a1afd), corpus converted 244/244, 31 of 244 word/document.xml moved vs the store. Google measured on all 31 through release p2w-hfcap2-25dec (gcheck --suffix hfcap2a): 1 gain (balance-sheet-and-profit-loss 44_header_footer), 0 documents lose a check, AND 1 NEW REFUSAL 360_restaurant_menu 2 pages for 1 (debugFlow: grow=2336 gave=568 cap=568 topGap=1190 footBottomPt=785.9795) - attempt 3 measured only 3 of its 32 moved documents and never saw this one. The w:before-any rise on 326 (69->70) and 381 (62->63) is unchanged from attempt 3. Google refused 0 -> 1, so NOT LANDED: DocxWriter.java reverted, engine rebuilt, corpus reconverted 244/244 at 1d44b3a95c7de533, the 31 gverify and 31 gverify-lo records restored from git; gverify --report: 28 clean google / 75 clean libreoffice / refused 0 and 0; regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-25 18:34",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (25 Dec, fixer slot 18:0x IST) - THE PINNED-RESIDUE GATE: cap the FOOTERGAP shave only where the residue the cap leaves is growth the renderer will not apply (shaveCapTw < ctx.cellGrowPinnedTw -> drop the cap). Built on attempt 4's finding (31 docs measured: cap clears 44_header_footer on balance-sheet-and-profit-loss 45/47 -> 46/47 and refuses 360_restaurant_menu 1 -> 2 pages). DebugFlow: 326 grow=2848 pinned=2344 cap 288 -> cap dropped, gave 2848; 360 grow=2336 pinned=2005 cap 568 -> dropped, gave 2336; 381 grow=2004 pinned=1388 cap 488 -> dropped, gave 2004; balance-sheet p1 grow=4000 pinned=446 cap 1177 -> cap applies gave 1177; balance-sheet p2 grow=3520 pinned=377 cap 137 -> cap DROPPED, gave 3520. Built (engine 1b1ccdcddb1f90a1), corpus converted 244/244, 14 of 244 word/document.xml moved. Google measured on all 14 through release p2w-hfcap3-25dec (gcheck --suffix hfcap3a, 14 of 14 scored): 0 gained, 0 lost, 0 refused - balance-sheet-and-profit-loss is still 45/47 with 44_header_footer failing, because its page 2 (pinned 377 > cap 137) is where the gain came from and the gate drops the cap there. The refusal is gone and so is the gain: the gate is a no-op in Google. NOT LANDED: DocxWriter.java reverted, engine rebuilt, corpus reconverted 244/244 at 1d44b3a95c7de533, the 14 gverify + 14 gverify-lo records restored from git."
    }
   ],
   "last": "25 Dec 05:10",
-  "last_attempt": "2026-12-25T12:51Z",
+  "last_attempt": "2026-12-25T13:04Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "reverted"

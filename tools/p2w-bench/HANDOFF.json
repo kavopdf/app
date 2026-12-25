@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-05",
-   "class": "defect-group:header-footer",
-   "angle": "A",
-   "question": "census of the 30 documents failing 44_header_footer: single vs multi page, near-clean list, refuted levers",
-   "expected": "08:20",
-   "deployed": "13:56",
-   "status": "landed",
-   "finding": "FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md",
-   "deployed_at": "2026-12-24T13:56",
-   "landed_at": "2026-12-24T13:56"
-  },
-  {
-   "id": "defeB-06",
-   "class": "defect-group:header-footer",
-   "angle": "B",
-   "question": "does the DocxWriter model carry the continuation-page top gap, and which Ctx field could a band cap use",
-   "expected": "08:52",
-   "deployed": "13:56",
-   "status": "landed",
-   "finding": "FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md",
-   "deployed_at": "2026-12-24T13:56",
-   "landed_at": "2026-12-24T13:56"
-  },
-  {
    "id": "frozA-01",
    "class": "frozen-row readiness audit",
    "angle": "A",
@@ -278,6 +254,28 @@
    "finding": "tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md",
    "deployed_at": "2026-12-25T12:34",
    "landed_at": "2026-12-25T12:34"
+  },
+  {
+   "id": "defeA-10",
+   "class": "defect-group-big:header-footer ratchet audit",
+   "angle": "A",
+   "question": "does google_safe --check refuse the w:before-any rise 69->70 / 62->63 and is --mark --reason the designed path",
+   "expected": "18:10",
+   "deployed": "18:34",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-25T18:34"
+  },
+  {
+   "id": "headB-01",
+   "class": "header-footer cap discriminator",
+   "angle": "B",
+   "question": "is there a Ctx field in the FOOTERGAP block that separates balance-sheet (gain) from 360 (refusal) - answer: cellGrowPinnedTw, but it drops the cap on balance-sheet page 2 too",
+   "expected": "19:55",
+   "deployed": "18:34",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-25T18:34"
   }
  ],
  "context": "STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).",
@@ -391,17 +389,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "05:20",
-   "text": "attempt 3 on defect-group-big:ledger -> lead"
-  },
-  {
-   "at": "05:25",
-   "text": "attempt 4 on defect-group-big:ledger -> lead"
-  },
   {
    "at": "05:27",
    "text": "agent deployed: defect-group-big:ledger / A - sweep all 219 tools for a third re-implementation of the frozen-open or refusal "
@@ -633,6 +623,14 @@
   {
    "at": "12:34",
    "text": "agent landed: textB-01 /  -> tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md"
+  },
+  {
+   "at": "18:34",
+   "text": "agent deployed: defect-group-big:header-footer ratchet audit / A - does google_safe --check refuse the w:before-any rise 69->70 / 62->63 and is --m"
+  },
+  {
+   "at": "18:34",
+   "text": "agent deployed: header-footer cap discriminator / B - is there a Ctx field in the FOOTERGAP block that separates balance-sheet (gain) "
   }
  ],
  "plan": "",
