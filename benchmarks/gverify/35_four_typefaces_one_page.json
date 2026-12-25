@@ -2,7 +2,8 @@
  "name": "35_four_typefaces_one_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:08:52",
+ "at": "2026-12-25T16:59:56",
+ "docxml": "10b2f9ecc018648bea729b7db98710ee16f0797e62b7990c2cd16db41e593abe",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -274,7 +275,6 @@
    }
   ]
  },
- "docxml": "10b2f9ecc018648bea729b7db98710ee16f0797e62b7990c2cd16db41e593abe",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "108b18688a15b3fc",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

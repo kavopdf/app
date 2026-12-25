@@ -2,7 +2,8 @@
  "name": "362_price_list_dense",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T14:44:51",
+ "at": "2026-12-25T17:00:06",
+ "docxml": "60d2350525d243fb165e1dfd881f8a124560a2ccf25a3fa2390c154c227a5a92",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -273,7 +274,6 @@
    }
   ]
  },
- "docxml": "60d2350525d243fb165e1dfd881f8a124560a2ccf25a3fa2390c154c227a5a92",
- "engine": "ded5e02b6021dfbd",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "108b18688a15b3fc",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

@@ -2,7 +2,8 @@
  "name": "361_product_catalogue_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:04:53",
+ "at": "2026-12-25T17:00:02",
+ "docxml": "5e240c234b862587cd7a2cccdd792d6749ecf6e0d865377fa8aca86d03bedf26",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -226,7 +227,6 @@
    }
   ]
  },
- "docxml": "5e240c234b862587cd7a2cccdd792d6749ecf6e0d865377fa8aca86d03bedf26",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "108b18688a15b3fc",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

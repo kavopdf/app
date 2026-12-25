@@ -4,7 +4,6 @@
 | 24 Dec 21:46 | fixer | slot claimed - fixer running |
 | 24 Dec 21:46 | fixer | slot claimed - fixer running |
 | 24 Dec 21:46 | fixer | slot claimed - fixer running |
-| 24 Dec 21:46 | fixer | slot claimed - fixer running |
 | 24 Dec 23:05 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
