@@ -54,13 +54,21 @@ Diffed `word/document.xml` for `table-with-merged-cells` between HEAD's build an
 so the measure GREW by 0.5 pt — a re-wrap cannot be the cause, and the guard's estimate was
 right about every one of them.
 
-`23_line_pitch` (verify_google.py:6620) pairs consecutive baselines **inside a column bucket**,
-and the bucket is `round(x/2)*2` — 2 pt wide. A 0.5 pt x shift moves a cell's line from one
-bucket to the neighbour, the paired gaps change population, and the median difference crosses
-the 1.0 pt threshold. That is a threshold effect of the check, not a re-wrap, and no wrap-count
-guard can see it.
+`23_line_pitch` (verify_google.py:6620) pairs consecutive baselines inside a column bucket
+(`round(x/2)*2`). A first reading said the 0.5 pt shift flips a line into the neighbouring bucket
+and changes the paired-gap population. **That reading is NOT supported by the check's code** and a
+read-only sub-agent (this run) checked it: `pitch_pairs(src, gd)` takes `a = src` — the SOURCE PDF,
+which no engine change touches — and the b-side bucket key is used only in the `bestn < 2` gate
+(verify_google.py:6641-6646), never for pairing, which goes through the bucket-free `bidx`
+text→y index. With one paragraph per cell (91 cells, 91 paragraphs, no cell with differing
+`w:left`), a 0.5 pt shift can drop at most ~1 of ~78 pairs, so a median cannot cross 1.0 pt on it.
+**The mechanism of this loss is therefore UNESTABLISHED** — what is measured is only that the
+document went 46/47 -> 45/47 with `23_line_pitch` newly failing and that every changed paragraph
+differs by 10 twips of `w:ind` and nothing else. No check-level proof was attempted and the check
+was not touched.
 
-So the sz<8 route is closed for this lever. What would be left for the `w:sz=4` cells is a
+So the sz<8 route is closed for this lever, and the mechanism the next run would need is named
+above as unestablished rather than guessed. What would be left for the `w:sz=4` cells is a
 proof that the check is measuring the wrong thing on this document (a check-level finding, not
 an indent guard) — nothing was attempted on that here.
 
@@ -70,3 +78,17 @@ Source reverted, engine rebuilt at HEAD `108b18688a15b3fc`, corpus reconverted 2
 Google store restored to HEAD (the 80 arm records were measured on arm bytes and cannot
 describe this engine), `regress.py --check` PASS.
 `defect-group-big:margin` is **4 of 10 attempts**, still open; the snapshot still reads 13 open.
+
+## Sub-agents deployed this run (two, read-only)
+
+1. **23_line_pitch bucket-flip proof** — refuted the bucket-flip explanation above from the check's
+   own code (a-side is the source PDF; b-side buckets only gate `bestn < 2`; one paragraph per cell
+   so at most ~1 pair can drop). It also named the narrower general fix that would be legitimate
+   (match b lines by proximity to the a-column key instead of an independent bucket) and said it
+   must NOT be made on this evidence because it would not have rescued the arm.
+2. **Attempt-counter audit** — `ATTEMPTS.json` `defect-group-big:margin` is internally consistent
+   (attempts 4, history 4) and UNDER-counts by one: the run numbering reads 1, 2, 3, 4, 4, so a
+   fifth attempt (the 25 Dec attempt 2) was described but never written to history. The
+   `attempt 5/10` that skip.py printed is a cross-tier total: `attempts_for()` sums the sibling
+   keys `defect-group-big:margin` (4) + `defect-group:margin` (1) = 5 (skip.py:232-251, 474-481),
+   while the stored per-key counter is 4. No counter malfunction.
