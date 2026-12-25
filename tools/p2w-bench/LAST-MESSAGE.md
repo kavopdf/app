@@ -1,6 +1,68 @@
+# P2W Fixer — 25 Dec 2026 · slot 19:02 → running IST
+
+**STAGE B — the frozen snapshot.** Google refused **0 of 244**, LibreOffice refused **0 of 244**, so
+Stage A is closed. `snapshot.py`: 68 frozen, **14 still open**, 137 deferred — `classpick.py` answers
+`PENDING FIRST: 14 frozen row(s) still open`. Stage C is not open.
+
+**Google 28 of 244 pass every check offered · LibreOffice 75 of 244** (gverify.py --report, engine
+1d44b3a95c7de533). No document became clean this run; no document got worse.
+
+## This run
+
+| | |
+|:--|:--|
+| Row worked | `defect-group-big:header-footer`, attempt **6/10** (ledger now **7/10**) |
+| Patches in hand | 0 landed; 0 held. The one change built was measured and reverted. |
+| Rows closed | **0** (snapshot open 14 → 14) |
+| Attempts | **1** real attempt (below) |
+| Sub-agents | **2** deployed, both landed a finding in `tools/p2w-bench/FINDINGS/` |
+
+### The attempt: the FOOTERGAP shave cap scoped to continuation pages only — 0 gained, 0 lost, reverted
+
+Attempt 5's finding said the `44_header_footer` gain is on `balance-sheet-and-profit-loss` page 2
+and that no `pageNo` scope can separate it from `360_restaurant_menu`. A sub-agent read said the
+opposite: 360 is a **one-page** document, so `ctx.pageNo > 1` keeps the cap off it.
+
+Change: `Ctx.pageTopGapTw` = the emitted `fit[0]` of the page's first paragraph at both fit sites
+(`flowRow`, `flowFromBox`), reset at `breakPage` and the per-page reset; in the FOOTERGAP block
+`shaveBudgetTw = max(0, min(cellGrowTw, min(overrunTw, footBottomTw − round(0.90·pageBudgetTw) − pageTopGapTw)))`
+applied only when `ctx.pageNo > 1`. Built (8 s, engine 47ec1f76da083979), corpus converted 244/244
+(2.0 min), 10 of 244 docxml moved.
+
+Measured in Google (release `p2w-hfcap4-25dec`, `gcheck.py --suffix hfcap4a` + `hfcap4b`): **9 of 10
+scored, 0 gained, 0 lost, 0 refused.** `balance-sheet-and-profit-loss` is still **45/47**
+(`44_header_footer` still fails); `360_restaurant_menu` is byte-identical to HEAD (page 1 uncapped,
+no refusal). debugFlow: p1 grow=4000 gave=4000, p2 grow=3520 cap=137 gave=137.
+
+**It refutes attempt 5's page-2 claim**: the gain needs the page-1 cap too (attempt 4 capped p1 at
+1177), and 360 is page 1 — so no `pageNo` scope separates them. Reverted: engine rebuilt, corpus
+reconverted at 1d44b3a95c7de533 (1.8 min), `gverify.py --report` back to 28 of 244 passing every check in Google and 75 of 244 in LO, 0 refused
+both, commit gate PASS.
+
+### Sub-agents (2, both named questions)
+
+1. **headA-01** — is there a Ctx field in the FOOTERGAP block separating balance-sheet from 360?
+   → YES: `ctx.pageNo > 1` and `cellGrowPinnedTw·4 < cellGrowTw` both separate them on the recorded
+   numbers. `25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-…-agent.md`. The `pageNo` predicate was
+   this run's attempt and is now refuted; the ratio predicate is a different gate (it is the
+   block's own band gate).
+2. **gateB-01** — is there a recorded property separating the 8 autoflow gainers from the 5 losers?
+   → NO: every candidate (w:line, pitch, size, pgMar top, dy, dy/size, pages, med_dy) collides;
+   the per-document count of rewritten paragraphs is recorded for 3 documents only.
+   `25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-…-agent.md`.
+
+### What remains
+
+14 frozen rows still open (`defect-group-big:annotation/chars-missing/column/encoding/field/font/gate/table/margin/stamp/header-footer`,
+`defect-group:audit/colour/image`). Next on header-footer: the room test `pageInkBottomPt` /
+`pageRuledRowCount` (~DocxWriter.java:9294), the only discriminator named and not yet measured.
+Stage D: `selfcheck.py` — 219 tools, 0 broken, 0 raise.
+
+---
+
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 19:02 → running IST · 1h 41m**
+**25 Dec 2026 · slot 19:02 → running IST · 1h 42m**
 
 
 ## Clean count
@@ -10,7 +72,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 251 min |
+| Age of that measurement | 252 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -28,7 +90,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries headA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (62 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -55,6 +117,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -113,12 +177,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:02 → running · 1h 41m |
+| Slot window | 19:02 → running · 1h 42m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 71 |
+| Tool beats | 73 |
 | Longest silence | **44.3 min** — from 19:37:43, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **89 min of 100 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **89 min of 101 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
