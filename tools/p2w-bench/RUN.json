@@ -1,14 +1,14 @@
 {
- "started_ts": 1798185455.270022,
- "started": "13:27",
- "window_for_claim": 1798185455.270022,
- "ended_ts": null,
- "ended": null,
- "attempts": 1,
- "kept": 0,
  "agents": [
   "18_displacement lever audit",
   "txt failing docs audit"
  ],
- "docs_improved": 0
+ "attempts": 2,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "13:27",
+ "started_ts": 1798185455.270022,
+ "window_for_claim": 1798185455.270022
 }

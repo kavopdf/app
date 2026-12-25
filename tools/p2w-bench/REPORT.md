@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-25 11:57
+# Fixer report - 2026-12-25 13:27
 
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 11:57 → running IST · 2h 11m**
+**25 Dec 2026 · slot 13:27 → running IST · 52 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 96 min |
+| Age of that measurement | 107 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (56 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,11 +47,8 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:08 | **reverted** | None/None | ATTEMPT 8/10 (25 Dec, this run) - THE DECISION RECORD LANDED BY ATTEMPT 7 IS UNTRACKED, SO EVERY FRESH CLONE RE-DERIVES IT. tools/p2w-bench/PAGE-FIT-DECISIONS.jsonl is written by _pf_record to HERE (corpus-convert.py:699) and nothing commits it: git ls-files shows no .jsonl and git show HEAD:... fai |
-| 12:09 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec, this run) - THE RETRY IN _share5 IS BYPASSED BY AN EXCEPTION ON ATTEMPT 1. _share5 (corpus-convert.py) retries a render that came back with no share5, but the whole body sits inside try/except Exception: return None, so an exception from measure_doc on attempt 1 leaves the loop |
-| 12:27 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec, this run) - THE PER-FACE AUTO BOX WITH THE PAGE-SUM TERM: 3 GAINED, 1 LOST, 0 REFUSALS. Arm: DocxWriter.autoEmFor(face) from -Dp2w.autoEmFace=Face=em (empty by default); spacing() gains a face overload so boxTw = round(autoEmFor(face)*size*TWIPS_PER_PT); the four call sites pas |
-| 12:39 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, this run) - THE DECISION RECORD RESOLVES A DUPLICATE KEY BACKWARDS. _pf_record refuses to rewrite a key it already has (first measurement wins) but _pf_decisions overwrote on every line, so a key appended twice by two workers resolved to the LAST line. Measured on a file with  |
 | 14:04 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 13:19 IST) - THE EXACT-LINE-BOX PASS ON THE WHOLE POPULATION IT REACHES, DEFAULT ON: 35 DOCUMENTS GAIN A CHECK, 4 LOSE ONE, 0 REFUSALS, GOOGLE CLEAN 28 -> 29. Change: tools/p2w-bench/linebox.py enabled() default P2W_LINEBOX 0 -> 1 (tier 2 stays off), so the corpus p |
+| 14:18 | **reverted** | None/None | ATTEMPT 4/6 (25 Dec, fixer slot 13:19 IST) - THE TABLE GUARD IN pageOrderByColumn: THE TAIL SCOPE IS INERT, REMOVING IT CLEARS ONE t16 AND BREAKS THAT DOCUMENT'S OWN ROWS. Change: TxtWriter.pageOrderByColumn() no longer returns the page on the first PdfToWord.Table (TxtWriter.java:788). Variant A (o |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,12 +57,6 @@
 > document is clean on the tree. The clean count is 28 before and 28 after: the work this run did was to
 > measure a class that had never been measured whole (the 19 solo-18 documents that carry an exact line
 > box below Google's floor) and to close one frozen row at its attempt limit.
-
-### The run before this one said
-
->
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -82,19 +73,19 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `measA-01` | is the page-fit decision record committed and does a | 12:34 | 12:34 | not recorded |
-| `textB-01` | what is the one next unrefuted arm for defect-group- | 12:34 | 12:34 | not recorded |
+| `18_displacement lever audit` | Explore | 14:10 | - | not recorded |
+| `txt failing docs audit` | Explore | 14:10 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:57 → running · 2h 11m |
+| Slot window | 13:27 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
-| Longest silence | **41.8 min** — from 12:39:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **114 min of 129 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **24.5 min** — from 13:39:28, after `Stage B: text-position attempt 10/10 - measuring linebox tier1 on the ` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **44 min of 51 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -102,9 +93,14 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **23 min** | `####` |
-| build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 43m** | `##################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **41 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 4 min, last heartbeat`
+- `Stage B attempt recorded and reported; releasing the slot`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
