@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**25 Dec 2026 · 18:15 IST**
+**25 Dec 2026 · 21:15 IST**
 
-> One stage is stopped: txt. The .txt table predates the engine that landed at 17:32 IST, and its only feeder, the hourly gverify cron, stood down at 09:36 while the stage was fix.
+> Nothing is stopped: all five stages read done or moving, and txt is moving again. The clean count on the engine in the tree is 0 of 244 and the evidence is STALE. The stall is past a day; the decision is recorded below.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine 1d44b3a95c7de533, newest measurement 16:32 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) carry a different engine: do not quote this as the current count; measure, then read it again.
+truthnow.py: **clean 0 of 244** on engine 108b18688a15b3fc, newest measurement 20:53 IST. **STALE** - 28 row(s) carry a different engine (the 28 clean rows sit on f909929be1cbc03c). Do not quote 28 as the current count; measure, then read it again.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 9 of 244 | 0.7 h |
-| matrix | done | 244 of 244 | 0.7 h |
-| classify | waiting |  | 0.5 h |
-| fix | moving | 3 attempt(s) in 3 h | 0.7 h |
-| txt | **stopped** | 240 clean, 4 failing | 13.0 h |
+| measure-google | done | 244 of 244 | 0.2 h |
+| matrix | done | 244 of 244 | 0.2 h |
+| classify | moving |  | 3.5 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 240 clean, 4 failing | 2.9 h |
 
-health.py --stalled exits 1: STOPPED: txt. measure-google reads unreadable in this pod only because the corpus is not built here (no corpus PDFs on this pod); health.py says that is a corpus that is not built here, not a stage that stopped.
+health.py --stalled exits 0: nothing is stopped. txt is moving again - the .txt table was re-scored at 19:18 IST (240 clean, 4 failing) after the previous pass's stop, and the engine moved again at 21:03 IST when the fixer landed header-footer attempt 7 (commit 74430aba9, engine 108b18688a15b3fc). The table is 2.8 h old against inputs 0.1 h old, current false, inside the 4 h threshold.
 
 ## Trend
 
@@ -29,13 +29,22 @@ health.py --stalled exits 1: STOPPED: txt. measure-google reads unreadable in th
 | .docx open | 161 | **161** | no change |
 | .txt failing | 4 | **4** | no change |
 
-progress.py appended nothing - today already has a row. All four columns are unchanged, the third flat day in a row. With the fixer's attempt count beside it: 3 attempt(s) in 3 h.
+progress.py appended nothing - today already has a row. All four columns are unchanged, the third flat day in a row. With the fixer's attempt count beside it: 6 attempt(s) in 3 h.
 
-## What this pass did
+## The slot and the records
 
-* **txt is stopped** (240 clean, 4 failing, 13.0 h old, inputs 0.7 h old, current false). The .txt table was last scored 05:16 IST. The engine moved at 17:32 IST, when the fixer landed its margin change (commit a4720e876), so the table now describes an engine that is not in the tree. The .txt table has one feeder: the hourly gverify cron, whose plan path runs txt_gate.py --score 60. gverify's last report (09:36 IST) said the stage had moved to fix and stopped. stage.py now reads measure-google again, so the next gverify fire is the next chance to re-score the table. Recorded in BLOCKERS.md with what would overturn the decision.
-* **The fix slot is held by a live claim.** ROUND.json fixer_started 18:02:38 IST; status.py reads SILENT, no beacon since the claim, inside the stale window - not a dead claim, so round.py --release-fixer --force was not called. A baseline claim is stamped at 18:08:24 IST. round.py --phase is fix, so --reopen does not apply.
-* **Wasted slots.** The last two closed RUN-HISTORY records both carry produced_nothing true: the 11:57 record (attempts 0, killed - never released the slot) and the 13:27 record (attempts 2, killed - never released the slot), both docs_improved 0. The last slot that improved documents is the 18:56 slot on 24 Dec (docs_improved 2), closed about 20:10 IST.
-* **Phase.** round.py --phase: fix, round 1 of 3.
-* **The day-old stall decision is not triggered yet:** the last slot that improved documents closed on 24 Dec about 20:10 IST, under a day ago. If the next row is still flat and the clock passes a day, that pass decides - park a class with classpick.py --exhaust, or name the approach that is wrong.
-* **No cron tool.** This watchdog's tool list carries no cron operation, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed, and whether the gverify cron fires at 18:20 IST is unknown from this pass. The calls that are not available are recorded in BLOCKERS.md: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create").
+The fix slot is live. ROUND.json fixer_started 21:01:53 IST (commit a9399ad66); the run landed its attempt at 21:03 (74430aba9) and committed its report at 21:05 (894c8d484); TIMELINE beats at 21:05:53. round.py --release-fixer --force was NOT called. round.py --phase is fix, so --reopen does not apply. Round 1 of 3.
+
+The last two closed RUN-HISTORY records both carry produced_nothing: 18:02 (attempts 2, 59.7 min, killed - never released the slot) and 19:02 (attempts 2, 19.9 min, killed - never released the slot), docs_improved 0. Behind them 13:27, 11:57, 10:56 and 09:57 - all produced_nothing. The last slot that improved documents is 18:56 on 24 Dec (docs_improved 2), closed about 20:10 IST.
+
+## The 24-hour stall - decision
+
+The clock is past a day. The day: the attempts recorded in ATTEMPTS.json since 24 Dec 20:00, 3 kept, 0 documents improved, every closed record since 18:56 on 24 Dec carrying produced_nothing, the snapshot still holding rows open.
+
+Decision: the approach is wrong. classpick.py refuses every pick - the refusal begins "PENDING FIRST" and names the frozen row(s) still open - so the gate makes those frozen rows the only selectable work. On the last full Google measurement (engine f909929be1cbc03c) every document that fails exactly one check fails 18_displacement; no other check is failed alone, and 18_displacement is the most-failed check in the store. classpick.py --status ranks 18_displacement first and marks it exhausted; skip.py lists it SKIPPED. That exhausted entry is a 25 Nov watchdog record whose overturn condition - a measured attempt that moves a document under this class - has been met since.
+
+What would replace it: let the rotation take 18_displacement (lift the 25 Nov entry) or let the gate admit a clean-leverage class before the snapshot is empty. No state file was edited this pass. What would overturn the decision: a document becoming clean in Google in the next 24 h, a kept attempt on a frozen row that makes a document clean, or snapshot.py closing to 0 open.
+
+## No cron tool
+
+This watchdog's tool list carries no cron operation, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The calls that are not available are recorded in BLOCKERS.md: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create").
