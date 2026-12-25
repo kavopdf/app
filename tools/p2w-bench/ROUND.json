@@ -7,9 +7,11 @@
     "agents": [],
     "agents_for_claim": 1798216188.500736
   },
-  "fixer_engine_at_claim": "0aec4aac0",
+  "fixer_doing": "Stage B: reading the row-height code for the 247-tw below-bucket arm on defect-group-big:table",
+  "fixer_doing_since": 1798216458.8599544,
+  "fixer_engine_at_claim": "74430aba9",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
-  "fixer_last_beat": 1798206723.5683029,
+  "fixer_last_beat": 1798216458.8599548,
   "fixer_started": 1798216188.500736,
   "history": [
     {

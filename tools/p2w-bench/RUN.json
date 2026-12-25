@@ -1,22 +1,13 @@
 {
- "agents": [
-  "headA-01",
-  "gateB-01"
- ],
- "attempts": 1,
+ "started_ts": 1798216188.500736,
+ "started": "21:59",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "duration_min": 19.9,
- "ended": "(never)",
- "ended_how": "killed - cleared by a force release",
- "ended_source": "last heartbeat",
- "ended_ts": 1798206723.5683029,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "produced_nothing": true,
- "started": "19:02",
- "started_ts": 1798205529.8031905,
- "why_nothing": "6 attempt(s), 0 document(s) improved",
- "window_for_claim": 1798205529.8031905
+ "needs_human": 0
 }
