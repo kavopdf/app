@@ -622,9 +622,20 @@ def _share5(docx):
             _p2w = _ilu.module_from_spec(_sp)
             _sp.loader.exec_module(_p2w)
             globals()["_P2W"] = _p2w
-        r = _p2w.measure_doc(pdf, docx)
-        v = r.get("share5")
-        return None if v is None else float(v)
+        # ONE RETRY. measure_doc renders through LibreOffice (conv(), a 280 s deadline) and returns
+        # no render at all when that times out - and _fit_costs turns a None into "keep the fit",
+        # so a transient timeout SILENTLY decides the document's bytes. Measured 25 Dec 2026: the
+        # gverify store's docxml for table-across-page-break-repeated-header and for the two
+        # Account_Opening_Form documents has flipped between two byte states five times in two days
+        # with no commit touching the pass. A second attempt costs one render only on the path that
+        # already failed, and it is the difference between "this document cannot be measured" and
+        # "the renderer was busy".
+        for _try in (1, 2):
+            r = _p2w.measure_doc(pdf, docx)
+            v = r.get("share5")
+            if v is not None:
+                return float(v)
+        return None
     except Exception:
         return None
 
@@ -646,6 +657,17 @@ def _fit_costs(unfitted, fitted):
     a = _share5(unfitted)
     b = _share5(fitted)
     if a is None or b is None:
+        # LOUD, BECAUSE THIS BRANCH DECIDES THE DOCUMENT'S BYTES. It returns False = "keep the fit",
+        # which is a different document from the one a successful measurement would give when the
+        # fit costs anything. Before this line the flip was invisible: no line in any log said that
+        # a document's page-fit decision had been taken because a render did not come back.
+        try:
+            import sys as _sys
+            _sys.stderr.write("page-fit: %s kept the fit because a render could not be measured "
+                              "(unfitted=%s fitted=%s) - the bytes may differ from a measured build\n"
+                              % (os.path.basename(fitted), a, b))
+        except Exception:
+            pass
         return False
     if b <= a + 0.05:
         return False
