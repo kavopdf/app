@@ -3367,3 +3367,13 @@
 {"t": 1798214465.4251554, "ist": "21:31:05", "ev": "beat", "d": "gate attempt 10/10: autoflow with autoEm=1.36 (Google's measured NotoSans box), converting"}
 {"t": 1798215224.602311, "ist": "21:43:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798215237.7648408, "ist": "21:43:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798215367.6560233, "ist": "21:46:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798215375.890704, "ist": "21:46:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798215391.4178689, "ist": "21:46:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798215407.1358032, "ist": "21:46:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798215409.3704863, "ist": "21:46:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798215424.9959044, "ist": "21:47:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798215469.4387898, "ist": "21:47:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798215485.0637112, "ist": "21:48:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798215486.9185688, "ist": "21:48:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798215502.6193416, "ist": "21:48:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
