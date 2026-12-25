@@ -1,6 +1,6 @@
 # P2W Classifier - Run Report
 
-**25 Dec 2026 · 08:49 IST**
+**25 Dec 2026 · 10:49 IST**
 
 > 36 classes cover 216 failing documents across 244 measured in Google.
 
@@ -11,7 +11,7 @@ This run was not the classify phase - the fixer holds it. It stood in only for t
 | class | documents | also failing in LibreOffice |
 |:--|--:|--:|
 | `18\_displacement` | **208** | 148 |
-| `59\_shape\_anchor` | **74** | 51 |
+| `59\_shape\_anchor` | **75** | 51 |
 | `04\_chars\_missing` | **61** | 9 |
 | `17\_matched\_runs` | **57** | 18 |
 | `60\_text\_column\_right\_edge` | **55** | 36 |
