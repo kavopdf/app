@@ -2698,7 +2698,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2736,10 +2736,15 @@
     "at": "2026-12-25 10:45",
     "outcome": "reverted",
     "reason": "ATTEMPT 6/10 (25 Dec) - THE BRANCH THAT SILENTLY DECIDES A DOCUMENT'S BYTES. Change: corpus-convert.py _share5 retries measure_doc once when share5 comes back None (a 280 s LibreOffice render timeout), and _fit_costs writes a stderr line naming the document when it keeps the fit because a render could not be measured. Measured: _fit_costs on a docx with no source PDF now prints 'page-fit: nope2.docx kept the fit because a render could not be measured (unfitted=None fitted=None) - the bytes may differ from a measured build'. Full corpus conversion through variant-convert into a fresh directory with the change (244 of 244, 3m43s, carriers 1381, baselines 358, page_fit 6579): store docxml identical 244, differ 0, and the warning fired on no document - so the change is a no-op on today's corpus. regress.py --check PASS. Kept, commit 697cd21c3."
+   },
+   {
+    "at": "2026-12-25 11:29",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 7/10 (25 Dec) - THE PAGE-FIT DECISION IS RE-DERIVED ON EVERY CONVERSION AND NEVER WRITTEN DOWN, SO THE SAME BYTES GET TWO ANSWERS. _fit_costs() answers 'does undoing the fit cost share5' with two LibreOffice renders on every conversion; a render that does not come back returns False (keep the fit). Measured by the read-only audit: the store record for table-across-page-break-repeated-header alternated 52181ee5 (restored, 44/47) <-> dab66ccb (kept, 45/47) for 50 consecutive measurements across 8 engine stamps, one-for-one with the score, with no commit touching the pass. Change (corpus-convert.py): _pf_key(path) = sha256(word/document.xml) of the UNFITTED document; _fit_costs returns the decision recorded under that key in PAGE-FIT-DECISIONS.jsonl and appends the decision when it measures one (first measurement wins); a render that fails now reuses the recorded answer instead of answering differently. Measured with _share5 stubbed on the same docx, HEAD vs patched: HEAD first=True second=False share5_calls=4; PATCHED first=True second=True share5_calls=2. Inert until a build records decisions (no PAGE-FIT-DECISIONS.jsonl in the tree) so no document byte moves today; regress.py --check PASS. Commit 16dd460c1."
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-25T05:15Z",
+  "last_attempt": "2026-12-25T05:59Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"
