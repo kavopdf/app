@@ -2887,3 +2887,16 @@
 {"t": 1798176506.4496121, "ist": "10:58:26", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
 {"t": 1798176516.451915, "ist": "10:58:36", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1798176526.543373, "ist": "10:58:46", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1798176735.1841445, "ist": "11:02:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176743.5992258, "ist": "11:02:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176752.4324288, "ist": "11:02:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176760.6322248, "ist": "11:02:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176769.3603692, "ist": "11:02:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176778.9617355, "ist": "11:02:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176793.9576457, "ist": "11:03:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176805.3354173, "ist": "11:03:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176820.1665163, "ist": "11:03:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176860.972798, "ist": "11:04:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176926.7868743, "ist": "11:05:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176934.9723399, "ist": "11:05:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798176980.2474995, "ist": "11:06:20", "ev": "beat", "d": "claimed; read gate (Stage B, snapshot 17 open); deploying 2 subagents and taking defect-group-big:ledger attempt 10"}
