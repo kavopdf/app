@@ -3500,3 +3500,8 @@
 {"t": 1798218941.9712803, "ist": "22:45:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798219008.9604352, "ist": "22:46:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798219024.690246, "ist": "22:47:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798219117.8042948, "ist": "22:48:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798219124.5561714, "ist": "22:48:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798219144.6295424, "ist": "22:49:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798219161.393954, "ist": "22:49:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798219168.0395398, "ist": "22:49:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
