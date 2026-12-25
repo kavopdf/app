@@ -3630,3 +3630,5 @@
 {"t": 1798230385.907115, "ist": "01:56:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798230416.9970088, "ist": "01:56:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798230521.6877642, "ist": "01:58:41", "ev": "beat", "d": "claimed, reading state: Stage B, 12 frozen rows open"}
+{"t": 1798230835.0897844, "ist": "02:03:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798230866.5197012, "ist": "02:04:26", "ev": "beat", "d": "Stage B: diagnosing 51_field_values on the 3 field-group docs"}
