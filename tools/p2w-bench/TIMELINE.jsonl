@@ -3430,3 +3430,10 @@
 {"t": 1798216325.6812239, "ist": "22:02:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798216458.8596325, "ist": "22:04:18", "ev": "beat", "d": "Stage B: reading the row-height code for the 247-tw below-bucket arm on defect-group-big:table"}
 {"t": 1798217449.187163, "ist": "22:20:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798217746.8535354, "ist": "22:25:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798217762.4170601, "ist": "22:26:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798217778.1468432, "ist": "22:26:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798217779.997471, "ist": "22:26:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798217795.669284, "ist": "22:26:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798217816.7705877, "ist": "22:26:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798217832.6062014, "ist": "22:27:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
