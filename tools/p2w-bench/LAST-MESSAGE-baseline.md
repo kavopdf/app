@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**24 Dec 2026 · 09:15 IST**
+**25 Dec 2026 · 12:08 IST**
 
 > 83 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 121.8% FURTHER from the 15 Nov baseline than it started.
 
-This run found the phase in `fix`, not `measure`, so it claimed no slot, converted nothing and measured nothing. `health.py` reported the .txt table as current against the engine and verifier in the tree, so no refresh was owed. The run stood down and left the measurement and the engine untouched for the fixer.
+This run found the phase in `fix`, not `measure`, so it claimed no baseline slot, converted nothing and measured nothing. `health.py` reported the .txt table as current against the engine and the verifier in the tree, so no `.txt` refresh was owed and none was run. The run stood down and left the measurement, the corpus and the engine untouched for the fixer.
 
 ## Corpus
 
@@ -40,11 +40,3 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
-## 24 Dec 10:10 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
-
-## 24 Dec 16:14 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
-
-## 24 Dec 21:14 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
-## 25 Dec 05:11 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
-
-## 25 Dec 11:12 IST - stood down: phase is fix. .txt table current (health.py current=True); no measurement owed this run.
