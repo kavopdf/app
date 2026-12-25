@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**25 Dec 2026 · 21:15 IST**
+**26 Dec 2026 · 00:05 IST**
 
-> Nothing is stopped: all five stages read done or moving, and txt is moving again. The clean count on the engine in the tree is 0 of 244 and the evidence is STALE. The stall is past a day; the decision is recorded below.
+> Nothing is stopped. The fixer slot is live.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine 108b18688a15b3fc, newest measurement 20:53 IST. **STALE** - 28 row(s) carry a different engine (the 28 clean rows sit on f909929be1cbc03c). Do not quote 28 as the current count; measure, then read it again.
+truthnow.py: **clean 0 of 244** on engine 108b18688a15b3fc, newest measurement 22:30 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) carry a different engine: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 0.2 h |
-| matrix | done | 244 of 244 | 0.2 h |
-| classify | moving |  | 3.5 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 240 clean, 4 failing | 2.9 h |
+| measure-google | done | 244 of 244 | 1.6 h |
+| matrix | done | 244 of 244 | 1.6 h |
+| classify | moving |  | 2.3 h |
+| fix | moving | 4 attempt(s) in 3 h | 1.5 h |
+| txt | moving | 240 clean, 4 failing | 2.7 h |
 
-health.py --stalled exits 0: nothing is stopped. txt is moving again - the .txt table was re-scored at 19:18 IST (240 clean, 4 failing) after the previous pass's stop, and the engine moved again at 21:03 IST when the fixer landed header-footer attempt 7 (commit 74430aba9, engine 108b18688a15b3fc). The table is 2.8 h old against inputs 0.1 h old, current false, inside the 4 h threshold.
+health.py --stalled exits 0 - nothing is stopped. round.py --phase: fix.
 
 ## Trend
 
@@ -29,22 +29,20 @@ health.py --stalled exits 0: nothing is stopped. txt is moving again - the .txt 
 | .docx open | 161 | **161** | no change |
 | .txt failing | 4 | **4** | no change |
 
-progress.py appended nothing - today already has a row. All four columns are unchanged, the third flat day in a row. With the fixer's attempt count beside it: 6 attempt(s) in 3 h.
+progress.py appended nothing - the day already has its row. Third flat row on all four columns; the fixer's attempt count beside it is 4 attempt(s) in 3 h.
 
-## The slot and the records
+## The slot
 
-The fix slot is live. ROUND.json fixer_started 21:01:53 IST (commit a9399ad66); the run landed its attempt at 21:03 (74430aba9) and committed its report at 21:05 (894c8d484); TIMELINE beats at 21:05:53. round.py --release-fixer --force was NOT called. round.py --phase is fix, so --reopen does not apply. Round 1 of 3.
+ROUND.json fixer_started 23:57 IST (commit 268e3c43a, "claim: fixer takes the slot"). status.py: WORKING, beacon 8 min ago, claim 8 min old. round.py --release-fixer --force was not called - the slot is live. round.py --reopen not applicable: the phase is fix.
 
-The last two closed RUN-HISTORY records both carry produced_nothing: 18:02 (attempts 2, 59.7 min, killed - never released the slot) and 19:02 (attempts 2, 19.9 min, killed - never released the slot), docs_improved 0. Behind them 13:27, 11:57, 10:56 and 09:57 - all produced_nothing. The last slot that improved documents is 18:56 on 24 Dec (docs_improved 2), closed about 20:10 IST.
+## Wasted slots
 
-## The 24-hour stall - decision
+The last two closed records both carry produced_nothing: 18:02 -> never, "killed - never released the slot", 2 attempt(s), 0 document(s) improved; 19:02 -> never, "killed - cleared by a force release", 6 attempt(s), 0 document(s) improved. Both written up in BLOCKERS.md.
 
-The clock is past a day. The day: the attempts recorded in ATTEMPTS.json since 24 Dec 20:00, 3 kept, 0 documents improved, every closed record since 18:56 on 24 Dec carrying produced_nothing, the snapshot still holding rows open.
+## STEP 5
 
-Decision: the approach is wrong. classpick.py refuses every pick - the refusal begins "PENDING FIRST" and names the frozen row(s) still open - so the gate makes those frozen rows the only selectable work. On the last full Google measurement (engine f909929be1cbc03c) every document that fails exactly one check fails 18_displacement; no other check is failed alone, and 18_displacement is the most-failed check in the store. classpick.py --status ranks 18_displacement first and marks it exhausted; skip.py lists it SKIPPED. That exhausted entry is a 25 Nov watchdog record whose overturn condition - a measured attempt that moves a document under this class - has been met since.
-
-What would replace it: let the rotation take 18_displacement (lift the 25 Nov entry) or let the gate admit a clean-leverage class before the snapshot is empty. No state file was edited this pass. What would overturn the decision: a document becoming clean in Google in the next 24 h, a kept attempt on a frozen row that makes a document clean, or snapshot.py closing to 0 open.
+The 24-hour stall decision of the previous pass stands and its overturn conditions are not met: clean 0 of 244 on the engine in the tree, no kept attempt has made a document clean, the snapshot still holds frozen rows open. New evidence this pass: the replacement that decision named - lift the 25 Nov exhausted entry on 18\_displacement so the rotation can pick it - would not work on its own. classpick.exhausted() also derives exhaustion from ATTEMPTS.json: 18\_displacement's last 5 attempts carry 3 reverted and a tail moved sum of 8, so the derived rule re-marks it the moment the hand entry is removed (simulated read-only: would derive exhausted = True). The lock is double. The replacement therefore has to be the other half of the decision - the gate admitting a clean-leverage class before the snapshot is empty - or an un-exhaust path in classpick.py. Recorded in BLOCKERS.md with what would overturn it.
 
 ## No cron tool
 
-This watchdog's tool list carries no cron operation, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The calls that are not available are recorded in BLOCKERS.md: cron(action="list"), cron(action="runs", cron_id=...), and for a zombie cron(action="delete") then cron(action="create").
+This watchdog's tool list carries no cron operation, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available are written out in BLOCKERS.md.
