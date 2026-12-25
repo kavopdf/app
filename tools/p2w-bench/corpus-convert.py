@@ -630,9 +630,17 @@ def _share5(docx):
         # with no commit touching the pass. A second attempt costs one render only on the path that
         # already failed, and it is the difference between "this document cannot be measured" and
         # "the renderer was busy".
+        # EACH ATTEMPT IS GUARDED, NOT THE LOOP. The try that wraps this function catches any
+        # exception from measure_doc and returns None - so an exception on attempt 1 leaves the
+        # loop without ever making attempt 2, and _fit_costs turns that None into "keep the fit".
+        # Measured 25 Dec 2026 with measure_doc stubbed: HEAD, raise-once -> share5 None, 1 call;
+        # a dict with no share5 -> share5 5.0, 2 calls. The retry only ever covered the second.
         for _try in (1, 2):
-            r = _p2w.measure_doc(pdf, docx)
-            v = r.get("share5")
+            try:
+                r = _p2w.measure_doc(pdf, docx)
+            except Exception:
+                continue
+            v = r.get("share5") if isinstance(r, dict) else None
             if v is not None:
                 return float(v)
         return None

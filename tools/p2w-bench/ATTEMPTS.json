@@ -2698,7 +2698,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2746,10 +2746,15 @@
     "at": "2026-12-25 12:08",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (25 Dec, this run) - THE DECISION RECORD LANDED BY ATTEMPT 7 IS UNTRACKED, SO EVERY FRESH CLONE RE-DERIVES IT. tools/p2w-bench/PAGE-FIT-DECISIONS.jsonl is written by _pf_record to HERE (corpus-convert.py:699) and nothing commits it: git ls-files shows no .jsonl and git show HEAD:... fails, so _pf_decisions() raises FileNotFoundError (swallowed :686-687) and returns {} on every fresh clone - _fit_costs falls through to two LibreOffice renders again and a render that returns None still answers False (keep the fit), which is the 52181ee5 <-> dab66ccb alternation this row is about. Change: commit the 6 decisions this pod's 244-document conversion measured at engine f909929be1cbc03c (one-page-rotated-180-degrees costs=true 43.32/67.85, Prakashan costs=false 68.53/68.08, 041122-Account_Opening_Form false 99.02/99.02, Account_Opening_Form_Fillable_filled false 99.02/99.02, table-across-page-break-repeated-header true 2.01/32.40, very-long-single-column-table true 2.36/41.32). Measured with _share5 stubbed and a call counter on table-across-page-break-repeated-header (key 52181ee5...d833): BEFORE (record absent = fresh clone) _pf_decisions()={} _fit_costs->True share5 calls=2; AFTER (record committed) _pf_decisions()=6 keys _fit_costs->True share5 calls=0. No .docx byte moves (the recorded answers are the answers the same conversion measured), regress.py --check PASS. Finding: FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 12:09",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (25 Dec, this run) - THE RETRY IN _share5 IS BYPASSED BY AN EXCEPTION ON ATTEMPT 1. _share5 (corpus-convert.py) retries a render that came back with no share5, but the whole body sits inside try/except Exception: return None, so an exception from measure_doc on attempt 1 leaves the loop, attempt 2 is never made, and _fit_costs turns that None into False = keep the fit (a different document from a measured answer). Measured with measure_doc stubbed on table-across-page-break-repeated-header: HEAD raise-once -> share5=None measure_doc calls=1, no-share5-then-ok -> share5=5.0 calls=2; PATCHED raise-once -> share5=5.0 calls=2, no-share5-then-ok -> 5.0 calls=2. Change: guard each attempt inside the loop (try: r = measure_doc(...) except Exception: continue) and treat a non-dict result as no share5. No engine change, no docx byte moves, regress.py --check PASS. Finding: FINDINGS/25DEC-MEASUREMENT-ATTEMPT-9-THE-RETRY-IS-BYPASSED-BY-AN-EXCEPTION-25DEC-fixer.md"
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-25T06:38Z",
+  "last_attempt": "2026-12-25T06:39Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"
