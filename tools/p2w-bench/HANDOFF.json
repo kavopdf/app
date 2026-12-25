@@ -263,7 +263,7 @@
    "expected": "20:37",
    "deployed": "20:42",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/25DEC-headB-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md",
+   "finding": "tools/p2w-bench/FINDINGS/25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md",
    "deployed_at": "2026-12-25T20:42",
    "landed_at": "2026-12-25T20:42"
   },
