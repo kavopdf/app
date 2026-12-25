@@ -2,7 +2,7 @@
  "instrument": {
   "checks": 12,
   "error": "",
-  "sha": "f0a8ee791c9a",
+  "sha": "18d2c574309a",
   "tool": "verify_txt.py"
  },
  "marks": {
@@ -647,8 +647,8 @@
    "best_ids": "-"
   },
   "Prakashan_Print_Fidelity_Handbook": {
-   "best_failed": 4,
-   "best_ids": "t01_word_accuracy t03_symbols t07_symbol_counts t12_word_invention"
+   "best_failed": 2,
+   "best_ids": "t01_word_accuracy t12_word_invention"
   },
   "academic-paper-ieee-2col-abstract": {
    "best_failed": 0,
