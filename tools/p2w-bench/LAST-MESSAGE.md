@@ -1,17 +1,63 @@
-
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 21:59 → running IST · 33 min**
+**25 Dec 2026 · slot 21:59 → running IST · 46 min**
 
+## Stage
+
+**STAGE B.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on the page count
+(`gverify.py --report`), so Stage A is closed and the gate is the frozen snapshot:
+`snapshot.py` reads **68 frozen, 13 still open, 135 deferred** (was 13 at claim - no row closed this
+run). `classpick.py` still answers exit 3 `PENDING FIRST` with those 13 rows.
+
+## What this run did - one attempt, reverted
+
+**`defect-group-big:font` attempt 2/10** (now 2/10, still open). The arm the 23 Dec attempt-1
+finding named: the 22 Dec 041122 patch applied at HEAD **with hunk 1 removed** - `drawnPt()` and its
+three emission sites only, no glyph-field scaling (`PdfToWord.java`, 44 added lines).
+
+| | HEAD `108b18688a15b3fc` | arm `c8be7a105a081850` |
+|---|---:|---:|
+| `word/document.xml` moved | - | **7 of 244** (2 x 041122 + 5 script docs) |
+| Google `041122-Account_Opening_Form` | 26/47 | **27/47** (+`42_justification_edges`) |
+| Google `Account_Opening_Form_Fillable_filled` | 24/47 | **25/47** (+`42_justification_edges`) |
+| Google `script-tamil-01` | 40/47 | **39/47** (LOST `25_invisible_text`) |
+| LibreOffice 041122 pair | 29/47, 28/47 | **page_count_refused - 11 and 12 pages vs 9** |
+| LibreOffice refusals | 0 of 244 | **2 of 244** |
+
+Measured: engine built (8 s), corpus converted 244/244 (3.5 min), Google by
+`gcheck --tag p2w-fontemit-25dec --suffix femit25a` (7 of 7 scored), LibreOffice by
+`gverify.py --lo` on all 7. **NOT LANDED** - LO refusals 0 -> 2 is forbidden outright and a document
+lost a Google check. Reverted: source, both stores, engine rebuilt at `108b18688a15b3fc`, corpus
+reconverted 244/244, `regress.py --check` PASS, `regress-txt-gate.sh` PASS.
+
+**Rows closed: 0. Patches in hand: 0. Landed: 0. Attempts: 1 (defect-group-big:font).**
+
+The other fixer run in this slot took `defect-group-big:table` attempt 4/10 (the 12.75 pt below-bucket
+arm) - also reverted. Two attempts, 0 kept.
+
+## Subagents - two deployed, both read-only
+
+1. **Frozen-row next-arm audit** (13 open rows): 8 judged EXHAUSTED (annotation, chars-missing,
+   encoding, field, font, audit, header-footer, image, stamp), 3 name one untried arm -
+   **margin** (extend the landed `indTw` subtraction below `w:sz` 8 with a no-rewrap guard; the sz=4
+   case lost `23_line_pitch`), **table** (the v2 pre-table spacer gated on no anchored drawing),
+   **column** (`FINDINGS/TXT-P2-RAISED.patch`, unapplied and unmeasured). Its top-3 order:
+   margin -> table -> column. It could not fully judge column, colour and stamp.
+2. **TXT leg**: 240 of 244 clean, 4 failing - `eq-inline-01` (`t01_word_accuracy`, row skipped 3/3),
+   `legal-pleading-us-02` (`t08_line_order`, pending row **deferred**, outside the snapshot),
+   `script-telugu-03` (`t12_word_invention`, verifier census gap, deferred), `Prakashan` (t01+t12, no
+   pending row). It flags `tools/p2w-bench/RANKING-TXT.csv` as STALE - the live store is
+   `tools/p2w-bench/txt/`.
 
 ## Clean count
+
 
 | | |
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 3 min |
+| Age of that measurement | 16 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -30,8 +76,8 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (44 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (45 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,14 +93,41 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 22:20 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec, fixer slot 21:0x IST) - THE DECLARATION INSIDE THE 12.75 PT BUCKET (247 tw), THE ONE BUCKET NEVER REQUESTED, IS REAL AND CLEARS NOTHING. Arm -Dp2w.belowBucket=1 in DocxWriter: on a uniform w:trHeight grid longer than ROW_RUNG_MAX_ROWS that Google lays one bucket too tall (laidT |
+| 22:35 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 22:0x IST) - THE EMISSION HALF ALONE (drawnPt, hunk 1 REMOVED), the arm the 23 Dec attempt-1 finding named: it says the sizePt/size split is real but the dose is wrong and the next attempt should drop the glyph-field scaling. Change: FINDINGS/22DEC-041122-THE-TEXT-IS |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved, 25 Dec 22:0x IST slot
+>
+> Two attempts, two rows, both reverted. Neither was a bad measurement - each refuted the arm it was
+> given and narrowed the row.
+>
+> 1. `defect-group-big:font` attempt 2/10 - the emission half alone (`drawnPt()`, hunk 1 removed) of
+>    the 22 Dec 041122 patch. The 23 Dec attempt-1 finding said the sizePt/size split is real but the
+>    dose is wrong and named this as the next arm. Measured on the whole corpus: 7 of 244
+>    `word/document.xml` moved (the two 041122 forms plus five Indic script documents the 2x gate also
+>    fires on - attempt 1 never measured them). Google: 041122 26->27/47 and its fillable twin
+>    24->25/47, both +`42_justification_edges`; `script-tamil-01` 40->39/47, LOST `25_invisible_text`.
+>    LibreOffice: both 041122 documents page-count REFUSED - 11 and 12 pages against the source's 9 -
+>    taking LO refusals 0 -> 2, which Stage A forbids outright. So the refusal is a property of the
+>    patch, not of hunk 1: the text is drawn at 6 pt inside line boxes still built for 1 pt.
+>
+> 2. `defect-group-big:table` attempt 4/10 (the other fixer run in this slot) - the 12.75 pt
+>    below-bucket declaration (247 tw). Real, and clears nothing.
+>
+> Both rows keep their remaining attempts. Snapshot unchanged at 13 open.
+>
+> What this slot proved: the two arms the ledger named as "next" on these rows do not work, and the
+> `sizePt` family is now closed from both sides - with hunk 1 it is 12 pages in Google, without it
+> 11/12 pages in LibreOffice.
 
 ### The run before this one said
 
 >
+>
+>
+
+Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -73,17 +146,19 @@
 |:--|:--|--:|--:|--:|
 | `defeT-25` |  | - | - | not recorded |
 | `gateC-25` |  | - | - | not recorded |
+| `defeA-25` |  | - | - | not recorded |
+| `txtA-25` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 33 min |
+| Slot window | 21:59 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **16.5 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 33 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 70 |
+| Longest silence | **10.9 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **33 min of 44 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,8 +166,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `###########` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 1 distinct beat(s) that matched no phase. They said:
@@ -118,81 +193,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
----
-
-## This run - STAGE B
-
-Google refused **0 of 244**, LibreOffice refused **0 of 244** -> Stage A is closed.
-`snapshot.py`: 68 frozen, **13 still open**, 135 deferred. `classpick.py` answers
-`PENDING FIRST: 13 frozen row(s) still open` -> **Stage C is not open**.
-
-| | |
-|:--|:--|
-| Rows worked | `defect-group-big:table`, attempt **4/10** |
-| Rows closed | **0** - the snapshot still reads 13 open |
-| Patches in hand | **0** landed; the one arm built this run was measured in Google and reverted |
-| Attempts | **1** real attempt (below) |
-| Sub-agents | **2** deployed, both read-only, both answered |
-| Pipeline fix | **1** (stage D): the `collect()` engine-stamp refusal now names the property-arm remedy |
-
-### Attempt - `defect-group-big:table` 4/10: the declaration inside the 12.75 pt bucket (247 tw) - reverted
-
-The 23 Dec sub-agent read named one untested gap: every `w:trHeight` this writer emits on a
-pitch-bound grid (260, 250, 262) rounds to the same laid height, `laidTw = 270 = 13.5 pt`; the
-bucket below (`laidTw = 255 = 12.75 pt`) had never been requested.
-
-Change: `DocxWriter` property `-Dp2w.belowBucket=1` (default OFF, HEAD byte-identical) -
-`declForLaidTw(B) = 15*(B/15-1)+7`, and on a uniform grid longer than `ROW_RUNG_MAX_ROWS` that
-Google lays one bucket too tall, each row takes the bucket below or above the page pitch, whichever
-keeps the running laid sum on the page's own pitch. Built (7 s), corpus converted 244/244,
-**18 of 244** `word/document.xml` moved. `341_shipping_manifest`: 17 rows 247 + 8 rows 262.
-
-Google, all 18 measured (release `p2w-belowbucket-25dec`, `gcheck --suffix bb25`, 18 of 18 scored):
-
-| | HEAD | arm |
-|---|---:|---:|
-| Google clean | 28 | **28** |
-| documents gained a check | - | **0** |
-| documents LOST a check | - | **3** |
-| failing check-instances on the 18 | 66 | **69** |
-| page-count refusals | 0 | 0 |
-
-The bucket is REAL - the laid pitch moved (341 med_dy 20.8 -> 17.3, 06_rect 7.0 -> 1.7,
-351 7.6 -> 2.6, 320 18.3 -> 11.3). The alternation is refuted as a fix: 0 gained, 3 lost.
-Reverted; corpus rebuilt at HEAD; all 18 re-measured at HEAD (`p2w-belowbucket-25dec-head`);
-store 244 verified, 28 clean, 75 LO, 0 refused; `regress.py --check` PASS.
-
-### Sub-agents
-
-| Agent | Question | Found |
-|---|---|---|
-| `defeT-25` | next construct on this row after attempt 4 | the `w:sz` rule-width probe (`tblBorders` sz 1/6 vs 341's sz 3) - and a contradiction: DocxWriter.java:9510 says a trHeight-driven row is 13.0 pt either way, which `laidTw(260)=270` contradicts |
-| `gateC-25` | which frozen rows can close by proof | none - `skip.py` has only limit-reached or zero-limit exits; `defect-group-big:field` (2/10) is NOT LANDABLE by its own 24 Dec finding and must spend its 8 |
-
-## What remains
-
-13 frozen rows open, all `defect-group` rows: annotation 1/10, chars-missing 2/10, column 2/10,
-encoding 1/10, field 2/10, font 1/10, table 4/10, header-footer 8/10, margin 3/10, stamp 1/10,
-colour 3/6, image 2/6, audit 3/6.
-
-
-### Also this run - the displacement comparison was blind on 24 documents
-
-`regress.py --check` listed 24 rows "not compared for displacement - measured by a check code that
-is not the one in the tree" (they carried `sha1:ece2ca30`, the tree's `verify_google.py` hashes
-`sha1:a0450d9e`). Re-measured the 12 stale Google records in one pass (release
-`p2w-checkstale-25dec`, suffix `ck25`, 12 of 12 scored): every failed list identical, so no verdict
-moved, and the store is now **244 of 244 on the current check code** - `regress --check` PASS with
-no cross-stamp rows.
-
-### Charter refreshed
-
-`charter.py --check` reported FIXER-BRIEF stale (226 scored vs the stores); `charter.py --write`
-rewrote it and `--check` now answers: charter agrees with the stores - 244 PDFs, 0 of 38 in Google,
-240 of 244 in txt.
