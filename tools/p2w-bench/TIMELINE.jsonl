@@ -2714,3 +2714,9 @@
 {"t": 1798169852.8810391, "ist": "09:07:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798169876.184595, "ist": "09:07:56", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1798169878.0550961, "ist": "09:07:58", "ev": "beat", "d": "claimed, gathering work"}
+{"t": 1798169883.942908, "ist": "09:08:03", "ev": "beat", "d": "archive.py: housekeeping"}
+{"t": 1798169883.9673285, "ist": "09:08:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798169883.9919367, "ist": "09:08:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798169935.8689058, "ist": "09:08:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798169952.7724595, "ist": "09:09:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798170087.26715, "ist": "09:11:27", "ev": "beat", "d": "stage B: defect-group-big:gate attempt 10 - reading the pitch-scoped lead"}
