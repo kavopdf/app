@@ -1,24 +1,5 @@
 [
  {
-  "agents": [
-   "regrbisect which commit moved the score, read-only-01",
-   "regraudit DEBT-JUSTIFIED.json for expired grounds, read-only-01"
-  ],
-  "attempts": 4,
-  "class": "regression:22_invoice_four_columns_txtpos",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797895550.0778778,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "04:26",
-  "started_ts": 1797893789.499894,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 29.3
- },
- {
   "started_ts": 1797903260.0595891,
   "started": "07:04",
   "window_for_claim": 1797903260.0595891,
@@ -1139,7 +1120,7 @@
    "headA-01",
    "gateB-01"
   ],
-  "attempts": 4,
+  "attempts": 6,
   "class": "",
   "docs_improved": 0,
   "ended": "(never)",
@@ -1150,10 +1131,10 @@
   "started": "19:02",
   "started_ts": 1798205529.8031905,
   "window_for_claim": 1798205529.8031905,
-  "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
+  "ended_how": "killed - cleared by a force release",
   "duration_min": 19.9,
   "produced_nothing": true,
-  "why_nothing": "4 attempt(s), 0 document(s) improved"
+  "why_nothing": "6 attempt(s), 0 document(s) improved"
  }
 ]
