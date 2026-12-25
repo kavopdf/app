@@ -2698,7 +2698,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2741,10 +2741,15 @@
     "at": "2026-12-25 11:29",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (25 Dec) - THE PAGE-FIT DECISION IS RE-DERIVED ON EVERY CONVERSION AND NEVER WRITTEN DOWN, SO THE SAME BYTES GET TWO ANSWERS. _fit_costs() answers 'does undoing the fit cost share5' with two LibreOffice renders on every conversion; a render that does not come back returns False (keep the fit). Measured by the read-only audit: the store record for table-across-page-break-repeated-header alternated 52181ee5 (restored, 44/47) <-> dab66ccb (kept, 45/47) for 50 consecutive measurements across 8 engine stamps, one-for-one with the score, with no commit touching the pass. Change (corpus-convert.py): _pf_key(path) = sha256(word/document.xml) of the UNFITTED document; _fit_costs returns the decision recorded under that key in PAGE-FIT-DECISIONS.jsonl and appends the decision when it measures one (first measurement wins); a render that fails now reuses the recorded answer instead of answering differently. Measured with _share5 stubbed on the same docx, HEAD vs patched: HEAD first=True second=False share5_calls=4; PATCHED first=True second=True share5_calls=2. Inert until a build records decisions (no PAGE-FIT-DECISIONS.jsonl in the tree) so no document byte moves today; regress.py --check PASS. Commit 16dd460c1."
+   },
+   {
+    "at": "2026-12-25 12:08",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (25 Dec, this run) - THE DECISION RECORD LANDED BY ATTEMPT 7 IS UNTRACKED, SO EVERY FRESH CLONE RE-DERIVES IT. tools/p2w-bench/PAGE-FIT-DECISIONS.jsonl is written by _pf_record to HERE (corpus-convert.py:699) and nothing commits it: git ls-files shows no .jsonl and git show HEAD:... fails, so _pf_decisions() raises FileNotFoundError (swallowed :686-687) and returns {} on every fresh clone - _fit_costs falls through to two LibreOffice renders again and a render that returns None still answers False (keep the fit), which is the 52181ee5 <-> dab66ccb alternation this row is about. Change: commit the 6 decisions this pod's 244-document conversion measured at engine f909929be1cbc03c (one-page-rotated-180-degrees costs=true 43.32/67.85, Prakashan costs=false 68.53/68.08, 041122-Account_Opening_Form false 99.02/99.02, Account_Opening_Form_Fillable_filled false 99.02/99.02, table-across-page-break-repeated-header true 2.01/32.40, very-long-single-column-table true 2.36/41.32). Measured with _share5 stubbed and a call counter on table-across-page-break-repeated-header (key 52181ee5...d833): BEFORE (record absent = fresh clone) _pf_decisions()={} _fit_costs->True share5 calls=2; AFTER (record committed) _pf_decisions()=6 keys _fit_costs->True share5 calls=0. No .docx byte moves (the recorded answers are the answers the same conversion measured), regress.py --check PASS. Finding: FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md"
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-25T05:59Z",
+  "last_attempt": "2026-12-25T06:38Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"

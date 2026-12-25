@@ -2949,3 +2949,4 @@
 {"t": 1798180167.9557145, "ist": "11:59:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798180249.1022081, "ist": "12:00:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798180301.2391474, "ist": "12:01:41", "ev": "beat", "d": "Stage B: 16 frozen rows open; working defect-group-big:measurement attempt 8/10"}
+{"t": 1798180682.1211672, "ist": "12:08:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
