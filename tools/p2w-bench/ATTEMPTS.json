@@ -2906,7 +2906,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2974,10 +2974,15 @@
     "at": "2026-12-25 12:27",
     "outcome": "reverted",
     "reason": "ATTEMPT 9/10 (25 Dec, this run) - THE PER-FACE AUTO BOX WITH THE PAGE-SUM TERM: 3 GAINED, 1 LOST, 0 REFUSALS. Arm: DocxWriter.autoEmFor(face) from -Dp2w.autoEmFace=Face=em (empty by default); spacing() gains a face overload so boxTw = round(autoEmFor(face)*size*TWIPS_PER_PT); the four call sites pass the face; autoFaceDeficitTw(pg) added to autoTw at the page loop so the abandon test compares like with like (the thing attempt 6 said was still needed). Props -Dp2w.autoEmFace=DejaVuSerif=1.2002,Courier New=1.1328 (the 20 Dec typo boxes). No property: byte-identical on 3 checked docs. Corpus with the arm (engine 5aecd97c0d2ca269): 30 of 244 document.xml moved. Google, all 30 via gcheck release p2w-autoemface-25dec suffix autoemface25dec: gained clean 310_court_judgment 41/42->42/42, 313_power_of_attorney 41/42->42/42, 321_auditors_report 41/42->42/42; LOST clean 315_gazette_notification 42/42->41/42; lost a check 303_discharge_summary 46/47->45/47, 312_affidavit_stamp_paper 37/42->36/42; page-count refusals 0 of 30 (attempt 6 had 5 - the page-sum term fixed those). Narrowing does not rescue it: 315 is DejaVuSerif 28 runs and the three gained docs are pure DejaVuSerif, so dropping Courier New changes nothing; a one-face-per-document scope would keep 3 and lose 0 but is a scope fitted to the failing document. REVERTED: source restored, rebuilt, corpus reconverted at HEAD, the 30 re-measured at HEAD. Finding: FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 14:04",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (25 Dec, fixer slot 13:19 IST) - THE EXACT-LINE-BOX PASS ON THE WHOLE POPULATION IT REACHES, DEFAULT ON: 35 DOCUMENTS GAIN A CHECK, 4 LOSE ONE, 0 REFUSALS, GOOGLE CLEAN 28 -> 29. Change: tools/p2w-bench/linebox.py enabled() default P2W_LINEBOX 0 -> 1 (tier 2 stays off), so the corpus post-pass raises every text paragraph's exact line box below Google's floor 1.15*size to the floor and pays the surplus out of w:before (before'+line' = before+line, so no baseline moves in a renderer that honours exact). Built: corpus-convert --force -j 8, 244/244 in 1.9 min, 99 of 244 word/document.xml MOVED (the 13 already measured as the arm this run reproduce byte-identically). Measured in GOOGLE on all 99 through release p2w-linebox-all-25dec (gcheck --suffix lbland-25dec, 3 chunks of 33 at jobs 4, plus Account_Opening_Form_Fillable_filled re-measured alone: measured 99 of 99, 0 refused-or-failed). BEFORE (git HEAD store) vs AFTER, whole corpus: 35 documents gained a check (323_credit_card_statement 36->39, script-gujarati-04 37->40, 383_api_docs_page 40->42, 412_page_labels_roman 39->41, 416_many_tiny_pages 39->41, 41_coloured_headings_white_bg 41->42 CLEAN, ... 35 rows), 4 LOST one - 76_devanagari_table 44->43 (47_margins newly failing), balance-sheet-and-profit-loss 45->44 (23_line_pitch), checkbox-acroform-08 39->38 (59_shape_anchor), script-telugu-03 36->35 (34a_span_size_match); Google clean 28 -> 29, page-count refusals 0 -> 0. LIBREOFFICE: 4 documents gain a check, 3 lose one (23_timetable_grid_txtpos 47->45, 311_fir_police_form 47->46, legal-lineno-table-04 44->43). WHY IT DID NOT LAND: NO DOCUMENT GETS WORSE - 4 Google documents and 3 LibreOffice documents lose a check, on 4 DIFFERENT checks, so no single scope predicate removes them; the net is +35 checks and +1 clean, which is not the standard. REVERTED: linebox.py restored, corpus rebuilt at HEAD f909929be1cbc03c (244/244), benchmarks/gverify and gverify-lo restored to HEAD, gverify --report back to 244 verified / 28 clean / 0 refused / 244 of 244 current. NOTE FOR THE NEXT CYCLE (the row is at its limit): the pass is worth 35 checks and costs 7; the loss is on paragraphs whose face Google's floor is NOT 1.15 em (76_devanagari_table and script-telugu-03 are the Indic faces measured at 1.30-1.56 em), but two of the four losses are Latin, so a face scope alone does not close it."
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-25T06:57Z",
+  "last_attempt": "2026-12-25T08:34Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
@@ -2991,7 +2996,8 @@
    "declaration dither for a uniform trHeight grid Google lays off the page pitch: each row takes the staircase bucket below or above the pitch (laidTw(d)=(round(d/15)+1)*15), whichever keeps the running sum on the page's own. 59 documents carry such a grid and all 59 fail 18_displacement. BUILT (engine 1612f133a194a757), corpus reconverted, 16 of 244 word/document.xml moved, all 16 measured in Google through release dither23dec: Google clean 28 -> 28 (0 gained), table-across-page-break-repeated-header 45/47 -> 44/47 (new failure). REFUTED, engine reverted, corpus reconverted at HEAD f4e0d0b33f6d2398, the 16 re-measured at HEAD (release dither23dec-head): google 244 of 244 current, LO 244 of 244, clean 28 / 70, refusals 0 / 0. WHY IT CANNOT WORK AS WRITTEN: on 341_shipping_manifest the page pitch is 260 tw (24 of 24 gaps at 13.0 pt) and the row's content line floor sits above the 247-twip below-bucket, so every row takes the above-bucket 262 - which Google lays at 270, the same 270 it lays 260 at. The declaration moved and the laid height did not. The next construct has to lower the content floor or the row, not the declaration.",
    "autoEm 1.15->1.20 (the reader's single-line height is 1.20 em on the face Google substitutes, not the 1.15 the engine assumes) measured on all 244 in Google. The pure per-line-drift family clears exactly: 313_power_of_attorney, 310_court_judgment and 321_auditors_report all reach 42/42, and the 0.5 pt/line residual disappears as predicted (w:before 70 -> 60 twips at 10 pt). Corpus-wide it loses 20 documents that were clean and adds 4 page-count refusals - Google clean 28 -> 12. The constant is a per-face quantity: 1.20 is right for the ArialMT substitute and wrong by 0.03-0.05 em for the faces most of the corpus uses. Reverted; store restored to HEAD truth, 28 clean, 0 refused."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-closed:line-order": {
   "attempts": 1,
