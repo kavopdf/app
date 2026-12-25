@@ -816,6 +816,20 @@ def collect(name, url, docx=None, docxml=None):
         print("REFUSED: %s - out/ was built by engine %s, the tree is %s" % (name, _stamp, _tree))
         print("          a verdict now would credit an engine that did not produce these bytes.")
         print("          Rebuild the corpus (tools/p2w-bench/pod-prep.sh), then collect.")
+        # A PROPERTY ARM IS NOT A STALE CORPUS, AND THE MESSAGE USED TO NAME ONLY THE CORPUS.
+        #
+        # Measured 25 Dec 2026: the belowBucket arm was converted into out/ with
+        # P2W_PROPS="-Dp2w.belowBucket=1" (stamp 7fb1aed7c14ceb26) and gcheck.py was then run
+        # WITHOUT that variable in its environment, so regress.engine_fingerprint("docx") - which
+        # mixes engine_props() in - hashed the props-free source (e2deda606b488a3e) and collect()
+        # refused all 18 documents with "Rebuild the corpus", which was the wrong remedy: the
+        # corpus was current, the missing thing was the flag in the measuring process. Two gcheck
+        # runs and ~4 minutes were spent on it. Say both remedies; say nothing about which applies.
+        _props = (os.environ.get("P2W_PROPS") or "").strip()
+        print("          OR, if this is a property arm (-D flags), the fingerprint includes them: "
+              "run with the same P2W_PROPS the corpus was converted with"
+              + (" (P2W_PROPS is set here to %r)" % _props if _props else
+                 " (P2W_PROPS is EMPTY in this process)"))
         return 5
     src = os.path.join(CORPUS, name + ".pdf")
     docx = docx or os.path.join(OUT, name + ".docx")
