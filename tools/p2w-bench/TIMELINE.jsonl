@@ -3702,3 +3702,4 @@
 {"t": 1798237894.7578294, "ist": "04:01:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798237931.9089339, "ist": "04:02:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798237981.3293276, "ist": "04:03:01", "ev": "beat", "d": "Stage B: defect-group-big:chars-missing attempt 3 - gap-cap instrument re-derived onto HEAD"}
+{"t": 1798238593.761664, "ist": "04:13:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
