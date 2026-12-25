@@ -1,4 +1,3 @@
-| 24 Dec 20:47 | fixer | slot claimed - fixer running |
 | 24 Dec 21:18 | fixer | slot claimed - fixer running |
 | 24 Dec 21:22 | fixer | slot claimed - fixer running |
 | 24 Dec 21:42 | fixer | slot claimed - fixer running |
