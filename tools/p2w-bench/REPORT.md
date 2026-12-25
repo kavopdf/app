@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 185 min |
-| STALE | newest measurement is 185 min old (limit 180) |
+| Age of that measurement | 199 min |
+| STALE | newest measurement is 199 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,7 +33,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 205 restamped row(s): 205 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (47 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (48 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
@@ -56,11 +56,14 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 21:25** |
+| Measured | **2026-12-26 01:48** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |

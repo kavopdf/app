@@ -18,80 +18,64 @@ this run.
 | LibreOffice — clean of 244 | **75** |
 | Google refused (page count) | **0** of 244 |
 | LibreOffice refused (page count) | **0** of 244 |
-| .txt — clean of 244 (`txt_gate.py --gate`) | **240** |
+| .txt — clean of 244 (`txt_gate.py --gate`) | **240** (4 failing) |
 
-## What this run did
+## Three Stage B attempts this run, all reverted
 
-### 1. Stage B attempt — `defect-group-big:column`, attempt 3/10: INERT, reverted
+### 1. `defect-group-big:column`, attempt 3/10 — INERT
 
-The last untried arm the 25 Dec next-arm audit named for this row: `FINDINGS/TXT-P2-RAISED.patch`
-(162 lines, `PdfToWord.mergeRaisedFragments` + its call site in `toLines`). Applied, built engine
-`8b4165abfc7767c2`, corpus converted 244/244 (1.7 min).
+`FINDINGS/TXT-P2-RAISED.patch` (162 lines, `PdfToWord.mergeRaisedFragments` + its call site in
+`toLines`), the last untried arm the 25 Dec next-arm audit named. Built `8b4165abfc7767c2`, corpus
+converted 244/244. `corpus-changed --record`: **0 of 244 `word/document.xml` changed**. sha256 of
+all 244 `.txt` vs a HEAD build: **0 of 244 differ**. `restamp_txt --report`: 244 scored, 0 newly
+clean, 0 newly failing. The predicate fires on no document in the corpus.
 
-* `corpus-changed.py --record`: **0 of 244 `word/document.xml` changed**.
-* sha256 of all 244 `.txt` from the patched build vs a HEAD build: **0 of 244 differ**.
-* `restamp_txt.py --run` + `--report`: 244 scored, **0 newly clean, 0 newly failing, 244 unchanged**.
+### 2. `defect-group-big:font`, attempt 3/10 — REFUSED IN BOTH RENDERERS
 
-The predicate fires on no document in the corpus, including the document it was written for. Reverted,
-engine back at `108b18688a15b3fc`, corpus reconverted 244/244, `regress.py --check` PASS.
+Hunk 1 alone of the 22DEC 041122 patch (the glyph-field scaling). Built `dec7cec8506b7c36`;
+**2 of 244** `word/document.xml` moved (the 041122 pair). Google: **both REFUSED, 12 pages vs 9**
+(0 → 2 refusals). LibreOffice: both `page_count_refused` (0 → 2 refusals). Stage A forbids it.
 
-### 2. Stage B attempt — `defect-group-big:font`, attempt 3/10: REFUSED IN BOTH RENDERERS, reverted
+### 3. `defect-group-big:field`, attempt 3/10 — LOSES 20 GOOGLE CHECKS AND 1 CLEAN DOCUMENT
 
-The untried subset: **hunk 1 alone** of the 22DEC 041122 patch (the glyph-field scaling
-`if (g.size > 0f && g.sizePt >= 2f * g.size) g.size = g.sizePt;`). Built `dec7cec8506b7c36`,
-converted 244/244; **2 of 244** `word/document.xml` moved (the 041122 pair).
+`FINDINGS/TXT-P3-JUSTIFIED.patch` (68 lines, the justified word-gap split). Built
+`45fb7a6384d091a3`; **26 of 244** docx and **28 of 244** .txt moved. Google measured on all 26
+(0 refused): **6 checks gained, 20 lost, `checkbox-mixed-07` 42/42 → 40/42**. `.txt`: 1 newly
+failing (`newsletter-3col-header-footer` t08_line_order). NO DOCUMENT GETS WORSE forbids it.
 
-| | Google | LibreOffice |
-|---|---:|---:|
-| 041122-Account_Opening_Form | **REFUSED 12 pages vs 9** | `page_count_refused`, 29/47 |
-| Account_Opening_Form_Fillable_filled | **REFUSED 12 pages vs 9** | `page_count_refused`, 27/47 (was 28) |
-
-Google refusals **0 → 2**, LibreOffice refusals **0 → 2**. Reverted; stores restored from HEAD,
-engine rebuilt at `108b18688a15b3fc`, corpus reconverted, `regress.py --check` PASS.
-
-### 3. Stage B — `defect-group-big:annotation` CLOSED BY MEASUREMENT (13 → 12 open)
-
-The group's own check is `50_annotation_text`. Read off the Google store (244 records, all on the
-engine in the tree): **0 of 244 name it in `failed`**. The only corpus PDF with annotation text is
-`600_reviewed_invoice_with_annotations` (census in the 23 Dec finding: "docs with annotation
-content: 1"), and its record is 39/44 with `50_annotation_text` passing since this row's attempt 1
-landed on 23 Dec. So the defect is measured absent — recorded as a verified-closed skip, the same
-path the pipeline used for `defect-group-closed:line-order` on 23 Dec.
-
-### 4. Stage D — BLOCKERS.md corrected
-
-The three 24 Dec entries all say "Unresolved" and are stale: `round.py` now gates the release on
-the snapshot (`round.py:2402-2410`, `_owed = _snapshot_open()`, the "N item(s) still pending" text
-no longer exists); `truthnow.py` reads 28 of 244 with no STALE line, same as `gverify.py`; and the
-column TXT-RESIDUAL Google re-measure was taken on 24 Dec (7 checks lost, 2 clean documents lost →
-refused). A dated correction block was added; the old text is kept as the record.
-`selfcheck.py --save`: 219 tools, 0 broken.
-
-## Patches in hand
-
-None. Both arms this run were measured and reverted — no engine change is in the tree; the engine
-is `108b18688a15b3fc`, the same engine the counts describe.
+All three reverted — engine back at `108b18688a15b3fc`, corpus reconverted 244/244,
+`regress.py --check` PASS.
 
 ## Rows closed this run
 
-| Row | How |
-|---|---|
-| `defect-group-big:annotation` | measured closed — its own check fails on 0 of 244 |
-| `defect-group-big:column` | attempt 3/10 recorded (inert, reverted) — row still open, 7 left |
-| `defect-group-big:font` | attempt 3/10 recorded (refused, reverted) — row still open, 7 left |
+`defect-group-big:annotation` — **CLOSED BY MEASUREMENT (13 → 12 open)**. Its own check
+`50_annotation_text` fails on **0 of 244** Google records; the only annotated PDF
+(`600_reviewed_invoice_with_annotations`) is 39/44 with that check passing since this row's
+attempt 1 landed on 23 Dec. Recorded as a verified-closed skip (the `line-order` precedent).
 
-## Subagents — two deployed, both read-only audits
+## Patches in hand
+
+None. No engine change is in the tree; the engine is `108b18688a15b3fc`, the engine the counts describe.
+
+## Subagents — two, both read-only audits
 
 | Agent | Question | What it found |
 |---|---|---|
-| frozen-row readiness audit | For each of the 13 open frozen rows, is there a landable change left? | 8 of 13 exhausted; only `column`'s `TXT-P2-RAISED.patch` still applied unrefuted (this run measured it inert). Corrected two record errors: `field` DOES own a Google check (`51_field_values`, 3 docs); `50_annotation_text` fails on 0 documents today. Named the structural fact: all 45 one-check-from-clean documents fail `18_displacement`, whose group is skipped at 10/10 — so no row among the 13 can produce a clean document. |
-| .txt leg audit | What is the .txt clean count, which documents fail, what unlanded fix exists? | `txt_gate.py --gate` reads **240 of 244 clean, 4 failing** (Prakashan_Print_Fidelity_Handbook t01+t12, eq-inline-01 t01, legal-pleading-us-02 t08, script-telugu-03 t12); `STRUCTURE-LAST.json` is a different instrument (t15–t18, 25 documents) and is not the clean count. All four failures have their row skipped at the limit; no landable .txt lever on record. |
+| frozen-row readiness | For each of the 13 open rows, is a landable change left? | 8 of 13 exhausted; `column`'s `TXT-P2-RAISED.patch` the only applying unrefuted patch (this run: inert). Corrected two record errors: `field` does own `51_field_values` (3 docs); `50_annotation_text` fails on 0 documents. Named the structural fact: all 45 one-check-from-clean documents fail `18_displacement`, skipped at 10/10 — no row among the 13 can produce a clean document. |
+| .txt leg | .txt clean count, failing documents, unlanded fix? | `txt_gate.py --gate`: **240 of 244 clean, 4 failing** (Prakashan t01+t12, eq-inline-01 t01, legal-pleading-us-02 t08, script-telugu-03 t12); `STRUCTURE-LAST.json` is a different instrument (t15–t18, 25 docs). All four rows skipped at their limit; no landable .txt lever on record. |
+
+## Stage D
+
+`BLOCKERS.md` corrected: the three 24 Dec entries all said "Unresolved" and are stale —
+`round.py` now gates the release on the snapshot (`round.py:2402-2410`), `truthnow.py` reads 28 of
+244 with no STALE line, and the column TXT-RESIDUAL Google re-measure was taken on 24 Dec and
+refused. `selfcheck.py --save`: 219 tools, 0 broken.
 
 ## What remains
 
 12 frozen rows still open: chars-missing, column, encoding, field, font, table, audit, colour,
-header-footer, image, margin, stamp. Attempts left on them: ~70. Two of them moved this run
-(column 2→3, font 2→3) and one closed.
+header-footer, image, margin, stamp. Attempts spent this run: column 2→3, font 2→3, field 2→3;
+annotation closed.
 
 **26 Dec 2026 · slot 21:59 → 22:33 IST · 33 min**
 
@@ -103,8 +87,8 @@ header-footer, image, margin, stamp. Attempts left on them: ~70. Two of them mov
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 184 min |
-| STALE | newest measurement is 184 min old (limit 180) |
+| Age of that measurement | 199 min |
+| STALE | newest measurement is 199 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -123,8 +107,8 @@ header-footer, image, margin, stamp. Attempts left on them: ~70. Two of them mov
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 205 restamped row(s): 205 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (47 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (48 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -146,11 +130,14 @@ header-footer, image, margin, stamp. Attempts left on them: ~70. Two of them mov
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 21:25** |
+| Measured | **2026-12-26 01:48** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
