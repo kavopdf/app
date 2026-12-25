@@ -2738,7 +2738,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2749,9 +2749,33 @@
     "at": "2026-12-25 17:26",
     "outcome": "kept",
     "reason": "ATTEMPT 3/10 (25 Dec 16:23 IST slot) - THE SZ>=8 SCOPED BORDER-INSET CHANGE, LANDED. Attempt 2 had rebased the 23DEC border-inset patch and lost 23_line_pitch on table-with-merged-cells (w:sz=4). This attempt scopes the subtraction: leftBorderTw = lbSz>=8 ? lbSz*5/2 : 0, indTw = max(0, insetTw-leftBorderTw) in DocxWriter.table(); multi-paragraph pIndA[] carries it to cellParaXml, pInsetA stays on page geometry, the single-paragraph w:ind writes indTw. Engine built, corpus converted (244, engine 1d44b3a95c7de533), word/document.xml vs the store docxml: 9 of 244 changed (235 byte-identical). Google measured on all 9 (release p2w-margininset-sz8-25dec, gcheck --suffix msz8a): gained 330_cad_drawing_sheet 47_margins (42->43) and Prakashan_Print_Fidelity_Handbook 42_justification_edges (28->29), 0 lost, 0 refused, clean 28->28. LibreOffice all 244 restamped on the new engine: gained 404_sudoku_grid 47_margins (46->47, now CLEAN) and Prakashan 42_justification_edges (29->30), 0 lost, clean 74->75. docx table 243/243 on the new engine: two sub-noise debt moves (340_bill_of_lading 27.66->27.67, Prakashan 68.08->68.16) justified in DEBT-JUSTIFIED.json and frozen; 404_sudoku_grid 0.27->0.00. regress.py --check PASS, txt gate PASS. LANDED."
+   },
+   {
+    "at": "2026-12-26 00:25",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "25dec header-footer attempt 7/10 LANDED: FOOTERGAP shave cap gated on the pinned-ratio pre"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
+    "total": 244
    }
   ],
+  "last": "26 Dec 00:25",
   "last_attempt": "2026-12-25T11:56Z",
+  "last_engine": "74430aba9",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
+  "reasons": [
+   "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS."
+  ],
   "state": "open"
  },
  "defect-group-big:measurement": {
