@@ -1,57 +1,78 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:00 → running IST · 48 min**
-
+**25 Dec 2026 · slot 09:57 → running IST · 41 min**
 ## Stage, and what this run did
 
-**STAGE B.** Google refused **0 of 244** and LibreOffice refused **0 of 244** (gverify.py --report),
-so no page-count row is the work. The gate is the frozen snapshot: **68 frozen, 18 still open, 0
-undecided** at the start; classpick.py refused with PENDING FIRST.
+**STAGE B.** Google refused **0 of 244** and LibreOffice refused **0 of 244** (`gverify.py --report`),
+so no page-count row is the work. The gate is the frozen snapshot: **68 frozen, 17 still open, 0
+undecided** at the start; `classpick.py` refused with PENDING FIRST. Google clean **28 of 244**,
+LibreOffice clean **74 of 244** - read from the tools, not carried forward.
 
-**1. `defect-group-big:gate`, attempt 10 of 10 — reverted, row now SKIPPED at its limit.**
-The pitch-scoped autoflow arm: `exactSpacing()` extracted from `spacing()`; `-Dp2w.autoPitchMax`
-(pitch `before+line` <= N) and `-Dp2w.autoLineMax` (`w:line` <= N) scopes at the two flow call
-sites; the attempt-8/9 `-Dp2w.autoTight=skip` guard at the floor.
+**1. `defect-group-big:ledger`, attempt 9 of 10 - LANDED (`63f8e24f8`).**
+`skip.py --status` printed a row id the recorder refuses. The gate's open ids are the re-keyed
+spellings (`defect-group-big:margin`, `defect-group-big:header-footer`); the ledger keys are the old
+ones (`defect-group:margin`, `defect-group:header-footer`); and `cmd_attempt` refuses any id not in
+`open_ids` (PENDING FIRST). So the one tool a run reads to find the id for `--attempt` named an id
+that could not be recorded, and never printed the id that could. A two-key row was also printed
+twice, the stale key under the small tier's limit. Patch: `gate_id()` / `gate_open_ids()` resolve a
+group-kind key to the gate's spelling (ledger siblings first, then the two tier spellings - the
+margin id is in the gate and not in the ledger at all); `cmd_status` prints one line per row.
+Measured: 160 tracked, **86 -> 85 OPEN lines** (the phantom `defect-group:header-footer 4/6` gone),
+`defect-group:margin 1/6` -> `defect-group-big:margin 1/10`, the other 83 lines byte-identical. The
+first version called `snapshot.status()` per key and timed out at 120 s; `gate_open_ids()` is
+computed once (8 s). Gate unchanged: snapshot 68 frozen / 17 open / 0 undecided.
 
-| document | HEAD | pitch-scoped arm |
-|---|---:|---:|
-| `415_inline_images` | 2,785 chars, 0 auto | identical, 0 auto |
-| `eq-matrix-05` | 109,569 chars | **120,739 chars, 2 x `w:ind w:right="6004"` — split still there** |
-| `20_numbered_list_separate_column_txtpos` | 26,844 | 27,924 |
-| `76_devanagari_table` | 23,024 | 23,025 |
+**2. `defect-group-big:measurement`, attempt 4 of 10 - measurement, no engine change.**
+The 25 Dec attempt-3 claim that a fresh `variant-convert.py` build is not the product does **not**
+reproduce. A fresh full run into an empty directory (244 of 244, 3m50s, carriers 1381, baselines 358,
+page_fit 6579) compared `word/document.xml` sha256 with the committed gverify store `docxml`: **244
+of 244 identical, 0 differ**. `/scratch/work/p2w/out` vs the store: 244 of 244 identical. The real
+defect underneath, from the sub-agent read: `_fit_costs` (`corpus-convert.py:632-658`) decides the
+page-fit restore on a **live render** - `_share5` returns `None` on a 280 s timeout and the
+`if a is None or b is None: return False` branch then keeps the fit. That document's store `docxml`
+has flipped `52181ee5` <-> `dab66ccb` five times in two days with no commit touching the pass.
 
-0 `lineRule="auto"` paragraphs over 244 of 244: the scope can never fire. A scope defect found on
-the way and fixed before measuring: the first build gated `autoFlowLines() || ctx.autoPage` and HEAD
-already writes 4,709 `lineRule="auto"` paragraphs over 185 documents through `ctx.autoPage` — 189 of
-244 word/document.xml moved for that reason alone. Engine reverted to HEAD (`f909929be1cbc03c`),
-rebuilt, `regress.py --check` PASS.
+**3. `defect-group-big:measurement`, attempt 5 of 10 - LANDED (`57899fbb0`).**
+`variant-convert.py` ran its five post-passes over **every** `.docx` in the output directory, not
+over the files the JVM had just written, and `_page_fit` is not a fixed point when its gate renders.
+Measured: a re-run into a populated directory (todo 0, "carriers 0, baselines 0, page_fit 0") changed
+**2 of 244** documents - `041122-Account_Opening_Form` `c96e09a7` -> `4592bd80` and
+`Account_Opening_Form_Fillable_filled` `81418e8f` -> `fe2836f0`. Patch: the post-pass loop is scoped
+to `todo`, and the tool prints a store comparison. After: the same re-run is a no-op; deleting those
+two and re-converting (todo 2, carriers 360, page_fit 4192) gives **identical 244, differ 0**.
 
-**2. `defect-group:audit`, attempt 2 of 6 — LANDED (pipeline fix).** `selfcheck.py` ran every
-tool's main: 125 of the 195 tools do not answer `--help`, and `step.py --help` **claimed the slot** at
-09:07:56 (TIMELINE, commit 6d9f48c09) in the middle of this run's own gate read. It now asks a tool
-only when its source names `--help`. Measured: one selfcheck run added 12+ TIMELINE lines and a
-claim before, **0** after; all 219 parse clean, 5 started, 0 broken; `--save` exit 0.
+**4. `defect-group:audit`, attempt 3 of 6 - LANDED (`551c544eb`).**
+The charter every run reads first carried a stale scored count. `report.py`'s Self-check row read "1
+disagreement(s) - FIXER-BRIEF scored count 211 against the stores' own count". `charter.py --write` corrects the line; after it the Self-check row reads "every field agrees
+with its second source" and `charter.py --check` exits 0 ("244 PDFs, 28 clean of the stores' scored count in Google, 240 clean of 244 in txt").
 
-**3. `defect-group-big:measurement`, attempt 3 of 10 — measurement, no engine change.**
-A fresh `variant-convert` build with no props is not the product on **1 of 244**:
-`table-across-page-break-repeated-header` differs in a layout number (`w:trHeight` 352 vs 360,
-`w:before` 179 vs 187) plus the DOM re-serialization signature — attempt 9's "matches the corpus
-build on 244 of 244" is 243 of 244. The re-serialization is written by `_merge_baselines`
-(measured pass by pass on `01_stamp_rotated_15deg_upright`: raw 58553 -> carriers 58553 ->
-baselines 56679).
+Patches in hand: 3. Landed: 3. Snapshot open **17 -> 17** (no frozen row closed this run). Attempts
+this run: 4 recorded, on 3 rows. No engine change; corpus untouched; `regress.py --check` PASS after
+each commit; `selfcheck.py --save` exit 0 (219 parse, 5 start, 0 broken).
 
-Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attempts this run: 3.
+**Subagents: 2 deployed, both returned inside this run, neither edited a file.**
 
-**Subagents: 2 deployed, both returned this turn.**
+* `5JWQJX63` (`defect-group-big:measurement`) - independently verified variant-convert against the
+  store and named the mechanism: the two paths are equivalent (`variant-convert.py:98,108,113-115` =
+  `corpus-convert.py:1078-1082`), the 8-twip difference is `_page_fit`, and the product's own store
+  record for that document flips between `52181ee5` and `dab66ccb`. Also: a stale output directory is
+  permanent because the tool skips existing `.docx`, and the committed
+  `tools/engine-verify/--help/` is 55 of 244 stale against the store.
+* `6PP21GSX` (`defect-group-big:ledger`) - audited the gate's accounting of the 17 open frozen rows.
+  Found the `skip.py --status` id defect this run landed, and two more: `defect-group-big:field`
+  carries 2 attempts with **zero** history entries under either tier key, and `defect-group-big:encoding`
+  has no `state` field at all (it reads open by absence). Also that `defect-group-big:field` and
+  `defect-group:txt-structure` own no Google check.
 
-* `defeA-04` (`defect-group-big:measurement`) — the one document where the arm build is not the
-  product is `_page_fit`'s restore gate and a stale cache key: `page-fit.py:306` gives
-  `round(360/15)*15 - 8 = 352` and `shrink_cell` takes the 8 tw out of `w:before` (187 -> 179); the
-  cache key (`corpus-convert.py:932`, `doc_fresh`) carries no post-pass code, so the product keeps a
-  fit today's code no longer authorises.
-* `defeB-04` (`defect-group-big:chars-missing`) — every engine change named in the group is already
-  refuted; the only knob left is the gap-cap-alone arm re-derived onto HEAD (`-Dp2w.gapcap=20000`)
-  on `27_two_column_left_short_txtpos` plus 3 unmeasured carriers.
+## What remains
+
+17 frozen rows still open. The next run should take `defect-group-big:text-position` (8/10) or
+`defect-group-big:ledger` (9/10) - both are one or two attempts from their limit - and the
+`_fit_costs` determinism arm named above (a render that times out keeps the fit) is the untried
+mechanism on `defect-group-big:measurement` (5/10).
+
+
+
 
 ## Clean count
 
@@ -60,32 +81,31 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attem
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 14 min |
+| Age of that measurement | 64 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **40** documents - one class fix finishes each outright |
 | 2 checks from clean | 41 documents |
-| 3 or more | 102 documents |
+| 3 or more | 103 documents |
 
 ## Progress
 
-| Check-instances passing | **9771** of 10592 (92.2%) on 243 documents |
-| Check-instances still failing | **821** |
+| Check-instances passing | **9815** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **824** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 1 row(s) on an older engine, queued for re-measure (243 current: 243 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (51 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (52 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **243** re-measured on this engine - **1** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
@@ -95,11 +115,16 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attem
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:20 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 08:5x IST) - THE PITCH-SCOPED AUTOFLOW ARM IS INERT AND DOES NOT REMOVE THE EQ-MATRIX-05 SPLIT. Lead taken from attempt 9: "a pitch-scoped arm (rewrite only paragraphs whose pitch is hairline, <=13 tw) avoids the refusal and keeps all 8 cleans". Change: DocxWriter.s |
-| 09:29 | **reverted** | None/None | ATTEMPT 2/6 (25 Dec, fixer slot 09:3x IST) - THE SELF-CHECK RAN EVERY TOOL'S MAIN AND CLAIMED THE SLOT IN THE MIDDLE OF A RUN. selfcheck.py --json (195 tools) ran every tool with --help, and 125 of the 195 do not answer --help - they run their main. Proof, all inside that one 203.4 s run in TIMELINE |
-| 09:36 | **reverted** | None/None | ATTEMPT 3/10 (25 Dec, fixer slot 09:5x IST) - A FRESH variant-convert BUILD IS NOT THE PRODUCT ON 1 OF 244 DOCUMENTS, AND THE DIFFERENCE IS A LAYOUT NUMBER. Measured: variant-convert.py with NO props into /scratch/work/variant/headcheck (244 of 244 converted, 3m42s, carriers 1381, baselines 358, pag |
+| 10:24 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec) - skip.py --status PRINTED A ROW ID THE RECORDER REFUSES. Change: skip.py gains gate_id()/gate_open_ids() - a group-kind key resolves to the id the snapshot's open_ids carry (checking the ledger's sibling keys AND the two tier spellings, because defect-group-big:margin is in th |
+| 10:25 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec) - THE 25 DEC ATTEMPT-3 CLAIM THAT variant-convert IS NOT THE PRODUCT DOES NOT REPRODUCE. Measured: a fresh full variant-convert.py with NO props into /scratch/work/variant/headcheck2 (244 of 244 converted, 3m50s, carriers 1381, baselines 358, page_fit 6579) compared word/docume |
+| 10:25 | **reverted** | None/None | ATTEMPT 3/6 (25 Dec) - THE CHARTER EVERY RUN READS FIRST CARRIED A STALE SCORED COUNT, AND report.py's OWN SELF-CHECK WAS THE DETECTOR THAT SAID SO. Change: charter.py --write, one line - FIXER-BRIEF.md 'today 28 clean of 211 scored in Google' -> '212 scored'. Measured before: report.py Self-check r |
+| 10:36 | **reverted** | None/None | ATTEMPT 5/10 (25 Dec) - THE ARM CONVERTER RE-APPLIED ALL FIVE PASSES TO A DIRECTORY IT HAD NOT CONVERTED, AND THAT IS WHAT MADE AN ARM BUILD 'NOT THE PRODUCT'. Change: variant-convert.py's post-pass loop is scoped to the files this run converted (todo), and the tool now compares its output with the  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Two attempts this run, one landed.
 >
@@ -126,9 +151,8 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attem
 > signature, so attempt 9's "matches the corpus build on 244 of 244" is 243 of 244. The
 > re-serialization is written by _merge_baselines (merge-baseline-paragraphs.merge_docx), measured
 > pass by pass on 01_stamp_rotated_15deg_upright: raw 58553 -> carriers 58553 -> baselines 56679.
-
-### The run before this one said
-
+>
+>
 > Two attempts this run, one landed.
 >
 > 1. defect-group-big:gate, attempt 10 of 10 (reverted). The pitch-scoped autoflow arm attempt 9's
@@ -209,8 +233,8 @@ Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**. Attem
 > Accounts share 49% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -225,21 +249,18 @@ Accounts share 77% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defeA-04` | why does a fresh variant-convert build differ from t | 09:48 | - | - |
-| `defeB-04` | what is the one unrefuted engine change in the chars | 09:48 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:00 → running · 48 min |
+| Slot window | 09:57 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 73 |
-| Longest silence | **10.5 min** — from 09:38:04, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **31 min of 47 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 72 |
+| Longest silence | **14.6 min** — from 10:02:06, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **25 min of 39 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -247,9 +268,9 @@ Accounts share 77% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **20 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##########` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
+| build - compiling the engine | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

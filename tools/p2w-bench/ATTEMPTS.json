@@ -2576,7 +2576,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 8,
+  "attempts": 9,
   "first_seen": null,
   "history": [
    {
@@ -2660,10 +2660,15 @@
     "at": "2026-12-25 05:14",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (25 Dec) - THE RE-KEYED GROUP ROW NOW COUNTS ITS OLD TALLY. Change: skip.py gains GROUP_KINDS/sibling_keys/attempts_for and cmd_attempt+cmd_status use the sum over the group's two tier keys; pending.py _apply_skip's spent-rule uses the same function. Measured: defect-group-big:header-footer 1/10 -> 2/10, defect-group-big:margin 0/10 -> 1/10; pending.py --json 151 pending/39 skipped and the id list element-by-element identical before and after; snapshot 18 open 0 undecided unchanged; regress.py --check PASS; no engine change, corpus untouched. Kept, commit 17c8024b5."
+   },
+   {
+    "at": "2026-12-25 10:24",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (25 Dec) - skip.py --status PRINTED A ROW ID THE RECORDER REFUSES. Change: skip.py gains gate_id()/gate_open_ids() - a group-kind key resolves to the id the snapshot's open_ids carry (checking the ledger's sibling keys AND the two tier spellings, because defect-group-big:margin is in the gate and the ledger holds only defect-group:margin); cmd_status prints one line per row, under that id, with attempts_for() summed and limit_for(that id). Measured before/after: skip.py --status 160 tracked, 86 -> 85 OPEN lines (the phantom defect-group:header-footer 4/6 line is gone, the row prints once as defect-group-big:header-footer 4/10); defect-group:margin 1/6 -> defect-group-big:margin 1/10; all other 83 lines byte-identical; the first version called snapshot.status() per key and timed out at 120 s - gate_open_ids() is computed once (8 s). Gate unchanged: snapshot 68 frozen / 17 open / 0 undecided; regress.py --check PASS; no engine change, corpus untouched. Kept, commit 63f8e24f8."
    }
   ],
   "last": "24 Dec 17:28",
-  "last_attempt": "2026-12-24T23:44Z",
+  "last_attempt": "2026-12-25T04:54Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
@@ -2687,7 +2692,7 @@
   "status": "OPEN"
  },
  "defect-group-big:measurement": {
-  "attempts": 3,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2710,10 +2715,20 @@
     "at": "2026-12-25 09:36",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (25 Dec, fixer slot 09:5x IST) - A FRESH variant-convert BUILD IS NOT THE PRODUCT ON 1 OF 244 DOCUMENTS, AND THE DIFFERENCE IS A LAYOUT NUMBER. Measured: variant-convert.py with NO props into /scratch/work/variant/headcheck (244 of 244 converted, 3m42s, carriers 1381, baselines 358, page_fit 6579), word/document.xml sha256 compared with the product build /scratch/work/p2w/out (whose 244 hashes equal the committed gverify store docxml, checked): identical 243, differ 1 - table-across-page-break-repeated-header. The difference is not serialization only: w:trHeight w:val 352 (product) vs 360 (variant), w:spacing w:before 179 vs 187 on three paragraphs (same w:line=9 exact), plus the DOM re-serialization signature (product carries <?xml version='1.0' ...?> and self-closed <a:srgbClr val=\"...\"/>, the variant build carries the double-quoted declaration and the open/close pair). So attempt 9's claim \"a fresh variant-convert build matches the corpus build on 244 of 244\" is 243 of 244, and the one document an arm measures through variant-convert is not the document the store scores. Root cause not established this run (both paths run _merge_carriers, _merge_baselines, _page_fit, _rowgap, _linebox). Lead for the next attempt: the DOM re-serialization is written by _merge_baselines (merge-baseline-paragraphs.merge_docx) - measured on 01_stamp_rotated_15deg_upright, applying the five passes one at a time: raw 58553 -> carriers 58553 -> baselines 56679 (declaration flips to single quotes, <a:srgbClr/> self-closed). No engine change this attempt; no document became clean; regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-25 10:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4/10 (25 Dec) - THE 25 DEC ATTEMPT-3 CLAIM THAT variant-convert IS NOT THE PRODUCT DOES NOT REPRODUCE. Measured: a fresh full variant-convert.py with NO props into /scratch/work/variant/headcheck2 (244 of 244 converted, 3m50s, carriers 1381, baselines 358, page_fit 6579) compared word/document.xml sha256 against the committed gverify store docxml: 244 of 244 IDENTICAL, 0 differ (attempt 3 reported 1: table-across-page-break-repeated-header). A single-document rebuild through the same path (raw ConvertAll + the five passes, no pass moved the hash) gave 52181ee5e9a6c536 = the product /scratch/work/p2w/out bytes = the store record on engine f909929be1cbc03c. Sub-agent read (indep.) found the real defect underneath: _fit_costs (corpus-convert.py:632-658) decides the page-fit restore on a LIVE render - _share5 returns None on a 280 s render timeout and the 'if a is None or b is None: return False' branch then KEEPS the fit. That one document's store docxml has flipped 52181ee5 <-> dab66ccb five times in two days (24 Dec 02:03, 06:07, 08:58; 25 Dec 03:01, 04:05) with no commit touching the pass. Also: variant-convert skips .docx that already exist, so a stale output directory is permanent (the committed tools/engine-verify/--help/ is 55 of 244 stale against the store). No engine change; no document became clean; regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-25 10:36",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (25 Dec) - THE ARM CONVERTER RE-APPLIED ALL FIVE PASSES TO A DIRECTORY IT HAD NOT CONVERTED, AND THAT IS WHAT MADE AN ARM BUILD 'NOT THE PRODUCT'. Change: variant-convert.py's post-pass loop is scoped to the files this run converted (todo), and the tool now compares its output with the gverify store docxml and prints identical/differ. Measured before: a re-run into /scratch/work/variant/headcheck2 with todo 0 ('carriers 0, baselines 0, page_fit 0') rewrote 2 of 244 word/document.xml - 041122-Account_Opening_Form c96e09a7 -> 4592bd80 and Account_Opening_Form_Fillable_filled 81418e8f -> fe2836f0, the two whose _fit_costs must render to decide - so the tool's own comparison read 'identical 242, differ 2'. After the fix the same re-run leaves both hashes unchanged (no-op), and deleting those two and re-converting (todo 2, carriers 360, page_fit 4192) gives 'store docxml: identical 244, differ 0'. Product /scratch/work/p2w/out vs store: 244 of 244 identical. No engine change; no document became clean; regress.py --check PASS. Kept, commit 57899fbb0."
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-25T04:06Z",
+  "last_attempt": "2026-12-25T05:06Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"
@@ -2984,7 +2999,7 @@
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-24 11:35",
@@ -2995,9 +3010,14 @@
     "at": "2026-12-25 09:29",
     "outcome": "reverted",
     "reason": "ATTEMPT 2/6 (25 Dec, fixer slot 09:3x IST) - THE SELF-CHECK RAN EVERY TOOL'S MAIN AND CLAIMED THE SLOT IN THE MIDDLE OF A RUN. selfcheck.py --json (195 tools) ran every tool with --help, and 125 of the 195 do not answer --help - they run their main. Proof, all inside that one 203.4 s run in TIMELINE.jsonl: 09:05:24 archive.py housekeeping, 09:05:24 attempt.py recording an attempt, chain.py, classrow.py, gaps.py, handoff.py, pending.py, and at 09:07:56 'fixer claimed the slot' + 09:07:58 'claimed, gathering work' = step.py's whole session, committed as 6d9f48c09 'claim: fixer takes the slot' at 03:37:46Z. The prompt tells every fixer run to call this tool early and again with --save, so every run re-claimed its own slot and recorded attempts by asking a detector what it does. CHANGE: selfcheck.run_one asks a tool only when its source names '--help' (not argparse alone - attempt.py writes its beat before it parses, measured one beat per run at 09:28:28/35/45), otherwise it reports NOT ASKED and does not start it; the compile check still covers every file; the unknown-bucket label now separates 'does not answer --help' from 'the environment refused a thread'. MEASURED after: selfcheck --json 4.4 s -> 0 TIMELINE lines added (before: 12+ lines and a claim), 5 tools started and ok, 0 broken, 219 of 219 parse clean; --save exit 0. No engine or corpus effect; regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-25 10:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/6 (25 Dec) - THE CHARTER EVERY RUN READS FIRST CARRIED A STALE SCORED COUNT, AND report.py's OWN SELF-CHECK WAS THE DETECTOR THAT SAID SO. Change: charter.py --write, one line - FIXER-BRIEF.md 'today 28 clean of 211 scored in Google' -> '212 scored'. Measured before: report.py Self-check row read '1 disagreement(s) - charter: FIXER-BRIEF says ... 211 scored ... vs the stores say 28 clean of 212 scored'. After: 'every field agrees with its second source'. charter.py --check exit 0: 'charter agrees with the stores: 244 PDFs, 28 clean of 212 in Google, 240 clean of 244 in txt'. No engine change; regress.py --check PASS. Kept, commit 551c544eb."
    }
   ],
-  "last_attempt": "2026-12-25T03:59Z",
+  "last_attempt": "2026-12-25T04:55Z",
   "state": "open"
  },
  "defect-group:colour": {
