@@ -92,8 +92,19 @@ _cc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cc)
 _folded = 0
 _merged = 0
 _fitted = 0
+# ONLY THE FILES THIS RUN CONVERTED. The loop below used to walk every .docx in OUT, so a second
+# run into an existing directory re-ran all five passes over documents the JVM had not just written
+# - and _page_fit is NOT a fixed point when its gate has to render. Measured 25 Dec 2026, this slot:
+# a re-run into a populated OUT directory (todo 0, "carriers 0, baselines 0, page_fit 0") changed
+# 2 of 244 documents' word/document.xml - 041122-Account_Opening_Form and
+# Account_Opening_Form_Fillable_filled, the two whose _fit_costs has to render to decide. Both went
+# off the gverify store record (c96e09a7 / 81418e8f) to 4592bd80 / fe2836f0, and the tool's own
+# store comparison then read "identical 242, differ 2" where the fresh build is identical 244 of 244.
+# An arm measurement is only worth its output directory, so the passes are scoped to `todo` - the
+# files the JVM wrote in this run, which is what corpus-convert.py does for its own shard.
+_this_run = set(f[:-4] + ".docx" for f in todo)
 for _f in sorted(os.listdir(OUT)):
-    if _f.endswith(".docx"):
+    if _f.endswith(".docx") and _f in _this_run:
         _p = os.path.join(OUT, _f)
         _folded += _cc._merge_carriers(_p) or 0
         # AND THE BASELINE MERGE, THE SECOND POST-PASS corpus-convert RUNS AND THIS TOOL DID NOT.
@@ -118,3 +129,57 @@ print("carriers folded:", _folded, "baselines merged:", _merged,
 
 have = len([f for f in os.listdir(OUT) if f.endswith(".docx")])
 print("converted", have, "of", len(pdfs), flush=True)
+
+# THE ARM BUILD WAS NEVER COMPARED WITH THE PRODUCT, AND TWO RUNS WERE SPENT ON A DIFFERENCE THAT
+# WAS A STALE OUTPUT DIRECTORY.
+#
+# This tool skips any .docx already in OUT (see `todo` at the top), and _page_fit is a fixed point -
+# run it twice and the second call returns (0,0,0). So a directory that is not new is permanent: a
+# file left there by an earlier engine, or by an earlier arm, is measured as if it were this build.
+# Measured 25 Dec 2026: the committed tools/engine-verify/--help/ is 55 of 244 stale against the
+# gverify store, and the 09:36 measurement attempt reported "a fresh variant-convert build differs
+# from the product on 1 of 244" - a difference that does not reproduce: a clean run of this tool
+# with no props matches the store's docxml on 244 of 244.
+#
+# The product's own bytes are the committed store: benchmarks/gverify/<stem>.json `docxml`. Comparing
+# against it is what makes an arm measurement mean anything, so this prints the number instead of
+# leaving it to be inferred. It reads only the store - no engine, no renderer.
+try:
+    import json as _json
+    _store = os.path.join(ROOT, "benchmarks", "gverify")
+    _same = _diff = _nostore = 0
+    _diffnames = []
+    for _f in sorted(os.listdir(OUT)):
+        if not _f.endswith(".docx"):
+            continue
+        _sp = os.path.join(_store, _f[:-5] + ".json")
+        if not os.path.exists(_sp):
+            _nostore += 1
+            continue
+        try:
+            _want = (_json.load(open(_sp, encoding="utf-8")) or {}).get("docxml")
+        except Exception:
+            _want = None
+        if not _want:
+            _nostore += 1
+            continue
+        try:
+            _z = zipfile.ZipFile(os.path.join(OUT, _f))
+            _got = hashlib.sha256(_z.read("word/document.xml")).hexdigest()
+        except Exception:
+            _diff += 1
+            _diffnames.append(_f[:-5])
+            continue
+        if _got == _want:
+            _same += 1
+        else:
+            _diff += 1
+            _diffnames.append(_f[:-5])
+    print("store docxml: identical %d, differ %d, no store record %d" % (_same, _diff, _nostore),
+          flush=True)
+    if _diff:
+        print("  differ from the product:", ", ".join(_diffnames[:10]),
+              ("... and %d more" % (len(_diffnames) - 10)) if len(_diffnames) > 10 else "",
+              flush=True)
+except Exception as _e:
+    print("store comparison skipped: %s: %s" % (type(_e).__name__, _e), flush=True)
