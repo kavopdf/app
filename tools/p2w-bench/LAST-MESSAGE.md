@@ -1,53 +1,6 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 13:27 -> running IST · 4h 07m** (this attempt: 16:23 -> 17:36 IST)
-
-## This run — Stage B, `defect-group-big:margin` attempt 3 of 10, LANDED (Google +2 checks / -0, LibreOffice +2 / -0)
-
-**Stage: B.** Both refusal counts are 0, so the gate is the frozen snapshot: **15 of its 68 rows are
-still open**. Google refused **0** of 244, LibreOffice refused **0** of 244. Google clean **28**,
-LibreOffice clean **75** of 244 (74 -> 75 this run), .txt clean **240** of 244.
-
-**The attempt.** Attempt 2 (13:27 slot) rebased the 23 Dec border-inset patch and lost one Google
-check on `table-with-merged-cells` (`w:sz=4`). This run built its named next lever: the cell's left
-border width is subtracted from the emitted `w:ind` **only where `w:sz >= 8`** in
-`DocxWriter.table()` (`leftBorderTw = lbSz >= 8 ? lbSz * 5 / 2 : 0`, `indTw = max(0, insetTw -
-leftBorderTw)`; multi-paragraph `pIndA[q]` to `cellParaXml` while `pInsetA[q]` stays on page
-geometry; the single-paragraph `w:ind w:left` writes `indTw`).
-
-* Engine built, corpus converted (244, engine `1d44b3a95c7de533`); `word/document.xml` vs the store's
-  `docxml`: **9 of 244 changed**, 235 byte-identical (82 without the guard).
-* **Google (primary)**, all 9 changed documents (`gcheck --tag p2w-margininset-sz8-25dec --suffix
-  msz8a`, 9 of 9 measured, 0 refused): **gained 2 checks, lost 0** —
-  `330_cad_drawing_sheet` 42/47 -> **43/47** (`47_margins`), `Prakashan_Print_Fidelity_Handbook`
-  28/47 -> **29/47** (`42_justification_edges`), 7 unchanged. Google clean 28 -> 28, refused 0 -> 0.
-* **LibreOffice (secondary)**, all 244 restamped on the new engine (`gverify --lo-stale`): **gained
-  2, lost 0** — `404_sudoku_grid` 46/47 -> **47/47** (`47_margins`, now CLEAN in LO), `Prakashan`
-  29/47 -> **30/47**. LO clean **74 -> 75**.
-* **docx table** 243/243 scored on the new engine, `rank.py` published. Two sub-noise debt moves
-  (noise floor 6.8) justified in `DEBT-JUSTIFIED.json` and frozen: `340_bill_of_lading` 27.66 ->
-  27.67, `Prakashan` 68.08 -> 68.16; `404_sudoku_grid` 0.27 -> 0.00. `regress.py --check` **PASS**,
-  txt gate **PASS**. `DOCX-CHANGED.json` rewritten for this build (9 of 244 moved).
-* **Landed**: commit `a4720e876`, pushed. Finding:
-  `FINDINGS/25DEC-MARGIN-BORDER-INSET-SCOPED-SZ8-LANDED-GOOGLE-2-GAINED-0-LOST-25DEC-fixer.md`.
-
-**Rows closed: 0** (a class row closes when its whole group does; `defect-group-big:margin` now
-3 of 10). **Patches in hand: 0 unlanded.** **Attempts recorded: 1** (`defect-group-big:margin`,
-outcome kept). Snapshot 15 open before and after. **Subagents: 0 deployed** — the previous slot's
-two read-only sub-agents already answered the questions this attempt needed.
-
-**Stage D**: `selfcheck.py` 219 tools, 0 broken; `selfcheck.py --save` clean (exit 0) after the
-commit, so no revert leg was owed.
-
-**What remains**: 14 other frozen rows still open; the live pending list is 153 items, deferred.
-
----
-
-## The tool's own tables (report.py, verbatim)
-
-# P2W Fixer - Run Report
-
-**25 Dec 2026 · slot 13:27 → running IST · 4h 06m**
+**25 Dec 2026 · slot 13:27 → running IST · 4h 10m**
 
 
 ## Clean count
@@ -57,7 +10,7 @@ commit, so no revert leg was owed.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 62 min |
+| Age of that measurement | 66 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -75,7 +28,7 @@ commit, so no revert leg was owed.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 8.0 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (59 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -100,32 +53,41 @@ commit, so no revert leg was owed.
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+**This attempt: Stage B, slot 17:02-17:40 IST. 0 documents became clean; 0 frozen rows closed.**
+Google refused 0 and LibreOffice refused 0 of 244, so Stage A is closed and the gate is the frozen
+snapshot - 68 frozen, **15 still open**, 136 deferred. `classpick.py` still answers
+`PENDING FIRST: 15 frozen row(s) still open`.
 
-### The run before this one said
+1. **`defect-group:txt-structure` attempt 5 of 6 - the table kept in its own position by y-band.
+   Refuted and reverted.** `TxtWriter.pageOrderByColumn()`: the `Table -> return natural` guard
+   replaced by a tables list and the emission rebuilt as y-bands. Built 8 s, corpus converted
+   244/244, 12 of 244 `.txt` moved. `txt-structure.py --corpus` **26 -> 25**:
+   `report-2col-table-spanning-both-columns` `t16_columns` FAIL -> PASS. The .txt gate (gate_metrics
+   + gate_compare, 244 documents): **GATE FAILED, 2 regressed** - report-2col rows 25/35 -> 21/35
+   (4 rows torn) and newsletter-3col-header-footer rows 25/57 -> 21/57. Arm B added a same-baseline
+   straddle exemption: report-2col's rows preserved at 25/35, but the gate fails on **9 documents at
+   t08_line_order**. Why: `-Dp2w.sdbg` shows EVERY straddling paragraph in those 11 documents is
+   L=1 R=1 lines=2 - shape cannot separate a torn row from a running head. Reverted, corpus
+   reconverted at HEAD (0 of 244 `.txt` differ), `regress.py --check` PASS.
+2. **Stage D - `txt_gate.py` blamed the writer for a stale ratchet.** It printed "the txt ratchet
+   refused: a document got worse" for every nonzero `txt_rank.py` exit. Exit 3 is STALE MARKS.
+   Fixed: it now names the exit code, prints the reason and says nothing was proved.
+3. **Stage D - the .txt ratchet was inert and is live again.** `verify_txt.py` moved twice on 25 Dec
+   (af4f8f525, faf105d08) after `RATCHET-TXT.json` was stamped f0a8ee791c9a, so `txt_rank.py` exited 3
+   and compared nothing for two days. Re-scored the corpus with the live instrument 18d2c574309a
+   (244 scored, 240 clean, 4 failing - the same 4) and re-stamped the marks with a reason; the old
+   marks are archived as `RATCHET-TXT-20261225T120337.json`. After: `txt_rank.py --limit 2` prints
+   "ratchet: no document got worse".
 
-> **Stage B, one attempt, refuted.** Google refused 0 and LibreOffice refused 0 of 244, so Stage A is
-> closed and the gate is the frozen snapshot - 68 frozen, **15 still open**, 136 deferred. No frozen
-> row closed this run: `defect-group:txt-structure` went 4/6 -> 5/6 and is the only row worked.
->
-> The attempt kept the table in its own position by emitting the page in y-bands. It cleared
-> `t16_columns` on `report-2col-table-spanning-both-columns` (txt-structure 26 -> 25) and cost that
-> document 4 rows (25/35 -> 21/35) plus 4 rows on `newsletter-3col-header-footer`. A same-baseline
-> straddle exemption repaired the rows and broke `t08_line_order` on 9 documents - and the
-> instrumented straddle shows why: every straddling paragraph in all 11 documents is L=1 R=1 lines=2,
-> so paragraph shape cannot tell a torn row from a running head.
->
-> **Stage D, one pipeline defect fixed and landed.** `txt_gate.py` printed "the txt ratchet refused:
-> a document got worse" for every nonzero `txt_rank.py` exit. Exit 3 is STALE MARKS - the state
-> since `verify_txt.py` moved twice today (af4f8f525, af4f105d08) - so the .txt ratchet has not
-> compared anything for two days and the message blamed the writer. It now names the exit code and
-> prints the reason.
+Another fixer attempt in the same slot landed `defect-group-big:margin` attempt 3/10 (sz>=8
+border-inset, Google +2 checks / -0, LibreOffice +2 / -0, LibreOffice clean 74 -> 75) - that is its
+report, not this attempt's.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 09:35** - 8.0 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-25 09:35** - 8.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -136,14 +98,21 @@ commit, so no revert leg was owed.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_displacement lever audit` |  | - | - | not recorded |
-| `txt failing docs audit` |  | - | - | not recorded |
+| `t16 table-position reading` | where the table sits in reading order on the t16 documents, and what change keeps it in place | 17:0x | yes - FINDINGS/defect-group:txt-structure-25DEC-TABLE-BAND-... | 6 min |
+| `frozen-row ledger audit` | count integrity of the 15 open frozen rows in ATTEMPTS.json | 17:1x | yes - FINDINGS/25DEC-FROZEN-ROW-LEDGER-COUNT-AUDIT-25DEC-fixer.md | 3 min |
+
+The table-position agent found only 68_journal_wide_table_spanning and report-2col have a table
+between the columns (65, eq-mixed-06, magazine have none) and proposed the y-band emission this
+attempt measured. The audit found `defect-group-big:gate` attempts 8 against 10 history entries (2
+of them leads, so 8 is the real count), `defect-group-big:field` attempts 2 with an empty history,
+sibling-tier sums differing for header-footer (4 vs 3) and margin (2 vs 1), and four routes that
+close a defect-group row besides its limit.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:27 → running · 4h 06m |
+| Slot window | 13:27 → running · 4h 10m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 72 |
 | Longest silence | **160.6 min** — from 14:20:27, after `pending.py: reading the pending gate` |
@@ -177,11 +146,16 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 153. Read from the store by this report, not from HANDOFF.
+**Stage B.** Google refused 0, LibreOffice refused 0 of 244; the frozen snapshot owes 15 rows.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 153 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+1. `defect-group:txt-structure` is at **5/6** - one attempt left. The angle is in
+   `FINDINGS/defect-group:txt-structure-25DEC-TABLE-BAND-CLEARS-report-2col-t16-BUT-STRADDLE-EXEMPTION-BREAKS-t08-25DEC-fixer.md`:
+   the y-band emission clears report-2col's t16_columns, so the straddle exemption has to be scoped
+   to the page's own row band (a running head or a folio must keep being split), not to the
+   paragraph's shape - every straddler measured is L=1 R=1 lines=2.
+2. The other 14 frozen rows are untouched by this attempt, at 1-4 attempts against limits of 6 or 10.
+3. .txt is 240 of 244 clean and its ratchet now compares again; the 4 failing are t01/t08/t12 on
+   Prakashan_Print_Fidelity_Handbook, eq-inline-01, legal-pleading-us-02, script-telugu-03.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
