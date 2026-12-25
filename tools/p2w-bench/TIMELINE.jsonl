@@ -2904,3 +2904,10 @@
 {"t": 1798177150.946386, "ist": "11:09:10", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
 {"t": 1798177165.7020102, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 7 of 7 converted"}
 {"t": 1798178243.8534276, "ist": "11:27:23", "ev": "beat", "d": "landed gverify manifest fallback (commit 7b6713a56); defect-group-big:ledger attempt 10/10 -> row SKIPPED, snapshot 17 -> 16 open; writing report"}
+{"t": 1798178535.6684294, "ist": "11:32:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798178542.5084677, "ist": "11:32:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798178560.7723427, "ist": "11:32:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798178567.5107136, "ist": "11:32:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798178589.7026649, "ist": "11:33:09", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1798178589.727623, "ist": "11:33:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798178589.7495928, "ist": "11:33:09", "ev": "beat", "d": "pending.py: reading the pending gate"}

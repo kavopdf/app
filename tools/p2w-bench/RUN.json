@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "frozen-row evidence audit",
+  "measurement determinism"
+ ],
  "attempts": 2,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "11:33",
+ "ended_ts": 1798178596.0092692,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
