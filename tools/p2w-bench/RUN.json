@@ -3,15 +3,15 @@
   "defeA-09",
   "defeB-02"
  ],
- "attempts": 2,
+ "attempts": 3,
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
  "started": "04:56",
  "started_ts": 1798154773.6644518,
- "window_for_claim": 1798154773.6644518,
- "obstacles_cleared": 0,
- "needs_human": 0,
- "class": ""
+ "window_for_claim": 1798154773.6644518
 }
