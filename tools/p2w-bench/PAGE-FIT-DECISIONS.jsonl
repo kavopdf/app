@@ -4,3 +4,5 @@
 {"key": "a6570dce6d05175de1d861dff48a84a0598592957e7e93e956b4f516080b0aa2", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-25T06:26:57"}
 {"key": "52181ee5e9a6c536e08afd1511fc782b13b234e3555c03f28b2e0a8fb444d833", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 32.4, "at": "2026-12-25T06:27:42"}
 {"key": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f", "costs": true, "doc": "very-long-single-column-table", "a": 2.36, "b": 41.32, "at": "2026-12-25T06:27:51"}
+{"key": "22579cef2483134bfe86767fe0e221fa9a23452dddab8ccdb278097290adca24", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.61, "b": 68.16, "at": "2026-12-25T10:58:50"}
+{"key": "441795f2ba97d8c8ef1bdeb99e79af098949dcab704b78ddabdcdb0a8fecaf32", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-25T10:59:08"}

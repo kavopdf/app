@@ -34,7 +34,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.08 | 51.3 | -59.8 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.08 | 51.3 | -59.7 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 67.24 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |

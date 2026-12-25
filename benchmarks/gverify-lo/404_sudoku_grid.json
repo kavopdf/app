@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render": "/scratch/tmp/lo-one-e4s5ghym/404_sudoku_grid.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-54y4iu5i/404_sudoku_grid.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "47_margins"
-  ],
-  "engine": "f909929be1cbc03c",
-  "ok": false,
+  "failed": [],
+  "engine": "1d44b3a95c7de533",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -56,7 +54,7 @@
       "detail": {
         "med_dy": 2.0,
         "worst_dy": 2.0,
-        "med_dx": 2.1,
+        "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 33,
         "pages": [],
@@ -173,9 +171,9 @@
       "ok": true
     },
     "47_margins": {
-      "source": 2.1,
-      "render": 30,
-      "ok": false
+      "source": 0.1,
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 0,
@@ -273,20 +271,14 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 2.1,
-      "worst_unregistered": 30,
+      "worst_median_pt": 0.1,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 30,
-          "worst_pt": 2.1
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "404_sudoku_grid",
   "name": "404_sudoku_grid",
   "source_file": "/scratch/work/p2w/corpus/404_sudoku_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-e4s5ghym/404_sudoku_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-54y4iu5i/404_sudoku_grid.pdf"
 }

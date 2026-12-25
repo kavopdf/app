@@ -2,8 +2,8 @@
  "name": "318_court_summons_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-25T07:00:36",
- "docxml": "19a36bc7dcf7b58a1003118960f26f898c4f566fde6eb69fe9b2aa8ae2d57c0a",
+ "at": "2026-12-25T11:00:01",
+ "docxml": "2837ccf485cce65df038f90ecfe059bc2ba1f73b9aeb481775c2b3264abf20ee",
  "passed": 40,
  "total": 47,
  "failed": [
@@ -20,7 +20,7 @@
  "displacement": {
   "med_dy": 13.0,
   "worst_dy": 16.0,
-  "med_dx": -0.2,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
@@ -172,6 +172,6 @@
    }
   ]
  },
- "engine": "f909929be1cbc03c",
+ "engine": "1d44b3a95c7de533",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

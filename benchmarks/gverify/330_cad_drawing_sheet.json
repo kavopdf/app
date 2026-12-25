@@ -2,14 +2,14 @@
  "name": "330_cad_drawing_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:12:27",
- "passed": 42,
+ "at": "2026-12-25T11:00:03",
+ "docxml": "e73e861363256523da61799d3520db17dbd5ccc047a98f9919a11b8be952a29f",
+ "passed": 43,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
   "45_char_accuracy",
-  "47_margins",
   "59_shape_anchor"
  ],
  "want": 1,
@@ -259,7 +259,6 @@
    }
   ]
  },
- "docxml": "38b6ed1e5af44a2e77af088544c14ec319ace98001b030645978471f86cecd1a",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "1d44b3a95c7de533",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

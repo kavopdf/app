@@ -10300,6 +10300,19 @@ public final class DocxWriter {
                 // one-glyph-per-cell grids (page 1 of this same document is 30 cells of "A",
                 // "L", "U" with a 252 tw indent in a 260 tw cell) exactly where they were.
                 insetTw = clampWrapInset(cell, cellSz, spanTw, insetTw);
+                // THE CELL'S OWN BORDER IS PART OF THE INSET AND WAS PAID TWICE.
+                // insetTw measures the text's x from the cell's left EDGE; the writer then draws
+                // its own rule on that edge, and a renderer lays the content inside the border,
+                // so the text lands at edge + borderWidth + w:ind. Subtract the rule THIS cell
+                // carries on its left: the table's left border in column 0, insideV elsewhere.
+                // w:sz is eighths of a point and a twip a twentieth, so twips = sz * 2.5.
+                // SCOPED TO sz >= 8 (1 pt): the measured loss on 25 Dec was table-with-merged-cells
+                // (w:sz=4, 0.5 pt), where the 10-twip shift re-wrapped one cell and cost
+                // 23_line_pitch; the gainers carry sz 8, 16 and 26.
+                int lbSz = c == 0 ? (sideDrawn[1] ? sideSz[1] : 0)
+                                  : (sideDrawn[5] ? sideSz[5] : 0);
+                int leftBorderTw = lbSz >= 8 ? lbSz * 5 / 2 : 0;
+                int indTw = Math.max(0, insetTw - leftBorderTw);
                 // The page's own baseline for this cell, when the pass that built the table
                 // measured it. This is the fix for the offset REMAINING-DEFECTS.md records as
                 // unfixed: the writer put EVERY cell at LINE_BASE of the row's pitch, so a page
@@ -10619,6 +10632,7 @@ public final class DocxWriter {
                     int[] boxTwA = new int[nq];
                     int[] beforeTwA = new int[nq];
                     int[] pInsetA = new int[nq];
+                    int[] pIndA = new int[nq];
                     int wrapExtraTw = 0;
                     for (int q = 0; q < nq; q++) {
                         PdfToWord.Table.CellPara cp = cps.get(q);
@@ -10629,6 +10643,9 @@ public final class DocxWriter {
                         beforeTwA[q] = q == 0 ? before0 : paraBeforeTw(cps, q, rowLineTw);
                         pInsetA[q] = Float.isNaN(cp.indentPt) ? insetTw
                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
+                        pIndA[q] = Float.isNaN(cp.indentPt) ? indTw
+                                : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT)
+                                                 - leftBorderTw);
                         stackTw += (q == 0 ? 0 : beforeTwA[q]) + boxTwA[q];
                         wrapExtraTw += Math.max(0, wrapLinesOf(cp.text,
                                 cp.size > 0f ? cp.size : cellSz,
@@ -10652,7 +10669,7 @@ public final class DocxWriter {
                     stackTw -= shavedTw;
                     for (int q = 0; q < nq; q++) {
                         PdfToWord.Table.CellPara cp = cps.get(q);
-                        cellParaXml(inner, cp, beforeTwA[q], boxTwA[q], pInsetA[q], cellSz);
+                        cellParaXml(inner, cp, beforeTwA[q], boxTwA[q], pIndA[q], cellSz);
                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
                     }
                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
@@ -10685,10 +10702,10 @@ public final class DocxWriter {
                     }
                 }
                 if (cellRightTw > 0) {
-                    inner.append("<w:ind w:left=\"").append(insetTw)
+                    inner.append("<w:ind w:left=\"").append(indTw)
                             .append("\" w:right=\"-").append(cellRightTw).append("\"/>");
-                } else if (insetTw > 0) {
-                    inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                } else if (indTw > 0) {
+                    inner.append("<w:ind w:left=\"").append(indTw).append("\"/>");
                 }
                 inner.append("</w:pPr>");
                 if (!cell.isEmpty()) {

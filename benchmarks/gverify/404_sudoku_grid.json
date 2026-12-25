@@ -2,7 +2,8 @@
  "name": "404_sudoku_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:48:38",
+ "at": "2026-12-25T11:00:27",
+ "docxml": "075fe31858b41a58fffa3a341dadd5ddf3fc48cabd6a22cf942e4cc4e33fb3f9",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -16,7 +17,7 @@
  "displacement": {
   "med_dy": 96.9,
   "worst_dy": 394.3,
-  "med_dx": 1.7,
+  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
@@ -234,7 +235,6 @@
    }
   ]
  },
- "docxml": "e8c6a2e793c617c8aa428fe6a6246ea8433d108fe76e29525bcdd9cb3a754487",
- "engine": "f909929be1cbc03c",
+ "engine": "1d44b3a95c7de533",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

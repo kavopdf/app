@@ -2,8 +2,9 @@
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:53:22",
- "passed": 28,
+ "at": "2026-12-25T11:01:42",
+ "docxml": "e602003f6458fefb50b4fdb448fa44e93551a83999121f94ecc58bc5e664d2cf",
+ "passed": 29,
  "total": 47,
  "failed": [
   "04_chars_missing",
@@ -16,7 +17,6 @@
   "32_stroke_lines",
   "37_super_subscript",
   "38_list_markers",
-  "42_justification_edges",
   "43_within_10pt_x",
   "44_header_footer",
   "45_char_accuracy",
@@ -31,7 +31,7 @@
  "displacement": {
   "med_dy": -19.2,
   "worst_dy": 413.3,
-  "med_dx": -0.1,
+  "med_dx": -0.6,
   "bad_pages": [
    0,
    1,
@@ -381,7 +381,6 @@
    }
   ]
  },
- "docxml": "bbf89c43ab73db86b5e0010bfbc42a0b97e4af217c80fe8e0d95d882c5f8f8e0",
- "engine": "f909929be1cbc03c",
+ "engine": "1d44b3a95c7de533",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

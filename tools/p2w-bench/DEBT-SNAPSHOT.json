@@ -47,16 +47,16 @@
   "333_datasheet_spec_tables": 0.08,
   "334_patent_document": 43.13,
   "33_sans_nondefault_body": 41.24,
-  "340_bill_of_lading": 27.66,
+  "340_bill_of_lading": 27.67,
   "341_shipping_manifest": 5.8,
   "342_packing_list": 0.27,
-  "343_air_waybill": 5.95,
+  "343_air_waybill": 5.94,
   "344_customs_declaration": 2.07,
   "34_monospace_document": 51.54,
   "350_question_paper": 58.96,
   "351_omr_answer_sheet": 0.98,
   "352_certificate_ornate_border": 6.32,
-  "353_admit_card": 1.22,
+  "353_admit_card": 1.21,
   "35_four_typefaces_one_page": 9.53,
   "360_restaurant_menu": 52.24,
   "362_price_list_dense": 0.07,
@@ -175,5 +175,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-23 13:16"
+ "taken_at": "2026-12-25 11:54"
 }

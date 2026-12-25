@@ -2,8 +2,8 @@
  "name": "373_leave_application_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-25T07:02:18",
- "docxml": "754285f4bb5211e87ad7126a7f61b8227fa3ed38e9ebcb872bde5edad2b978b0",
+ "at": "2026-12-25T11:00:22",
+ "docxml": "ec5a16d4a6edcffef47c00f7906a83e092397ad3ae32153cb71c84a7cdf939f9",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -16,7 +16,7 @@
  "displacement": {
   "med_dy": 22.2,
   "worst_dy": 28.6,
-  "med_dx": 0.4,
+  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
@@ -210,6 +210,6 @@
    }
   ]
  },
- "engine": "f909929be1cbc03c",
+ "engine": "1d44b3a95c7de533",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

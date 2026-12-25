@@ -2,7 +2,8 @@
  "name": "353_admit_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:04:40",
+ "at": "2026-12-25T11:00:25",
+ "docxml": "df44fc8621348f183ed6a61e9a767f2a7cf1eeead84189fda5037001c4977b84",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -265,7 +266,6 @@
    }
   ]
  },
- "docxml": "9addccce60a70b6977939213990f12fa3f504b71f99a48cac22ff70e34a4b47e",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "1d44b3a95c7de533",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

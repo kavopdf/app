@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
-  "render": "/scratch/tmp/lo-one-vjnt5zsd/318_court_summons_form.pdf",
+  "render": "/scratch/tmp/lo-one-kr7iod6j/318_court_summons_form.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "f909929be1cbc03c",
+  "engine": "1d44b3a95c7de533",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -171,7 +171,7 @@
       "ok": true
     },
     "47_margins": {
-      "source": 0.2,
+      "source": 0.1,
       "render": 0,
       "ok": true
     },
@@ -271,7 +271,7 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 0.2,
+      "worst_median_pt": 0.1,
       "worst_unregistered": 0,
       "margin_bad": [],
       "indent_bad": []
@@ -280,5 +280,5 @@
   "document": "318_court_summons_form",
   "name": "318_court_summons_form",
   "source_file": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-vjnt5zsd/318_court_summons_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-kr7iod6j/318_court_summons_form.pdf"
 }
