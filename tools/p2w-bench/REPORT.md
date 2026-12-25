@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:59 → running IST · 2h 38m**
+**26 Dec 2026 · slot 21:59 → 22:33 IST · 33 min**
 
 
 ## Clean count
@@ -13,7 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 128 min |
+| Age of that measurement | 185 min |
+| STALE | newest measurement is 185 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,8 +33,8 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 205 restamped row(s): 205 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (46 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (47 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,46 +49,12 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:25 | **reverted** | 0/244 | ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz,  |
 | 22:20 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec, fixer slot 21:0x IST) - THE DECLARATION INSIDE THE 12.75 PT BUCKET (247 tw), THE ONE BUCKET NEVER REQUESTED, IS REAL AND CLEARS NOTHING. Arm -Dp2w.belowBucket=1 in DocxWriter: on a uniform w:trHeight grid longer than ROW_RUNG_MAX_ROWS that Google lays one bucket too tall (laidT |
 | 22:35 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 22:0x IST) - THE EMISSION HALF ALONE (drawnPt, hunk 1 REMOVED), the arm the 23 Dec attempt-1 finding named: it says the sizePt/size split is real but the dose is wrong and the next attempt should drop the glyph-field scaling. Change: FINDINGS/22DEC-041122-THE-TEXT-IS |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> # Why nothing moved, 25 Dec 22:0x IST slot
->
-> Two attempts, two rows, both reverted. Neither was a bad measurement - each refuted the arm it was
-> given and narrowed the row.
->
-> 1. `defect-group-big:font` attempt 2/10 - the emission half alone (`drawnPt()`, hunk 1 removed) of
-> the 22 Dec 041122 patch. The 23 Dec attempt-1 finding said the sizePt/size split is real but the
-> dose is wrong and named this as the next arm. Measured on the whole corpus: 7 of 244
-> `word/document.xml` moved (the two 041122 forms plus five Indic script documents the 2x gate also
-> fires on - attempt 1 never measured them). Google: 041122 26->27/47 and its fillable twin
-> 24->25/47, both +`42_justification_edges`; `script-tamil-01` 40->39/47, LOST `25_invisible_text`.
-> LibreOffice: both 041122 documents page-count REFUSED - 11 and 12 pages against the source's 9 -
-> taking LO refusals 0 -> 2, which Stage A forbids outright. So the refusal is a property of the
-> patch, not of hunk 1: the text is drawn at 6 pt inside line boxes still built for 1 pt.
->
-> 2. `defect-group-big:table` attempt 4/10 (the other fixer run in this slot) - the 12.75 pt
-> below-bucket declaration (247 tw). Real, and clears nothing.
->
-> Both rows keep their remaining attempts. Snapshot unchanged at 13 open.
->
-> What this slot proved: the two arms the ledger named as "next" on these rows do not work, and the
-> `sizePt` family is now closed from both sides - with hunk 1 it is 12 pages in Google, without it
-> 11/12 pages in LibreOffice.
->
->
->
->
->
->
-> Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -113,12 +80,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 2h 38m |
+| Slot window | 21:59 → 22:33 · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 85 |
-| Longest silence | **73.8 min** — from 22:49:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **141 min of 154 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 68 |
+| Longest silence | **10.9 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **22 min of 33 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,13 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **22 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 01m** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
-
-- `closing out: report committed, 13 frozen rows still owed so the slot stays held`
+| setup - claim, housekeeping, reading the gate | **16 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
