@@ -275,6 +275,52 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 
 
+def gate_open_ids():
+    """The gate's own open ids, read once - snapshot.status() rebuilds the pending payload and is
+    not cheap, so a caller that resolves many keys must not call it per key."""
+    try:
+        import snapshot as _snap
+        return set((_snap.status() or {}).get('open_ids') or [])
+    except Exception:
+        return set()
+
+
+def gate_id(d, key, _ids=None):
+    """The spelling the gate accepts for this row - which is not always the ledger's key.
+
+    Measured 25 Dec (two sub-agent reads of the gate's own accounting): a group row that was
+    re-keyed between the two size tiers keeps its attempts under the OLD key, so the ledger holds
+    `defect-group:margin` while the gate's open_ids hold `defect-group-big:margin` - and
+    `cmd_attempt` refuses any id that is not in open_ids (PENDING FIRST, this file :305-335). So
+    `skip.py --status` printed a row id that the recorder then refused: the one tool a run reads to
+    find the id to pass to `--attempt` named an id that could not be recorded, and the id the gate
+    would accept was never printed at all. The tally was summed correctly by attempts_for(); the
+    NAME was not resolved. A row with two ledger keys was also printed twice - once per tier, the
+    stale key showing the small tier's limit (4/6) for a row whose limit is 10.
+
+    Group kinds only. Summing or renaming any other kind would fold two different rows that share a
+    trailing name (page-count:<doc> and regression:<doc>) into one - see sibling_keys' own note.
+    """
+    kind, sep, who = key.partition(':')
+    if not sep or kind not in GROUP_KINDS:
+        return key
+    if _ids is None:
+        _ids = gate_open_ids()
+    if key in _ids:
+        return key
+    for k in sibling_keys(d, key):
+        if k in _ids:
+            return k
+    # THE GATE'S SPELLING NEED NOT BE A LEDGER KEY AT ALL. `defect-group-big:margin` is in open_ids
+    # and the ledger holds only `defect-group:margin` - sibling_keys() walks the LEDGER, so it can
+    # never name a key that was never written. The two tier spellings of the same `who` are the
+    # row's whole vocabulary.
+    for k in ('defect-group-big:' + who, 'defect-group:' + who):
+        if k in _ids:
+            return k
+    return key
+
+
 def cmd_status(d):
     if not d:
         print("  nothing recorded yet")
@@ -282,8 +328,15 @@ def cmd_status(d):
     skipped = [(k, v) for k, v in d.items() if v.get('state') == 'skipped']
     openr = [(k, v) for k, v in d.items() if v.get('state') != 'skipped']
     print("  %d item(s) tracked: %d open, %d skipped" % (len(d), len(openr), len(skipped)))
+    _seen = set()
+    _gate_ids = gate_open_ids()
     for k, v in sorted(openr):
-        print("  OPEN     %-52s attempts %d/%d" % (k[:52], attempts_for(d, k), limit_for(k)))
+        _disp = gate_id(d, k, _gate_ids)
+        if _disp in _seen:
+            continue          # one row, one line: the gate's own id, the summed tally
+        _seen.add(_disp)
+        print("  OPEN     %-52s attempts %d/%d" % (_disp[:52], attempts_for(d, _disp),
+                                                    limit_for(_disp)))
     for k, v in sorted(skipped):
         print("  SKIPPED  %-52s %s" % (k[:52], (v.get('why') or '')[:70]))
     return 0
