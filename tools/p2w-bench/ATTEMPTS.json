@@ -2344,7 +2344,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (108b18688a15b3fc): the group's own check is 50_annotation_text - the only check id carrying the group key - and it fails on 0 of 244 documents in the Google store (244 records with a failed list, 0 name it). The only corpus document that carries annotation text is 600_reviewed_invoice_with_annotations (census in FINDINGS/23DEC-CHECK-50-GRADES-THE-PRINTED-ANNOTATION...: 'docs with annotation content: 1'), and its record is 39 of 44 with 50_annotation_text passing since attempt 1 of this row landed on 23 Dec. So the defect the group's 24 files describe is measured absent from the corpus; the 15 documents the files name still fail other checks (18_displacement, 04_chars_missing, ...) which belong to other rows. This is the same verified-closed skip the pipeline recorded for defect-group-closed:line-order on 23 Dec."
  },
  "defect-group-big:chars-missing": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 23:47",
@@ -2355,9 +2355,14 @@
     "at": "2026-12-25 19:36",
     "outcome": "reverted",
     "reason": "ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of 244 word/document.xml moved, gcheck measured 8 + 2 REFUSED (Prakashan 11 pages want 10, newspaper-2col-fullwidth-headline 2 pages want 1); gains 20_numbered_list 36/42->42/42 CLEAN, 66 35->40, gst-invoice 32->38, magazine-2col 33->38, 330 43->45, 331 33->34, 400 35->36, 65 unchanged. Dose 4000: 7 moved, 5 scored + the SAME 2 REFUSED. Google refused 0 -> 2 at both doses -> not landable. Reverted: DocxWriter restored, engine 1d44b3a95c7de533, corpus reconverted, gverify store restored, report 28 clean google / 75 LO / 0 refused, regress PASS."
+   },
+   {
+    "at": "2026-12-26 04:28",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/10 (26 Dec, this run) - THE BANDROW-GATED GAP-CAP ARM (new approach; attempt 2's ungated gap-cap refused 2 docs at every dose). Change: gapCapTwEff reading -Dp2w.gapcap plus a new Ctx.bandRow latched true in columnPage() (n>=2) and cleared in the per-page reset; gapCapTwEff returns the old GAP_CAP_TW on a band-row page. Rationale (sub-agent read): the band row is w:cantSplit + w:hRule=exact, an indivisible fixed-height unit, and both refusers are band-row pages. Built (engine 8bde57489fa5a25a with props), corpus converted 244/244. MEASURED: only 2 of 244 docxml moved (the bandRow gate blocks the other 8 - 20_numbered_list, magazine-2col, newspaper are themselves band-row pages: debugCols shows bandRow=1 on 1/1/2 pages; 66_two_col, 330, gst-invoice have 0). Google (gcheck p2w-gapcap-bandrow-26dec, suffix gcapbr26, 2 of 2 scored, 0 refused): 330_cad_drawing_sheet 43/47 -> 45/47 (gained 04_chars_missing, 45_char_accuracy), Prakashan_Print_Fidelity_Handbook 29/47 -> 28/47 (LOST 23_line_pitch). Refusals 0 -> 0. A document gets worse -> reverted; engine 108b18688a15b3fc, corpus reconverted, regress PASS. What it proves: the bandRow predicate does not separate the gainers (they are band-row pages too), and gating the arm to non-band-row pages leaves a 1-check loss."
    }
   ],
-  "last_attempt": "2026-12-25T14:06Z",
+  "last_attempt": "2026-12-25T22:58Z",
   "state": "open"
  },
  "defect-group-big:column": {
