@@ -2535,3 +2535,12 @@
 {"t": 1798162763.7946868, "ist": "07:09:23", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798162763.8163345, "ist": "07:09:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798162773.5891113, "ist": "07:09:33", "ev": "beat", "d": "claimed; reading numbers"}
+{"t": 1798162805.8024616, "ist": "07:10:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162812.0713713, "ist": "07:10:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162820.2209868, "ist": "07:10:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162828.6305165, "ist": "07:10:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162837.856768, "ist": "07:10:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162845.9161367, "ist": "07:10:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162855.557682, "ist": "07:10:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162869.2399192, "ist": "07:11:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798162888.1541646, "ist": "07:11:28", "ev": "beat", "d": "reading last report and the 18 open frozen rows"}
