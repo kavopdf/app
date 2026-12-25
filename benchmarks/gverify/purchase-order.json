@@ -2,7 +2,8 @@
  "name": "purchase-order",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T21:00:03",
+ "at": "2026-12-25T15:23:33",
+ "docxml": "1dfe95e52583d3b7c82f2a6da84e98767b6c6b5d047c198ce35f951b3b604937",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -22,14 +23,14 @@
    {
     "page": 1,
     "runs": 106,
-    "n_out": 102,
+    "n_out": 99,
     "budget": 6,
     "every_run_out": false,
     "worst_pt": 105.37,
     "worst_over_tolerance": 43.01
    }
   ],
-  "n_out": 102,
+  "n_out": 99,
   "out_runs": [
    {
     "abs_pt": 105.37,
@@ -42,18 +43,6 @@
     "dy": 105.37,
     "size": 7.0,
     "text": "18"
-   },
-   {
-    "abs_pt": 82.23,
-    "dy": -82.23,
-    "size": 6.4,
-    "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
-   },
-   {
-    "abs_pt": 82.23,
-    "dy": -82.23,
-    "size": 6.4,
-    "text": "Page 1 of 1"
    },
    {
     "abs_pt": 31.27,
@@ -224,18 +213,6 @@
     "text": "5.  Invoice must quote this purchase ord"
    },
    {
-    "abs_pt": 11.71,
-    "dy": 11.71,
-    "size": 7.0,
-    "text": "For Kastura Home Products Pvt. Ltd."
-   },
-   {
-    "abs_pt": 11.46,
-    "dy": 11.46,
-    "size": 7.2,
-    "text": "M. Sathe"
-   },
-   {
     "abs_pt": 11.37,
     "dy": 11.37,
     "size": 7.0,
@@ -270,10 +247,33 @@
     "dy": 11.37,
     "size": 7.0,
     "text": "38,400.00"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": 10.87,
+    "size": 7.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": 10.87,
+    "size": 7.0,
+    "text": "KAS-EL-0202"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": 10.87,
+    "size": 7.0,
+    "text": "Cable gland PG-16, nylon, IP68"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": 10.87,
+    "size": 7.0,
+    "text": "1,200"
    }
   ]
  },
- "docxml": "11e32c86ccbc07e7bf68382b387adbea77badebdbad00ad83686fbda75ec60ad",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

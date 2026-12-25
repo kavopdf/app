@@ -2,8 +2,8 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-25T04:05:25",
- "docxml": "52181ee5e9a6c536e08afd1511fc782b13b234e3555c03f28b2e0a8fb444d833",
+ "at": "2026-12-25T15:23:27",
+ "docxml": "c3f232c5c1436c5990877e73363b226f19eb006480b7f8d2ec0af8d50513073f",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -67,26 +67,26 @@
     "text": "Nos"
    },
    {
-    "abs_pt": 178.76,
-    "dy": -178.76,
+    "abs_pt": 154.26,
+    "dy": -154.26,
     "size": 6.4,
     "text": "Nirvaan Packaging Industries  \u00b7  stock r"
    },
    {
-    "abs_pt": 178.76,
-    "dy": -178.76,
+    "abs_pt": 154.26,
+    "dy": -154.26,
     "size": 6.4,
     "text": "Page 2 of 3"
    },
    {
-    "abs_pt": 139.74,
-    "dy": -139.74,
+    "abs_pt": 67.09,
+    "dy": -67.09,
     "size": 6.4,
     "text": "Nirvaan Packaging Industries  \u00b7  stock r"
    },
    {
-    "abs_pt": 139.74,
-    "dy": -139.74,
+    "abs_pt": 67.09,
+    "dy": -67.09,
     "size": 6.4,
     "text": "Page 1 of 3"
    },
@@ -296,6 +296,6 @@
    }
   ]
  },
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

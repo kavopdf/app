@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-i9j63iz8/balance-sheet-and-profit-loss.pdf",
+  "render": "/scratch/tmp/lo-one-hosr1jih/balance-sheet-and-profit-loss.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "1d44b3a95c7de533",
+  "engine": "108b18688a15b3fc",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.6,
-        "worst_dy": 203.1,
+        "worst_dy": 62.0,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -70,8 +70,8 @@
             "n_out": 3,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 203.07,
-            "worst_over_tolerance": 90.66
+            "worst_pt": 61.97,
+            "worst_over_tolerance": 27.67
           },
           {
             "page": 2,
@@ -79,33 +79,33 @@
             "n_out": 8,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 179.37,
-            "worst_over_tolerance": 80.08
+            "worst_pt": 14.47,
+            "worst_over_tolerance": 6.46
           }
         ],
         "n_out": 11,
         "out_runs": [
           {
-            "abs_pt": 203.07,
-            "dy": -203.07,
+            "abs_pt": 61.97,
+            "dy": -61.97,
             "size": 6.4,
             "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
           },
           {
-            "abs_pt": 203.07,
-            "dy": -203.07,
+            "abs_pt": 61.97,
+            "dy": -61.97,
             "size": 6.4,
             "text": "Page 1 of 2"
           },
           {
-            "abs_pt": 179.37,
-            "dy": -179.37,
+            "abs_pt": 14.47,
+            "dy": -14.47,
             "size": 6.4,
             "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
           },
           {
-            "abs_pt": 179.37,
-            "dy": -179.37,
+            "abs_pt": 14.47,
+            "dy": -14.47,
             "size": 6.4,
             "text": "Page 2 of 2"
           },
@@ -211,7 +211,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -249,7 +249,7 @@
     },
     "44_header_footer": {
       "source": 8,
-      "render": 4,
+      "render": 6,
       "ok": false
     },
     "45_char_accuracy": {
@@ -372,5 +372,5 @@
   "document": "balance-sheet-and-profit-loss",
   "name": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-i9j63iz8/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-hosr1jih/balance-sheet-and-profit-loss.pdf"
 }

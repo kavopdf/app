@@ -11,3 +11,5 @@
 {"key": "2540bed913bc1e455d8e5575e1d2c14f200bd9e4bfbd0752757f824956486bc3", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.61, "b": 68.16, "at": "2026-12-25T12:44:01"}
 {"key": "af92258e2098458907c57aab34a44c113f300187d64ca3b5519141b724c03313", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 32.4, "at": "2026-12-25T15:04:09"}
 {"key": "4ab3a49148b525487d027089328949909baeab199a89139e587fe1bba58e6053", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 2.79, "b": 40.79, "at": "2026-12-25T15:04:10"}
+{"key": "8bfec92fcd9be94350e7bc5bf589f05af156db7f98413511149ab801e796edd6", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 32.4, "at": "2026-12-25T15:18:34"}
+{"key": "7c1ccb83ac7cda36c994cf46c43a9ef049f660fd6474ae12712fb5d6c9dfa769", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 2.79, "b": 47.48, "at": "2026-12-25T15:18:37"}

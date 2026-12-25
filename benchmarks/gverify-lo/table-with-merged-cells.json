@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render": "/scratch/tmp/lo-one-6rz2utsv/table-with-merged-cells.pdf",
+  "render": "/scratch/tmp/lo-one-n9y8c_3i/table-with-merged-cells.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "1d44b3a95c7de533",
+  "engine": "108b18688a15b3fc",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -280,5 +280,5 @@
   "document": "table-with-merged-cells",
   "name": "table-with-merged-cells",
   "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render_file": "/scratch/tmp/lo-one-6rz2utsv/table-with-merged-cells.pdf"
+  "render_file": "/scratch/tmp/lo-one-n9y8c_3i/table-with-merged-cells.pdf"
 }

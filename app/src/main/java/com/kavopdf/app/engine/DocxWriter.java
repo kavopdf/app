@@ -1946,6 +1946,7 @@ public final class DocxWriter {
         ctx.googleExtraTw = 0;
         ctx.cellGrowTw = 0;
         ctx.cellGrowPinnedTw = 0;
+        ctx.pageTopGapTw = 0;
         ctx.newPage = true;
         ctx.lastBaseline = -1f;
         ctx.lastLinePt = 0f;
@@ -2161,6 +2162,8 @@ public final class DocxWriter {
          * cellGrowTw is 6191, and on 07_stamp_over_table it is 258 where cellGrowTw is 1701.
          */
         int cellGrowPinnedTw;
+        /** The emitted w:before (fit[0]) of this page's first paragraph, in twips. */
+        int pageTopGapTw;
         /**
          * Write THIS PAGE in the auto construct, because its flow overruns the paper in Google
          * while the writer's own model says it fits.
@@ -2543,6 +2546,7 @@ public final class DocxWriter {
             ctx.cellGrowTw = 0;
             ctx.cellGrowPinnedTw = 0;
         ctx.cellGrowPinnedTw = 0;
+            ctx.pageTopGapTw = 0;
             // THE AUTO CONSTRUCT IS A DECISION ABOUT ONE PAGE AND MUST NOT SURVIVE IT.
             //
             // {@link Ctx#autoPage} says so in its own words ("Write THIS PAGE in the auto
@@ -2811,6 +2815,21 @@ public final class DocxWriter {
                 // growth gives that growth up. A page that fits today is not touched by a byte.
                 int cellGrowTw = ctx.cellGrowTw;
                 int gaveTw = 0;
+                // THE SHAVE CAP, GATED ON THE BLOCK'S OWN PINNED-RATIO PREDICATE.
+                int shaveBudgetTw = cellGrowTw;
+                if (ctx.footBottomPt > 0f && ctx.cellGrowPinnedTw * 4 < cellGrowTw) {
+                    int overrunTw = Math.max(0, autoTw + cellGrowTw - pageBudgetTw);
+                    int footCapTw = (int) Math.round(ctx.footBottomPt * TWIPS_PER_PT)
+                            - (int) Math.round(0.90 * pageBudgetTw)
+                            - (ctx.pageNo > 1 ? ctx.pageTopGapTw : 0);
+                    shaveBudgetTw = Math.max(0, Math.min(cellGrowTw,
+                            Math.min(overrunTw, footCapTw)));
+                    if (System.getProperty("p2w.debugFlow") != null) {
+                        System.err.println("SHAVECAP grow=" + cellGrowTw + " cap=" + shaveBudgetTw
+                                + " over=" + overrunTw + " pinned=" + ctx.cellGrowPinnedTw
+                                + " topGap=" + ctx.pageTopGapTw + " footBottomPt=" + ctx.footBottomPt);
+                    }
+                }
                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
                     // THE BAND'S OWN PLACEMENT GAP PAYS FIRST, AND ONLY WHERE THE PAGE'S MODEL
                     // ALREADY FITS. A page the writer believes overflows is a page the squeeze
@@ -2833,13 +2852,13 @@ public final class DocxWriter {
                     // scoped rewrite at :2157 asks - is the growth the row's own height cannot
                     // absorb - so it needs no new twip constant.
                     if (autoTw <= pageBudgetTw && ctx.cellGrowPinnedTw * 4 >= cellGrowTw) {
-                        gaveTw = shaveBandGap(pg, cellGrowTw);
+                        gaveTw = shaveBandGap(pg, shaveBudgetTw);
                     }
                     // NOT A REPLACEMENT: a page without the construct is written to its old bytes.
                     if (gaveTw == 0) {
-                        gaveTw = shaveLastGap(pg, cellGrowTw);
+                        gaveTw = shaveLastGap(pg, shaveBudgetTw);
                     }
-                    if (gaveTw < cellGrowTw) {
+                    if (gaveTw < shaveBudgetTw) {
                         // THE PAGE CAN END IN A TABLE, AND THEN THE FOOT'S GAP IS NOT A w:before
                         // THE LAST-PARAGRAPH RULE CAN SEE - it is the w:trHeight of the row the
                         // foot line sits in. Measured 11 Dec on 07_stamp_over_table: the last
@@ -2852,7 +2871,7 @@ public final class DocxWriter {
                         // inside it moves the foot back to its own y: measured through Drive,
                         // 2 pages -> 1, 31/42 -> 35/42, the foot line at 789.1 against the
                         // source's 798.8.
-                        gaveTw += shaveFootRow(pg, cellGrowTw - gaveTw);
+                        gaveTw += shaveFootRow(pg, shaveBudgetTw - gaveTw);
                     }
                     autoTw -= gaveTw;
                     if (System.getProperty("p2w.debugFlow") != null) {
@@ -6256,6 +6275,7 @@ public final class DocxWriter {
         }
         beforeTw = fit[0];
         lineTw = fit[1];
+        if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // Same anchor rule as flowFromBox, for a row of fields: a row the flow cannot put on
         // its own baseline is anchored there, field by field at the x the page drew each one.
         // A row is where the miss is worst, because a row has no absolute fallback of its own -
@@ -7302,6 +7322,7 @@ public final class DocxWriter {
         }
         beforeTw = fit[0];
         lineTw = fit[1];
+        if (ctx.newPage) ctx.pageTopGapTw = fit[0];
         // THE ANCHOR RULE, in the general form: a line the flow cannot put on its own y is
         // placed on its own y instead. The file already does this for a gap WIDER than the cap
         // (a footer 340 pt below the columns, a diagram's labels); a gap that came out

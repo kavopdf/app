@@ -2,7 +2,8 @@
  "name": "insurance-policy-schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:58:02",
+ "at": "2026-12-25T15:23:24",
+ "docxml": "9541d6ae347592b7ff0894b77adc72dbe95375e5181a81d8f4ff6fbc8fe1df6e",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -12,7 +13,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 19.0,
-  "worst_dy": 154.3,
+  "worst_dy": 93.8,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -22,27 +23,15 @@
    {
     "page": 1,
     "runs": 107,
-    "n_out": 99,
+    "n_out": 97,
     "budget": 6,
     "every_run_out": false,
-    "worst_pt": 154.3,
-    "worst_over_tolerance": 68.88
+    "worst_pt": 93.82,
+    "worst_over_tolerance": 38.29
    }
   ],
-  "n_out": 99,
+  "n_out": 97,
   "out_runs": [
-   {
-    "abs_pt": 154.3,
-    "dy": -154.3,
-    "size": 6.4,
-    "text": "Policy SGI/FIRE/2026/441182  \u00b7  Sahyadri"
-   },
-   {
-    "abs_pt": 154.3,
-    "dy": -154.3,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
    {
     "abs_pt": 93.82,
     "dy": 93.82,
@@ -270,10 +259,21 @@
     "dy": 20.63,
     "size": 7.2,
     "text": "Base premium on covers 1 to 8"
+   },
+   {
+    "abs_pt": 20.63,
+    "dy": 20.63,
+    "size": 7.2,
+    "text": "63,390.00"
+   },
+   {
+    "abs_pt": 20.6,
+    "dy": 20.6,
+    "size": 7.2,
+    "text": "Authorised signatory"
    }
   ]
  },
- "docxml": "89f98c572d6b62e494831a874772495d392472287f246297acf0072e8303e99c",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

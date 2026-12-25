@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render": "/scratch/tmp/lo-one-kxnfli8r/insurance-policy-schedule.pdf",
+  "render": "/scratch/tmp/lo-one-eu6lskp4/insurance-policy-schedule.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "1d44b3a95c7de533",
+  "engine": "108b18688a15b3fc",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.5,
-        "worst_dy": 181.0,
+        "worst_dy": 5.8,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 107,
-            "n_out": 14,
+            "n_out": 12,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 180.97,
-            "worst_over_tolerance": 80.79
+            "worst_pt": 5.81,
+            "worst_over_tolerance": 2.44
           }
         ],
-        "n_out": 14,
+        "n_out": 12,
         "out_runs": [
-          {
-            "abs_pt": 180.97,
-            "dy": -180.97,
-            "size": 6.4,
-            "text": "Policy SGI/FIRE/2026/441182  \u00b7  Sahyadri"
-          },
-          {
-            "abs_pt": 180.97,
-            "dy": -180.97,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 5.81,
             "dy": -5.81,
@@ -379,5 +367,5 @@
   "document": "insurance-policy-schedule",
   "name": "insurance-policy-schedule",
   "source_file": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
-  "render_file": "/scratch/tmp/lo-one-kxnfli8r/insurance-policy-schedule.pdf"
+  "render_file": "/scratch/tmp/lo-one-eu6lskp4/insurance-policy-schedule.pdf"
 }

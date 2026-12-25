@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render": "/scratch/tmp/lo-one-wg74vqgt/purchase-order.pdf",
+  "render": "/scratch/tmp/lo-one-m32bn1vs/purchase-order.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "1d44b3a95c7de533",
+  "engine": "108b18688a15b3fc",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.7,
-        "worst_dy": 102.3,
+        "worst_dy": 17.2,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,42 +65,30 @@
           {
             "page": 1,
             "runs": 106,
-            "n_out": 94,
+            "n_out": 92,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 102.27,
-            "worst_over_tolerance": 45.66
+            "worst_pt": 17.18,
+            "worst_over_tolerance": 7.22
           }
         ],
-        "n_out": 94,
+        "n_out": 92,
         "out_runs": [
           {
-            "abs_pt": 102.27,
-            "dy": -102.27,
-            "size": 6.4,
-            "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
-          },
-          {
-            "abs_pt": 102.27,
-            "dy": -102.27,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 8.28,
-            "dy": -8.28,
+            "abs_pt": 17.18,
+            "dy": -17.18,
             "size": 6.8,
             "text": "Purchase manager"
           },
           {
-            "abs_pt": 8.08,
-            "dy": -8.08,
+            "abs_pt": 16.98,
+            "dy": -16.98,
             "size": 7.2,
             "text": "M. Sathe"
           },
           {
-            "abs_pt": 7.78,
-            "dy": -7.78,
+            "abs_pt": 16.68,
+            "dy": -16.68,
             "size": 7.0,
             "text": "For Kastura Home Products Pvt. Ltd."
           },
@@ -313,6 +301,18 @@
             "dy": -2.71,
             "size": 7.0,
             "text": "KAS-EL-0301"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Terminal block, 6 sq mm, 12 way"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Nos"
           }
         ]
       }
@@ -535,5 +535,5 @@
   "document": "purchase-order",
   "name": "purchase-order",
   "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render_file": "/scratch/tmp/lo-one-wg74vqgt/purchase-order.pdf"
+  "render_file": "/scratch/tmp/lo-one-m32bn1vs/purchase-order.pdf"
 }

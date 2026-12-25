@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-vxt5zksw/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-4rto5qkt/table-across-page-break-repeated-header.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "1d44b3a95c7de533",
+  "engine": "108b18688a15b3fc",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.2,
-        "worst_dy": 160.5,
+        "worst_dy": 136.0,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -71,8 +71,8 @@
             "n_out": 2,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 160.17,
-            "worst_over_tolerance": 71.5
+            "worst_pt": 87.47,
+            "worst_over_tolerance": 39.05
           },
           {
             "page": 2,
@@ -80,8 +80,8 @@
             "n_out": 2,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 160.47,
-            "worst_over_tolerance": 71.64
+            "worst_pt": 135.97,
+            "worst_over_tolerance": 60.7
           },
           {
             "page": 3,
@@ -96,26 +96,26 @@
         "n_out": 6,
         "out_runs": [
           {
-            "abs_pt": 160.47,
-            "dy": -160.47,
+            "abs_pt": 135.97,
+            "dy": -135.97,
             "size": 6.4,
             "text": "Nirvaan Packaging Industries  \u00b7  stock r"
           },
           {
-            "abs_pt": 160.47,
-            "dy": -160.47,
+            "abs_pt": 135.97,
+            "dy": -135.97,
             "size": 6.4,
             "text": "Page 2 of 3"
           },
           {
-            "abs_pt": 160.17,
-            "dy": -160.17,
+            "abs_pt": 87.47,
+            "dy": -87.47,
             "size": 6.4,
             "text": "Nirvaan Packaging Industries  \u00b7  stock r"
           },
           {
-            "abs_pt": 160.17,
-            "dy": -160.17,
+            "abs_pt": 87.47,
+            "dy": -87.47,
             "size": 6.4,
             "text": "Page 1 of 3"
           },
@@ -352,5 +352,5 @@
   "document": "table-across-page-break-repeated-header",
   "name": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-vxt5zksw/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-4rto5qkt/table-across-page-break-repeated-header.pdf"
 }

@@ -2,18 +2,18 @@
  "name": "balance-sheet-and-profit-loss",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T20:52:44",
- "passed": 45,
+ "at": "2026-12-25T15:22:57",
+ "docxml": "71ba5b5fe5e4e454c435a244531f887038c6b4cbab5046b3ef9cd0aae5302870",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "44_header_footer"
+  "18_displacement"
  ],
  "want": 2,
  "pages": 2,
  "displacement": {
   "med_dy": -11.9,
-  "worst_dy": 194.3,
+  "worst_dy": 40.0,
   "med_dx": -0.1,
   "bad_pages": [
    0,
@@ -27,8 +27,8 @@
     "n_out": 82,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 176.97,
-    "worst_over_tolerance": 79.0
+    "worst_pt": 37.24,
+    "worst_over_tolerance": 15.99
    },
    {
     "page": 2,
@@ -36,36 +36,12 @@
     "n_out": 86,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 194.27,
-    "worst_over_tolerance": 86.73
+    "worst_pt": 40.01,
+    "worst_over_tolerance": 15.88
    }
   ],
   "n_out": 168,
   "out_runs": [
-   {
-    "abs_pt": 194.27,
-    "dy": -194.27,
-    "size": 6.4,
-    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-   },
-   {
-    "abs_pt": 194.27,
-    "dy": -194.27,
-    "size": 6.4,
-    "text": "Page 2 of 2"
-   },
-   {
-    "abs_pt": 176.97,
-    "dy": -176.97,
-    "size": 6.4,
-    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-   },
-   {
-    "abs_pt": 176.97,
-    "dy": -176.97,
-    "size": 6.4,
-    "text": "Page 1 of 2"
-   },
    {
     "abs_pt": 40.01,
     "dy": -40.01,
@@ -89,6 +65,18 @@
     "dy": -35.87,
     "size": 11.0,
     "text": "Statement of Profit and Loss for the yea"
+   },
+   {
+    "abs_pt": 35.82,
+    "dy": -35.82,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 35.82,
+    "dy": -35.82,
+    "size": 6.4,
+    "text": "Page 1 of 2"
    },
    {
     "abs_pt": 35.57,
@@ -149,6 +137,18 @@
     "dy": 29.74,
     "size": 7.2,
     "text": "5,077.19"
+   },
+   {
+    "abs_pt": 29.42,
+    "dy": -29.42,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 29.42,
+    "dy": -29.42,
+    "size": 6.4,
+    "text": "Page 2 of 2"
    },
    {
     "abs_pt": 29.26,
@@ -284,7 +284,6 @@
    }
   ]
  },
- "docxml": "08cfa4a11664f2ed7627b358b508607eb8e6369207ae791e29058bdf0f5b8bf0",
- "engine": "f909929be1cbc03c",
+ "engine": "108b18688a15b3fc",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
