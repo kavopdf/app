@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797829605.4627879,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "10:00",
-  "started_ts": 1797827430.6783001,
-  "ended_source": "last heartbeat",
-  "ended_how": "killed - cleared by a force release",
-  "duration_min": 36.2
- },
- {
   "agents": [
    "acco-01"
   ],
@@ -1127,5 +1111,24 @@
   "duration_min": 25.5,
   "produced_nothing": true,
   "why_nothing": "3 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798165116.907444,
+  "started": "07:48",
+  "window_for_claim": 1798165116.907444,
+  "ended_ts": 1798165902.5169218,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [
+   "defeA-03",
+   "defeB-03"
+  ],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 13.1,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
