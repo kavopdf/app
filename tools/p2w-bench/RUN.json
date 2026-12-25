@@ -1,17 +1,11 @@
 {
- "agents": [
-  "measA-01",
-  "textB-01"
- ],
- "attempts": 5,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798185455.270022,
+ "started": "13:27",
+ "window_for_claim": 1798185455.270022,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 1,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "11:57",
- "started_ts": 1798180033.5726368,
- "window_for_claim": 1798180033.5726368
+ "agents": [],
+ "docs_improved": 0
 }
