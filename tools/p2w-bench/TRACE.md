@@ -6,22 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:37 | fixer | build-engine | started |
-| 25 Dec 01:37 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:37 | fixer | attempt | defect-group-big:gate -> lead (0/? moved) |
-| 25 Dec 01:38 | fixer | build-engine | started |
-| 25 Dec 01:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:38 | fixer | build-engine | started |
-| 25 Dec 01:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:38 | fixer | build-engine | started |
-| 25 Dec 01:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:38 | ? | build-engine | started |
-| 25 Dec 01:38 | ? | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:39 | ? | build-engine | started |
-| 25 Dec 01:39 | ? | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:39 | ? | build-engine | started |
-| 25 Dec 01:39 | ? | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:39 | ? | build-engine | started |
 | 25 Dec 01:39 | ? | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:39 | ? | build-engine | started |
 | 25 Dec 01:39 | ? | build-engine | engine unchanged, compile skipped |
@@ -406,3 +390,19 @@
 | 25 Dec 08:19 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 08:19 | fixer | build-engine | started |
 | 25 Dec 08:19 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:20 | fixer | build-engine | started |
+| 25 Dec 08:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:20 | fixer | build-engine | started |
+| 25 Dec 08:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:20 | fixer | build-engine | started |
+| 25 Dec 08:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:21 | ? | build-engine | started |
+| 25 Dec 08:21 | ? | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:21 | ? | build-engine | started |
+| 25 Dec 08:21 | ? | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:21 | ? | build-engine | started |
+| 25 Dec 08:21 | ? | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:21 | ? | build-engine | started |
+| 25 Dec 08:21 | ? | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:21 | ? | build-engine | started |
+| 25 Dec 08:21 | ? | build-engine | engine unchanged, compile skipped |

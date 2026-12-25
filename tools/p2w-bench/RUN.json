@@ -2,8 +2,8 @@
  "started_ts": 1798165116.907444,
  "started": "07:48",
  "window_for_claim": 1798165116.907444,
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1798165902.5169218,
+ "ended": "(never)",
  "attempts": 0,
  "kept": 0,
  "agents": [
@@ -13,5 +13,10 @@
  "docs_improved": 0,
  "obstacles_cleared": 0,
  "needs_human": 0,
- "class": ""
+ "class": "",
+ "ended_source": "last heartbeat",
+ "ended_how": "killed - cleared by a force release",
+ "duration_min": 13.1,
+ "produced_nothing": true,
+ "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
 }

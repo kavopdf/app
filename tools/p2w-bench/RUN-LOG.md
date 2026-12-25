@@ -1,12 +1,3 @@
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:21 | fixer | slot claimed - fixer running |
-| 24 Dec 18:38 | fixer | slot claimed - fixer running |
-| 24 Dec 18:38 | fixer | slot claimed - fixer running |
 | 24 Dec 18:38 | fixer | slot claimed - fixer running |
 | 24 Dec 18:38 | fixer | slot claimed - fixer running |
 | 24 Dec 18:38 | fixer | slot claimed - fixer running |
@@ -207,3 +198,4 @@
 | 25 Dec 08:19 | fixer | slot claimed - fixer running |
 | 25 Dec 08:19 | fixer | slot claimed - fixer running |
 | 25 Dec 08:19 | fixer | slot claimed - fixer running |
+| 25 Dec 08:21 | fixer | slot FORCED released - run window reset: RUN.json started_ts 07:48 came from origin after the classifier's release rewrote main at 07:50 IST; this run claimed at 07:09 and its attempt (defect-group-big:gate 9/10, ATTEMPTS.j |
