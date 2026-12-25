@@ -2,7 +2,8 @@
  "name": "371_experience_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:09:31",
+ "at": "2026-12-25T07:02:11",
+ "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -80,7 +81,6 @@
    }
   ]
  },
- "docxml": "89d0f29864149c68b0df9bf86e3ca429d9c9fe94a4b67f709978930d4c796ade",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

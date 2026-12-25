@@ -2901,7 +2901,7 @@
   "state": "open"
  },
  "defect-group-big:text-position": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 15:11",
@@ -2964,10 +2964,15 @@
     "at": "2026-12-24 20:41",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (24 Dec, this run) - THE PER-FACE autoEm TABLE AT THE FLOW CALL SITES ONLY IS INERT: 0 OF 244 word/document.xml MOVED. Change (property-gated -Dp2w.autoEmFace=1): spacing() gained a String face overload, autoLineEm(face) returns 1.20 for DejaVuSerif else AUTO_LINE_EM, firstFace(runs) reads the first non-empty Run.font; ONLY flowRow (6395) and flowFromBox (7383) pass a face, the two cell sites keep the 5-arg call. BUILT (engine 4c98d639b4264316), corpus converted P2W_PROPS=-Dp2w.autoEmFace=1 (corpus-convert --ensure -j 6, 244/244, 4.5 min), diffed against a corpus converted at HEAD in this same pod (engine f909929be1cbc03c): moved 0 of 244. So attempt 6's 63 moved documents are entirely the CELL path (cellParaXml/table()), not the flow, and a flow-scoped face table is a no-op on this corpus. REVERTED: source restored, rebuilt f909929be1cbc03c, corpus reconverted 244/244, 0 of 244 differ from the same-session HEAD corpus. ALSO MEASURED: corpus-convert --status on a cold pod read 240 cached with stamp none; those 240 were an older engine - after --ensure rebuilt them at f909929be1cbc03c, 3 documents changed bytes (one-page-rotated-180-degrees, table-across-page-break-repeated-header, very-long-single-column-table) and repeat conversions are then byte-identical. A docxml diff against an UNSTAMPED cache reports old-engine movement, not the arm's. Finding: FINDINGS/24DEC-PER-FACE-AUTOEM-AT-THE-FLOW-SITES-IS-INERT-0-OF-244-MOVED-24DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 12:27",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (25 Dec, this run) - THE PER-FACE AUTO BOX WITH THE PAGE-SUM TERM: 3 GAINED, 1 LOST, 0 REFUSALS. Arm: DocxWriter.autoEmFor(face) from -Dp2w.autoEmFace=Face=em (empty by default); spacing() gains a face overload so boxTw = round(autoEmFor(face)*size*TWIPS_PER_PT); the four call sites pass the face; autoFaceDeficitTw(pg) added to autoTw at the page loop so the abandon test compares like with like (the thing attempt 6 said was still needed). Props -Dp2w.autoEmFace=DejaVuSerif=1.2002,Courier New=1.1328 (the 20 Dec typo boxes). No property: byte-identical on 3 checked docs. Corpus with the arm (engine 5aecd97c0d2ca269): 30 of 244 document.xml moved. Google, all 30 via gcheck release p2w-autoemface-25dec suffix autoemface25dec: gained clean 310_court_judgment 41/42->42/42, 313_power_of_attorney 41/42->42/42, 321_auditors_report 41/42->42/42; LOST clean 315_gazette_notification 42/42->41/42; lost a check 303_discharge_summary 46/47->45/47, 312_affidavit_stamp_paper 37/42->36/42; page-count refusals 0 of 30 (attempt 6 had 5 - the page-sum term fixed those). Narrowing does not rescue it: 315 is DejaVuSerif 28 runs and the three gained docs are pure DejaVuSerif, so dropping Courier New changes nothing; a one-face-per-document scope would keep 3 and lose 0 but is a scope fitted to the failing document. REVERTED: source restored, rebuilt, corpus reconverted at HEAD, the 30 re-measured at HEAD. Finding: FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md"
    }
   ],
   "last": "24 Dec 02:56",
-  "last_attempt": "2026-12-24T15:11Z",
+  "last_attempt": "2026-12-25T06:57Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",

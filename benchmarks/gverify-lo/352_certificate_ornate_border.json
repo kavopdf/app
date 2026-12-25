@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render": "/scratch/tmp/lo-one-fexwy70x/352_certificate_ornate_border.pdf",
+  "render": "/scratch/tmp/lo-one-pcaeervo/352_certificate_ornate_border.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -257,5 +257,5 @@
   "document": "352_certificate_ornate_border",
   "name": "352_certificate_ornate_border",
   "source_file": "/scratch/work/p2w/corpus/352_certificate_ornate_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-fexwy70x/352_certificate_ornate_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-pcaeervo/352_certificate_ornate_border.pdf"
 }

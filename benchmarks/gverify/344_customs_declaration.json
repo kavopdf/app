@@ -2,7 +2,8 @@
  "name": "344_customs_declaration",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:08:43",
+ "at": "2026-12-25T07:01:35",
+ "docxml": "f6c5c5a9b093e2ee163f81273de9f586e783e4467c2759651a12208314e700ed",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -276,7 +277,6 @@
    }
   ]
  },
- "docxml": "f6c5c5a9b093e2ee163f81273de9f586e783e4467c2759651a12208314e700ed",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

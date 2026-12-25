@@ -2,7 +2,8 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:09:04",
+ "at": "2026-12-25T07:01:57",
+ "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -71,7 +72,6 @@
    }
   ]
  },
- "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

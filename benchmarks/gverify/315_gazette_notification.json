@@ -2,7 +2,8 @@
  "name": "315_gazette_notification",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-23T20:46:12",
+ "at": "2026-12-25T07:00:46",
+ "docxml": "ecbc7348512b9784d07f74690005b3657ee6679acd617608d0b31ab8c11c05fc",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -25,7 +26,6 @@
    }
   ]
  },
- "docxml": "ecbc7348512b9784d07f74690005b3657ee6679acd617608d0b31ab8c11c05fc",
  "engine": "f909929be1cbc03c",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

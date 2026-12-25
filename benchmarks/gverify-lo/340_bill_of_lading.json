@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render": "/scratch/tmp/lo-one-ldjac150/340_bill_of_lading.pdf",
+  "render": "/scratch/tmp/lo-one-sy8ebggy/340_bill_of_lading.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -512,5 +512,5 @@
   "document": "340_bill_of_lading",
   "name": "340_bill_of_lading",
   "source_file": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render_file": "/scratch/tmp/lo-one-ldjac150/340_bill_of_lading.pdf"
+  "render_file": "/scratch/tmp/lo-one-sy8ebggy/340_bill_of_lading.pdf"
 }

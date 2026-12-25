@@ -2,7 +2,8 @@
  "name": "334_patent_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:03:20",
+ "at": "2026-12-25T07:01:12",
+ "docxml": "e606dc5176ea614419bac38a7043e3df87d5dae8adb100825fe0367ba2d1704c",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -45,7 +46,6 @@
    }
   ]
  },
- "docxml": "e606dc5176ea614419bac38a7043e3df87d5dae8adb100825fe0367ba2d1704c",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

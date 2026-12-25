@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render": "/scratch/tmp/lo-one-mdw50vjz/350_question_paper.pdf",
+  "render": "/scratch/tmp/lo-one-dx4_2amd/350_question_paper.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -510,5 +510,5 @@
   "document": "350_question_paper",
   "name": "350_question_paper",
   "source_file": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render_file": "/scratch/tmp/lo-one-mdw50vjz/350_question_paper.pdf"
+  "render_file": "/scratch/tmp/lo-one-dx4_2amd/350_question_paper.pdf"
 }

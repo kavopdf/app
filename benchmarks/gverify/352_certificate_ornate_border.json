@@ -2,7 +2,8 @@
  "name": "352_certificate_ornate_border",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-23T01:26:14",
+ "at": "2026-12-25T07:01:38",
+ "docxml": "41c7de328b239c5f9729d0545c89e08458b6d8e5352e6ceceadb53538f42705c",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -73,7 +74,6 @@
    }
   ]
  },
- "docxml": "41c7de328b239c5f9729d0545c89e08458b6d8e5352e6ceceadb53538f42705c",
- "engine": "64b0ff96fafdab9b",
- "checks_stamp": "sha1:ece2ca301a924641"
+ "engine": "f909929be1cbc03c",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
