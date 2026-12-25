@@ -1,19 +1,5 @@
 [
  {
-  "started_ts": 1797881071.360642,
-  "started": "00:54",
-  "window_for_claim": 1797881071.360642,
-  "ended_ts": 1797881517.0623178,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 7.4
- },
- {
   "agents": [
    "regrA-01"
   ],
@@ -1143,5 +1129,24 @@
   "duration_min": 0.9,
   "produced_nothing": true,
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+ },
+ {
+  "agents": [
+   "18_displacement lever audit",
+   "txt failing docs audit"
+  ],
+  "attempts": 2,
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798187977.2389061,
+  "kept": 0,
+  "started": "13:27",
+  "started_ts": 1798185455.270022,
+  "window_for_claim": 1798185455.270022,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 42.0,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
