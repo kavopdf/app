@@ -2545,3 +2545,4 @@
 {"t": 1798162869.2399192, "ist": "07:11:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798162888.1541646, "ist": "07:11:28", "ev": "beat", "d": "reading last report and the 18 open frozen rows"}
 {"t": 1798162950.0725741, "ist": "07:12:30", "ev": "beat", "d": "verifying the head44 arm build vs the pipeline product (baseline merge missing in variant-convert)"}
+{"t": 1798163255.7934005, "ist": "07:17:35", "ev": "beat", "d": "rebuilding variant with full post-pass chain + sidecar"}
