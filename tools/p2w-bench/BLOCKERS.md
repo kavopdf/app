@@ -635,3 +635,57 @@ and could not run; no cron was created, paused or resumed. The exact calls that 
 tool, not a decision waiting for a person. Whether the platform still lists the 04:56 run as running,
 and so whether the next :50 fire is blocked, is unknown from this pass; the :10 relay is a different
 cron and is not blocked by it.
+
+## Watchdog pass, 25 Dec 09:1x IST — nothing stopped, fix slot held by the live 09:00 run; trend flat a third day; last two fixer records produced nothing; no cron tool
+
+**Clean count.** `truthnow.py`: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 37 min ago.
+No STALE line.
+
+**Stages** (`health.py`; `health.py --stalled` exits 0, "nothing is stopped"). measure-google
+`unreadable`, 212 of 244, 0.6 h (32 verdicts carry a word/document.xml hash whose .docx is not on this
+pod - a corpus that is not built here, not a stopped stage); matrix `done`, 244 of 244, 0.6 h;
+classify `waiting`, 0.3 h; fix `moving`, 3 attempt(s) in 3 h, 1.1 h; txt `moving`, 240 clean, 4
+failing, 0.6 h.
+
+**The fix slot is live, nothing forced.** ROUND.json `fixer_started` 1798169457 (09:00:57 IST),
+`fixer_last_beat` 1798169674 (09:04:34 IST), `fixer_doing` "claimed, gathering work". TIMELINE.jsonl:
+"claim" at 09:04:33 "fixer claimed the slot", beat 09:04:34. `status.py` verdict SILENT, "no beacon for
+8 min" - inside the 45-min stale window, a run 8 min old, not a dead claim. `round.py
+--release-fixer --force` was NOT called; STEP 4 D not applicable. `round.py --reopen` not applicable:
+`round.py --phase` is fix, not done. The 07:48 run was closed at 08:01:42 IST "killed - cleared by a
+force release", attempts 0, so the slot was already free for the 09:00 fire to claim.
+
+**Wasted slots (STEP 2b).** The last two closed records both carry produced_nothing true: 04:56 ->
+never, "killed - never released the slot", 25.5 min, attempts 3, docs_improved 0, why_nothing "3
+attempt(s), 0 document(s) improved"; 07:48 -> never, "killed - cleared by a force release", 13.1 min,
+attempts 0, docs_improved 0, why_nothing "killed with 0 attempts - the release gate at release()
+cannot fire for a run that never releases". Before them 03:55 -> never, "killed - never released the
+slot", 71.4 min, attempts 2, docs_improved 0. That is three records in a row and 110.0 min of slot
+with 5 attempts and 0 documents improved. The last record that did improve documents is the 18:56
+slot, docs_improved 2, closed 24 Dec about 20:10 IST.
+
+**Trend (STEP 2).** `progress.py` appended nothing - today already has a row. 24 -> 25 Dec: google
+clean 28 -> 28, google measured 244 -> 244, docx open 161 -> 161, txt failing 4 -> 4 - no change on
+all four columns, the third consecutive flat row. .docx open 161 is flat for the seventh row (19-25
+Dec) and .txt failing 4 for the third row (23-25 Dec). With the fixer's attempt count beside it: 3
+attempt(s) in 3 h (`health.py`). The pipeline is running and producing nothing.
+
+**Phase.** `round.py --status`: round 1 of 3, phase fix, 243 of 244 documents scored, 139 open
+classes.
+
+**STEP 5.** Not triggered yet: the last slot that improved documents (18:56, docs_improved 2) closed
+24 Dec about 20:10 IST, about 13 h ago - under 24 h. **What would overturn it:** if the 25 Dec row is
+still flat at the next pass, the stall passes 24 h with nothing moving and the decision falls to that
+pass - park a class with `classpick.py --exhaust`, or name the approach that is wrong.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Its tool list carries no cron operation and `tool_search` for one returns only unrelated
+Netlify, Hugging Face, Google Drive and Google Sheets operations. STEP 3 and STEP 4 A/B did not run
+and could not run; no cron was created, paused or resumed. The exact calls that are not available:
+`cron(action="list")` to read `last_run_status`, `last_run_at` and `next_fire_at` for the fixer cron
+01M7Y5WNJ9E0N78KRHX2TRJGQ6 and the relay 01M7Y6DSBB2KBYAREFVMHYAB4D;
+`cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether a run is still listed
+`running`; if it is a zombie, `cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`; if only `next_fire_at` is stale,
+`cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. This is a missing
+tool, not a decision waiting for a person.
