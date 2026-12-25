@@ -6,14 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 04:30 | fixer | build-engine | started |
-| 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 04:30 | fixer | attempt | defect-group:colour -> reverted (0/? moved) |
-| 25 Dec 04:30 | fixer | build-engine | started |
-| 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 04:30 | fixer | build-engine | started |
-| 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 04:30 | fixer | build-engine | started |
 | 25 Dec 04:30 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 04:31 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
@@ -406,3 +398,11 @@
 | 25 Dec 09:26 | fixer | build-engine | started |
 | 25 Dec 09:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 09:26 | fixer | claim | fixer claimed the slot |
+| 25 Dec 09:26 | fixer | build-engine | started |
+| 25 Dec 09:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 09:26 | fixer | build-engine | started |
+| 25 Dec 09:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 09:26 | fixer | build-engine | started |
+| 25 Dec 09:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 09:27 | fixer | build-engine | started |
+| 25 Dec 09:27 | fixer | build-engine | engine unchanged, compile skipped |

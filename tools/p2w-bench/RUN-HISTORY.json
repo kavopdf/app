@@ -1117,21 +1117,21 @@
   "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  },
  {
-  "started_ts": 1798169457.9716039,
-  "started": "09:00",
-  "ended_ts": 1798169892.634056,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
   "agents": [],
-  "obstacles_cleared": 0,
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798171006.7130706,
+  "kept": 0,
   "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "09:00",
+  "started_ts": 1798169457.9716039,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
-  "duration_min": 7.2,
+  "duration_min": 25.8,
   "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
