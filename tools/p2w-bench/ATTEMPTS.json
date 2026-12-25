@@ -2437,7 +2437,7 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 12:49",
@@ -2506,10 +2506,15 @@
     "at": "2026-12-25 06:36",
     "outcome": "reverted",
     "reason": "ATTEMPT 8 (25 Dec, this run) - THE TIGHT GUARD CUTS THE AUTOFLOW LOSSES 12 -> 6, STILL NOT LANDABLE. Change: DocxWriter.spacing() auto branch refuses the auto construct where the floor would write a line box smaller than the pitch the page drew (b < 0) and returns exactSpacing() instead, gated -Dp2w.autoTight=skip; exactSpacing() is the old !auto branch extracted. Built (7s), 244 of 244 converted, guard fired on 11 of the 12 documents that lost a check in attempt 7. PAIRED Google measurement on the 44 hairline-exact documents (both halves measured today on this pod, because 17 of the 44 store records carry a docxml HEAD does not emit): HEAD build clean 0 of 44, arm clean 8 of 44, 20 documents gained a check, 6 lost one (600 59_shape_anchor, 76_devanagari_table 47_margins, legal-lineno-table-04 59_shape_anchor, magazine-2col-pullquote-spanning 43_within_10pt_x+47_margins, script-gujarati-04 25_invisible_text, script-telugu-03 34a_span_size_match). 23_line_pitch - 7 of the 12 losses in attempt 7 - is cleared. Second variant -Dp2w.autoEm=1.38 with the guard: clean 0, 7 lost, refuted. Reverted, store restored, tree at HEAD. ALSO FOUND: a fresh HEAD measurement of the 44 differs from the committed store on 11 documents, and eq-matrix-05 renders 2 pages in Google (want 1) on the folded product the tree emits today - a Google page-count refusal the store does not carry (its 23 Dec record is on a different document.xml). See FINDINGS/25DEC-GATE-ATTEMPT-8-THE-TIGHT-GUARD-CUTS-THE-AUTOFLOW-LOSSES-12-TO-6-AND-THE-STORE-DISAGREES-WITH-HEAD-ON-11-OF-44-25DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 07:43",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (25 Dec, this run) - THE TIGHT GUARD RE-MEASURED ON THE PRODUCT PATH: STILL NOT LANDABLE. The 00:4x run's paired before/after was built by variant-convert.py, which did not run _merge_baselines/_page_fit or link the OCR sidecar, so 17 of the 44 were a different document than the product (eq-matrix-05 docxml ee5b0b00 vs product 043dbb48). Fixed variant-convert (commit b33408d76, 0 of 244 differ from the corpus build now). Re-built the arm -Dp2w.lineRule=autoflow -Dp2w.autoTight=skip on that path (DocxWriter.spacing() floor guard), 244 of 244 converted, measured all 44 in GOOGLE (release p2w-tightfix44-25dec, suffixes tightfix44a-25dec/tightfix44b-25dec, jobs 2). HEAD clean 0 of 44 -> arm clean 8 (20_numbered_list_separate_column_txtpos, 410_form_xobject_reused, 413_tagged_pdf_actualtext, 414_transparency_softmask, 415_inline_images, 601_fillable_admission_form, checkbox-acroform-08, checkbox-blank-05); 21 gained a check; 5 LOST one (600_reviewed_invoice 39->38, 65_two_col_full_width_figure_caption 34->33, 76_devanagari_table 44->43, magazine-2col-pullquote-spanning 33->32, script-telugu-03 36->35); and eq-matrix-05 becomes a GOOGLE PAGE-COUNT REFUSAL 1 -> 2 pages (HEAD product measured 1 page today, gpage suffix eqfix25dec). A new refusal is a worse cost than a check loss. Engine reverted, corpus at HEAD, store restored, regress --check PASS. Row now 9 of 10."
    }
   ],
   "last": "25 Dec 04:04",
-  "last_attempt": "2026-12-25T01:06Z",
+  "last_attempt": "2026-12-25T02:13Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead",
