@@ -1,80 +1,51 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 11:57 → running IST · 42 min**
+**25 Dec 2026 · slot 11:57 → running IST · 2h 10m**
 
 
-## Stage
+## This run — Stage B, one frozen row closed, one attempt measured
 
-**STAGE B — the frozen snapshot.** Google refused **0 of 244** and LibreOffice refused **0 of 244**
-(page count, `gverify.py --report`), so Stage A is clear. `snapshot.py` reads 68 frozen, **15 still
-open** (16 at the start of this run), 136 deferred; `classpick.py` refuses with PENDING FIRST.
+**Stage: B.** Both refusal counts are 0, so the gate is the frozen snapshot: 15 of its 68 rows are still
+open. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean 28, LibreOffice clean 74.
 
-| | |
-|---|---:|
-| Google refused (page count) | **0** of 244 |
-| LibreOffice refused (page count) | **0** of 244 |
-| Frozen rows still open | **15** of 68 |
-| Documents clean in Google | **28** of 244 |
-| Documents clean in LibreOffice | **74** of 244 |
+**Attempt: `defect-group-big:text-position`, 10 of 10 — measured, did not land.** Row closed at its
+limit (SKIPPED); snapshot open 15 -> 14 at the time, 15 now because another run's audit re-opened
+`defect-group-big:gate` in the same window.
 
-## Attempts this run — 4, on 2 frozen rows; 1 row closed
+* The lead was the one the 22 Dec finding left open: `linebox.py` (raise a paragraph's exact line box to
+  Google's floor, pay the surplus out of `w:before`) reaches 19 solo-18 documents and only 7 had ever
+  been measured in Google. The other **13, measured in Google this run** (release `p2w-linebox13-25dec`,
+  `gcheck --build-from` the arm build, 13 of 13 scored, 0 refused): `41_coloured_headings_white_bg`
+  41/42 -> **42/42 CLEAN**, the other 12 unchanged, LibreOffice unchanged on all 13. The class is now
+  measured whole: 19 documents, 2 clear, 0 lost, 0 refused.
+* Then the pass as a **default**, whole corpus (`linebox.py enabled()` default on, tier 2 stays off;
+  corpus rebuilt 244/244 in 1.9 min; **99 of 244 `word/document.xml` moved**; all 99 measured in Google
+  through release `p2w-linebox-all-25dec`, 99 of 99 scored):
 
-**1. `defect-group-big:measurement` attempt 8/10 — LANDED** (commit `be65cfab2`).
-The page-fit decision record attempt 7 landed (`16dd460c1`) is **untracked**: `PAGE-FIT-DECISIONS.jsonl`
-is written to `HERE` and nothing commits it, so `_pf_decisions()` returns `{}` on every fresh clone
-and `_fit_costs` re-derives the decision from two LibreOffice renders again. Committed the 6
-decisions this pod's 244-document conversion measured (engine `f909929be1cbc03c`).
-Measured with `_share5` stubbed on the same document: **before** (record absent) `_pf_decisions() = {}`,
-`_fit_costs -> True`, **share5 calls 2**; **after** (record committed) 6 keys, **share5 calls 0**.
-No `.docx` byte moves; `regress.py --check` PASS.
+| whole corpus, Google | HEAD | pass on |
+|---|---:|---:|
+| clean | 28 | **29** |
+| documents that gained a check | — | **35** |
+| documents that lost a check | — | **4** |
+| page-count refusals | 0 | 0 |
 
-**2. `defect-group-big:measurement` attempt 9/10 — LANDED** (commit `914879af9`).
-`_share5`'s retry is bypassed by an exception on attempt 1: the whole body sits inside
-`try: ... except Exception: return None`, so an exception from `measure_doc` leaves the loop and
-`_fit_costs` turns the None into "keep the fit". Measured: HEAD raise-once -> share5 None,
-**1 call**; patched -> share5 5.0, **2 calls**. Each attempt is now guarded inside the loop.
-
-**3. `defect-group-big:measurement` attempt 10/10 — LANDED, ROW CLOSED AT ITS LIMIT** (commit `4644b1601`).
-`_pf_record` refuses to rewrite a key it already has ("first measurement wins") but `_pf_decisions`
-overwrote on every line, so a key appended twice resolved to the LAST line. Measured on a file with
-`K=True` then `K=False`: HEAD -> False, patched -> True. The row hit 10 of 10 and is now SKIPPED;
-**snapshot 16 -> 15 open**.
-
-**4. `defect-group-big:text-position` attempt 9/10 — REVERTED** (commit `e1e456830`).
-Built the per-face auto box WITH the page-sum term attempt 6 said it still needed
-(`autoEmFor(face)` from `-Dp2w.autoEmFace=DejaVuSerif=1.2002,Courier New=1.1328`, a `spacing()` face
-overload at all four call sites, `autoFaceDeficitTw` added to `autoTw` at the page loop).
-30 of 244 `word/document.xml` moved; all 30 measured in Google (release `p2w-autoemface-25dec`):
-**gained clean 3** (`310_court_judgment`, `313_power_of_attorney`, `321_auditors_report` 41/42 ->
-42/42), **lost clean 1** (`315_gazette_notification` 42/42 -> 41/42), 2 lost a check, 3 gained one,
-**0 page-count refusals** (attempt 6 had 5 — the page-sum term fixed those). A document got worse,
-so the arm cannot land. Engine reverted, corpus reconverted at HEAD, the 30 re-measured at HEAD;
-`gverify.py --report` is back to 28 clean Google / 74 LO / 0 refused.
-
-Patches in hand: 0. Landed: 3 (attempts 8, 9, 10 on `measurement`). Rows closed: **1**
-(`defect-group-big:measurement`, at its 10th attempt) — snapshot 16 -> **15** open.
-`text-position` stands at 9/10.
-
-## Subagents — 2
-
-* `measA-01` — is the page-fit decision record committed, and does a fresh clone re-derive it?
-  Found it untracked and `_pf_decisions()` returning `{}` on a clone; the store shows the alternation
-  (`52181ee5` 44/47 <-> `dab66ccb` 45/47, 56 records across 11 engine stamps). Acted on as attempt 8.
-* `textB-01` — what is the one next unrefuted arm for `text-position`? Named the per-face box with
-  the page-sum term (attempt 6's own stated prerequisite). Acted on as attempt 9.
-
-Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
-`FINDINGS/25DEC-textB-01-…-agent.md`.
-
-## What remains
-
-* 15 frozen rows open: `annotation`, `chars-missing`, `column`, `encoding`, `field`, `font`,
-  `table`, `text-position` (9/10), `audit`, `colour`, `header-footer`, `image`, `margin`, `stamp`,
-  `txt-structure`.
-* `text-position` has one attempt left before its limit; the other 14 are at 1-3 of 6 or 10.
-* `selfcheck.py --save`: 219 tools parse, **0 broken** — the revert leg is clean.
-
-
+  LibreOffice: 4 documents gain a check, **3 lose one**.
+* **Why it did not land:** NO DOCUMENT GETS WORSE. Four Google documents lost one check each —
+  `76_devanagari_table` 44->43 (`47_margins`), `balance-sheet-and-profit-loss` 45->44 (`23_line_pitch`),
+  `checkbox-acroform-08` 39->38 (`59_shape_anchor`), `script-telugu-03` 36->35 (`34a_span_size_match`)
+  — on four different checks, so no single scope predicate removes them. Reverted: linebox.py restored,
+  corpus rebuilt at HEAD `f909929be1cbc03c` (244/244), `benchmarks/gverify` and `gverify-lo` restored to
+  HEAD, `gverify --report` back to 244 verified / 28 clean / 0 refused / 244 of 244 current.
+  `regress.py --check` PASS.
+* Finding: `FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-10-THE-EXACT-LINE-BOX-PASS-DEFAULT-ON-GAINS-35-CHECKS-AND-COSTS-4-25DEC-fixer.md`.
+* Two subagents deployed: one read every recorded lever for `18_displacement` (208 of 244 fail it, 43
+  fail nothing else) and returned the refuted list plus six untried leads — the one taken here was the
+  unmeasured 13; the other audited the 4 failing .txt documents and named the one untried lever for the
+  frozen `defect-group:txt-structure` row (`TxtWriter.java:788`, the table early-return in
+  `pageOrderByColumn`), not worked this run.
+* Patches in hand: one (the `linebox.py` default), built and measured on every document it moves in
+  both renderers, **not landed**. Rows closed 1, attempts recorded 1. This run took 40 minutes from the
+  claim.
 
 ## Clean count
 
@@ -83,7 +54,7 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 8 min |
+| Age of that measurement | 96 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -101,8 +72,8 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (54 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (56 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -121,13 +92,21 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 | 12:09 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec, this run) - THE RETRY IN _share5 IS BYPASSED BY AN EXCEPTION ON ATTEMPT 1. _share5 (corpus-convert.py) retries a render that came back with no share5, but the whole body sits inside try/except Exception: return None, so an exception from measure_doc on attempt 1 leaves the loop |
 | 12:27 | **reverted** | None/None | ATTEMPT 9/10 (25 Dec, this run) - THE PER-FACE AUTO BOX WITH THE PAGE-SUM TERM: 3 GAINED, 1 LOST, 0 REFUSALS. Arm: DocxWriter.autoEmFor(face) from -Dp2w.autoEmFace=Face=em (empty by default); spacing() gains a face overload so boxTw = round(autoEmFor(face)*size*TWIPS_PER_PT); the four call sites pas |
 | 12:39 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, this run) - THE DECISION RECORD RESOLVES A DUPLICATE KEY BACKWARDS. _pf_record refuses to rewrite a key it already has (first measurement wins) but _pf_decisions overwrote on every line, so a key appended twice by two workers resolved to the LAST line. Measured on a file with  |
+| 14:04 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 13:19 IST) - THE EXACT-LINE-BOX PASS ON THE WHOLE POPULATION IT REACHES, DEFAULT ON: 35 DOCUMENTS GAIN A CHECK, 4 LOSE ONE, 0 REFUSALS, GOOGLE CLEAN 28 -> 29. Change: tools/p2w-bench/linebox.py enabled() default P2W_LINEBOX 0 -> 1 (tier 2 stays off), so the corpus p |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The only document that became clean this run was 41_coloured_headings_white_bg, on the exact-line-box
+> pass — and the same pass cost four Google documents one check each, so it was reverted and no
+> document is clean on the tree. The clean count is 28 before and 28 after: the work this run did was to
+> measure a class that had never been measured whole (the 19 solo-18 documents that carry an exact line
+> box below Google's floor) and to close one frozen row at its attempt limit.
 
 ### The run before this one said
 
+>
+
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -151,12 +130,12 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 
 | | |
 |:--|:--|
-| Slot window | 11:57 → running · 42 min |
+| Slot window | 11:57 → running · 2h 10m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
-| Longest silence | **16.3 min** — from 12:10:55, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **34 min of 42 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 85 |
+| Longest silence | **41.8 min** — from 12:39:45, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 9 |
+| Time with no tool call | **114 min of 129 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -164,9 +143,9 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **23 min** | `####` |
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 43m** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -179,9 +158,9 @@ Both findings written under their ids: `FINDINGS/25DEC-measA-01-…-agent.md`,
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 151. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 149. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 149 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
