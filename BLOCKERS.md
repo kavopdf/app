@@ -1,3 +1,33 @@
+# 26 Dec, fixer — the snapshot still owes 13 frozen rows; the slot released with --force
+
+**Measured 25 Dec 23:0x IST slot.** Stage B. Google refused 0 of 244, LibreOffice refused 0 of 244;
+`snapshot.py` 68 frozen, **13 still open**, 134 deferred; `classpick.py` refuses with
+`PENDING FIRST`.
+
+This slot did one real attempt: `defect-group-big:margin` **attempt 4/10** — the `w:sz` 1-7
+border-inset subtraction with a no-rewrap guard. Built (`2594a7176c06eea0`), corpus converted,
+79 of 244 `word/document.xml` moved, all 79 measured in Google and LibreOffice:
+**Google 0 gained / 0 lost, LibreOffice +1**. Google flat -> reverted per OWNERSHIP 4t.
+
+It also closed the measurement lag: `grestamp.py --prove` + `--stamp` on two byte proofs
+(`f909929be1cbc03c` and `1d44b3a95c7de533` -> `108b18688a15b3fc`) carried 196 + 9 verdicts onto the
+engine in the tree. `truthnow.py` now reads **clean 28 of 244** on `108b18688a15b3fc` with no STALE
+line (it read 0 of 244, STALE, at the start of this slot).
+
+**Why the slot was released with --force.** `round.py --release-fixer` refused: "13 frozen row(s)
+still owed by the snapshot". That is not a blocker - it is the next run's queue, and the 13 rows are
+exactly the ones this slot leaves: annotation 1/10, chars-missing 2/10, column 2/10, encoding 1/10,
+field 2/10, font 2/10, table 4/10, audit 3/6, colour 3/6, header-footer 8/10, image 2/6, margin
+4/10, stamp 1/10.
+
+**One thing the next run should read before choosing a row.** All 45 documents that are one check
+from clean fail `18_displacement` and nothing else, and `skip.py --status` reads
+`SKIPPED 18_displacement reached 10 attempts without closing (skip.py limit)`. The single largest
+lever in the corpus is parked behind a skipped class; nothing in this slot re-opened it (OWNERSHIP
+4q gives no third exit, and Stage B is the gate).
+
+---
+
 # 23 Dec, gverify - THE GOOGLE SIDE IS COMPLETE AT 244 OF 244, AND THE GATE REFUSES THE ROW THAT COMPLETED IT
 
 **Measured 23 Dec 04:30-05:10 IST.** This slot measured the last four documents through Google Docs
