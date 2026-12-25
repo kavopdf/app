@@ -2430,15 +2430,20 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 21:59",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-25 22:35",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/10 (25 Dec, fixer slot 22:0x IST) - THE EMISSION HALF ALONE (drawnPt, hunk 1 REMOVED), the arm the 23 Dec attempt-1 finding named: it says the sizePt/size split is real but the dose is wrong and the next attempt should drop the glyph-field scaling. Change: FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE-22DEC-relay.patch applied at HEAD with its hunk 1 (if (g.size>0 && g.sizePt>=2*g.size) g.size=g.sizePt in the glyph field) removed - only drawnPt() and its three emission sites in runsOf/textOf remain (PdfToWord.java, 44 added lines). Built (engine c8be7a105a081850), corpus converted 244/244 (3.5 min). word/document.xml vs the manifest: 7 of 244 moved (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, script-bengali-02, script-devanagari-heavy-08, script-malayalam-06, script-tamil-01), 237 byte-identical. GOOGLE (gcheck --tag p2w-fontemit-25dec --suffix femit25a, 7 of 7 scored): 041122 26/47 -> 27/47 (+42_justification_edges), Fillable twin 24/47 -> 25/47 (+42_justification_edges), script-tamil-01 40/47 -> 39/47 (LOST 25_invisible_text), the other 4 identical, 0 refused. LIBREOFFICE (gverify --lo on all 7): BOTH 041122 documents become page_count_refused - 041122 renders 11 pages against the source's 9, Fillable 12 against 9 (LO refusals 0 -> 2, which Stage A forbids outright), 40_devanagari_shaping_font 42 -> 41 and script-bengali-02 40 -> 39, the other 3 identical. NOT LANDED: dropping hunk 1 does not cure the dose - the emission at 6 pt inside 1 pt line boxes still overflows the page on both documents - and it costs a Google check on script-tamil-01. Refutes the 23 Dec finding's closing claim that the emission half alone is a different arm; the sizePt/size split's page-count refusal is a property of the whole patch, not of hunk 1. Reverted: PdfToWord.java, both stores restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244, regress.py --check PASS, txt gate PASS."
    }
   ],
-  "last_attempt": "2026-12-23T16:29Z",
+  "last_attempt": "2026-12-25T17:05Z",
   "state": "open"
  },
  "defect-group-big:gate": {
