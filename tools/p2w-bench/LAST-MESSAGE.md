@@ -1,53 +1,55 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 13:27 → running IST · 51 min**
+**25 Dec 2026 · slot 13:27 → running IST · 2h 17m**
+## This run — Stage B, one frozen row attempted with a full-corpus measurement, nothing landed
+
+**Stage: B.** Both refusal counts are 0, so the gate is the frozen snapshot: **15 of its 68 rows are
+still open** (all 15 are `defect-group*` rows). Google refused **0** of 244, LibreOffice refused
+**0** of 244. Google clean **28**, LibreOffice clean **74**, .txt clean **240** of 244.
+`classpick.py` still answers `PENDING FIRST: 15 frozen row(s) still open`.
+
+**Attempt 2 of 10 — `defect-group-big:margin`.** The 23 Dec finding named
+`patches/47-margins-cell-border-inset.patch` as measured and unlanded. **It no longer applies** —
+`git apply --check` fails: the cell emitter was refactored since 23 Dec. Rebased by hand into
+`DocxWriter.table()`: `leftBorderTw = sideSz * 5 / 2` on the cell's own left border (left in column
+0, insideV elsewhere), `indTw = max(0, insetTw - leftBorderTw)` used for the emitted `w:ind`.
+Measured in the emitted XML: `404_sudoku_grid` cell indents 318 -> **278 tw** (40 tw = 2 pt).
+
+* Engine built, corpus converted, **82 changed `word/document.xml`** measured in **Google** (release
+  `p2w-margininset-25dec`, `gcheck --suffix marg25/marg25b/marg25c`, 244 of 244 Google records then
+  on this build's docxml) and in **LibreOffice** (same 82, via `collect_lo`).
+* **Google: 3 checks gained, 1 lost.** Gained `330_cad_drawing_sheet` 42->43 (`47_margins`),
+  `Prakashan_Print_Fidelity_Handbook` 28->29 (`42_justification_edges`),
+  `table-with-rotated-header` 42->43 (`47_margins`). **Lost `table-with-merged-cells` 46/47 -> 45/47
+  (`23_line_pitch`).** 78 unchanged, refused 0 -> 0. Google clean 28 -> 28 (no document becomes clean).
+* **LibreOffice: 3 gained, 0 lost** (`404_sudoku_grid` 46->47, `76_devanagari_table` 45->46, Prakashan
+  29->30). LO clean 74 -> 75 on the changed set.
+* **The 23 Dec claim did not reproduce**: `404_sudoku_grid` in Google is 43/47 before and 43/47
+  after, `47_margins` still failing (the 23 Dec finding recorded 43/47 -> 44/47 there).
+* **Not landed — NO DOCUMENT GETS WORSE.** One Google document lost a check, so the engine change and
+  the re-measured store were both reverted (`gverify --report` back to 244 verified, 28 clean Google
+  / 74 clean LO, 244 of 244 current on engine f909929be1cbc03c).
+* A narrowing was tried first (wrap arithmetic on the page's own inset, subtract only in the emitted
+  `w:ind`): **all 244 `word/document.xml` came out byte-identical**, so it changed nothing.
+* Next lever named, not built: scope the subtraction by border weight (`sideSz >= 8`), measured
+  expectation Google **+2 / -0**, LO **+2 / -0** (the one loss carries `w:sz=4`).
+
+**Subagents: two deployed, both read-only.**
+
+1. *23_line_pitch bucketing audit* — falsified my own hypothesis that the loss is the check's 2 pt
+   column bucketing: `verify_google.py` builds columns from the **source only** and the render's
+   buckets only gate the pairing, so a horizontal shift cannot move `median(_d)`. The loss is real.
+2. *Audit of the other 13 frozen defect groups* — from the group listings only: `annotation` and
+   `colour` look exhausted; `audit` and `txt-structure` need a file read; the rest name an
+   apparently untried mechanism. Suggested next order: txt-structure -> chars-missing -> stamp ->
+   header-footer -> image.
+
+**Rows closed: 0.** **Patches in hand: one** (the rebased border-inset), measured, not landed.
+**Attempts recorded: 1** (`defect-group-big:margin`, now 2 of 10). Snapshot 15 open, before and after.
+The finding is committed as
+`FINDINGS/25DEC-MARGIN-BORDER-INSET-REBASED-GOOGLE-3-GAINED-1-LOST-REVERTED-25DEC-fixer.md`.
 
 
-## This run — Stage B, one frozen row closed, two attempts measured, nothing landed
-
-**Stage: B.** Both refusal counts are 0, so the gate is the frozen snapshot: 15 of its 68 rows are
-still open. Google refused 0 of 244, LibreOffice refused 0 of 244. Google clean **28**, LibreOffice
-clean **74**, .txt clean **240** of 244.
-
-**Attempt 1 — `defect-group-big:text-position`, 10 of 10. Row closed at its limit (SKIPPED); the
-snapshot went 15 -> 14, and back to 15 when another run's audit re-opened `defect-group-big:gate`.**
-
-* Lead: the 22 Dec finding censused the exact-line-box pass (`linebox.py`) at 19 solo-18 documents and
-  had measured only 7. The other **13, measured in Google** (release `p2w-linebox13-25dec`,
-  `gcheck --build-from`, 13 of 13 scored, 0 refused): `41_coloured_headings_white_bg` 41/42 ->
-  **42/42 CLEAN**, the other 12 unchanged, LibreOffice unchanged on all 13. Class now measured whole:
-  19 documents, 2 clear, 0 lost, 0 refused.
-* Then the pass as a **default**, whole corpus (`linebox.py enabled()` default on; corpus rebuilt
-  244/244; **99 of 244 `word/document.xml` moved**; all 99 measured in Google, release
-  `p2w-linebox-all-25dec`, 99 of 99 scored): **Google clean 28 -> 29**, **35 documents gain a check**,
-  **4 lose one** (76_devanagari_table 44->43 `47_margins`, balance-sheet-and-profit-loss 45->44
-  `23_line_pitch`, checkbox-acroform-08 39->38 `59_shape_anchor`, script-telugu-03 36->35
-  `34a_span_size_match`), 0 refusals. LibreOffice: 4 gain, **3 lose one**.
-* **Not landed**: NO DOCUMENT GETS WORSE — four Google documents and three LibreOffice documents lose
-  one check each, on four different checks, so no single scope predicate removes them. Reverted,
-  corpus rebuilt at HEAD `f909929be1cbc03c`, store restored, `gverify --report` back to 244 verified /
-  28 clean / 0 refused / 244 of 244 current.
-
-**Attempt 2 — `defect-group:txt-structure`, 4 of 6.**
-
-* Lead: the table guard at `TxtWriter.java:788` returns every page carrying a table untouched, and all
-  five `t16_columns` documents carry a table. Baseline this run: `txt-structure.py --corpus` **26**
-  documents failing, row integrity 8413 of 9572 (87.9%).
-* Variant A (a table at the tail no longer ends the reorder): built, corpus reconverted, **26 -> 26**
-  — inert, none of the five carries its table at the tail.
-* Variant B (the guard removed entirely, tables appended after the columns): **26 -> 25**,
-  `report-2col-table-spanning-both-columns` clears `t16_columns` — and the gate refuses it:
-  `regress-txt-gate.sh` **GATE FAILED**, that document's rows 25/35 intact -> 21/35 intact. The one
-  document the arm clears is the one whose rows it breaks. Reverted; txt store restored to HEAD.
-
-**Subagents: 2 deployed.** One read every recorded lever for `18_displacement` (208 of 244 fail it, 43
-fail nothing else) and returned the refuted list plus six untried leads — the one taken here was the
-unmeasured 13. One audited the 4 failing .txt documents and named the untried `TxtWriter.java:788`
-lever this run then measured.
-
-**Patches in hand: 2, both measured, neither landed** (one line of code each, both reverted on a
-measured regression). Rows closed 1. Attempts recorded 2. Both findings are committed under
-`FINDINGS/25DEC-*`.
 
 ## Clean count
 
@@ -56,7 +58,8 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 107 min |
+| Age of that measurement | 192 min |
+| STALE | newest measurement is 192 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -73,9 +76,9 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (56 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.2 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (57 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -92,8 +95,13 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 |--:|:--|--:|:--|
 | 14:04 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 13:19 IST) - THE EXACT-LINE-BOX PASS ON THE WHOLE POPULATION IT REACHES, DEFAULT ON: 35 DOCUMENTS GAIN A CHECK, 4 LOSE ONE, 0 REFUSALS, GOOGLE CLEAN 28 -> 29. Change: tools/p2w-bench/linebox.py enabled() default P2W_LINEBOX 0 -> 1 (tier 2 stays off), so the corpus p |
 | 14:18 | **reverted** | None/None | ATTEMPT 4/6 (25 Dec, fixer slot 13:19 IST) - THE TABLE GUARD IN pageOrderByColumn: THE TAIL SCOPE IS INERT, REMOVING IT CLEARS ONE t16 AND BREAKS THAT DOCUMENT'S OWN ROWS. Change: TxtWriter.pageOrderByColumn() no longer returns the page on the first PdfToWord.Table (TxtWriter.java:788). Variant A (o |
+| 15:33 | **reverted** | None/None | ATTEMPT 1/10 - the 23DEC unlanded patch patches/47-margins-cell-border-inset.patch REBASED onto HEAD (DocxWriter.java table(): leftBorderTw = sz*2.5 on the cell's own left border; indTw = max(0,insetTw-leftBorderTw) used for the emitted w:ind; pInsetA for wrap arithmetic kept on page geometry). Engi |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The only document that became clean this run was 41_coloured_headings_white_bg, on the exact-line-box
 > pass — and the same pass cost four Google documents one check each, so it was reverted and no
@@ -105,7 +113,7 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 09:35** |
+| Measured | **2026-12-25 09:35** - 6.2 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -116,19 +124,19 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `18_displacement lever audit` | Explore | 14:10 | - | not recorded |
-| `txt failing docs audit` | Explore | 14:10 | - | not recorded |
+| `18_displacement lever audit` |  | - | - | not recorded |
+| `txt failing docs audit` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:27 → running · 51 min |
+| Slot window | 13:27 → running · 2h 17m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
-| Longest silence | **24.5 min** — from 13:39:28, after `Stage B: text-position attempt 10/10 - measuring linebox tier1 on the ` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **44 min of 51 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 32 |
+| Longest silence | **81.9 min** — from 14:20:27, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **126 min of 134 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,8 +144,8 @@ measured regression). Rows closed 1. Attempts recorded 2. Both findings are comm
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **41 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **2h 02m** | `####################` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
@@ -164,5 +172,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
