@@ -1,17 +1,11 @@
 {
- "agents": [
-  "defeA-09",
-  "defeB-02"
- ],
- "attempts": 3,
- "class": "",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1798162745.9609854,
+ "started": "07:09",
+ "window_for_claim": 1798162745.9609854,
  "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "04:56",
- "started_ts": 1798154773.6644518,
- "window_for_claim": 1798154773.6644518
+ "agents": [],
+ "docs_improved": 0
 }
