@@ -98,3 +98,35 @@ did not remove the loss. Do not rebuild it as if it were a second lever.
     Google    gcheck --tag p2w-margininset-25dec --suffix marg25 / marg25b / marg25c
     engine    DocxWriter.table(), reverted; tree back on f909929be1cbc03c
     ledger    ATTEMPTS.json defect-group-big:margin attempt 2/10
+
+## The bucketing hypothesis was tested and FALSIFIED (sub-agent `23_line_pitch bucketing audit`)
+
+`verify_google.py` builds columns from the SOURCE only:
+
+    for col in _columns(_pitch_lines(a[i])).values():        # a = source
+
+and the render's buckets are used only for the overlap gate `bestn < 2`; the gaps come from
+`bidx`, a flat text -> y map with no x in it (`ra = min(bidx[ta], key=lambda v: abs(v - ya))`).
+A pure horizontal shift therefore cannot move `median(_d)` — the source is untouched and the
+render's bucketing only gates. So the 0.5 pt shift did NOT flip the check through `_columns`;
+the `23_line_pitch` loss is a real change in the render's y or in its text strings (most likely a
+cell that re-wraps once the indent shrinks by 10 twips).
+
+That makes the loss harder, not easier: it is not a measurement artifact to argue away.
+(Also reported: a gap-based `_columns` would be translation-invariant and no weaker, but it
+would not change this document's verdict, so it is not a fix for the margin group.)
+
+## The other 13 frozen defect groups, for the next run (sub-agent `Audit 14 frozen defect groups`)
+
+Read from the group listings only (item/patch counts and file names, no file bodies):
+
+    A  a named, apparently untried mechanism     chars-missing (latch/cap + GAPCAP patch written-not-kept),
+                                                 column, encoding, field, font, gate, table,
+                                                 header-footer, image, stamp
+    B  looks exhausted                           annotation, colour
+    C  needs a file read before any verdict      audit, txt-structure
+
+Suggested order next run: txt-structure (2 items, 1 patch) -> chars-missing -> stamp ->
+header-footer -> image. Avoid colour and annotation. That sub-agent could not open the FINDINGS
+bodies (only their names) and flagged that some filenames quoted in the group listings are absent
+from the FINDINGS directory listing — verify a path exists before spending an attempt on it.
