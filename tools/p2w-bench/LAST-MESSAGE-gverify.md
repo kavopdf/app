@@ -1,42 +1,41 @@
 # P2W Google Verify - Run Report
 
-**25 Dec 2026 · 06:39 IST · stage fix**
+**25 Dec 2026 · 07:34 IST · stage fix**
 
-> 244 of 244 measured in Google (243 scored, 1 refused on page count). Google passes every check on 28 of the 243 scored; LibreOffice on 75 of the 243 pairs measured on the same engine.
-
-This run measured the remaining documents through Google with the upload-from-url route, committed the results, and the stage has moved on to the fixer.
-
-## Clean count
-
-truthnow.py: **clean 29 of 244** on engine f909929be1cbc03c, measured 1 min ago.
-
+> 244 of 244 measured in Google (244 scored, 0 refused on page count). Google passes every check on 28 of the 244 scored; LibreOffice on 74 of the 244 pairs measured on the same engine.
 
 | check set | |
 |:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **78 of 243** |
+| measured against the current set | **79 of 244** |
+This run re-measured the documents the rebuilt corpus changed, through Google, and committed both halves; the Google side is complete again and the stage has moved on to the fixer.
+
+## Clean count
+
+truthnow.py: **clean 28 of 244** on engine f909929be1cbc03c, newest measurement 07:34 IST.
+
 ## Measured
 
 | | |
 |:--|--:|
-| scored | **243** |
-| refused on page count | **1** |
+| scored | **244** |
+| refused on page count | **0** |
 | clean in Google | **28** |
 | of those, clean against the full current set | **28** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **75** of 243 |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **74** of 244 |
 
 ## Checks Google fails and LibreOffice does not
 
 | check | Google | LibreOffice |
 |:--|--:|--:|
-| `18\_displacement` | **207** | 147 |
-| `04\_chars\_missing` | **60** | 9 |
-| `45\_char\_accuracy` | **44** | 2 |
-| `17\_matched\_runs` | **55** | 17 |
+| `18\_displacement` | **208** | 148 |
+| `04\_chars\_missing` | **61** | 9 |
+| `45\_char\_accuracy` | **45** | 2 |
+| `17\_matched\_runs` | **57** | 18 |
 | `23\_line\_pitch` | **53** | 17 |
-| `13\_text\_colours` | **33** | 1 |
-| `59\_shape\_anchor` | **75** | 50 |
-| `60\_text\_column\_right\_edge` | **55** | 34 |
+| `13\_text\_colours` | **34** | 1 |
+| `59\_shape\_anchor` | **75** | 51 |
+| `60\_text\_column\_right\_edge` | **55** | 36 |
 
-The first row is the class to take: `18\_displacement`, 207 documents in Google against 147 in LibreOffice.
+The first row is the class to take: `18\_displacement`, 208 documents in Google against 148 in LibreOffice.
 
