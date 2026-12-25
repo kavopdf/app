@@ -3450,3 +3450,7 @@
 {"t": 1798218170.0602465, "ist": "22:32:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798218176.816676, "ist": "22:32:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798218187.3832984, "ist": "22:33:07", "ev": "beat", "d": "closing out: report committed, 13 frozen rows still owed so the slot stays held"}
+{"t": 1798218220.3062875, "ist": "22:33:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798218236.070851, "ist": "22:33:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798218239.1986618, "ist": "22:33:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798218255.3877537, "ist": "22:34:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

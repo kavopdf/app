@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 21:59 → running IST · 32 min**
+**25 Dec 2026 · slot 21:59 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 2 min |
+| Age of that measurement | 4 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -31,7 +31,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeT-25, gateC-25 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 38 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (44 h ago); gate watermark: 13 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -56,6 +56,7 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -79,12 +80,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 32 min |
+| Slot window | 21:59 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
+| Tool beats | 28 |
 | Longest silence | **16.5 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **23 min of 28 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 33 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,6 +95,11 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **11 min** | `#########` |
 | measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `closing out: report committed, 13 frozen rows still owed so the slot stays held`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
