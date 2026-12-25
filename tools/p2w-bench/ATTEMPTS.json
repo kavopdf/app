@@ -2581,7 +2581,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:header-footer": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-24 15:53",
@@ -2624,10 +2624,15 @@
     "at": "2026-12-25 21:02",
     "outcome": "kept",
     "reason": "ATTEMPT 7/10 (25 Dec, this run) - THE SHAVE CAP GATED ON THE BLOCK'S OWN PINNED-RATIO PREDICATE (cellGrowPinnedTw*4 < cellGrowTw), WITH ATTEMPT 4's topGap RULE (pageTopGapTw subtracted on pageNo>1 only): LANDED. Ctx.pageTopGapTw = fit[0] of the page's first paragraph at both fit sites (flowRow, flowFromBox) guarded on ctx.newPage, reset at breakPage and the per-page reset; in the FOOTERGAP block shaveBudgetTw = max(0, min(cellGrowTw, min(overrunTw, footBottomTw - round(0.90*pageBudgetTw) - (pageNo>1 ? pageTopGapTw : 0)))) applied only when ctx.footBottomPt>0 and cellGrowPinnedTw*4 < cellGrowTw. Built 8s (engine 108b18688a15b3fc), corpus converted 244/244 (1.8 min), 8 of 244 docxml moved. debugFlow: balance-sheet p1 grow=4000 cap=1177 gave=1177 (pinned 446), p2 grow=3520 cap=137 gave=137 (pinned 377); 360_restaurant_menu (pinned 2005 of 2336) uncapped and byte-identical to HEAD. GOOGLE (release p2w-hfcap6-25dec, suffix hfcap6a, 8 of 8 scored): balance-sheet-and-profit-loss 45/47 -> 46/47 (44_header_footer CLEARED), 0 lost, 0 refused; 7 others identical. LIBREOFFICE: 8 of 8 identical, 0 gained 0 lost; the whole LO leg re-measured on the tree engine (gverify --lo-stale 236 -> 0 stale), 0 documents changed verdict. regress.py --check PASS after --stamp; google_safe PASS (no w:before-any rise: 326 and 381 are uncapped). Google clean 28, LO clean 75, refused 0/0."
+   },
+   {
+    "at": "2026-12-26 04:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (26 Dec, this run) - THE MULTI-PAGE SECTION-FOOTER HOIST (the lever the 26 Dec agent read named as the one untried arm; attempts 1-7 were all shave-cap variants). Change: footPartMulti() - for a multi-page document, split the body at the w:br w:type=page paragraphs, take each page's last flow-text paragraph as a running foot when the digit-normalised text repeats on every page and each sits in the foot band (w:before >= 0.04*pageHeightTw, something with flow text above it), remove all of them from the body and emit ONE footer part from the last, placed by the section w:footer distance (pageHeightTw - footBottomTw, footBottomTw from ctx.footBottomPt). Called from the writer before the pages.size()!=1 early return; foldTopGapIntoMargin NOT touched. Built engine 68e2e26dceefaf72, corpus converted 244/244, 4 of 244 docxml moved. GOOGLE measured all 4 (gcheck release p2w-footpart-multi-26dec, suffix fpm26a, 4 of 4 scored, 0 refused): ALL FOUR gained 44_header_footer and ALL FOUR lost 04_chars_missing AND 05_chars_extra - form16-part-b 44/47 -> 43/47, gst-invoice-multipage-item-table 44/47 -> 43/47, mutual-fund-statement 42/47 -> 41/47, table-across-page-break-repeated-header 44/47 -> 43/47. Net -1 check on each: the foot text in word/footer1.xml is not in Google's export text layer, so the same words now read as missing AND extra. Reverted; engine 108b18688a15b3fc, corpus reconverted, regress PASS. What it proves: the hoist DOES clear 44_header_footer on every multi-page document it touches (4 of 4) but the footer part costs 04/05 on the same documents - a footer-part text is invisible to the Google export, which is the same reason no header part is emitted (verify_google.py:4345-4351). Next lever for this row would need the foot text kept in the body AND on its page."
    }
   ],
   "last": "25 Dec 05:10",
-  "last_attempt": "2026-12-25T15:32Z",
+  "last_attempt": "2026-12-25T23:09Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "reverted"
