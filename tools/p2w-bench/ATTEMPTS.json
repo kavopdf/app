@@ -2738,7 +2738,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2761,10 +2761,15 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
     "total": 244
+   },
+   {
+    "at": "2026-12-26 01:02",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4/10 (26 Dec 00:1x IST slot) - THE sz<8 BORDER-INSET WITH A NO-REWRAP GUARD, a second build of the same idea the concurrent 00:25 run recorded. Change: DocxWriter.table() after the landed sz>=8 subtraction, when 0 < lbSz < 8 subtract lbSz*5/2 only if textWrapLines(cell, cellSz, (spanTw-cand)/20) <= textWrapLines(... insetTw ...) - a greedy half-em-per-char wrap count, the same model clampWrapInset uses. Built (engine 2f28c16f675650e8), corpus converted 244/244 (3.9 min); word/document.xml moved on 80 of 244 (the unguarded form moved 82 - the guard blocks 2). ALL 80 measured in Google through gcheck release p2w-marginsz4-25dec suffix msz4a: GAINED 1 check (table-with-rotated-header 42/47 -> 43/47, 47_margins), LOST 1 check (table-with-merged-cells 46/47 -> 45/47, 23_line_pitch), 78 unchanged, 0 refused. REVERTED. WHAT IT PROVED: the loss is NOT a re-wrap - diffing word/document.xml between HEAD's build and the arm's shows 77 paragraphs changed, every one a w:ind w:left down by 10 twips in a 980-tw cell whose measure therefore GREW by 0.5 pt; 23_line_pitch pairs baselines inside a column bucket round(x/2)*2, so the 0.5 pt x shift moves a line to the neighbouring bucket and the median gap crosses the 1.0 pt threshold. A wrap-count guard cannot see a bucket flip, so the sz<8 extension is closed for this lever."
    }
   ],
   "last": "26 Dec 00:25",
-  "last_attempt": "2026-12-25T11:56Z",
+  "last_attempt": "2026-12-25T19:32Z",
   "last_engine": "74430aba9",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -2966,7 +2971,7 @@
   "state": "open"
  },
  "defect-group-big:table": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -2987,9 +2992,14 @@
     "at": "2026-12-25 22:20",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (25 Dec, fixer slot 21:0x IST) - THE DECLARATION INSIDE THE 12.75 PT BUCKET (247 tw), THE ONE BUCKET NEVER REQUESTED, IS REAL AND CLEARS NOTHING. Arm -Dp2w.belowBucket=1 in DocxWriter: on a uniform w:trHeight grid longer than ROW_RUNG_MAX_ROWS that Google lays one bucket too tall (laidTw(rowHeightTw) > pitchTwHere), each row takes the bucket BELOW the page pitch or the one above, whichever keeps the running LAID sum nearer the page's own running pitch (declForLaidTw(B) = 15*(B/15-1)+7: 247 lays 255, 262 lays 270). Scoped: rungGridRows && keepRows>10 && pitchBinds && rowCapTw<=0 && squeeze==1 && !recut && rowParts==1. Built (engine e2deda606b488a3e), corpus converted 244/244 (engine 7fb1aed7c14ceb26 with the prop), 18 of 244 word/document.xml moved. 341_shipping_manifest declares 17 rows 247 + 8 rows 262 (laid 255/270, sum 6495 tw against 25x260 = 6500) - the pattern the 23 Dec dither never reached (it emitted 262 on every row because dBelow=247 < rowLineTw=252). MEASURED IN GOOGLE on all 18 (release p2w-belowbucket-25dec, gcheck --suffix bb25, 18 of 18 scored): clean 28 -> 28, 0 documents gained a check, 3 LOST one each (320_balance_sheet_statutory 25_invisible_text, 390_wide_data_appendix 59_shape_anchor, bus-timetable-station-left-times-right 46_text_crossing_rule), failing checks 66 -> 69 on the 18, 0 page-count refusals. THE BUCKET IS REAL: the laid pitch moved - 341 med_dy 20.8 -> 17.3, 06_rect_paid_stamp_red_transparent 7.0 -> 1.7 (n_out 90 -> 53), 351_omr_answer_sheet 7.6 -> 2.6, 320 18.3 -> 11.3, price-list 10.3 -> 7.8 - so Google honours a 247 declaration at 12.75 pt and the content-floor story is dead; what is refuted is the alternation as a fix: a 2:1 mix of 12.75 and 13.5 leaves the accumulated displacement inside 18_displacement's budget on none of the 18 and breaks three checks. Reverted: source restored, engine rebuilt at HEAD 108b18688a15b3fc, corpus reconverted, all 18 re-measured at HEAD (release p2w-belowbucket-25dec-head) - store 244 verified, 28 clean, 0 refused, LO 75."
+   },
+   {
+    "at": "2026-12-26 01:02",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (26 Dec 01:1x IST slot) - THE V2 PRE-TABLE SPACER WITH THE ANCHORED-PICTURE GATE the 21 Dec finding named: w:line written as 1 twip with w:before untouched (the 21 Dec v2 form), WITHHELD on a page carrying an anchored picture (Ctx.pageHasPicture = pagePictures(page) > 0, set beside pageRuledRowCount). Built (engine 608635dfa8502275), corpus converted 244/244 (4.3 min); word/document.xml moved on 127 of 244 (ungated 21 Dec form: 138 - the gate withholds 11). ALL 127 measured in Google through gcheck release p2w-tablespacer-v2gate-25dec suffix tsv2a: GAINED 11 checks on 10 documents, LOST 13 checks, and 3 DOCUMENTS NEWLY PAGE-COUNT REFUSED IN GOOGLE (330_cad_drawing_sheet, 344_customs_declaration, 406_passport_mrz_page, 2 pages against 1). REVERTED - refusals 0 -> 3 is forbidden outright. WHAT IT PROVED: the anchored-picture gate is NOT the discriminator - 9 of the 13 losses are 59_shape_anchor on pages the gate let through, so the v2 spacer form moves the shape-anchor verdict whether a picture is on the page or not. The v2 spacer lever is closed."
    }
   ],
-  "last_attempt": "2026-12-25T16:50Z",
+  "last_attempt": "2026-12-25T19:32Z",
   "state": "open"
  },
  "defect-group-big:text-position": {
