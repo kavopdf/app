@@ -2903,3 +2903,4 @@
 {"t": 1798177102.4117098, "ist": "11:08:22", "ev": "beat", "d": "Stage B; snapshot 17 open; taking defect-group-big:ledger attempt 10; 2 subagents"}
 {"t": 1798177150.946386, "ist": "11:09:10", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
 {"t": 1798177165.7020102, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 7 of 7 converted"}
+{"t": 1798178243.8534276, "ist": "11:27:23", "ev": "beat", "d": "landed gverify manifest fallback (commit 7b6713a56); defect-group-big:ledger attempt 10/10 -> row SKIPPED, snapshot 17 -> 16 open; writing report"}
