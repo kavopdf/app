@@ -2442,7 +2442,7 @@
   "state": "open"
  },
  "defect-group-big:gate": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 12:49",
@@ -2521,10 +2521,15 @@
     "at": "2026-12-25 09:20",
     "outcome": "reverted",
     "reason": "ATTEMPT 10/10 (25 Dec, fixer slot 08:5x IST) - THE PITCH-SCOPED AUTOFLOW ARM IS INERT AND DOES NOT REMOVE THE EQ-MATRIX-05 SPLIT. Lead taken from attempt 9: \"a pitch-scoped arm (rewrite only paragraphs whose pitch is hairline, <=13 tw) avoids the refusal and keeps all 8 cleans\". Change: DocxWriter.spacing() - exactSpacing() extracted from the !auto branch; a -Dp2w.autoPitchMax scope (apply the auto construct only when before+line <= N tw) and a -Dp2w.autoLineMax scope (only when w:line <= N tw); the -Dp2w.autoTight=skip guard re-implemented at the floor (b<0 -> exactSpacing). The scope is applied at the two flow call sites through a new autoFlowScoped(), NOT to the combined flag: the first build gated ctx.autoPage too and turned HEAD's own 4,709 auto paragraphs (185 docs) into exact spacing - 189 of 244 docxml moved for that reason alone, a scope defect, fixed before measuring. Built 7 s (engine unchanged at f909929be1cbc03c after revert). Measured (ConvertAll, 4 documents: 415_inline_images, eq-matrix-05, 20_numbered_list_separate_column_txtpos, 76_devanagari_table, props -Dp2w.lineRule=autoflow -Dp2w.autoTight=skip -Dp2w.autoPitchMax=13): the auto construct fires on ZERO paragraphs - a paragraph whose pitch is a hairline has b = pitch - boxTw < 0 by construction, so the tight guard writes exactSpacing anyway; 415_inline_images byte-identical to HEAD (2785), eq-matrix-05 still splits 109,569 -> 120,739 chars with 2 w:ind w:right=\"6004\" fragments (the split attempt 9 measured as a 1 -> 2 Google page-count refusal), 20_numbered 26,844 -> 27,924. Full 244-document conversion of the pitch-scope build: 0 lineRule=\"auto\" paragraphs in 244 of 244 (before the scope fix). Second reading, -Dp2w.autoLineMax=13: identical to attempt 9's arm on all four (415: 2 auto; eq-matrix-05: 4 auto and the same 6004 split; 20_numbered: 30 auto) - already measured and refused at 9/10. Google leg NOT taken for this arm: the disqualifying split is still present in the bytes and was measured as a refusal at attempt 9. Engine reverted to HEAD, rebuilt, regress.py --check PASS. Row reaches its limit: 10 of 10, no attempt landed."
+   },
+   {
+    "at": "2026-12-25 21:25",
+    "outcome": "reverted",
+    "reason": "--outcome"
    }
   ],
   "last": "25 Dec 04:04",
-  "last_attempt": "2026-12-25T03:50Z",
+  "last_attempt": "2026-12-25T15:55Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead",
