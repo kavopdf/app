@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-25 13:27
+# Fixer report - 2026-12-25 18:02
 
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 13:27 → running IST · 4h 11m**
+**25 Dec 2026 · slot 18:02 → running IST · 20 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 66 min |
+| Age of that measurement | 110 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -31,9 +31,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries txt failing docs - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (59 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (60 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,11 +48,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:04 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 13:19 IST) - THE EXACT-LINE-BOX PASS ON THE WHOLE POPULATION IT REACHES, DEFAULT ON: 35 DOCUMENTS GAIN A CHECK, 4 LOSE ONE, 0 REFUSALS, GOOGLE CLEAN 28 -> 29. Change: tools/p2w-bench/linebox.py enabled() default P2W_LINEBOX 0 -> 1 (tier 2 stays off), so the corpus p |
-| 14:18 | **reverted** | None/None | ATTEMPT 4/6 (25 Dec, fixer slot 13:19 IST) - THE TABLE GUARD IN pageOrderByColumn: THE TAIL SCOPE IS INERT, REMOVING IT CLEARS ONE t16 AND BREAKS THAT DOCUMENT'S OWN ROWS. Change: TxtWriter.pageOrderByColumn() no longer returns the page on the first PdfToWord.Table (TxtWriter.java:788). Variant A (o |
-| 15:33 | **reverted** | None/None | ATTEMPT 1/10 - the 23DEC unlanded patch patches/47-margins-cell-border-inset.patch REBASED onto HEAD (DocxWriter.java table(): leftBorderTw = sz*2.5 on the cell's own left border; indTw = max(0,insetTw-leftBorderTw) used for the emitted w:ind; pInsetA for wrap arithmetic kept on page geometry). Engi |
-| 17:26 | **kept** | None/None | ATTEMPT 3/10 (25 Dec 16:23 IST slot) - THE SZ>=8 SCOPED BORDER-INSET CHANGE, LANDED. Attempt 2 had rebased the 23DEC border-inset patch and lost 23_line_pitch on table-with-merged-cells (w:sz=4). This attempt scopes the subtraction: leftBorderTw = lbSz>=8 ? lbSz*5/2 : 0, indTw = max(0, insetTw-leftB |
-| 17:27 | **reverted** | None/None | ATTEMPT 5/6 (25 Dec, fixer slot 17:1x IST) - THE TABLE KEPT IN ITS OWN POSITION BY Y-BAND: IT CLEARS report-2col's t16_columns, THEN BREAKS ITS ROWS, AND THE STRADDLE EXEMPTION THAT REPAIRS THEM BREAKS t08 ON NINE. Change in TxtWriter.pageOrderByColumn: the `if (b instanceof PdfToWord.Table) return  |
+| 18:21 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec, fixer slot 18:0x IST) - THE FOOTERGAP SHAVE CAP (attempt 3's change) REBUILT AND MEASURED ON ALL 31 MOVED DOCUMENTS IN GOOGLE: IT CLEARS 44_header_footer ON balance-sheet-and-profit-loss (45/47 -> 46/47) AND TURNS 360_restaurant_menu INTO A GOOGLE PAGE-COUNT REFUSAL (1 -> 2 pag |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,30 +56,41 @@
 
 ### The run before this one said
 
+> **This attempt: Stage B, slot 17:02-17:40 IST. 0 documents became clean; 0 frozen rows closed.**
+> Google refused 0 and LibreOffice refused 0 of 244, so Stage A is closed and the gate is the frozen
+> snapshot - 68 frozen, **15 still open**, 136 deferred. `classpick.py` still answers
+> `PENDING FIRST: 15 frozen row(s) still open`.
 >
+> 1. **`defect-group:txt-structure` attempt 5 of 6 - the table kept in its own position by y-band.
+> Refuted and reverted.** `TxtWriter.pageOrderByColumn()`: the `Table -> return natural` guard
+> replaced by a tables list and the emission rebuilt as y-bands. Built 8 s, corpus converted
+> 244/244, 12 of 244 `.txt` moved. `txt-structure.py --corpus` **26 -> 25**:
+> `report-2col-table-spanning-both-columns` `t16_columns` FAIL -> PASS. The .txt gate (gate_metrics
+> + gate_compare, 244 documents): **GATE FAILED, 2 regressed** - report-2col rows 25/35 -> 21/35
+> (4 rows torn) and newsletter-3col-header-footer rows 25/57 -> 21/57. Arm B added a same-baseline
+> straddle exemption: report-2col's rows preserved at 25/35, but the gate fails on **9 documents at
+> t08_line_order**. Why: `-Dp2w.sdbg` shows EVERY straddling paragraph in those 11 documents is
+> L=1 R=1 lines=2 - shape cannot separate a torn row from a running head. Reverted, corpus
+> reconverted at HEAD (0 of 244 `.txt` differ), `regress.py --check` PASS.
+> 2. **Stage D - `txt_gate.py` blamed the writer for a stale ratchet.** It printed "the txt ratchet
+> refused: a document got worse" for every nonzero `txt_rank.py` exit. Exit 3 is STALE MARKS.
+> Fixed: it now names the exit code, prints the reason and says nothing was proved.
+> 3. **Stage D - the .txt ratchet was inert and is live again.** `verify_txt.py` moved twice on 25 Dec
+> (af4f8f525, faf105d08) after `RATCHET-TXT.json` was stamped f0a8ee791c9a, so `txt_rank.py` exited 3
+> and compared nothing for two days. Re-scored the corpus with the live instrument 18d2c574309a
+> (244 scored, 240 clean, 4 failing - the same 4) and re-stamped the marks with a reason; the old
+> marks are archived as `RATCHET-TXT-20261225T120337.json`. After: `txt_rank.py --limit 2` prints
+> "ratchet: no document got worse".
 >
-> **Stage B, one attempt, refuted.** Google refused 0 and LibreOffice refused 0 of 244, so Stage A is
-> closed and the gate is the frozen snapshot - 68 frozen, **15 still open**, 136 deferred. No frozen
-> row closed this run: `defect-group:txt-structure` went 4/6 -> 5/6 and is the only row worked.
->
-> The attempt kept the table in its own position by emitting the page in y-bands. It cleared
-> `t16_columns` on `report-2col-table-spanning-both-columns` (txt-structure 26 -> 25) and cost that
-> document 4 rows (25/35 -> 21/35) plus 4 rows on `newsletter-3col-header-footer`. A same-baseline
-> straddle exemption repaired the rows and broke `t08_line_order` on 9 documents - and the
-> instrumented straddle shows why: every straddling paragraph in all 11 documents is L=1 R=1 lines=2,
-> so paragraph shape cannot tell a torn row from a running head.
->
-> **Stage D, one pipeline defect fixed and landed.** `txt_gate.py` printed "the txt ratchet refused:
-> a document got worse" for every nonzero `txt_rank.py` exit. Exit 3 is STALE MARKS - the state
-> since `verify_txt.py` moved twice today (af4f8f525, af4f105d08) - so the .txt ratchet has not
-> compared anything for two days and the message blamed the writer. It now names the exit code and
-> prints the reason.
+> Another fixer attempt in the same slot landed `defect-group-big:margin` attempt 3/10 (sz>=8
+> border-inset, Google +2 checks / -0, LibreOffice +2 / -0, LibreOffice clean 74 -> 75) - that is its
+> report, not this attempt's.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 09:35** - 8.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-25 09:35** - 8.8 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -92,21 +99,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `18_displacement lever audit` |  | - | - | not recorded |
-| `txt failing docs audit` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:27 → running · 4h 11m |
+| Slot window | 18:02 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
-| Longest silence | **160.6 min** — from 14:20:27, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **234 min of 245 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **14.5 min** — from 18:07:16, after `Stage B: reading frozen rows, starting attempt 4 on defect-group-big:h` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **14 min of 19 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,15 +118,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **3h 49m** | `#####################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 4 min, last heartbeat`
-- `Stage B attempt recorded and reported; releasing the slot`
-- `fixer: dead claim cleared by a new claim - ran 42 min, last heartbeat`
+| setup - claim, housekeeping, reading the gate | **5 min** | `######` |
+| fix - diagnose and change the engine | **14 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

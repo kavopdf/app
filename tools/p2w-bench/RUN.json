@@ -1,17 +1,11 @@
 {
- "agents": [
-  "18_displacement lever audit",
-  "txt failing docs audit"
- ],
- "attempts": 5,
- "class": "",
+ "agents": [],
+ "attempts": 1,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "13:27",
- "started_ts": 1798185455.270022,
- "window_for_claim": 1798185455.270022
+ "started": "18:02",
+ "started_ts": 1798201958.2019758,
+ "window_for_claim": 1798201958.2019758
 }
