@@ -15,8 +15,6 @@
 | 25 Dec 01:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:21 | fixer | build-engine | started |
 | 25 Dec 01:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 01:21 | fixer | build-engine | started |
-| 25 Dec 01:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 01:21 | fixer | attempt | defect-group-big:measurement -> lead (0/? moved) |
 | 25 Dec 01:22 | fixer | build-engine | started |
 | 25 Dec 01:22 | fixer | build-engine | engine unchanged, compile skipped |
@@ -404,5 +402,7 @@
 | 25 Dec 07:59 | fixer | build-engine | engine built in 7s |
 | 25 Dec 07:59 | fixer | build-engine | started |
 | 25 Dec 07:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 08:00 | fixer | build-engine | started |
+| 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 08:00 | fixer | build-engine | started |
 | 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
