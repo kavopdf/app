@@ -1,24 +1,31 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 82c383411 gverify: 6 stale docs re-measured through Google (5 scored, 1 refused); 244 of 244, stage fix
-date:   2026-12-23T23:06Z
+commit: df0bec683 25dec fixer: defect-group-big:gate attempt 8 - the tight guard cuts the autoflow losses 12->6 (not landable); eq-matrix-05 is a Google page-count refusal on the folded HEAD product
+date:   2026-12-25T01:18Z
 
-  engine fingerprint : e87a947e15f2c98a
-  scope of the change: docx   (scope.py: scope: docx)
-  txt: out of scope - scope.py proved this change cannot move it
+  engine fingerprint : 482daeb44865cb91
+  scope of the change: txt   (scope.py: scope: txt)
+  docx: out of scope - scope.py proved this change cannot move it
   docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified, so it describes the change that wrote it, not this build)
                a rise is judged as a regression, as before
-  google-leg : all 244 results carry the engine in the tree
-  docx: 66 committed row(s) not compared for displacement - measured by a check code that is not the one in the tree
+  docx: NO BASELINE gst-invoice-horizontal-rules-only  HEAD verdict is on engine f909929be1cbc03c / document.xml c513069b, which this
+        build does not emit - the new number is the first true one, not a regression
+  docx: NO BASELINE script-gujarati-04                 HEAD verdict is on engine f909929be1cbc03c / document.xml 8d56f257, which this
+        build does not emit - the new number is the first true one, not a regression
+  google-leg : 240 of 244 results carry the engine in the tree, 4 do not
+  docx: 64 committed row(s) not compared for displacement - measured by a check code that is not the one in the tree
         318_court_summons_form                 sha1:ece2ca301a924641
         324_loan_amortisation_schedule         sha1:ece2ca301a924641
         326_itr_computation                    sha1:ece2ca301a924641
         330_cad_drawing_sheet                  sha1:ece2ca301a924641
         331_pid_diagram                        sha1:ece2ca301a924641
         332_bom_on_drawing                     sha1:ece2ca301a924641
-        ... and 60 more
-  docx: 1 REGRESSION(S)
-    305_vaccination_certificate                  0.75 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
-  txt : not re-measured - the tree is the engine the table was measured on (869a5d96fa0b516d)
+        ... and 58 more
+  docx: 1 REGRESSION(S) in the table even though the engine did not change
+    eq-matrix-05                                 32.78 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+             The engine is unchanged, so the numbers should be too. Something
+             re-measured and got worse - that is not a pass.
+  docx: not re-measured - the tree is the engine the table was measured on (f909929be1cbc03c)
+  txt : no document worse than baseline
   debt ratchet: 171 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt ratchet: no document joined or deepened the debt
 
