@@ -342,7 +342,7 @@ def cmd_status(d):
     return 0
 
 
-def cmd_attempt(d, key, reason=''):
+def cmd_attempt(d, key, reason='', outcome='reverted'):
     # THE GATE IS ENFORCED HERE TOO, BECAUSE THIS IS THE RECORDER THE RUNS ACTUALLY USE.
     #
     # attempt.py refuses a name that is not in the queue, but a regression row is recorded through
@@ -435,7 +435,15 @@ def cmd_attempt(d, key, reason=''):
         'at': datetime.datetime.now(datetime.timezone.utc)
                 .astimezone(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
                 .strftime('%Y-%m-%d %H:%M'),
-        'outcome': 'reverted',
+        # A LANDED ATTEMPT RECORDED AS 'reverted' IS A RECORD THAT LIES ABOUT THE TREE.
+        # Measured 25 Dec (this run): `skip.py --attempt` wrote `outcome: reverted` for
+        # defect-group:txt-structure attempt 6/6, which LANDED and was committed (TxtWriter.java,
+        # txt gate PASS, t16_columns 5 -> 4). report.py then printed "0 kept" and its self-check
+        # answered "ATTEMPTS.json has no kept record in the window - the next run will read the
+        # class as parked and never find this change", while the change was in the tree and the
+        # class was in fact SKIPPED at 6/6. The tally and the history are the ledger the next run
+        # reads; a landed change has to be able to say so. `--kept` on the command line sets it.
+        'outcome': outcome,
         # 200 CHARACTERS IS NOT A RECORD, IT IS THE FIRST SENTENCE OF ONE.
         #
         # Measured 21 Dec: `regression:80_gstin_pan_cin_ifsc_table` carries three attempts whose
@@ -520,18 +528,23 @@ def cmd_reset(d, key):
 def main(argv):
     d = load()
     if len(argv) < 2:
-        print("usage: skip.py --status | --attempt <id> | --skip <id> \"why\" | --reset <id>")
+        print("usage: skip.py --status | --attempt <id> [--kept] \"why\" | --skip <id> \"why\" | --reset <id>")
         return 2
     c = argv[1]
     if c == '--status':
         return cmd_status(d)
     if c == '--attempt' and len(argv) >= 3:
-        return cmd_attempt(d, argv[2], argv[3] if len(argv) >= 4 else '')
+        # --kept anywhere on the line marks a LANDED attempt; without it the record stays
+        # 'reverted', which is what every refuted attempt is.
+        _kept = '--kept' in argv
+        _rest = [a for a in argv[3:] if a != '--kept']
+        return cmd_attempt(d, argv[2], _rest[0] if _rest else '',
+                           'kept' if _kept else 'reverted')
     if c == '--skip' and len(argv) >= 4:
         return cmd_skip(d, argv[2], argv[3])
     if c == '--reset' and len(argv) >= 3:
         return cmd_reset(d, argv[2])
-    print("usage: skip.py --status | --attempt <id> | --skip <id> \"why\" | --reset <id>")
+    print("usage: skip.py --status | --attempt <id> [--kept] \"why\" | --skip <id> \"why\" | --reset <id>")
     return 2
 
 

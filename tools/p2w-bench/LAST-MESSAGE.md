@@ -1,38 +1,7 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 18:02 → running IST · 32 min**
+**25 Dec 2026 · slot 19:02 → running IST · 35 min**
 
-
-
-## Stage, and what this run did
-
-**STAGE B — the frozen snapshot.** Google refused **0** and LibreOffice refused **0** of 244 on the
-page count, so Stage A is closed; `snapshot.py` reads **15 of 68 frozen rows still open** and
-`classpick.py` answers `PENDING FIRST`. This run took one of them by name:
-`defect-group-big:header-footer`, two attempts (4 and 5 of 10).
-
-**Patches in hand: 2. Landed: 0.** Both were built, converted and measured in Google on every
-document they moved, and both were reverted:
-
-* **Attempt 4 — the FOOTERGAP shave cap** (attempt 3's change, rebuilt and measured on all **31**
-  documents it moved; attempt 3 had measured 3). It clears `44_header_footer` on
-  `balance-sheet-and-profit-loss` (45/47 -> 46/47) and turns `360_restaurant_menu` into a Google
-  **page-count refusal** (2 pages, want 1). Google refused went 0 -> 1, so it does not land.
-* **Attempt 5 — the pinned-residue gate** on the same cap (cap dropped when the residue is
-  `ctx.cellGrowPinnedTw`). It removes the refusal and the gain alike: **14** documents moved, all
-  **14** Google verdicts identical to HEAD, `balance-sheet-and-profit-loss` still 45/47.
-
-Both findings are committed (`FINDINGS/defect-group-big:header-footer-25DEC-ATTEMPT-4-...` and
-`...-ATTEMPT-5-...`), the engine is back at `1d44b3a95c7de533`, the corpus reconverted 244 of 244,
-`regress.py --check` PASS.
-
-**Stage D:** `selfcheck.py` ran early — 219 tools, 0 broken, nothing to fix.
-
-## What this run leaves
-
-The header-footer row has 4 attempts of its 10 still open, and the cap is now refuted in both its
-forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 137) and the cost on
-`360_restaurant_menu` page 1 (pinned 2005, cap 568). A sixth attempt must be a different arm.
 
 ## Clean count
 
@@ -41,7 +10,7 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
 | Engine the count describes | 1d44b3a95c7de533 |
-| Age of that measurement | 122 min |
+| Age of that measurement | 185 min |
 | STALE | 28 row(s) carry a different engine |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
@@ -59,8 +28,8 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-10, headB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (60 h ago); gate watermark: 15 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: 25dec txt-structure attempt 6/6 LANDED: table-ca vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; charter: FIXER-BRIEF says: today       28 clean of 226 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 9 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:22 (61 h ago); gate watermark: 14 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
@@ -76,8 +45,8 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:21 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec, fixer slot 18:0x IST) - THE FOOTERGAP SHAVE CAP (attempt 3's change) REBUILT AND MEASURED ON ALL 31 MOVED DOCUMENTS IN GOOGLE: IT CLEARS 44_header_footer ON balance-sheet-and-profit-loss (45/47 -> 46/47) AND TURNS 360_restaurant_menu INTO A GOOGLE PAGE-COUNT REFUSAL (1 -> 2 pag |
-| 18:34 | **reverted** | None/None | ATTEMPT 5/10 (25 Dec, fixer slot 18:0x IST) - THE PINNED-RESIDUE GATE: cap the FOOTERGAP shave only where the residue the cap leaves is growth the renderer will not apply (shaveCapTw < ctx.cellGrowPinnedTw -> drop the cap). Built on attempt 4's finding (31 docs measured: cap clears 44_header_footer  |
+| 19:21 | **reverted** | None/None | ATTEMPT 6/6 (25 Dec, fixer slot 19:0x IST) - LANDED. The y-band table emission (attempt 5) with the row weld SCOPED TO THE PAGE THAT CARRIES A TABLE. TxtWriter.pageOrderByColumn: the 'Table -> return natural' guard replaced by a table list (NaN rowTopPt / out-of-order tables / a paragraph with no pa |
+| 19:36 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 19:0x IST) - THE GAP-CAP-ALONE ARM, DOSE-RESPONSE MEASURED IN GOOGLE AT TWO DOSES, REFUTED ON REFUSALS. Instrument re-derived onto HEAD (DocxWriter.gapCapTw reads -Dp2w.gapcap, no-op by default), built, arm builds via variant-convert with P2W_PROPS. Dose 20000: 10 of |
 
 ## Why nothing moved, in this run's own words
 
@@ -85,6 +54,8 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 ### The run before this one said
 
+>
+>
 >
 >
 > **This attempt: Stage B, slot 17:02-17:40 IST. 0 documents became clean; 0 frozen rows closed.**
@@ -121,7 +92,7 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 | | |
 |:--|:--|
-| Measured | **2026-12-25 18:20** |
+| Measured | **2026-12-25 19:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -130,21 +101,18 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `defeA-10` | does google_safe --check refuse the w:before-any ris | 18:34 | - | - |
-| `headB-01` | is there a Ctx field in the FOOTERGAP block that sep | 18:34 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:02 → running · 32 min |
+| Slot window | 19:02 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **14.5 min** — from 18:07:16, after `Stage B: reading frozen rows, starting attempt 4 on defect-group-big:h` |
+| Tool beats | 22 |
+| Longest silence | **15.5 min** — from 19:05:40, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **25 min of 32 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **29 min of 34 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -152,9 +120,8 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
-| fix - diagnose and change the engine | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -167,9 +134,9 @@ forms: the gain sits on `balance-sheet-and-profit-loss` page 2 (pinned 377, cap 
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 154. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 151. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 154 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

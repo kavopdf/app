@@ -3297,7 +3297,7 @@
    },
    {
     "at": "2026-12-25 19:21",
-    "outcome": "reverted",
+    "outcome": "kept",
     "reason": "ATTEMPT 6/6 (25 Dec, fixer slot 19:0x IST) - LANDED. The y-band table emission (attempt 5) with the row weld SCOPED TO THE PAGE THAT CARRIES A TABLE. TxtWriter.pageOrderByColumn: the 'Table -> return natural' guard replaced by a table list (NaN rowTopPt / out-of-order tables / a paragraph with no paraTop still return natural); a table page is emitted in y-bands with each table in its own band; on that page only, a straddler whose lines share one baseline (straddlesOneRow, |dy|<=ROW_TOL*max size) is emitted whole. Measured 244 docs: txt-structure 26->25, t16_columns 5->4 (report-2col-table-spanning-both-columns FAIL->PASS), txt gate GATE PASSED (1 improved, 0 worse on rows/t02/t13/t08), .txt clean 240 of 244 unchanged, regress.py --check PASS, docx engine 1d44b3a95c7de533 unchanged (scope txt). Earlier arm this run: folio exclusion of the weld - REFUTED, -Dp2w.sdbg showed the nine t08 docs' straddlers are ordinary two-column body lines, not folios, so no shape test separates them; the table does."
    }
   ],
