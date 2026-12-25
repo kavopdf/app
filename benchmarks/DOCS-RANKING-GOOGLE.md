@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     191
+    failing at least one     183
     not scored (page count)  0
-    on another engine        25   <- their verdict is not this engine's
+    on another engine        33   <- their verdict is not this engine's
     engine                   f909929be1cbc03c
 
 ## Distance to clean
@@ -17,10 +17,10 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 42 |
-| 2 | 41 |
-| 3 | 38 |
-| 4 | 17 |
+| 1 | 39 |
+| 2 | 40 |
+| 3 | 35 |
+| 4 | 16 |
 | 5 | 14 |
 | 6 | 10 |
 | 7 | 9 |
@@ -65,18 +65,15 @@ A document with one check left is finished outright by one class fix. This is th
 | `electricity-bill` | **1** | `18_displacement` |
 | `eway-bill` | **1** | `18_displacement` |
 | `gst-invoice-3line-items` | **1** | `18_displacement` |
-| `insurance-policy-schedule` | **1** | `18_displacement` |
 | `invoice-line-items-qty-rate-amount` | **1** | `18_displacement` |
 | `landscape-page-inside-portrait-document` | **1** | `18_displacement` |
 | `legal-pleading-us-01` | **1** | `18_displacement` |
 | `marksheet-subject-left-marks-right` | **1** | `18_displacement` |
 | `marksheet-university-consolidated` | **1** | `18_displacement` |
 | `mobile-bill` | **1** | `18_displacement` |
-| `purchase-order` | **1** | `18_displacement` |
 | `report-2col-table-spanning-both-columns` | **1** | `18_displacement` |
 | `table-with-merged-cells` | **1** | `18_displacement` |
 | `table-with-no-header-row` | **1** | `18_displacement` |
-| `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
 | `10_stamp_as_image` | **2** | `18_displacement`, `59_shape_anchor` |
 | `12_stamp_across_page_break` | **2** | `05_chars_extra`, `27_text_off_page` |
 | `21_form_labels_x60_values_x300_txtpos` | **2** | `43_within_10pt_x`, `47_margins` |
@@ -107,7 +104,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `72_bank_statement_no_rules_right_amounts` | **2** | `18_displacement`, `23_line_pitch` |
 | `74_balance_sheet_indented_subitems` | **2** | `18_displacement`, `43_within_10pt_x` |
 | `79_inr_indian_digit_grouping_table` | **2** | `18_displacement`, `59_shape_anchor` |
-| `balance-sheet-and-profit-loss` | **2** | `18_displacement`, `44_header_footer` |
 | `balance-sheet-two-columns-of-figures` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `boq-tender-bill-of-quantities` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `checkbox-ticked-06` | **2** | `18_displacement`, `59_shape_anchor` |
@@ -145,8 +141,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `checkbox-acroform-08` | **3** | `17_matched_runs`, `18_displacement`, `51_field_values` |
 | `checkbox-blank-05` | **3** | `17_matched_runs`, `18_displacement`, `23_line_pitch` |
-| `form16-part-b` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
-| `gst-invoice-multipage-item-table` | **3** | `18_displacement`, `25_invisible_text`, `44_header_footer` |
 | `itr-computation-with-slab-table` | **3** | `18_displacement`, `32_stroke_lines`, `63_table_rows` |
 | `legal-pleading-us-02` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
 | `newsletter-3col-header-footer` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
@@ -154,7 +148,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `payslip-label-left-amount-right` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
 | `price-list-right-aligned-amounts` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
-| `table-across-page-break-repeated-header` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `01_stamp_rotated_15deg_upright` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `59_shape_anchor` |
 | `02_stamp_rotated_15deg_upleft` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `59_shape_anchor` |
@@ -168,7 +161,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `40_devanagari_shaping_font` | **4** | `17_matched_runs`, `18_displacement`, `38_list_markers`, `47_margins` |
 | `601_fillable_admission_form` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `51_field_values` |
 | `75_merged_header_cell_three_columns` | **4** | `18_displacement`, `59_shape_anchor`, `64_table_span_across`, `65_table_span_down` |
-| `bank-statement-5-pages` | **4** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor` |
 | `delivery-challan` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `26_text_overlap` |
 | `gst-invoice-with-qr-code` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `66_table_cell_width` |
 | `journal-2col-with-footnotes` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `37_super_subscript` |
@@ -287,6 +279,14 @@ A document with one check left is finished outright by one class fix. This is th
 | `373_leave_application_form` | `1d44b3a95c7de533` |
 | `404_sudoku_grid` | `1d44b3a95c7de533` |
 | `Account_Opening_Form_Fillable_filled` | `1d44b3a95c7de533` |
-| `mutual-fund-statement` | `64b0ff96fafdab9b` |
+| `balance-sheet-and-profit-loss` | `108b18688a15b3fc` |
+| `bank-statement-5-pages` | `108b18688a15b3fc` |
+| `form16-part-b` | `108b18688a15b3fc` |
+| `gst-invoice-multipage-item-table` | `108b18688a15b3fc` |
+| `insurance-policy-schedule` | `108b18688a15b3fc` |
+| `mutual-fund-statement` | `108b18688a15b3fc` |
 | `Prakashan_Print_Fidelity_Handbook` | `1d44b3a95c7de533` |
+| `purchase-order` | `108b18688a15b3fc` |
+| `table-across-page-break-repeated-header` | `108b18688a15b3fc` |
+| `two-tables-stacked-with-no-gap` | `81c4956720a09a9a` |
 
