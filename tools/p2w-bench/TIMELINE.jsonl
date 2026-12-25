@@ -2902,3 +2902,4 @@
 {"t": 1798176980.2474995, "ist": "11:06:20", "ev": "beat", "d": "claimed; read gate (Stage B, snapshot 17 open); deploying 2 subagents and taking defect-group-big:ledger attempt 10"}
 {"t": 1798177102.4117098, "ist": "11:08:22", "ev": "beat", "d": "Stage B; snapshot 17 open; taking defect-group-big:ledger attempt 10; 2 subagents"}
 {"t": 1798177150.946386, "ist": "11:09:10", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
+{"t": 1798177165.7020102, "ist": "11:09:25", "ev": "beat", "d": "corpus-slice: 7 of 7 converted"}
