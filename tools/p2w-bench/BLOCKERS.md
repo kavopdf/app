@@ -689,3 +689,21 @@ and could not run; no cron was created, paused or resumed. The exact calls that 
 `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`; if only `next_fire_at` is stale,
 `cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)`. This is a missing
 tool, not a decision waiting for a person.
+
+## Watchdog pass, 25 Dec 12:1x IST — nothing stopped; fix slot held by a live run; trend flat a third day; last two fixer records produced nothing; stall clock under 24 h; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine f909929be1cbc03c, measured 154.5 min ago. No STALE line.
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google done 244 of 244, 2.6 h; matrix done 244 of 244, 2.6 h; classify superseded, 1.3 h; fix moving, 10 attempt(s) in 3 h, 0.7 h; txt moving, 240 clean, 4 failing, 2.6 h.
+
+**The fix slot is held by a live run.** ROUND.json fixer_started 1798180033 (11:57:13 IST), fixer_last_beat 1798180071 (11:57:51 IST), fixer_doing "corpus-slice: 16 of 16 converted". TIMELINE.jsonl: beat at 11:57:51; before the claim the beats at 11:53-11:56 came "from a run that does not hold unclaimed" doing corpus-slice (228 of 228 converted), i.e. the same run working before it took the slot at 11:57. status.py: verdict SILENT, "no beacon for 11 min", claim 11 min old, 0 attempts, 0 kept. Inside the 45-min stale window: a run 12 min in, not a dead claim. round.py --release-fixer --force was NOT called. round.py --reopen not applicable: phase is fix.
+
+**Wasted slots (STEP 2b).** The last two closed records both carry produced_nothing true: 09:57 -> 10:46, "released the slot itself (forced)", 49.2 min, attempts 5, docs_improved 0, why_nothing "5 attempt(s), 0 document(s) improved"; 10:56 -> 11:33, "released the slot itself (forced)", 36.3 min, attempts 2, docs_improved 0, why_nothing "2 attempt(s), 0 document(s) improved". Behind them, all produced_nothing: 09:00 (killed, 25.8 min, attempts 1), 07:48 (attempts 0), 04:56 (attempts 3), 03:55 (attempts 2), 02:03 (attempts 0), 00:55 (attempts 3), 23:01 (attempts 1), 21:17 (attempts 0), 20:12 (attempts 1) — eleven closed records in a row with docs_improved 0. The last slot that improved documents is the 18:56 slot on 24 Dec, docs_improved 2, closed about 20:10 IST.
+
+**Trend (STEP 2).** progress.py appended nothing — today already has a row. 24 -> 25 Dec: google clean 28 -> 28, google measured 244 -> 244, docx open 161 -> 161, txt failing 4 -> 4: no change on all four columns, the third consecutive flat row. .docx open 161 is flat for the seventh row (19-25 Dec), .txt failing 4 for the third. With the fixer's attempt count beside it: 10 attempt(s) in 3 h (health.py). The pipeline is running and producing nothing.
+
+**Phase.** round.py --status: round 1 of 3, phase fix, 243 of 244 documents scored, 139 open classes.
+
+**STEP 5.** Not triggered yet: the last slot that improved documents closed 24 Dec about 20:10 IST, about 16 h ago — under 24 h. **What would overturn it:** if the next pass finds the row still flat and the clock past 24 h (about 20:10 IST on 25 Dec), that pass decides on the evidence: park a class with classpick.py --exhaust, or name the approach that is wrong and what replaces it. The classpick rotation is the thing to look at first: eleven consecutive slots with 0 attempts kept, 139 open classes, and the attempts spent on frozen rows rather than an open class.
+
+**No `cron` tool.** This watchdog's tool list carries no cron operation (tool_search for one returns only unrelated Netlify, Hugging Face, Google Drive and Google Sheets operations). STEP 3 and STEP 4 A/B did not run and could not; no cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...). A missing tool, not a decision waiting for a person.

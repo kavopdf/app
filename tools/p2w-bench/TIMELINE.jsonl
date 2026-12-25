@@ -2950,3 +2950,15 @@
 {"t": 1798180249.1022081, "ist": "12:00:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798180301.2391474, "ist": "12:01:41", "ev": "beat", "d": "Stage B: 16 frozen rows open; working defect-group-big:measurement attempt 8/10"}
 {"t": 1798180682.1211672, "ist": "12:08:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180814.7440321, "ist": "12:10:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180822.6549387, "ist": "12:10:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180822.6968305, "ist": "12:10:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180822.7324238, "ist": "12:10:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180830.4902194, "ist": "12:10:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180830.527043, "ist": "12:10:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180833.4958212, "ist": "12:10:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180841.5674965, "ist": "12:10:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180841.608886, "ist": "12:10:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180841.6440318, "ist": "12:10:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180849.526667, "ist": "12:10:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1798180849.5628142, "ist": "12:10:49", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
