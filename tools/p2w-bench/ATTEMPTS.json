@@ -2979,15 +2979,20 @@
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-24 11:35",
     "outcome": "reverted",
     "reason": "ATTEMPT 1/6 (24 Dec) - defect-group:audit is an INFRA keyword bucket, and its only unlanded candidate is its own debug print. Changed DocxWriter.java:3539: the FLOW line printed overTw=ctx.flowTw-ctx.budgetTw beside writtenTw, two numbers that contradict each other (sign flipped on 041122 p6, 4050 tw apart per the group's own 17DEC audit). Now overTw=(writtenTw-budgetTw) and flowOverTw=(flowTw-budgetTw), inside the -Dp2w.debugFlow branch only. Built (engine 25b30c35f4b4858a), corpus converted 244/244: ZERO of 244 word/document.xml changed, so the change moves no document. But it also costs: the LibreOffice store carries no docxml, so a debug-only engine change makes the LO half read 0 of 244 current (gverify --report) even though the bytes are identical - the LO half cannot be proved current by bytes. Reverted (DocxWriter.java back to HEAD, engine f909929be1cbc03c, corpus reconverted 244/244), because a change that makes no document clean and makes one half unprovable is not landable. The group's other 14 files are refuted or already landed."
+   },
+   {
+    "at": "2026-12-25 09:29",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/6 (25 Dec, fixer slot 09:3x IST) - THE SELF-CHECK RAN EVERY TOOL'S MAIN AND CLAIMED THE SLOT IN THE MIDDLE OF A RUN. selfcheck.py --json (195 tools) ran every tool with --help, and 125 of the 195 do not answer --help - they run their main. Proof, all inside that one 203.4 s run in TIMELINE.jsonl: 09:05:24 archive.py housekeeping, 09:05:24 attempt.py recording an attempt, chain.py, classrow.py, gaps.py, handoff.py, pending.py, and at 09:07:56 'fixer claimed the slot' + 09:07:58 'claimed, gathering work' = step.py's whole session, committed as 6d9f48c09 'claim: fixer takes the slot' at 03:37:46Z. The prompt tells every fixer run to call this tool early and again with --save, so every run re-claimed its own slot and recorded attempts by asking a detector what it does. CHANGE: selfcheck.run_one asks a tool only when its source names '--help' (not argparse alone - attempt.py writes its beat before it parses, measured one beat per run at 09:28:28/35/45), otherwise it reports NOT ASKED and does not start it; the compile check still covers every file; the unknown-bucket label now separates 'does not answer --help' from 'the environment refused a thread'. MEASURED after: selfcheck --json 4.4 s -> 0 TIMELINE lines added (before: 12+ lines and a claim), 5 tools started and ok, 0 broken, 219 of 219 parse clean; --save exit 0. No engine or corpus effect; regress.py --check PASS."
    }
   ],
-  "last_attempt": "2026-12-24T06:05Z",
+  "last_attempt": "2026-12-25T03:59Z",
   "state": "open"
  },
  "defect-group:colour": {

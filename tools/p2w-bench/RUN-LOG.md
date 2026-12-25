@@ -1,7 +1,6 @@
 | 24 Dec 20:10 | fixer | slot claimed - fixer running |
 | 24 Dec 20:10 | fixer | slot claimed - fixer running |
 | 24 Dec 20:10 | fixer | slot claimed - fixer running |
-| 24 Dec 20:10 | fixer | slot claimed - fixer running |
 | 24 Dec 20:15 | fixer | slot claimed - fixer running |
 | 24 Dec 20:47 | fixer | slot claimed - fixer running |
 | 24 Dec 21:18 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
 | 25 Dec 09:26 | fixer | slot claimed - fixer running |
+- 25 Dec 09:27 fixer released with 0 agent(s), fewer than the two the brief requires.
