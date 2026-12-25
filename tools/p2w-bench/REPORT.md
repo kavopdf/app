@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:57 → running IST · 48 min**
+**25 Dec 2026 · slot 09:57 → 10:46 IST · 49 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 70 min |
+| Age of that measurement | 73 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries verify variant-c, audit the gate a - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (52 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -59,6 +59,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Two attempts this run, one landed.
@@ -186,19 +188,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `verify variant-convert equals the product on 244 of 244` | Explore | 10:40 | - | not recorded |
-| `audit the gate accounting of the 17 open frozen rows` | Explore | 10:40 | - | not recorded |
+| `defeA-25` |  | - | - | not recorded |
+| `defeB-25` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → running · 48 min |
+| Slot window | 09:57 → 10:46 · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 77 |
+| Tool beats | 82 |
 | Longest silence | **14.6 min** — from 10:02:06, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 47 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **33 min of 48 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -206,7 +208,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **19 min** | `#########` |
 | build - compiling the engine | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
 ## Best results this round

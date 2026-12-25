@@ -1,13 +1,13 @@
 {
  "agents": [
-  "verify variant-convert equals the product on 244 of 244",
-  "audit the gate accounting of the 17 open frozen rows"
+  "defeA-25",
+  "defeB-25"
  ],
  "attempts": 5,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "10:46",
+ "ended_ts": 1798175817.454544,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

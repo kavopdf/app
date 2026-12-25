@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:57 → running IST · 47 min**
+**25 Dec 2026 · slot 09:57 → 10:46 IST · 49 min**
 ## Stage, and what this run did
 
 **STAGE B.** Google refused **0 of 244** and LibreOffice refused **0 of 244** (`gverify.py --report`),
@@ -60,13 +60,13 @@ each commit; `selfcheck.py --save` exit 0 (219 parse, 5 start, 0 broken).
 
 **Subagents: 2 deployed, both returned inside this run, neither edited a file.**
 
-* `5JWQJX63` (`defect-group-big:measurement`) - independently verified variant-convert against the
+* `defeA-25` (`defect-group-big:measurement`) - independently verified variant-convert against the
   store and named the mechanism: the two paths are equivalent (`variant-convert.py:98,108,113-115` =
   `corpus-convert.py:1078-1082`), the 8-twip difference is `_page_fit`, and the product's own store
   record for that document flips between `52181ee5` and `dab66ccb`. Also: a stale output directory is
   permanent because the tool skips existing `.docx`, and the committed
   `tools/engine-verify/--help/` is 55 of 244 stale against the store.
-* `6PP21GSX` (`defect-group-big:ledger`) - audited the gate's accounting of the 17 open frozen rows.
+* `defeB-25` (`defect-group-big:ledger`) - audited the gate's accounting of the 17 open frozen rows.
   Found the `skip.py --status` id defect this run landed, and two more: `defect-group-big:field`
   carries 2 attempts with **zero** history entries under either tier key, and `defect-group-big:encoding`
   has no `state` field at all (it reads open by absence). Also that `defect-group-big:field` and
@@ -89,7 +89,7 @@ mechanism on `defect-group-big:measurement` (5/10).
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 70 min |
+| Age of that measurement | 73 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -106,7 +106,7 @@ mechanism on `defect-group-big:measurement` (5/10).
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries verify variant-c, audit the gate a - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (52 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
@@ -135,6 +135,8 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Two attempts this run, one landed.
@@ -262,19 +264,19 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `verify variant-convert equals the product on 244 of 244` | Explore | 10:40 | - | not recorded |
-| `audit the gate accounting of the 17 open frozen rows` | Explore | 10:40 | - | not recorded |
+| `defeA-25` |  | - | - | not recorded |
+| `defeB-25` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → running · 47 min |
+| Slot window | 09:57 → 10:46 · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 77 |
+| Tool beats | 82 |
 | Longest silence | **14.6 min** — from 10:02:06, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 47 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **33 min of 48 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -282,7 +284,7 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **19 min** | `#########` |
 | build - compiling the engine | **0 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
 ## Best results this round

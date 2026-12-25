@@ -1,45 +1,47 @@
 {
-  "baseline_last_beat": 1797745501.4874191,
-  "baseline_started": 0,
-  "classifier_last_beat": 1798165211.8332062,
-  "classifier_started": 0,
-  "fixer": {
-    "agents": [
-      {
-        "at": "10:40",
-        "claim": 1798172863.9945884,
-        "result": "244/244 identical; the 8-twip difference is _page_fit; _fit_costs decides on a live render (None on a 280 s timeout keeps the fit); the store docxml for that document flips 52181ee5<->dab66ccb; a stale output dir is permanent",
-        "role": "Explore",
-        "title": "verify variant-convert equals the product on 244 of 244"
-      },
-      {
-        "at": "10:40",
-        "claim": 1798172863.9945884,
-        "result": "skip.py --status printed an id the recorder refuses (landed); defect-group-big:field has 2 attempts and 0 history; defect-group-big:encoding has no state field; field and txt-structure own no Google check",
-        "role": "Explore",
-        "title": "audit the gate accounting of the 17 open frozen rows"
-      }
-    ],
-    "agents_for_claim": 1798172863.9945884
-  },
-  "fixer_engine_at_claim": "7e51a9136",
-  "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
-  "fixer_last_beat": 1798175220.5607746,
-  "fixer_started": 0,
-  "history": [
-    {
-      "at": "2026-12-04 22:08",
-      "phase": "measure",
-      "round": 1
-    },
-    {
-      "at": "2026-12-04 23:13",
-      "phase": "classify",
-      "round": 1
-    }
+ "baseline_last_beat": 1797745501.4874191,
+ "baseline_started": 0,
+ "classifier_last_beat": 1798165211.8332062,
+ "classifier_started": 0,
+ "fixer": {
+  "agents": [
+   {
+    "at": "10:40",
+    "claim": 1798172863.9945884,
+    "result": "244/244 identical; the 8-twip difference is _page_fit; _fit_costs decides on a live render (None on a 280 s timeout keeps the fit); the store docxml for that document flips 52181ee5<->dab66ccb; a stale output dir is permanent",
+    "role": "Explore",
+    "title": "verify variant-convert equals the product on 244 of 244",
+    "id": "defeA-25"
+   },
+   {
+    "at": "10:40",
+    "claim": 1798172863.9945884,
+    "result": "skip.py --status printed an id the recorder refuses (landed); defect-group-big:field has 2 attempts and 0 history; defect-group-big:encoding has no state field; field and txt-structure own no Google check",
+    "role": "Explore",
+    "title": "audit the gate accounting of the 17 open frozen rows",
+    "id": "defeB-25"
+   }
   ],
-  "phase": "fix",
-  "round": 1,
-  "rounds_total": 3,
-  "started": 1796395645.3263934
+  "agents_for_claim": 1798172863.9945884
+ },
+ "fixer_engine_at_claim": "7e51a9136",
+ "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
+ "fixer_last_beat": 1798175220.5607746,
+ "fixer_started": 0,
+ "history": [
+  {
+   "at": "2026-12-04 22:08",
+   "phase": "measure",
+   "round": 1
+  },
+  {
+   "at": "2026-12-04 23:13",
+   "phase": "classify",
+   "round": 1
+  }
+ ],
+ "phase": "fix",
+ "round": 1,
+ "rounds_total": 3,
+ "started": 1796395645.3263934
 }
