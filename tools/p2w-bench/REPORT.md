@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-25 21:59
+# Fixer report - 2026-12-26 01:55
 
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:59 → 22:33 IST · 33 min**
+**26 Dec 2026 · slot 01:55 → running IST · 20 min**
 
 
 ## Clean count
@@ -13,8 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 199 min |
-| STALE | newest measurement is 199 min old (limit 180) |
+| Age of that measurement | 9 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,9 +31,9 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Restamp proof | 205 restamped row(s): 205 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
+| Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (48 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -45,19 +44,40 @@
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:20 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec, fixer slot 21:0x IST) - THE DECLARATION INSIDE THE 12.75 PT BUCKET (247 tw), THE ONE BUCKET NEVER REQUESTED, IS REAL AND CLEARS NOTHING. Arm -Dp2w.belowBucket=1 in DocxWriter: on a uniform w:trHeight grid longer than ROW_RUNG_MAX_ROWS that Google lays one bucket too tall (laidT |
-| 22:35 | **reverted** | None/None | ATTEMPT 2/10 (25 Dec, fixer slot 22:0x IST) - THE EMISSION HALF ALONE (drawnPt, hunk 1 REMOVED), the arm the 23 Dec attempt-1 finding named: it says the sizePt/size split is real but the dose is wrong and the next attempt should drop the glyph-field scaling. Change: FINDINGS/22DEC-041122-THE-TEXT-IS |
-
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Why nothing moved this run.
+>
+> I took the smallest own-check set among the twelve frozen rows - the field row, whose check
+> `51_field_values` fails on the fewest documents - and asked the one question that decides whether
+> that row can close by measurement: is a field value actually missing from the render? It is not.
+> The value is in the Google export on every failing document; it is simply not inside the source
+> rectangle any more, because the whole page flows differently there. On one document the paragraph
+> is written as a pitch in `w:before` plus a sub-point "hairline" in `w:line` with `lineRule=exact`,
+> and Google will not lay a sub-point exact line as the tiny value the writer asks for - so the
+> pitch grows and every line, the field values among them, drifts down the page. On the other two
+> documents it is the one-point font size defect of that pair, which has already been built and
+> measured twice on the font row and refused in both renderers at both doses.
+>
+> So the field row has no field lever: its own check is downstream of a displacement construct that
+> is already refuted in every form I or the two agents could find in the record. I did not spend an
+> attempt pretending otherwise, and I did not record the measurement as an attempt - a measurement
+> is not an attempt.
+>
+> What I would do differently: nothing on this row. The next run should not open the field group
+> looking for a value to put back.
+>
+> What would have to be true for the next run to move a document: one of the twelve frozen rows
+> needs a change that clears its own check on every document that fails it without losing a check
+> anywhere else - and for the field row that means a fix to the hairline construct that does not
+> cost the documents the auto-box and line-box arms already cost, or the row runs out its attempts
+> and closes by its limit.
 
 ### The run before this one said
 
+>
+
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -74,21 +94,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeT-25` |  | - | - | not recorded |
-| `gateC-25` |  | - | - | not recorded |
-| `defeA-25` |  | - | - | not recorded |
-| `txtA-25` |  | - | - | not recorded |
+| `26DEC-closA-01 frozen-row closability audit` | Explore | 02:13 | - | not recorded |
+| `26DEC-hairB-01 hairline floor arm audit` | Explore | 02:13 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → 22:33 · 33 min |
+| Slot window | 01:55 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **10.9 min** — from 22:04:18, after `Stage B: reading the row-height code for the 247-tw below-bucket arm o` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **22 min of 33 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 17 |
+| Longest silence | **5.2 min** — from 01:58:41, after `claimed, reading state: Stage B, 12 frozen rows open` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **9 min of 14 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -96,8 +114,14 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `#############` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `########` |
+| other - not attributed to a tool | **4 min** | `#######` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `Stage B: diagnosing 51_field_values on the 3 field-group docs`
+- `Stage B: wrote the field-row diagnosis finding, committing`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

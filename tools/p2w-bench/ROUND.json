@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "02:13",
+        "claim": 1798230333.5650358,
+        "result": "none of the 12 open frozen rows is closable now: no own check is 0 of 244 (the 4 keyless rows are vacuous) and no row is at its attempt limit (max header-footer 7/10)",
+        "role": "Explore",
+        "title": "26DEC-closA-01 frozen-row closability audit"
+      },
+      {
+        "at": "02:13",
+        "claim": 1798230333.5650358,
+        "result": "the hairline-floor arm (exact w:line raised to a normal value, before cut to keep pitch) was measured five times incl. 99 of 244 in Google on 25 Dec: 35 checks gained, 4 lost, clean 28->29, reverted; text-position row closed 10/10",
+        "role": "Explore",
+        "title": "26DEC-hairB-01 hairline floor arm audit"
+      }
+    ],
     "agents_for_claim": 1798230333.5650358
   },
   "fixer_doing": "Stage B: wrote the field-row diagnosis finding, committing",

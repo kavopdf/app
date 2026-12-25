@@ -3635,3 +3635,9 @@
 {"t": 1798231130.50932, "ist": "02:08:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798231162.1243725, "ist": "02:09:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798231201.7008998, "ist": "02:10:01", "ev": "beat", "d": "Stage B: wrote the field-row diagnosis finding, committing"}
+{"t": 1798231492.3286026, "ist": "02:14:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798231508.0715382, "ist": "02:15:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798231529.8373501, "ist": "02:15:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798231545.663659, "ist": "02:15:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798231566.0909069, "ist": "02:16:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798231581.9541974, "ist": "02:16:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
