@@ -2698,7 +2698,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-23 20:24",
@@ -2751,10 +2751,15 @@
     "at": "2026-12-25 12:09",
     "outcome": "reverted",
     "reason": "ATTEMPT 9/10 (25 Dec, this run) - THE RETRY IN _share5 IS BYPASSED BY AN EXCEPTION ON ATTEMPT 1. _share5 (corpus-convert.py) retries a render that came back with no share5, but the whole body sits inside try/except Exception: return None, so an exception from measure_doc on attempt 1 leaves the loop, attempt 2 is never made, and _fit_costs turns that None into False = keep the fit (a different document from a measured answer). Measured with measure_doc stubbed on table-across-page-break-repeated-header: HEAD raise-once -> share5=None measure_doc calls=1, no-share5-then-ok -> share5=5.0 calls=2; PATCHED raise-once -> share5=5.0 calls=2, no-share5-then-ok -> 5.0 calls=2. Change: guard each attempt inside the loop (try: r = measure_doc(...) except Exception: continue) and treat a non-dict result as no share5. No engine change, no docx byte moves, regress.py --check PASS. Finding: FINDINGS/25DEC-MEASUREMENT-ATTEMPT-9-THE-RETRY-IS-BYPASSED-BY-AN-EXCEPTION-25DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-25 12:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (25 Dec, this run) - THE DECISION RECORD RESOLVES A DUPLICATE KEY BACKWARDS. _pf_record refuses to rewrite a key it already has (first measurement wins) but _pf_decisions overwrote on every line, so a key appended twice by two workers resolved to the LAST line. Measured on a file with K=True then K=False: HEAD duplicate key K -> False; PATCHED -> True. Change: the loader keeps the first line per key. The committed record (6 keys) loads identically; regress.py --check PASS; no engine change, no document byte moves. This is the 10th attempt of 10 on this row. Finding: FINDINGS/25DEC-MEASUREMENT-ATTEMPT-10-THE-DECISION-RECORD-RESOLVES-DUPLICATE-KEYS-BACKWARDS-25DEC-fixer.md"
    }
   ],
   "last": "25 Dec 01:21",
-  "last_attempt": "2026-12-25T06:39Z",
+  "last_attempt": "2026-12-25T07:09Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "lead"
@@ -2763,7 +2768,8 @@
   "reasons": [
    "ATTEMPT 2/10 (25 Dec 01:3x IST) - THE GATE COULD NOT CERTIFY BECAUSE 10 GOOGLE RECORDS WERE ON AN OLDER ENGINE. Measured before: gverify --report '234 verified | 20 pass every check offered | 214 fail at least one | 0 refused', 'current against the engine in the tree: google 234 of 244', '10 record(s) in the store are on an older engine and are queued for re-measure'; regress.py --check printed 'CANNOT CERTIFY - nothing got worse in the .txt only, but 8 document(s) that were CLEAN are not measured on this engine (google 8)' and named hand-note-mixed-03, scan-form-clean-05, scan-form-shadow-06, hand-note-ruled-01, hand-note-stamp-04, scan-receipt-07 + 2. So the push gate could not certify the corpus and a new refusal could have hidden in those 8. Change: none to the engine - the measurement was TAKEN. gverify --plan 0 named exactly 10 documents; gh release create p2w-stale10-25dec with those 10 .docx from /scratch/work/p2w/out (the tree build, engine f909929be1cbc03c); gcheck.py --tag p2w-stale10-25dec --suffix stale10-25dec --stems-from stale10.txt --jobs 4 -> 'measured 10 of 10 (0 not measured, 0 refused-or-failed)'. Measured after: gverify --report '244 verified | 28 pass every check offered | 216 fail at least one | 0 refused', google 244 of 244 current, libreoffice 244 of 244, refusals 0 of 244 both; regress.py --check PASS instead of CANNOT CERTIFY. Google clean 28 -> 28, LO clean 74 -> 74, no document worse: this closes a measurement gap, not a document."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:ocr": {
   "attempts": 1,

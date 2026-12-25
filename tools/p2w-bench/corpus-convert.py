@@ -687,7 +687,12 @@ def _pf_decisions():
                 for _line in _f:
                     try:
                         _j = json.loads(_line)
-                        if _j.get("key"):
+                        # FIRST MEASUREMENT WINS, WHICH IS WHAT _pf_record SAYS IT DOES.
+                        # _pf_record refuses to rewrite a key it already has in memory ("first
+                        # measurement wins", :692), but the loader overwrote on every line, so two
+                        # workers that appended the same key resolved to the LAST line. Measured
+                        # 25 Dec on a file with K=True then K=False: HEAD returned False.
+                        if _j.get("key") and _j["key"] not in _PF_DECISIONS:
                             _PF_DECISIONS[_j["key"]] = bool(_j.get("costs"))
                     except Exception:
                         continue
