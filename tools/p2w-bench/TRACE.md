@@ -6,19 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 06:18 | fixer | build-engine | started |
-| 25 Dec 06:18 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 06:18 | fixer | stale-claim | fixer slot was stale (54 min) - the previous run ended without releasing it |
-| 25 Dec 06:20 | fixer | classify (read-only) | 45 classes from 211 documents, class file untouched |
-| 25 Dec 06:21 | fixer | ratchet | UNMEASURED 211 of 211 not compared; DRIFT 211 rows/0 marks |
-| 25 Dec 06:22 | fixer | build-engine | started |
-| 25 Dec 06:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 06:22 | fixer | build-engine | started |
-| 25 Dec 06:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 06:22 | fixer | claim | fixer claimed the slot |
-| 25 Dec 06:22 | fixer | build-engine | started |
-| 25 Dec 06:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 06:22 | fixer | build-engine | started |
 | 25 Dec 06:22 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 06:25 | fixer | build-engine | started |
 | 25 Dec 06:25 | fixer | build-engine | engine built in 7s |
@@ -406,3 +393,16 @@
 | 25 Dec 11:57 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 11:57 | fixer | build-engine | started |
 | 25 Dec 11:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 11:57 | fixer | build-engine | started |
+| 25 Dec 11:57 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 11:58 | fixer | build-engine | started |
+| 25 Dec 11:58 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 11:58 | fixer | claim | fixer claimed the slot |
+| 25 Dec 11:58 | fixer | build-engine | started |
+| 25 Dec 11:58 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 11:58 | fixer | build-engine | started |
+| 25 Dec 11:58 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 11:59 | fixer | build-engine | started |
+| 25 Dec 11:59 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 12:01 | fixer | build-engine | started |
+| 25 Dec 12:01 | fixer | build-engine | engine unchanged, compile skipped |

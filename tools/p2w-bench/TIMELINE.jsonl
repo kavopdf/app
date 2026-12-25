@@ -2936,3 +2936,16 @@
 {"t": 1798180017.5642488, "ist": "11:56:57", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1798180048.4458182, "ist": "11:57:28", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1798180071.3555968, "ist": "11:57:51", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1798180084.9368618, "ist": "11:58:04", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1798180093.0570297, "ist": "11:58:13", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 1 min, found dead, no beat"}
+{"t": 1798180093.0791051, "ist": "11:58:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798180093.1005807, "ist": "11:58:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180106.6533644, "ist": "11:58:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180114.8256276, "ist": "11:58:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180123.299673, "ist": "11:58:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180133.1728854, "ist": "11:58:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180148.248121, "ist": "11:59:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180156.361891, "ist": "11:59:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180167.9557145, "ist": "11:59:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180249.1022081, "ist": "12:00:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798180301.2391474, "ist": "12:01:41", "ev": "beat", "d": "Stage B: 16 frozen rows open; working defect-group-big:measurement attempt 8/10"}
