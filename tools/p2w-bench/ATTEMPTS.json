@@ -2437,7 +2437,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2448,9 +2448,14 @@
     "at": "2026-12-25 22:35",
     "outcome": "reverted",
     "reason": "ATTEMPT 2/10 (25 Dec, fixer slot 22:0x IST) - THE EMISSION HALF ALONE (drawnPt, hunk 1 REMOVED), the arm the 23 Dec attempt-1 finding named: it says the sizePt/size split is real but the dose is wrong and the next attempt should drop the glyph-field scaling. Change: FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE-22DEC-relay.patch applied at HEAD with its hunk 1 (if (g.size>0 && g.sizePt>=2*g.size) g.size=g.sizePt in the glyph field) removed - only drawnPt() and its three emission sites in runsOf/textOf remain (PdfToWord.java, 44 added lines). Built (engine c8be7a105a081850), corpus converted 244/244 (3.5 min). word/document.xml vs the manifest: 7 of 244 moved (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, script-bengali-02, script-devanagari-heavy-08, script-malayalam-06, script-tamil-01), 237 byte-identical. GOOGLE (gcheck --tag p2w-fontemit-25dec --suffix femit25a, 7 of 7 scored): 041122 26/47 -> 27/47 (+42_justification_edges), Fillable twin 24/47 -> 25/47 (+42_justification_edges), script-tamil-01 40/47 -> 39/47 (LOST 25_invisible_text), the other 4 identical, 0 refused. LIBREOFFICE (gverify --lo on all 7): BOTH 041122 documents become page_count_refused - 041122 renders 11 pages against the source's 9, Fillable 12 against 9 (LO refusals 0 -> 2, which Stage A forbids outright), 40_devanagari_shaping_font 42 -> 41 and script-bengali-02 40 -> 39, the other 3 identical. NOT LANDED: dropping hunk 1 does not cure the dose - the emission at 6 pt inside 1 pt line boxes still overflows the page on both documents - and it costs a Google check on script-tamil-01. Refutes the 23 Dec finding's closing claim that the emission half alone is a different arm; the sizePt/size split's page-count refusal is a property of the whole patch, not of hunk 1. Reverted: PdfToWord.java, both stores restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244, regress.py --check PASS, txt gate PASS."
+   },
+   {
+    "at": "2026-12-26 01:33",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/10 (26 Dec, this run) - HUNK 1 ALONE (the glyph-field scaling) of FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE is REFUTED IN BOTH RENDERERS: IT TAKES GOOGLE REFUSALS 0 -> 2 AND LO REFUSALS 0 -> 2. Change: one line in PdfToWord's glyph parse loop, 'if (g.size > 0f && g.sizePt >= 2f * g.size) g.size = g.sizePt;' - the half the 25 Dec attempt 2 removed (that attempt kept drawnPt and its three emission sites and dropped this line). Built engine dec7cec8506b7c36, corpus converted 244/244 (3.3 min). word/document.xml vs the manifest: exactly 2 of 244 moved - 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled. GOOGLE (gcheck --tag p2w-fonthunk1-25dec --suffix fonth1-26dec, 2 of 2 measured, both REFUSED): 041122 renders 12 pages against the source's 9 (pages 10-12: 579/125/0 words), Fillable the same 12 vs 9. LO (gverify --lo on both): both page_count_refused; 041122 29/47 (HEAD 29/47) with 01_page_count,14_filled_shapes,32_stroke_lines,55_orientation_mix lost and 23_line_pitch,25_invisible_text,34a_span_size_match,42_justification_edges gained; Fillable 27/47 (HEAD 28/47) losing one. So the whole 22DEC patch refuses the pair in Google too - the sizePt/size split is not a page-fit lever at any dose: emission alone refuses LO (attempt 2), field scaling alone refuses both. REVERTED: PdfToWord.java and the 4 store records restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244."
    }
   ],
-  "last_attempt": "2026-12-25T17:05Z",
+  "last_attempt": "2026-12-25T20:03Z",
   "state": "open"
  },
  "defect-group-big:gate": {
