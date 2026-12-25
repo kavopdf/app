@@ -1,5 +1,25 @@
 # BLOCKERS — 24 Dec
 
+> **26 Dec: items 1, 2 and 3 below are RESOLVED — checked in the code and the store this run.**
+>
+> * **1 is fixed in the code.** `round.py` now gates the release on the snapshot, not the live list
+>   (`round.py:2402-2410`): `_owed = _snapshot_open()`, and the refusal reads "refused: N frozen
+>   row(s) still owed by the snapshot (open + undecided). pending.py lists M item(s); that list is
+>   deferred and is not this gate." The message "N item(s) still pending" no longer exists anywhere
+>   in `round.py` (`grep -n "item(s) still pending"` finds only two comments describing the old bug).
+>   `_snapshot_open()` reads `snapshot.py`'s own "still open" plus its undecided count, so the
+>   release gate and `classpick.py` ask the same question.
+> * **2 is fixed by the restamp.** `truthnow.py` this run: `TRUTH clean 28 of 244 | engine
+>   108b18688a15b3fc | measured 172 min ago | definition every check offered passed (failed list
+>   empty), measured on the engine in the tree` — no STALE line, and `gverify.py --report` reads the
+>   same 28 (`28 measured on THIS engine + 0 carried from older engines`).
+> * **3 is answered and refused.** Attempt 2 of `defect-group-big:column` (24 Dec) took the Google
+>   re-measure of the 22 documents `TXT-RESIDUAL-REBASED` moves: 3 gained a check, 7 LOST one and
+>   two Google-clean documents went unclean (70_magazine_drop_cap_photo_caption, checkbox-mixed-07),
+>   so the patch does not land and the row stays open (see ATTEMPTS.json).
+>
+> The entries are kept as written below: this is the record of the state on 24 Dec.
+
 ## 1. `round.py --release-fixer` refuses on the live pending list, which is not the gate
 
 Released with `--force` this run. The refusal is:
