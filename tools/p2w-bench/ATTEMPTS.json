@@ -2431,9 +2431,15 @@
   "status": "OPEN"
  },
  "defect-group-big:field": {
-  "attempts": 2,
-  "history": [],
-  "last_attempt": "2026-12-09T00:06Z",
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-26 01:46",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/10 (26 Dec, this run) - FINDINGS/TXT-P3-JUSTIFIED.patch (the justified word-gap split, the one applying patch left unmeasured in this row per the 25 Dec next-arm audit) IS REFUTED IN GOOGLE AND IN THE .txt GATE. Applied at HEAD (68 lines, PdfToWord toLines: wordGaps list, an all-equal-word-gap rule beside the 6 pt outlier floor), built engine 45fb7a6384d091a3, corpus converted 244/244 (3.9 min). word/document.xml vs the manifest: 26 of 244 moved; .txt: 28 of 244 differ. GOOGLE measured on all 26 (gcheck --tag p2w-txtp3just-26dec, suffix txtp3-26dec then txtp3b-26dec, 26 of 26 scored, 0 refused): 6 checks GAINED, 20 LOST, and ONE GOOGLE-CLEAN DOCUMENT LOST - checkbox-mixed-07 42/42 -> 40/42 (lost 18_displacement, 47_margins). Also journal-2col-with-footnotes 38/42 -> 36/42 (gained 23_line_pitch, lost 04_chars_missing, 45_char_accuracy, 60_text_column_right_edge), checkbox-ticked-06 40->37, 56_table_indented_from_margin 40->38, marksheet 46->44, mutual-fund-statement 42->41, 343_air_waybill 39->38, 402_calendar_month_grid 46->45, eq-display-02 35->34, one-page-rotated-180-degrees 42->41, Prakashan 29->29, 405_sheet_music_lyrics 37->36; gains on Fillable 24->25, academic-paper-ieee-2col-abstract 38->39, script-tamil-01 40->41. .txt (restamp_txt --run then --report): 0 newly clean, 1 newly failing - newsletter-3col-header-footer now fails t08_line_order. NO DOCUMENT GETS WORSE forbids it: reverted, PdfToWord.java and the 52 store records restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244."
+   }
+  ],
+  "last_attempt": "2026-12-25T20:16Z",
   "state": "open"
  },
  "defect-group-big:font": {
