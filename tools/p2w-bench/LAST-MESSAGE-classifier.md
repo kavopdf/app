@@ -38,3 +38,4 @@ This run was not the classify phase - the fixer holds it. It stood in only for t
 
 The top class is `18\_displacement` at 208 documents. Take one class at a time and let the gate decide.
 
+## 25 Dec 12:50 IST - stood down: phase is fix. Nothing classified this run; the Google table was checked and is current.
