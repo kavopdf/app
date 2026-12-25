@@ -213,6 +213,44 @@ def limit_for(key):
     return MAX_ATTEMPTS
 
 
+# A GROUP ROW THAT WAS RE-KEYED KEEPS THE TALLY IT ALREADY HAD.
+#
+# A findings group's kind is its SIZE TIER: `defect-group` while it holds fewer than 20 items and
+# `defect-group-big` once it passes 20. When the tier changes the row is re-keyed, and the attempts
+# already spent on it stay under the OLD key - so the gate, which reads the live key only, counts
+# part of the work or none of it.
+#
+# Measured 25 Dec (subagent read of the ledger):
+#   defect-group-big:header-footer  ledger: defect-group-big 1 + defect-group 1 -> gate read 1 of 10
+#   defect-group-big:margin         ledger: defect-group 1 only               -> gate read 0 of 10
+# The 25 Dec FINDINGS file named the mechanism; the counts above are the ones the ledger holds.
+#
+# SCOPED TO THE GROUP KINDS ON PURPOSE. Summing every key that shares a trailing name would fold
+# `page-count:52_one_cm_margin_wide_body` (2) into `regression:52_one_cm_margin_wide_body` (5) and
+# park a row at 7 of 5 - two different rows, two different limits, one document. Only the two tiers
+# of the same findings group are the same row.
+GROUP_KINDS = ('defect-group', 'defect-group-big')
+
+
+def sibling_keys(d, key):
+    """Every ledger key that is this row under another size-tier kind (itself included)."""
+    kind, sep, who = key.partition(':')
+    if not sep or kind not in GROUP_KINDS or not isinstance(d, dict):
+        return [key]
+    return sorted(k for k in d
+                  if k.partition(':')[2] == who and k.partition(':')[0] in GROUP_KINDS)
+
+
+def attempts_for(d, key):
+    """The attempts this row has actually had, summed over the keys it has been known by."""
+    total = 0
+    for k in sibling_keys(d, key):
+        v = d.get(k) or {}
+        if isinstance(v, dict):
+            total += v.get('attempts') or 0
+    return total
+
+
 def item_id(kind, who):
     """A stable id for a pending item. pending.py emits (kind, who) and both are stable across runs."""
     return '%s:%s' % (kind, who)
@@ -245,7 +283,7 @@ def cmd_status(d):
     openr = [(k, v) for k, v in d.items() if v.get('state') != 'skipped']
     print("  %d item(s) tracked: %d open, %d skipped" % (len(d), len(openr), len(skipped)))
     for k, v in sorted(openr):
-        print("  OPEN     %-52s attempts %d/%d" % (k[:52], v.get('attempts', 0), limit_for(k)))
+        print("  OPEN     %-52s attempts %d/%d" % (k[:52], attempts_for(d, k), limit_for(k)))
     for k, v in sorted(skipped):
         print("  SKIPPED  %-52s %s" % (k[:52], (v.get('why') or '')[:70]))
     return 0
@@ -372,13 +410,14 @@ def cmd_attempt(d, key, reason=''):
     _kind = key.split(':', 1)[0] if ':' in key else key
     _mandatory = (_kind in ('page-count', 'page-count-lo', '00_page_count')
                   and count_refusals())
-    if e['attempts'] >= _lim and not _mandatory:
+    _total = attempts_for(d, key)
+    if _total >= _lim and not _mandatory:
         e['state'] = 'skipped'
         e.setdefault('why', 'reached %d attempts without closing' % _lim)
-        print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, e['attempts'], _lim))
+        print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, _total, _lim))
     else:
         e['state'] = 'open'
-        print("  %s: attempt %d/%d%s" % (key, e['attempts'], _lim,
+        print("  %s: attempt %d/%d%s" % (key, _total, _lim,
               " - held open: a page-count row is the only work while a refusal stands" if _mandatory else ""))
     save(d)
     return 0

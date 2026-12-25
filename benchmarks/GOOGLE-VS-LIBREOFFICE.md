@@ -26,7 +26,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `17_matched_runs` | 18 | 57 | **Google** |
 | `23_line_pitch` | 17 | 53 | **Google** |
 | `13_text_colours` | 1 | 34 | **Google** |
-| `59_shape_anchor` | 51 | 75 | **Google** |
+| `59_shape_anchor` | 51 | 74 | **Google** |
 | `60_text_column_right_edge` | 36 | 55 | **Google** |
 | `44_header_footer` | 12 | 30 | **Google** |
 | `25_invisible_text` | 6 | 15 | **Google** |

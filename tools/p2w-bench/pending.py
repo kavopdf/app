@@ -132,6 +132,26 @@ def _limit_for(it):
         return None
 
 
+def _attempts_for(it, _sk):
+    """The attempts this row has actually had, summed over the ledger keys it has been known by.
+
+    A findings group is re-keyed when its size tier changes (`defect-group` -> `defect-group-big`),
+    and the tally stays under the old key. Reading one key counts part of the work or none of it -
+    measured 25 Dec: `defect-group-big:header-footer` read 1 of 10 with 2 recorded, and
+    `defect-group-big:margin` read 0 of 10 with 1 recorded. The sum is skip.py's own `attempts_for`
+    so the queue and the recorder cannot disagree about the count.
+    """
+    _id = "%s:%s" % (it["kind"], it["who"])
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("_skipmod2", os.path.join(HERE, "skip.py"))
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        return _mod.attempts_for(_sk, _id)
+    except Exception:
+        return ((_sk.get(_id) or {}).get("attempts") or 0)
+
+
 def _gate_first(items):
     """Gate rows first, everything else in the order it already had.
 
@@ -200,6 +220,7 @@ def _apply_skip(items):
     the row stays. Dropping it would be the opposite fault: hiding work because a neighbour is done.
     """
     _sk = _skipped_ids()
+    _att = _skip_state()
     if not _sk:
         # THREE VALUES, LIKE EVERY OTHER EXIT FROM THIS FUNCTION.
         #
@@ -254,7 +275,7 @@ def _apply_skip(items):
         _lim = _limit_for(_i)
         if _lim:
             _rec = _skip_state().get(_id) or {}
-            _n_tried = _rec.get("attempts") or 0
+            _n_tried = _attempts_for(_i, _att)
             # AN ATTEMPT THAT PROVED THE WORK IS STILL OWED IS NOT A SPENT BUDGET.
             #
             # The spent rule above drops a row at its limit because "a budget already spent is not

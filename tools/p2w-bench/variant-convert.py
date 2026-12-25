@@ -41,6 +41,23 @@ shards = [[] for _ in range(N)]
 for i, f in enumerate(todo):
     shards[i % N].append(f)
 
+# THE SIDECAR, WHICH THIS TOOL NEVER LINKED INTO ITS SHARD.
+#
+# ConvertAll reads `<name>.ocr.json` beside the PDF for the image-only scans. corpus-convert
+# symlinks it into the shard (:1049-1064); this tool did not, so the eight image-only documents
+# came out of an arm build as EMPTY documents while the product carries their OCR text.
+# Measured 25 Dec 2026: with the post-pass chain fixed the arm build matched the product on 236
+# of 244 and the remaining 8 were exactly the hand-note-* / scan-* scans.
+_spec0 = __import__("importlib.util", fromlist=["util"]).spec_from_file_location(
+    "_cc0", os.path.join(ROOT, "tools/p2w-bench/corpus-convert.py"))
+_cc0 = __import__("importlib.util", fromlist=["util"]).module_from_spec(_spec0)
+_spec0.loader.exec_module(_cc0)
+for _f in todo:
+    try:
+        _cc0.ensure_sidecar(os.path.join(PDF_DIR, _f), quiet=True)
+    except Exception:
+        pass
+
 def run_shard(k):
     files = shards[k]
     if not files:
@@ -50,6 +67,9 @@ def run_shard(k):
     os.makedirs(shard, exist_ok=True)
     for f in files:
         os.symlink(os.path.join(PDF_DIR, f), os.path.join(shard, f))
+        _side = os.path.join(PDF_DIR, os.path.splitext(f)[0] + ".ocr.json")
+        if os.path.exists(_side):
+            os.symlink(_side, os.path.join(shard, os.path.basename(_side)))
     try:
         r = subprocess.run([JAVA] + PROPS + ["-cp", CP, "ConvertAll", shard, OUT],
                            cwd=WORK, capture_output=True, text=True, timeout=270)
@@ -70,10 +90,31 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("_cc", os.path.join(ROOT, "tools/p2w-bench/corpus-convert.py"))
 _cc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cc)
 _folded = 0
+_merged = 0
+_fitted = 0
 for _f in sorted(os.listdir(OUT)):
     if _f.endswith(".docx"):
-        _folded += _cc._merge_carriers(os.path.join(OUT, _f)) or 0
-print("carriers folded:", _folded, flush=True)
+        _p = os.path.join(OUT, _f)
+        _folded += _cc._merge_carriers(_p) or 0
+        # AND THE BASELINE MERGE, THE SECOND POST-PASS corpus-convert RUNS AND THIS TOOL DID NOT.
+        #
+        # Measured 25 Dec 2026, this slot: variant-convert folded the carriers and stopped, so an
+        # arm build was the product on 210 of 244 documents and a DIFFERENT document on 34 of them.
+        # The 25 Dec 00:4x run measured its "HEAD build on the 44" from this path and reported
+        # eq-matrix-05 as a Google page-count refusal at HEAD (2 pages for 1). It is not: the arm
+        # build's document.xml is ee5b0b00, the product's is 043dbb48 (the store record of 23 Dec,
+        # 1 page), and _merge_baselines on the arm build reproduces 043dbb48 byte for byte.
+        # A page count measured on this path is not the product's page count.
+        _merged += _cc._merge_baselines(_p) or 0
+        # THE OTHER THREE OF THE FIVE. corpus-convert runs carriers, baselines, page_fit, rowgap
+        # and linebox (corpus-convert.py:1081-1085). Missing page_fit left 3 more documents
+        # different from the product; rowgap and linebox are dormant unless P2W_ROWGAP /
+        # P2W_LINEBOX are set, and when they are set the arm must run them too.
+        _fitted += _cc._page_fit(_p) or 0
+        _cc._rowgap(_p)
+        _cc._linebox(_p, os.path.join(PDF_DIR, _f[:-5] + ".pdf"))
+print("carriers folded:", _folded, "baselines merged:", _merged,
+      "page_fit shaved:", _fitted, flush=True)
 
 have = len([f for f in os.listdir(OUT) if f.endswith(".docx")])
 print("converted", have, "of", len(pdfs), flush=True)

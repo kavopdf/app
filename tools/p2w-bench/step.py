@@ -116,6 +116,26 @@ def biggest_open_class():
 
 
 def engine_hash():
+    """The commit that last touched the engine sources - never a tree tip.
+
+    A SHALLOW CLONE ANSWERS A PATH-SCOPED `git log` WITH THE TIP, because a depth-1 clone has no
+    history to walk. Measured 25 Dec 2026: ROUND.json's `fixer_engine_at_claim` held `e6ee73929`,
+    a FINDINGS-only commit with no engine file in it, while the real engine commit was
+    `7e51a9136` and `git diff e6ee73929 HEAD -- .../engine/` is EMPTY - so the release guard
+    refused a run that had changed no engine source. ROUND.json already carried a note saying
+    "step.py now unshallows before asking"; no unshallow existed anywhere in this directory.
+    Now it does: unshallow once, and if the clone is still shallow say "unknown" rather than
+    return the tip, which is what the note promised.
+    """
+    try:
+        rc, out = sh("git rev-parse --is-shallow-repository", timeout=60)
+        if rc == 0 and out.strip() == "true":
+            sh("git fetch -q --unshallow origin main", timeout=180)
+            rc, out = sh("git rev-parse --is-shallow-repository", timeout=60)
+            if rc == 0 and out.strip() == "true":
+                return "unknown"
+    except Exception:
+        pass
     rc, out = sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/")
     return out.strip().split("\n")[0] if rc == 0 and out.strip() else "unknown"
 

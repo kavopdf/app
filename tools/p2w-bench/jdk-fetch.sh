@@ -25,16 +25,47 @@
 set -uo pipefail
 
 DEST="/scratch/work/.p2w-jdk/jdk"
-URL="https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
+# ONE URL IS NOT A SOURCE, IT IS A SINGLE POINT OF FAILURE.
+#
+# Measured 24 Dec 2026, 19:25 UTC: api.adoptium.net answered the JDK download with an HTML page
+# ("Adoptium API temporarily offline"), curl exited 0, the 832-byte page was written as
+# jdk.tar.gz, `tar xzf` died with "Error is not recoverable", and the pre-push gate refused every
+# push with "build-engine.sh failed (2)". The fixer slot could not be CLAIMED: round.py commits the
+# claim and pushes it, and the push runs regress.py --check, which runs build-engine.sh. The pod had
+# no javac, so the whole pipeline was stopped by one upstream URL. It cost this run 15 minutes.
+#
+# So: a list, tried in order, and a download is only accepted when `tar tzf` can read it. A page
+# that says "temporarily offline" is not a JDK, and saying so at the point of failure is what makes
+# the next one a one-line diagnosis instead of a tar error.
+URLS=(
+  "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
+  "https://download.oracle.com/java/17/archive/jdk-17.0.12_linux-x64_bin.tar.gz"
+  "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.12%2B7/OpenJDK17U-jdk_x64_linux_hotspot_17.0.12_7.tar.gz"
+)
 WANT_PATH=0
 [ "${1:-}" = "--path" ] && WANT_PATH=1
 
 if [ ! -x "$DEST/bin/java" ]; then
-  echo "fetching a JDK 17 from adoptium" >&2
   mkdir -p /scratch/work/.p2w-jdk
   TMP=/scratch/work/.p2w-jdk/jdk.tar.gz
-  if ! curl -sSL -o "$TMP" "$URL"; then
-    echo "download failed - is api.adoptium.net reachable?" >&2
+  GOT=0
+  for URL in "${URLS[@]}"; do
+    echo "fetching a JDK 17 from $URL" >&2
+    rm -f "$TMP"
+    if ! curl -sSL --max-time 240 -o "$TMP" "$URL"; then
+      echo "  download failed - is this host reachable?" >&2
+      continue
+    fi
+    if ! tar tzf "$TMP" >/dev/null 2>&1; then
+      echo "  not a tar.gz - $(head -c 120 "$TMP" | tr -d '\n')" >&2
+      continue
+    fi
+    GOT=1
+    break
+  done
+  if [ "$GOT" != "1" ]; then
+    echo "no JDK could be fetched from any of ${#URLS[@]} URL(s) - the engine cannot be built" >&2
+    rm -f "$TMP"
     exit 1
   fi
   rm -rf /scratch/work/.p2w-jdk/unpacked

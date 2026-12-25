@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-gikob532/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-y8b0a1sv/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -550,5 +550,5 @@
   "document": "one-page-rotated-180-degrees",
   "name": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-gikob532/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-y8b0a1sv/one-page-rotated-180-degrees.pdf"
 }

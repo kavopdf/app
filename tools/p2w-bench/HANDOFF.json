@@ -1,96 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-02",
-   "class": "defect-group-big:encoding",
-   "angle": "A",
-   "question": "whether t12_word_invention measures a real defect or an instrument artefact",
-   "expected": "00:20",
-   "deployed": "01:13",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T01:13"
-  },
-  {
-   "id": "defeB-02",
-   "class": "defect-group:header-footer",
-   "angle": "B",
-   "question": "whether the group is mis-named, empty or undecidable, and which document decides it",
-   "expected": "00:20",
-   "deployed": "01:13",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T01:13"
-  },
-  {
-   "id": "18_dA-02",
-   "class": "18_displacement",
-   "angle": "A",
-   "question": "is the per-line drift a function of the substitute face or of the run size?",
-   "expected": "02:52",
-   "deployed": "03:09",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T03:09"
-  },
-  {
-   "id": "DocxB-01",
-   "class": "DocxWriter",
-   "angle": "B",
-   "question": "is a per-face line-height table implementable at the spacing write site?",
-   "expected": "02:58",
-   "deployed": "03:09",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T03:09"
-  },
-  {
-   "id": "defeA-03",
-   "class": "defect-group-big:encoding",
-   "angle": "A",
-   "question": "is a census rebuilt from get_texttrace plus /ActualText feasible, and what is the blast radius",
-   "expected": "04:20",
-   "deployed": "04:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T04:25"
-  },
-  {
-   "id": "defeB-03",
-   "class": "defect-group:colour",
-   "angle": "B",
-   "question": "are the colour and header-footer frozen rows closable by a real change",
-   "expected": "04:25",
-   "deployed": "04:25",
-   "status": "landed",
-   "finding": "FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md",
-   "deployed_at": "2026-12-24T04:25",
-   "landed_at": "2026-12-24T05:28"
-  },
-  {
-   "id": "defeA-04",
-   "class": "defect-group-big:ledger",
-   "angle": "A",
-   "question": "sweep all 219 tools for a third re-implementation of the frozen-open or refusal count",
-   "expected": "23:35",
-   "deployed": "05:27",
-   "status": "landed",
-   "finding": "FINDINGS/defect-group-big:ledger-24DEC-THE-REFUSAL-COUNT-HAD-FOUR-AUTHORS-AND-THE-WATERMARK-NOTE-HAD-TWO-24DEC-fixer.md",
-   "deployed_at": "2026-12-24T05:27",
-   "landed_at": "2026-12-24T05:28"
-  },
-  {
-   "id": "defeB-04",
-   "class": "defect-group:colour",
-   "angle": "B",
-   "question": "is there a landable engine change for colour/header-footer/audit that makes a doc clean",
-   "expected": "23:35",
-   "deployed": "05:27",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-24T05:27"
-  },
-  {
    "id": "deferead-01",
    "class": "defect-group:audit",
    "angle": "read",
@@ -273,20 +183,105 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-24T23:43"
+  },
+  {
+   "id": "defeB-01",
+   "class": "defect-group-big:gate",
+   "angle": "B",
+   "question": "is the frozen snapshot count right and are any of the 18 open rows already closed or wrongly keyed",
+   "expected": "split ledger keys found",
+   "deployed": "01:33",
+   "status": "landed",
+   "finding": "FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md",
+   "deployed_at": "2026-12-25T01:33",
+   "landed_at": "2026-12-25T08:12"
+  },
+  {
+   "id": "defeC-01",
+   "class": "defect-group-big:measurement",
+   "angle": "C",
+   "question": "is the 18_displacement check measuring the right quantity on the 44 one-check documents",
+   "expected": "real defect with a 7-document fringe",
+   "deployed": "01:33",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-25T01:33"
+  },
+  {
+   "id": "defeA-01",
+   "class": "defect-group-big:ledger",
+   "angle": "A",
+   "question": "are the 18 frozen rows' attempt counts keyed correctly - split keys, missing keys, limit by kind",
+   "expected": "",
+   "deployed": "04:39",
+   "status": "landed",
+   "finding": "two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split",
+   "deployed_at": "2026-12-25T04:39",
+   "landed_at": "2026-12-25T04:39"
+  },
+  {
+   "id": "defeA-02",
+   "class": "defect-group-big:chars-missing",
+   "angle": "A",
+   "question": "which of chars-missing/column/field/margin has a concrete untried engine lever in its newest FINDINGS",
+   "expected": "",
+   "deployed": "04:39",
+   "status": "landed",
+   "finding": "levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far)",
+   "deployed_at": "2026-12-25T04:39",
+   "landed_at": "2026-12-25T04:39"
+  },
+  {
+   "id": "defeA-09",
+   "class": "defect-group-big:ledger",
+   "angle": "A",
+   "question": "does the attempt tally count every attempt a re-keyed group row has had, or are attempts split across ledger keys",
+   "expected": "05:00",
+   "deployed": "05:17",
+   "status": "landed",
+   "finding": "FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md",
+   "deployed_at": "2026-12-25T05:17",
+   "landed_at": "2026-12-25T05:17"
+  },
+  {
+   "id": "defeB-02",
+   "class": "defect-group-big:header-footer",
+   "angle": "B",
+   "question": "is the construct ratchet w:before-any a quality check or a proxy that ignores the Google verdict",
+   "expected": "05:05",
+   "deployed": "05:17",
+   "status": "landed",
+   "finding": "FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md",
+   "deployed_at": "2026-12-25T05:17",
+   "landed_at": "2026-12-25T05:17"
+  },
+  {
+   "id": "defeA-03",
+   "class": "defect-group-big:gate",
+   "angle": "A",
+   "question": "which check each of the 5 arm-loss documents lost, and whether one paragraph property separates them from the 8 cleans",
+   "expected": "no single discriminator",
+   "deployed": "08:11",
+   "status": "landed",
+   "finding": "FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md",
+   "deployed_at": "2026-12-25T08:11",
+   "landed_at": "2026-12-25T08:11"
+  },
+  {
+   "id": "defeB-03",
+   "class": "defect-group-big:gate",
+   "angle": "B",
+   "question": "why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower scope avoids it",
+   "expected": "pitch-scoped arm (hairline <=13 tw) avoids it",
+   "deployed": "08:11",
+   "status": "landed",
+   "finding": "FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md",
+   "deployed_at": "2026-12-25T08:11",
+   "landed_at": "2026-12-25T08:12"
   }
  ],
  "context": "STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).",
  "history": [
-  {
-   "at": "17:36",
-   "how": "forced",
-   "plan": ""
-  },
-  {
-   "at": "21:13",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "22:50",
    "how": "forced",
@@ -376,6 +371,16 @@
    "at": "23:47",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "01:39",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "08:21",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "needs_human": [
@@ -386,89 +391,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 156 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.",
  "next_class": "balance-sheet-and-profit-loss",
  "notes": [
-  {
-   "at": "12:54",
-   "text": "agent deployed: gate / B - falsify the snapshot proxy-excuse change - is it kind-blind or non-durable"
-  },
-  {
-   "at": "14:19",
-   "text": "agent deployed: margin / which of the 14 undecided defect groups has a live landable fix - read 1163 findings; rank the 14 groups by leverage and name the one with an unla"
-  },
-  {
-   "at": "14:19",
-   "text": "agent deployed: 041122 / why an in-cell indent reduction adds two Google sheets - read the Account Opening Form census files; name the surplus sheets and the untr"
-  },
-  {
-   "at": "14:19",
-   "text": "agent landed: margwhich of the 14 undecided defect groups has a live landable fix-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md"
-  },
-  {
-   "at": "14:20",
-   "text": "agent landed: 0411why an in-cell indent reduction adds two Google sheets-01 /  -> FINDINGS/23DEC-THE-MARGIN-GROUP-CARRIES-A-MEASURED-UNLANDED-PATCH-23DEC-fixer.md"
-  },
-  {
-   "at": "15:41",
-   "text": "agent deployed: stageB / A - which of the 12 undecided frozen rows can actually be closed, and in what order"
-  },
-  {
-   "at": "15:41",
-   "text": "agent deployed: txtcount / B - is the txt leg at 149, 233 or something else, and which tool owns the true numbe"
-  },
-  {
-   "at": "19:08",
-   "text": "attempt 1 on 35_rotation -> kept (10/244 moved)"
-  },
-  {
-   "at": "20:50",
-   "text": "agent deployed: text-position / A - is the auto rewrite what displaces the lines on a rewritten page"
-  },
-  {
-   "at": "20:50",
-   "text": "agent deployed: table / B - which single check clears the most documents besides 18_displacement"
-  },
-  {
-   "at": "22:09",
-   "text": "agent deployed: chars-missing / A - which hypotheses the 33 recorded findings already measured and refuted"
-  },
-  {
-   "at": "22:09",
-   "text": "agent deployed: eight-frozen-rows / B - is each of the 8 undecided rows already decided, and its cheapest decisive attem"
-  },
-  {
-   "at": "23:54",
-   "text": "agent deployed: defect-group-big:chars-missing / A - which group of chars-missing/column/encoding/ledger has an unrefuted lever, and "
-  },
-  {
-   "at": "23:54",
-   "text": "agent deployed: defect-group-big:measurement / B - does the Google render leg run from this pod, and what does one document cost in"
-  },
-  {
-   "at": "23:54",
-   "text": "agent landed: defect-group-big:chars-missing / A -> FINDINGS/23DEC-THE-ROW-MATE-ARM-IS-INERT-THE-TEXT-IS-LOST-AT-THE-PROSE-BOUNDARY-23DEC-fixer.md"
-  },
-  {
-   "at": "01:12",
-   "text": "attempt 2 on defect-group:image -> lead (0/6 moved)"
-  },
-  {
-   "at": "01:13",
-   "text": "agent deployed: defect-group-big:encoding / A - whether t12_word_invention measures a real defect or an instrument artefact"
-  },
-  {
-   "at": "01:13",
-   "text": "agent deployed: defect-group:header-footer / B - whether the group is mis-named, empty or undecidable, and which document decides"
-  },
-  {
-   "at": "02:56",
-   "text": "attempt 5 on defect-group-big:text-position -> reverted (3/244 moved)"
-  },
-  {
-   "at": "03:09",
-   "text": "agent deployed: 18_displacement / A - is the per-line drift a function of the substitute face or of the run size?"
-  },
   {
    "at": "03:09",
    "text": "agent deployed: DocxWriter / B - is a per-face line-height table implementable at the spacing write site?"
@@ -628,11 +553,91 @@
   {
    "at": "23:43",
    "text": "agent deployed: defect-group-big:ledger / B - all 7 attempts were instrument fixes; no corpus patch ever applied; 3 angles lef"
+  },
+  {
+   "at": "01:16",
+   "text": "attempt 4 on defect-group-big:gate -> lead"
+  },
+  {
+   "at": "01:21",
+   "text": "attempt 2 on defect-group-big:measurement -> lead"
+  },
+  {
+   "at": "01:33",
+   "text": "agent deployed: defect-group-big:gate / B - is the frozen snapshot count right and are any of the 18 open rows already close"
+  },
+  {
+   "at": "01:33",
+   "text": "agent deployed: defect-group-big:measurement / C - is the 18_displacement check measuring the right quantity on the 44 one-check do"
+  },
+  {
+   "at": "01:37",
+   "text": "attempt 5 on defect-group-big:gate -> lead"
+  },
+  {
+   "at": "04:25",
+   "text": "attempt 3 on defect-group:colour -> reverted"
+  },
+  {
+   "at": "04:30",
+   "text": "attempt 3 on defect-group:colour -> reverted"
+  },
+  {
+   "at": "04:39",
+   "text": "agent deployed: defect-group-big:ledger / A - are the 18 frozen rows' attempt counts keyed correctly - split keys, missing key"
+  },
+  {
+   "at": "04:39",
+   "text": "agent deployed: defect-group-big:chars-missing / A - which of chars-missing/column/field/margin has a concrete untried engine lever i"
+  },
+  {
+   "at": "04:39",
+   "text": "agent landed: defect-group-big:ledger / A -> two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split"
+  },
+  {
+   "at": "04:39",
+   "text": "agent landed: defect-group-big:chars-missing / A -> levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far)"
+  },
+  {
+   "at": "05:17",
+   "text": "agent deployed: defect-group-big:ledger / A - does the attempt tally count every attempt a re-keyed group row has had, or are "
+  },
+  {
+   "at": "05:17",
+   "text": "agent deployed: defect-group-big:header-footer / B - is the construct ratchet w:before-any a quality check or a proxy that ignores th"
+  },
+  {
+   "at": "05:17",
+   "text": "agent landed: defect-group-big:ledger / A -> FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md"
+  },
+  {
+   "at": "05:17",
+   "text": "agent landed: defect-group-big:header-footer / B -> FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md"
+  },
+  {
+   "at": "08:11",
+   "text": "agent deployed: defect-group-big:gate / A - which check each of the 5 arm-loss documents lost, and whether one paragraph pro"
+  },
+  {
+   "at": "08:11",
+   "text": "agent deployed: defect-group-big:gate / B - why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower sco"
+  },
+  {
+   "at": "08:11",
+   "text": "agent landed: defect-group-big:gate / A -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md"
+  },
+  {
+   "at": "08:12",
+   "text": "agent landed: defect-group-big:gate / B -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md"
+  },
+  {
+   "at": "08:12",
+   "text": "agent landed: defeB-03 /  -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md"
   }
  ],
  "plan": "",
  "run": {
-  "started": "00:01",
+  "started": "09:01",
   "ended": null,
   "ended_how": null
  }

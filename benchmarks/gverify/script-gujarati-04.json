@@ -2,15 +2,16 @@
  "name": "script-gujarati-04",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-24T18:05:37",
- "docxml": "8d56f257f4ed8f56e08aa1106fc4c79e0720e064bff8715d85cd408865b660c6",
- "passed": 38,
+ "at": "2026-12-25T02:03:28",
+ "docxml": "b757ae6d0cbf56e7f4bca6e60a9a0305cef8af40e7199fe9122b9e671a414f2e",
+ "passed": 37,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "17_matched_runs",
   "18_displacement",
   "23_line_pitch",
+  "25_invisible_text",
   "43_within_10pt_x",
   "44_header_footer",
   "47_margins",
@@ -20,8 +21,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 117.6,
-  "worst_dy": 478.3,
+  "med_dy": 102.1,
+  "worst_dy": 163.0,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -34,249 +35,249 @@
     "n_out": 60,
     "budget": 3,
     "every_run_out": true,
-    "worst_pt": 478.34,
-    "worst_over_tolerance": 136.67
+    "worst_pt": 163.03,
+    "worst_over_tolerance": 51.76
    }
   ],
   "n_out": 60,
   "out_runs": [
    {
-    "abs_pt": 478.34,
-    "dy": 478.34,
-    "size": 10.0,
-    "text": ": "
-   },
-   {
-    "abs_pt": 189.63,
-    "dy": 189.63,
+    "abs_pt": 163.03,
+    "dy": 163.03,
     "size": 11.0,
     "text": "\u0aae\u0abe\u0ab2 \u0aae\u0ab3\u0acd\u0aaf\u0abe\u0aa8\u0ac0 \u0a96\u0abe\u0aa4\u0ab0\u0ac0 \u0aa5\u0a88 \u0a9b\u0ac7"
    },
    {
-    "abs_pt": 189.63,
-    "dy": 189.63,
+    "abs_pt": 163.03,
+    "dy": 163.03,
     "size": 9.0,
     "text": ". "
    },
    {
-    "abs_pt": 189.63,
-    "dy": 189.63,
+    "abs_pt": 163.03,
+    "dy": 163.03,
     "size": 11.0,
     "text": "\u0aac\u0abf\u0ab2\u0aa8\u0ac0 \u0aa8\u0a95\u0ab2 \u0a97\u0acd\u0ab0\u0abe\u0ab9\u0a95\u0aa8\u0ac7 \u0a86\u0aaa\u0ab5\u0abe\u0aae\u0abe\u0a82 \u0a86\u0ab5\u0ac0 \u0a9b\u0ac7"
    },
    {
-    "abs_pt": 189.63,
-    "dy": 189.63,
+    "abs_pt": 163.03,
+    "dy": 163.03,
     "size": 9.0,
     "text": "."
    },
    {
-    "abs_pt": 175.94,
-    "dy": 175.94,
+    "abs_pt": 149.34,
+    "dy": 149.34,
     "size": 11.0,
     "text": "\u0ab6\u0aac\u0acd\u0aa6\u0acb\u0aae\u0abe\u0a82"
    },
    {
-    "abs_pt": 165.5,
-    "dy": 165.5,
-    "size": 11.0,
-    "text": "\u0a9a\u0ac2\u0a95\u0ab5\u0ab5\u0abe\u0aa8\u0ac0 \u0ab0\u0a95\u0aae"
+    "abs_pt": 149.34,
+    "dy": 149.34,
+    "size": 10.0,
+    "text": ": "
    },
    {
-    "abs_pt": 165.5,
-    "dy": 165.5,
+    "abs_pt": 138.9,
+    "dy": 138.9,
     "size": 10.0,
     "text": "\u20b9 2,803.50"
    },
    {
-    "abs_pt": 160.96,
-    "dy": 160.96,
+    "abs_pt": 138.89,
+    "dy": 138.89,
+    "size": 11.0,
+    "text": "\u0a9a\u0ac2\u0a95\u0ab5\u0ab5\u0abe\u0aa8\u0ac0 \u0ab0\u0a95\u0aae"
+   },
+   {
+    "abs_pt": 134.35,
+    "dy": 134.35,
     "size": 10.0,
     "text": "\u20b9 133.50"
    },
    {
-    "abs_pt": 151.41,
-    "dy": 151.41,
+    "abs_pt": 134.03,
+    "dy": 134.03,
+    "size": 10.0,
+    "text": ": "
+   },
+   {
+    "abs_pt": 124.81,
+    "dy": 124.81,
     "size": 11.0,
     "text": "\u0a95\u0ac1\u0ab2 \u0ab0\u0a95\u0aae"
    },
    {
-    "abs_pt": 151.41,
-    "dy": 151.41,
+    "abs_pt": 124.81,
+    "dy": 124.81,
     "size": 10.0,
     "text": "\u20b9 2,670.00"
    },
    {
-    "abs_pt": 145.89,
-    "dy": 145.89,
+    "abs_pt": 119.29,
+    "dy": 119.29,
     "size": 10.0,
     "text": "4"
    },
    {
-    "abs_pt": 145.89,
-    "dy": 145.89,
+    "abs_pt": 119.29,
+    "dy": 119.29,
     "size": 10.0,
     "text": "35.00"
    },
    {
-    "abs_pt": 145.89,
-    "dy": 145.89,
+    "abs_pt": 119.29,
+    "dy": 119.29,
     "size": 10.0,
     "text": "420.00"
    },
    {
-    "abs_pt": 145.59,
-    "dy": 145.59,
+    "abs_pt": 118.99,
+    "dy": 118.99,
     "size": 11.0,
     "text": "\u0ab8\u0ac2\u0ab0\u0acd\u0aaf\u0aae\u0ac1\u0a96\u0ac0 \u0aa4\u0ac7\u0ab2"
    },
    {
-    "abs_pt": 144.7,
-    "dy": 144.7,
+    "abs_pt": 118.09,
+    "dy": 118.09,
     "size": 10.0,
     "text": "3"
    },
    {
-    "abs_pt": 144.7,
-    "dy": 144.7,
+    "abs_pt": 118.09,
+    "dy": 118.09,
     "size": 10.0,
     "text": "148.00"
    },
    {
-    "abs_pt": 144.7,
-    "dy": 144.7,
+    "abs_pt": 118.09,
+    "dy": 118.09,
     "size": 10.0,
     "text": "740.00"
    },
    {
-    "abs_pt": 143.5,
-    "dy": 143.5,
+    "abs_pt": 116.9,
+    "dy": 116.9,
     "size": 11.0,
     "text": "\u0a96\u0abe\u0a82\u0aa1"
    },
    {
-    "abs_pt": 142.6,
-    "dy": 142.6,
+    "abs_pt": 116.0,
+    "dy": 116.0,
     "size": 10.0,
     "text": "2"
    },
    {
-    "abs_pt": 142.6,
-    "dy": 142.6,
+    "abs_pt": 116.0,
+    "dy": 116.0,
     "size": 10.0,
     "text": "46.00"
    },
    {
-    "abs_pt": 142.6,
-    "dy": 142.6,
+    "abs_pt": 116.0,
+    "dy": 116.0,
     "size": 10.0,
     "text": "460.00"
    },
    {
-    "abs_pt": 141.77,
-    "dy": -141.77,
-    "size": 10.0,
-    "text": ": "
-   },
-   {
-    "abs_pt": 141.6,
-    "dy": 141.6,
+    "abs_pt": 115.0,
+    "dy": 115.0,
     "size": 11.0,
     "text": "\u0a98\u0a89\u0a82\u0aa8\u0acb \u0ab2\u0acb\u0a9f"
    },
    {
-    "abs_pt": 140.71,
-    "dy": 140.71,
+    "abs_pt": 114.11,
+    "dy": 114.11,
     "size": 10.0,
     "text": "1"
    },
    {
-    "abs_pt": 140.71,
-    "dy": 140.71,
+    "abs_pt": 114.11,
+    "dy": 114.11,
     "size": 10.0,
     "text": "42.00"
    },
    {
-    "abs_pt": 140.71,
-    "dy": 140.71,
+    "abs_pt": 114.11,
+    "dy": 114.11,
     "size": 10.0,
     "text": "1,050.00"
    },
    {
-    "abs_pt": 139.81,
-    "dy": 139.81,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 11.0,
     "text": "\u0a95\u0acd\u0ab0\u0aae"
    },
    {
-    "abs_pt": 139.81,
-    "dy": 139.81,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 11.0,
     "text": "\u0ab5\u0ab8\u0acd\u0aa4\u0ac1\u0aa8\u0ac1\u0a82 \u0aa8\u0abe\u0aae"
    },
    {
-    "abs_pt": 139.81,
-    "dy": 139.81,
+    "abs_pt": 113.21,
+    "dy": 113.21,
     "size": 11.0,
     "text": "\u0a9c\u0aa5\u0acd\u0aa5\u0acb"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 11.0,
     "text": "\u0a9a\u0ac1\u0a95\u0ab5\u0aa3\u0ac0"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 11.0,
     "text": "\u0ab0\u0acb\u0a95\u0aa1   "
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 10.0,
     "text": "|   "
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 11.0,
     "text": "\u0aae\u0ac1\u0aa6\u0aa4"
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 10.0,
     "text": ": "
    },
    {
-    "abs_pt": 117.63,
-    "dy": 117.63,
+    "abs_pt": 91.03,
+    "dy": 91.03,
     "size": 11.0,
     "text": "\u0aa4\u0abe\u0aa4\u0acd\u0a95\u0abe\u0ab2\u0abf\u0a95"
    },
    {
-    "abs_pt": 103.94,
-    "dy": 103.94,
+    "abs_pt": 77.34,
+    "dy": 77.34,
     "size": 10.0,
     "text": ": 12, "
    },
    {
-    "abs_pt": 103.94,
-    "dy": 103.94,
+    "abs_pt": 77.34,
+    "dy": 77.34,
     "size": 11.0,
     "text": "\u0aae\u0abe\u0aa3\u0ac7\u0a95 \u0a9a\u0acb\u0a95"
    },
    {
-    "abs_pt": 103.94,
-    "dy": 103.94,
+    "abs_pt": 77.34,
+    "dy": 77.34,
     "size": 10.0,
     "text": ", "
    },
    {
-    "abs_pt": 103.94,
-    "dy": 103.94,
+    "abs_pt": 77.34,
+    "dy": 77.34,
     "size": 11.0,
     "text": "\u0a85\u0aae\u0aa6\u0abe\u0ab5\u0abe\u0aa6 \u2013 "
    }

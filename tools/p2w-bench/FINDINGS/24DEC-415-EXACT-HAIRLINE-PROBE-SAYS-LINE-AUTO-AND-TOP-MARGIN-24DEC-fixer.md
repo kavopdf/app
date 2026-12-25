@@ -88,3 +88,20 @@ hand-edited .docx; the engine is untouched and the store is unchanged (no verdic
     render   /scratch/work/exp/415_inline_images__exactbox24dec.pdf
     render   /scratch/work/exp/415_inline_images__autobox24decb.pdf
     renders  /scratch/work/arm415/head/, /scratch/work/arm415/arm2/  (LibreOffice)
+
+## 24 Dec, later — the same two edits on 413 and 414: both 42/42 in Google
+
+The finding above says the three documents share an identical displacement signature (HEAD 41/42,
+failing `18_displacement` only; med_dy 15.8, worst 21.82). Probe B was repeated on the other two,
+each with its own emitted numbers (`before2` 787 -> 547 tw on 413, 387 -> 147 on 414; top margin
+minus 196 tw = 9.82 pt on both: 2030 -> 1834, 5630 -> 5434), `gone.py --no-collect`, release
+`p2w-arm413414-autobox-24dec`:
+
+| document | HEAD Google | probe B Google | 18_displacement med_dy | gdisp mean abs dy |
+|---|---:|---:|---:|---:|
+| 413_tagged_pdf_actualtext | 41/42 | **42/42** | 0.0 | 1.88 |
+| 414_transparency_softmask | 41/42 | **42/42** | 0.0 | 1.89 |
+
+Three of three, each scored with its own hand-edited .docx through `verify_google.compare`.
+Still not landed: hand-edited .docx on one family; the engine change and the full-corpus
+measurement remain the next run's work.

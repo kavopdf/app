@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-xjy63o_m/305_vaccination_certificate.pdf",
+  "render": "/scratch/tmp/lo-one-7bhp0i91/305_vaccination_certificate.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -283,5 +283,5 @@
   "document": "305_vaccination_certificate",
   "name": "305_vaccination_certificate",
   "source_file": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-xjy63o_m/305_vaccination_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-7bhp0i91/305_vaccination_certificate.pdf"
 }

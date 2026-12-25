@@ -1,128 +1,163 @@
-# P2W FIXER REPORT - 24 DEC 2026 · slot 00:01 → running IST · 20 min
+# P2W Fixer - Run Report
 
-## STAGE: B - the frozen rows
+**25 Dec 2026 · slot 09:00 → running IST · 30 min**
 
-    Google refused (page count)     0
-    LibreOffice refused             0 of 244
-    frozen snapshot open            21 at claim -> 18 at release (3 rows closed at their 5/5 limit)
+## Stage, and what this run did
 
-Stage A is clear on both renderers, so the gate is the frozen snapshot, not the live list.
-`classpick.py` still answers PENDING FIRST (18 frozen rows open); Stage C is not open.
+**STAGE B.** Google refused **0 of 244** and LibreOffice refused **0 of 244** (gverify.py --report),
+so no page-count row is the work. The gate is the frozen snapshot: **68 frozen, 18 still open, 0
+undecided** at the start; classpick.py refused with PENDING FIRST.
 
-## THE NUMBERS, READ FROM THE TOOLS AT REPORT TIME
+**1. `defect-group-big:gate`, attempt 10 of 10 — reverted, row now SKIPPED at its limit.**
+The pitch-scoped autoflow arm: `exactSpacing()` extracted from `spacing()`; `-Dp2w.autoPitchMax`
+(pitch `before+line` <= N) and `-Dp2w.autoLineMax` (`w:line` <= N) scopes at the two flow call
+sites; the attempt-8/9 `-Dp2w.autoTight=skip` guard at the floor.
 
-    Google clean (truthnow.py)      29 of 244  (engine f909929be1cbc03c, measured 45 min ago)
-    Google clean (gverify --report) 28 verified, 0 carried from older engines, 0 refused
-    LibreOffice clean               75 of 244, 0 refused
-    .txt clean                      240 of 244 (4 failing)
+| document | HEAD | pitch-scoped arm |
+|---|---:|---:|
+| `415_inline_images` | 2,785 chars, 0 auto | identical, 0 auto |
+| `eq-matrix-05` | 109,569 chars | **120,739 chars, 2 x `w:ind w:right="6004"` — split still there** |
+| `20_numbered_list_separate_column_txtpos` | 26,844 | 27,924 |
+| `76_devanagari_table` | 23,024 | 23,025 |
 
-Google is primary; LO is secondary and is quoted beside it, never alone.
+0 `lineRule="auto"` paragraphs over 244 of 244: the scope can never fire. A scope defect found on
+the way and fixed before measuring: the first build gated `autoFlowLines() || ctx.autoPage` and HEAD
+already writes 4,709 `lineRule="auto"` paragraphs over 185 documents through `ctx.autoPage` — 189 of
+244 word/document.xml moved for that reason alone. Engine reverted to HEAD (`f909929be1cbc03c`),
+rebuilt, `regress.py --check` PASS.
 
-## PATCHES IN HAND
+**2. `defect-group:audit`, attempt 2 of 6 — LANDED (pipeline fix).** `selfcheck.py` ran every
+tool's main: 125 of the 195 tools do not answer `--help`, and `step.py --help` **claimed the slot** at
+09:07:56 (TIMELINE, commit 6d9f48c09) in the middle of this run's own gate read. It now asks a tool
+only when its source names `--help`. Measured: one selfcheck run added 12+ TIMELINE lines and a
+claim before, **0** after; all 219 parse clean, 5 started, 0 broken; `--save` exit 0.
 
-1. **LANDED - ATTEMPTS.json**: three frozen regression rows closed at their kind's 5/5 limit
-   (`regression:eq-display-02`, `regression:52_one_cm_margin_wide_body`,
-   `regression:35_four_typefaces_one_page`). All three carried 5 of 5 attempts; the skip rule
-   closes a row at its limit. History kept in ATTEMPTS.json; the rows are revisited in the last
-   stage of the last cycle. Snapshot 21 -> 18 open. Commit `fad27bdaf`.
-2. **NOT LANDED - the 415 exact-hairline probe** (frozen row `defect-group-big:gate`, attempt 3 of
-   10). Hand-edited `415_inline_images.docx`, no engine change, no verdict written
-   (`gone.py --no-collect`). Probe A (`w:line=240 lineRule=auto`, before 311/147): Google gap
-   31.99 -> **20.00 pt** (source 19.99) but med_dy 27.23, LO 28.43. Probe B (A + `w:pgMar w:top`
-   5230 -> 5004 tw = the source's first text top 250.18): Google med_dy **0.39**,
-   `verify_google.compare` with its own .docx **42/42 failed []** (HEAD 41/42, 18_displacement
-   only), LO 3.02 -> **1.52**. The falsifier did not fire: Google lays the declared auto pitch and
-   charges the `exact` hairline as a 1.149 em box. Commit `74149b6cf`.
+Patches in hand: 2. Landed: 1 (selfcheck.py). Snapshot open **18 → 17**.
 
-## ROWS CLOSED
+## Clean count
 
-    regression:eq-display-02                  5/5 -> SKIPPED, row closed
-    regression:52_one_cm_margin_wide_body     5/5 -> SKIPPED, row closed
-    regression:35_four_typefaces_one_page     5/5 -> SKIPPED, row closed
-    frozen snapshot                           21 open at claim -> 18 at release
-
-## ATTEMPTS
-
-    defect-group-big:gate   attempt 3 of 10   one-document probe, both renderers, not landed
-
-## WHAT REMAINS
-
-- 18 frozen Stage-B rows open: 12 `defect-group-big:*`, 6 `defect-group:*`.
-  Nearest the limit: `defect-group-big:text-position` 8/10, `defect-group-big:ledger` 7/10.
-- The class fix the probe names, for the next run: the flow-line emitter `w:line=240
-  lineRule=auto` with `w:before = pitch - 1.149 em`, plus the ink ascent at the first-line sites
-  (`DocxWriter.java:6195`, `:6246`, `:6803`, `:7215`, `:7292`; `ASCENT=0.92` at `:236`) so
-  `w:pgMar w:top` is the ink top, not the baseline. General: 44 of 44 documents whose first
-  paragraph is a hairline `exact` fail `18_displacement`; median first-line dy 11.10 pt.
-  Then `corpus-convert.py --ensure`, `regress.py --check`, `gverify.py --plan 0 --restamp-changed`.
-- Stage C (new document fixing, 243 of 244 on Google, LO and .txt) stays closed until the
-  snapshot is clear.
-
-## SUBAGENTS - TWO DEPLOYED
-
-1. **Top-margin source** (`24DEC-AGENT-TOPMARGIN-415.md`): `w:pgMar w:top` is never computed - it
-   is `0` at `DocxWriter.java:4994` and then `foldTopGapIntoMargin` (`:3821`, `:3550`) adds the
-   first paragraph's `w:before`, which the first-line branch set to `b.y - LINE_BASE*linePt`
-   (`:7215`, LINE_BASE 0.8) - the baseline, not the ink top. 44/44 hairline-exact documents fail
-   18_displacement; median first-line dy 11.10 pt. Smallest generalising change named.
-2. **Table and txt-structure rows** (`24DEC-AGENT-TABLE-TXT-READ.md`): `defect-group-big:table`
-   has one untried arm (spacer `w:line -> 1` gated on no anchored drawing on the page; ungated it
-   measured 2 worse / 5 better / 1 newly clean, 0 page-count changes); `defect-group:txt-structure`
-   attempt 3 landed in the code but ATTEMPTS.json records it reverted, and .txt stands at 240/244
-   (4 failing: Prakashan, eq-inline-01, legal-pleading-us-02, script-telugu-03). t15-t18 are not
-   in the 12 scored .txt checks.
-
-## RUN LENGTH
-
-Claimed 00:01 IST (18:31 UTC), report written about 01:45 IST - roughly 70 minutes.
-(`runclock.py` reads 20 min because the 00:07 heartbeat refreshed the claim stamp - the known
-run-window understatement.)
+| | |
+|---|---:|
+| **Documents clean in Google (every applicable check)** | **28** |
+| **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
+| Engine the count describes | f909929be1cbc03c |
+| Age of that measurement | 58 min |
+| Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **40** documents - one class fix finishes each outright |
+| 2 checks from clean | 42 documents |
+| 3 or more | 102 documents |
 
 ## Progress
 
-| Check-instances passing | **9663** of 10456 (92.4%) on 240 documents |
-| Check-instances still failing | **793** |
+| Check-instances passing | **9816** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **823** |
 | Kept attempts vs documents clean | **24** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 212 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 211 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Queued for re-measure | gverify: 4 row(s) on an older engine, queued for re-measure (240 current: 240 by the byte proof, the rest on the engine stamp because the document is not built on this pod); oldest Google verdict 2026-12-23T01:03:17 (42 h ago); gate watermark: 18 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 211 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 212 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (51 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **28** of the **240** re-measured on this engine - **3** of the 243 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 3 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 10 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **1** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 09:20 | **reverted** | None/None | ATTEMPT 10/10 (25 Dec, fixer slot 08:5x IST) - THE PITCH-SCOPED AUTOFLOW ARM IS INERT AND DOES NOT REMOVE THE EQ-MATRIX-05 SPLIT. Lead taken from attempt 9: "a pitch-scoped arm (rewrite only paragraphs whose pitch is hairline, <=13 tw) avoids the refusal and keeps all 8 cleans". Change: DocxWriter.s |
+| 09:29 | **reverted** | None/None | ATTEMPT 2/6 (25 Dec, fixer slot 09:3x IST) - THE SELF-CHECK RAN EVERY TOOL'S MAIN AND CLAIMED THE SLOT IN THE MIDDLE OF A RUN. selfcheck.py --json (195 tools) ran every tool with --help, and 125 of the 195 do not answer --help - they run their main. Proof, all inside that one 203.4 s run in TIMELINE |
+
+## Why nothing moved, in this run's own words
+
+> Two attempts this run, one landed.
+>
+> 1. defect-group-big:gate, attempt 10 of 10 (reverted). The pitch-scoped autoflow arm attempt 9's
+> finding left as its lead. The scope cannot fire: a paragraph whose pitch (before + line) is a
+> hairline has b = pitch - boxTw < 0 by construction, so the tight guard writes the exact spacing -
+> measured 0 lineRule="auto" paragraphs over 244 of 244 documents. And the eq-matrix-05 split that
+> attempt 9 measured as a 1 -> 2 Google page-count refusal is still in the bytes (109,569 -> 120,739
+> chars, 2 x w:ind w:right="6004"). The second reading (scope on w:line <= 13) is byte-identical to
+> attempt 9's arm, already refused. The row reached its kind's limit of 10 attempts with nothing
+> landed, so it is now SKIPPED and the gate's frozen open count fell 18 -> 17.
+>
+> 2. defect-group:audit, attempt 2 of 6 (LANDED). selfcheck.py ran every tool's main: 125 of the 195
+> tools do not answer --help, and step.py --help claimed the slot (TIMELINE 09:07:56, commit
+> 6d9f48c09) in the middle of this run's own gate read. It now asks a tool only when its source names
+> --help. Measured: one selfcheck run added 12+ TIMELINE lines and a claim before, 0 after; 219 files
+> parse clean, 5 started, 0 broken.
+>
+> No document became clean this run: Google clean 28, LibreOffice clean 74, refused 0 on each.
+
+### The run before this one said
+
+> The frozen row taken was defect-group-big:gate, attempt 10 of 10 — the pitch-scoped autoflow arm
+> attempt 9's finding left as its lead.
+>
+> The scope cannot fire. A paragraph whose pitch (before + line) is a hairline has
+> b = pitch - boxTw < 0 by construction, so the tight guard writes the exact spacing: measured
+> 0 lineRule="auto" paragraphs over 244 of 244 documents. And the eq-matrix-05 split that attempt 9
+> measured as a 1 -> 2 Google page-count refusal is still in the bytes (109,569 -> 120,739 chars,
+> 2 x w:ind w:right="6004"). The second reading of the lead (scope on w:line <= 13) is byte-identical
+> to attempt 9's arm, already refused.
+>
+> The row reached its kind's limit of 10 attempts with nothing landed, so it is now SKIPPED and the
+> gate's frozen open count fell 18 -> 17. No document became clean this run.
+>
+>
+> # Why nothing moved in Google this run
+>
+> The frozen row taken was defect-group-big:gate (attempt 9 of 10). The arm under test was the
+> tight-guard autoflow construct, re-measured on the corrected product build path. It cleared 8 of
+> the 44 hairline-exact documents in Google, gained a check on 21, lost a check on 5, and turned
+> eq-matrix-05 into a Google page-count refusal (1 -> 2 pages). A new refusal is worse than a check
+> loss, so the arm was reverted and no document became clean.
+>
+> What did land is a pipeline fix: variant-convert.py now runs the same five post-passes and the OCR
+> sidecar as corpus-convert, so an arm build is the product on 244 of 244 instead of 210 of 244.
+>
+> The next attempt (10 of 10) has a measured lead: a pitch-scoped arm - apply the auto rewrite only
+> to paragraphs whose pitch is hairline (<=13 tw) - avoids the eq-matrix-05 refusal and keeps the 8.
+>
+> Accounts share 33% of their significant words - a different account (the cut is 50%).
+
+Accounts share 49% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-24 23:41** |
+| Measured | **2026-12-25 09:27** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:01 → running · 21 min |
+| Slot window | 09:00 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **13.4 min** — from 00:07:31, after `Stage B: reading frozen rows, choosing the attempt` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **13 min of 20 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 62 |
+| Longest silence | **8.9 min** — from 09:11:27, after `stage B: defect-group-big:gate attempt 10 - reading the pitch-scoped l` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **14 min of 28 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,6 +165,26 @@ run-window understatement.)
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `##########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `########` |
+| record - attempt, handoff, class rows | **2 min** | `##` |
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+## Next run
+
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 151. Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 151 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
