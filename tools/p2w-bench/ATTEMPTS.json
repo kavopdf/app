@@ -2576,7 +2576,7 @@
   "state": "open"
  },
  "defect-group-big:ledger": {
-  "attempts": 9,
+  "attempts": 10,
   "first_seen": null,
   "history": [
    {
@@ -2665,10 +2665,15 @@
     "at": "2026-12-25 10:24",
     "outcome": "reverted",
     "reason": "ATTEMPT 9/10 (25 Dec) - skip.py --status PRINTED A ROW ID THE RECORDER REFUSES. Change: skip.py gains gate_id()/gate_open_ids() - a group-kind key resolves to the id the snapshot's open_ids carry (checking the ledger's sibling keys AND the two tier spellings, because defect-group-big:margin is in the gate and the ledger holds only defect-group:margin); cmd_status prints one line per row, under that id, with attempts_for() summed and limit_for(that id). Measured before/after: skip.py --status 160 tracked, 86 -> 85 OPEN lines (the phantom defect-group:header-footer 4/6 line is gone, the row prints once as defect-group-big:header-footer 4/10); defect-group:margin 1/6 -> defect-group-big:margin 1/10; all other 83 lines byte-identical; the first version called snapshot.status() per key and timed out at 120 s - gate_open_ids() is computed once (8 s). Gate unchanged: snapshot 68 frozen / 17 open / 0 undecided; regress.py --check PASS; no engine change, corpus untouched. Kept, commit 63f8e24f8."
+   },
+   {
+    "at": "2026-12-25 11:25",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (25 Dec) - THE GATE WAS A PROPERTY OF THE POD, NOT OF THE REPOSITORY. A fresh clone and a built pod read two different frozen-row counts for ONE commit (engine f909929be1cbc03c). Measured on a cold-pod simulation (gverify.OUT pointed at an empty dir, cache cleared): _record_current 212 of 244 Google records current, pending.py 154 rows / 75 regression rows, snapshot 19 open; on the built pod 244 of 244, 153 rows / 66 regression rows, 17 open. The two extra frozen rows are regression:332_bom_on_drawing and regression:333_datasheet_spec_tables, whose store docxml ec9c1c63... and ccb75243... IS the hash this pod's build emits - they are proxy rows on a built pod and fresh regressions on a cold one, because _record_current fell back to the engine STRING when _docxml_sha answered None. Change: gverify._manifest_docxml(name) reads the COMMITTED manifest benchmarks/DOCX-HASHES.json (corpus-changed.py --record writes the sha256 of word/document.xml per document after a build - the same quantity _docxml_sha hashes), and _record_current now uses it before the engine string. Freshness fails closed: the manifest is trusted only when its at >= the newest commit touching app/src (git), else None and the engine rule decides as before. Measured after: cold pod 244 of 244 current, pending 153 rows / 66 regression rows, 332/333 current - identical to the built pod; warm pod unchanged (243 verified, 28 clean google, 74 clean LO, 0 refused, snapshot 17 open); guard tested both ways (a manifest older than the engine commit answers None). regress.py --check PASS, no engine and no corpus byte changed. Commit 7b6713a56."
    }
   ],
   "last": "24 Dec 17:28",
-  "last_attempt": "2026-12-25T04:54Z",
+  "last_attempt": "2026-12-25T05:55Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "lead",
@@ -2688,8 +2693,9 @@
    "ATTEMPT 7/10 (24 Dec) - THE DISTANCE-TO-CLEAN ROW COUNTED VERDICTS THE CHECK CODE IN THE TREE DID NOT PRODUCE. report.py's 1/2/3+-checks-from-clean block scoped records by gverify._record_current (the docxml byte proof) only and never read checks_stamp. Measured: 4 of the 44 solo-18_displacement records (341_shipping_manifest, 334_patent_document, 362_price_list_dense, 342_packing_list) carry checks_stamp sha1:ece2ca301a924641, the PREVIOUS verify_google.py. Change: the block now also requires checks_stamp == gverify._checks_now() (legacy checks string accepted), the same rule gverify.stale_by_check() owns. Measured before: 1 check from clean 44, 2 checks 48, 3+ 124; after: 40, 41, 103 (the 32 stale-by-check records leave the distance table). regress.py --check PASS; engine untouched f909929be1cbc03c; google 28 clean, libreoffice 74 clean, refusals 0/0."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
   "attempts": 6,
