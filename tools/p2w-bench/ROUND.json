@@ -4,15 +4,28 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "11:32",
+        "claim": 1798176415.9273653,
+        "result": "none of the 17 frozen rows is held by stale evidence: 16 name documents that still fail a check their own files name; defect-group:txt-structure has earned closure for its own t16 check",
+        "role": "Explore",
+        "title": "frozen-row evidence audit"
+      },
+      {
+        "at": "11:32",
+        "claim": 1798176415.9273653,
+        "result": "the page-fit keep branch is still open after 697cd21c3; the store docxml for table-across-page-break-repeated-header alternated 50 times across 8 engines; named the bounded patch attempt 7 landed",
+        "role": "Explore",
+        "title": "measurement determinism"
+      }
+    ],
     "agents_for_claim": 1798176415.9273653
   },
-  "fixer_doing": "landed gverify manifest fallback (commit 7b6713a56); defect-group-big:ledger attempt 10/10 -> row SKIPPED, snapshot 17 -> 16 open; writing report",
-  "fixer_doing_since": 1798178243.8535058,
   "fixer_engine_at_claim": "7e51a9136",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798178243.8535063,
-  "fixer_started": 1798176415.9273653,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
