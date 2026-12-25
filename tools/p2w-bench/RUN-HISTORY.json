@@ -1135,12 +1135,18 @@
   "why_nothing": "2 attempt(s), 0 document(s) improved"
  },
  {
-  "agents": [],
-  "attempts": 2,
+  "agents": [
+   "headA-01",
+   "gateB-01"
+  ],
+  "attempts": 3,
+  "class": "",
   "docs_improved": 0,
   "ended": "(never)",
   "ended_ts": 1798206723.5683029,
   "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
   "started": "19:02",
   "started_ts": 1798205529.8031905,
   "window_for_claim": 1798205529.8031905,
@@ -1148,6 +1154,6 @@
   "ended_source": "last heartbeat",
   "duration_min": 19.9,
   "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved"
+  "why_nothing": "3 attempt(s), 0 document(s) improved"
  }
 ]
