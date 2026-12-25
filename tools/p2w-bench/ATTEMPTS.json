@@ -3238,7 +3238,7 @@
   "state": "open"
  },
  "defect-group:txt-structure": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 10:34",
@@ -3269,9 +3269,14 @@
     "at": "2026-12-25 14:18",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/6 (25 Dec, fixer slot 13:19 IST) - THE TABLE GUARD IN pageOrderByColumn: THE TAIL SCOPE IS INERT, REMOVING IT CLEARS ONE t16 AND BREAKS THAT DOCUMENT'S OWN ROWS. Change: TxtWriter.pageOrderByColumn() no longer returns the page on the first PdfToWord.Table (TxtWriter.java:788). Variant A (only a table that follows every paragraph is appended where it stands, a table between paragraphs still returns the page): built (8 s), txt corpus reconverted 244/244 on engine 4895444e, txt-structure.py --corpus 26 -> 26, the same 5 t16_columns documents (65_two_col_full_width_figure_caption, 68_journal_wide_table_spanning, Prakashan_Print_Fidelity_Handbook, eq-mixed-06, report-2col-table-spanning-both-columns) - INERT, so none of those pages carries its table at the tail. Variant B (the guard removed entirely, tables appended after the columns): built, reconverted, txt-structure 26 -> 25 (report-2col-table-spanning-both-columns clears t16_columns), row integrity 8413 of 9572 (87.9%) -> 8405 (87.8%), and regress-txt-gate.sh --jobs 4 says GATE FAILED: that same document rows 25/35 intact -> 21/35 intact, 4 rows broken, e.g. 'DECCAN PRECISION WORKS LLP INTERNAL - NOT FOR CIRCULATION' and 'in line with forecast. production.'. The one document the arm clears is the one whose rows it breaks, and .txt clean is 240 of 244 on both arms (t15-t18 are not in verify_txt's 12). REVERTED: TxtWriter.java restored, rebuilt, txt corpus reconverted at HEAD c52bbfc6, txt-structure 26, rows 8413/9572 (87.9%), txt store restored to HEAD. NEXT: the guard is not the whole blocker - the 4 remaining t16 pages need the table kept in its own position inside the reorder, not appended."
+   },
+   {
+    "at": "2026-12-25 17:27",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/6 (25 Dec, fixer slot 17:1x IST) - THE TABLE KEPT IN ITS OWN POSITION BY Y-BAND: IT CLEARS report-2col's t16_columns, THEN BREAKS ITS ROWS, AND THE STRADDLE EXEMPTION THAT REPAIRS THEM BREAKS t08 ON NINE. Change in TxtWriter.pageOrderByColumn: the `if (b instanceof PdfToWord.Table) return natural` guard replaced by a tables list (a table with NaN rowTopPt, or tables out of y order, still returns natural), and the emission rebuilt as y-bands - for each band between table tops, left pieces then right pieces, then the table itself. Built (8 s), corpus converted 244/244 on engine f909929be1cbc03c, 12 of 244 .txt moved. txt-structure.py --corpus: 26 -> 25 documents failing t15-t18; report-2col-table-spanning-both-columns t16_columns FAIL -> PASS; no other t16 change. TXT GATE (gate_metrics.py + gate_compare.py against txt-gate/baseline.json, 244 documents): GATE FAILED - 2 documents REGRESSED: report-2col rows 25/35 intact -> 21/35 (4 rows torn: y52.5 'DECCAN PRECISION WORKS LLP INTERNAL - NOT FOR CIRCULATION', y175.5, y255.9, y813.5) and newsletter-3col-header-footer rows 25/57 -> 21/57. ARM B (same band + a straddlesOneRow() exemption on the admitted path - a straddling paragraph whose left and right lines share a baseline is emitted whole, the same test appendPara's own weld uses): report-2col's rows are PRESERVED at 25/35 and its t16 stays cleared, but the .txt gate FAILS on 9 documents at t08_line_order: 27_two_column_left_short_txtpos 33->28, 54_two_column_body_full_width_header_footer 29->26, 55_sidebar_box_beside_body 41->37, 61_two_col_abstract_spanning 39->36, 66_two_col_footnotes_bottom 31->26, 67_two_col_with_sidebar 47->41, annual-review-2col-uneven-columns 44->40, journal-2col-with-footnotes 68->65, newspaper-2col-fullwidth-headline 62->58. WHY (measured, not reasoned): instrumented straddlesOneRow (-Dp2w.sdbg) and converted the 9 + report-2col: EVERY straddling paragraph in all 11 documents is L=1 R=1 lines=2, so paragraph shape cannot separate a torn row from a running head. The 9 documents' straddlers are page heads/folios ('The Kunigal Herald . 14 September 2025 . Page 1' with a right-hand 'Page 1') whose right half must stay in the right column; emitting them whole pulls the page number into the head line and costs the t08 pairs. VERDICT: NOT LANDED - OWNERSHIP 4d, both arms regress. REVERTED: TxtWriter.java restored to HEAD, engine rebuilt, corpus reconverted (0 of 244 .txt differ from HEAD), txt-structure back to 26. NEXT: the band emission is the right shape for report-2col; the straddle exemption has to be scoped to the page's own row band - a straddler that is a running head or a folio must keep being split - and that rule was not tried."
    }
   ],
-  "last_attempt": "2026-12-25T08:48Z",
+  "last_attempt": "2026-12-25T11:57Z",
   "state": "open"
  },
  "ocr-vanish-hidden": {

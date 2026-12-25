@@ -149,11 +149,26 @@ def main(argv):
         n = int(argv[argv.index("--score") + 1])
         r = subprocess.run(["python3", os.path.join(HERE, "txt_rank.py"), "--limit", str(n)],
                            capture_output=True, text=True, timeout=280)
-        tail = [l for l in r.stdout.strip().split("\n") if l.strip()][-3:]
-        for l in tail:
+        # THE EXIT CODE SAYS WHICH REFUSAL, AND THIS LINE USED TO SAY ONE FOR ALL OF THEM.
+        #
+        # txt_rank.py exits 3 for STALE MARKS, for an empty marks file and for a pass in which
+        # every row errored, and 1 for a document that got worse. Measured 25 Dec: RATCHET-TXT.json
+        # has been stamped under a different set of checks since verify_txt.py moved (af4f8f525,
+        # faf105d08), so every `txt_gate.py --score` since printed "the txt ratchet refused: a
+        # document got worse" - a cause no measurement supported, and one that points the next run
+        # at the writer instead of at the marks. Print the reason, and when it is not a regression
+        # print enough of txt_rank's own output that the reason is visible.
+        lines = [l for l in r.stdout.strip().split("\n") if l.strip()]
+        for l in lines[-3:]:
             print("  " + l.strip())
         if r.returncode != 0:
-            print("  the txt ratchet refused: a document got worse")
+            if r.returncode == 1:
+                print("  the txt ratchet refused: a document got worse")
+            else:
+                for l in lines[-8:-3]:
+                    print("  " + l.strip())
+                print("  the txt ratchet did NOT COMPARE (txt_rank exit %d) - nothing was proved"
+                      " about any document" % r.returncode)
 
     # score the state from the csv, independently of how it was produced
     rows, clean, failing = 0, 0, 0
