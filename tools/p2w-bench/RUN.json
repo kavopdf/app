@@ -6,6 +6,9 @@
  "ended": null,
  "attempts": 0,
  "kept": 0,
- "agents": [],
+ "agents": [
+  "defeA-03",
+  "defeB-03"
+ ],
  "docs_improved": 0
 }
