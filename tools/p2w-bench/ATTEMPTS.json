@@ -2522,7 +2522,7 @@
   "state": "open"
  },
  "defect-group-big:header-footer": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-24 15:53",
@@ -2540,10 +2540,15 @@
     "outcome": "reverted",
     "reason": "probe live key",
     "total": null
+   },
+   {
+    "at": "2026-12-25 06:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 3/10 (25 Dec, this run) - THE BAND-FLOOR CAP WITH THE OVERRUN TERM: THE OVERRUN TERM DOES NOT BIND AND THE CONSTRUCT MARK STILL REFUSES. Re-implemented attempt 2's cap from its finding (Ctx.pageTopGapTw = the emitted fit[0] of the page's first paragraph, set at both fit sites and reset at breakPage, the per-page reset and both rewrite resets; shaveCapTw = max(0, min(cellGrowTw, overrunTw, footBottomTw - 0.90*pageBudgetTw - (pageNo>1 ? pageTopGapTw : 0))) with overrunTw = autoTw + cellGrowTw - pageBudgetTw, applied to shaveBandGap/shaveLastGap/shaveFootRow). Built (engine 441ac2b7446131cf), corpus converted 244/244 (4.2 min), corpus-changed --record: 32 of 244 word/document.xml moved (the same 32 attempt 2 moved). MEASURED with -Dp2w.debugFlow: 326_itr_computation SHAVECAP page=1 topGapTw=350 overrunTw=1963 footBottomPt=771.9795 cap=288 FOOTERGAP grow=2848 gave=288 - overrunTw (1963) is 6.8x the cap, so the overrun term CANNOT bind; the band-floor term is the binding one on both 326 (288) and 381 (cap 488 of grow 2004), exactly as attempt 2. GOOGLE, measured on the arm build via release p2w-hfcap-25dec / gcheck --suffix hfcap25, 3 of 3 scored: balance-sheet-and-profit-loss 45/47 -> 46/47 (44_header_footer cleared, failing 18_displacement only), 381_incident_report_timeline 45/47 unchanged, 326_itr_computation 44/47 unchanged - 0 documents lose a check. regress.py --check: REFUSED on the construct ratchet only - w:before-any 326 70 (mark 69), 381 63 (mark 62) - plus 28 unmeasured documents. VARIANT B (narrower, also measured): cap ONLY shaveBandGap, leave shaveLastGap/shaveFootRow at cellGrowTw (engine 8ca01117c02e0953, 244 converted): balance-sheet's shave is the LAST-GAP path (debugFlow FOOTERGAP grow=4000 gave=4000, band branch did not fire) so the gain is lost, while 381 still rises to 63 (band branch fired, cap 488). Refuted: the band-only cap pays nothing and still raises the mark. WHY IT FAILS: any partial shave on 326/381 restores the footer paragraph's w:before attribute that HEAD's full shave had zeroed, and google_safe counts w:before-any = ANY <w:spacing ... w:before=\"...\"> attribute - its own docstring says 'not a defect on its own (Google honours it 1:1 except at a page top)'. Google is unchanged on both documents (44/47 and 45/47, 1 page each). Engine reverted to HEAD, corpus reconverted 244/244 at f909929be1cbc03c."
    }
   ],
   "last": "25 Dec 05:10",
-  "last_attempt": "2026-12-24T10:23Z",
+  "last_attempt": "2026-12-25T01:09Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "reverted"
