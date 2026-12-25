@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 4,
+ "agents": [
+  "verify variant-convert equals the product on 244 of 244",
+  "audit the gate accounting of the 17 open frozen rows"
+ ],
+ "attempts": 5,
  "class": "",
  "docs_improved": 0,
  "ended": null,

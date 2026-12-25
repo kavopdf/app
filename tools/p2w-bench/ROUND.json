@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "10:40",
+        "claim": 1798172863.9945884,
+        "result": "244/244 identical; the 8-twip difference is _page_fit; _fit_costs decides on a live render (None on a 280 s timeout keeps the fit); the store docxml for that document flips 52181ee5<->dab66ccb; a stale output dir is permanent",
+        "role": "Explore",
+        "title": "verify variant-convert equals the product on 244 of 244"
+      },
+      {
+        "at": "10:40",
+        "claim": 1798172863.9945884,
+        "result": "skip.py --status printed an id the recorder refuses (landed); defect-group-big:field has 2 attempts and 0 history; defect-group-big:encoding has no state field; field and txt-structure own no Google check",
+        "role": "Explore",
+        "title": "audit the gate accounting of the 17 open frozen rows"
+      }
+    ],
     "agents_for_claim": 1798172863.9945884
   },
   "fixer_doing": "Stage B: 3 patches landed (skip.py status id, charter count, variant-convert post-pass scope); 3 attempts recorded; writing the finding",

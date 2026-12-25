@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**25 Dec 2026 · slot 09:57 → running IST · 41 min**
+**25 Dec 2026 · slot 09:57 → running IST · 47 min**
 ## Stage, and what this run did
 
 **STAGE B.** Google refused **0 of 244** and LibreOffice refused **0 of 244** (`gverify.py --report`),
@@ -46,8 +46,16 @@ The charter every run reads first carried a stale scored count. `report.py`'s Se
 disagreement(s) - FIXER-BRIEF scored count 211 against the stores' own count". `charter.py --write` corrects the line; after it the Self-check row reads "every field agrees
 with its second source" and `charter.py --check` exits 0 ("244 PDFs, 28 clean of the stores' scored count in Google, 240 clean of 244 in txt").
 
-Patches in hand: 3. Landed: 3. Snapshot open **17 -> 17** (no frozen row closed this run). Attempts
-this run: 4 recorded, on 3 rows. No engine change; corpus untouched; `regress.py --check` PASS after
+**5. `defect-group-big:measurement`, attempt 6 of 10 - LANDED (`697cd21c3`).**
+The branch that silently decides a document's bytes. `_share5` returns `None` on a 280 s render
+timeout and `_fit_costs` then keeps the fit. Patch: retry `measure_doc` once when `share5` comes back
+`None`, and write a stderr line naming the document when the fit is kept because a render could not
+be measured. Measured: the warning fires on a docx with no source PDF; a full corpus conversion with
+the change (244 of 244, 3m43s, carriers 1381, baselines 358, page_fit 6579) is **store docxml
+identical 244, differ 0** and the warning fired on no document - a no-op on today's corpus.
+
+Patches in hand: 4. Landed: 4. Snapshot open **17 -> 17** (no frozen row closed this run). Attempts
+this run: 5 recorded, on 3 rows. No engine change; corpus untouched; `regress.py --check` PASS after
 each commit; `selfcheck.py --save` exit 0 (219 parse, 5 start, 0 broken).
 
 **Subagents: 2 deployed, both returned inside this run, neither edited a file.**
@@ -81,7 +89,7 @@ mechanism on `defect-group-big:measurement` (5/10).
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | f909929be1cbc03c |
-| Age of that measurement | 64 min |
+| Age of that measurement | 70 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **74** on the engine in the tree, **74** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -98,9 +106,9 @@ mechanism on `defect-group-big:measurement` (5/10).
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries verify variant-c, audit the gate a - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | oldest Google verdict 2026-12-23T01:03:17 (52 h ago); gate watermark: 17 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **32** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.72%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -119,6 +127,7 @@ mechanism on `defect-group-big:measurement` (5/10).
 | 10:25 | **reverted** | None/None | ATTEMPT 4/10 (25 Dec) - THE 25 DEC ATTEMPT-3 CLAIM THAT variant-convert IS NOT THE PRODUCT DOES NOT REPRODUCE. Measured: a fresh full variant-convert.py with NO props into /scratch/work/variant/headcheck2 (244 of 244 converted, 3m50s, carriers 1381, baselines 358, page_fit 6579) compared word/docume |
 | 10:25 | **reverted** | None/None | ATTEMPT 3/6 (25 Dec) - THE CHARTER EVERY RUN READS FIRST CARRIED A STALE SCORED COUNT, AND report.py's OWN SELF-CHECK WAS THE DETECTOR THAT SAID SO. Change: charter.py --write, one line - FIXER-BRIEF.md 'today 28 clean of 211 scored in Google' -> '212 scored'. Measured before: report.py Self-check r |
 | 10:36 | **reverted** | None/None | ATTEMPT 5/10 (25 Dec) - THE ARM CONVERTER RE-APPLIED ALL FIVE PASSES TO A DIRECTORY IT HAD NOT CONVERTED, AND THAT IS WHAT MADE AN ARM BUILD 'NOT THE PRODUCT'. Change: variant-convert.py's post-pass loop is scoped to the files this run converted (todo), and the tool now compares its output with the  |
+| 10:45 | **reverted** | None/None | ATTEMPT 6/10 (25 Dec) - THE BRANCH THAT SILENTLY DECIDES A DOCUMENT'S BYTES. Change: corpus-convert.py _share5 retries measure_doc once when share5 comes back None (a 280 s LibreOffice render timeout), and _fit_costs writes a stderr line naming the document when it keeps the fit because a render cou |
 
 ## Why nothing moved, in this run's own words
 
@@ -126,6 +135,8 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 ### The run before this one said
 
+>
+>
 > Two attempts this run, one landed.
 >
 > 1. defect-group-big:gate, attempt 10 of 10 (reverted). The pitch-scoped autoflow arm attempt 9's
@@ -249,18 +260,21 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `verify variant-convert equals the product on 244 of 244` | Explore | 10:40 | - | not recorded |
+| `audit the gate accounting of the 17 open frozen rows` | Explore | 10:40 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → running · 41 min |
+| Slot window | 09:57 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
+| Tool beats | 77 |
 | Longest silence | **14.6 min** — from 10:02:06, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **25 min of 39 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **33 min of 47 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -268,9 +282,9 @@ mechanism on `defect-group-big:measurement` (5/10).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `#########` |
 | build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

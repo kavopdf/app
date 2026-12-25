@@ -2864,3 +2864,10 @@
 {"t": 1798175339.792385, "ist": "10:38:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798175360.8702958, "ist": "10:39:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798175376.5695004, "ist": "10:39:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798175397.006638, "ist": "10:39:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798175403.730739, "ist": "10:40:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798175423.412583, "ist": "10:40:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798175430.1659768, "ist": "10:40:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798175716.2144687, "ist": "10:45:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798175746.3669467, "ist": "10:45:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798175762.066574, "ist": "10:46:02", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
