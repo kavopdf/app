@@ -1,44 +1,13 @@
 {
- "name": "landscape-page-inside-portrait-document",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T20:58:27",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
- "want": 3,
- "pages": 3,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 9.7,
-  "worst_dy": 76.6,
-  "med_dx": 0.5,
   "bad_pages": [
    1,
    2
   ],
-  "runs_matched": 124,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 92,
-    "n_out": 90,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 76.64,
-    "worst_over_tolerance": 31.1
-   },
-   {
-    "page": 3,
-    "runs": 15,
-    "n_out": 2,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 4.94,
-    "worst_over_tolerance": 2.21
-   }
-  ],
+  "med_dx": 0.5,
+  "med_dy": 9.7,
   "n_out": 92,
   "out_runs": [
    {
@@ -281,9 +250,43 @@
     "size": 7.4,
     "text": "34"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 5,
+    "every_run_out": false,
+    "n_out": 90,
+    "page": 2,
+    "runs": 92,
+    "worst_over_tolerance": 31.1,
+    "worst_pt": 76.64
+   },
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 2,
+    "page": 3,
+    "runs": 15,
+    "worst_over_tolerance": 2.21,
+    "worst_pt": 4.94
+   }
+  ],
+  "runs_matched": 124,
+  "worst_dy": 76.6
  },
  "docxml": "5be325745599b775bf222275b492b45e5d686458b03d4c1ccfbe5a5f2b9dd9c8",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "landscape-page-inside-portrait-document",
+ "pages": 3,
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 3
 }

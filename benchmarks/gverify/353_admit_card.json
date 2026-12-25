@@ -1,39 +1,12 @@
 {
- "name": "353_admit_card",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-25T11:00:25",
- "docxml": "df44fc8621348f183ed6a61e9a767f2a7cf1eeead84189fda5037001c4977b84",
- "passed": 42,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "18_displacement",
-  "26_text_overlap",
-  "44_header_footer",
-  "59_shape_anchor"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 6.6,
-  "worst_dy": 37.9,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 44,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 44,
-    "n_out": 38,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 37.88,
-    "worst_over_tolerance": 15.46
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 6.6,
   "n_out": 38,
   "out_runs": [
    {
@@ -264,8 +237,38 @@
     "size": 7.0,
     "text": "BLR-0441"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 38,
+    "page": 1,
+    "runs": 44,
+    "worst_over_tolerance": 15.46,
+    "worst_pt": 37.88
+   }
+  ],
+  "runs_matched": 44,
+  "worst_dy": 37.9
  },
- "engine": "1d44b3a95c7de533",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "docxml": "df44fc8621348f183ed6a61e9a767f2a7cf1eeead84189fda5037001c4977b84",
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "26_text_overlap",
+  "44_header_footer",
+  "59_shape_anchor"
+ ],
+ "name": "353_admit_card",
+ "pages": 1,
+ "passed": 42,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1d44b3a95c7de533 and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "1d44b3a95c7de533",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

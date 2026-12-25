@@ -1,10 +1,18 @@
 {
- "name": "15_stamp_on_scanned_page",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T20:43:18",
- "passed": 34,
- "total": 42,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "displacement": {
+  "bad_pages": [],
+  "med_dx": 0.0,
+  "med_dy": 0.0,
+  "n_out": 0,
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 0,
+  "worst_dy": 0
+ },
+ "docxml": "4f324ce9d742cba5ee52febb2077d4b591d91309fc54d5d8ba45c9fa9e62836f",
+ "engine": "108b18688a15b3fc",
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -15,19 +23,14 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "want": 1,
+ "name": "15_stamp_on_scanned_page",
  "pages": 1,
- "displacement": {
-  "med_dy": 0.0,
-  "worst_dy": 0,
-  "med_dx": 0.0,
-  "bad_pages": [],
-  "runs_matched": 0,
-  "pages": [],
-  "n_out": 0,
-  "out_runs": []
- },
- "docxml": "4f324ce9d742cba5ee52febb2077d4b591d91309fc54d5d8ba45c9fa9e62836f",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "passed": 34,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

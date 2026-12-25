@@ -1,24 +1,27 @@
 {
- "name": "17_three_column_widths_txtpos",
- "status": "ok",
- "rc": 0,
  "at": "2026-12-23T20:43:26",
- "passed": 42,
- "total": 42,
- "failed": [],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 1.5,
-  "worst_dy": 1.7,
-  "med_dx": -0.4,
   "bad_pages": [],
-  "runs_matched": 42,
-  "pages": [],
+  "med_dx": -0.4,
+  "med_dy": 1.5,
   "n_out": 0,
-  "out_runs": []
+  "out_runs": [],
+  "pages": [],
+  "runs_matched": 42,
+  "worst_dy": 1.7
  },
  "docxml": "8736dc402e1c2e900e8e09a618d8017bf08da4b9c1f7bd10540f978824c78364",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [],
+ "name": "17_three_column_widths_txtpos",
+ "pages": 1,
+ "passed": 42,
+ "rc": 0,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

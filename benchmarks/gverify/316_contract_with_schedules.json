@@ -1,35 +1,12 @@
 {
- "name": "316_contract_with_schedules",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-25T07:00:33",
- "docxml": "2e5d3af6eec34dbd0c329e6fbe983ffea0c9f42d7a6916be6931ec868221b0f3",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 7.6,
-  "worst_dy": 34.3,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 42,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 42,
-    "n_out": 30,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 34.3,
-    "worst_over_tolerance": 12.25
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 7.6,
   "n_out": 30,
   "out_runs": [
    {
@@ -212,8 +189,34 @@
     "size": 9.5,
     "text": "shall be charged at the prevailing rate."
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 30,
+    "page": 1,
+    "runs": 42,
+    "worst_over_tolerance": 12.25,
+    "worst_pt": 34.3
+   }
+  ],
+  "runs_matched": 42,
+  "worst_dy": 34.3
  },
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "docxml": "2e5d3af6eec34dbd0c329e6fbe983ffea0c9f42d7a6916be6931ec868221b0f3",
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "316_contract_with_schedules",
+ "pages": 1,
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

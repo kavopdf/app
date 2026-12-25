@@ -1,37 +1,12 @@
 {
- "name": "gst-invoice-with-qr-code",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T20:56:49",
- "passed": 43,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "26_text_overlap",
-  "59_shape_anchor",
-  "66_table_cell_width"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 2.5,
-  "worst_dy": 16.5,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 98,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 98,
-    "n_out": 84,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 16.53,
-    "worst_over_tolerance": 6.95
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 2.5,
   "n_out": 84,
   "out_runs": [
    {
@@ -274,9 +249,37 @@
     "size": 6.6,
     "text": "3,17,018.80"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 5,
+    "every_run_out": false,
+    "n_out": 84,
+    "page": 1,
+    "runs": 98,
+    "worst_over_tolerance": 6.95,
+    "worst_pt": 16.53
+   }
+  ],
+  "runs_matched": 98,
+  "worst_dy": 16.5
  },
  "docxml": "cf17305a7ccf40d1dcf0fb5a4e10fbb070ff1b8264b67f8bd0a9f29ba707dc81",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor",
+  "66_table_cell_width"
+ ],
+ "name": "gst-invoice-with-qr-code",
+ "pages": 1,
+ "passed": 43,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

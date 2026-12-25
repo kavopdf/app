@@ -1,44 +1,12 @@
 {
- "name": "69_two_col_legal_numbered_clauses",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T20:51:38",
- "passed": 31,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "10_font_sizes",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "38_list_markers",
-  "43_within_10pt_x",
-  "44_header_footer",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 54.8,
-  "worst_dy": 84.6,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 11,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 11,
-    "n_out": 11,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 84.56,
-    "worst_over_tolerance": 28.42
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 54.8,
   "n_out": 11,
   "out_runs": [
    {
@@ -107,9 +75,44 @@
     "size": 12.0,
     "text": "AGREEMENT FOR SUPPLY OF GREY FABRIC"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 11,
+    "page": 1,
+    "runs": 11,
+    "worst_over_tolerance": 28.42,
+    "worst_pt": 84.56
+   }
+  ],
+  "runs_matched": 11,
+  "worst_dy": 84.6
  },
  "docxml": "a171f367cda570b6b84352f1879f4686e97e46981c441da7357b7cb9ebbe8536",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "04_chars_missing",
+  "10_font_sizes",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "38_list_markers",
+  "43_within_10pt_x",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "69_two_col_legal_numbered_clauses",
+ "pages": 1,
+ "passed": 31,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 42,
+ "want": 1
 }

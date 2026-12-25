@@ -1,39 +1,7 @@
 {
- "name": "041122-Account_Opening_Form",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-24T01:30:02",
- "passed": 26,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "10_font_sizes",
-  "14_filled_shapes",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "32_stroke_lines",
-  "34a_span_size_match",
-  "37_super_subscript",
-  "38_list_markers",
-  "42_justification_edges",
-  "43_within_10pt_x",
-  "44_header_footer",
-  "45_char_accuracy",
-  "47_margins",
-  "59_shape_anchor",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "65_table_span_down",
-  "66_table_cell_width"
- ],
- "want": 9,
- "pages": 9,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": -113.0,
-  "worst_dy": 621.1,
-  "med_dx": -0.3,
   "bad_pages": [
    0,
    1,
@@ -45,90 +13,8 @@
    7,
    8
   ],
-  "runs_matched": 841,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 227,
-    "n_out": 226,
-    "budget": 12,
-    "every_run_out": false,
-    "worst_pt": 483.55,
-    "worst_over_tolerance": 219.86
-   },
-   {
-    "page": 2,
-    "runs": 93,
-    "n_out": 93,
-    "budget": 5,
-    "every_run_out": true,
-    "worst_pt": 591.42,
-    "worst_over_tolerance": 281.63
-   },
-   {
-    "page": 3,
-    "runs": 25,
-    "n_out": 24,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 58.53,
-    "worst_over_tolerance": 27.87
-   },
-   {
-    "page": 4,
-    "runs": 119,
-    "n_out": 119,
-    "budget": 6,
-    "every_run_out": true,
-    "worst_pt": 393.13,
-    "worst_over_tolerance": 184.18
-   },
-   {
-    "page": 5,
-    "runs": 69,
-    "n_out": 69,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 616.27,
-    "worst_over_tolerance": 265.77
-   },
-   {
-    "page": 6,
-    "runs": 65,
-    "n_out": 65,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 621.12,
-    "worst_over_tolerance": 224.99
-   },
-   {
-    "page": 7,
-    "runs": 24,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 474.93,
-    "worst_over_tolerance": 135.69
-   },
-   {
-    "page": 8,
-    "runs": 121,
-    "n_out": 99,
-    "budget": 7,
-    "every_run_out": false,
-    "worst_pt": 78.2,
-    "worst_over_tolerance": 22.34
-   },
-   {
-    "page": 9,
-    "runs": 98,
-    "n_out": 98,
-    "budget": 5,
-    "every_run_out": true,
-    "worst_pt": 217.77,
-    "worst_over_tolerance": 103.7
-   }
-  ],
+  "med_dx": -0.3,
+  "med_dy": -113.0,
   "n_out": 812,
   "out_runs": [
    {
@@ -371,9 +257,126 @@
     "size": 6.5,
     "text": "Payment of Interest"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 12,
+    "every_run_out": false,
+    "n_out": 226,
+    "page": 1,
+    "runs": 227,
+    "worst_over_tolerance": 219.86,
+    "worst_pt": 483.55
+   },
+   {
+    "budget": 5,
+    "every_run_out": true,
+    "n_out": 93,
+    "page": 2,
+    "runs": 93,
+    "worst_over_tolerance": 281.63,
+    "worst_pt": 591.42
+   },
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 24,
+    "page": 3,
+    "runs": 25,
+    "worst_over_tolerance": 27.87,
+    "worst_pt": 58.53
+   },
+   {
+    "budget": 6,
+    "every_run_out": true,
+    "n_out": 119,
+    "page": 4,
+    "runs": 119,
+    "worst_over_tolerance": 184.18,
+    "worst_pt": 393.13
+   },
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 69,
+    "page": 5,
+    "runs": 69,
+    "worst_over_tolerance": 265.77,
+    "worst_pt": 616.27
+   },
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 65,
+    "page": 6,
+    "runs": 65,
+    "worst_over_tolerance": 224.99,
+    "worst_pt": 621.12
+   },
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 19,
+    "page": 7,
+    "runs": 24,
+    "worst_over_tolerance": 135.69,
+    "worst_pt": 474.93
+   },
+   {
+    "budget": 7,
+    "every_run_out": false,
+    "n_out": 99,
+    "page": 8,
+    "runs": 121,
+    "worst_over_tolerance": 22.34,
+    "worst_pt": 78.2
+   },
+   {
+    "budget": 5,
+    "every_run_out": true,
+    "n_out": 98,
+    "page": 9,
+    "runs": 98,
+    "worst_over_tolerance": 103.7,
+    "worst_pt": 217.77
+   }
+  ],
+  "runs_matched": 841,
+  "worst_dy": 621.1
  },
  "docxml": "c96e09a794291ea8741b819f29cdd338eea2bbf64d57bba1dfff272734b1251e",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "14_filled_shapes",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "32_stroke_lines",
+  "34a_span_size_match",
+  "37_super_subscript",
+  "38_list_markers",
+  "42_justification_edges",
+  "43_within_10pt_x",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "65_table_span_down",
+  "66_table_cell_width"
+ ],
+ "name": "041122-Account_Opening_Form",
+ "pages": 9,
+ "passed": 26,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 9
 }

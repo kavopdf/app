@@ -1,34 +1,12 @@
 {
- "name": "legal-pleading-us-01",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T20:58:29",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
- ],
- "want": 2,
- "pages": 2,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": -2.4,
-  "worst_dy": 7.7,
-  "med_dx": 0.1,
   "bad_pages": [
    1
   ],
-  "runs_matched": 112,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 56,
-    "n_out": 25,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 7.67,
-    "worst_over_tolerance": 2.19
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": -2.4,
   "n_out": 25,
   "out_runs": [
    {
@@ -181,9 +159,34 @@
     "size": 10.0,
     "text": "4"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 25,
+    "page": 2,
+    "runs": 56,
+    "worst_over_tolerance": 2.19,
+    "worst_pt": 7.67
+   }
+  ],
+  "runs_matched": 112,
+  "worst_dy": 7.7
  },
  "docxml": "e16bca1caf593672283f046f51544d8a7d69a5a4375cf589d2a79115f9a7e778",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "legal-pleading-us-01",
+ "pages": 2,
+ "passed": 41,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 42,
+ "want": 2
 }

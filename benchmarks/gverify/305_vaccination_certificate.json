@@ -1,42 +1,12 @@
 {
- "name": "305_vaccination_certificate",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-25T02:03:23",
- "docxml": "110fce4e0665c63d96f5edab1ee6b8c62dc5e44062a60f7e16681642c0bd95a4",
- "passed": 39,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "34b_span_colour_match",
-  "34c_span_weight_match",
-  "43_within_10pt_x",
-  "45_char_accuracy"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 14.4,
-  "worst_dy": 47.9,
-  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 49,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 38,
-    "n_out": 33,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 47.89,
-    "worst_over_tolerance": 17.1
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": 14.4,
   "n_out": 33,
   "out_runs": [
    {
@@ -237,8 +207,41 @@
     "size": 7.5,
     "text": "Government of India  |  Certificate of C"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 33,
+    "page": 1,
+    "runs": 38,
+    "worst_over_tolerance": 17.1,
+    "worst_pt": 47.89
+   }
+  ],
+  "runs_matched": 49,
+  "worst_dy": 47.9
  },
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "docxml": "110fce4e0665c63d96f5edab1ee6b8c62dc5e44062a60f7e16681642c0bd95a4",
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "34b_span_colour_match",
+  "34c_span_weight_match",
+  "43_within_10pt_x",
+  "45_char_accuracy"
+ ],
+ "name": "305_vaccination_certificate",
+ "pages": 1,
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }

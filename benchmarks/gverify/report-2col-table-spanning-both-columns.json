@@ -1,34 +1,12 @@
 {
- "name": "report-2col-table-spanning-both-columns",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-23T21:00:12",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
- "want": 1,
- "pages": 1,
+ "checks_stamp": "sha1:a0450d9e7ef144a0",
  "displacement": {
-  "med_dy": 1.7,
-  "worst_dy": 5.1,
-  "med_dx": -0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 90,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 90,
-    "n_out": 19,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 5.09,
-    "worst_over_tolerance": 1.84
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 1.7,
   "n_out": 19,
   "out_runs": [
    {
@@ -145,9 +123,34 @@
     "size": 7.6,
     "text": "Q2 FY 2026-27  \u00b7  Prepared for the Manag"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 5,
+    "every_run_out": false,
+    "n_out": 19,
+    "page": 1,
+    "runs": 90,
+    "worst_over_tolerance": 1.84,
+    "worst_pt": 5.09
+   }
+  ],
+  "runs_matched": 90,
+  "worst_dy": 5.1
  },
  "docxml": "9c87809d652b7f2504da116747ecff23fe52ffad64d4aaddd2da9d9ae2007592",
- "engine": "f909929be1cbc03c",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "108b18688a15b3fc",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "report-2col-table-spanning-both-columns",
+ "pages": 1,
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-25T19:03Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "f909929be1cbc03c",
+ "status": "ok",
+ "total": 47,
+ "want": 1
 }
