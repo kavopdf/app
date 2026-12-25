@@ -10,5 +10,8 @@
  "kept": 0,
  "started": "13:27",
  "started_ts": 1798185455.270022,
- "window_for_claim": 1798185455.270022
+ "window_for_claim": 1798185455.270022,
+ "obstacles_cleared": 0,
+ "needs_human": 0,
+ "class": ""
 }

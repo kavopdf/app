@@ -6,48 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:09 | fixer | build-engine | started |
-| 25 Dec 07:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:09 | fixer | build-engine | started |
-| 25 Dec 07:09 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:10 | fixer | build-engine | started |
-| 25 Dec 07:10 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:11 | fixer | build-engine | started |
-| 25 Dec 07:11 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:12 | fixer | build-engine | started |
-| 25 Dec 07:12 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:45 | fixer | build-engine | started |
-| 25 Dec 07:45 | fixer | build-engine | engine built in 7s |
-| 25 Dec 07:48 | classifier | build-engine | started |
-| 25 Dec 07:48 | classifier | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:49 | classifier | build-engine | started |
-| 25 Dec 07:49 | classifier | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:49 | classifier | build-engine | started |
-| 25 Dec 07:49 | classifier | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:49 | classifier | build-engine | started |
-| 25 Dec 07:49 | classifier | build-engine | engine unchanged, compile skipped |
-| 25 Dec 07:58 | fixer | build-engine | started |
-| 25 Dec 07:59 | fixer | build-engine | engine built in 7s |
-| 25 Dec 07:59 | fixer | build-engine | started |
-| 25 Dec 07:59 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:00 | fixer | build-engine | started |
-| 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:00 | fixer | build-engine | started |
-| 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:00 | fixer | build-engine | started |
-| 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:00 | fixer | build-engine | started |
-| 25 Dec 08:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:00 | fixer | build-engine | started |
-| 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:01 | fixer | build-engine | started |
-| 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:01 | fixer | build-engine | started |
-| 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:01 | fixer | build-engine | started |
-| 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 25 Dec 08:01 | fixer | build-engine | started |
 | 25 Dec 08:01 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 08:02 | fixer | build-engine | started |
 | 25 Dec 08:02 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +364,45 @@
 | 25 Dec 15:42 | fixer | build-engine | engine unchanged, compile skipped |
 | 25 Dec 15:42 | fixer | build-engine | started |
 | 25 Dec 15:42 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:00 | fixer | build-engine | started |
+| 25 Dec 17:00 | fixer | build-engine | engine built in 7s |
+| 25 Dec 17:02 | fixer | build-engine | started |
+| 25 Dec 17:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:02 | fixer | build-engine | started |
+| 25 Dec 17:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:02 | fixer | build-engine | started |
+| 25 Dec 17:02 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:02 | fixer | claim | fixer claimed the slot |
+| 25 Dec 17:03 | fixer | build-engine | started |
+| 25 Dec 17:03 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:03 | fixer | build-engine | started |
+| 25 Dec 17:03 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:03 | fixer | stale-claim | fixer slot was stale (86 min) - the previous run ended without releasing it |
+| 25 Dec 17:16 | fixer | build-engine | started |
+| 25 Dec 17:16 | fixer | build-engine | engine built in 8s |
+| 25 Dec 17:16 | fixer | build-engine | started |
+| 25 Dec 17:16 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:19 | fixer | build-engine | started |
+| 25 Dec 17:19 | fixer | build-engine | engine built in 7s |
+| 25 Dec 17:20 | fixer | build-engine | started |
+| 25 Dec 17:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:22 | fixer | build-engine | started |
+| 25 Dec 17:22 | fixer | build-engine | engine built in 7s |
+| 25 Dec 17:22 | fixer | build-engine | started |
+| 25 Dec 17:22 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:24 | fixer | build-engine | started |
+| 25 Dec 17:25 | fixer | build-engine | engine built in 8s |
+| 25 Dec 17:25 | fixer | build-engine | started |
+| 25 Dec 17:25 | fixer | build-engine | engine built in 8s |
+| 25 Dec 17:25 | fixer | build-engine | started |
+| 25 Dec 17:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:28 | fixer | build-engine | started |
+| 25 Dec 17:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:28 | fixer | build-engine | started |
+| 25 Dec 17:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:28 | fixer | build-engine | started |
+| 25 Dec 17:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:28 | fixer | build-engine | started |
+| 25 Dec 17:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 25 Dec 17:28 | fixer | build-engine | started |
+| 25 Dec 17:28 | fixer | build-engine | engine unchanged, compile skipped |
