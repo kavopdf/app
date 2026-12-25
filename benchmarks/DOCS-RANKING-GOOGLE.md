@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       28
-    failing at least one     184
+    failing at least one     191
     not scored (page count)  0
-    on another engine        32   <- their verdict is not this engine's
+    on another engine        25   <- their verdict is not this engine's
     engine                   f909929be1cbc03c
 
 ## Distance to clean
@@ -17,21 +17,19 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 40 |
+| 1 | 42 |
 | 2 | 41 |
-| 3 | 34 |
-| 4 | 16 |
-| 5 | 13 |
-| 6 | 9 |
+| 3 | 38 |
+| 4 | 17 |
+| 5 | 14 |
+| 6 | 10 |
 | 7 | 9 |
 | 8 | 6 |
 | 9 | 3 |
 | 10 | 4 |
 | 11 | 5 |
 | 12 | 1 |
-| 19 | 1 |
 | 21 | 1 |
-| 23 | 1 |
 
 ## Every failing document, cheapest first
 
@@ -49,6 +47,8 @@ A document with one check left is finished outright by one class fix. This is th
 | `320_balance_sheet_statutory` | **1** | `18_displacement` |
 | `321_auditors_report` | **1** | `18_displacement` |
 | `325_demat_holdings_statement` | **1** | `18_displacement` |
+| `334_patent_document` | **1** | `18_displacement` |
+| `342_packing_list` | **1** | `18_displacement` |
 | `370_offer_letter` | **1** | `18_displacement` |
 | `374_org_chart` | **1** | `18_displacement` |
 | `402_calendar_month_grid` | **1** | `18_displacement` |
@@ -122,6 +122,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `306_clinical_protocol_synopsis` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
 | `314_tender_rfp_boq` | **3** | `18_displacement`, `42_justification_edges`, `63_table_rows` |
 | `317_rti_response` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
+| `326_itr_computation` | **3** | `18_displacement`, `60_text_column_right_edge`, `63_table_rows` |
+| `350_question_paper` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
+| `363_warranty_card` | **3** | `18_displacement`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `365_recipe_card` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `375_attendance_register` | **3** | `18_displacement`, `43_within_10pt_x`, `47_margins` |
 | `390_wide_data_appendix` | **3** | `18_displacement`, `47_margins`, `66_table_cell_width` |
 | `391_survey_questionnaire_grid` | **3** | `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
@@ -157,8 +161,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `06_rect_paid_stamp_red_transparent` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `59_shape_anchor` |
 | `11_stamp_with_signature_image` | **4** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy` |
 | `28_value_overflows_cell_txtpos` | **4** | `18_displacement`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
+| `344_customs_declaration` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `60_text_column_right_edge` |
+| `360_restaurant_menu` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `38_faux_bold_italic_synthesised` | **4** | `04_chars_missing`, `18_displacement`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `406_passport_mrz_page` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `40_devanagari_shaping_font` | **4** | `17_matched_runs`, `18_displacement`, `38_list_markers`, `47_margins` |
 | `601_fillable_admission_form` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `51_field_values` |
@@ -171,6 +176,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `05_round_company_seal_curved_text` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `45_char_accuracy`, `59_shape_anchor` |
 | `311_fir_police_form` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `312_affidavit_stamp_paper` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `60_text_column_right_edge` |
+| `352_certificate_ornate_border` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy` |
 | `380_runbook_terminal_output` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins`, `59_shape_anchor` |
 | `39_small_caps_letter_spacing` | **5** | `18_displacement`, `25_invisible_text`, `26_text_overlap`, `43_within_10pt_x`, `47_margins` |
 | `405_sheet_music_lyrics` | **5** | `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `46_text_crossing_rule`, `60_text_column_right_edge` |
@@ -187,6 +193,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `13_stamp_non_english` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `14_stamp_chars_positioned_td` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `20_numbered_list_separate_column_txtpos` | **6** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
+| `371_experience_certificate` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `78_mixed_english_devanagari_line` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `script-bengali-02` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
@@ -218,9 +225,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `eq-matrix-05` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `38_list_markers`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `eq-mixed-06` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `322_mutual_fund_factsheet` | **12** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `Prakashan_Print_Fidelity_Handbook` | **19** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `25_invisible_text`, `26_text_overlap`, `32_stroke_lines`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `52_outline`, `53_embedded_faces`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `041122-Account_Opening_Form` | **21** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `65_table_span_down`, `66_table_cell_width` |
-| `Account_Opening_Form_Fillable_filled` | **23** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `42_justification_edges`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `51_field_values`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows`, `65_table_span_down`, `66_table_cell_width` |
 
 ## Clean
 
@@ -259,36 +264,29 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
-| `318_court_summons_form` | `64b0ff96fafdab9b` |
+| `318_court_summons_form` | `1d44b3a95c7de533` |
 | `324_loan_amortisation_schedule` | `f4e0d0b33f6d2398` |
-| `326_itr_computation` | `64b0ff96fafdab9b` |
-| `330_cad_drawing_sheet` | `64b0ff96fafdab9b` |
+| `330_cad_drawing_sheet` | `1d44b3a95c7de533` |
 | `331_pid_diagram` | `64b0ff96fafdab9b` |
 | `332_bom_on_drawing` | `64b0ff96fafdab9b` |
 | `333_datasheet_spec_tables` | `64b0ff96fafdab9b` |
-| `334_patent_document` | `64b0ff96fafdab9b` |
 | `335_msds_safety_data_sheet` | `64b0ff96fafdab9b` |
 | `33_sans_nondefault_body` | `64b0ff96fafdab9b` |
-| `340_bill_of_lading` | `64b0ff96fafdab9b` |
+| `340_bill_of_lading` | `1d44b3a95c7de533` |
 | `341_shipping_manifest` | `f4e0d0b33f6d2398` |
-| `342_packing_list` | `64b0ff96fafdab9b` |
-| `343_air_waybill` | `64b0ff96fafdab9b` |
-| `344_customs_declaration` | `64b0ff96fafdab9b` |
+| `343_air_waybill` | `1d44b3a95c7de533` |
 | `34_monospace_document` | `64b0ff96fafdab9b` |
-| `350_question_paper` | `64b0ff96fafdab9b` |
 | `351_omr_answer_sheet` | `64b0ff96fafdab9b` |
-| `352_certificate_ornate_border` | `64b0ff96fafdab9b` |
-| `353_admit_card` | `64b0ff96fafdab9b` |
+| `353_admit_card` | `1d44b3a95c7de533` |
 | `35_four_typefaces_one_page` | `64b0ff96fafdab9b` |
-| `360_restaurant_menu` | `64b0ff96fafdab9b` |
 | `361_product_catalogue_grid` | `64b0ff96fafdab9b` |
 | `362_price_list_dense` | `ded5e02b6021dfbd` |
-| `363_warranty_card` | `64b0ff96fafdab9b` |
 | `364_event_ticket` | `64b0ff96fafdab9b` |
-| `365_recipe_card` | `64b0ff96fafdab9b` |
 | `36_embedded_subset_font` | `ded5e02b6021dfbd` |
-| `371_experience_certificate` | `64b0ff96fafdab9b` |
 | `372_timesheet_grid` | `64b0ff96fafdab9b` |
-| `373_leave_application_form` | `64b0ff96fafdab9b` |
+| `373_leave_application_form` | `1d44b3a95c7de533` |
+| `404_sudoku_grid` | `1d44b3a95c7de533` |
+| `Account_Opening_Form_Fillable_filled` | `1d44b3a95c7de533` |
 | `mutual-fund-statement` | `64b0ff96fafdab9b` |
+| `Prakashan_Print_Fidelity_Handbook` | `1d44b3a95c7de533` |
 
