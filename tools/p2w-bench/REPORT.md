@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:55 → running IST · 35 min**
+**26 Dec 2026 · slot 21:55 → 22:33 IST · 38 min**
 
 
 ## Clean count
@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 295 min |
-| STALE | newest measurement is 295 min old (limit 180) |
+| Age of that measurement | 298 min |
+| STALE | newest measurement is 298 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -26,7 +26,7 @@
 
 | Check-instances passing | **9820** of 10639 (92.3%) on 244 documents |
 | Check-instances still failing | **819** |
-| Kept attempts vs documents clean | **42** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **43** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
@@ -85,50 +85,13 @@
 > lever is spent and refuted, and no one of them fixed alone makes a document clean. Stage B from here
 > is attempt-limit work: column 3/10, encoding 3/10, field 3/10, font 3/10, table 5/10, stamp 4/10,
 > image 2/6.
-
-### The run before this one said
-
-> One attempt, reverted, on the last frozen row that still had an untried lever named in a finding.
 >
-> **`defect-group-big:chars-missing` attempt 9/10 — the per-line placement test in the hoist flush.**
-> Base: `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch` (the arm attempts 7 and 8 measured).
-> The change is one predicate inside `DocxWriter.flushHoist0()`: before a held group is written by
-> `flowFromBox`/`flowRow`, compare the flow's own top `flowTopPt(ctx)` with the group's own top
-> `b.y - LINE_BASE * hairlinePt(b.size)`; where the flow has already walked past that top by
-> `ZERO_GAP_FLOOR_PT` (6 pt) the group is **withheld** and written with `anchorBox` — the wps:txbx
-> box HEAD writes — instead of a flowed line. That is the `ZERO_GAP_ANCHOR` condition applied per
-> hoisted line: the arm turns that rule off for hoisted lines (`!ctx.inHoist` at both sites) and it is
-> the only escape a NEGATIVE gap has, so a hoisted line above the flow lands low by the whole
-> overshoot. A read-only sub-agent (`defeA-02`) read the code and confirmed the negative-gap route;
-> it also refuted the "line box taller than the pitch" story (a hairline box caps the error at
-> 0.65 pt, below both lost checks' thresholds).
->
-> Measured: engine `118f257dd2e6ab53`, corpus 244/244 converted (4.0 min), **32 of 244**
-> `word/document.xml` moved (the same 32 as attempt 8), all 32 measured in Google
-> (`gcheck`, release `p2w-hoist-withhold-26dec`, suffixes `hw26a/b/c/d`): **36 checks gained on 13
-> documents, 5 lost on 5, and Google page-count refusals 0 → 6** — `322_mutual_fund_factsheet`,
-> `330_cad_drawing_sheet`, `Prakashan_Print_Fidelity_Handbook`, `academic-paper-ieee-2col-abstract`,
-> `legal-lineno-table-04`, `magazine-2col-pullquote-spanning`. LibreOffice on the same 26: 8 documents
-> lose, 3 gain. `regress.py --check` refused on the five lost checks, so it was reverted: engine back
-> to `658d89848a3cca19`, corpus reconverted, `gverify.py --report` google 28 / libreoffice 75 /
-> refused 0 of 244 on both gates, `regress.py --check` PASS.
->
-> **Why nothing moved.** The withhold makes the page count WORSE, not better: 6 refusals against
-> attempt 8's 3 and attempt 6's 1. So the negative-gap lines are not the refusal mechanism, and a
-> withheld box at its own y costs the page more than the hoisted flowed line it replaces. The three
-> narrowings tried on this arm now cover page budget (attempt 7), single-line boxes (attempt 8) and
-> per-line placement (attempt 9); none separates the refusers. The row is at 9 of 10 — one attempt
-> left, and no finding names a new mechanism for it.
->
-> **What the second sub-agent measured (`defeB-03`), and it is the fact this stage has been missing.**
-> Computed over the 244 Google records: **no one of the 8 open frozen rows, fixed alone, makes any
-> document clean — 0 for every row.** `18_displacement` alone would take Google clean 28 → 73 (208
-> documents fail it; 45 fail it and nothing else), and it has been PARKED since 06 Dec at 43
-> attempts, "no progress in the last 12 attempts". So Stage B can burn its remaining 44 attempts to
-> their limits and the clean count will still read 28: the gate that stands between Stage B and Stage
-> C is a class that is skipped, not a row that is frozen.
-
-Accounts share 36% of their significant words - a different account (the cut is 50%).
+> **Stage D, pipeline (not gated by the snapshot):** `ATTEMPTS.json` `defect-group:image` attempt 1
+> read `outcome: reverted` while its own reason says LANDED and the change is in HEAD —
+> `FIXED_ZIP_TIME` at `DocxWriter.java:2045`, commit `6ba32cd79`. Corrected to `kept` with
+> `outcome_corrected_why`, the same repair the `defect-group-big:stamp` row got on 26 Dec. No attempt
+> was added and no state changed; the snapshot still reads 7 open. `selfcheck.py --save` after this
+> run's commits: 0 tools broken.
 
 ## The txt
 
@@ -152,12 +115,12 @@ Accounts share 36% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 21:55 → running · 35 min |
+| Slot window | 21:55 → 22:33 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 52 |
+| Tool beats | 62 |
 | Longest silence | **12.0 min** — from 21:57:30, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **28 min of 38 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -165,8 +128,8 @@ Accounts share 36% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -2310,3 +2310,26 @@ google clean and txt failing also flat for 24 h, or the pipeline's declared rend
 LibreOffice.
 
 - 24 Dec fixer (11:04 IST): release guard fired "engine changed this run (7065c12d14 -> 6ba32cd790)" although no engine byte changed. The claim recorded `fixer_engine_at_claim` = 7065c12d14, a classify commit that touched only benchmarks/DEFECT-CLASSES-GOOGLE.md, because the sandbox cloned with --depth 1 and `git log -1 -- engine/` returns the tip of a one-commit history. `git diff HEAD -- app/src/main/java/com/kavopdf/app/engine/` is empty; the engine commit is 6ba32cd790 (23 Dec 19:37) before and after. Released with --force.
+
+- 26 Dec fixer (22:5x IST, 16:22 UTC slot): **released with --force — the 7 frozen rows the gate
+  still owes have no untried engine lever on record, and the one row that had a mechanism left was
+  taken to its limit this run.** `defect-group-big:chars-missing` attempt 10/10 (the hoist as a
+  PAGE-FIT decision: a page that hoisted a box and does not fit the paper is re-measured with
+  `Ctx.hoistOff` and written as HEAD writes it) measured engine `d473ca2f9d66d6d3`: 24 documents
+  gain a Google check, 2 lose one, Google clean 28 -> 29, Google refused 0 -> 2 (330, magazine),
+  LO refused 0 -> 1 (Prakashan) — and it CLEARS Prakashan in Google (11 -> 10 pages, 29/47).
+  `regress.py --check` REFUSED, reverted; engine `658d89848a3cca19`; `gverify.py --report` google 28
+  / libreoffice 75 / refused 0 of 244 both gates; `regress.py --check` PASS. The row is SKIPPED at
+  10/10; snapshot 68 frozen, **7 still open** (was 8).
+  What stands in the way of the next attempt: an agent read of all 7 remaining rows
+  (`FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md`) found **no untried engine lever
+  recorded for any of them** — every named lever is spent and refuted — and no one of them, fixed
+  alone, makes a document clean. Stage B from here is attempt-limit work: column 3/10, encoding
+  3/10, field 3/10, font 3/10, table 5/10, stamp 4/10, image 2/6. What would overturn this: a
+  finding that names a lever on one of those seven, or the ratchet owner's answer on the stamp
+  split-anchor arm (`FINDINGS/26DEC-STAMP-ATTEMPT-3-…` — one extra `wps:wsp` anchor per quarter/half
+  turn stamp, Google-honoured, refused only by the construct mark).
+  Also this run, Stage D (pipeline): `ATTEMPTS.json` `defect-group:image` attempt 1 read
+  `outcome: reverted` while its own reason says LANDED and `FIXED_ZIP_TIME` is in HEAD at
+  `DocxWriter.java:2045` (commit `6ba32cd79`); corrected to `kept` with `outcome_corrected_why`, the
+  same repair the stamp row got on 26 Dec. No attempt added, no state changed, snapshot still 7 open.

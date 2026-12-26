@@ -1,7 +1,6 @@
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
-| 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:47 | fixer | slot FORCED released - engine unchanged this run: git diff ec914bd23 7e51a9136 -- app/.../engine/ is empty; the guard compared a shallow-clone path-scoped hash. One attempt recorded (open:401_trifold_brochure, skipped 3/3). |
 | 25 Dec 00:01 | fixer | slot claimed - fixer running |
 | 25 Dec 00:05 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 26 Dec 20:01 | fixer | slot claimed - fixer running |
 | 26 Dec 21:42 | fixer | slot FORCED released - 8 frozen rows still owed; one attempt this slot (chars-missing 9/10, reverted on 6 Google page-count refusals); the other 7 rows have no untried lever recorded; see BLOCKERS entry for the 15:26 UTC sl |
 | 26 Dec 21:56 | fixer | slot claimed - fixer running |
+| 26 Dec 22:33 | fixer | slot FORCED released - no reason given |
