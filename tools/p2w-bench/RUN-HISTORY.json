@@ -1192,7 +1192,9 @@
  {
   "agents": [
    "defecolourA-01",
-   "defestampA-01"
+   "defestampA-01",
+   "frozen-row closability audit",
+   "field row next lever read"
   ],
   "attempts": 2,
   "class": "",
