@@ -2344,7 +2344,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (108b18688a15b3fc): the group's own check is 50_annotation_text - the only check id carrying the group key - and it fails on 0 of 244 documents in the Google store (244 records with a failed list, 0 name it). The only corpus document that carries annotation text is 600_reviewed_invoice_with_annotations (census in FINDINGS/23DEC-CHECK-50-GRADES-THE-PRINTED-ANNOTATION...: 'docs with annotation content: 1'), and its record is 39 of 44 with 50_annotation_text passing since attempt 1 of this row landed on 23 Dec. So the defect the group's 24 files describe is measured absent from the corpus; the 15 documents the files name still fail other checks (18_displacement, 04_chars_missing, ...) which belong to other rows. This is the same verified-closed skip the pipeline recorded for defect-group-closed:line-order on 23 Dec."
  },
  "defect-group-big:chars-missing": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 23:47",
@@ -2365,9 +2365,14 @@
     "at": "2026-12-26 07:47",
     "outcome": "reverted",
     "reason": "--reverted"
+   },
+   {
+    "at": "2026-12-26 08:37",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (26 Dec, fixer 08:0x IST slot) - THE IN-PLACE HOIST FLUSH CLEARS FOUR OF THE FIVE REFUSALS AND ADDS ONE. Built on attempt 4's base (07 Dec port + Ctx.inStamp): (1) flushHoist inside the block loop before emitBlock when hoistTopY(ctx) < blockTop(block) and hoistTopY >= flowTopPt (new hoistTopY: the held ctx.hoistY values are baselines, blockTop is a box top); (2) '&& !ctx.inHoist' on the four gap-cap anchor branches (flowFromBox x2, flowRow x2). Built engine 4f82ace98bf65da7, corpus converted 244/244, corpus-changed --record: 32 of 244 docxml moved (same 32 as attempt 4). Google measured for ALL 32 (gcheck --tag p2w-hoistinplace-26dec --suffix hip26): Google CLEAN 28 -> 29 (20_numbered_list_separate_column_txtpos 36/42 -> 42/42), Google REFUSED 0 -> 1. The 5 attempt-4 refusals are gone (322 35->40/47, 330 43->44/47, 331 33->31/42, eq-matrix-05 31->29/42, magazine 33->35/42, all 1 page); the ONE refusal is Prakashan_Print_Fidelity_Handbook 11 pages for 10. 10 documents gain, 5 lose (331 -2, eq-matrix-05 -2, 400 -1, 65 -1, legal-lineno -1). TWO NARROWED FORMS MEASURED AND REFUSED: B = same without the !ctx.inHoist cap guard (engine 225dc2db4a069169, gcheck --tag p2w-hoistinplaceB-26dec --suffix hipB26) -> 3 REFUSED (330, 331, magazine), Prakashan 10 pages; the cap guard is load-bearing. C = A plus a flow-gap scope on the hoist (leave a box a box when its top sits > gapCapTw below the flow; engine f6bf8ca434a9ed07, --tag p2w-hoistinplaceC-26dec --suffix hipC26) -> Prakashan clears, 330 REFUSED. Neither lands. Engine reverted to 108b18688a15b3fc, corpus reconverted, corpus-changed --record 0 changed, benchmarks/ restored to HEAD, regress.py --check PASS. Finding: FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-5-THE-IN-PLACE-HOIST-FLUSH-CLEARS-FOUR-OF-THE-FIVE-REFUSALS-AND-ADDS-ONE-26DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-26T02:17Z",
+  "last_attempt": "2026-12-26T03:07Z",
   "state": "open"
  },
  "defect-group-big:column": {
@@ -3007,7 +3012,9 @@
   "history": [
    {
     "at": "2026-12-23 18:57",
-    "outcome": "reverted",
+    "outcome": "kept",
+    "outcome_corrected_at": "2026-12-26 08:1x IST by the fixer run that found it",
+    "outcome_corrected_why": "The reason string on this same entry says LANDED and \"Committed 2449c5171 + 6cfe2fd88, pushed\", and the change IS in the tree: git log -S STAMP_ROT finds 2449c5171 and DocxWriter.java:503 STAMP_ROT is default ON (only -Dp2w.stampRot=0 turns it off). The outcome field read \"reverted\", so report.py counted 0 kept and the row looked un-landed. Recorded outcome only - no attempt was added, no state changed.",
     "reason": "LANDED, first attempt on this row. The group's findings said the tilt is drawn as an a:custGeom parallelogram and DocxWriter.stampBox passes rotDeg=0, so 35_rotation read kept 0 of 2 on 02_stamp_rotated_15deg_upleft. patches/stamp-angle-in-xfrm-rot-22DEC.patch applies to HEAD (offsets 38) and writes the frame's own rectangle with <a:xfrm rot=lineAngle>, re-expressing each run in the frame's axes, guarded by |sin.cos|>1e-3 (no quarter/half turn) and by no run starting left of the frame. It was held opt-in because 15_stamp_on_scanned_page lost 2 LibreOffice checks; OWNERSHIP 4t settles that the other way because Google IMPROVED on that same document (33/42->34/42). Default ON now, -Dp2w.stampRot=0 turns it off. Measured on engine ded5e02b6021dfbd, both renderers, the whole corpus: GOOGLE 10 documents +10 checks, 0 lost (01 37->38, 02 37->38, 06 37->38, 07 35->36, 08 35->36, 09 38->39, 11 37->38, 13 35->36, 15 33->34, 43 38->39), every one 35_rotation gained and no other check changed; LibreOffice 9 of the 10 gain it and 15 loses 43_within_10pt_x + 59_shape_anchor on the document Google improved. Exactly 11 documents change word/document.xml, 233 byte-identical. regress.py --check PASS on the full corpus (google 244/244, libreoffice 244/244 on this engine); txt gate PASS, 1 improved, none worse. Committed 2449c5171 + 6cfe2fd88, pushed."
    }
   ],

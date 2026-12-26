@@ -1,5 +1,3 @@
-| 24 Dec 23:05 | fixer | slot claimed - fixer running |
-| 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 26 Dec 04:00 | fixer | slot claimed - fixer running |
 | 26 Dec 07:21 | fixer | slot claimed - fixer running |
 | 26 Dec 07:57 | fixer | slot FORCED released - no reason given |
+| 26 Dec 07:59 | fixer | slot claimed - fixer running |

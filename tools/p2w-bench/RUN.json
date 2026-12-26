@@ -1,14 +1,16 @@
 {
- "agents": [
-  "hoist page-budget: does the page fit budget see the hoisted ",
-  "hoist discriminator: which stored number separates the 5 ref"
- ],
- "attempts": 1,
- "docs_improved": 0,
- "ended": "07:57",
- "ended_ts": 1798252020.8797855,
+ "started_ts": 1798252104.2304718,
+ "started": "07:58",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "started": "07:20",
- "started_ts": 1798249843.2554464,
- "window_for_claim": 1798249843.2554464
+ "docs_improved": 0,
+ "agents": [
+  "hoist in-place flush: is it the right next change and where",
+  "the eleven open frozen rows: next untried arm and cheapest c"
+ ],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
