@@ -2134,8 +2134,20 @@ def main(argv):
         # ATTEMPTS.json held 3 for that class, not 4, and had no 365_recipe_card row at all.
         # No tool printed either number, so both were remembered, and a remembered number is a
         # guess with a timestamp on it. A row that prints its own count cannot be mis-stated.
-        _st = _skip_state().get("%s:%s" % (it["kind"], it["who"])) or {}
-        _n = _st.get("attempts")
+        # THE TALLY IS THE SIBLING SUM, NOT ONE KEY.
+        #
+        # Measured 26 Dec: this line printed "attempts: 5 of 10" for defect-group-big:margin while
+        # skip.py --status printed 6/10 - the ledger holds 5 under defect-group-big:margin and 1
+        # under defect-group:margin, because the group was re-keyed when its size tier changed.
+        # _attempts_for() (line 135) exists for exactly this and sums the sibling keys through
+        # skip.py's own attempts_for(); it was wired into the ordering at line 278 and never into
+        # this printed line. The printed line is the number a fixer decides an attempt budget
+        # from, so a number that understates it is a lie to the fixer.
+        _sk_all = _skip_state()
+        _st = _sk_all.get("%s:%s" % (it["kind"], it["who"])) or {}
+        _n = _attempts_for(it, _sk_all)
+        if not _st and not _n:
+            _n = None
         _lim = _limit_for(it)
         if _n is not None or _lim:
             print("   attempts: %s of %s   <- copied from ATTEMPTS.json, not remembered"
