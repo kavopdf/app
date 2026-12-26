@@ -1125,6 +1125,285 @@ def _pdf_string_unescape(s):
     return "".join(out)
 
 
+_CS_WS = b" \t\r\n\f\x00"
+_CS_DELIM = b"()<>[]{}/%"
+
+
+def _cs_skip_ws(data, i):
+    n = len(data)
+    while i < n:
+        c = data[i:i + 1]
+        if c in _CS_WS:
+            i += 1
+        elif c == b"%":
+            while i < n and data[i:i + 1] not in b"\r\n":
+                i += 1
+        else:
+            break
+    return i
+
+
+def _cs_string(data, i):
+    """Parse a literal string starting at '(' -> (bytes, next_i)."""
+    n = len(data)
+    j = i + 1
+    depth = 1
+    buf = bytearray()
+    while j < n and depth:
+        ch = data[j:j + 1]
+        if ch == b"\\":
+            nx = data[j + 1:j + 2]
+            if nx in b"nrtbf":
+                buf += {b"n": b"\n", b"r": b"\r", b"t": b"\t",
+                        b"b": b"\b", b"f": b"\f"}[nx]
+                j += 2
+            elif nx.isdigit():
+                k = 0
+                while k < 3 and j + 1 + k < n and data[j + 1 + k:j + 2 + k].isdigit():
+                    k += 1
+                try:
+                    buf.append(int(data[j + 1:j + 1 + k], 8) & 0xFF)
+                except Exception:
+                    pass
+                j += 1 + k
+            elif nx == b"\r":
+                j += 3 if data[j + 2:j + 3] == b"\n" else 2
+            elif nx == b"\n":
+                j += 2
+            else:
+                buf += nx
+                j += 2
+            continue
+        if ch == b"(":
+            depth += 1
+            buf += ch
+            j += 1
+            continue
+        if ch == b")":
+            depth -= 1
+            j += 1
+            if depth:
+                buf += ch
+            continue
+        buf += ch
+        j += 1
+    return bytes(buf), j
+
+
+def _cs_object(data, i):
+    """Parse one content-stream object at i -> ((kind, value), next_i)."""
+    i = _cs_skip_ws(data, i)
+    n = len(data)
+    if i >= n:
+        return None, n
+    c = data[i:i + 1]
+    if c == b"(":
+        s, j = _cs_string(data, i)
+        return ("str", s), j
+    if c == b"<":
+        if data[i + 1:i + 2] == b"<":
+            j = i + 2
+            depth = 1
+            while j < n and depth:
+                if data[j:j + 2] == b"<<":
+                    depth += 1
+                    j += 2
+                elif data[j:j + 2] == b">>":
+                    depth -= 1
+                    j += 2
+                elif data[j:j + 1] == b"(":
+                    _, j = _cs_string(data, j)
+                elif data[j:j + 1] == b"<":
+                    k = data.find(b">", j)
+                    j = (k + 1) if k >= 0 else n
+                else:
+                    j += 1
+            return ("dict", data[i:j]), j
+        j = data.find(b">", i)
+        if j < 0:
+            j = n
+        hx = b"".join(data[i + 1:j].split())
+        if len(hx) % 2:
+            hx += b"0"
+        try:
+            b = bytes.fromhex(hx.decode("ascii"))
+        except Exception:
+            b = b""
+        return ("str", b), j + 1
+    if c == b"[":
+        j = i + 1
+        arr = []
+        while True:
+            j = _cs_skip_ws(data, j)
+            if j >= n:
+                break
+            if data[j:j + 1] == b"]":
+                j += 1
+                break
+            v, j = _cs_object(data, j)
+            if v is None:
+                break
+            arr.append(v)
+        return ("arr", arr), j
+    if c == b"/":
+        j = i + 1
+        while j < n and data[j:j + 1] not in _CS_WS + _CS_DELIM:
+            j += 1
+        return ("name", data[i + 1:j]), j
+    j = i
+    while j < n and data[j:j + 1] not in _CS_WS + _CS_DELIM:
+        j += 1
+    if j == i:
+        return ("op", data[i:i + 1]), i + 1
+    tok = data[i:j]
+    try:
+        return ("num", float(tok)), j
+    except Exception:
+        return ("op", tok), j
+
+
+def _content_ops(data):
+    """[(operator, operands)] of a content stream, in content order."""
+    ops = []
+    args = []
+    i = 0
+    while True:
+        v, i = _cs_object(data, i)
+        if v is None:
+            break
+        kind, val = v
+        if kind == "op":
+            ops.append((val, args))
+            args = []
+        else:
+            args.append(v)
+    return ops
+
+
+def _actualtext_groups(doc, pg, trace):
+    """[(first_glyph_ordinal, end_ordinal, declared_text)] in CONTENT order, or None.
+
+    Ordinals count the page's glyphs in the order the content stream draws them.
+    get_texttrace() reports one entry per glyph plus one extra entry per additional
+    character a multi-character /ToUnicode mapping produced; the entries that START a
+    glyph are the ones carrying a glyph id (>= 0).  Returns None if anything does not
+    line up, and the caller then does nothing.
+    """
+    import re as _re
+    try:
+        raw = pg.read_contents()
+    except Exception:
+        return None
+    if b"/ActualText" not in raw:
+        return None
+    two = {}
+    try:
+        for f in doc.get_page_fonts(pg.number):
+            try:
+                xo = doc.xref_object(f[0])
+            except Exception:
+                xo = ""
+            two[f[4]] = "/Type0" in xo
+    except Exception:
+        pass
+    try:
+        ops = _content_ops(raw)
+    except Exception:
+        return None
+    ordinal = 0
+    cur_two = False
+    stack = []
+    groups = []
+    for op, args in ops:
+        if op == b"Tf":
+            nm = None
+            for k, v in args:
+                if k == "name":
+                    nm = v
+            if nm is not None:
+                cur_two = bool(two.get(nm, False))
+        elif op in (b"Tj", b"'", b'"'):
+            for k, v in args:
+                if k == "str":
+                    ordinal += (len(v) // 2) if cur_two else len(v)
+        elif op == b"TJ":
+            for k, v in args:
+                if k == "arr":
+                    for k2, v2 in v:
+                        if k2 == "str":
+                            ordinal += (len(v2) // 2) if cur_two else len(v2)
+        elif op == b"BDC":
+            txt = None
+            if len(args) >= 2 and args[1][0] == "dict":
+                dd = args[1][1]
+                m = _re.search(rb"/ActualText\s*(<[^>]*>|\((?:[^()\\]|\\.)*\))", dd)
+                if m:
+                    tok = m.group(1)
+                    if tok.startswith(b"<"):
+                        hx = b"".join(tok[1:-1].split())
+                        if len(hx) % 2:
+                            hx += b"0"
+                        try:
+                            bs = bytes.fromhex(hx.decode("ascii"))
+                        except Exception:
+                            bs = b""
+                    else:
+                        bs, _j = _cs_string(tok, 0)
+                    if bs[:2] == b"\xfe\xff":
+                        txt = bs[2:].decode("utf-16-be", "replace")
+                    elif len(bs) % 2 == 0:
+                        txt = bs.decode("utf-16-be", "replace")
+                    else:
+                        txt = bs.decode("latin-1")
+            stack.append((ordinal, txt))
+        elif op == b"BMC":
+            stack.append((ordinal, None))
+        elif op == b"EMC":
+            if stack:
+                st, tx = stack.pop()
+                if tx and ordinal > st:
+                    groups.append((st, ordinal, tx))
+    drawn = 0
+    for sp in trace:
+        for c in sp.get("chars", ()):
+            if len(c) > 1 and c[1] != -1:
+                drawn += 1
+    if drawn != ordinal:
+        return None
+    return groups
+
+
+def _trace_code_text(trace, groups):
+    """(text, declared_chars): the page's characters from the trace with the
+    declarations applied PER GLYPH (one declaration per group, not per glyph)."""
+    at = {}
+    declared = set()
+    for a, b, t in groups:
+        at[a] = t
+        for k in range(a + 1, b):
+            at[k] = ""
+        declared.update(t)
+    out = []
+    ordn = 0
+    prev_declared = False
+    for sp in trace:
+        for c in sp.get("chars", ()):
+            u = c[0]
+            gid = c[1] if len(c) > 1 else -1
+            if gid == -1:
+                if not prev_declared:
+                    out.append(chr(u))
+                continue
+            if ordn in at:
+                out.append(at[ordn])
+                prev_declared = True
+            else:
+                out.append(chr(u))
+                prev_declared = False
+            ordn += 1
+    return "".join(out), declared
+
+
 def glyph_truth(path):
     """(text, stats) - the characters the pages DRAW, read from the glyphs.
 
@@ -1142,7 +1421,7 @@ def glyph_truth(path):
     import fitz
     stats = {"glyphs": 0, "declared": 0, "from_glyphs": 0, "widget_glyphs": 0,
              "undeclared_face": [], "structure_fallback": 0, "unnameable": 0,
-             "annotation_glyphs": 0, "dup_chars": {}}
+             "annotation_glyphs": 0, "dup_chars": {}, "actualtext_glyphs": 0}
     d = fitz.open(path)
     pages = []
     try:
@@ -1656,6 +1935,47 @@ def glyph_truth(path):
                     if _n > 0:
                         _d = stats["dup_chars"]
                         _d[_ch] = _d.get(_ch, 0) + _n
+            except Exception:
+                pass
+            # (4) A GLYPH AN /ActualText SUBSTITUTION SWALLOWED IS STILL A DRAWN GLYPH.
+            #
+            # Measured 24-26 Dec on script-telugu-03: the page declares
+            # /Span<</ActualText<FEFF0C4D0C32>>> around a glyph with no /ToUnicode entry
+            # (code 0x51), PyMuPDF places the declaration at 267.49 where it collides with
+            # the real glyph at 267.5, and its dedupe drops one of the two. The census reads
+            # the word 5 characters where the page draws 6 and the .txt carries 6, so
+            # t12_word_invention charges the writer for a character the page declares.
+            # get_texttrace() still holds the real glyph (gid 40, a real advance); the fix
+            # is to INSERT only the declared character the census lacks - never to rebuild
+            # the census from the trace, which moves 7 of the 8 /ActualText documents
+            # (measured) for no verdict gain. Gated three ways: no /ActualText in the
+            # content stream -> return; content-stream code count != trace glyph count ->
+            # no-op; only characters a declaration itself supplies may be inserted.
+            try:
+                _groups = _actualtext_groups(d, pg, trace)
+                if _groups:
+                    _tt, _declared = _trace_code_text(trace, _groups)
+                    _w_ns = [c for c in walked if not c.isspace()]
+                    _t_ns = [c for c in _tt if not c.isspace()]
+                    if _t_ns != _w_ns:
+                        import difflib
+                        _wpos = [i for i, c in enumerate(walked) if not c.isspace()]
+                        _sm = difflib.SequenceMatcher(None, _w_ns, _t_ns, autojunk=False)
+                        _add = []
+                        for _op, _i1, _i2, _j1, _j2 in _sm.get_opcodes():
+                            if _op not in ("insert", "replace"):
+                                continue
+                            _extra = _t_ns[_j1 + (_i2 - _i1):_j2]
+                            if not _extra:
+                                continue
+                            if not all(c in _declared for c in _extra):
+                                continue
+                            _at = (_wpos[_i1 - 1] + 1) if _i1 > 0 else 0
+                            _add.append((_at, "".join(_extra)))
+                        for _at, _txt in sorted(_add, reverse=True):
+                            walked = walked[:_at] + _txt + walked[_at:]
+                            stats["actualtext_glyphs"] = \
+                                stats.get("actualtext_glyphs", 0) + len(_txt)
             except Exception:
                 pass
             # Widget appearance streams: the filled values get_text() never reads.

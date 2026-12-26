@@ -2441,7 +2441,7 @@
   "state": "open"
  },
  "defect-group-big:encoding": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2455,9 +2455,15 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
     "total": 0
+   },
+   {
+    "at": "2026-12-26 12:18",
+    "outcome": "kept",
+    "reason": "ATTEMPT 2/10 (26 Dec, 12:0x IST slot) - THE /ActualText GLYPH THE SUBSTITUTION SWALLOWED IS INSERTED FROM A CONTENT-ORDER WALK (rule 4 in verify_txt.glyph_truth), AND IT LANDS: .txt clean 240 -> 241, script-telugu-03 t12_word_invention FAIL -> PASS, 0 newly failing, regress.py --check PASS, txt-gate PASS. Change: tools/p2w-bench/verify_txt.py only - two helpers (_content_ops: tokenizer for Tf/Tj/TJ/'/\"/BDC/BMC/EMC; _actualtext_groups: walks the page content stream in CONTENT ORDER, pushes /ActualText decoded utf-16-be at each BDC and records (first_ordinal, end_ordinal, text) at EMC, gated on content-stream code count == trace glyph-id count; _trace_code_text: maps ordinal -> text with the declaration applied ONCE per group) plus rule (4) inside glyph_truth after rules 1-3 and before the widget block: diff walked vs trace text on the nonspace sequences, insert only the surplus characters that a declaration itself supplies, right to left, counting stats['actualtext_glyphs']. Measured all 244 .txt with restamp_txt.py --run: 244 scored, 1 newly clean (script-telugu-03, no longer fails t12_word_invention), 0 newly failing, 243 unchanged; RANKING-TXT.csv 240 -> 241 clean of 244. Before/after on the target: census 1028 -> 1029 chars, word \u0c2a\u0c3f\u0c32\u0c4d\u0c32 -> \u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c32, t07 869 -> 870 still pass, 10 of 12 checks identical. Three gates keep the blast radius: 232 of 244 documents have no /ActualText in read_contents() and return at the first gate; the other 7 marked-up documents in tree are byte-identical (measured by a read-only sub-agent on 34 PDFs); the census is NOT rebuilt from the trace (that moved 7 of 8 marked-up censuses by up to 56 chars, measured, and was rejected). Left unmeasured: the 4 /ActualText documents not in the corpus-extra tree were measured in the full 244 restamp above (0 newly failing)."
    }
   ],
   "last": "24 Dec 04:15",
+  "last_attempt": "2026-12-26T06:48Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "reverted"
@@ -2467,6 +2473,7 @@
    "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing."
   ],
   "requeues": 0,
+  "state": "open",
   "status": "OPEN"
  },
  "defect-group-big:field": {
@@ -6368,6 +6375,24 @@
   "state": "open",
   "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
+ "regression-repair:form16-part-b": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-26 10:55",
+    "outcome": "kept",
+    "reason": "REPAIR (26 Dec, fixer slot 05:0x-06:0x IST) - THE 25 DEC FOOTERGAP LANDING (74430aba9) MADE form16-part-b WORSE ON THE INK METRIC AND NO GATE SAW IT, BECAUSE THE p2w TABLE WAS STAMPED, NOT MEASURED. Measured: gate.py on the tree engine, 243 of 243 scored; the committed RANKING.csv was the 25 Dec 11:54 table (engine 7e51a9136+29942e2546). Re-measure vs that table: form16-part-b share@5 3.74 -> 33.86 (page 2 max_pt 4.32 -> 11.04), two-tables-stacked-with-no-gap 2.80 -> 0.77, every other document identical. regress.py --check then REFUSED (1 regression). Mechanism, -Dp2w.debugFlow: the shave cap lands on form16-part-b page 2 as 177 tw of a 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does not fit. NARROWED: the cap may not leave the page model over its own budget - if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw = min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244 (1.7 min); word/document.xml moved on 2 of 244 (form16-part-b, mutual-fund-statement). GOOGLE (release p2w-shapecap-26dec, gcheck): form16-part-b 44/47 unchanged (18_displacement, 44_header_footer, 59_shape_anchor), mutual-fund-statement 42/47 unchanged; 0 lost, 0 refused. LO leg re-measured for all 244 on the engine (gverify --lo-stale 242 -> 0 stale): form16-part-b 45/47, mutual-fund-statement 43/47. p2w: form16-part-b 33.86 -> 3.74 (committed value restored), mutual-fund-statement 19.50 = committed. balance-sheet-and-profit-loss byte-identical to HEAD, so the 44_header_footer check the landing gained is KEPT. regress.py --check PASS; refused google 0 of 244, libreoffice 0 of 244; Google clean 28, LO clean 75."
+   }
+  ],
+  "last": "2026-12-26 10:55",
+  "last_attempt": "2026-12-26 10:55",
+  "outcome": "kept",
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "REPAIR (26 Dec, fixer slot 05:0x-06:0x IST) - THE 25 DEC FOOTERGAP LANDING (74430aba9) MADE form16-part-b WORSE ON THE INK METRIC AND NO GATE SAW IT, BECAUSE THE p2w TABLE WAS STAMPED, NOT MEASURED. Measured: gate.py on the tree engine, 243 of 243 scored; the committed RANKING.csv was the 25 Dec 11:54 table (engine 7e51a9136+29942e2546). Re-measure vs that table: form16-part-b share@5 3.74 -> 33.86 (page 2 max_pt 4.32 -> 11.04), two-tables-stacked-with-no-gap 2.80 -> 0.77, every other document identical. regress.py --check then REFUSED (1 regression). Mechanism, -Dp2w.debugFlow: the shave cap lands on form16-part-b page 2 as 177 tw of a 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does not fit. NARROWED: the cap may not leave the page model over its own budget - if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw = min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244 (1.7 min); word/document.xml moved on 2 of 244 (form16-part-b, mutual-fund-statement). GOOGLE (release p2w-shapecap-26dec, gcheck): form16-part-b 44/47 unchanged (18_displacement, 44_header_footer, 59_shape_anchor), mutual-fund-statement 42/47 unchanged; 0 lost, 0 refused. LO leg re-measured for all 244 on the engine (gverify --lo-stale 242 -> 0 stale): form16-part-b 45/47, mutual-fund-statement 43/47. p2w: form16-part-b 33.86 -> 3.74 (committed value restored), mutual-fund-statement 19.50 = committed. balance-sheet-and-profit-loss byte-identical to HEAD, so the 44_header_footer check the landing gained is KEPT. regress.py --check PASS; refused google 0 of 244, libreoffice 0 of 244; Google clean 28, LO clean 75.",
+  "state": "kept"
+ },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "history": [],
@@ -8531,23 +8556,5 @@
   ],
   "requeues": 0,
   "status": "OPEN"
- },
- "regression-repair:form16-part-b": {
-  "attempts": 1,
-  "history": [
-   {
-    "at": "2026-12-26 10:55",
-    "outcome": "kept",
-    "reason": "REPAIR (26 Dec, fixer slot 05:0x-06:0x IST) - THE 25 DEC FOOTERGAP LANDING (74430aba9) MADE form16-part-b WORSE ON THE INK METRIC AND NO GATE SAW IT, BECAUSE THE p2w TABLE WAS STAMPED, NOT MEASURED. Measured: gate.py on the tree engine, 243 of 243 scored; the committed RANKING.csv was the 25 Dec 11:54 table (engine 7e51a9136+29942e2546). Re-measure vs that table: form16-part-b share@5 3.74 -> 33.86 (page 2 max_pt 4.32 -> 11.04), two-tables-stacked-with-no-gap 2.80 -> 0.77, every other document identical. regress.py --check then REFUSED (1 regression). Mechanism, -Dp2w.debugFlow: the shave cap lands on form16-part-b page 2 as 177 tw of a 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does not fit. NARROWED: the cap may not leave the page model over its own budget - if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw = min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244 (1.7 min); word/document.xml moved on 2 of 244 (form16-part-b, mutual-fund-statement). GOOGLE (release p2w-shapecap-26dec, gcheck): form16-part-b 44/47 unchanged (18_displacement, 44_header_footer, 59_shape_anchor), mutual-fund-statement 42/47 unchanged; 0 lost, 0 refused. LO leg re-measured for all 244 on the engine (gverify --lo-stale 242 -> 0 stale): form16-part-b 45/47, mutual-fund-statement 43/47. p2w: form16-part-b 33.86 -> 3.74 (committed value restored), mutual-fund-statement 19.50 = committed. balance-sheet-and-profit-loss byte-identical to HEAD, so the 44_header_footer check the landing gained is KEPT. regress.py --check PASS; refused google 0 of 244, libreoffice 0 of 244; Google clean 28, LO clean 75."
-   }
-  ],
-  "state": "kept",
-  "last_attempt": "2026-12-26 10:55",
-  "last": "2026-12-26 10:55",
-  "outcome": "kept",
-  "outcomes": [
-   "kept"
-  ],
-  "reason": "REPAIR (26 Dec, fixer slot 05:0x-06:0x IST) - THE 25 DEC FOOTERGAP LANDING (74430aba9) MADE form16-part-b WORSE ON THE INK METRIC AND NO GATE SAW IT, BECAUSE THE p2w TABLE WAS STAMPED, NOT MEASURED. Measured: gate.py on the tree engine, 243 of 243 scored; the committed RANKING.csv was the 25 Dec 11:54 table (engine 7e51a9136+29942e2546). Re-measure vs that table: form16-part-b share@5 3.74 -> 33.86 (page 2 max_pt 4.32 -> 11.04), two-tables-stacked-with-no-gap 2.80 -> 0.77, every other document identical. regress.py --check then REFUSED (1 regression). Mechanism, -Dp2w.debugFlow: the shave cap lands on form16-part-b page 2 as 177 tw of a 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does not fit. NARROWED: the cap may not leave the page model over its own budget - if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw = min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244 (1.7 min); word/document.xml moved on 2 of 244 (form16-part-b, mutual-fund-statement). GOOGLE (release p2w-shapecap-26dec, gcheck): form16-part-b 44/47 unchanged (18_displacement, 44_header_footer, 59_shape_anchor), mutual-fund-statement 42/47 unchanged; 0 lost, 0 refused. LO leg re-measured for all 244 on the engine (gverify --lo-stale 242 -> 0 stale): form16-part-b 45/47, mutual-fund-statement 43/47. p2w: form16-part-b 33.86 -> 3.74 (committed value restored), mutual-fund-statement 19.50 = committed. balance-sheet-and-profit-loss byte-identical to HEAD, so the 44_header_footer check the landing gained is KEPT. regress.py --check PASS; refused google 0 of 244, libreoffice 0 of 244; Google clean 28, LO clean 75."
  }
 }
