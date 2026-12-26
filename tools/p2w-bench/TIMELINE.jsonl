@@ -4215,3 +4215,4 @@
 {"t": 1798261127.0205238, "ist": "10:28:47", "ev": "beat", "d": "p2w.py: scoring form16-part-b (2 in this pass)"}
 {"t": 1798261136.739894, "ist": "10:28:56", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-01 (4 in this pass)"}
 {"t": 1798261146.6507788, "ist": "10:29:06", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (6 in this pass)"}
+{"t": 1798261220.3921509, "ist": "10:30:20", "ev": "beat", "d": "score-slice: scoring, 199 s in"}
