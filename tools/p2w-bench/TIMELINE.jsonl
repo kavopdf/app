@@ -4111,3 +4111,4 @@
 {"t": 1798259634.6081069, "ist": "10:03:54", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
 {"t": 1798259642.4913733, "ist": "10:04:02", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
 {"t": 1798259734.3213134, "ist": "10:05:34", "ev": "beat", "d": "re-measuring the p2w table on the tree engine (36/243 scored)"}
+{"t": 1798259742.0689769, "ist": "10:05:42", "ev": "beat", "d": "score-slice: slice 1 starting, 207 to go"}
