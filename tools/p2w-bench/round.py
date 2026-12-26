@@ -386,11 +386,25 @@ CLAIM_STALE_MIN = {"fixer": 45, "baseline": 45, "classifier": 20}
 #
 # The grace is for the run's own start-up, which is real work with no beat in it: a run clones,
 # beats once (with no claim held yet), pulls, runs install-gate.sh (measured here at 2.5 min on a
-# cold pod), then claims. After the claim it reads briefs before its next beat. Fifteen minutes is
-# three times the measured start-up and longer than the 12-minute beat interval runs have used.
-# Past it, a slot with no beat since its claim is a slot nobody is working, and the age is measured
-# from the last real beat so the normal stale path reaps it.
-CLAIM_NO_BEAT_GRACE_MIN = 15
+# cold pod), then claims. After the claim it reads briefs before its next beat.
+#
+# IT WAS 15 MINUTES AND THE PROMPT ORDERS A BEACON EVERY 25. A RUN THAT OBEYS THE CONTRACT IT IS
+# GIVEN WAS REAPED TEN MINUTES BEFORE IT WAS OBLIGED TO BEAT, AND TODAY IT COST AN ATTEMPT.
+#
+# Measured 26 Dec 2026, this pipeline: the 07:59:46 IST fire claimed the fixer slot and worked
+# (it built engine 4f82ace98bf65da7, converted 244/244 and measured 32 documents in Google). It
+# wrote no beat to origin - `fixer_last_beat` stayed at the previous run's 07:43:52 and the beacon
+# branch's head was the claim itself - so at 08:23:07 the next fire found a claim 23.4 min old with
+# nothing beating after it, took the 15-minute grace as spent, cleared the claim and claimed the
+# slot. Two runs then carried the same arm: `defect-group-big:chars-missing` attempt 5 (the
+# in-place hoist flush) was measured twice, in two variants, and the row's 10-attempt budget paid
+# for it twice (variant B, the one without the `!ctx.inHoist` gap-cap guard, is this run's).
+#
+# A GRACE SHORTER THAN THE CONTRACT IS NOT A GUARD, IT IS A GUARANTEE OF A COLLISION: every run
+# that beacons on the cadence it was told to use is reapable before its first beacon. So the grace
+# IS the contract - BEACON_MAX_MIN - and a run that beats when told is never reaped, while a claim
+# that never beats is still reaped at the same age the beacon contract itself calls silence.
+CLAIM_NO_BEAT_GRACE_MIN = 25
 
 # THE BEACON CONTRACT IS 25 MINUTES, SO 25 MINUTES OF SILENCE IS DEATH.
 #
