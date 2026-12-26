@@ -165,6 +165,39 @@ def _is_current(table, results_dir):
     return t >= r
 
 
+def _classify_rows_current():
+    """True when a fresh regeneration of the Google class table writes the rows already committed.
+
+    WHY THIS EXISTS. classify's `current` test compared the table's commit date with the newest
+    result it summarises, and a regeneration that finds nothing to change leaves the commit date
+    alone - so a table the classifier has just confirmed is current could never read current, and
+    classify read `stopped` while the classifier cron was running every two hours and reporting
+    `up to date`. Measured 26 Dec 06:0x IST: classify stopped at 8.3 h (table committed 25 Dec
+    16:14 UTC), the newest result a fixer gcheck at 20:40 UTC, the classifier's last stand-down
+    commit at 23:16 UTC, and classify_google.py --check printing `up to date - 36 rows`.
+
+    The proof is the generator's own: render the table from the store as it stands now and compare
+    the `| ` rows with the file. Identical rows mean the table is what a regeneration would write,
+    whatever its commit date says. A changed store changes the rows and this test fails - that is
+    the direction that must keep working.
+    """
+    try:
+        import importlib.util
+        p = os.path.join(HERE, "classify_google.py")
+        spec = importlib.util.spec_from_file_location("_classify_google_for_health", p)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        body = m.render()
+        if not body:
+            return False
+        old = open(m.OUT, encoding="utf-8").read()
+        rows = lambda t: [x for x in t.split("\n") if x.startswith("| `")]
+        a = rows(old)
+        return bool(a) and a == rows(body)
+    except Exception:
+        return False
+
+
 def _count(d):
     if not os.path.isdir(d):
         return 0
@@ -439,7 +472,11 @@ def compute():
     # ledger attempt.py records into. Either being newer than the results means no classify run is
     # behind. See the CLASSES_GOOGLE note above for the 21 Nov false alarm this repairs.
     _class_age = min(_age(CLASSES), _age(CLASSES_GOOGLE))
-    _class_current = _is_current(CLASSES, GVERIFY) or _is_current(CLASSES_GOOGLE, GVERIFY)
+    # THREE PROOFS, ANY ONE OF THEM. Committed after the newest result; or a fresh regeneration of
+    # the Google table reproducing the committed rows exactly (see _classify_rows_current - an
+    # unchanged table never gets a new commit date, the same shape as the .txt stamp fix).
+    _class_current = (_is_current(CLASSES, GVERIFY) or _is_current(CLASSES_GOOGLE, GVERIFY)
+                      or _classify_rows_current())
     out["stages"]["classify"] = {
         "age_h": round(_class_age, 1),
         "state": ("superseded" if _class_current else
