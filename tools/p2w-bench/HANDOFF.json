@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "angle": "A",
-   "class": "header-footer",
-   "deployed": "20:42",
-   "deployed_at": "2026-12-25T20:42",
-   "expected": "20:37",
-   "finding": "tools/p2w-bench/FINDINGS/25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md",
-   "id": "headA-01",
-   "landed_at": "2026-12-25T20:42",
-   "question": "is there a Ctx field in the FOOTERGAP block that separates balance-sheet-and-profit-loss from 360_restaurant_menu",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "class": "gate",
-   "deployed": "20:42",
-   "deployed_at": "2026-12-25T20:42",
-   "expected": "20:37",
-   "finding": "tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md",
-   "id": "gateB-01",
-   "landed_at": "2026-12-25T20:42",
-   "question": "is there a document-level property separating the 8 autoflow gainers from the 5 losers",
-   "status": "landed"
-  },
-  {
    "angle": "gapcap-discriminator",
    "class": "chars-missing",
    "deployed": "04:32",
@@ -287,6 +263,28 @@
    "finding": "FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md",
    "deployed_at": "2026-12-27T02:15",
    "landed_at": "2026-12-27T02:15"
+  },
+  {
+   "id": "stamA-01",
+   "class": "stamp",
+   "angle": "A",
+   "question": "does anchorShape put the rotation centre on frame.cx,frame.cy and can the symmetric AABB box never clip the pre-turned custGeom",
+   "expected": "04:20",
+   "deployed": "04:11",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-27T04:11"
+  },
+  {
+   "id": "stamB-01",
+   "class": "stamp",
+   "angle": "B",
+   "question": "how does LibreOffice place the glyphs of a wps:wsp text box carrying a:xfrm rot, and can the rotated box keep LO's text where the unrotated one draws it",
+   "expected": "04:35",
+   "deployed": "04:11",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-27T04:11"
   }
  ],
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
@@ -400,17 +398,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 138 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "09:48",
-   "text": "agent deployed: defect-group-big:chars-missing / B - what is the one unrefuted engine change in the chars-missing group"
-  },
-  {
-   "at": "12:34",
-   "text": "agent deployed: measurement / A - is the page-fit decision record committed and does a fresh clone re-derive it"
-  },
   {
    "at": "12:34",
    "text": "agent deployed: textposition / B - what is the one next unrefuted arm for defect-group-big:text-position"
@@ -642,6 +632,14 @@
   {
    "at": "02:15",
    "text": "agent landed: defeB-05 /  -> FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md"
+  },
+  {
+   "at": "04:11",
+   "text": "agent deployed: stamp / A - does anchorShape put the rotation centre on frame.cx,frame.cy and can the symmet"
+  },
+  {
+   "at": "04:11",
+   "text": "agent deployed: stamp / B - how does LibreOffice place the glyphs of a wps:wsp text box carrying a:xfrm rot,"
   }
  ],
  "plan": "",

@@ -5529,3 +5529,12 @@
 {"t": 1798324773.2746804, "ist": "04:09:33", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
 {"t": 1798324773.3370543, "ist": "04:09:33", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1798324796.8127882, "ist": "04:09:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798324820.8517354, "ist": "04:10:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798324874.9229748, "ist": "04:11:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798324874.9450626, "ist": "04:11:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798324884.3301077, "ist": "04:11:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798324884.3601902, "ist": "04:11:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798324890.7717361, "ist": "04:11:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798324890.7984104, "ist": "04:11:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798324924.7835577, "ist": "04:12:04", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798324941.100126, "ist": "04:12:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
