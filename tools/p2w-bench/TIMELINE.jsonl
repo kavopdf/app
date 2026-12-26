@@ -4473,3 +4473,4 @@
 {"t": 1798275772.7474878, "ist": "14:32:52", "ev": "beat", "d": "p2w.py: scoring 404_sudoku_grid (10 in this pass)"}
 {"t": 1798275785.8045194, "ist": "14:33:05", "ev": "beat", "d": "p2w.py: scoring 406_passport_mrz_page (12 in this pass)"}
 {"t": 1798275844.871552, "ist": "14:34:04", "ev": "beat", "d": "p2w.py: scoring 40_devanagari_shaping_font (2 in this pass)"}
+{"t": 1798275857.818063, "ist": "14:34:17", "ev": "beat", "d": "p2w.py: scoring 411_nested_xobject_transform (4 in this pass)"}
