@@ -1131,3 +1131,19 @@ Nothing was changed in the guard this run: the fix needs the two namespaces reco
 fingerprint is the .txt engine, and why restamp_txt and regress disagree by one file), and that is a
 gate change that must be measured, not a one-line patch at the end of a slot. The slot was released
 with `--force` and this row as the reason. **Next run: fix the comparison, do not keep forcing it.**
+
+## Watchdog pass, 27 Dec 00:05 IST — nothing stopped; a fixer slot is live and kept an attempt; truthnow STALE; Google clean flat a second day; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine 658d89848a3cca19, newest measurement older than the 180-minute limit - STALE. Do not quote it as the current count. Nothing was measured this pass (a watchdog does not measure).
+
+**Stages (health.py; health.py --stalled exits 0, "nothing is stopped").** measure-google unreadable, 44 of 244, 6.5 h - the why line says the corpus is not built on this pod, not that the stage stopped; matrix done 244 of 244, 6.5 h; classify waiting, 4.6 h; fix moving, 4 attempt(s) in 3 h, 0.8 h; txt moving, 242 clean, 2 failing, 0.4 h. round.py --phase: fix, round 1 of 3.
+
+**The fixer slot is live - no release, no reopen.** ROUND.json fixer_started is 18:32:44 UTC (00:02:44 IST), 4 min old at this pass; status.py reads WORKING, 2 attempts, 1 kept. round.py --release-fixer --force was NOT called. round.py --reopen was not called: phase is fix, so there is nothing to reopen.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed records both carry produced_nothing true - 21:55 released the slot itself (forced), 38.0 min, 1 attempt, 0 documents improved; 21:00 released the slot itself (forced), 41.3 min, 1 attempt, 0 documents improved. Six closed records in a row carry produced_nothing. The 17:44 attempt on defect-group-big:column was KEPT and moved .txt clean 241 -> 242, so the last slot that moved a number is today's.
+
+**Trend (STEP 2).** progress.py appended nothing - the 2026-12-26 row already existed - and it disagreed with the live tables (txt_failing stored 3, live 2), so progress.py --amend rewrote today's row only. 25 -> 26 Dec: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 160, .txt failing 4 -> 2. Google clean is flat a second day; the .txt gate moved.
+
+**Stall decision (STEP 5, stands).** Google clean 28 -> 28 for a second day. The approach was decided wrong on 25 Dec: the gate makes the frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is NOT met: Google clean 28 -> 28; snapshot.py still lists frozen rows open; no document became clean through an attempt. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
