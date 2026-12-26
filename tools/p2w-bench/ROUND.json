@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "21:35",
+        "claim": 1798299052.9133909,
+        "result": "per-line placement predicate for the hoist flush; negative-gap case is the only escape the arm removes",
+        "role": "Explore",
+        "title": "defeA-02"
+      },
+      {
+        "at": "21:35",
+        "claim": 1798299052.9133909,
+        "result": "no open frozen row fixed alone makes any document clean; 18_displacement alone would take Google clean 28 -> 73 and is parked at 43 attempts",
+        "role": "Explore",
+        "title": "defeB-03"
+      }
+    ],
     "agents_for_claim": 1798299052.9133909
   },
   "fixer_engine_at_claim": "cf23002d7",

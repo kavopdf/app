@@ -1,9 +1,9 @@
 {
  "agents": [
-  "defeA-01",
-  "defeB-02"
+  "defeA-02",
+  "defeB-03"
  ],
- "attempts": 2,
+ "attempts": 1,
  "class": "",
  "docs_improved": 0,
  "ended": null,
@@ -11,6 +11,6 @@
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "20:01",
- "started_ts": 1798295481.7008064
+ "started": "21:00",
+ "started_ts": 1798299052.9133909
 }
