@@ -1,21 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "class": "open:364_event_ticket",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797959517.4269915,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "22:21",
-  "started_ts": 1797958262.896583,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 20.9
- },
- {
   "started_ts": 1797964125.045996,
   "started": "23:58",
   "ended_ts": 1797964238.017216,
@@ -1211,5 +1195,26 @@
   "duration_min": 110.1,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "hoistlossA-01",
+   "hoistrefuseA-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "16:46",
+  "ended_ts": 1798283799.60252,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "15:56",
+  "started_ts": 1798280785.2676942,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 50.2,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
