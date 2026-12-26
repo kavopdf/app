@@ -7,7 +7,10 @@
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "agents": [
+  "encodingA: is the txt gate's rows metric a false refusal on ",
+  "stampB: is there a rotation arm that clears 35_rotation insi"
+ ],
  "obstacles_cleared": 0,
  "needs_human": 0
 }
