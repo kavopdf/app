@@ -3,7 +3,6 @@
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
-| 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:47 | fixer | slot FORCED released - engine unchanged this run: git diff ec914bd23 7e51a9136 -- app/.../engine/ is empty; the guard compared a shallow-clone path-scoped hash. One attempt recorded (open:401_trifold_brochure, skipped 3/3). |
 | 25 Dec 00:01 | fixer | slot claimed - fixer running |
 | 25 Dec 00:05 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 26 Dec 18:26 | fixer | slot FORCED released - no reason given |
 | 26 Dec 18:56 | fixer | slot claimed - fixer running |
 | 26 Dec 19:26 | fixer | attempt defect-group-big:margin -> reverted (2/? moved) |
+| 26 Dec 20:01 | fixer | slot claimed - fixer running |
