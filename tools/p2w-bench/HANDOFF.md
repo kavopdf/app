@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-10 | defect-group-big:header-footer ratchet audit | A | does google_safe --check refuse the w:before-any rise 69->70 / 62->63  | 18:34 | 18:10 | running |  |
-| headB-01 | header-footer cap discriminator | B | is there a Ctx field in the FOOTERGAP block that separates balance-she | 18:34 | 19:55 | running |  |
 | headA-01 | header-footer | A | is there a Ctx field in the FOOTERGAP block that separates balance-she | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-headA-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md |
 | gateB-01 | gate | B | is there a document-level property separating the 8 autoflow gainers f | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md |
 | chargapcap-discriminator-01 | chars-missing | gapcap-discriminator | is there a Ctx field or page property separating the 7 gap-cap gainers | 04:32 | 04:22 | landed | tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeB-03 | defect-group-big:table | B | rank the 7 remaining frozen rows by untried engine lever | 22:29 | 22:40 | landed | FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md |
 | defeA-03 | defect-group-big:encoding | A | is the t08 partner-population rule a false refusal and what is the nar | 00:22 | 18:37 | landed | FINDINGS/defeA-03-26DEC-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md |
 | defeB-04 | defect-group-big:encoding | B | design a narrow t08 rule that sees a row line's cells without inventin | 00:22 | 18:37 | landed | FINDINGS/defeB-04-26DEC-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md |
+| defeA-04 | defect-group-big:table | A | is the 64/65 failure on 75_merged_header_cell_three_columns a false po | 02:15 | yes/no + exact change | landed | FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md |
+| defeB-05 | defect-group-big:stamp | B | is the share@5 refusal of the rot-only stamp arm a true visual regress | 02:15 | true/false + variant | landed | FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:31` agent landed: defect-group-big:stamp / stampA -> tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md
-- `17:32` agent deployed: defect-group-big:stamp / A - which of the 9 open frozen rows closes by a measurement already in the stores (a
-- `17:32` agent deployed: defect-group-big:stamp / B - is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the goo
-- `17:39` agent landed: defeA-05 /  -> defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md
 - `17:39` agent landed: defeB-01 /  -> defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md
 - `18:23` agent deployed: encoding / A - which clause of 13_text_colours fires on the Prakashan dropRetellings arm, and c
 - `18:23` agent deployed: regress / B - does regress.py --check catch a moved document that loses a Google check name
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:22` agent deployed: defect-group-big:encoding / B - design a narrow t08 rule that sees a row line's cells without inventing an inver
 - `00:22` agent landed: defect-group-big:encoding / A -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md
 - `00:23` agent landed: defect-group-big:encoding / B -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md
+- `02:15` agent deployed: defect-group-big:table / A - is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of 
+- `02:15` agent deployed: defect-group-big:stamp / B - is the share@5 refusal of the rot-only stamp arm a true visual regression and is
+- `02:15` agent landed: defeA-04 /  -> FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md
+- `02:15` agent landed: defeB-05 /  -> FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md
 
 ## Where the rest of the state lives
 

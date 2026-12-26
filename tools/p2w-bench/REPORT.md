@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-27 00:56
+# Fixer report - 2026-12-27 01:54
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 00:56 → running IST · 36 min**
+**27 Dec 2026 · slot 01:54 → running IST · 23 min**
 
 
 ## Clean count
@@ -13,8 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 477 min |
-| STALE | newest measurement is 477 min old (limit 180) |
+| Age of that measurement | 522 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,7 +32,7 @@
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,68 +47,66 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:15 | **reverted** | None/None | ATTEMPT 6/10 (27 Dec 00:56 IST slot) - THE DUPLICATE-CELL DROP, the other half of attempt 4's pair (attempt 4 dropped the LATER table's rows; this drops the EARLIER table's duplicate cells and keeps the later table's standalone lines). Change: TxtWriter.java only, reToldCells(pageBlocks) + boxesOver |
-| 01:28 | **kept** | None/None | ATTEMPT 7/10 (27 Dec 00:56 IST slot) - THE BASELINE-SHARED CELL DISTINCTION: a cell the page draws on the same baseline as another non-empty cell of its row stays in its row (its retelling line is dropped from the later table), a cell drawn on its own baseline is dropped from the earlier table and t |
+| 02:13 | **reverted** | None/None | ATTEMPT 6/10 (27 Dec 01:50 IST slot) - THE CHECK-SIDE FALSE POSITIVE THE 26 DEC TABLE FINDING NAMED, BUILT AND MEASURED ON THE FULL CORPUS. Change: tools/p2w-bench/tablechecks.py - _page_rects split a lattice rectangle on the rules the page draws inside it (_page_walls/_cut/_walls from tablegrid._se |
 
 ## Why nothing moved, in this run's own words
 
-> **STAGE B. Google refused 0 of 244 and LibreOffice refused 0 of 244, and the gate is the frozen
-> snapshot: 68 frozen, 7 still open (`defect-group-big:column`, `encoding`, `field`, `font`, `table`,
-> `defect-group:image`, `defect-group-big:stamp`). Nothing new may start until those close.**
+> **STAGE B. Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
+> snapshot: 68 frozen, 7 still open (`defect-group-big:column`, `encoding`, `field`, `font`,
+> `table`, `defect-group:image`, `defect-group-big:stamp`). Nothing new may start until those
+> close.**
 >
-> **This run spent TWO attempts on `defect-group-big:encoding` (5 → 7 of 10) and the second one
-> LANDED.**
+> **One attempt this run, on `defect-group-big:table` (5 -> 6 of 10): the check-side false
+> positive the 26 Dec table finding named, built and measured on the full corpus, and REFUSED.**
 >
-> Attempt 6 (01:15 IST) was the other half of attempt 4's pair: attempt 4 dropped the LATER table's
-> rows on `Prakashan_Print_Fidelity_Handbook` page 10 (t12 89 → 0, t08 partner population 268 → 263,
-> refused); attempt 6 dropped the EARLIER table's duplicate CELLS and kept the later table's
-> standalone lines. Measured: t12 89 → 0, t08 population **268 → 275** (grew, so attempt 4's refusal
-> is not repeated), t02 699 → 706, `regress.py --check` PASS — and the txt gate refused on **rows**:
-> 381/471 intact → 377/471, four rows the page draws on one baseline (`DOCUMENT TITLE DATE OF ISSUE`
-> and three more) were broken. REVERTED.
+> `tools/p2w-bench/tablechecks.py` `_page_rects` read a table's page-side cells as the bounding
+> boxes `tablegrid` welds out of the rule lattice, so a rectangle whose bounding box swallows an
+> interior rule reads as ONE merged cell. The change split a rectangle on the rules the page
+> actually draws inside it (`_page_walls` / `_cut` / `_walls` from `tablegrid._segments`) and on
+> the glyph bands its own text occupies (`_page_bands`), and `measure()` built `ptabs` through
+> `TG.page_spans` / `page_tables` / `fill_text` so the page side carries `_spans` / `_vw` / `_hw`.
 >
-> Attempt 7 (01:28 IST) is the third reading, and it is the gate's own distinction: a cell the page
-> draws on the SAME baseline as another, non-empty cell of its row is part of a row and must be
-> written as that row (keep the cell, drop the retelling line); a cell drawn on its own baseline is a
-> separate reading (drop the cell, keep the later table's standalone line). `TxtWriter.java` only —
-> `ReTold` + `reToldCells` + `rowSharesBaseline` (|dy| < 0.15 pt; the shared pairs measure 0.0 pt,
-> the unshared 0.3 pt — the gate keys rows on `round(baseline, 1)`) + `appendTable(..., drop,
-> dropLines)`. Measured: engine txt `05cd904280b00261` → `83eae0ab75e3ebc8` (docx `658d89848a3cca19`
-> unchanged, scope.txt), corpus 244/244 re-converted, `restamp_txt --run --apply` 244 scored |
-> **1 check newly clean, 0 newly failing** | .txt clean 242 → 242 (Prakashan `t12_word_invention`
-> FAIL → PASS; its `t01_word_accuracy` 98.6 is a different fault and still fails), `regress.py
-> --check` PASS, **txt gate GATE: PASS** (244 compared; no document worse on rows, t02, t13, t08 or
-> pushed cells; rows 381/471 intact, t08 population 268 → 275). **KEPT, committed, pushed.**
+> Measured: `tablechecks.checks_for` over all 244 documents before and after. 15 documents fail
+> any of 62-66 on both sides, and EXACTLY ONE document changes -
+> `75_merged_header_cell_three_columns`: `65_table_span_down` False -> True and
+> `66_table_cell_width` True -> False. The 65 false positive is real and cleared; the same change
+> charges a NEW failure of 66 on the same document (its row-0/1 `gridSpan=2` cell covers the rule
+> the page draws at x=456 - a true defect the old bounding box hid). The document loses a check,
+> so the change is refused under OWNERSHIP 4d and reverted. The strictly-smaller row-band-only
+> variant measures the same 66 flip.
 >
-> `.txt` clean stays 242 of 244 because Prakashan still fails `t01_word_accuracy` — the check fixed
-> is t12, not the document.
+> **What it proved:** the page reader is wrong about 65 and the `.docx` is wrong about 64 and 66
+> at the same time. No change to the measurer alone clears this document, and the engine lever
+> (emit two cells for the last two header columns) is a rule for one document, which OWNERSHIP
+> forbids. The measurer-side lever on this row is closed by measurement - do not rebuild it.
 >
-> **Two subagents, both answered:**
-> 1. `encodingA` — is the txt gate's `rows` metric a false refusal, and is any .txt able to satisfy
->    rows + t08 population + t12 at once? It read `gate_metrics.py` and the page probe: `rows` is NOT
->    false (the page really draws both labels on one baseline; the metric merges exactly the four
->    pairs whose baselines round equal), and it derived the third arm this run then built and landed.
->    It also argued the clean fix is the model (block 8) plus the gate's t08 population clause — not
->    this row's to change.
-> 2. `stampB` — is there a rotation arm that clears `35_rotation` inside the share@5 debt ratchet?
->    No. The ratchet is a hard `c > before + 1e-9` test with no noise floor (the 6.8 lives in
->    `benchmarks/gate.py`, not in the commit gate); attempt 2's rot-only arm cannot be confined to
->    the text because one `a:xfrm` per `spPr`, and the only measured mechanism that keeps share@5 at
->    HEAD is attempt 3's split anchor, refused by the construct ratchet. **No fifth arm** — the row
->    is waiting on an owner ruling, not on a lever.
+> **Two sub-agents, both answered:**
+> 1. `defeA-04` (table) - is the 64/65 failure on `75_merged_header_cell_three_columns` a false
+>    positive of the page reader? **65 yes, 64 no** (the page really merges the last two columns
+>    and really draws the rule the `.docx`'s `gridSpan=2` cell swallows). Their proposed patch
+>    clears 65 but flips 66 to failing on the same document and changes nothing on the other 243.
+>    Both committed findings' proposed fix - the engine's band test applied to the column axis -
+>    was implemented and refuted (it creates two new false 64 failures).
+> 2. `defeB-05` (stamp) - is the `share@5` refusal of the rot-only stamp arm a true regression,
+>    and is there a variant that clears `35_rotation` without raising it? **A true regression, and
+>    no landable variant.** `share@5` is the % of the source's ink more than 5 px from our
+>    render's ink - higher is worse; rendered both sides with LibreOffice, the arm moves the
+>    stamp's frame ink far-in-box 2.92 % -> 53.92 % (03) and 0.00 % -> 70.07 % (04). The only
+>    variant that leaves share@5 exactly at HEAD is the split anchor (attempt 3), blocked by the
+>    `google_safe.py` construct ratchet.
 >
-> **Stage D (pipeline, same slot):** `round.py --release-fixer` refused the landed `.txt` change with
-> "the engine changed this run (45f4cc867 -> 870690bea) and no attempt was kept" — the release guard
-> compared `STATE-TXT.json["engine"]`, which is the `.txt` FINGERPRINT
-> (`regress.engine_fingerprint("txt")`), to a commit hash, so no kept `.txt` attempt could ever
-> satisfy it (RUN-HISTORY: the last twelve released runs all read "released the slot itself
-> (forced)"). Fixed in `round.py`: the STATE-TXT branch now compares the tree's own `.txt`
-> fingerprint. The refusal is gone; the release gate now reaches its correct next refusal
-> (7 frozen rows still owed). Finding: `FINDINGS/27DEC-THE-RELEASE-GUARD-COULD-NOT-SEE-A-KEPT-TXT-CHANGE-...`.
+> **Stage D (pipeline, same slot):** `truthnow.py` decided "is this measurement current?" by the
+> engine STRING and then called the store STALE whenever the newest `at` was older than 180 min.
+> `gverify._record_current()` accepts 244 of 244 Google records on the engine in the tree, so
+> `gverify.py --report` said current and `truthnow.py` said STALE on the same store in the same
+> run. `truthnow.py` now asks `gverify._record_current` per row - one implementation of the
+> currency rule for gverify, pending and truthnow - and `stale` means a row that is not a
+> measurement of the bytes this tree emits, or no timestamp; the age is still printed. Measured
+> before and after: clean 28 -> 28 (unchanged), `stale` True -> False, `--strict` exit 1 -> 0.
 >
-> **State left:** engine docx `658d89848a3cca19`, txt `83eae0ab75e3ebc8`; Google clean 28 of 244,
-> LibreOffice clean 75 of 244, both refused 0; .txt 242 of 244; snapshot 7 open; `regress.py --check`
-> PASS; `selfcheck.py --save` clean (exit 0).
+> **State left:** engine docx `658d89848a3cca19`, txt `6c484e951aeb6c7e` (unchanged this run);
+> Google clean 28 of 244, LibreOffice clean 75 of 244, both refused 0 of 244; `.txt` 242 of 244;
+> snapshot 7 open; `regress.py --check` PASS; `selfcheck.py --save` exit 0.
 
 ## The txt
 
@@ -126,19 +123,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `encodingA: is the txt gate's rows metric a false refusal on ` |  | - | - | not recorded |
-| `stampB: is there a rotation arm that clears 35_rotation insi` |  | - | - | not recorded |
+| `defeA-04` | is the 64/65 failure on 75_merged_header_cell_three_ | 02:15 | 02:15 | not recorded |
+| `defeB-05` | is the share@5 refusal of the rot-only stamp arm a t | 02:15 | 02:15 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:56 → running · 36 min |
+| Slot window | 01:54 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 95 |
-| Longest silence | **7.7 min** — from 01:14:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **13 min of 35 = 38%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 38 |
+| Longest silence | **11.9 min** — from 01:58:51, after `Stage B: 7 frozen rows open (column encoding field font table image st` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **14 min of 22 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,9 +143,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| build - compiling the engine | **19 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
