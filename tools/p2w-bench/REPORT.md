@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 20:01 → running IST · 34 min**
+**26 Dec 2026 · slot 20:01 → running IST · 52 min**
 
 
 ## Clean count
@@ -13,7 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 180 min |
+| Age of that measurement | 198 min |
+| STALE | newest measurement is 198 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +33,7 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 8 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,6 +49,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:27 | **reverted** | None/None | ATTEMPT 10/10 (26 Dec, this run) - THE OFF-CENTRE CENTRED LINE IN A SUBSTITUTED FACE, PLACED BY w:ind. The landed 07 Dec construct (DocxWriter.flowFromBox, the p.align==1 branch) places a line by indent only when it is centred ON THE PAPER (/centre - pageWidth/2/ <= 2 pt). A line centred inside a ba |
+| 20:50 | **reverted** | None/None | ATTEMPT 8/10 (26 Dec, this run) - THE HOIST SCOPED TO SINGLE-LINE BOXES: STILL 3 PAGE-COUNT REFUSALS, 119 CHECKS GAINED, 13 LOST. Base: FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch (applies clean at HEAD), plus the untried narrowing named in FINDINGS/chartxbxhoist-01-26DEC-TXBX-HOIST-SCOPED |
 
 ## Why nothing moved, in this run's own words
 
@@ -78,12 +80,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:01 → running · 34 min |
+| Slot window | 20:01 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
+| Tool beats | 36 |
 | Longest silence | **21.3 min** — from 20:05:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 34 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **45 min of 51 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,8 +93,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **14 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
