@@ -1,16 +1,13 @@
 {
- "agents": [
-  "encodingA: is the txt gate's rows metric a false refusal on ",
-  "stampB: is there a rotation arm that clears 35_rotation insi"
- ],
- "attempts": 2,
+ "started_ts": 1798316655.302619,
+ "started": "01:54",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "01:34",
- "ended_ts": 1798315457.725565,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "00:56",
- "started_ts": 1798313177.9365149
+ "needs_human": 0
 }
