@@ -114,3 +114,31 @@ google-safe mark intact. The 32 Google records were restored to their HEAD verdi
 (`git checkout -- benchmarks/`) because they described the arm's engine, not this one.
 
 Row: `defect-group-big:chars-missing`, **attempt 4/10**, outcome `reverted`.
+
+## The room below the page's ink does not separate them either — measured this run
+
+The 26 Dec agent read named the room left below the page's lowest ink as the number to take
+(`pageBudgetTw - round(pageInkBottomPt*20)`). Measured here from the source PDFs with PyMuPDF
+(page height minus the lowest text/drawing y on page 1), with the hoisted line count from
+`-Dp2w.hoistDbg=1`:
+
+| document | verdict | room pt | hoisted lines |
+|---|---:|---:|---:|
+| 330_cad_drawing_sheet | REFUSED | 10.0 | ~8 |
+| 331_pid_diagram | REFUSED | 10.0 | 25 |
+| magazine-2col-pullquote-spanning | REFUSED | 26.6 | 74 |
+| 322_mutual_fund_factsheet | REFUSED | 56.4 | 16 |
+| eq-matrix-05 | REFUSED | 345.1 | 38 |
+| gst-invoice-horizontal-rules-only | GAINED | 24.1 | 20 |
+| 20_numbered_list_separate_column_txtpos | GAINED | 34.3 | 5 |
+| 80_gstin_pan_cin_ifsc_table | GAINED | 34.3 | 6 |
+| 69_two_col_legal_numbered_clauses | GAINED | 34.4 | 72 |
+| 66_two_col_footnotes_bottom | GAINED | 34.4 | 16 |
+| 65_two_col_full_width_figure_caption | GAINED | 34.4 | 50 |
+| 323_credit_card_statement | GAINED | 46.0 | 26 |
+| 311_fir_police_form | GAINED | 48.4 | 6 |
+
+Neither the room nor the demand (`1.18 * size` summed over the hoisted lines) separates them:
+eq-matrix-05 is refused with 345 pt of room, and 20_numbered_list is gained with 34.3 pt of room
+against ~50 pt of hoisted line box. So the next attempt is not a dose, a band or a room test — it
+is the in-place flush (see `hoist page-budget-26DEC-agent.md`).
