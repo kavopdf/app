@@ -3150,7 +3150,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:stamp": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 18:57",
@@ -3173,14 +3173,20 @@
     "at": "2026-12-26 17:31",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (26 Dec, 16:51 IST slot) - THE SINGLE-ANCHOR PRE-TURNED OUTLINE: keep ONE box (no extra w:drawing), set a:xfrm rot=lineAngle on it and turn the custGeom outline by -lineAngle about the box centre so the renderer's own rotation puts the outline back where the page drew it. Built (engine 80d34ca90b6f56ae, corpus 244/244, word/document.xml moved on exactly 2 of 244: 03, 04; w:drawing unchanged at 22 and 16, rot=270 and rot=180 written). LIBREOFFICE: 03 38/44 -> 39/44, 04 39/42 -> 40/42, 0 lost. share@5 (benchmarks/p2w.py measure_doc): 04 3.28 -> 3.28 exact, but 03 22.64 -> 23.89 - the box is the AABB of the turned frame (108.45 x 121.5 pt) and the un-turned frame (121.5 x 108.45 pt) does not fit inside it, so pt() clamps the outline to [0,cx]x[0,cy] and clips it (render diff: ink 94938 HEAD vs 94023 arm, 7041 xor px in the stamp region). The extent cannot be widened without moving the rotation centre. Google not measured - the arm is refused on the ink number alone. Reverted; engine 86cd59adce42ed88, corpus 244/244, regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-27 04:10",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/10 (27 Dec 02:53 IST slot) - THE QUARTER/HALF TURN TAKES THE ONE-ANCHOR rotBox WITH ITS OUTLINE PRE-TURNED: DocxWriter.stampBox turnBox for 90/180/270 - the outline pre-turned by -lineAngle about (frame.cx, frame.cy), the box the symmetric AABB about that centre of the pre-turned outline AND the runs, the runs left in PAGE coordinates (LO ignores a:xfrm rot for glyphs: with the runs turned, LO 03 38/44 -> 36/44, 04_chars_missing 33 chars). Built engine a2bf1e37da63c69e, corpus 244/244, word/document.xml moved on 2 of 244 (03, 04). GOOGLE (gcheck release p2w-turnboxB-27dec suffix turnbox27b, 2 of 2 scored): 03 36/44 -> 37/44, 04 36/42 -> 37/42, 35_rotation PASS on both, 0 checks lost. LIBREOFFICE: 04 39/42 -> 40/42 (+35_rotation), 03 38/44 -> 37/44 (35_rotation clears; 04_chars_missing render 7 + 27_text_off_page 2 because the wider box no longer wraps the stamp text at the old 108.45 pt width). share@5 unchanged 22.64 / 3.28. OWNERSHIP 4t allows the LO drop on 03 because Google improved on the same document; net +3/-1. Gate: score-slice 243/243 on a2bf1e37da63c69e, rank.py, gverify --lo-stale 242 re-measured, regress --stamp --only docx, regress --check PASS, txt gate PASS. Committed 46c5b58b7, pushed. Finding: FINDINGS/27DEC-STAMP-ATTEMPT-5-THE-QUARTER-HALF-TURN-BOX-PRE-TURNED-OUTLINE-LANDS-35-ROTATION-ON-BOTH-DOCS-27DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-26T12:01Z",
+  "last_attempt": "2026-12-26T22:40Z",
   "outcomes": [
    "kept",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "state": "open"
  },
