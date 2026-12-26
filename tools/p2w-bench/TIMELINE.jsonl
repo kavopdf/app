@@ -4541,3 +4541,5 @@
 {"t": 1798276914.8938243, "ist": "14:51:54", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (6 in this pass)"}
 {"t": 1798276937.271727, "ist": "14:52:17", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (8 in this pass)"}
 {"t": 1798276962.189465, "ist": "14:52:42", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (10 in this pass)"}
+{"t": 1798277664.9627929, "ist": "15:04:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798277673.642168, "ist": "15:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}

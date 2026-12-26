@@ -3290,7 +3290,7 @@
   "why": "reached 6 attempts without closing"
  },
  "defect-group:colour": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-24 09:38",
@@ -3318,13 +3318,19 @@
     "at": "2026-12-26 06:48",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/6 (26 Dec 05:20 IST slot) - THE PER-BASELINE COLOUR-MARK PICK CLEARS 13_text_colours ON text-held-twice-shadow-text IN BOTH RENDERERS (Google 42/47 -> 43/47, LO 42/47 -> 44/47) AND IS REFUSED BY THE RATCHET: p2w share@5 on that document rises 56.12 -> 59.95. Change: PdfToWord.ColourWalker.colourAt() ranks the 'behind' candidates by the across-baseline distance |perp| before the along rule (new behindPerp/samePerp; ties keep the old along rule), so a glyph takes the colour mark on ITS OWN baseline when a page draws a line twice 2 pt apart. Built engine 8cc08dca2096ae86, corpus converted 244/244 (3.6 min); word/document.xml moved on 5 of 244 (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 305_vaccination_certificate, 350_question_paper, text-held-twice-shadow-text). GOOGLE (gcheck --tag p2w-colour4-26dec --suffix col4-26dec, 5 of 5 scored, 0 refused): text-held-twice-shadow-text 42/47 -> 43/47 (+13_text_colours); the other 4 unchanged; 0 lost. LIBREOFFICE (whole corpus restamped on the arm engine, 244/244): text-held-twice-shadow-text 42/47 -> 44/47 (+13_text_colours, +25_invisible_text), 305_vaccination_certificate 45/47 -> 46/47 (+59_shape_anchor), 0 documents lost a check. BUT the full-corpus p2w table (gate.py --budget 200 x9, 243 of 243 scored) reads share@5 on text-held-twice-shadow-text 56.12 -> 59.95 (regress.py --check: 1 REGRESSION) - a document got worse on the ink metric, so NOT LANDED. REVERTED: source to HEAD, engine 108b18688a15b3fc, corpus 244/244, both stores and the table restored, regress.py --check PASS. THE SAME FULL RE-MEASURE SURFACED A PRE-EXISTING DEEPENING NOT FROM THIS ARM: form16-part-b share@5 3.74 -> 33.86 (debt 29.32 -> 33.86); its word/document.xml did NOT move under this arm (not in the 5), so the number is the tree engine's and dates from the 25 Dec FOOTERGAP landing 74430aba9 - the table had not been re-measured since 25 Dec 12:02."
+   },
+   {
+    "at": "2026-12-26 15:04",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/6 (26 Dec 13:56 IST slot) - THE PER-BASELINE COLOUR-MARK PICK WITH A 1.0 pt MARK-SEPARATION MARGIN LANDS. Attempt 4 ranked the 'behind' colour marks in PdfToWord.ColourWalker.colourAt() by across-baseline distance |perp| and cleared 13_text_colours on text-held-twice-shadow-text in both renderers but raised p2w share@5 56.12 -> 59.95 and was refused. Cause, measured this run by a read-only agent rebuilding the HEAD word/document.xml with one subset of the flips at a time: the 14 pt heading is drawn twice 0.35 pt along / 0.20 pt across (one operator redrawn, not two lines); the bare perp rule flips run 6 #111111 -> #FFFFFF, the two heading copies are adjacent inline runs of ONE paragraph, so the visible heading moves 291 pt right and wraps - heading flip alone reads 69.74, body flips alone 46.33, heading+body 59.95. Change: colourAt() keeps behindPerp/samePerp (+ |perp|) and prefers the perp answer only when the mark it prefers and the along-rule mark are more than markSep=1.0 pt apart on the page (pairs: heading 0.40 pt must not fire, price 1.58 pt and body 2.83 pt must fire). Engine 86cd59adce42ed88, corpus 244/244, word/document.xml moved on 5 of 244 (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 305_vaccination_certificate, 350_question_paper, text-held-twice-shadow-text). GOOGLE (gcheck --tag p2w-colour5-26dec --suffix col5-26dec, 5 of 5 scored, 0 refused): text-held-twice-shadow-text 42/47 -> 43/47 (+13_text_colours), other 4 unchanged, 0 lost. LIBREOFFICE (244/244 restamped on the arm engine): text-held-twice-shadow-text 42/47 -> 44/47 (+13_text_colours, +25_invisible_text), 305_vaccination_certificate 45/47 -> 46/47 (+59_shape_anchor), 0 lost. p2w TABLE (gate.py x7, 243 of 243 scored on the arm engine): share@5 text-held-twice-shadow-text 56.12 -> 46.33 (improvement -9.79; attempt 4 read 59.95), regressions [], verdict OK. regress.py --check PASS, txt gate PASS. Commit eae504669, pushed."
    }
   ],
   "last": "25 Dec 04:30",
-  "last_attempt": "2026-12-26T01:18Z",
+  "last_attempt": "2026-12-26T09:34Z",
   "last_engine": "7e51a9136",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 3 of 6 (25 Dec, this run) - THE FLOWBOX ARM AS A DEFAULT, WITH THE RECURSION GUARD, IS REFUTED IN GOOGLE: FIVE PAGE-COUNT REFUSALS. Change: DocxWriter.anchorBox() routes every box to flowFromBox() by default (the 24 Dec attempt-1 arm, property-gated then) plus a ThreadLocal FLOWBOX_IN guard. Built (7 s), corpus converted 244/244 (4.1 min), engine f83245aeee3fd56e. word/document.xml sha256 vs HEAD: 22 of 244 MOVED (not the 5 attempt 1 reported). MEASURED IN GOOGLE on all 22 (gcheck.py --tag p2w-flowbox-25dec --suffix fb25, 17 scored of 22): FIVE BECOME PAGE-COUNT REFUSED - 322_mutual_fund_factsheet 2 pages vs 1, 330_cad_drawing_sheet 2 vs 1, 400_comic_page_speech_bubbles 2 vs 1, magazine-2col-pullquote-spanning 2 vs 1, Prakashan_Print_Fidelity_Handbook 11 vs 10. That takes google refusals 0 -> 5, which Stage A forbids outright. Of the 17 scored: 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN; gains on 323, 311, 331, 65, 66, 69, 80_gstin, admit-card, gst-invoice-horizontal, policy-2col; two Google losses: Account_Opening_Form_Fillable_filled 23 -> 24 (46_text_crossing_rule), eq-matrix-05 11 -> 12 (26_text_overlap). LIBREOFFICE on all 22 (gverify.py --lo): 10 worse, 5 better. regress.py --check: REFUSED. Arm reverted: source restored, engine rebuilt (f909929be1cbc03c), corpus reconverted (4.3 min), Google and LO stores restored from HEAD. FINDINGS/25DEC-FLOWBOX-AS-DEFAULT-IS-REFUTED-IN-GOOGLE-FIVE-PAGE-COUNT-REFUSALS-25DEC-fixer.md. WHAT IT PROVES: routing anchored boxes to flow text is not a corpus-safe lever - the box geometry carries the page count for five documents.",
   "reasons": [
