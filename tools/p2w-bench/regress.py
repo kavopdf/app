@@ -885,6 +885,23 @@ HEAD_STALE = {}
 HEAD_DISP = {}
 NOW_DISP = {}
 
+# FILLED BY google_failed_committed() / google_failed_now(): {document: (set(failed names), stamp)}.
+#
+# A DOCUMENT WHOSE BYTES MOVED IS STILL A DOCUMENT, AND A COUNT CANNOT SEE IT LOSE A CHECK.
+#
+# Measured 26 Dec 2026 (FINDINGS/26DEC-regrB-01-...-26DEC-fixer.md): the encoding attempt 3 arm moved
+# Prakashan_Print_Fidelity_Handbook's word/document.xml, and the document LOST 13_text_colours in
+# Google while its failing COUNT went 29 -> 28 (it gained another check at the same time). The row
+# was in HEAD_STALE, so the consumer loop popped it out of g_before, and the only Google clause left
+# (`g_after[d] > g_before[d]`) is a COUNT and never ran for it. `regress.py --check` passed a commit
+# that had lost a Google check on a document whose bytes moved.
+#
+# The name sets are what the count cannot carry. They are compared only between two records that
+# carry the same checks_stamp, because two check codes name the same defect differently and a
+# comparison across them would refuse a re-score in which no document got worse.
+HEAD_FAILED_NAMES = {}
+NOW_FAILED_NAMES = {}
+
 
 # Committed rows whose displacement was measured by a check code that is not the one in the tree.
 # Read by the caller that prints the skip; never used to allow anything.
@@ -941,6 +958,7 @@ def google_failed_committed():
         (145 of them, against 2 in LibreOffice).
     """
     out = {}
+    HEAD_FAILED_NAMES.clear()
     r = sh("git ls-tree -r --name-only HEAD benchmarks/gverify 2>/dev/null", timeout=60)
     if r is None or r.returncode != 0:
         return out
@@ -967,6 +985,9 @@ def google_failed_committed():
             out[os.path.basename(rel)[:-5]] = refused_fails()
             continue
         out[os.path.basename(rel)[:-5]] = _fail_count(d)
+        # THE NAMES, FOR THE DOCUMENTS THE COUNT CLAUSE CANNOT REACH - see HEAD_FAILED_NAMES.
+        HEAD_FAILED_NAMES[os.path.basename(rel)[:-5]] = (
+            set(d.get("failed") or ()), d.get("checks_stamp") or "")
         # THE DISPLACEMENT, WHICH NO CHECK COUNT CAN SEE. See displacement_worse().
         _dp = d.get("displacement") or {}
         # THE DISPLACEMENT IS A MEASUREMENT, AND TWO MEASUREMENTS ARE ONLY COMPARABLE WHEN THE SAME
@@ -1003,6 +1024,7 @@ def google_failed_committed():
 def google_failed_now():
     """The same count from the working tree - what Google says after the change."""
     out = {}
+    NOW_FAILED_NAMES.clear()
     d = os.path.join(ROOT, "benchmarks", "gverify")
     if not os.path.isdir(d):
         return out
@@ -1018,6 +1040,7 @@ def google_failed_now():
             out[f[:-5]] = refused_fails()
             continue
         out[f[:-5]] = _fail_count(j)
+        NOW_FAILED_NAMES[f[:-5]] = (set(j.get("failed") or ()), j.get("checks_stamp") or "")
         _dp = j.get("displacement") or {}
         if isinstance(_dp, dict) and _dp.get("n_out") is not None:
             NOW_DISP[f[:-5]] = (int(_dp.get("n_out") or 0),
@@ -1786,6 +1809,42 @@ def docx_regressions(gbase=None):
         for _d, _b, _a in _gbad[:10]:
             _lines.append('  %s  %d -> %d failing' % (_d, _b, _a))
         _lines.append('Google is the renderer the user opens. LibreOffice agreeing is not a defence.')
+        return _kept, chr(10).join(_lines)
+    # A DOCUMENT WHOSE BYTES MOVED LOST A GOOGLE CHECK AND THE COUNT CLAUSE ABOVE COULD NOT SEE IT.
+    #
+    # Measured 26 Dec 2026: the encoding attempt 3 arm moved Prakashan_Print_Fidelity_Handbook's
+    # word/document.xml and the document lost 13_text_colours in Google - while its failing COUNT
+    # went 29 -> 28, because it gained another check in the same arm. The row is in HEAD_STALE, so
+    # the loop above pops it out of g_before and `_gbad_all` (which reads `d in g_before`) never
+    # looks at it. A count is not a check name: a swap of one check for another is invisible to it.
+    #
+    # This is the SAME comparison the clause above makes, made on the field that clause cannot read:
+    # the NAME SET, for the rows it cannot reach. Both records must carry the same checks_stamp -
+    # two check codes name the same defect differently, and a re-score in which no document got
+    # worse must not read as a loss. A row with no name record on either side is named and skipped,
+    # never silently dropped.
+    _stale_names = []
+    for _d in sorted(HEAD_STALE):
+        _old = HEAD_FAILED_NAMES.get(_d)
+        _new = NOW_FAILED_NAMES.get(_d)
+        if _old is None or _new is None:
+            continue
+        if _old[1] and _new[1] and _old[1] != _new[1]:
+            print('  docx: not compared for lost check names: %-30s measured by check code %s,\n'
+                  '        the tree is %s - two check codes do not name the same check'
+                  % (_d[:30], _old[1][:16], _new[1][:16]))
+            continue
+        _added = sorted(_new[0] - _old[0])
+        if _added:
+            _stale_names.append((_d, _added))
+    if _stale_names:
+        _lines = ['%d document(s) whose bytes this change moved newly fail Google check(s) the'
+                  ' committed verdict passed:' % len(_stale_names)]
+        for _d, _names in _stale_names[:10]:
+            _lines.append('  %s  newly fails %s' % (_d, ', '.join(_names)))
+        _lines.append('A document whose word/document.xml moved is the one case a before/after'
+                      ' comparison is FOR - the check-count clause above cannot see it because a'
+                      ' count does not name the check, and this row left g_before as HEAD_STALE.')
         return _kept, chr(10).join(_lines)
     # A DISPLACEMENT COMPARISON ACROSS TWO CHECK CODES IS NOT A COMPARISON. Say so, and name the
     # documents, so the skip is evidence a reader can act on rather than a detector going quiet.
