@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 330 min |
-| STALE | newest measurement is 330 min old (limit 180) |
+| Age of that measurement | 341 min |
+| STALE | newest measurement is 341 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -26,12 +26,12 @@
 
 | Check-instances passing | **9820** of 10639 (92.3%) on 244 documents |
 | Check-instances still failing | **819** |
-| Kept attempts vs documents clean | **43** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **44** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 44 scored in Google;  241 clean of 244 in txt vs the stores say: ['today       28 clean of 44 scored in Google;  242 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -56,6 +56,16 @@
 
 ### The run before this one said
 
+> STAGE B, 7 frozen rows open. The attempt on `defect-group-big:encoding` fixed a real .txt check
+> (t12 on Prakashan, 89 surplus characters to 0) with 0 documents newly failing, and the .txt gate
+> refused it on the t08 partner population 268 -> 263. No document became clean: Prakashan still
+> fails t01_word_accuracy (98.6, a 14-character deficit of its own). The docx/Google side did not
+> move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
+>
+>
+>
+>
+>
 > One attempt, measured and reverted, on the last frozen row that still had a mechanism to try.
 >
 > **`defect-group-big:chars-missing` attempt 10/10 — the hoist as a page-fit decision.**
@@ -101,10 +111,10 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-26 17:36** |
+| Measured | **2026-12-26 23:17** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **241** (98.8%) |
-| Failing at least one check | **3** |
+| Clean - every applicable check passes | **242** (99.2%) |
+| Failing at least one check | **2** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
@@ -146,9 +156,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 141. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 139. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

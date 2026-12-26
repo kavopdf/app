@@ -2,47 +2,6 @@
 
 **26 Dec 2026 · slot 21:55 → 22:33 IST · 38 min**
 
-*(This run claimed at 16:53:33 UTC = 22:23 IST and worked 47 min; the 17:24:44 UTC claim now in ROUND.json is another sandbox's, so the header's window is report.py's own. No slot release was called by this run.)*
-
-## Stage, and the arm this run carried
-
-**STAGE B — the frozen snapshot.** Google refused **0 of 244** and LibreOffice refused **0 of 244**
-(`gverify.py --report`), so Stage A is closed; `snapshot.py` reads 68 frozen, **7 still open**
-(column, encoding, field, font, table, image, stamp), 134 deferred, and `classpick.py` refuses with
-`PENDING FIRST`.
-
-**The row: `defect-group-big:encoding`, attempt 4/10.** Attempt 3 (12:0x slot) dropped the duplicated
-RECORD OF ISSUE rows in `PdfToWord.dropRetellings` and lost Google `13_text_colours` on Prakashan.
-This attempt changed the **.txt writer only** — `TxtWriter.java` (40 lines): per page it remembers
-the box and the trimmed cell lines of every earlier table, and `appendTable()` **skips a row** whose
-every non-empty line an **overlapping** earlier table already wrote. The geometry gate is measured:
-a text-only form of the same drop lost 3 documents a check (`041122-Account_Opening_Form`,
-`Account_Opening_Form_Fillable_filled` — t01, the `D D M M Y Y Y Y` date box repeated on one page;
-`80_gstin_pan_cin_ifsc_table` — t01+t07); with the box-overlap gate those three .txt are
-byte-identical to HEAD.
-
-**Measured.** Engine built 7 s, corpus 244/244 re-converted. `restamp_txt.py --run`: **244 scored,
-1 newly clean (check), 0 newly failing, 243 unchanged** — Prakashan `t12_word_invention` 89 surplus
-chars → **0** (t01 98.6 still fails). `.txt` clean **241 → 241**. `regress.py --check`: **PASS**
-(scope `txt`, no document worse, google-safe PASS). **The .txt gate FAILED**:
-`regress-txt-gate.sh` — Prakashan `t08_line_order` **population 268 → 263** ("fewer partners can be
-judged"): the 5 standalone source lines (`DATE OF ISSUE`, `TIME, IST`, `CLASSIFICATION`,
-`REVIEW DUE`, `11:42`) now exist only inside the kept grid lines. Reverted per OWNERSHIP 4d;
-engine `658d89848a3cca19`, corpus 244/244 at HEAD, `restamp_txt --run` 244 unchanged.
-
-**Patches in hand: 0 landed from this attempt. Stage D patch landed: 1.**
-`corpus-convert.py --ensure` announced a .txt-only rebuild, converted **nothing** (`doc_fresh()`
-asks only the docx engine) and then wrote the stamp with the **new** `txt_engine` over the **old**
-.txt files — a measurement that lies about its engine. It now forces the rebuild when the txt engine
-moved, and `--force` is resume-able by the .txt's own mtime. Committed `0276e7db0`.
-
-**Subagents: 2 deployed.** `5YPCV9M...` (Explore): the last-attempt question on chars-missing — the
-row was already closed at 10/10 SKIPPED by the 16:53 push; no `04_chars_missing` lever can make a
-document clean (61 docs fail it, 0 alone). `5RKQYJ...` (Explore): the txt gate's t08 population
-refusal is a **false positive** (the 5 "lost" partners are text the .txt still carries on the grid
-line above); a cell-level variant gives t12 0 and partners 275 but breaks the gate's `rows` metric
-381 → 377; a trilemma — no writer-only change clears all three.
-
 
 ## Clean count
 
@@ -51,8 +10,8 @@ line above); a cell-level variant gives t12 0 and partners 275 but breaks the ga
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 329 min |
-| STALE | newest measurement is 329 min old (limit 180) |
+| Age of that measurement | 341 min |
+| STALE | newest measurement is 341 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -64,12 +23,12 @@ line above); a cell-level variant gives t12 0 and partners 275 but breaks the ga
 
 | Check-instances passing | **9820** of 10639 (92.3%) on 244 documents |
 | Check-instances still failing | **819** |
-| Kept attempts vs documents clean | **43** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **44** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 44 scored in Google;  241 clean of 244 in txt vs the stores say: ['today       28 clean of 44 scored in Google;  242 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
 | Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -90,19 +49,20 @@ line above); a cell-level variant gives t12 0 and partners 275 but breaks the ga
 
 ## Why nothing moved, in this run's own words
 
-STAGE B, 7 frozen rows open. The attempt on `defect-group-big:encoding` fixed a real .txt check
-(t12 on Prakashan, 89 surplus characters to 0) with 0 documents newly failing, and the .txt gate
-refused it on the t08 partner population 268 -> 263. No document became clean: Prakashan still
-fails t01_word_accuracy (98.6, a 14-character deficit of its own). The docx/Google side did not
-move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
-
-### The run before this one said
-
-
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+> STAGE B, 7 frozen rows open. The attempt on `defect-group-big:encoding` fixed a real .txt check
+> (t12 on Prakashan, 89 surplus characters to 0) with 0 documents newly failing, and the .txt gate
+> refused it on the t08 partner population 268 -> 263. No document became clean: Prakashan still
+> fails t01_word_accuracy (98.6, a 14-character deficit of its own). The docx/Google side did not
+> move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
+>
+>
+>
+>
+>
 > One attempt, measured and reverted, on the last frozen row that still had a mechanism to try.
 >
 > **`defect-group-big:chars-missing` attempt 10/10 — the hoist as a page-fit decision.**
@@ -148,10 +108,10 @@ move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
 
 | | |
 |:--|:--|
-| Measured | **2026-12-26 17:36** |
+| Measured | **2026-12-26 23:17** |
 | Scored | **244** of 244 |
-| Clean - every applicable check passes | **241** (98.8%) |
-| Failing at least one check | **3** |
+| Clean - every applicable check passes | **242** (99.2%) |
+| Failing at least one check | **2** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
@@ -193,9 +153,9 @@ move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 141. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 139. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
