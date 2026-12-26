@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "16:03",
+        "claim": 1798280785.2676942,
+        "result": "9 open frozen rows: none at a measurement-closure; encoding/image/stamp own no Google check (vacuous); defect-group-big:field cheapest (51_field_values fails 3 of 244, 7 attempts left)",
+        "role": "Explore",
+        "title": "frozen-row closability audit"
+      },
+      {
+        "at": "16:03",
+        "claim": 1798280785.2676942,
+        "result": "51_field_values on 3 docs: no lever - values present and displaced (601/checkbox page pitch, Account 1-pt w:sz floor); both levers already measured and refused",
+        "role": "Explore",
+        "title": "field row next lever read"
+      }
+    ],
     "agents_for_claim": 1798280785.2676942
   },
   "fixer_engine_at_claim": "5fff33114",
