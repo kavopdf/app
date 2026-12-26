@@ -1,6 +1,93 @@
-# P2W Fixer - Run Report
+**26 Dec 2026 · slot 07:58 → running IST · 41 min**
 
-**26 Dec 2026 · slot 07:20 → running IST · 33 min**
+# 26 DEC fixer report — Stage B, `defect-group-big:chars-missing` attempt 5/10
+
+**Stage B.** Refusals, read from `gverify.py --report` on the reverted tree (engine
+`108b18688a15b3fc`): **Google refused 0 of 244, LibreOffice refused 0 of 244.** The gate is the
+frozen snapshot: **11 frozen rows still open** (`snapshot.py`: 68 frozen, 11 open, 133 deferred).
+
+    Google clean      28 of 244   (measured on this engine)
+    LibreOffice clean 75 of 244   (measured on this engine)
+
+## What this run did
+
+One attempt on the frozen row `defect-group-big:chars-missing`, **attempt 5/10**, outcome
+**reverted** — no engine patch is in the tree, and no document went clean on the tree.
+
+The arm: attempt 4's text-box hoist (the 07 Dec port + the `Ctx.inStamp` scope) plus the **in-place
+flush** its own finding and the 26 Dec agent read named — flush the held hoisted lines inside the
+block loop before `emitBlock` when `hoistTopY(ctx) < blockTop(block)`, and `&& !ctx.inHoist` on the
+four gap-cap anchor branches so a mid-page flushed line is not turned straight back into a box.
+
+Built engine `4f82ace98bf65da7`, corpus converted 244/244, `corpus-changed.py --record`: **32 of
+244** `word/document.xml` moved (the same 32 attempt 4 moved). Google measured for **all 32**
+(`gcheck.py --tag p2w-hoistinplace-26dec --suffix hip26`):
+
+    Google clean    28 -> 29   (20_numbered_list_separate_column_txtpos 36/42 -> 42/42)
+    Google refused   0 -> 1    (Prakashan_Print_Fidelity_Handbook, 11 pages for 10)
+    10 documents gain, 5 lose
+
+The five refusals attempt 4 created are gone — `322` 35->40/47, `330` 43->44/47, `331` 33->31/42,
+`eq-matrix-05` 31->29/42, `magazine-2col-pullquote-spanning` 33->35/42, all 1 page. The one refusal
+that remains is `Prakashan_Print_Fidelity_Handbook`. **A change that makes a page-count-clean
+document refused cannot land**, so the engine was reverted: corpus reconverted 244/244 on
+`108b18688a15b3fc`, `corpus-changed.py --record` 0 changed, `benchmarks/` restored to HEAD,
+`regress.py --check` **PASS**, `selfcheck.py --save` exit 0 (219 tools, none broken).
+
+Two narrowed forms of the same arm were also built and measured, and both refuse:
+
+* **B** — the in-place flush without the `!ctx.inHoist` cap guard (engine `225dc2db4a069169`):
+  **3 refused** (330, 331, magazine), Prakashan 10 pages. The cap guard is load-bearing.
+* **C** — A plus a flow-gap scope on the hoist (engine `f6bf8ca434a9ed07`): Prakashan clears and
+  **330 is refused** instead. One refusal traded for another.
+
+## Rows closed
+
+**None.** 11 frozen rows still open, the same 11 as at the start.
+
+## Ledger
+
+* `skip.py --attempt defect-group-big:chars-missing` -> **attempt 5/10**, outcome `reverted`, the
+  measured numbers in the history line.
+* **One pipeline record corrected:** `defect-group-big:stamp` attempt 1 (23 Dec) had
+  `outcome: "reverted"` on a reason string that says LANDED and "Committed 2449c5171 + 6cfe2fd88";
+  `git log -S STAMP_ROT` finds that commit and `DocxWriter.java:503` `STAMP_ROT` is default ON in
+  HEAD. Recorded outcome corrected to `kept` (no attempt added, no state changed). This does NOT
+  close the row: `snapshot.py` counts a frozen row open while it is still in `pending.py`'s live
+  list, and the stamp group still carries 23 finding items.
+* Finding: `tools/p2w-bench/FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-5-THE-IN-PLACE-HOIST-FLUSH-CLEARS-FOUR-OF-THE-FIVE-REFUSALS-AND-ADDS-ONE-26DEC-fixer.md`.
+
+## Sub-agents: two
+
+1. *"is the in-place flush the right next change and where"* — read the patched `DocxWriter`:
+   the proposed one-liner does not compile (`minY(ctx)` does not exist), `ctx.hoistY` holds
+   baselines while `blockTop` returns a box top, and the four gap-cap anchor branches need
+   `&& !ctx.inHoist`. Both predictions held when built.
+2. *"the eleven open frozen rows: next untried arm and cheapest closure"* — a table of all 11 rows
+   from `ATTEMPTS.json`; no untried engine lever for column, field, font, table, margin or image;
+   the stamp ledger lie above; `defect-group:colour`'s last arm cleared `13_text_colours` in both
+   renderers and was refused only by the p2w ratchet.
+
+## What remains
+
+* The frozen row `defect-group-big:chars-missing` is at 5/10. The next arm is not another dose of
+  the guard: it is what makes the cap-guarded flow spend one page more on Prakashan than the
+  unguarded one (22 hoisted lines whose gap exceeds `gapCapTw` carry their whole gap as `w:before`),
+  or the untried "hoist into real `PdfToWord.Para` blocks in a per-page copy of `page.blocks`".
+* The other 10 frozen rows are unchanged.
+
+## Run
+
+Claimed 07:58 IST, reported 08:40 IST — **about 44 minutes**. Attempts recorded this run: 1
+(three builds measured inside it). The fixer slot was taken over at 08:23 IST by another run
+(`claim: fixer takes the slot`, `fixer_started` 1798253587) while this run was mid-measurement —
+this run did not beacon after its claim. It did not release the slot: the claim is no longer this
+sandbox's, and `round.py --release-fixer` refuses to release a live foreign claim.
+
+
+---
+
+# report.py, verbatim
 
 
 ## Clean count
@@ -10,8 +97,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 347 min |
-| STALE | newest measurement is 347 min old (limit 180) |
+| Age of that measurement | 393 min |
+| STALE | newest measurement is 393 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,7 +115,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries hoist in-place f, the eleven open  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (54 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -42,43 +129,11 @@
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## Stage, and the arm this run carried
-
-**STAGE B - the frozen rows.** Both refusal counts read **0** (Google 0 of 244, LibreOffice 0 of
-244), so no `[page-count]` row is the work; `snapshot.py` reports 68 frozen, **11 still open**, 133
-deferred and `classpick.py` exits 3 with `PENDING FIRST`, so Stage C is shut. Row taken:
-`defect-group-big:chars-missing` (3/10 -> **4/10 attempts**).
-
-**The arm.** The one untried scope the 26 Dec agent read named: the ported `wps:txbx` text hoist
-(`FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch`, still applies at HEAD) with the hoistable flag
-**false on the stamp path** - `Ctx.inStamp` set around `stampBox()`'s own `anchorShape()` call and
-read by the hoist gate. Built (engine `a369942878d3bf83`), corpus converted 244/244, **32 of 244**
-`word/document.xml` moved; Google measured on **all 32** (release `p2w-txbxhoist-stampguard-26dec`,
-`gcheck.py --suffix hx26`).
-
-**It does not land.** Google page-count refusals **0 -> 5** (322_mutual_fund_factsheet,
-330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning - all 2 pages
-for 1, clean at HEAD), and the google-safe ratchet refuses: `w:drawing`/`wp:anchor` 2653 -> 2677 on
-041122-Account_Opening_Form and 2656 -> 2680 on Account_Opening_Form_Fillable_filled (+24 each).
-
-**What it cleared.** 8 documents gained checks and one went clean -
-`20_numbered_list_separate_column_txtpos` **36 -> 42/42**; 311_fir_police_form 42 -> 44;
-323_credit_card_statement 36 -> 40; 69_two_col_legal_numbered_clauses 31 -> 35;
-gst-invoice-horizontal-rules-only 32 -> 35; 80_gstin_pan_cin_ifsc_table 35 -> 37;
-66_two_col_footnotes_bottom 35 -> 36; 65_two_col_full_width_figure_caption 34 -> 35. Two lost
-checks: 400_comic_page_speech_bubbles 35 -> 33, legal-lineno-table-04 39 -> 38. LO: 05_round_
-company_seal_curved_text share@5 0.78 -> 3.18.
-
-**State.** Engine reverted, corpus reconverted at `108b18688a15b3fc` (0 of 244 changed),
-`regress.py --check` PASS. Finding: `tools/p2w-bench/FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-4-...md`,
-recorded with `skip.py --attempt defect-group-big:chars-missing --reverted`. Patches in hand: 0.
-Landed: 0. Stage D: `selfcheck.py` found no broken tool, so nothing owed there.
-
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:47 | **reverted** | None/None | --reverted |
+| 08:37 | **reverted** | None/None | ATTEMPT 5/10 (26 Dec, fixer 08:0x IST slot) - THE IN-PLACE HOIST FLUSH CLEARS FOUR OF THE FIVE REFUSALS AND ADDS ONE. Built on attempt 4's base (07 Dec port + Ctx.inStamp): (1) flushHoist inside the block loop before emitBlock when hoistTopY(ctx) < blockTop(block) and hoistTopY >= flowTopPt (new hoi |
 
 ## Why nothing moved, in this run's own words
 
@@ -86,6 +141,8 @@ Landed: 0. Stage D: `selfcheck.py` found no broken tool, so nothing owed there.
 
 ### The run before this one said
 
+>
+>
 > Why nothing moved this run.
 >
 > Stage B, 12 frozen rows open at the start. I took the row nearest its limit, defect-group-big:header-footer (9/10), and spent its last attempt on the one site no earlier attempt had touched: the 0.90 band floor that attempt 7 had landed on the FOOTERGAP shave was never carried to the shave sites BELOW it (AUTOSCOPE-PAY's shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit). Measured with -Dp2w.debugFlow on form16-part-b: the cap took 1177 tw on page 1 and the sites below took 698 more; page 2 took 177 then 2266. Carrying the floor to those sites does exactly what it says - it clears 44_header_footer on 4 of the 4 multi-page documents it touched, with no page-count change on any of them - and it breaks the two nine-page Account_Opening_Form documents (12 and 13 pages for 9) and itr-computation-with-slab-table (2 for 1). Narrowing the cap to the two sites that take the foot row's own gap removed the itr refusal and one lost check but the two forms still refused. The pinned-ratio discriminator attempt 7 used is true on the gainers and the refusers alike, so no scope this run found separates them: the shave that pushes the foot out of the band is the same shave that keeps those forms on nine pages.
@@ -159,19 +216,19 @@ Landed: 0. Stage D: `selfcheck.py` found no broken tool, so nothing owed there.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `hoist page-budget: does the page fit budget see the hoisted ` |  | - | - | not recorded |
-| `hoist discriminator: which stored number separates the 5 ref` |  | - | - | not recorded |
+| `hoist in-place flush: is it the right next change and where` |  | - | - | not recorded |
+| `the eleven open frozen rows: next untried arm and cheapest c` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:20 → running · 33 min |
+| Slot window | 07:58 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **10.3 min** — from 07:33:33, after `chars-missing attempt 4/10: txbx hoist+stamp guard built (engine a3699` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 27 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 15 |
+| Longest silence | **28.7 min** — from 08:08:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **35 min of 38 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -179,15 +236,8 @@ Landed: 0. Stage D: `selfcheck.py` found no broken tool, so nothing owed there.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 86 min, last heartbeat`
-- `Stage B: defect-group-big:chars-missing attempt 4/10 - applying the scoped txbx hoist (stamp path guarded)`
-- `score-slice: slice 1 starting, 243 to go`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

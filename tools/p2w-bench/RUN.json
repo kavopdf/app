@@ -1,16 +1,16 @@
 {
- "started_ts": 1798252104.2304718,
- "started": "07:58",
- "ended_ts": null,
- "ended": null,
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [
   "hoist in-place flush: is it the right next change and where",
   "the eleven open frozen rows: next untried arm and cheapest c"
  ],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "07:58",
+ "started_ts": 1798252104.2304718
 }

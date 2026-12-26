@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-26 07:20
+# Fixer report - 2026-12-26 07:58
 
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 07:20 → running IST · 34 min**
+**26 Dec 2026 · slot 07:58 → running IST · 42 min**
 
 
 ## Clean count
@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 348 min |
-| STALE | newest measurement is 348 min old (limit 180) |
+| Age of that measurement | 393 min |
+| STALE | newest measurement is 393 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,7 +31,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries hoist in-place f, the eleven open  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
 | Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (54 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
@@ -49,7 +49,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:47 | **reverted** | None/None | --reverted |
+| 08:37 | **reverted** | None/None | ATTEMPT 5/10 (26 Dec, fixer 08:0x IST slot) - THE IN-PLACE HOIST FLUSH CLEARS FOUR OF THE FIVE REFUSALS AND ADDS ONE. Built on attempt 4's base (07 Dec port + Ctx.inStamp): (1) flushHoist inside the block loop before emitBlock when hoistTopY(ctx) < blockTop(block) and hoistTopY >= flowTopPt (new hoi |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,6 +57,8 @@
 
 ### The run before this one said
 
+>
+>
 > Why nothing moved this run.
 >
 > Stage B, 12 frozen rows open at the start. I took the row nearest its limit, defect-group-big:header-footer (9/10), and spent its last attempt on the one site no earlier attempt had touched: the 0.90 band floor that attempt 7 had landed on the FOOTERGAP shave was never carried to the shave sites BELOW it (AUTOSCOPE-PAY's shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit). Measured with -Dp2w.debugFlow on form16-part-b: the cap took 1177 tw on page 1 and the sites below took 698 more; page 2 took 177 then 2266. Carrying the floor to those sites does exactly what it says - it clears 44_header_footer on 4 of the 4 multi-page documents it touched, with no page-count change on any of them - and it breaks the two nine-page Account_Opening_Form documents (12 and 13 pages for 9) and itr-computation-with-slab-table (2 for 1). Narrowing the cap to the two sites that take the foot row's own gap removed the itr refusal and one lost check but the two forms still refused. The pinned-ratio discriminator attempt 7 used is true on the gainers and the refusers alike, so no scope this run found separates them: the shave that pushes the foot out of the band is the same shave that keeps those forms on nine pages.
@@ -130,19 +132,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `hoist page-budget: does the page fit budget see the hoisted ` |  | - | - | not recorded |
-| `hoist discriminator: which stored number separates the 5 ref` |  | - | - | not recorded |
+| `hoist in-place flush: is it the right next change and where` |  | - | - | not recorded |
+| `the eleven open frozen rows: next untried arm and cheapest c` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:20 → running · 34 min |
+| Slot window | 07:58 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **10.3 min** — from 07:33:33, after `chars-missing attempt 4/10: txbx hoist+stamp guard built (engine a3699` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 27 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 15 |
+| Longest silence | **28.7 min** — from 08:08:24, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **35 min of 38 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,15 +152,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 86 min, last heartbeat`
-- `Stage B: defect-group-big:chars-missing attempt 4/10 - applying the scoped txbx hoist (stamp path guarded)`
-- `score-slice: slice 1 starting, 243 to go`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
