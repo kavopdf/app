@@ -1,4 +1,4 @@
-**26 Dec 2026 · slot 07:58 → running IST · 41 min**
+**26 Dec 2026 · slot 07:58 → running IST · 43 min**
 
 # 26 DEC fixer report — Stage B, `defect-group-big:chars-missing` attempt 5/10
 
@@ -81,8 +81,9 @@ Two narrowed forms of the same arm were also built and measured, and both refuse
 Claimed 07:58 IST, reported 08:40 IST — **about 44 minutes**. Attempts recorded this run: 1
 (three builds measured inside it). The fixer slot was taken over at 08:23 IST by another run
 (`claim: fixer takes the slot`, `fixer_started` 1798253587) while this run was mid-measurement —
-this run did not beacon after its claim. It did not release the slot: the claim is no longer this
-sandbox's, and `round.py --release-fixer` refuses to release a live foreign claim.
+this run did not beacon after its claim. The slot was not released: `round.py --release-fixer`
+answered (exit 1) "refused: 11 frozen row(s) still owed by the snapshot (open + undecided). The slot
+is not spent while work is left." - and the claim record now names the other run, not this one.
 
 
 ---
@@ -97,8 +98,8 @@ sandbox's, and `round.py --release-fixer` refuses to release a live foreign clai
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 393 min |
-| STALE | newest measurement is 393 min old (limit 180) |
+| Age of that measurement | 394 min |
+| STALE | newest measurement is 394 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -141,6 +142,8 @@ sandbox's, and `round.py --release-fixer` refuses to release a live foreign clai
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Why nothing moved this run.
@@ -223,12 +226,12 @@ sandbox's, and `round.py --release-fixer` refuses to release a live foreign clai
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 41 min |
+| Slot window | 07:58 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 15 |
+| Tool beats | 17 |
 | Longest silence | **28.7 min** — from 08:08:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **35 min of 38 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **38 min of 41 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -236,7 +239,7 @@ sandbox's, and `round.py --release-fixer` refuses to release a live foreign clai
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
