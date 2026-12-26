@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2466,16 +2466,22 @@
     "at": "2026-12-26 01:19",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (26 Dec, this run) - THE LAST UNTRIED ARM IN THIS ROW IS INERT ON THE WHOLE CORPUS. Applied FINDINGS/TXT-P2-RAISED.patch (162 lines, PdfToWord.mergeRaisedFragments + its call site in toLines, the raised-superscript merge the 25 Dec next-arm audit named as untried), built engine 8b4165abfc7767c2, corpus-converted 244/244 in 1.7 min. corpus-changed.py --record: 0 of 244 word/document.xml changed. The .txt half measured directly: sha256 of all 244 .txt from the patched build vs the HEAD build (engine 108b18688a15b3fc, reconverted 244/244) - 0 of 244 differ. restamp_txt.py --run + --report on the patched .txt: 244 scored, 0 newly clean, 0 newly failing, 244 unchanged. So the predicate isRaisedFragment fires on no document in this corpus, including journal-2col-with-footnotes, the document the patch was written for. .txt clean stays 240 of 244, Google 28, LO 75, refused 0/0. REVERTED: patch dropped, engine rebuilt at HEAD 108b18688a15b3fc, corpus reconverted 244/244."
+   },
+   {
+    "at": "2026-12-26 23:16",
+    "outcome": "kept",
+    "reason": "ATTEMPT 4/10 (26 Dec, 17:20 UTC slot) - THE HOIST GUARD: TxtWriter.hoistLastPara hoists a paragraph the model parked at the end of the page only when its own top is strictly ABOVE its predecessor's top (blocks.get(last-1)); a page that simply ENDS with its last drawn paragraph is not out of order. legal-pleading-us-02 (notary block: rule 412, 'Notary Public' 436) no longer has 'Notary Public' hoisted above every numbered line: t08_line_order source=18 txt=17 FAIL -> PASS. TxtWriter-only, so no .docx byte moves (scope.py: scope txt; corpus 244/244 reconverted, .txt changed on 6 of 244, docx body hashes unchanged on 242 of 244 - the 2 that differ are the known nondeterministic 041122 pair and their document.xml was NOT touched by this change). restamp_txt: 244 scored, 1 newly clean, 0 newly failing. .txt clean 241 -> 242 of 244 (99.2%), 2 failing. txt gate: PASS, 2 improved (legal-pleading-us-02 t08 fail->pass, 400_comic_page_speech_bubbles rows 14->15), 0 worse. regress.py --check PASS (scope txt). Committed 45f4cc867, pushed."
    }
   ],
   "last": "24 Dec 03:49",
-  "last_attempt": "2026-12-25T19:49Z",
+  "last_attempt": "2026-12-26T17:46Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",
   "reasons": [
