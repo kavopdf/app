@@ -4234,3 +4234,4 @@
 {"t": 1798262728.0952942, "ist": "10:55:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798262734.204513, "ist": "10:55:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798262784.4143646, "ist": "10:56:24", "ev": "beat", "d": "landed the FOOTERGAP cap narrowing (form16-part-b 33.86 -> 3.74), committed and pushed; running the revert leg"}
+{"t": 1798262827.2323823, "ist": "10:57:07", "ev": "beat", "d": "re-measuring the Google leg on the new engine (gverify --plan 0 --restamp): publishing 244 docx as a release"}
