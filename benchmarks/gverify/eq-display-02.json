@@ -2,7 +2,7 @@
  "name": "eq-display-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T11:47:25",
+ "at": "2026-12-26T23:52:04",
  "docxml": "cf1ed7f51b7ebec5f28d232dee3b76cfbbba519e51186b4a48edd48f59791b49",
  "passed": 35,
  "total": 42,
@@ -280,6 +280,6 @@
    }
   ]
  },
- "engine": "658d89848a3cca19",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "a2bf1e37da63c69e",
+ "checks_stamp": "sha1:a51383bba7177e00"
 }

@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2471,16 +2471,22 @@
     "at": "2026-12-26 23:16",
     "outcome": "kept",
     "reason": "ATTEMPT 4/10 (26 Dec, 17:20 UTC slot) - THE HOIST GUARD: TxtWriter.hoistLastPara hoists a paragraph the model parked at the end of the page only when its own top is strictly ABOVE its predecessor's top (blocks.get(last-1)); a page that simply ENDS with its last drawn paragraph is not out of order. legal-pleading-us-02 (notary block: rule 412, 'Notary Public' 436) no longer has 'Notary Public' hoisted above every numbered line: t08_line_order source=18 txt=17 FAIL -> PASS. TxtWriter-only, so no .docx byte moves (scope.py: scope txt; corpus 244/244 reconverted, .txt changed on 6 of 244, docx body hashes unchanged on 242 of 244 - the 2 that differ are the known nondeterministic 041122 pair and their document.xml was NOT touched by this change). restamp_txt: 244 scored, 1 newly clean, 0 newly failing. .txt clean 241 -> 242 of 244 (99.2%), 2 failing. txt gate: PASS, 2 improved (legal-pleading-us-02 t08 fail->pass, 400_comic_page_speech_bubbles rows 14->15), 0 worse. regress.py --check PASS (scope txt). Committed 45f4cc867, pushed."
+   },
+   {
+    "at": "2026-12-27 05:27",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/10 (27 Dec 05:20 IST slot) - THE SUBSTITUTED-FACE GUARD'S WIDEST-LINE PAIR IS MISSING ONLY BECAUSE OF THE 10 PT Y WINDOW. Change: tools/p2w-bench/verify_google.py _subst_explains - when the widest source line has no pair (hit empty) it is paired with the one render line in the column carrying the same text key, ONLY when the source key is unique on the page and the render key is unique in the column; the guard's own three facts (sub>=0.8*len(gcol), >=3 pairs in the widest line's face group, uniform ratio, widest line's own ratio within SUBST_SPREAD, predicted edge >= rg - RIGHT_UNDERRUN - slack) are unchanged. Measured: Google export of the tree's .docx (engine a2bf1e37da63c69e) for the 7 documents failing exactly 18_displacement+60, P2W_DBG60: 301 rs=478.29 rg=415.82 slack=30.29, 302, 381 all stop at hit empty with the substitution ratio groups already built (Verdana-Bold n=3 med 1.006, Verdana n=4 med 1.015); LO passes 60 on 381 and 365 on the same .docx (the independent control). Full-corpus measure: the 55 documents that failed 60 re-measured in Google through gcheck (release p2w-col60pair-27dec, suffix col60p27, 55 of 55 measured): 3 gained 60_text_column_right_edge and NO document lost a check - 343_air_waybill 39->40, 365_recipe_card 40->41, 381_incident_report_timeline 45->46; 60 failures 55 -> 52; Google clean stays 28 of 244 (none of the three is near clean), LO 75, refused 0/0. Falsified: the check still convicts a genuinely narrowed column - prove_checks.mut_column_narrow on 381's Google export (28% narrower, left edges kept) reads 60 FAIL 41/47. regress.py --check PASS, txt gate PASS. Committed."
    }
   ],
   "last": "24 Dec 03:49",
-  "last_attempt": "2026-12-26T17:46Z",
+  "last_attempt": "2026-12-26T23:57Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "kept",
    "kept"
   ],
   "reason": "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",

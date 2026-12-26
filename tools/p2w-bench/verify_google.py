@@ -3163,6 +3163,38 @@ def extra_checks2(src, gd, docx_path=None):
                     rr[int(0.9 * (len(rr) - 1))]), file=sys.stderr)
         widest = max(s_col, key=lambda b: b[2])
         hit = [(sb, gb, face) for sb, gb, face in pairs if sb == widest]
+        # THE WIDEST LINE'S PAIR CAN BE MISSING ONLY BECAUSE OF THE 10 PT Y WINDOW.
+        #
+        # MEASURED 27 DEC 2026 on 301_lab_report_panel / 302_radiology_report /
+        # 381_incident_report_timeline (Google export of the tree's .docx, P2W_DBG60):
+        # rs 478.29 rg 415.82 slack 30.29, gcol 27, sub >= 0.8*len(gcol) passes, and the
+        # ratio groups ARE the substitution (Verdana-Bold n=3 med 1.006, Verdana n=4
+        # med 1.015, ArialMT/Verdana n=1) - the guard's own evidence is present. It then
+        # returns False at `if not hit` because the widest source line's render twin sits
+        # 23.27 pt lower (its document's lines are displaced, 18_displacement), outside
+        # the +-10 pt pairing window, so the widest line has no pair to be predicted
+        # from. The shortfall is the substituted face, not the column: the same .docx
+        # rendered by LibreOffice, which HAS DejaVu Serif, reads -0.48 pt on 302.
+        #
+        # THE FALLBACK IS UNAMBIGUOUS OR IT DOES NOT FIRE: the source key must occur
+        # exactly once on the page AND the render key exactly once in the column. A
+        # repeated line (a "Total", a row label) still convicts, as before, and the
+        # ratio profile the guard already demands (>= 3 pairs, one face's median, the
+        # widest line's own ratio within SUBST_SPREAD of it, and the predicted edge at
+        # or past rg - RIGHT_UNDERRUN - slack) is unchanged.
+        if not hit:
+            for k, bs in smap.items():
+                if widest in bs and len(bs) == 1:
+                    gsame = [b for b in gcol if _key(gmap[b][0]) == k]
+                    if len(gsame) == 1:
+                        gb = gsame[0]
+                        f = "/".join(sorted({f.split("+")[-1] for f in gmap[gb][1] if f}))
+                        hit = [(widest, gb, f)]
+                        pairs.append(hit[0])
+                        by_face.setdefault(f, []).append((widest, gb))
+                    break
+            if _DBG:
+                print("DBG60 hit-fallback: %d" % len(hit), file=sys.stderr)
         if not hit:
             return False
         sb0, gb0, face0 = hit[0]

@@ -2,13 +2,12 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T11:42:22",
+ "at": "2026-12-26T23:49:12",
  "docxml": "d090ff488826c3075b3c4c5453e25d6b68c619710e4ae0305d29a9d084b70645",
- "passed": 40,
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
@@ -137,6 +136,6 @@
    }
   ]
  },
- "engine": "658d89848a3cca19",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "a2bf1e37da63c69e",
+ "checks_stamp": "sha1:a51383bba7177e00"
 }

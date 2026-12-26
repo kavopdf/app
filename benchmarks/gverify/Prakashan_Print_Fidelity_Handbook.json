@@ -2,7 +2,7 @@
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T11:43:39",
+ "at": "2026-12-26T23:52:59",
  "docxml": "8180b7648723e3594d055f14f552b8942e4a84ed7a5b59a5b066709e8690c943",
  "passed": 29,
  "total": 47,
@@ -381,6 +381,6 @@
    }
   ]
  },
- "engine": "658d89848a3cca19",
- "checks_stamp": "sha1:a0450d9e7ef144a0"
+ "engine": "a2bf1e37da63c69e",
+ "checks_stamp": "sha1:a51383bba7177e00"
 }
