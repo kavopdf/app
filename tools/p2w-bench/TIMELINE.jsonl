@@ -4512,3 +4512,4 @@
 {"t": 1798276353.7185566, "ist": "14:42:33", "ev": "beat", "d": "p2w.py: scoring insurance-policy-schedule (12 in this pass)"}
 {"t": 1798276370.2551928, "ist": "14:42:50", "ev": "beat", "d": "p2w.py: scoring itr-computation-with-slab-ta (2 in this pass)"}
 {"t": 1798276383.5697591, "ist": "14:43:03", "ev": "beat", "d": "p2w.py: scoring legal-lineno-table-04 (4 in this pass)"}
+{"t": 1798276436.6578119, "ist": "14:43:56", "ev": "beat", "d": "p2w.py: scoring marksheet-subject-left-marks (2 in this pass)"}
