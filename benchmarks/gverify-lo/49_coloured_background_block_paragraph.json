@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/49_coloured_background_block_paragraph.pdf",
-  "render": "/scratch/tmp/lo-one-ztpw4xpx/49_coloured_background_block_paragraph.pdf",
+  "render": "/scratch/tmp/lo-one-k6z0kajo/49_coloured_background_block_paragraph.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "49_coloured_background_block_paragraph",
   "name": "49_coloured_background_block_paragraph",
   "source_file": "/scratch/work/p2w/corpus/49_coloured_background_block_paragraph.pdf",
-  "render_file": "/scratch/tmp/lo-one-ztpw4xpx/49_coloured_background_block_paragraph.pdf"
+  "render_file": "/scratch/tmp/lo-one-k6z0kajo/49_coloured_background_block_paragraph.pdf"
 }

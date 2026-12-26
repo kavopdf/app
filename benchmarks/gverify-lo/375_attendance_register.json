@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render": "/scratch/tmp/lo-one-7c7w19fc/375_attendance_register.pdf",
+  "render": "/scratch/tmp/lo-one-ukotofnm/375_attendance_register.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -536,5 +536,5 @@
   "document": "375_attendance_register",
   "name": "375_attendance_register",
   "source_file": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render_file": "/scratch/tmp/lo-one-7c7w19fc/375_attendance_register.pdf"
+  "render_file": "/scratch/tmp/lo-one-ukotofnm/375_attendance_register.pdf"
 }

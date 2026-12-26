@@ -1,12 +1,35 @@
 {
- "at": "2026-12-25T07:01:12",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "334_patent_document",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:35:01",
+ "docxml": "e606dc5176ea614419bac38a7043e3df87d5dae8adb100825fe0367ba2d1704c",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 1.2,
+  "worst_dy": 25.9,
+  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.6,
-  "med_dy": 1.2,
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 2,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 25.93,
+    "worst_over_tolerance": 10.58
+   }
+  ],
   "n_out": 2,
   "out_runs": [
    {
@@ -21,34 +44,8 @@
     "size": 7.0,
     "text": "FIG. 1"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 2,
-    "page": 1,
-    "runs": 32,
-    "worst_over_tolerance": 10.58,
-    "worst_pt": 25.93
-   }
-  ],
-  "runs_matched": 32,
-  "worst_dy": 25.9
+  ]
  },
- "docxml": "e606dc5176ea614419bac38a7043e3df87d5dae8adb100825fe0367ba2d1704c",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement"
- ],
- "name": "334_patent_document",
- "pages": 1,
- "passed": 41,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

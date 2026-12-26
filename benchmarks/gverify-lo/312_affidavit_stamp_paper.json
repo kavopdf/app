@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/312_affidavit_stamp_paper.pdf",
-  "render": "/scratch/tmp/lo-one-suqtf5ah/312_affidavit_stamp_paper.pdf",
+  "render": "/scratch/tmp/lo-one-gc0fccxu/312_affidavit_stamp_paper.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -403,5 +403,5 @@
   "document": "312_affidavit_stamp_paper",
   "name": "312_affidavit_stamp_paper",
   "source_file": "/scratch/work/p2w/corpus/312_affidavit_stamp_paper.pdf",
-  "render_file": "/scratch/tmp/lo-one-suqtf5ah/312_affidavit_stamp_paper.pdf"
+  "render_file": "/scratch/tmp/lo-one-gc0fccxu/312_affidavit_stamp_paper.pdf"
 }

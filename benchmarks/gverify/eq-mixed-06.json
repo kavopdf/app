@@ -1,12 +1,45 @@
 {
- "at": "2026-12-23T20:56:37",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "eq-mixed-06",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:48:18",
+ "docxml": "b54465189a96d7a5fee26aa8302b7747259be8704a79971b3921e5d7f07725a4",
+ "passed": 31,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "26_text_overlap",
+  "34c_span_weight_match",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 8.6,
+  "worst_dy": 318.1,
+  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.5,
-  "med_dy": 8.6,
+  "runs_matched": 182,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 182,
+    "n_out": 105,
+    "budget": 10,
+    "every_run_out": false,
+    "worst_pt": 318.08,
+    "worst_over_tolerance": 83.38
+   }
+  ],
   "n_out": 105,
   "out_runs": [
    {
@@ -249,44 +282,8 @@
     "size": 8.0,
     "text": "23"
    }
-  ],
-  "pages": [
-   {
-    "budget": 10,
-    "every_run_out": false,
-    "n_out": 105,
-    "page": 1,
-    "runs": 182,
-    "worst_over_tolerance": 83.38,
-    "worst_pt": 318.08
-   }
-  ],
-  "runs_matched": 182,
-  "worst_dy": 318.1
+  ]
  },
- "docxml": "b54465189a96d7a5fee26aa8302b7747259be8704a79971b3921e5d7f07725a4",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "26_text_overlap",
-  "34c_span_weight_match",
-  "37_super_subscript",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "name": "eq-mixed-06",
- "pages": 1,
- "passed": 31,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

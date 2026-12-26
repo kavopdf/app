@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render": "/scratch/tmp/lo-one-gvn1h3c8/344_customs_declaration.pdf",
+  "render": "/scratch/tmp/lo-one-prw5aryn/344_customs_declaration.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -338,5 +338,5 @@
   "document": "344_customs_declaration",
   "name": "344_customs_declaration",
   "source_file": "/scratch/work/p2w/corpus/344_customs_declaration.pdf",
-  "render_file": "/scratch/tmp/lo-one-gvn1h3c8/344_customs_declaration.pdf"
+  "render_file": "/scratch/tmp/lo-one-prw5aryn/344_customs_declaration.pdf"
 }

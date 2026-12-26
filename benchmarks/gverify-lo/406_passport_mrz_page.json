@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render": "/scratch/tmp/lo-one-q5_glrzh/406_passport_mrz_page.pdf",
+  "render": "/scratch/tmp/lo-one-n9_0_x0y/406_passport_mrz_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -325,5 +325,5 @@
   "document": "406_passport_mrz_page",
   "name": "406_passport_mrz_page",
   "source_file": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-q5_glrzh/406_passport_mrz_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-n9_0_x0y/406_passport_mrz_page.pdf"
 }

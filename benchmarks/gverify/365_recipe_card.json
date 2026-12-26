@@ -1,12 +1,37 @@
 {
- "at": "2026-12-25T07:01:57",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "365_recipe_card",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:37:17",
+ "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 0.4,
+  "worst_dy": 4.0,
+  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.6,
-  "med_dy": 0.4,
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 6,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 4.03,
+    "worst_over_tolerance": 1.35
+   }
+  ],
   "n_out": 6,
   "out_runs": [
    {
@@ -45,36 +70,8 @@
     "size": 8.0,
     "text": "METHOD"
    }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 6,
-    "page": 1,
-    "runs": 45,
-    "worst_over_tolerance": 1.35,
-    "worst_pt": 4.03
-   }
-  ],
-  "runs_matched": 45,
-  "worst_dy": 4.0
+  ]
  },
- "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "name": "365_recipe_card",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

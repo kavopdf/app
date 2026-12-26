@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/414_transparency_softmask.pdf",
-  "render": "/scratch/tmp/lo-one-_0jxd038/414_transparency_softmask.pdf",
+  "render": "/scratch/tmp/lo-one-0zreybye/414_transparency_softmask.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "414_transparency_softmask",
   "name": "414_transparency_softmask",
   "source_file": "/scratch/work/p2w/corpus/414_transparency_softmask.pdf",
-  "render_file": "/scratch/tmp/lo-one-_0jxd038/414_transparency_softmask.pdf"
+  "render_file": "/scratch/tmp/lo-one-0zreybye/414_transparency_softmask.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render": "/scratch/tmp/lo-one-o_0jdk1s/property-tax-receipt.pdf",
+  "render": "/scratch/tmp/lo-one-o0l6hwuc/property-tax-receipt.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -535,5 +535,5 @@
   "document": "property-tax-receipt",
   "name": "property-tax-receipt",
   "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render_file": "/scratch/tmp/lo-one-o_0jdk1s/property-tax-receipt.pdf"
+  "render_file": "/scratch/tmp/lo-one-o0l6hwuc/property-tax-receipt.pdf"
 }

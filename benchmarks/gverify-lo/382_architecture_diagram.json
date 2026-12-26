@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
-  "render": "/scratch/tmp/lo-one-29e21jb0/382_architecture_diagram.pdf",
+  "render": "/scratch/tmp/lo-one-los3o6s9/382_architecture_diagram.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -440,5 +440,5 @@
   "document": "382_architecture_diagram",
   "name": "382_architecture_diagram",
   "source_file": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
-  "render_file": "/scratch/tmp/lo-one-29e21jb0/382_architecture_diagram.pdf"
+  "render_file": "/scratch/tmp/lo-one-los3o6s9/382_architecture_diagram.pdf"
 }

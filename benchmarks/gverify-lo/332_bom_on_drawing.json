@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-pjp1ugc7/332_bom_on_drawing.pdf",
+  "render": "/scratch/tmp/lo-one-nkqu8ktg/332_bom_on_drawing.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
@@ -458,5 +458,5 @@
   "document": "332_bom_on_drawing",
   "name": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-pjp1ugc7/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-nkqu8ktg/332_bom_on_drawing.pdf"
 }

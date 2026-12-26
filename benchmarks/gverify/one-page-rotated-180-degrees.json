@@ -1,13 +1,49 @@
 {
- "at": "2026-12-24T22:01:53",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "one-page-rotated-180-degrees",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:51:28",
+ "docxml": "1bba705b6689df933a83e4d193dabc12848c17a749bea64b8abdb391a65314f8",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "63_table_rows"
+ ],
+ "want": 2,
+ "pages": 2,
  "displacement": {
+  "med_dy": -6.5,
+  "worst_dy": 191.4,
+  "med_dx": -0.5,
   "bad_pages": [
    0,
    1
   ],
-  "med_dx": -0.5,
-  "med_dy": -6.5,
+  "runs_matched": 122,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
+    "n_out": 58,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 86.57,
+    "worst_over_tolerance": 38.55
+   },
+   {
+    "page": 2,
+    "runs": 61,
+    "n_out": 61,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 191.35,
+    "worst_over_tolerance": 73.88
+   }
+  ],
   "n_out": 119,
   "out_runs": [
    {
@@ -250,47 +286,8 @@
     "size": 7.4,
     "text": "Rejection analysis for the top three def"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 58,
-    "page": 1,
-    "runs": 61,
-    "worst_over_tolerance": 38.55,
-    "worst_pt": 86.57
-   },
-   {
-    "budget": 4,
-    "every_run_out": true,
-    "n_out": 61,
-    "page": 2,
-    "runs": 61,
-    "worst_over_tolerance": 73.88,
-    "worst_pt": 191.35
-   }
-  ],
-  "runs_matched": 122,
-  "worst_dy": 191.4
+  ]
  },
- "docxml": "1bba705b6689df933a83e4d193dabc12848c17a749bea64b8abdb391a65314f8",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "63_table_rows"
- ],
- "name": "one-page-rotated-180-degrees",
- "pages": 2,
- "passed": 42,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 47,
- "want": 2
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

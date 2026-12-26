@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render": "/scratch/tmp/lo-one-h29vpqci/78_mixed_english_devanagari_line.pdf",
+  "render": "/scratch/tmp/lo-one-vg1afalu/78_mixed_english_devanagari_line.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -443,5 +443,5 @@
   "document": "78_mixed_english_devanagari_line",
   "name": "78_mixed_english_devanagari_line",
   "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render_file": "/scratch/tmp/lo-one-h29vpqci/78_mixed_english_devanagari_line.pdf"
+  "render_file": "/scratch/tmp/lo-one-vg1afalu/78_mixed_english_devanagari_line.pdf"
 }

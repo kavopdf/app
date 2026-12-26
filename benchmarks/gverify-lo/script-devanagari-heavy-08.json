@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render": "/scratch/tmp/lo-one-l5s1i1k4/script-devanagari-heavy-08.pdf",
+  "render": "/scratch/tmp/lo-one-m6efgugi/script-devanagari-heavy-08.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -321,5 +321,5 @@
   "document": "script-devanagari-heavy-08",
   "name": "script-devanagari-heavy-08",
   "source_file": "/scratch/work/p2w/corpus/script-devanagari-heavy-08.pdf",
-  "render_file": "/scratch/tmp/lo-one-l5s1i1k4/script-devanagari-heavy-08.pdf"
+  "render_file": "/scratch/tmp/lo-one-m6efgugi/script-devanagari-heavy-08.pdf"
 }

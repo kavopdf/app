@@ -1,14 +1,56 @@
 {
- "at": "2026-12-24T20:58:59",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "very-long-single-column-table",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:54:31",
+ "docxml": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "want": 3,
+ "pages": 3,
  "displacement": {
+  "med_dy": -11.7,
+  "worst_dy": 630.4,
+  "med_dx": 0.3,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "med_dx": 0.3,
-  "med_dy": -11.7,
+  "runs_matched": 513,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 181,
+    "n_out": 177,
+    "budget": 10,
+    "every_run_out": false,
+    "worst_pt": 505.55,
+    "worst_over_tolerance": 195.19
+   },
+   {
+    "page": 2,
+    "runs": 181,
+    "n_out": 177,
+    "budget": 10,
+    "every_run_out": false,
+    "worst_pt": 630.4,
+    "worst_over_tolerance": 243.4
+   },
+   {
+    "page": 3,
+    "runs": 151,
+    "n_out": 146,
+    "budget": 8,
+    "every_run_out": false,
+    "worst_pt": 538.9,
+    "worst_over_tolerance": 208.07
+   }
+  ],
   "n_out": 500,
   "out_runs": [
    {
@@ -251,53 +293,8 @@
     "size": 6.8,
     "text": "Page 2 of 3  \u00b7  96 records  \u00b7  single co"
    }
-  ],
-  "pages": [
-   {
-    "budget": 10,
-    "every_run_out": false,
-    "n_out": 177,
-    "page": 1,
-    "runs": 181,
-    "worst_over_tolerance": 195.19,
-    "worst_pt": 505.55
-   },
-   {
-    "budget": 10,
-    "every_run_out": false,
-    "n_out": 177,
-    "page": 2,
-    "runs": 181,
-    "worst_over_tolerance": 243.4,
-    "worst_pt": 630.4
-   },
-   {
-    "budget": 8,
-    "every_run_out": false,
-    "n_out": 146,
-    "page": 3,
-    "runs": 151,
-    "worst_over_tolerance": 208.07,
-    "worst_pt": 538.9
-   }
-  ],
-  "runs_matched": 513,
-  "worst_dy": 630.4
+  ]
  },
- "docxml": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
- "name": "very-long-single-column-table",
- "pages": 3,
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 47,
- "want": 3
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

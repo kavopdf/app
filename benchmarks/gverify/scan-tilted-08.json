@@ -1,27 +1,24 @@
 {
- "at": "2026-12-24T20:10:04",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
- "displacement": {
-  "bad_pages": [],
-  "med_dx": 0.0,
-  "med_dy": 0.0,
-  "n_out": 0,
-  "out_runs": [],
-  "pages": [],
-  "runs_matched": 0,
-  "worst_dy": 0
- },
- "docxml": "0d8411c16b0cc65a2217d2067235324c81aa93af1a563beafbf13b475986b8ac",
- "engine": "108b18688a15b3fc",
- "failed": [],
  "name": "scan-tilted-08",
- "pages": 1,
- "passed": 41,
- "rc": 0,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
  "status": "ok",
+ "rc": 0,
+ "at": "2026-12-26T05:53:12",
+ "docxml": "0d8411c16b0cc65a2217d2067235324c81aa93af1a563beafbf13b475986b8ac",
+ "passed": 41,
  "total": 41,
- "want": 1
+ "failed": [],
+ "want": 1,
+ "pages": 1,
+ "displacement": {
+  "med_dy": 0.0,
+  "worst_dy": 0,
+  "med_dx": 0.0,
+  "bad_pages": [],
+  "runs_matched": 0,
+  "pages": [],
+  "n_out": 0,
+  "out_runs": []
+ },
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render": "/scratch/tmp/lo-one-6u006_i8/03_stamp_vertical_90deg.pdf",
+  "render": "/scratch/tmp/lo-one-ve_gvcsn/03_stamp_vertical_90deg.pdf",
   "passed": 38,
   "total": 44,
   "failed": [
@@ -525,5 +525,5 @@
   "document": "03_stamp_vertical_90deg",
   "name": "03_stamp_vertical_90deg",
   "source_file": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render_file": "/scratch/tmp/lo-one-6u006_i8/03_stamp_vertical_90deg.pdf"
+  "render_file": "/scratch/tmp/lo-one-ve_gvcsn/03_stamp_vertical_90deg.pdf"
 }

@@ -1,12 +1,37 @@
 {
- "at": "2026-12-23T20:59:00",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "newsletter-3col-header-footer",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:50:58",
+ "docxml": "fa7ba420350005c9cfa63170c3e27253c165381483b17eb294e8b3b3199a4cc7",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": -72.7,
+  "worst_dy": 80.3,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": -72.7,
+  "runs_matched": 125,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 125,
+    "n_out": 123,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 80.27,
+    "worst_over_tolerance": 32.34
+   }
+  ],
   "n_out": 123,
   "out_runs": [
    {
@@ -249,36 +274,8 @@
     "size": 8.6,
     "text": "6.2 crore after the credit control revie"
    }
-  ],
-  "pages": [
-   {
-    "budget": 7,
-    "every_run_out": false,
-    "n_out": 123,
-    "page": 1,
-    "runs": 125,
-    "worst_over_tolerance": 32.34,
-    "worst_pt": 80.27
-   }
-  ],
-  "runs_matched": 125,
-  "worst_dy": 80.3
+  ]
  },
- "docxml": "fa7ba420350005c9cfa63170c3e27253c165381483b17eb294e8b3b3199a4cc7",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "26_text_overlap",
-  "59_shape_anchor"
- ],
- "name": "newsletter-3col-header-footer",
- "pages": 1,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

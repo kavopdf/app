@@ -2,7 +2,7 @@
  "name": "36_embedded_subset_font",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-25T17:00:12",
+ "at": "2026-12-26T05:37:19",
  "docxml": "c709d0079d0b27af43f1b42364e9e0942e229f304fe776f33623787b605dc078",
  "passed": 40,
  "total": 42,
@@ -167,6 +167,6 @@
    }
   ]
  },
- "engine": "108b18688a15b3fc",
+ "engine": "42ec78fe9ea2afef",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

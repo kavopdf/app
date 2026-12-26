@@ -1,14 +1,57 @@
 {
- "at": "2026-12-23T20:51:01",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "602_bookmarked_annual_report",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:42:00",
+ "docxml": "e66f0f688fe6ea957d622a1b7ce8a4d8c0225879aece404b01376871ee282749",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "52_outline"
+ ],
+ "want": 3,
+ "pages": 3,
  "displacement": {
+  "med_dy": 1.5,
+  "worst_dy": 57.8,
+  "med_dx": -0.5,
   "bad_pages": [
    0,
    1,
    2
   ],
-  "med_dx": -0.5,
-  "med_dy": 1.5,
+  "runs_matched": 25,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 4,
+    "n_out": 4,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 44.04,
+    "worst_over_tolerance": 13.98
+   },
+   {
+    "page": 2,
+    "runs": 10,
+    "n_out": 9,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 57.81,
+    "worst_over_tolerance": 15.0
+   },
+   {
+    "page": 3,
+    "runs": 11,
+    "n_out": 10,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 57.81,
+    "worst_over_tolerance": 15.0
+   }
+  ],
   "n_out": 23,
   "out_runs": [
    {
@@ -149,54 +192,8 @@
     "size": 9.0,
     "text": "Current liabilities              642.15"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 4,
-    "page": 1,
-    "runs": 4,
-    "worst_over_tolerance": 13.98,
-    "worst_pt": 44.04
-   },
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 9,
-    "page": 2,
-    "runs": 10,
-    "worst_over_tolerance": 15.0,
-    "worst_pt": 57.81
-   },
-   {
-    "budget": 2,
-    "every_run_out": false,
-    "n_out": 10,
-    "page": 3,
-    "runs": 11,
-    "worst_over_tolerance": 15.0,
-    "worst_pt": 57.81
-   }
-  ],
-  "runs_matched": 25,
-  "worst_dy": 57.8
+  ]
  },
- "docxml": "e66f0f688fe6ea957d622a1b7ce8a4d8c0225879aece404b01376871ee282749",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "52_outline"
- ],
- "name": "602_bookmarked_annual_report",
- "pages": 3,
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 3
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

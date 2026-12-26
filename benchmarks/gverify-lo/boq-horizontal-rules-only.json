@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-__vyrwoc/boq-horizontal-rules-only.pdf",
+  "render": "/scratch/tmp/lo-one-febxd99l/boq-horizontal-rules-only.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -511,5 +511,5 @@
   "document": "boq-horizontal-rules-only",
   "name": "boq-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-__vyrwoc/boq-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-febxd99l/boq-horizontal-rules-only.pdf"
 }

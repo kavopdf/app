@@ -1,12 +1,42 @@
 {
- "at": "2026-12-24T05:50:49",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "script-kannada-05",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:53:33",
+ "docxml": "c4c712cb9ce15058788fbafa8beda8f8286f0a973cec807159330a3af6ab5ddc",
+ "passed": 34,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 55.9,
+  "worst_dy": 215.5,
+  "med_dx": -0.5,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.5,
-  "med_dy": 55.9,
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 32,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 215.48,
+    "worst_over_tolerance": 61.57
+   }
+  ],
   "n_out": 32,
   "out_runs": [
    {
@@ -201,41 +231,8 @@
     "size": 9.5,
     "text": ": "
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 32,
-    "page": 1,
-    "runs": 32,
-    "worst_over_tolerance": 61.57,
-    "worst_pt": 215.48
-   }
-  ],
-  "runs_matched": 32,
-  "worst_dy": 215.5
+  ]
  },
- "docxml": "c4c712cb9ce15058788fbafa8beda8f8286f0a973cec807159330a3af6ab5ddc",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "04_chars_missing",
-  "05_chars_extra",
-  "17_matched_runs",
-  "18_displacement",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "59_shape_anchor"
- ],
- "name": "script-kannada-05",
- "pages": 1,
- "passed": 34,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

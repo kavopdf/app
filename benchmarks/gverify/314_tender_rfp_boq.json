@@ -1,12 +1,37 @@
 {
- "at": "2026-12-25T07:00:24",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "314_tender_rfp_boq",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:33:39",
+ "docxml": "4994a6fb8c0cfb708b3ac3ac1b92f530833573c81b1be51d1404661bca169a5e",
+ "passed": 44,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "42_justification_edges",
+  "63_table_rows"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 12.6,
+  "worst_dy": 44.6,
+  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.6,
-  "med_dy": 12.6,
+  "runs_matched": 79,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 79,
+    "n_out": 69,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 44.55,
+    "worst_over_tolerance": 16.97
+   }
+  ],
   "n_out": 69,
   "out_runs": [
    {
@@ -249,36 +274,8 @@
     "size": 8.0,
     "text": "Experience"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 69,
-    "page": 1,
-    "runs": 79,
-    "worst_over_tolerance": 16.97,
-    "worst_pt": 44.55
-   }
-  ],
-  "runs_matched": 79,
-  "worst_dy": 44.6
+  ]
  },
- "docxml": "4994a6fb8c0cfb708b3ac3ac1b92f530833573c81b1be51d1404661bca169a5e",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "42_justification_edges",
-  "63_table_rows"
- ],
- "name": "314_tender_rfp_boq",
- "pages": 1,
- "passed": 44,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 47,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

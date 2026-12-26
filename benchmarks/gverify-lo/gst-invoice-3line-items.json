@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render": "/scratch/tmp/lo-one-7n134_dr/gst-invoice-3line-items.pdf",
+  "render": "/scratch/tmp/lo-one-6qvhz8gx/gst-invoice-3line-items.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -535,5 +535,5 @@
   "document": "gst-invoice-3line-items",
   "name": "gst-invoice-3line-items",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render_file": "/scratch/tmp/lo-one-7n134_dr/gst-invoice-3line-items.pdf"
+  "render_file": "/scratch/tmp/lo-one-6qvhz8gx/gst-invoice-3line-items.pdf"
 }

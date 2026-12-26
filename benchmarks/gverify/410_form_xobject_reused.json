@@ -1,12 +1,36 @@
 {
- "at": "2026-12-23T20:48:45",
- "checks_stamp": "sha1:a0450d9e7ef144a0",
+ "name": "410_form_xobject_reused",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-26T05:39:25",
+ "docxml": "e14b44504d11e4fd75efe4dd9721b5a07cfffb57e40ae6df1017f1b28882411f",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "want": 1,
+ "pages": 1,
  "displacement": {
+  "med_dy": 50.2,
+  "worst_dy": 88.7,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": 50.2,
+  "runs_matched": 7,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 7,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 88.71,
+    "worst_over_tolerance": 23.04
+   }
+  ],
   "n_out": 7,
   "out_runs": [
    {
@@ -51,35 +75,8 @@
     "size": 12.0,
     "text": "Invoice line item - corrugated carton 5-"
    }
-  ],
-  "pages": [
-   {
-    "budget": 2,
-    "every_run_out": true,
-    "n_out": 7,
-    "page": 1,
-    "runs": 7,
-    "worst_over_tolerance": 23.04,
-    "worst_pt": 88.71
-   }
-  ],
-  "runs_matched": 7,
-  "worst_dy": 88.7
+  ]
  },
- "docxml": "e14b44504d11e4fd75efe4dd9721b5a07cfffb57e40ae6df1017f1b28882411f",
- "engine": "108b18688a15b3fc",
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
- "name": "410_form_xobject_reused",
- "pages": 1,
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-25T19:03Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between f909929be1cbc03c and 108b18688a15b3fc, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "f909929be1cbc03c",
- "status": "ok",
- "total": 42,
- "want": 1
+ "engine": "42ec78fe9ea2afef",
+ "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

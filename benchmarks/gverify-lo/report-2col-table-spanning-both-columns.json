@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render": "/scratch/tmp/lo-one-4ithcylu/report-2col-table-spanning-both-columns.pdf",
+  "render": "/scratch/tmp/lo-one-a87l1gjv/report-2col-table-spanning-both-columns.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
@@ -535,5 +535,5 @@
   "document": "report-2col-table-spanning-both-columns",
   "name": "report-2col-table-spanning-both-columns",
   "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-4ithcylu/report-2col-table-spanning-both-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-a87l1gjv/report-2col-table-spanning-both-columns.pdf"
 }

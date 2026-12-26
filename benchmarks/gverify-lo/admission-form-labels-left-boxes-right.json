@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render": "/scratch/tmp/lo-one-kllni33e/admission-form-labels-left-boxes-right.pdf",
+  "render": "/scratch/tmp/lo-one-66a6eg02/admission-form-labels-left-boxes-right.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -470,5 +470,5 @@
   "document": "admission-form-labels-left-boxes-right",
   "name": "admission-form-labels-left-boxes-right",
   "source_file": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-kllni33e/admission-form-labels-left-boxes-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-66a6eg02/admission-form-labels-left-boxes-right.pdf"
 }
