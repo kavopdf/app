@@ -19,7 +19,7 @@
 
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 11:59 → running IST · 25 min**
+**26 Dec 2026 · slot 11:59 → 12:28 IST · 28 min**
 
 
 ## Clean count
@@ -29,7 +29,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 42ec78fe9ea2afef |
-| Age of that measurement | 60 min |
+| Age of that measurement | 64 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -46,7 +46,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries charA-01, encoB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -73,6 +73,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Why nothing moved this run.
@@ -125,18 +127,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `charA-01` | is there one guard (page-slack gate and/or placement | 12:26 | 12:26 | not recorded |
+| `encoB-01` | is the /ActualText census rewrite one change to veri | 12:26 | 12:26 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:59 → running · 25 min |
+| Slot window | 11:59 → 12:28 · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
+| Tool beats | 48 |
 | Longest silence | **9.9 min** — from 12:08:23, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **12 min of 24 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **12 min of 28 = 44%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -144,7 +149,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **16 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **18 min** | `###############` |
 | measure or build - a conversion, screen or compile writes no beacon | **8 min** | `#######` |
 ## Best results this round
 
