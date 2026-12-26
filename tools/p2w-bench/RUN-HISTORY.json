@@ -1,19 +1,5 @@
 [
  {
-  "started_ts": 1797931697.0504565,
-  "started": "14:58",
-  "window_for_claim": 1797931697.0504565,
-  "ended_ts": 1797931749.3981812,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 0.9
- },
- {
   "agents": [
    "openA-01"
   ],
@@ -1188,5 +1174,26 @@
   "duration_min": 36.3,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "hoist in-place flush: is it the right next change and where",
+   "the eleven open frozen rows: next untried arm and cheapest c"
+  ],
+  "attempts": 2,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798259269.4481914,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "07:58",
+  "started_ts": 1798252104.2304718,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 119.4,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
