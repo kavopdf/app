@@ -3296,7 +3296,7 @@
   "why": "reached 6 attempts without closing"
  },
  "defect-group:colour": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-24 09:38",
@@ -3329,20 +3329,27 @@
     "at": "2026-12-26 15:04",
     "outcome": "kept",
     "reason": "ATTEMPT 5/6 (26 Dec 13:56 IST slot) - THE PER-BASELINE COLOUR-MARK PICK WITH A 1.0 pt MARK-SEPARATION MARGIN LANDS. Attempt 4 ranked the 'behind' colour marks in PdfToWord.ColourWalker.colourAt() by across-baseline distance |perp| and cleared 13_text_colours on text-held-twice-shadow-text in both renderers but raised p2w share@5 56.12 -> 59.95 and was refused. Cause, measured this run by a read-only agent rebuilding the HEAD word/document.xml with one subset of the flips at a time: the 14 pt heading is drawn twice 0.35 pt along / 0.20 pt across (one operator redrawn, not two lines); the bare perp rule flips run 6 #111111 -> #FFFFFF, the two heading copies are adjacent inline runs of ONE paragraph, so the visible heading moves 291 pt right and wraps - heading flip alone reads 69.74, body flips alone 46.33, heading+body 59.95. Change: colourAt() keeps behindPerp/samePerp (+ |perp|) and prefers the perp answer only when the mark it prefers and the along-rule mark are more than markSep=1.0 pt apart on the page (pairs: heading 0.40 pt must not fire, price 1.58 pt and body 2.83 pt must fire). Engine 86cd59adce42ed88, corpus 244/244, word/document.xml moved on 5 of 244 (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, 305_vaccination_certificate, 350_question_paper, text-held-twice-shadow-text). GOOGLE (gcheck --tag p2w-colour5-26dec --suffix col5-26dec, 5 of 5 scored, 0 refused): text-held-twice-shadow-text 42/47 -> 43/47 (+13_text_colours), other 4 unchanged, 0 lost. LIBREOFFICE (244/244 restamped on the arm engine): text-held-twice-shadow-text 42/47 -> 44/47 (+13_text_colours, +25_invisible_text), 305_vaccination_certificate 45/47 -> 46/47 (+59_shape_anchor), 0 lost. p2w TABLE (gate.py x7, 243 of 243 scored on the arm engine): share@5 text-held-twice-shadow-text 56.12 -> 46.33 (improvement -9.79; attempt 4 read 59.95), regressions [], verdict OK. regress.py --check PASS, txt gate PASS. Commit eae504669, pushed."
+   },
+   {
+    "at": "2026-12-26 15:40",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6/6 (26 Dec 15:19 IST slot) - THE PAGE-SLACK-GATED FLOW BOX. Attempt 3 routed every anchored box to flow text by default and Google refused 5 documents for page count; the discriminator named the cause: a hoisted line occupies flow height on a page that has none left. Change: DocxWriter.anchorBox() calls flowFromBox() instead of anchor() only when the page's own budget still has room - ctx.budgetTw - ctx.flowTw >= b.size*LINE_FACTOR*TWIPS_PER_PT + 200 tw - plus a ctx.flowBoxIn guard against anchorBox<->flowFromBox recursion (15 lines, one file). Built (8 s), corpus converted 244/244 (3.9 min, engine fc17700fd42d6e34), corpus-changed --record: 24 of 244 word/document.xml moved. MEASURED IN GOOGLE (release p2w-slackflow-26dec, gcheck --suffix sf26a, first 12 of the 24, 9 scored of 12): THREE PAGE-COUNT REFUSALS - 322_mutual_fund_factsheet, 330_cad_drawing_sheet, 400_comic_page_speech_bubbles (all 2 pages for 1) - the same three the ungated arm refused, so the slack guard does NOT prevent them; google refusals 0 -> 3. The gains are real: 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN, 323_credit_card_statement 36 -> 42, 311_fir_police_form 42 -> 44, 331_pid_diagram 33 -> 35, 65 34 -> 36, 66 35 -> 36, 0 documents lost a check among the 9 scored. REFUTED ON THE STAGE A RULE: a change that takes Google refusals 0 -> 3 cannot land whatever it clears. Reverted: DocxWriter.java and benchmarks/ to HEAD, engine rebuilt 86cd59adce42ed88, corpus reconverted 244/244, corpus-changed --record 5 changed (the attempt-5 landed five)."
    }
   ],
   "last": "25 Dec 04:30",
-  "last_attempt": "2026-12-26T09:34Z",
+  "last_attempt": "2026-12-26T10:10Z",
   "last_engine": "7e51a9136",
   "outcomes": [
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "reason": "ATTEMPT 3 of 6 (25 Dec, this run) - THE FLOWBOX ARM AS A DEFAULT, WITH THE RECURSION GUARD, IS REFUTED IN GOOGLE: FIVE PAGE-COUNT REFUSALS. Change: DocxWriter.anchorBox() routes every box to flowFromBox() by default (the 24 Dec attempt-1 arm, property-gated then) plus a ThreadLocal FLOWBOX_IN guard. Built (7 s), corpus converted 244/244 (4.1 min), engine f83245aeee3fd56e. word/document.xml sha256 vs HEAD: 22 of 244 MOVED (not the 5 attempt 1 reported). MEASURED IN GOOGLE on all 22 (gcheck.py --tag p2w-flowbox-25dec --suffix fb25, 17 scored of 22): FIVE BECOME PAGE-COUNT REFUSED - 322_mutual_fund_factsheet 2 pages vs 1, 330_cad_drawing_sheet 2 vs 1, 400_comic_page_speech_bubbles 2 vs 1, magazine-2col-pullquote-spanning 2 vs 1, Prakashan_Print_Fidelity_Handbook 11 vs 10. That takes google refusals 0 -> 5, which Stage A forbids outright. Of the 17 scored: 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN; gains on 323, 311, 331, 65, 66, 69, 80_gstin, admit-card, gst-invoice-horizontal, policy-2col; two Google losses: Account_Opening_Form_Fillable_filled 23 -> 24 (46_text_crossing_rule), eq-matrix-05 11 -> 12 (26_text_overlap). LIBREOFFICE on all 22 (gverify.py --lo): 10 worse, 5 better. regress.py --check: REFUSED. Arm reverted: source restored, engine rebuilt (f909929be1cbc03c), corpus reconverted (4.3 min), Google and LO stores restored from HEAD. FINDINGS/25DEC-FLOWBOX-AS-DEFAULT-IS-REFUTED-IN-GOOGLE-FIVE-PAGE-COUNT-REFUSALS-25DEC-fixer.md. WHAT IT PROVES: routing anchored boxes to flow text is not a corpus-safe lever - the box geometry carries the page count for five documents.",
   "reasons": [
    "ATTEMPT 3 of 6 (25 Dec, this run) - THE FLOWBOX ARM AS A DEFAULT, WITH THE RECURSION GUARD, IS REFUTED IN GOOGLE: FIVE PAGE-COUNT REFUSALS. Change: DocxWriter.anchorBox() routes every box to flowFromBox() by default (the 24 Dec attempt-1 arm, property-gated then) plus a ThreadLocal FLOWBOX_IN guard. Built (7 s), corpus converted 244/244 (4.1 min), engine f83245aeee3fd56e. word/document.xml sha256 vs HEAD: 22 of 244 MOVED (not the 5 attempt 1 reported). MEASURED IN GOOGLE on all 22 (gcheck.py --tag p2w-flowbox-25dec --suffix fb25, 17 scored of 22): FIVE BECOME PAGE-COUNT REFUSED - 322_mutual_fund_factsheet 2 pages vs 1, 330_cad_drawing_sheet 2 vs 1, 400_comic_page_speech_bubbles 2 vs 1, magazine-2col-pullquote-spanning 2 vs 1, Prakashan_Print_Fidelity_Handbook 11 vs 10. That takes google refusals 0 -> 5, which Stage A forbids outright. Of the 17 scored: 20_numbered_list_separate_column_txtpos 36/42 -> 42/42 CLEAN; gains on 323, 311, 331, 65, 66, 69, 80_gstin, admit-card, gst-invoice-horizontal, policy-2col; two Google losses: Account_Opening_Form_Fillable_filled 23 -> 24 (46_text_crossing_rule), eq-matrix-05 11 -> 12 (26_text_overlap). LIBREOFFICE on all 22 (gverify.py --lo): 10 worse, 5 better. regress.py --check: REFUSED. Arm reverted: source restored, engine rebuilt (f909929be1cbc03c), corpus reconverted (4.3 min), Google and LO stores restored from HEAD. FINDINGS/25DEC-FLOWBOX-AS-DEFAULT-IS-REFUTED-IN-GOOGLE-FIVE-PAGE-COUNT-REFUSALS-25DEC-fixer.md. WHAT IT PROVES: routing anchored boxes to flow text is not a corpus-safe lever - the box geometry carries the page count for five documents."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 6 attempts without closing"
  },
  "defect-group:header-footer": {
   "attempts": 1,
