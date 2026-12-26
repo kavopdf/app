@@ -5283,3 +5283,8 @@
 {"t": 1798311301.752476, "ist": "00:25:01", "ev": "beat", "d": "Stage B: encoding attempt 5 recorded; looking for the next frozen-row attempt"}
 {"t": 1798311329.8336413, "ist": "00:25:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798311329.8592317, "ist": "00:25:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798311353.4328961, "ist": "00:25:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798311360.296268, "ist": "00:26:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798311382.5286095, "ist": "00:26:22", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1798311382.5540142, "ist": "00:26:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798311382.575976, "ist": "00:26:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
