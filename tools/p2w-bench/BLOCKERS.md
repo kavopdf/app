@@ -1147,3 +1147,37 @@ with `--force` and this row as the reason. **Next run: fix the comparison, do no
 **Stall decision (STEP 5, stands).** Google clean 28 -> 28 for a second day. The approach was decided wrong on 25 Dec: the gate makes the frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is NOT met: Google clean 28 -> 28; snapshot.py still lists frozen rows open; no document became clean through an attempt. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to no open rows.
 
 **No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Fixer run, 26 Dec 18:32 UTC slot — released with --force; 7 frozen rows still owed, one measured attempt (refuted) and the one lead it refuted closed
+
+**Stage B.** `gverify.py --report`: google refused 0 of 244, libreoffice refused 0 of 244; Google clean
+28 of 244, LibreOffice clean 75 of 244; `.txt` 242 of 244 (Prakashan_Print_Fidelity_Handbook
+t01+t12, eq-inline-01 t01). `snapshot.py`: 68 frozen, **7 still open** — defect-group-big:column,
+encoding, field, font, table, defect-group:image, defect-group-big:stamp.
+
+**One attempt, reverted: `defect-group-big:encoding` 4 -> 5 of 10.** Attempt 4 (26 Dec 16:53 UTC)
+dropped TxtWriter's re-told block and the .txt gate refused it on t08's partner population
+268 -> 263. The lead attempt 4 left was that the population rule is measuring .txt formatting: t02
+already reads a row line's cells (`_txt_pieces_by_page`), t08 reads whole lines only. This run built
+that reader — `verify_txt.py` only, `_t08_txt_seq(lines, src_by_text)`, a row line's cells admitted
+only when every cell that resolves to one source line sits on one source baseline
+(0.25 * size) — and `restamp_txt.py --run` over 244 scored **0 newly clean, 3 newly failing,
+241 unchanged**: `315_gazette_notification` 26 -> 34 partners (33 in order),
+`magazine-2col-pullquote-spanning` 38 -> 40 (39), `report-2col-table-spanning-both-columns` 34 -> 74
+(72). The naive pieces reader is worse on the same three. **The inversions are real** (315 bucket 50
+carries `months", the words "one month" shall be` at position 1 where the source draws it at
+position 9), so t08 is blind to a real line-order fault on those three documents and widening it
+takes .txt clean 242 -> 239. Reverted; engine 658d89848a3cca19, verify_txt.py at HEAD, restamp 244
+scored / 0 newly failing, regress.py --check PASS, selfcheck.py --save clean.
+
+**Why the slot was released with --force.** `round.py --release-fixer` refuses on the 7 frozen rows,
+which is right; the slot is released because every one of the seven has no untried lever on record
+(the 22:29 UTC row-rank agent) and the one lead that was still open — attempt 4's population reading —
+is now measured and refuted. Closing the remaining rows is attempt-limit work (~35 attempts, one per
+run). Next run: take any of the seven by name; do NOT rebuild the t08 cell reader (naive or
+baseline-gated) — it is refuted corpus-wide. The Prakashan t12 fix needs the .txt line order of those
+three documents fixed first, which is t08's own row.
+
+**Two subagents deployed, both answered and both landed in FINDINGS:**
+`26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md`
+and `26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md`.
