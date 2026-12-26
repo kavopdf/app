@@ -4131,3 +4131,4 @@
 {"t": 1798259893.5861754, "ist": "10:08:13", "ev": "beat", "d": "p2w.py: scoring 353_admit_card (10 in this pass)"}
 {"t": 1798259901.7167094, "ist": "10:08:21", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (12 in this pass)"}
 {"t": 1798259921.0925233, "ist": "10:08:41", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (2 in this pass)"}
+{"t": 1798260039.5527477, "ist": "10:10:39", "ev": "beat", "d": "score-slice: slice 1 starting, 169 to go"}
