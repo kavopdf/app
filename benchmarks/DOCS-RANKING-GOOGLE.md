@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       0
-    failing at least one     200
+    failing at least one     198
     not scored (page count)  0
-    on another engine        44   <- their verdict is not this engine's
+    on another engine        46   <- their verdict is not this engine's
     of which clean           28   <- no failing check on their own engine
         17_three_column_widths_txtpos, 18_centred_heading_left_body_txtpos, 19_hanging_indent_txtpos, 24_address_block_indents_txtpos, 26_footnote_marker_bottom_note_txtpos, 315_gazette_notification, 31_times_body_arial_headings, 32_serif_nondefault_body, 37_font_not_embedded_substitution, 44_coloured_underlined_hyperlinks, 45_coloured_callout_box, 47_grey_body_black_headings
     engine                   86cd59adce42ed88
@@ -24,9 +24,9 @@ A document with one check left is finished outright by one class fix. This is th
 | 3 | 41 |
 | 4 | 20 |
 | 5 | 16 |
-| 6 | 9 |
+| 6 | 8 |
 | 7 | 9 |
-| 8 | 5 |
+| 8 | 4 |
 | 9 | 2 |
 | 10 | 3 |
 | 11 | 2 |
@@ -205,7 +205,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `one-page-rotated-180-degrees` | **5** | `18_displacement`, `43_within_10pt_x`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows` |
 | `script-mixed-indian-07` | **5** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch` |
 | `table-with-rotated-header` | **5** | `04_chars_missing`, `18_displacement`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
-| `04_stamp_180deg_upside_down` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `07_stamp_over_table` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
 | `08_two_overlapping_stamps` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `13_stamp_non_english` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
@@ -223,7 +222,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `80_gstin_pan_cin_ifsc_table` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `script-devanagari-heavy-08` | **7** | `04_chars_missing`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `47_margins`, `59_shape_anchor` |
 | `script-tamil-01` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `53_embedded_faces`, `60_text_column_right_edge` |
-| `03_stamp_vertical_90deg` | **8** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `35_rotation`, `59_shape_anchor`, `62_table_columns`, `63_table_rows` |
 | `15_stamp_on_scanned_page` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `31_pages_lost_their_text`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `65_two_col_full_width_figure_caption` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `legal-lineno-table-04` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
@@ -241,7 +239,9 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | engine |
 |---|---|
+| `03_stamp_vertical_90deg` | `a2bf1e37da63c69e` |
 | `041122-Account_Opening_Form` | `658d89848a3cca19` |
+| `04_stamp_180deg_upside_down` | `a2bf1e37da63c69e` |
 | `17_three_column_widths_txtpos` | `658d89848a3cca19` |
 | `18_centred_heading_left_body_txtpos` | `658d89848a3cca19` |
 | `19_hanging_indent_txtpos` | `658d89848a3cca19` |
