@@ -1181,3 +1181,58 @@ three documents fixed first, which is t08's own row.
 **Two subagents deployed, both answered and both landed in FINDINGS:**
 `26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md`
 and `26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md`.
+
+## Watchdog pass, 27 Dec 03:10 IST — nothing stopped; the fixer slot is live (claim 02:53, beacon 02:59); truthnow CURRENT at 28 of 244; Google clean flat a third day; the last two closed fixer records produced nothing; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine 658d89848a3cca19, measured 573 min ago,
+CURRENT — every row is current against the engine in the tree by gverify._record_current(). The 00:05
+pass read the same count as STALE; the fixer's 20:43 UTC truthnow change now reads currency through
+gverify._record_current, so the STALE line is gone. No number moved: 28 -> 28.
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google unreadable,
+44 of 244, 9.5 h — the why line says the corpus is not built on this pod, not that the stage stopped;
+matrix done 244 of 244, 9.5 h; classify waiting, 7.7 h; fix moving, 4 attempt(s) in 3 h, 0.8 h; txt
+moving, 242 clean, 2 failing, 1.7 h. round.py --phase: fix, round 1 of 3.
+
+**The fixer slot is live - no release, no reopen.** ROUND.json fixer_started 21:23:10 UTC (02:53:10
+IST, commit 31c8249e6); origin's beacon-fixer ref is 5f307a8a6 at 21:29:16 UTC (02:59:16 IST), with
+fixer_doing "corpus-slice: 36 of 36 converted" and fixer_last_beat 1798320556.84. The 01:54 window
+(RUN.json started 01:54, started_ts 1798316655.3, ended null) is still the open RUN.json record across
+the re-claim - the same record class earlier passes recorded. round.py --release-fixer --force was
+NOT called. round.py --reopen not applicable: the phase is fix.
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed records both carry produced_nothing
+true - 00:56 -> 01:34, "released the slot itself (forced)", 38.0 min, 2 attempts, 0 documents
+improved; 00:02 -> 00:26, "released the slot itself (forced)", 23.7 min, 1 attempt, 0 documents
+improved. All 24 closed records in the file carry produced_nothing true. The last slot that moved a
+number is the 17:44 UTC attempt on defect-group-big:column (kept, .txt clean 241 -> 242).
+
+**Trend (STEP 2).** progress.py appended nothing - the 2026-12-26 row already existed. 25 -> 26 Dec:
+Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 160, .txt failing 4 -> 2.
+Google clean is flat for the third day (23-26 Dec); .docx open and .txt failing both moved.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec: the gate makes the
+frozen rows the only selectable work while 18_displacement is locked out twice. Its overturn condition
+is NOT met: Google clean 28 -> 28; snapshot.py still owes frozen rows; no document became clean
+through an attempt. What would overturn it: a document becoming clean in Google on the engine in the
+tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py
+closing to no open rows.
+
+**New this pass: the snapshot's open count went 7 -> 10, and the three extra rows carry no attempt
+record.** snapshot.py --status: 68 frozen, 10 still open, 137 deferred, and "3 frozen row(s) carry no
+attempt record at all": page-count:60_page_border, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables. skip.py --status lists 60_page_border and
+itr-computation-with-slab-table as SKIPPED "VERIFIED CLEARED ON THE ENGINE IN THE TREE
+(ded5e02b6021dfbd)" - an engine hash that is not the one in the tree (658d89848a3cca19), so that skip
+evidence describes an older build. Not acted on this pass: the watchdog does not edit state, and the
+gate reads snapshot.py, not this reader. Next fixer run: the gate now owes ten frozen rows, three of
+them with no attempt record, and two of the three carry a skip whose evidence is on an old engine.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google
+Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs",
+cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
