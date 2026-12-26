@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:00 → running IST · 36 min**
+**26 Dec 2026 · slot 21:00 → running IST · 38 min**
 
 
 ## Stage
@@ -33,8 +33,8 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 242 min |
-| STALE | newest measurement is 242 min old (limit 180) |
+| Age of that measurement | 243 min |
+| STALE | newest measurement is 243 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -112,11 +112,6 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 > their limits and the clean count will still read 28: the gate that stands between Stage B and Stage
 > C is a class that is skipped, not a row that is frozen.
 
-### The run before this one said
-
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -139,7 +134,7 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 21:00 → running · 36 min |
+| Slot window | 21:00 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 3 |
 | Silences over 2 min | 0 |
