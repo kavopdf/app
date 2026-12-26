@@ -3,7 +3,7 @@
 "01_stamp_rotated_15deg_upright": "ef9e5adb0181b6007d9271169fc577e86d28a896f32553185b2976b472fcb45f",
 "02_stamp_rotated_15deg_upleft": "650d99239190de523c4f3697bc3cb961514d7af0ee941756ba18570107db2278",
 "03_stamp_vertical_90deg": "a7cc3773639a90a0ba9d9d6dd9aa1dbdb58bc4fc90954a4f6f314256fbb0ea25",
-"041122-Account_Opening_Form": "c96e09a794291ea8741b819f29cdd338eea2bbf64d57bba1dfff272734b1251e",
+"041122-Account_Opening_Form": "77a7e393847946af95d9f22cd2a2e66a7a4c71bdc32e774c7039e1d3f971b3d4",
 "04_stamp_180deg_upside_down": "896c6cdd02b0c0d82010dc333d9a897a42ba6d3e24dcef0c05c6ff583efc8eac",
 "05_round_company_seal_curved_text": "957d9844449cd5213ffeaeb402b63b75c39e07e2a421b75e5062ca83daed20fd",
 "06_rect_paid_stamp_red_transparent": "04fa284f758b39a0c3545b35443027894dd4ef3566e02b6bfde962d0e06c1633",
@@ -35,7 +35,7 @@
 "302_radiology_report": "48b51562332806fcfae78f953267bfac806207be576bca4b1f37f54430224bb9",
 "303_discharge_summary": "563212627245e36753b4c6f3e2e4df6db2686a7d89b5e522b8f5c08da740a341",
 "304_package_insert_small_print": "fbb9d26ca4c3c642ec9f404c4ae03a13839b17f839203888df7bb73f4f44eedf",
-"305_vaccination_certificate": "110fce4e0665c63d96f5edab1ee6b8c62dc5e44062a60f7e16681642c0bd95a4",
+"305_vaccination_certificate": "20d98240be211422606f505c2ddebb89f73725576e556b614b73d4faf0c6d1c2",
 "306_clinical_protocol_synopsis": "7b3bbdfe0e24ce4cc247680a7c41d0cf55783580636f1d94bc7bcae47d35900f",
 "30_mixed_font_sizes_one_baseline_txtpos": "5f57e4aeea65ef8b4aaeec90e4cbcd8d438a827263618b1ef7ebb01d48edcb3c",
 "310_court_judgment": "810dd79176d104994195d3497e6a7452d00b4e60304ba3d9ff7c78693f161205",
@@ -69,7 +69,7 @@
 "343_air_waybill": "bd9e69971709d91e8dc915173dc9cb8e3426197708da3caaefad8f9d41edafd8",
 "344_customs_declaration": "f6c5c5a9b093e2ee163f81273de9f586e783e4467c2759651a12208314e700ed",
 "34_monospace_document": "203232b84cce9ba3df883120a6478d7d53288e140c54597ff43835700e8c4c1a",
-"350_question_paper": "4e2923bb80a2504e0d11efe996aee11904a1a495bb10528a55f612aee533be05",
+"350_question_paper": "7f504d939f55041e09115a6444fe9bac0dfda1ab741c9b9a8a416f52c0370919",
 "351_omr_answer_sheet": "906addb65a17ed53d3dd6bca1a090f074a3f8b49fc2385f2485e0d18d349ad69",
 "352_certificate_ornate_border": "41c7de328b239c5f9729d0545c89e08458b6d8e5352e6ceceadb53538f42705c",
 "353_admit_card": "df44fc8621348f183ed6a61e9a767f2a7cf1eeead84189fda5037001c4977b84",
@@ -159,7 +159,7 @@
 "78_mixed_english_devanagari_line": "2158ee3fcc1b0f48e1829a4f6997786d1013332dc00191d051edede8368a63e5",
 "79_inr_indian_digit_grouping_table": "44c56701ba86ede25458278e561ce4ce3f36a651757e421157ff29254424dfc5",
 "80_gstin_pan_cin_ifsc_table": "14f2a3b99c28c8cbd017819e4c90195647bbbcfd88c10fff9f05d253752d8c2d",
-"Account_Opening_Form_Fillable_filled": "15a7b4d47bf070d8a0e9056ad19306c9d8e3c1a880204884ec9a86e6830ea041",
+"Account_Opening_Form_Fillable_filled": "e4c71c853fc05f2a0e071c92149ee8f0fad7ced9137897693cb5d6d720010798",
 "Prakashan_Print_Fidelity_Handbook": "e602003f6458fefb50b4fdb448fa44e93551a83999121f94ecc58bc5e664d2cf",
 "academic-paper-ieee-2col-abstract": "dd19099b141f07fdfed1ea7df4ebb5abb92ec857a37c8b01a656643f75f9a2c7",
 "admission-form-labels-left-boxes-right": "c87234d7dca75e4a68acd1d1a82adacee2344edfa63ea3fbc03ccbcc70430fc1",
@@ -241,9 +241,9 @@
 "table-with-merged-cells": "8a325c438c202c3e0359b53e321103e4fbdafdf443db6137c734942df88c4e28",
 "table-with-no-header-row": "83fca95618dcaae7ef8e41146dfb59a46e71fabb2c0510222ce54808f14c887e",
 "table-with-rotated-header": "27bfd12688abc29d447d05018d0137ebf9b684b1c852e07e8987e2d59e6d13b2",
-"text-held-twice-shadow-text": "e7cf18b6045d2fd18c285a378efa4b68987db5174885422c15b9296047af0441",
+"text-held-twice-shadow-text": "6825ce64e45211d0284d8dddac8920944ad938a5bf27b29d030856ca98848e7a",
 "two-tables-stacked-with-no-gap": "b97ffc814bbde77057a110522399f9a5133aed3cccea1858e54cb51b576dd386",
 "very-long-single-column-table": "8dbc9f5fa13bd8fdf5b2b511b2c493c36fe060329b128c4cbccf4244bf06c94f"
 },
-"at": "2026-12-26T05:25:58"
+"at": "2026-12-26T10:57:17"
 }

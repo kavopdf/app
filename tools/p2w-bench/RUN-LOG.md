@@ -5,7 +5,6 @@
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
-| 24 Dec 23:37 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
 | 24 Dec 23:40 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 26 Dec 13:56 | fixer | slot claimed - fixer running |
 | 26 Dec 15:46 | fixer | slot FORCED released - no reason given |
 | 26 Dec 16:05 | fixer | slot FORCED released - Stage B: 9 frozen rows remain; this run spent the defect-group:colour row's last attempt (6/6, reverted on 3 Google page-count refusals) and the row is SKIPPED, snapshot 10 -> 9. The two nearest remai |
+| 26 Dec 15:56 | fixer | slot claimed - fixer running |

@@ -1,18 +1,13 @@
 {
- "agents": [
-  "defecolourA-01",
-  "defestampA-01",
-  "frozen-row closability audit",
-  "field row next lever read"
- ],
- "attempts": 2,
+ "started_ts": 1798280785.2676942,
+ "started": "15:56",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "15:46",
- "ended_ts": 1798280190.7254894,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "13:56",
- "started_ts": 1798273582.8296137
+ "needs_human": 0
 }
