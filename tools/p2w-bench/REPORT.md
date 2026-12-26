@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 15:56 → running IST · 45 min**
+**26 Dec 2026 · slot 15:56 → running IST · 46 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 86cd59adce42ed88 |
-| Age of that measurement | 74 min |
+| Age of that measurement | 75 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 5 scored in Google;  241 clean of 244 in txt vs the stores say: ['today       28 clean of 244 scored in Google;  241 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 9 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -55,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Stage B: Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
@@ -121,7 +123,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 15:56 → running · 45 min |
+| Slot window | 15:56 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 25 |
 | Longest silence | **21.9 min** — from 16:05:05, after `pending.py: reading the pending gate` |
@@ -134,8 +136,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **40 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
