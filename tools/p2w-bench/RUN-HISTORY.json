@@ -1,38 +1,5 @@
 [
  {
-  "agents": [
-   {
-    "angle": "A",
-    "deployed_at": "2026-12-22T19:58",
-    "finding": "no result: empty sandbox, no repo files passed, reported that instead of inventing line numbers",
-    "id": "tablA-01",
-    "question": "locate the PdfToWord code that turns one visual table into two (page-10 record block -> tables[9] 8x2 correct + tables[10] 6 rows of the same right column)",
-    "status": "landed"
-   },
-   {
-    "angle": "B",
-    "deployed_at": "2026-12-22T20:01",
-    "finding": "proved table B cannot come from the row-table detector (buildRowTable nulls below 2 columns; keyValuePanels returns t below 4; i=max(j,i+1) forbids overlapping runs) and named the hole: the input filter checks `ruled` but never the `claimed` glyphs, and `claimed` is local to rowTables",
-    "id": "tablB-01",
-    "question": "from the 712-line table-detector excerpt, which builder emits table B",
-    "status": "landed"
-   }
-  ],
-  "attempts": 3,
-  "class": "txt:eq-matrix-05",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797970393.2404816,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "01:19",
-  "started_ts": 1797968993.912426,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 23.3
- },
- {
   "started_ts": 1797974929.2852569,
   "started": "02:58",
   "window_for_claim": 1797974929.2852569,
@@ -1221,5 +1188,21 @@
   "duration_min": 43.1,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "started_ts": 1798287887.347606,
+  "started": "17:54",
+  "window_for_claim": 1798287887.347606,
+  "ended_ts": 1798287937.5646517,
+  "ended": "(never)",
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat",
+  "duration_min": 0.8,
+  "produced_nothing": true,
+  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
  }
 ]
