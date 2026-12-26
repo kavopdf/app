@@ -2,30 +2,47 @@
 
 **26 Dec 2026 · slot 21:55 → 22:33 IST · 38 min**
 
+*(This run claimed at 16:53:33 UTC = 22:23 IST and worked 47 min; the 17:24:44 UTC claim now in ROUND.json is another sandbox's, so the header's window is report.py's own. No slot release was called by this run.)*
 
-## Stage
+## Stage, and the arm this run carried
 
-**Stage B - the frozen rows.** The two refusal counts that decide it, from `gverify.py --report`:
+**STAGE B — the frozen snapshot.** Google refused **0 of 244** and LibreOffice refused **0 of 244**
+(`gverify.py --report`), so Stage A is closed; `snapshot.py` reads 68 frozen, **7 still open**
+(column, encoding, field, font, table, image, stamp), 134 deferred, and `classpick.py` refuses with
+`PENDING FIRST`.
 
-| | |
-|:--|:--|
-| Google refused (page count) | **0 of 244** |
-| LibreOffice refused (page count) | **0 of 244** |
+**The row: `defect-group-big:encoding`, attempt 4/10.** Attempt 3 (12:0x slot) dropped the duplicated
+RECORD OF ISSUE rows in `PdfToWord.dropRetellings` and lost Google `13_text_colours` on Prakashan.
+This attempt changed the **.txt writer only** — `TxtWriter.java` (40 lines): per page it remembers
+the box and the trimmed cell lines of every earlier table, and `appendTable()` **skips a row** whose
+every non-empty line an **overlapping** earlier table already wrote. The geometry gate is measured:
+a text-only form of the same drop lost 3 documents a check (`041122-Account_Opening_Form`,
+`Account_Opening_Form_Fillable_filled` — t01, the `D D M M Y Y Y Y` date box repeated on one page;
+`80_gstin_pan_cin_ifsc_table` — t01+t07); with the box-overlap gate those three .txt are
+byte-identical to HEAD.
 
-So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 7 still open** (was 8), and
-`classpick.py` still refuses with PENDING FIRST. Stage C is not open.
+**Measured.** Engine built 7 s, corpus 244/244 re-converted. `restamp_txt.py --run`: **244 scored,
+1 newly clean (check), 0 newly failing, 243 unchanged** — Prakashan `t12_word_invention` 89 surplus
+chars → **0** (t01 98.6 still fails). `.txt` clean **241 → 241**. `regress.py --check`: **PASS**
+(scope `txt`, no document worse, google-safe PASS). **The .txt gate FAILED**:
+`regress-txt-gate.sh` — Prakashan `t08_line_order` **population 268 → 263** ("fewer partners can be
+judged"): the 5 standalone source lines (`DATE OF ISSUE`, `TIME, IST`, `CLASSIFICATION`,
+`REVIEW DUE`, `11:42`) now exist only inside the kept grid lines. Reverted per OWNERSHIP 4d;
+engine `658d89848a3cca19`, corpus 244/244 at HEAD, `restamp_txt --run` 244 unchanged.
 
-| | |
-|:--|:--|
-| Google clean | **28 of 244** (engine 658d89848a3cca19) |
-| LibreOffice clean | **75 of 244**, 0 refused |
-| .txt clean | **241 of 244**, 3 failing |
-| Patches in hand | **1** - measured, **reverted**, 0 landed |
-| Rows closed | **1** - `defect-group-big:chars-missing` at 10/10, SKIPPED |
-| Attempts | **1** - `defect-group-big:chars-missing` 10/10 (reverted) |
-| What remains | 7 frozen rows: column (3/10), encoding (3/10), field (3/10), font (3/10), table (5/10), image (2/6), stamp (4/10) |
-| Subagents | **2**, both read-only, both answered the question they were given |
-| Stage D | 1 ledger correction (`defect-group:image` outcome reverted -> kept); `selfcheck.py --save` 0 tools broken |
+**Patches in hand: 0 landed from this attempt. Stage D patch landed: 1.**
+`corpus-convert.py --ensure` announced a .txt-only rebuild, converted **nothing** (`doc_fresh()`
+asks only the docx engine) and then wrote the stamp with the **new** `txt_engine` over the **old**
+.txt files — a measurement that lies about its engine. It now forces the rebuild when the txt engine
+moved, and `--force` is resume-able by the .txt's own mtime. Committed `0276e7db0`.
+
+**Subagents: 2 deployed.** `5YPCV9M...` (Explore): the last-attempt question on chars-missing — the
+row was already closed at 10/10 SKIPPED by the 16:53 push; no `04_chars_missing` lever can make a
+document clean (61 docs fail it, 0 alone). `5RKQYJ...` (Explore): the txt gate's t08 population
+refusal is a **false positive** (the 5 "lost" partners are text the .txt still carries on the grid
+line above); a cell-level variant gives t12 0 and partners 275 but breaks the gate's `rows` metric
+381 → 377; a trilemma — no writer-only change clears all three.
+
 
 ## Clean count
 
@@ -34,8 +51,8 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 7 still ope
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 298 min |
-| STALE | newest measurement is 298 min old (limit 180) |
+| Age of that measurement | 329 min |
+| STALE | newest measurement is 329 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -72,6 +89,19 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 7 still ope
 | 22:22 | **reverted** | None/None | ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw // writtenTw |
 
 ## Why nothing moved, in this run's own words
+
+STAGE B, 7 frozen rows open. The attempt on `defect-group-big:encoding` fixed a real .txt check
+(t12 on Prakashan, 89 surplus characters to 0) with 0 documents newly failing, and the .txt gate
+refused it on the t08 partner population 268 -> 263. No document became clean: Prakashan still
+fails t01_word_accuracy (98.6, a 14-character deficit of its own). The docx/Google side did not
+move - the change is TxtWriter-only and scope.py proved the .docx out of scope.
+
+### The run before this one said
+
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > One attempt, measured and reverted, on the last frozen row that still had a mechanism to try.
 >
@@ -138,7 +168,7 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 7 still ope
 |:--|:--|
 | Slot window | 21:55 → 22:33 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 65 |
 | Longest silence | **12.0 min** — from 21:57:30, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
 | Time with no tool call | **28 min of 38 = 75%** - every minute outside a tool call; a run that is working calls tools |

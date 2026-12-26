@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 298 min |
-| STALE | newest measurement is 298 min old (limit 180) |
+| Age of that measurement | 330 min |
+| STALE | newest measurement is 330 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -51,6 +51,10 @@
 | 22:22 | **reverted** | None/None | ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw // writtenTw |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > One attempt, measured and reverted, on the last frozen row that still had a mechanism to try.
 >
@@ -117,7 +121,7 @@
 |:--|:--|
 | Slot window | 21:55 → 22:33 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 65 |
 | Longest silence | **12.0 min** — from 21:57:30, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
 | Time with no tool call | **28 min of 38 = 75%** - every minute outside a tool call; a run that is working calls tools |
