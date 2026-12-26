@@ -2362,7 +2362,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (108b18688a15b3fc): the group's own check is 50_annotation_text - the only check id carrying the group key - and it fails on 0 of 244 documents in the Google store (244 records with a failed list, 0 name it). The only corpus document that carries annotation text is 600_reviewed_invoice_with_annotations (census in FINDINGS/23DEC-CHECK-50-GRADES-THE-PRINTED-ANNOTATION...: 'docs with annotation content: 1'), and its record is 39 of 44 with 50_annotation_text passing since attempt 1 of this row landed on 23 Dec. So the defect the group's 24 files describe is measured absent from the corpus; the 15 documents the files name still fail other checks (18_displacement, 04_chars_missing, ...) which belong to other rows. This is the same verified-closed skip the pipeline recorded for defect-group-closed:line-order on 23 Dec."
  },
  "defect-group-big:chars-missing": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 23:47",
@@ -2410,15 +2410,21 @@
     "at": "2026-12-26 20:50",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (26 Dec, this run) - THE HOIST SCOPED TO SINGLE-LINE BOXES: STILL 3 PAGE-COUNT REFUSALS, 119 CHECKS GAINED, 13 LOST. Base: FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch (applies clean at HEAD), plus the untried narrowing named in FINDINGS/chartxbxhoist-01-26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-agent.md (364_EVENT_TICKET 09DEC:136-137): hoistTxbx() returns false when the txbxContent holds more than one w:p (new helper txbxParas). Built engine 22434326fff3e90b (7 s), corpus converted 244/244 (3.7 min); docxml hash vs the gverify store: 32 of 244 moved (attempt 7 moved 34 - the scope blocks 2). GOOGLE, all 32 measured (gcheck --tag p2w-hoist-oneline-26dec, suffixes ol8a26/ol8b26/ol8c26/ol8d26, 29 scored + 3 REFUSED): 119 checks GAINED across 30 documents, 13 checks LOST across 8 documents, and THREE PAGE-COUNT REFUSALS - 330_cad_drawing_sheet (2 pages for 1), Prakashan_Print_Fidelity_Handbook (11 for 10), magazine-2col-pullquote-spanning (1 page refused). The single-line scope does NOT stop the refusals: all three refused documents still carry hoisted multi-line text elsewhere, so the refusal is not a multi-line-box construct. Losses: 60_page_border 39->38 (-18_displacement), eq-matrix-05 31->30 (-26_text_overlap), 66_two_col_footnotes_bottom -23_line_pitch, 69_two_col_legal_numbered_clauses -23_line_pitch -26_text_overlap, policy-2col-spanning-section-heading -23_line_pitch -26_text_overlap -47_margins, gst-invoice-horizontal-rules-only -26_text_overlap, legal-lineno-table-04 -28_clipped_at_edge -59_shape_anchor, 322_mutual_fund_factsheet -26_text_overlap. Biggest gains: 20_numbered_list_separate_column_txtpos 36->42/42 CLEAN, 322_mutual_fund_factsheet 35->45, 323_credit_card_statement 36->45, 311_fir_police_form 42->45, 69_two_col_legal_numbered_clauses 31->36, 65_two_col 34->37. REVERTED: Google refusals 0 -> 3 is the blocker and no document gets worse. WHAT IT PROVED: the single-line scope is not the discriminator for the refusal; the three refusers refuse with the hoist as a whole, multi-line or not."
+   },
+   {
+    "at": "2026-12-26 21:31",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (26 Dec, 15:26 UTC slot) - THE PER-LINE PLACEMENT TEST IN THE HOIST FLUSH: 36 GOOGLE CHECKS GAINED, 5 LOST, AND GOOGLE PAGE-COUNT REFUSALS 0 -> 6. Base FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch at HEAD + one predicate in flushHoist0: before flowFromBox/flowRow, hTop = min over the group of (b.y - LINE_BASE*hairlinePt(b.size)), hPlace = flowTopPt(ctx); where ctx.flowY >= 0 && !ctx.newPage && (hPlace - hTop) >= ZERO_GAP_FLOOR_PT the group is withheld and written with anchorBox (the box HEAD writes) instead of a flowed line. Rationale: the arm turns ZERO_GAP_ANCHOR off for hoisted lines (!ctx.inHoist at both sites) and that escape is the only one for a NEGATIVE gap, so a hoisted line above the flow lands low by the whole overshoot. Built engine 118f257dd2e6ab53 (8 s), corpus converted 244/244 (4.0 min), corpus-changed --record: 32 of 244 word/document.xml moved (same 32 as attempt 8). GOOGLE measured on all 32 (release p2w-hoist-withhold-26dec, gcheck --suffix hw26a/b/c/d, jobs 4; 26 scored, 6 REFUSED): 322_mutual_fund_factsheet (2 pages for 1), 330_cad_drawing_sheet (2 for 1), Prakashan_Print_Fidelity_Handbook (11 for 10), academic-paper-ieee-2col-abstract (3 for 2), legal-lineno-table-04 (2 for 1), magazine-2col-pullquote-spanning (2 for 1). Gains 36 checks on 13 documents (323 36->42, 69 31->35, policy-2col 32->36, gst-invoice 32->36, 65 34->37, 311 42->44, 041122 26->28, Fillable 24->26, 80 35->37, 331 33->35, 66 35->36, 322 refused, 318 scored); losses 5 (66_two_col -23_line_pitch, 69 -23_line_pitch, eq-matrix-05 -26_text_overlap, gst-invoice -26_text_overlap, policy-2col -47_margins). LibreOffice on the same 26: 11 documents move, 8 lose (05_round -18/-59, 305 -18/-59, 311 -18, 318 -18, 331 -04, 352 -18, 371 -18/-59, 400 -04, 60_page_border -18/-59, policy-2col -26/-43/-47/-59) and 3 gain. regress.py --check REFUSED on the 5 lost Google checks. REVERTED: DocxWriter.java and benchmarks/ back to HEAD, engine 658d89848a3cca19, corpus reconverted 244/244 (1.8 min), gverify --report google 28 / libreoffice 75 / refused 0 of 244 both gates, regress.py --check PASS. WHAT IT PROVED: the withhold makes the page count WORSE, not better - 6 refusals against attempt 8's 3 and attempt 6's 1 - so the negative-gap lines are not the refusal mechanism and the withheld boxes cost more pages than the hoisted lines they replace; the loss set only shrinks from 8 documents to 5."
    }
   ],
   "last": "26 Dec 09:13",
-  "last_attempt": "2026-12-26T15:20Z",
+  "last_attempt": "2026-12-26T16:01Z",
   "last_engine": "74430aba9",
   "last_moved": 15,
   "last_moved_from": "google",
   "last_total": 32,
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted",
    "reverted"
