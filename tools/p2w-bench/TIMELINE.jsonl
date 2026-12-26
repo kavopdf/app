@@ -4494,3 +4494,4 @@
 {"t": 1798276083.5201762, "ist": "14:38:03", "ev": "beat", "d": "p2w.py: scoring 74_balance_sheet_indented_su (4 in this pass)"}
 {"t": 1798276136.6857126, "ist": "14:38:56", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (2 in this pass)"}
 {"t": 1798276149.6424098, "ist": "14:39:09", "ev": "beat", "d": "p2w.py: scoring 78_mixed_english_devanagari_ (4 in this pass)"}
+{"t": 1798276161.3716693, "ist": "14:39:21", "ev": "beat", "d": "p2w.py: scoring 80_gstin_pan_cin_ifsc_table (6 in this pass)"}
