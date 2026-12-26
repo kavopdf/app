@@ -4166,3 +4166,4 @@
 {"t": 1798260423.0785427, "ist": "10:17:03", "ev": "beat", "d": "p2w.py: scoring 67_two_col_with_sidebar (6 in this pass)"}
 {"t": 1798260431.3436024, "ist": "10:17:11", "ev": "beat", "d": "p2w.py: scoring 69_two_col_legal_numbered_cl (8 in this pass)"}
 {"t": 1798260546.4914358, "ist": "10:19:06", "ev": "beat", "d": "re-measuring the p2w table on the tree engine (138/243 scored)"}
+{"t": 1798260553.761012, "ist": "10:19:13", "ev": "beat", "d": "score-slice: slice 1 starting, 105 to go"}
