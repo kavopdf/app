@@ -4110,3 +4110,4 @@
 {"t": 1798259626.7841945, "ist": "10:03:46", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
 {"t": 1798259634.6081069, "ist": "10:03:54", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
 {"t": 1798259642.4913733, "ist": "10:04:02", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1798259734.3213134, "ist": "10:05:34", "ev": "beat", "d": "re-measuring the p2w table on the tree engine (36/243 scored)"}
