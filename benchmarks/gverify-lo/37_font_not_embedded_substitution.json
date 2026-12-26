@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/37_font_not_embedded_substitution.pdf",
-  "render": "/scratch/tmp/lo-one-1cd6l4o2/37_font_not_embedded_substitution.pdf",
+  "render": "/scratch/tmp/lo-one-fcdhexse/37_font_not_embedded_substitution.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "37_font_not_embedded_substitution",
   "name": "37_font_not_embedded_substitution",
   "source_file": "/scratch/work/p2w/corpus/37_font_not_embedded_substitution.pdf",
-  "render_file": "/scratch/tmp/lo-one-1cd6l4o2/37_font_not_embedded_substitution.pdf"
+  "render_file": "/scratch/tmp/lo-one-fcdhexse/37_font_not_embedded_substitution.pdf"
 }

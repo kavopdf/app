@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/18_centred_heading_left_body_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-1nf9hgm7/18_centred_heading_left_body_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-ew13o2hj/18_centred_heading_left_body_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "18_centred_heading_left_body_txtpos",
   "name": "18_centred_heading_left_body_txtpos",
   "source_file": "/scratch/work/p2w/corpus/18_centred_heading_left_body_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-1nf9hgm7/18_centred_heading_left_body_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-ew13o2hj/18_centred_heading_left_body_txtpos.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render": "/scratch/tmp/lo-one-ao8aysvy/63_three_column_brochure.pdf",
+  "render": "/scratch/tmp/lo-one-re0vw_zx/63_three_column_brochure.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -262,5 +262,5 @@
   "document": "63_three_column_brochure",
   "name": "63_three_column_brochure",
   "source_file": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
-  "render_file": "/scratch/tmp/lo-one-ao8aysvy/63_three_column_brochure.pdf"
+  "render_file": "/scratch/tmp/lo-one-re0vw_zx/63_three_column_brochure.pdf"
 }

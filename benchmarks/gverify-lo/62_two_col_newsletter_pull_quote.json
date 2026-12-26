@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render": "/scratch/tmp/lo-one-iayhvy60/62_two_col_newsletter_pull_quote.pdf",
+  "render": "/scratch/tmp/lo-one-39a1w7fv/62_two_col_newsletter_pull_quote.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -262,5 +262,5 @@
   "document": "62_two_col_newsletter_pull_quote",
   "name": "62_two_col_newsletter_pull_quote",
   "source_file": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render_file": "/scratch/tmp/lo-one-iayhvy60/62_two_col_newsletter_pull_quote.pdf"
+  "render_file": "/scratch/tmp/lo-one-39a1w7fv/62_two_col_newsletter_pull_quote.pdf"
 }
