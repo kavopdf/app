@@ -2102,3 +2102,10 @@
 {"_list": "notes", "_entry": {"at": "23:43", "text": "agent deployed: defect-group-big:ledger / B - all 7 attempts were instrument fixes; no corpus patch ever applied; 3 angles lef"}}
 {"_list": "notes", "_entry": {"at": "01:16", "text": "attempt 4 on defect-group-big:gate -> lead"}}
 {"_list": "notes", "_entry": {"at": "01:21", "text": "attempt 2 on defect-group-big:measurement -> lead"}}
+{"_list": "notes", "_entry": {"at": "01:33", "text": "agent deployed: defect-group-big:gate / B - is the frozen snapshot count right and are any of the 18 open rows already close"}}
+{"_list": "agents", "_entry": {"angle": "A", "class": "defect-group-big:gate", "deployed": "08:11", "deployed_at": "2026-12-25T08:11", "expected": "no single discriminator", "finding": "FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md", "id": "defeA-03", "landed_at": "2026-12-25T08:11", "question": "which check each of the 5 arm-loss documents lost, and whether one paragraph property separates them from the 8 cleans", "status": "landed"}}
+{"_list": "notes", "_entry": {"at": "01:33", "text": "agent deployed: defect-group-big:measurement / C - is the 18_displacement check measuring the right quantity on the 44 one-check do"}}
+{"_list": "agents", "_entry": {"angle": "B", "class": "defect-group-big:gate", "deployed": "08:11", "deployed_at": "2026-12-25T08:11", "expected": "pitch-scoped arm (hairline <=13 tw) avoids it", "finding": "FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md", "id": "defeB-03", "landed_at": "2026-12-25T08:12", "question": "why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower scope avoids it", "status": "landed"}}
+{"_list": "notes", "_entry": {"at": "01:37", "text": "attempt 5 on defect-group-big:gate -> lead"}}
+{"_list": "notes", "_entry": {"at": "04:25", "text": "attempt 3 on defect-group:colour -> reverted"}}
+{"_list": "notes", "_entry": {"at": "04:30", "text": "attempt 3 on defect-group:colour -> reverted"}}

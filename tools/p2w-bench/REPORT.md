@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 20:01 → running IST · 32 min**
+**26 Dec 2026 · slot 20:01 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 178 min |
+| Age of that measurement | 180 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 8 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -55,51 +55,6 @@
 
 ### The run before this one said
 
->
->
-> Stage B. Google refused 0 of 244 and LibreOffice refused 0 of 244 (gverify.py --report), so the gate
-> is the frozen snapshot: 68 frozen, 9 still open before this run and 9 after it. classpick.py refuses
-> with PENDING FIRST. Google clean 28 of 244 on the engine in the tree (658d89848a3cca19), LibreOffice
-> clean 75 of 244, .txt clean 241 of 244.
->
-> One frozen row was worked and its attempt did not land: defect-group-big:encoding, attempt 3/10.
->
-> What it was. Prakashan_Print_Fidelity_Handbook page 10 writes its RECORD OF ISSUE right-hand field
-> column twice - the 8x2 field grid and a 6x3 table the other whitespace reader built over the same
-> band. TableDump with a debug print showed the 6x3 table owns 10 lines, 8 of them already inside the
-> 8x2 grid and 2 its own (the "Seal. Circular, 41 mm ..." caption). The change: a dropRetellings()
-> pass in PdfToWord after the outer-box drop - walk tables largest-ink-first, drop a table whose every
-> line is already inside a kept table, and for a partial re-telling drop the rows whose every line is
-> held elsewhere (dropRow keeps rows/paras/spanC/spanR/cellX/cellR/cellXPage/cellY/fonts/sizes/colors/
-> bolds/italics aligned). Built engine e071e5f47a3d6cd9, corpus 244/244, word/document.xml moved on
-> exactly 1 of 244 (Prakashan, 8180b764 -> 8d7091b1).
->
-> Measured. The .txt gain is real: verify_txt on Prakashan takes t12_word_invention from 89 surplus
-> characters to 0 (restamp_txt --run: 244 scored, 0 newly failing, Prakashan no longer fails t12; .txt
-> clean stays 241 because the document still fails t01_word_accuracy at 98.6). Google: Prakashan
-> 29/47 -> 28/47, 13_text_colours newly FAILING - "the share of the text a colour carries moved by
-> more than 10 % of the document: #1A1A1A -10.8 %". LibreOffice 30/47 unchanged. Google clean 28,
-> LO clean 75, refused 0/0 both, unchanged. NOT LANDED: a Google check was lost, and Google is primary.
->
-> A read-only sub-agent took the 13_text_colours clause apart: the render holds 11,740 of the source's
-> 22,333 characters; #1A1A1A is 52.24 % of the source and 41.41 % of the arm render (-10.83 points
-> against a 10 % floor); reconstructing HEAD by adding the 106 removed characters back gives -10.69, so
-> the loss is not the removed text itself - the arm's render changed more than the text it dropped.
-> No narrower variant clears it (keeping the caption in a cell is 0.00 points). The patch is kept at
-> FINDINGS/26DEC-encoA-01-ENCODING-ATTEMPT-3-dropRetellings-rows-REVERTED-26DEC-fixer.patch.
->
-> A second read-only sub-agent found a gate hole while auditing that loss: regress.py --check drops the
-> baseline of a document whose bytes moved (google_failed_committed -> HEAD_STALE -> g_before.pop, and
-> "docx: NO BASELINE ... the new number is the first true one, not a regression"), and the only Google
-> clause left compares check COUNTS (g_after > g_before), never check names. So a moved document that
-> loses a check name - here 29 -> 28 with 13_text_colours newly failing - would be committed by the gate
-> as soon as the engine tables are stamped. Written up with the smallest fix in
-> FINDINGS/26DEC-regrB-01-REGRESS-DROPS-THE-BASELINE-OF-A-MOVED-DOCUMENT-AND-CANNOT-SEE-A-LOST-GOOGLE-CHECK-26DEC-fixer.md.
->
-> Reverted cleanly: PdfToWord.java to HEAD, engine rebuilt 658d89848a3cca19, corpus reconverted 244/244,
-> corpus-changed --record 0 changed, both gverify records restored from git, restamp_txt 0 newly clean,
-> gverify --report google 28 / LO 75 / refused 0 of 244 both gates, regress.py --check PASS, txt gate
-> PASS, selfcheck --save clean (219 tools, 0 broken).
 
 ## The txt
 
@@ -114,18 +69,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-01` | is there ONE untried evidence-backed engine lever fo | 20:34 | 20:35 | 1 min |
+| `defeB-02` | which open frozen row has an untried lever, and does | 20:34 | 20:35 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:01 → running · 32 min |
+| Slot window | 20:01 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 32 |
 | Longest silence | **21.3 min** — from 20:05:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 30 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 34 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,8 +91,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

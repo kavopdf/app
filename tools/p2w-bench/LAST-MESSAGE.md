@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 20:01 → running IST · 32 min**
+**26 Dec 2026 · slot 20:01 → running IST · 34 min**
 
 
 ## Stage
@@ -24,7 +24,7 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 8 still ope
 | Rows closed | **1** of the 9 open frozen rows: `defect-group-big:margin` reached 10/10 and is SKIPPED at its limit |
 | Attempts | **1** - `defect-group-big:margin` attempt **10/10** (reverted) |
 | What remains | 8 frozen rows: chars-missing, column, encoding, field, font, table, image, stamp |
-| Subagents | **2**, both read-only, both answered the question they were given (see below) |
+| Subagents | **2**, both read-only, both answered the question they were given |
 
 
 ## Clean count
@@ -34,7 +34,7 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 8 still ope
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 176 min |
+| Age of that measurement | 179 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -51,7 +51,7 @@ So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 8 still ope
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 8 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -84,12 +84,13 @@ document left on which `47_margins` is an independent defect. The one construct 
 off-centre centred line in a substituted face; this run spent the row's last attempt measuring it.
 
 It was not inert: on `332_bom_on_drawing` it gained `47_margins` and `60_text_column_right_edge`
-(44/47 -> 45/47 in Google, LO unchanged at 45/47) and lost `61_blank_not_filled` - ink drawn into a
-region the source shows blank is the price of dropping `w:jc center` on that line. `regress.py
---check` refused the commit on exactly that, and no document gets worse, so the arm was reverted.
+(44/47 -> 45/47 in Google, LibreOffice unchanged at 45/47) and lost `61_blank_not_filled` - ink drawn
+into a region the source shows blank is the price of dropping `w:jc center` on that line.
+`regress.py --check` refused the commit on exactly that, and no document gets worse, so the arm was
+reverted.
 
-So the row did not get a document clean, and could not: the row closed the only way it had left -
-its tenth attempt - and the gate snapshot went from 9 open frozen rows to 8.
+So the row did not get a document clean, and could not: it closed the only way it had left - its
+tenth attempt - and the gate snapshot went from 9 open frozen rows to 8.
 
 ## The txt
 
@@ -104,18 +105,21 @@ its tenth attempt - and the gate snapshot went from 9 open frozen rows to 8.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `defeA-01` | is there ONE untried evidence-backed engine lever fo | 20:34 | 20:35 | 1 min |
+| `defeB-02` | which open frozen row has an untried lever, and does | 20:34 | 20:35 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:01 → running · 30 min |
+| Slot window | 20:01 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 32 |
 | Longest silence | **21.3 min** — from 20:05:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 30 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 34 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,8 +127,8 @@ its tenth attempt - and the gate snapshot went from 9 open frozen rows to 8.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -146,21 +150,20 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-### Subagents this run (2)
+### What the two subagents found
 
-1. **Margin next lever** - is there ONE untried, evidence-backed engine lever for `47_margins` on
-   `defect-group-big:margin`? **Answer: no** - all 42 Google `47_margins` failures also fail
-   `18_displacement` or `43_within_10pt_x`, so no independent population is left; the only untouched
-   construct is the off-centre centred line, which this run then measured.
-   `FINDINGS/26DEC-AGENT-MARGIN-NEXT-LEVER-THE-LEVER-SPACE-IS-CLOSED-26DEC-agent.md`.
-2. **Frozen rows next attempt and closability** - which open row has an untried lever, and does any
-   row close by measurement already in the stores? **Answer: `defect-group-big:chars-missing`** (7/10)
-   is the only row with an untried engine lever (a per-line placement test inside the hoist flush;
-   base patch `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch`, applies clean at HEAD). No row
-   closes by measurement - the only 0-of-244 own checks are the vacuous ones (encoding, image, stamp).
-   `defect-group-big:stamp` is NOT closable on the gate's rules: a kept attempt is not a closed row and
-   `35_rotation` still fails on 2 of 244.
-   `FINDINGS/26DEC-AGENT-FROZEN-ROWS-NEXT-ATTEMPT-AND-CLOSABILITY-26DEC-agent.md`.
+1. `defeA-01` - is there ONE untried, evidence-backed engine lever for `47_margins` on
+   `defect-group-big:margin`? **No** - all 42 Google `47_margins` failures also fail
+   `18_displacement` or `43_within_10pt_x`; the only untouched construct is the off-centre centred
+   line, which this run then measured. `FINDINGS/26DEC-AGENT-MARGIN-NEXT-LEVER-THE-LEVER-SPACE-IS-CLOSED-26DEC-agent.md`
+2. `defeB-02` - which open frozen row has an untried lever, and does any row close by measurement
+   already in the stores? **`defect-group-big:chars-missing`** (7/10) is the only row with an untried
+   engine lever (a per-line placement test inside the hoist flush; base patch
+   `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch`, applies clean at HEAD). No row closes by
+   measurement - the only 0-of-244 own checks are the vacuous ones (encoding, image, stamp).
+   `defect-group-big:stamp` is NOT closable on the gate's rules: a kept attempt is not a closed row
+   and `35_rotation` still fails on 2 of 244.
+   `FINDINGS/26DEC-AGENT-FROZEN-ROWS-NEXT-ATTEMPT-AND-CLOSABILITY-26DEC-agent.md`
 
 State left in the tree: `DocxWriter.java` at HEAD, engine `658d89848a3cca19` rebuilt, corpus 244/244
 reconverted, both `gverify` records restored, `regress.py --check` PASS, `gverify.py --report`
