@@ -1,3 +1,23 @@
+# 26 Dec 17:40 UTC — the fixer slot was taken over mid-run by another claim at 17:24:44; this run did NOT release it
+
+**Measured.** This run claimed at **16:53:33 UTC** (`round.py --claim-fixer`, exit 0, own-claim marker
+`/tmp/p2w-own-claim-fixer.json` written 16:53) and worked 47 minutes. At **17:24:44 UTC** another
+sandbox committed `2cf1322ce claim: fixer takes the slot`, so `ROUND.json` now carries
+`fixer_started = 1798305884.8` (17:24:44) and `fixer_last_beat = 13:56` — a claim this sandbox does
+not hold. Cause on this run's side: it took no `--heartbeat` after the claim, so its claim read as
+silent and was reaped as stale.
+
+**What this run did about it.** Nothing to the slot: `round.py --release-fixer` has no ownership
+check outside the `dead` branch and would have freed the other sandbox's claim, so it was NOT
+called. Work was committed and pushed on top of that claim: `0276e7db0` (attempt 4/10 on
+`defect-group-big:encoding`, reverted, plus the `corpus-convert.py --ensure` .txt-rebuild fix) and
+`b16d78d98` (LAST-MESSAGE/REPORT). If the 17:24:44 claim is dead it ages out on its own.
+
+**For the next run:** beat every 25 minutes — this slot's work was 47 minutes and its claim was
+taken at 31 minutes.
+
+---
+
 # 26 Dec, fixer — the snapshot still owes 13 frozen rows; the slot released with --force
 
 **Measured 25 Dec 23:0x IST slot.** Stage B. Google refused 0 of 244, LibreOffice refused 0 of 244;
