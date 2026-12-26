@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 13:56 → running IST · 1h 36m**
+**26 Dec 2026 · slot 13:56 → running IST · 1h 48m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 86cd59adce42ed88 |
-| Age of that measurement | 4 min |
+| Age of that measurement | 16 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -32,7 +32,7 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defecolourA-01, defestampA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 10 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -48,6 +48,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 15:04 | **kept** | None/None | ATTEMPT 5/6 (26 Dec 13:56 IST slot) - THE PER-BASELINE COLOUR-MARK PICK WITH A 1.0 pt MARK-SEPARATION MARGIN LANDS. Attempt 4 ranked the 'behind' colour marks in PdfToWord.ColourWalker.colourAt() by across-baseline distance /perp/ and cleared 13_text_colours on text-held-twice-shadow-text in both re |
+| 15:43 | **reverted** | None/None | ATTEMPT 2/10 (26 Dec 13:56 IST slot) - THE ROT-ONLY ATTRIBUTE ARM: +35_rotation IN BOTH RENDERERS ON 03/04, ZERO CHECKS LOST, AND THE p2w RATCHET REFUSES IT. Change: DocxWriter.stampBox() keeps the AABB box and the run placement exactly as today for a quarter or half turn (/ux*uy/ <= 1e-3, /lineAngl |
 
 ## Why nothing moved, in this run's own words
 
@@ -96,186 +97,11 @@
 > on-page, and both documents already fail 18_displacement in Google). That arm is NOT landed -
 > it is named for the next run with its falsifier (a Google round trip of the rot_only bytes).
 
-### The run before this one said
-
->
->
-> Why nothing moved this run.
->
-> Stage B, Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
-> snapshot: 68 frozen, 11 still open at the start of the run. One frozen row was worked and it is
-> closed: defect-group:audit, attempt 6/6, skipped at its limit. Snapshot now 10 open.
->
-> What that attempt was. pending.py prints an "attempts: N of M" line for every row that carries a
-> ledger record - the number a fixer decides an attempt budget from - and it read ONE ledger key
-> (pending.py:2137, _skip_state().get(id)["attempts"]). The same file already defines
-> _attempts_for() (pending.py:135), which sums the sibling keys through skip.py's own attempts_for();
-> it was wired into the ordering at :278 and never into the printed line. A findings group is re-keyed
-> when its size tier changes, so defect-group-big:margin holds 5 and defect-group:margin holds 1.
-> pending.py printed "attempts: 5 of 10" while skip.py --status printed 6/10. After the change the
-> diff of the whole pending.py output before vs after is exactly one line (margin 5 -> 6 of 10), 141
-> pending rows unchanged, pending.py --json 141 rows, snapshot 11 open unchanged, regress.py --check
-> PASS. No engine change, so no document could move; the row closed at its 6/6 limit.
->
-> Why no document was moved. The ten rows still open are these, with the attempt budget left:
->
-> defect-group-big:chars-missing  6/10   the in-place wps:txbx hoist flush is the only untried arm
-> (attempts 4, 5, 6 spent on it); its last agent read proved
-> no single guard makes it landable - the one Google refusal
-> and the seven check losses are disjoint mechanisms.
-> defect-group-big:column         3/10   no untried lever named; attempt 3 (TXT-P2-RAISED) was inert
-> on all 244.
-> defect-group-big:encoding       2/10   attempt 2 landed today (.txt 240 -> 241); the next arm is a
-> content-order census in the measurer, not the engine.
-> defect-group-big:field          3/10   its remaining 51_field_values failures are displacement, and
-> the group owns no Google check; the finding says let the
-> limit close it.
-> defect-group-big:font           3/10   the 22 Dec patch is refuted at both doses; no lever named.
-> defect-group-big:table          5/10   every named engine lever is refuted (18 tabulated); the one
-> thing left is a measurement-side band test, not this row's.
-> defect-group:colour             4/6    its lever (per-baseline colour-mark pick) was measured on
-> 26 Dec to clear 13_text_colours in both renderers and was
-> refused by the p2w debt ratchet (share@5 56.12 -> 59.95).
-> defect-group:image              2/6    group owns no Google check; no lever named.
-> defect-group-big:margin         6/10   the sz<8 border-inset lever is closed in all three forms;
-> attempt 5 was inert on all 77 documents it moved.
-> defect-group-big:stamp          1/10   its one attempt landed (STAMP_ROT default ON in HEAD) but
-> 35_rotation still fails on 2 of 244 (03 vertical 90 deg,
-> 04 upside down). Measured this run: the built .docx carries
-> NO rotation anchor for either (docx_rot_anchors = []), and
-> the engine deliberately excludes quarter and half turns
-> from the rotBox path (DocxWriter.java:8463, the 22 Dec
-> guard) because turning the box lost LibreOffice checks
-> (03 38->36/44, 04 39->38/42). Re-enabling it is the same
-> trade that was already measured and refused; a landable arm
-> would have to fix the LO placement too.
->
-> Two agent reads landed (frozA-01, tallB-01): no frozen row's own Google check is at 0 of 244, four
-> of the eleven are vacuous (no Google check carries the key), and pending.py:2137 is the only live
-> single-key tally read (snapshot.py, classpick.py, report.py, round.py are not affected).
->
-> What the next run should do: the ten rows above. audit is closed; the cheapest remaining attempt is
-> defect-group:colour (2 left) - re-run the per-baseline colour-mark pick now that form16-part-b's
-> share@5 regression is fixed (26 Dec 05:26) and see whether the ratchet still refuses it on
-> text-held-twice-shadow-text's own +3.83 (gate.py calls that within noise, floor 6.8).
->
->
-> Why nothing moved this run.
->
-> Stage B, Google refused 0 of 244 and LibreOffice refused 0 of 244, so the gate is the frozen
-> snapshot: 68 frozen, 11 still open at the start of the run. One frozen row was worked and it is
-> closed: defect-group:audit, attempt 6/6, skipped at its limit. Snapshot now 10 open.
->
-> What that attempt was. pending.py prints an "attempts: N of M" line for every row that carries a
-> ledger record - the number a fixer decides an attempt budget from - and it read ONE ledger key
-> (pending.py:2137, _skip_state().get(id)["attempts"]). The same file already defines
-> _attempts_for() (pending.py:135), which sums the sibling keys through skip.py's own attempts_for();
-> it was wired into the ordering at :278 and never into the printed line. A findings group is re-keyed
-> when its size tier changes, so defect-group-big:margin holds 5 and defect-group:margin holds 1.
-> pending.py printed "attempts: 5 of 10" while skip.py --status printed 6/10. After the change the
-> diff of the whole pending.py output before vs after is exactly one line (margin 5 -> 6 of 10), 141
-> pending rows unchanged, pending.py --json 141 rows, snapshot 11 open unchanged, regress.py --check
-> PASS. No engine change, so no document could move; the row closed at its 6/6 limit.
->
-> Why no document was moved. The ten rows still open are these, with the attempt budget left:
->
-> defect-group-big:chars-missing  6/10   the in-place wps:txbx hoist flush is the only untried arm
-> (attempts 4, 5, 6 spent on it); its last agent read proved
-> no single guard makes it landable - the one Google refusal
-> and the seven check losses are disjoint mechanisms.
-> defect-group-big:column         3/10   no untried lever named; attempt 3 (TXT-P2-RAISED) was inert
-> on all 244.
-> defect-group-big:encoding       2/10   attempt 2 landed today (.txt 240 -> 241); the next arm is a
-> content-order census in the measurer, not the engine.
-> defect-group-big:field          3/10   its remaining 51_field_values failures are displacement, and
-> the group owns no Google check; the finding says let the
-> limit close it.
-> defect-group-big:font           3/10   the 22 Dec patch is refuted at both doses; no lever named.
-> defect-group-big:table          5/10   every named engine lever is refuted (18 tabulated); the one
-> thing left is a measurement-side band test, not this row's.
-> defect-group:colour             4/6    its lever (per-baseline colour-mark pick) was measured on
-> 26 Dec to clear 13_text_colours in both renderers and was
-> refused by the p2w debt ratchet (share@5 56.12 -> 59.95).
-> defect-group:image              2/6    group owns no Google check; no lever named.
-> defect-group-big:margin         6/10   the sz<8 border-inset lever is closed in all three forms;
-> attempt 5 was inert on all 77 documents it moved.
-> defect-group-big:stamp          1/10   its one attempt landed (STAMP_ROT default ON in HEAD) but
-> 35_rotation still fails on 2 of 244 (03 vertical 90 deg,
-> 04 upside down). Measured this run: the built .docx carries
-> NO rotation anchor for either (docx_rot_anchors = []), and
-> the engine deliberately excludes quarter and half turns
-> from the rotBox path (DocxWriter.java:8463, the 22 Dec
-> guard) because turning the box lost LibreOffice checks
-> (03 38->36/44, 04 39->38/42). Re-enabling it is the same
-> trade that was already measured and refused; a landable arm
-> would have to fix the LO placement too.
->
-> Two agent reads landed (frozA-01, tallB-01): no frozen row's own Google check is at 0 of 244, four
-> of the eleven are vacuous (no Google check carries the key), and pending.py:2137 is the only live
-> single-key tally read (snapshot.py, classpick.py, report.py, round.py are not affected).
->
-> What the next run should do: the ten rows above. audit is closed; the cheapest remaining attempt is
-> defect-group:colour (2 left) - re-run the per-baseline colour-mark pick now that form16-part-b's
-> share@5 regression is fixed (26 Dec 05:26) and see whether the ratchet still refuses it on
-> text-held-twice-shadow-text's own +3.83 (gate.py calls that within noise, floor 6.8).
->
->
->
->
->
->
->
->
->
->
-> Why nothing moved this run.
->
-> Stage B, 11 frozen rows open at the start and 11 at the end. I did not spend a frozen-row attempt:
-> the run went to a defect the gate could not see.
->
-> Re-measured the whole p2w table on the tree engine (score-slice, 243 of 243 scored). The committed
-> table was the 25 Dec 11:54 table, engine 7e51a9136+29942e2546. The 25 Dec 15:33 FOOTERGAP landing
-> (74430aba9) changed DocxWriter.java and was STAMPED, not measured - so regress.py --check passed for
-> two days while the truth was that form16-part-b had gone from share@5 3.74 to 33.86 (page 2 max_pt
-> 4.32 -> 11.04). rank.py then said REGRESSION: 1 document(s) worse than baseline, and the gate
-> refused.
->
-> The mechanism, -Dp2w.debugFlow on form16-part-b: the shave cap lands on page 2 as 177 tw of a
-> 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does
-> not fit. The shave exists to bring the page back inside the budget; a cap that stops short of that
-> is not a cap, it is a new overflow.
->
-> Narrowed instead of reverted: if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw =
-> min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244, 2 of 244
-> docx moved (form16-part-b, mutual-fund-statement). Google: form16-part-b 44/47 unchanged,
-> mutual-fund-statement 42/47 unchanged; balance-sheet-and-profit-loss is byte-identical to HEAD so
-> the 44_header_footer check the landing gained is kept. p2w: form16-part-b back to 3.74,
-> mutual-fund-statement 19.50 = committed. regress.py --check PASS, refused 0/0.
->
-> Then the measurement was carried to the engine it describes: LO leg re-measured for all 244
-> (gverify --lo-stale 242 -> 0 stale) and the Google leg re-measured for all 244 through a release
-> (p2w-restamp-26dec, 244 assets, 7 chunks of gcheck). Before that the report read "0 measured on this
-> engine + 28 carried"; now it reads 28 measured on this engine + 0 carried, and truthnow.py agrees
-> with gverify.py --report.
->
-> What would have to be true for the next run to move a document: the same as before this run - one
-> frozen row needs a change that clears its own check on every document that fails it without losing a
-> check anywhere else. The frozen rows still owed are the 11 the snapshot names. What this run adds is
-> that a landing is not finished when its gverify checks are green: the p2w table is a separate
-> measurement and it has to be taken on the engine that wrote the bytes, or a 30-point regression sits
-> in the tree under a PASS.
->
-> Accounts share 16% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 68% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-26 14:55** |
+| Measured | **2026-12-26 15:34** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **241** (98.8%) |
 | Failing at least one check | **3** |
@@ -293,12 +119,12 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:56 → running · 1h 36m |
+| Slot window | 13:56 → running · 1h 48m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 147 |
+| Tool beats | 148 |
 | Longest silence | **23.6 min** — from 13:57:06, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **58 min of 94 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **70 min of 106 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -306,8 +132,8 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 28m** | `####################` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 39m** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
