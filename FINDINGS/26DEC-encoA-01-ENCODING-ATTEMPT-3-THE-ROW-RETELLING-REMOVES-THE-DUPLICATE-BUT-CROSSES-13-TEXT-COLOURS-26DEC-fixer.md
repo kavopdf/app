@@ -11,7 +11,7 @@ twice: the 8x2 field grid (blocks 6/7 of `FINDINGS/29NOV-PRAKASHAN-DUP-TABLE.md`
 `TableDump` + a debug print: the 6x3 table owns 10 lines, of which **8 are already inside the 8x2
 grid** and 2 (the "Seal. Circular, 41 mm ..." caption) are its own.
 
-The change (`FINDINGS/26DEC-ENCODING-ATTEMPT-3-dropRetellings-rows-REVERTED-26DEC-fixer.patch`,
+The change (`FINDINGS/26DEC-encoA-01-ENCODING-ATTEMPT-3-dropRetellings-rows-REVERTED-26DEC-fixer.patch`,
 +74 lines, `PdfToWord.java` only): a new `dropRetellings(tables, lines)` after the outer-box drop —
 walk tables largest-ink-first, drop a table whose every line is already inside a kept table, and
 for a partial re-telling drop the **rows** whose every line is held elsewhere (`dropRow` keeps the
