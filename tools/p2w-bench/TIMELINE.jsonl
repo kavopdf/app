@@ -4150,3 +4150,4 @@
 {"t": 1798260170.8654943, "ist": "10:12:50", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (8 in this pass)"}
 {"t": 1798260298.8757286, "ist": "10:14:58", "ev": "beat", "d": "score-slice: slice 1 starting, 137 to go"}
 {"t": 1798260308.8548737, "ist": "10:15:08", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (2 in this pass)"}
+{"t": 1798260316.9114788, "ist": "10:15:16", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (4 in this pass)"}
