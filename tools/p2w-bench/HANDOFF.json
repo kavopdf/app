@@ -641,8 +641,8 @@
  ],
  "plan": "",
  "run": {
-  "ended": "13:21",
-  "ended_how": "forced",
-  "started": "12:58"
+  "started": "13:56",
+  "ended": null,
+  "ended_how": null
  }
 }

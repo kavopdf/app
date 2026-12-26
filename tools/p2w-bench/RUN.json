@@ -1,16 +1,13 @@
 {
- "agents": [
-  "frozA-01",
-  "tallB-01"
- ],
- "attempts": 1,
+ "started_ts": 1798273582.8296137,
+ "started": "13:56",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "13:21",
- "ended_ts": 1798271471.05774,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "12:58",
- "started_ts": 1798270114.1217282
+ "needs_human": 0
 }
