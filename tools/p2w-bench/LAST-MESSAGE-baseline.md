@@ -40,3 +40,5 @@ Regressions are a defect, not a result:
 * `product-catalogue-code-left-price-right` 1.71 -> 70.44
 * `78_mixed_english_devanagari_line` 13.51 -> 67.24
 
+
+## 26 Dec 19:09 IST - stood down: phase is fix; .txt table current (measured 244, clean 241, failing 3, age 1.5h). Nothing measured this run.
