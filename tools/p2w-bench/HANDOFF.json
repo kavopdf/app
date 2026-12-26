@@ -2,30 +2,6 @@
  "agents": [
   {
    "angle": "A",
-   "class": "measurement",
-   "deployed": "12:34",
-   "deployed_at": "2026-12-25T12:34",
-   "expected": "06:33",
-   "finding": "tools/p2w-bench/FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md",
-   "id": "measA-01",
-   "landed_at": "2026-12-25T12:34",
-   "question": "is the page-fit decision record committed and does a fresh clone re-derive it",
-   "status": "landed"
-  },
-  {
-   "angle": "B",
-   "class": "textposition",
-   "deployed": "12:34",
-   "deployed_at": "2026-12-25T12:34",
-   "expected": "06:33",
-   "finding": "tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md",
-   "id": "textB-01",
-   "landed_at": "2026-12-25T12:34",
-   "question": "what is the one next unrefuted arm for defect-group-big:text-position",
-   "status": "landed"
-  },
-  {
-   "angle": "A",
    "class": "defect-group-big:header-footer ratchet audit",
    "deployed": "18:34",
    "deployed_at": "2026-12-25T18:34",
@@ -285,6 +261,30 @@
    "finding": "FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md",
    "deployed_at": "2026-12-26T22:29",
    "landed_at": "2026-12-26T22:30"
+  },
+  {
+   "id": "defeA-03",
+   "class": "defect-group-big:encoding",
+   "angle": "A",
+   "question": "is the t08 partner-population rule a false refusal and what is the narrowest non-weakening change",
+   "expected": "18:37",
+   "deployed": "00:22",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md",
+   "deployed_at": "2026-12-27T00:22",
+   "landed_at": "2026-12-27T00:22"
+  },
+  {
+   "id": "defeB-04",
+   "class": "defect-group-big:encoding",
+   "angle": "B",
+   "question": "design a narrow t08 rule that sees a row line's cells without inventing an inversion",
+   "expected": "18:37",
+   "deployed": "00:22",
+   "status": "landed",
+   "finding": "tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md",
+   "deployed_at": "2026-12-27T00:22",
+   "landed_at": "2026-12-27T00:23"
   }
  ],
  "context": "STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 7 still open (was 8). 26 Dec 16:22 UTC run closed defect-group-big:chars-missing at 10/10 (SKIPPED at limit) with attempt 10: the hoist as a PAGE-FIT decision - after the page's ctx.measuring pass, a page that hoisted a box and does not fit the paper (needTw or writtenTw > pageBudgetTw) is measured again with Ctx.hoistOff and written as HEAD writes it. Engine d473ca2f9d66d6d3, 29 of 244 docxml moved, Google all 29 measured (release p2w-hoist-pagefit-26dec, suffix hp26a/hp26b): 24 documents GAIN, 2 LOSE (60_page_border -18_displacement, eq-matrix-05 -26_text_overlap), Google clean 28 -> 29, Google refused 0 -> 2 (330_cad_drawing_sheet, magazine-2col-pullquote-spanning), LO refused 0 -> 1 (Prakashan 11 for 10). PRAKASHAN CLEARED IN GOOGLE (11 -> 10 pages, 29/47) - the page's own measured flow IS the discriminator. regress.py --check REFUSED. Reverted; engine 658d89848a3cca19; regress PASS. Next: any of the 7 remaining frozen rows - defect-group-big:column 3/10, encoding 3/10, field 3/10, font 3/10, table 5/10, defect-group:image 2/6, stamp 4/10.",
@@ -401,22 +401,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "05:17",
-   "text": "agent landed: defect-group-big:ledger / A -> FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md"
-  },
-  {
-   "at": "05:17",
-   "text": "agent landed: defect-group-big:header-footer / B -> FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md"
-  },
-  {
-   "at": "08:11",
-   "text": "agent deployed: defect-group-big:gate / A - which check each of the 5 arm-loss documents lost, and whether one paragraph pro"
-  },
-  {
-   "at": "08:11",
-   "text": "agent deployed: defect-group-big:gate / B - why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower sco"
-  },
   {
    "at": "08:11",
    "text": "agent landed: defect-group-big:gate / A -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md"
@@ -640,6 +624,22 @@
   {
    "at": "22:30",
    "text": "agent landed: defeB-03 /  -> FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md"
+  },
+  {
+   "at": "00:22",
+   "text": "agent deployed: defect-group-big:encoding / A - is the t08 partner-population rule a false refusal and what is the narrowest non"
+  },
+  {
+   "at": "00:22",
+   "text": "agent deployed: defect-group-big:encoding / B - design a narrow t08 rule that sees a row line's cells without inventing an inver"
+  },
+  {
+   "at": "00:22",
+   "text": "agent landed: defect-group-big:encoding / A -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md"
+  },
+  {
+   "at": "00:23",
+   "text": "agent landed: defect-group-big:encoding / B -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md"
   }
  ],
  "plan": "",
