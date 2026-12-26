@@ -1057,3 +1057,41 @@ Google on 33 documents this run (4 releases created, 0 failures).
 **Stall decision (STEP 5, stands).** The last slot that improved a document is 18:56 on 24 Dec; this pass is 50 h later. The approach was decided wrong on 25 Dec: the gate makes the frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is NOT met: Google clean 28 -> 28; snapshot.py holds 68 frozen, 8 still open (the margin row closed at its 10/10 limit in the 14:31 UTC slot); no document became clean through an attempt. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to 0 open.
 
 **No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Fixer run, 26 Dec 15:26 UTC slot — 8 frozen rows still owed; one attempt reverted; the measurement that says the stage cannot move the clean count
+
+**State read from the tools.** `gverify.py --report`: 244 verified, 28 pass every check offered,
+**0 refused (page count)** on google and on libreoffice. `snapshot.py`: 68 frozen, **8 still open**
+(unchanged). `classpick.py`: PENDING FIRST. Stage B is the whole of the work and Stage C is shut.
+
+**Attempt — `defect-group-big:chars-missing` 9/10, REVERTED.** The per-line placement test in
+`flushHoist0` (base `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch`): withhold the hoist and
+write the box when `flowTopPt(ctx) - hTop >= ZERO_GAP_FLOOR_PT`. Engine `118f257dd2e6ab53`, corpus
+244/244, 32 of 244 docxml moved, all 32 measured in Google: **36 checks gained on 13 documents, 5
+lost on 5, Google page-count refusals 0 → 6**. `regress.py --check` REFUSED. Reverted; engine
+`658d89848a3cca19`, corpus reconverted, report google 28 / libreoffice 75 / refused 0 of 244.
+Finding: `FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-9-THE-PER-LINE-PLACEMENT-TEST-GAINS-36-CHECKS-LOSES-5-AND-REFUSES-SIX-26DEC-fixer.md`.
+Arm patch: `FINDINGS/26DEC-HOIST-ARM-ATTEMPT9-WITHHOLD.patch`.
+
+**THE STRUCTURAL FACT THIS SLOT MEASURED (subagent `defeB-03`, `FINDINGS/26DEC-defeB-03-…-agent.md`).**
+Over the 244 Google records: **no one of the 8 open frozen rows, fixed alone, makes any document
+clean — 0 for every row.** `18_displacement` alone would take Google clean **28 → 73** (208 documents
+fail it; **45** fail it and nothing else), and `ATTEMPTS.json` holds it `state: skipped`, `PARKED`
+since 06 Dec at 43 attempts ("no progress in the last 12 attempts").
+
+So Stage B as it stands can spend its remaining **44** attempts to their limits (chars-missing 1,
+column 7, encoding 7, field 7, font 7, table 5, image 4, stamp 6) and the clean count will still
+read 28. The gate that separates Stage B from Stage C is a class that is skipped, not a row that is
+frozen. Recorded here, not acted on: the stage order is the user's, and un-parking a class is not a
+fixer's move to make on its own.
+
+**A record defect this slot hit, with the evidence.** After `git pull --rebase` replayed this run's
+beacon commit over a moved origin, `tools/p2w-bench/RUN.json` came back holding the DEAD previous
+run's record — `started 20:01`, `attempts 2`, `agents ["defeA-01","defeB-02"]` — while the pre-rebase
+beacon commit `e8d447559` carried this run's (`started 21:00`, `attempts 0`, `agents []`). So
+`report.py` printed "slot 20:01 … 1h 32m" and listed another run's agents. Repaired here by writing
+back the values the tool itself had written (`started_ts 1798299052.9133909`, `started 21:00`,
+`agents []`) and re-recording the two agents with `round.py --agent`; `report.py`'s self-check then
+read "every field agrees with its second source". The claim commits only ROUND.json, so a run's
+RUN.json record lives uncommitted until the next beacon — that window is where a rebase can revert
+it.
