@@ -1,94 +1,32 @@
-**26 Dec 2026 · slot 07:58 → running IST · 43 min**
+# 26 DEC fixer run — Stage B
 
-# 26 DEC fixer report — Stage B, `defect-group-big:chars-missing` attempt 5/10
+**26 Dec 2026 · slot 07:58 → running IST · 1h 18m**
 
-**Stage B.** Refusals, read from `gverify.py --report` on the reverted tree (engine
-`108b18688a15b3fc`): **Google refused 0 of 244, LibreOffice refused 0 of 244.** The gate is the
-frozen snapshot: **11 frozen rows still open** (`snapshot.py`: 68 frozen, 11 open, 133 deferred).
+**Stage: B.** Google refused (page count) **0 of 244**, LibreOffice refused (page count) **0 of 244** -
+both zero, so the gate is the frozen snapshot: 68 frozen, **11 still open**. No row closed this run.
 
-    Google clean      28 of 244   (measured on this engine)
-    LibreOffice clean 75 of 244   (measured on this engine)
+**What this run did, in three lines**
 
-## What this run did
+1. `defect-group-big:chars-missing` attempt 6/10 — the hoisted line keeps the box's own run
+   properties (`hoistRuns()`): `53_embedded_faces` and `34b_span_colour_match` losses go to 0,
+   Google clean 28 -> 29 on the arm, but Prakashan still refuses (11 pages for 10) and seven
+   documents lose `26_text_overlap` / `23_line_pitch`. Reverted.
+2. A second fixer run had claimed the slot and recorded attempt 5 five minutes before this run's
+   record; this run's arm was that attempt's variant B, measured independently (3 refusals: 330,
+   331, magazine - the same set). The duplicate attempt record was dropped, not merged.
+3. Stage D: two runs held the slot at once because `CLAIM_NO_BEAT_GRACE_MIN` was 15 minutes against
+   a 25-minute beacon contract. Set to 25. Committed and pushed.
 
-One attempt on the frozen row `defect-group-big:chars-missing`, **attempt 5/10**, outcome
-**reverted** — no engine patch is in the tree, and no document went clean on the tree.
-
-The arm: attempt 4's text-box hoist (the 07 Dec port + the `Ctx.inStamp` scope) plus the **in-place
-flush** its own finding and the 26 Dec agent read named — flush the held hoisted lines inside the
-block loop before `emitBlock` when `hoistTopY(ctx) < blockTop(block)`, and `&& !ctx.inHoist` on the
-four gap-cap anchor branches so a mid-page flushed line is not turned straight back into a box.
-
-Built engine `4f82ace98bf65da7`, corpus converted 244/244, `corpus-changed.py --record`: **32 of
-244** `word/document.xml` moved (the same 32 attempt 4 moved). Google measured for **all 32**
-(`gcheck.py --tag p2w-hoistinplace-26dec --suffix hip26`):
-
-    Google clean    28 -> 29   (20_numbered_list_separate_column_txtpos 36/42 -> 42/42)
-    Google refused   0 -> 1    (Prakashan_Print_Fidelity_Handbook, 11 pages for 10)
-    10 documents gain, 5 lose
-
-The five refusals attempt 4 created are gone — `322` 35->40/47, `330` 43->44/47, `331` 33->31/42,
-`eq-matrix-05` 31->29/42, `magazine-2col-pullquote-spanning` 33->35/42, all 1 page. The one refusal
-that remains is `Prakashan_Print_Fidelity_Handbook`. **A change that makes a page-count-clean
-document refused cannot land**, so the engine was reverted: corpus reconverted 244/244 on
-`108b18688a15b3fc`, `corpus-changed.py --record` 0 changed, `benchmarks/` restored to HEAD,
-`regress.py --check` **PASS**, `selfcheck.py --save` exit 0 (219 tools, none broken).
-
-Two narrowed forms of the same arm were also built and measured, and both refuse:
-
-* **B** — the in-place flush without the `!ctx.inHoist` cap guard (engine `225dc2db4a069169`):
-  **3 refused** (330, 331, magazine), Prakashan 10 pages. The cap guard is load-bearing.
-* **C** — A plus a flow-gap scope on the hoist (engine `f6bf8ca434a9ed07`): Prakashan clears and
-  **330 is refused** instead. One refusal traded for another.
-
-## Rows closed
-
-**None.** 11 frozen rows still open, the same 11 as at the start.
-
-## Ledger
-
-* `skip.py --attempt defect-group-big:chars-missing` -> **attempt 5/10**, outcome `reverted`, the
-  measured numbers in the history line.
-* **One pipeline record corrected:** `defect-group-big:stamp` attempt 1 (23 Dec) had
-  `outcome: "reverted"` on a reason string that says LANDED and "Committed 2449c5171 + 6cfe2fd88";
-  `git log -S STAMP_ROT` finds that commit and `DocxWriter.java:503` `STAMP_ROT` is default ON in
-  HEAD. Recorded outcome corrected to `kept` (no attempt added, no state changed). This does NOT
-  close the row: `snapshot.py` counts a frozen row open while it is still in `pending.py`'s live
-  list, and the stamp group still carries 23 finding items.
-* Finding: `tools/p2w-bench/FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-5-THE-IN-PLACE-HOIST-FLUSH-CLEARS-FOUR-OF-THE-FIVE-REFUSALS-AND-ADDS-ONE-26DEC-fixer.md`.
-
-## Sub-agents: two
-
-1. *"is the in-place flush the right next change and where"* — read the patched `DocxWriter`:
-   the proposed one-liner does not compile (`minY(ctx)` does not exist), `ctx.hoistY` holds
-   baselines while `blockTop` returns a box top, and the four gap-cap anchor branches need
-   `&& !ctx.inHoist`. Both predictions held when built.
-2. *"the eleven open frozen rows: next untried arm and cheapest closure"* — a table of all 11 rows
-   from `ATTEMPTS.json`; no untried engine lever for column, field, font, table, margin or image;
-   the stamp ledger lie above; `defect-group:colour`'s last arm cleared `13_text_colours` in both
-   renderers and was refused only by the p2w ratchet.
-
-## What remains
-
-* The frozen row `defect-group-big:chars-missing` is at 5/10. The next arm is not another dose of
-  the guard: it is what makes the cap-guarded flow spend one page more on Prakashan than the
-  unguarded one (22 hoisted lines whose gap exceeds `gapCapTw` carry their whole gap as `w:before`),
-  or the untried "hoist into real `PdfToWord.Para` blocks in a per-page copy of `page.blocks`".
-* The other 10 frozen rows are unchanged.
-
-## Run
-
-Claimed 07:58 IST, reported 08:40 IST — **about 44 minutes**. Attempts recorded this run: 1
-(three builds measured inside it). The fixer slot was taken over at 08:23 IST by another run
-(`claim: fixer takes the slot`, `fixer_started` 1798253587) while this run was mid-measurement —
-this run did not beacon after its claim. The slot was not released: `round.py --release-fixer`
-answered (exit 1) "refused: 11 frozen row(s) still owed by the snapshot (open + undecided). The slot
-is not spent while work is left." - and the claim record now names the other run, not this one.
-
+The two sub-agents' findings (`FINDINGS/26DEC-hoist-inplace-losses-agent.md`,
+`FINDINGS/26DEC-hoist-inplace-refusal-discriminator-agent.md`) name the next arm on this row: a
+page-slack guard (Prakashan ends +975 tw over its sheet on page 10, next worst of the other 31 is
++6 tw) and a collision guard at the in-place flush.
 
 ---
 
-# report.py, verbatim
+# P2W Fixer - Run Report
+
+**26 Dec 2026 · slot 07:58 → running IST · 1h 18m**
 
 
 ## Clean count
@@ -98,8 +36,8 @@ is not spent while work is left." - and the claim record now names the other run
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 394 min |
-| STALE | newest measurement is 394 min old (limit 180) |
+| Age of that measurement | 430 min |
+| STALE | newest measurement is 430 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -118,8 +56,8 @@ is not spent while work is left." - and the claim record now names the other run
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries hoist in-place f, the eleven open  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (54 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (55 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -135,6 +73,7 @@ is not spent while work is left." - and the claim record now names the other run
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 08:37 | **reverted** | None/None | ATTEMPT 5/10 (26 Dec, fixer 08:0x IST slot) - THE IN-PLACE HOIST FLUSH CLEARS FOUR OF THE FIVE REFUSALS AND ADDS ONE. Built on attempt 4's base (07 Dec port + Ctx.inStamp): (1) flushHoist inside the block loop before emitBlock when hoistTopY(ctx) < blockTop(block) and hoistTopY >= flowTopPt (new hoi |
+| 09:13 | **reverted** | 15/32 | ATTEMPT 6/10 (26 Dec, 08:23 IST slot) - THE HOISTED RUN KEEPS THE BOX'S OWN RUN PROPERTIES (rPr). Attempt 5 variant A (07 Dec ported hoist + Ctx.inStamp + in-place flush with hoistTopY/flowTopPt/blockTop + '&& !ctx.inHoist' on the four gap-cap anchor branches) plus a new hoistRuns(inner, size, b): t |
 
 ## Why nothing moved, in this run's own words
 
@@ -142,6 +81,8 @@ is not spent while work is left." - and the claim record now names the other run
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -226,12 +167,12 @@ is not spent while work is left." - and the claim record now names the other run
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 43 min |
+| Slot window | 07:58 → running · 1h 18m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **28.7 min** — from 08:08:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 41 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 22 |
+| Longest silence | **32.0 min** — from 08:41:16, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **72 min of 76 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -239,8 +180,9 @@ is not spent while work is left." - and the claim record now names the other run
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
+| fix - diagnose and change the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **59 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

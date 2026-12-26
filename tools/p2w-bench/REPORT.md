@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 07:58 → running IST · 43 min**
+**26 Dec 2026 · slot 07:58 → running IST · 1h 19m**
 
 
 ## Clean count
@@ -13,8 +13,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 394 min |
-| STALE | newest measurement is 395 min old (limit 180) |
+| Age of that measurement | 430 min |
+| STALE | newest measurement is 430 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -33,8 +33,8 @@
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries hoist in-place f, the eleven open  - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (54 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (55 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -50,6 +50,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 08:37 | **reverted** | None/None | ATTEMPT 5/10 (26 Dec, fixer 08:0x IST slot) - THE IN-PLACE HOIST FLUSH CLEARS FOUR OF THE FIVE REFUSALS AND ADDS ONE. Built on attempt 4's base (07 Dec port + Ctx.inStamp): (1) flushHoist inside the block loop before emitBlock when hoistTopY(ctx) < blockTop(block) and hoistTopY >= flowTopPt (new hoi |
+| 09:13 | **reverted** | 15/32 | ATTEMPT 6/10 (26 Dec, 08:23 IST slot) - THE HOISTED RUN KEEPS THE BOX'S OWN RUN PROPERTIES (rPr). Attempt 5 variant A (07 Dec ported hoist + Ctx.inStamp + in-place flush with hoistTopY/flowTopPt/blockTop + '&& !ctx.inHoist' on the four gap-cap anchor branches) plus a new hoistRuns(inner, size, b): t |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,6 +58,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -141,12 +144,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 43 min |
+| Slot window | 07:58 → running · 1h 19m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
-| Longest silence | **28.7 min** — from 08:08:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 41 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 22 |
+| Longest silence | **32.0 min** — from 08:41:16, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **72 min of 76 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -154,8 +157,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
+| fix - diagnose and change the engine | **6 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **59 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
