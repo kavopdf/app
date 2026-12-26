@@ -2362,7 +2362,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (108b18688a15b3fc): the group's own check is 50_annotation_text - the only check id carrying the group key - and it fails on 0 of 244 documents in the Google store (244 records with a failed list, 0 name it). The only corpus document that carries annotation text is 600_reviewed_invoice_with_annotations (census in FINDINGS/23DEC-CHECK-50-GRADES-THE-PRINTED-ANNOTATION...: 'docs with annotation content: 1'), and its record is 39 of 44 with 50_annotation_text passing since attempt 1 of this row landed on 23 Dec. So the defect the group's 24 files describe is measured absent from the corpus; the 15 documents the files name still fail other checks (18_displacement, 04_chars_missing, ...) which belong to other rows. This is the same verified-closed skip the pipeline recorded for defect-group-closed:line-order on 23 Dec."
  },
  "defect-group-big:chars-missing": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-23 23:47",
@@ -2415,15 +2415,21 @@
     "at": "2026-12-26 21:31",
     "outcome": "reverted",
     "reason": "ATTEMPT 9/10 (26 Dec, 15:26 UTC slot) - THE PER-LINE PLACEMENT TEST IN THE HOIST FLUSH: 36 GOOGLE CHECKS GAINED, 5 LOST, AND GOOGLE PAGE-COUNT REFUSALS 0 -> 6. Base FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch at HEAD + one predicate in flushHoist0: before flowFromBox/flowRow, hTop = min over the group of (b.y - LINE_BASE*hairlinePt(b.size)), hPlace = flowTopPt(ctx); where ctx.flowY >= 0 && !ctx.newPage && (hPlace - hTop) >= ZERO_GAP_FLOOR_PT the group is withheld and written with anchorBox (the box HEAD writes) instead of a flowed line. Rationale: the arm turns ZERO_GAP_ANCHOR off for hoisted lines (!ctx.inHoist at both sites) and that escape is the only one for a NEGATIVE gap, so a hoisted line above the flow lands low by the whole overshoot. Built engine 118f257dd2e6ab53 (8 s), corpus converted 244/244 (4.0 min), corpus-changed --record: 32 of 244 word/document.xml moved (same 32 as attempt 8). GOOGLE measured on all 32 (release p2w-hoist-withhold-26dec, gcheck --suffix hw26a/b/c/d, jobs 4; 26 scored, 6 REFUSED): 322_mutual_fund_factsheet (2 pages for 1), 330_cad_drawing_sheet (2 for 1), Prakashan_Print_Fidelity_Handbook (11 for 10), academic-paper-ieee-2col-abstract (3 for 2), legal-lineno-table-04 (2 for 1), magazine-2col-pullquote-spanning (2 for 1). Gains 36 checks on 13 documents (323 36->42, 69 31->35, policy-2col 32->36, gst-invoice 32->36, 65 34->37, 311 42->44, 041122 26->28, Fillable 24->26, 80 35->37, 331 33->35, 66 35->36, 322 refused, 318 scored); losses 5 (66_two_col -23_line_pitch, 69 -23_line_pitch, eq-matrix-05 -26_text_overlap, gst-invoice -26_text_overlap, policy-2col -47_margins). LibreOffice on the same 26: 11 documents move, 8 lose (05_round -18/-59, 305 -18/-59, 311 -18, 318 -18, 331 -04, 352 -18, 371 -18/-59, 400 -04, 60_page_border -18/-59, policy-2col -26/-43/-47/-59) and 3 gain. regress.py --check REFUSED on the 5 lost Google checks. REVERTED: DocxWriter.java and benchmarks/ back to HEAD, engine 658d89848a3cca19, corpus reconverted 244/244 (1.8 min), gverify --report google 28 / libreoffice 75 / refused 0 of 244 both gates, regress.py --check PASS. WHAT IT PROVED: the withhold makes the page count WORSE, not better - 6 refusals against attempt 8's 3 and attempt 6's 1 - so the negative-gap lines are not the refusal mechanism and the withheld boxes cost more pages than the hoisted lines they replace; the loss set only shrinks from 8 documents to 5."
+   },
+   {
+    "at": "2026-12-26 22:22",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw || writtenTw > pageBudgetTw) the measuring pass is undone exactly as the auto-construct rewrite undoes it, hoistOff is set and the page is written as HEAD writes it (anchored wps:txbx boxes). Built engine d473ca2f9d66d6d3, corpus 244/244, corpus-changed: 29 of 244 docxml moved (attempt 6: 32). GOOGLE all 29 measured (release p2w-hoist-pagefit-26dec, gcheck --suffix hp26a/hp26b, jobs 4; 27 scored + 2 REFUSED): 24 documents GAIN a check, 2 LOSE one (60_page_border 39->38 -18_displacement, eq-matrix-05 31->30 -26_text_overlap), Google clean 28 -> 29 (20_numbered_list_separate_column_txtpos 36->42/42), and Google page-count refusals 0 -> 2 (330_cad_drawing_sheet 2 pages for 1, magazine-2col-pullquote-spanning 2 for 1). PRAKASHAN IS CLEARED IN GOOGLE: 11 pages for 10 -> 10 pages, 29/47 scored (attempt 6's only refusal) - the page's own measured flow IS the discriminator no box predicate was. It is still refused by LibreOffice (11 for 10, gverify-lo), and 330/magazine refuse at every arm that hoists them (attempts 8,9,10) because flowFromBox re-anchors their hoisted lines by the pitch-gap branch so the page's flow never crosses the budget. regress.py --check REFUSED (7 documents newly fail a Google check + the 2 refusals). REVERTED: DocxWriter.java and benchmarks/ back to HEAD, engine 658d89848a3cca19, corpus reconverted 244/244, gverify --report google 28 / libreoffice 75 / refused 0 of 244 both gates, regress PASS. Row reaches 10 of 10 = the kind's limit, no landed change: SKIPPED."
    }
   ],
   "last": "26 Dec 09:13",
-  "last_attempt": "2026-12-26T16:01Z",
+  "last_attempt": "2026-12-26T16:52Z",
   "last_engine": "74430aba9",
   "last_moved": 15,
   "last_moved_from": "google",
   "last_total": 32,
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted",
    "reverted",
@@ -2433,7 +2439,8 @@
   "reasons": [
    "ATTEMPT 6/10 (26 Dec, 08:23 IST slot) - THE HOISTED RUN KEEPS THE BOX'S OWN RUN PROPERTIES (rPr). Attempt 5 variant A (07 Dec ported hoist + Ctx.inStamp + in-place flush with hoistTopY/flowTopPt/blockTop + '&& !ctx.inHoist' on the four gap-cap anchor branches) plus a new hoistRuns(inner, size, b): the box's own <w:r> elements are parsed back out of inner (w:rFonts/@w:ascii, w:b, w:i, w:color/@w:val, w:sz/@w:val) and one PdfToWord.Run is built per box run, where the old code wrote ONE synthetic Run(text,false,false,size) with font='' and color=-1 so runXml emitted w:sz only. Built engine 736f9da051a34265, corpus converted 244/244, corpus-changed --record: 32 of 244 word/document.xml moved (same 32 as attempts 4 and 5). GOOGLE measured for all 32 (release p2w-hoist-rpr-26dec, gcheck --suffix hr26a/hr26b/hr26c; 32 of 32 scored, 0 refused at collect): 53_embedded_faces lost on 0 documents (attempt 5 lost it on 4), 34b_span_colour_match lost on 0 (attempt 5 lost 3), 13_text_colours GAINED on 6 and lost on 0, Google clean 28 -> 29 on the arm (20_numbered_list_separate_column_txtpos 36->42/42), legal-lineno 39->39 and Fillable 24->24 no longer lose. STILL NOT LANDABLE: Google refused 0->1 (Prakashan_Print_Fidelity_Handbook 11 pages for 10 - the refusal variant A already had, untouched by rPr) and SEVEN documents still lose a check on 26_text_overlap and/or 23_line_pitch: 400 35->36 (-26,-47), 65 34->36 (-23,-26), 66 35->40 (-23), 69 31->36 (-26), eq-matrix-05 31->30 (-26), gst-invoice 32->38 (-26), magazine 33->38 (-47). Gains: 323 36->42, 322 35->40, 330 43->45, 311 42->44, policy-2col 32->34, 80 35->37, 331 33->34. regress.py --check refuses on the first loss. REVERTED: DocxWriter.java back to HEAD, engine 108b18688a15b3fc, corpus reconverted 244/244, 0 changed, the 32 Google records restored from HEAD, regress.py --check PASS. Two agent reads named the next arms: FINDINGS/26DEC-hoist-inplace-losses-agent.md (the rPr mechanism, spent by this attempt) and FINDINGS/26DEC-hoist-inplace-refusal-discriminator-agent.md (Prakashan ends +975 tw over its sheet on page 10, next worst of the other 31 is +6 tw -> a page-slack guard). Finding: FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-6-THE-HOISTED-RUN-KEEPS-THE-BOXS-OWN-RPR-CLEARS-THE-FACE-AND-COLOUR-LOSSES-AND-STILL-REFUSES-PRAKASHAN-26DEC-fixer.md"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
   "attempts": 3,

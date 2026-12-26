@@ -286,7 +286,7 @@
    "landed_at": "2026-12-26T20:35"
   }
  ],
- "context": "STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 11 still open (was 12). 26 Dec run closed defect-group-big:header-footer at 10/10 (SKIPPED at limit) with attempt 10: the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit) - attempt 7's cap never bounded them. Variant A (engine 7546cb2ee2858d58, 16 docxml moved): 4 GAINED 44_header_footer (bank-statement-5-pages 43->44, form16-part-b 44->45, mutual-fund-statement 42->43, table-across-page-break-repeated-header 44->45) with 0 page-count change on those 4, but 3 NEW REFUSALS (041122-Account_Opening_Form 12p for 9, Account_Opening_Form_Fillable_filled 13p for 9, itr-computation-with-slab-table 2p for 1) and 382_architecture_diagram 40->39. Variant B (cap AUTOSCOPE-PAY + owed gap only; engine 2493c4306515db81): 2 gained, 0 lost, the same two nine-page forms still refused. Both reverted; engine 108b18688a15b3fc; regress.py --check PASS. Two agent reads landed: (1) the 13 single-page 44 documents fail the check's DROPPED clause (text never reaches Google's export) and footPart() already runs on all 13; (2) the scoped wps:txbx text hoist is the untried arm for defect-group-big:chars-missing (3/10) - FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch still applies cleanly at HEAD, site DocxWriter.java:8804 before 'int id = ctx.shapeSeq++', untried narrowings = the hoistable stamp flag (07DEC:68-73) and single-line/no-fill box (364_EVENT_TICKET 09DEC:136-137), ceiling 33 of 50 box-carriers clear 04 but 0 documents go clean on it alone. NEXT: that scoped hoist on defect-group-big:chars-missing (attempt 4/10).",
+ "context": "STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 7 still open (was 8). 26 Dec 16:22 UTC run closed defect-group-big:chars-missing at 10/10 (SKIPPED at limit) with attempt 10: the hoist as a PAGE-FIT decision - after the page's ctx.measuring pass, a page that hoisted a box and does not fit the paper (needTw or writtenTw > pageBudgetTw) is measured again with Ctx.hoistOff and written as HEAD writes it. Engine d473ca2f9d66d6d3, 29 of 244 docxml moved, Google all 29 measured (release p2w-hoist-pagefit-26dec, suffix hp26a/hp26b): 24 documents GAIN, 2 LOSE (60_page_border -18_displacement, eq-matrix-05 -26_text_overlap), Google clean 28 -> 29, Google refused 0 -> 2 (330_cad_drawing_sheet, magazine-2col-pullquote-spanning), LO refused 0 -> 1 (Prakashan 11 for 10). PRAKASHAN CLEARED IN GOOGLE (11 -> 10 pages, 29/47) - the page's own measured flow IS the discriminator. regress.py --check REFUSED. Reverted; engine 658d89848a3cca19; regress PASS. Next: any of the 7 remaining frozen rows - defect-group-big:column 3/10, encoding 3/10, field 3/10, font 3/10, table 5/10, defect-group:image 2/6, stamp 4/10.",
  "history": [
   {
    "at": "11:53",
@@ -397,7 +397,7 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 142 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
   {
@@ -643,8 +643,8 @@
  ],
  "plan": "",
  "run": {
-  "started": "20:01",
-  "ended": "21:42",
-  "ended_how": "forced"
+  "started": "21:56",
+  "ended": null,
+  "ended_how": null
  }
 }
