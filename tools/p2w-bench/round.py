@@ -2308,6 +2308,26 @@ def release(name, force=False, reason="", dead=False):
                     if (_stt.get("engine") or "").strip():
                         _have_state = True
                         _kept = (_stt.get("engine") or "").strip() == _now
+                        # STATE-TXT.json's engine IS NOT A COMMIT HASH. restamp_txt.py --apply
+                        # writes the .txt FINGERPRINT (regress.engine_fingerprint("txt")), the same
+                        # string regress.py --check compares the .txt table against, so `== _now`
+                        # (the engine commit) can never be true and every .txt landing could only
+                        # release with --force: RUN-HISTORY reads "released the slot itself
+                        # (forced)" twelve runs in a row, and this run's own .txt landing (27 Dec,
+                        # attempt 7 on defect-group-big:encoding, txt-gate PASS, regress PASS) was
+                        # refused on exactly this line while STATE-TXT.json named the tree's own
+                        # fingerprint. Compare the tree's own .txt fingerprint instead - that is
+                        # the proof "this tree's .txt was measured" and it is the one regress.py
+                        # already trusts.
+                        if not _kept:
+                            try:
+                                if HERE not in sys.path:
+                                    sys.path.insert(0, HERE)
+                                import regress as _rg
+                                _kept = ((_stt.get("engine") or "").strip()
+                                         == _rg.engine_fingerprint("txt"))
+                            except Exception:
+                                pass
                 except Exception:
                     pass
             # WHEN THE STATE RECORD KNOWS THE ENGINE, IT IS THE ONLY AUTHORITY. The ledger is a
