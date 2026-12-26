@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-09 | defect-group-big:ledger | A | does the attempt tally count every attempt a re-keyed group row has ha | 05:17 | 05:00 | landed | FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md |
-| defeB-02 | defect-group-big:header-footer | B | is the construct ratchet w:before-any a quality check or a proxy that  | 05:17 | 05:05 | landed | FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md |
 | defeA-03 | defect-group-big:gate | A | which check each of the 5 arm-loss documents lost, and whether one par | 08:11 | no single discriminator | landed | FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md |
 | defeB-03 | defect-group-big:gate | B | why eq-matrix-05 renders 2 Google pages under the arm and whether a na | 08:11 | pitch-scoped arm (hairline <=13 tw) avoids it | landed | FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md |
 | defeA-04 | defect-group-big:measurement | A | why does a fresh variant-convert build differ from the product on tabl | 09:48 | _pass_fit restore gate / stale cache key | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defestampA-01 | defect-group-big:stamp | stampA | what a landable rotation arm for 35_rotation would look like | 15:30 | 15:26 | landed | tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md |
 | defeA-05 | defect-group-big:stamp | A | which of the 9 open frozen rows closes by a measurement already in the | 17:32 | 17:20 | landed | defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md |
 | defeB-01 | defect-group-big:stamp | B | is the split-anchor stamp arm sound: 35_rotation, LO text, Google risk | 17:32 | 17:35 | landed | defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md |
+| encoA-01 | encoding | A | which clause of 13_text_colours fires on the Prakashan dropRetellings  | 18:23 | 18:40 | landed |  |
+| regrB-01 | regress | B | does regress.py --check catch a moved document that loses a Google che | 18:23 | 19:15 | landed |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:32` agent deployed: chars-missing / gapcap-discriminator - is there a Ctx field or page property separating the 7 gap-cap gainers from its 
-- `04:32` agent deployed: header-footer / next-arm - is there ONE untried lever left for the 29 documents still failing 44_header_foo
-- `04:32` agent landed: chargapcap-discriminator-01 /  -> tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md
-- `04:32` agent landed: headnext-arm-01 /  -> tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md
 - `05:33` agent deployed: chars-missing / 44 single-page audit - what fails 44_header_footer on the 13 single-page documents of the 29
 - `05:33` agent deployed: chars-missing / txbx hoist scope - is a scoped wps:txbx text hoist an untried evidence-backed arm
 - `05:33` agent landed: chars-missing / 44 single-page audit -> FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:32` agent deployed: defect-group-big:stamp / B - is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the goo
 - `17:39` agent landed: defeA-05 /  -> defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md
 - `17:39` agent landed: defeB-01 /  -> defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md
+- `18:23` agent deployed: encoding / A - which clause of 13_text_colours fires on the Prakashan dropRetellings arm, and c
+- `18:23` agent deployed: regress / B - does regress.py --check catch a moved document that loses a Google check name
+- `18:23` agent landed: encoding / A -> (no file)
+- `18:23` agent landed: regress / B -> (no file)
 
 ## Where the rest of the state lives
 
