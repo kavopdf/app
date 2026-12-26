@@ -1,24 +1,5 @@
 [
  {
-  "agents": [
-   "adversarial review of the body line box claim: refuted the e",
-   "regression cluster bisect: 84 regressions attributed to two "
-  ],
-  "attempts": 1,
-  "class": "18_displacement",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797908219.574574,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "07:54",
-  "started_ts": 1797906289.373808,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 32.2
- },
- {
   "agents": [],
   "attempts": 2,
   "class": "18_displacement",
@@ -1194,5 +1175,21 @@
   "duration_min": 22.4,
   "produced_nothing": true,
   "why_nothing": "released with 0 attempts"
+ },
+ {
+  "started_ts": 1798242527.5506313,
+  "started": "05:18",
+  "window_for_claim": 1798242527.5506313,
+  "ended_ts": 1798247676.6956253,
+  "ended": "(never)",
+  "attempts": 2,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 85.8,
+  "produced_nothing": true,
+  "why_nothing": "2 attempt(s), 0 document(s) improved"
  }
 ]
