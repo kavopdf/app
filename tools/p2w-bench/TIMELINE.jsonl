@@ -4228,3 +4228,8 @@
 {"t": 1798261912.3368611, "ist": "10:41:52", "ev": "beat", "d": "score-slice: slice 1 starting, 2 to go"}
 {"t": 1798261949.5039084, "ist": "10:42:29", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (2 in this pass)"}
 {"t": 1798262073.267731, "ist": "10:44:33", "ev": "beat", "d": "score-slice: scoring, 130 s in"}
+{"t": 1798262690.4493709, "ist": "10:54:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798262697.1066678, "ist": "10:54:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798262706.217387, "ist": "10:55:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798262728.0952942, "ist": "10:55:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798262734.204513, "ist": "10:55:34", "ev": "beat", "d": "pending.py: reading the pending gate"}

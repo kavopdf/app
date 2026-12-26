@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-25T11:54:22",
- "engine": "7e51a9136+29942e2546",
+ "ran_at": "2026-12-26T05:15:17",
+ "engine": "74430aba9+66a922379c",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -24,7 +24,14 @@
   "current_docs": 243,
   "regressions": [],
   "improvements": [],
-  "within_noise": [],
+  "within_noise": [
+   {
+    "document": "two-tables-stacked-with-no-gap",
+    "was": 2.8,
+    "now": 0.77,
+    "delta": -2.03
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
@@ -33,6 +40,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 1d44b3a95c7de533 == tree 1d44b3a95c7de533"
+  "corpus stamp engine 42ec78fe9ea2afef == tree 42ec78fe9ea2afef"
  ]
 }

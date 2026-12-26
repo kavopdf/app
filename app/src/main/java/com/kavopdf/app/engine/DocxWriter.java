@@ -2824,6 +2824,21 @@ public final class DocxWriter {
                             - (ctx.pageNo > 1 ? ctx.pageTopGapTw : 0);
                     shaveBudgetTw = Math.max(0, Math.min(cellGrowTw,
                             Math.min(overrunTw, footCapTw)));
+                    // THE CAP MAY NOT LEAVE THE PAGE MODEL OVER ITS OWN BUDGET.
+                    // Measured 26 Dec: the cap lands on form16-part-b page 2 as 177 tw of a
+                    // 2400-tw charge, and autoTw stays 17106 against a 16836 budget - the page
+                    // the writer now says does not fit is the page the renderer then displaces
+                    // (share@5 3.74 -> 33.86, page 2 max_pt 4.32 -> 11.04). A shave whose whole
+                    // purpose is to bring the page back inside the budget cannot stop short of
+                    // it: when the capped budget still leaves the page over, the budget is the
+                    // overrun, bounded by the growth that is being paid (never more than it).
+                    if (autoTw - shaveBudgetTw > pageBudgetTw) {
+                        shaveBudgetTw = Math.min(cellGrowTw, Math.max(shaveBudgetTw, overrunTw));
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("SHAVECAP-EXTEND grow=" + cellGrowTw
+                                    + " budget=" + shaveBudgetTw + " over=" + overrunTw);
+                        }
+                    }
                     if (System.getProperty("p2w.debugFlow") != null) {
                         System.err.println("SHAVECAP grow=" + cellGrowTw + " cap=" + shaveBudgetTw
                                 + " over=" + overrunTw + " pinned=" + ctx.cellGrowPinnedTw

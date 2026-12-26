@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/306_clinical_protocol_synopsis.pdf",
-  "render": "/scratch/tmp/lo-one-y85z5dwm/306_clinical_protocol_synopsis.pdf",
+  "render": "/scratch/tmp/lo-one-1sp0to0l/306_clinical_protocol_synopsis.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "108b18688a15b3fc",
+  "engine": "42ec78fe9ea2afef",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -280,5 +280,5 @@
   "document": "306_clinical_protocol_synopsis",
   "name": "306_clinical_protocol_synopsis",
   "source_file": "/scratch/work/p2w/corpus/306_clinical_protocol_synopsis.pdf",
-  "render_file": "/scratch/tmp/lo-one-y85z5dwm/306_clinical_protocol_synopsis.pdf"
+  "render_file": "/scratch/tmp/lo-one-1sp0to0l/306_clinical_protocol_synopsis.pdf"
 }

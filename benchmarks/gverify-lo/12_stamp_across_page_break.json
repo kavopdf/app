@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render": "/scratch/tmp/lo-one-fa70hbjn/12_stamp_across_page_break.pdf",
+  "render": "/scratch/tmp/lo-one-72ugobcm/12_stamp_across_page_break.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "18_displacement",
     "27_text_off_page"
   ],
-  "engine": "108b18688a15b3fc",
+  "engine": "42ec78fe9ea2afef",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -404,5 +404,5 @@
   "document": "12_stamp_across_page_break",
   "name": "12_stamp_across_page_break",
   "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render_file": "/scratch/tmp/lo-one-fa70hbjn/12_stamp_across_page_break.pdf"
+  "render_file": "/scratch/tmp/lo-one-72ugobcm/12_stamp_across_page_break.pdf"
 }

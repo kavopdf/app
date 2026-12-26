@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**161 defective documents censused.**
+**160 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
-| images-mostly-missing | 1 | 68.1% | Prakashan_Print_Fidelity_Handbook 68.1%@5 p9 |
+| images-mostly-missing | 1 | 68.2% | Prakashan_Print_Fidelity_Handbook 68.2%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 22 | 338.2% | 66_two_col_footnotes_bottom 78.1%@5 p1 |
 | annotations-present | 1 | 38.5% | 600_reviewed_invoice_with_annotati 38.5%@5 p1 |
-| none-identified | 127 | 2956.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 126 | 2984.1% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -34,7 +34,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.08 | 51.3 | -59.7 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.16 | 51.3 | -59.7 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 67.24 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
@@ -61,7 +61,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| Prakashan_Print_Fidelity_Handbook | 68.08 | 9 | 300 | 33 | 23231 | 10999 | 1280 | 316 |
+| Prakashan_Print_Fidelity_Handbook | 68.16 | 9 | 300 | 33 | 23231 | 10999 | 1280 | 316 |
 
 ## rules-not-tables (10 documents)
 
@@ -111,7 +111,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 38.53 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (127 documents)
+## none-identified (126 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -140,4 +140,4 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
 | gst-invoice-horizontal-rules-only | 46.21 | 1 | 0 | 0 | 1294 | 1162 | 16 | 0 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| ... 102 more | | | | | | | | |
+| ... 101 more | | | | | | | | |
