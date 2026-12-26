@@ -4782,3 +4782,15 @@
 {"t": 1798286762.5948758, "ist": "17:36:02", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1798286782.4570956, "ist": "17:36:22", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1798286792.3490043, "ist": "17:36:32", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1798286885.757489, "ist": "17:38:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286892.6717339, "ist": "17:38:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286915.0333183, "ist": "17:38:35", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1798286915.0578482, "ist": "17:38:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798286915.0807068, "ist": "17:38:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286934.682952, "ist": "17:38:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286961.699906, "ist": "17:39:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798286961.7359412, "ist": "17:39:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286968.2309554, "ist": "17:39:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798286968.2593274, "ist": "17:39:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798287013.085579, "ist": "17:40:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798287029.264606, "ist": "17:40:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

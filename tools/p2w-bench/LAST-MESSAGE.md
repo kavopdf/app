@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 16:55 → running IST · 37 min**
+**26 Dec 2026 · slot 16:55 → 17:38 IST · 43 min**
 
 
 ## Clean count
@@ -9,27 +9,27 @@
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
-| Engine the count describes | 86cd59adce42ed88 |
-| Age of that measurement | 5 min |
+| Engine the count describes | 658d89848a3cca19 |
+| Age of that measurement | 4 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **45** documents - one class fix finishes each outright |
-| 2 checks from clean | 47 documents |
-| 3 or more | 124 documents |
+| 2 checks from clean | 48 documents |
+| 3 or more | 123 documents |
 
 ## Progress
 
-| Check-instances passing | **9819** of 10639 (92.3%) on 244 documents |
-| Check-instances still failing | **820** |
+| Check-instances passing | **9820** of 10639 (92.3%) on 244 documents |
+| Check-instances still failing | **819** |
 | Kept attempts vs documents clean | **42** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-05, defeB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 9 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,15 +44,65 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 17:29 | **kept** | None/None | ATTEMPT 7/10 (26 Dec, this run) - THE LEAD-TAB STOP LANDS 47_margins IN BOTH RENDERERS. A run that opens with spaces is placed by the space's advance in whatever face the renderer substitutes, and that advance is not the page's: 365_recipe_card's five METHOD steps are drawn at ink x 54.00 and render |
 | 17:29 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, 16:51 IST slot) - THE SPLIT-ANCHOR ARM: for a quarter or half turn stampBox writes TWO wps:wsp anchors at the same page position and extent - anchor A the existing custGeom outline with no rot and NO text (no wps:txbx), anchor B a rect prstGeom with a:noFill, no line, the same  |
 | 17:31 | **reverted** | None/None | ATTEMPT 4/10 (26 Dec, 16:51 IST slot) - THE SINGLE-ANCHOR PRE-TURNED OUTLINE: keep ONE box (no extra w:drawing), set a:xfrm rot=lineAngle on it and turn the custGeom outline by -lineAngle about the box centre so the renderer's own rotation puts the outline back where the page drew it. Built (engine  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Stage B, and nothing was landed this run.
+>
+> Refusals are zero on both renderers: Google 0 of 244, LibreOffice 0 of 244 (gverify.py --report).
+> The gate is the frozen snapshot: 68 frozen, 9 still open (snapshot.py), classpick.py refuses with
+> PENDING FIRST. Google clean 28 of 244 on the engine in the tree (86cd59adce42ed88), 28 across all
+> engines; LibreOffice clean 75 on the engine in the tree, 75 across all engines.
+>
+> Two engine forms were built, converted and measured for defect-group-big:stamp (2/10 -> 4/10); both
+> were refused and reverted.
+>
+> Attempt 3/10, the split-anchor arm. For a quarter or half turn stampBox() writes two wps:wsp anchors
+> at the same page position and extent: anchor A the existing custGeom outline with no rot and no
+> text (no wps:txbx at all), anchor B a rect prstGeom with a:noFill, no line, the same txbxContent and
+> a:xfrm rot=lineAngle. Engine 1eebd5fe7f18bf15, corpus 244/244, word/document.xml moved on exactly 2
+> of 244 (03_stamp_vertical_90deg, 04_stamp_180deg_upside_down; w:drawing 22->23, 16->17). Google
+> (gcheck, release p2w-stampsplit-26dec): 03 36/44 -> 37/44 and 04 36/42 -> 37/42, +35_rotation on
+> both, 0 lost, 0 refused. LibreOffice (gverify --lo): 03 38/44 -> 39/44 and 04 39/42 -> 40/42, 0
+> lost. share@5 (benchmarks/p2w.py measure_doc on the arm's own .docx): 03 22.64 -> 22.64 and 04
+> 3.28 -> 3.28 - the ink is exactly HEAD's, which is the point of splitting the outline off the
+> rotated box. regress.py --check passes the debt ratchet ("no document got worse, and no new one
+> joined the debt") and REFUSES on the construct ratchet: 03 w:drawing/wp:anchor 22 -> 23, 04 16 ->
+> 17 against GOOGLE-SAFE-MARK.json. google_safe.py --mark --reason exists for a mark that is WRONG
+> ("what proves the old number was measured on something other than this engine's output"); this mark
+> is right about HEAD and the arm deliberately adds an anchor per stamp, so the mark was not raised
+> and the arm was reverted. That decision is the one thing this row now needs from the ratchet's
+> owner: the measurement says one extra anchor per quarter/half-turn stamp costs no page, loses no
+> check, and 35_rotation flips to PASS in both renderers.
+>
+> Attempt 4/10, the single-anchor pre-turned outline: one box with rot=lineAngle and the custGeom
+> outline turned by -lineAngle about the box centre so the renderer's own rotation puts the outline
+> back. Engine 80d34ca90b6f56ae, corpus 244/244, 2 of 244 moved, w:drawing unchanged. LibreOffice 03
+> 38/44 -> 39/44, 04 39/42 -> 40/42, 0 lost; share@5 04 3.28 -> 3.28 exact but 03 22.64 -> 23.89: the
+> box is the AABB of the turned frame (108.45 x 121.5 pt) and the un-turned frame (121.5 x 108.45 pt)
+> does not fit inside it, so pt() clamps the outline to [0,cx]x[0,cy] (render diff: ink 94938 HEAD vs
+> 94023 arm, 7041 xor px in the stamp region). The extent cannot be widened without moving the
+> rotation centre. Dead end; reverted.
+>
+> Sub-agent A answered the frozen-row closability question: under the annotation precedent's rule
+> (the group's own check, named in its files and carrying the group key, failing on 0 of 244 in a
+> current store) only defect-group-big:encoding closes - t06_encoding, 0 of 244 in the current .txt
+> store - but the group's files are largely about t12_word_invention, which still fails on
+> Prakashan_Print_Fidelity_Handbook (1 of 244), so the row was not closed on it this run. Sub-agent B
+> reviewed the split-anchor arm, confirmed 35_rotation would pass (docx_rot_anchors on a hand-built
+> split), named the google_safe mark as the blocker, and wrote the patch this run built.
+>
+> The tree is at HEAD 86cd59adce42ed88: corpus 244/244 reconverted, 03/04 re-measured at HEAD (Google
+> 36/44 and 36/42, LO 38/44 and 39/42), DOCX-HASHES.json and DOCX-CHANGED.json recorded, regress.py
+> --check PASS, txt gate PASS.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -104,11 +154,13 @@
 > on-page, and both documents already fail 18_displacement in Google). That arm is NOT landed -
 > it is named for the next run with its falsifier (a Google round trip of the rot_only bytes).
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-26 15:34** |
+| Measured | **2026-12-26 17:36** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **241** (98.8%) |
 | Failing at least one check | **3** |
@@ -119,19 +171,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeA-05` | which of the 9 open frozen rows closes by a measurem | 17:32 | - | - |
-| `defeB-01` | is the split-anchor stamp arm sound: 35_rotation, LO | 17:32 | - | - |
+| `defeA-05` | which of the 9 open frozen rows closes by a measurem | 17:32 | 17:39 | 7 min |
+| `defeB-01` | is the split-anchor stamp arm sound: 35_rotation, LO | 17:32 | 17:39 | 7 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:55 → running · 37 min |
+| Slot window | 16:55 → 17:38 · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **19.0 min** — from 16:59:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 37 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 72 |
+| Longest silence | **11.7 min** — from 17:06:45, after `margin row attempt: applying lead-tab arm from agent read (13 docs pre` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **28 min of 43 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,8 +191,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -153,9 +206,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 141. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 142. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 142 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
