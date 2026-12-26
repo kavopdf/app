@@ -3247,7 +3247,7 @@
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-24 11:35",
@@ -3268,10 +3268,16 @@
     "at": "2026-12-26 12:21",
     "outcome": "kept",
     "reason": "ATTEMPT 4/6 (26 Dec, 12:2x IST slot) - skip.py --attempt --kept WROTE THE OUTCOME TO THE HISTORY AND NOT TO outcomes, AND pending.py:1601 GATES THE RATCHET ROW ON outcomes. Measured on the ledger: 15 rows carry a kept attempt in history[].outcome and no 'kept' in outcomes (INSTRUMENT_docx_gate_blind_to_the_change, INSTRUMENT_lo_clean_count_read_an_empty_name_field, INSTRUMENT_lo_store_row_carried_no_name, INSTRUMENT_score_starvation, TXT_DRAWN_MARKS, TXT_EQ_SYMBOLS, defect-group-big:encoding, :header-footer, :margin, :stamp, defect-group-closed:symbol, defect-group:txt-structure, regression:33_sans_nondefault_body, regression:35_four_typefaces_one_page, regression:eq-display-02) - attempt.py:1029 appends the outcome to outcomes, skip.py did not. So a class landed through skip.py never gets the ratchet item its landing earns and attempt.py:966 reads the same list to judge 'moving'. Change: one line in skip.py cmd_attempt (e.setdefault('outcomes', []).append(outcome)) + the backfill of the 15 rows from their own history. Measured before/after: pending.py 142 -> 142 rows, snapshot 68 frozen / 11 still open -> unchanged (0 of the 15 have a document failing their class key in the 244 Google verdicts, so the ratchet block adds no row - measured), a unit call of skip.py --attempt --kept on a scratch row now writes outcomes ['kept']; regress.py --check PASS, txt-gate PASS."
+   },
+   {
+    "at": "2026-12-26 12:24",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/6 (26 Dec, 12:3x IST slot) - A RECOVERED DEAD CLAIM LEFT ITS RUN.json RECORD OPEN, SO THE NEW RUN INHERITED THE DEAD RUN'S CLOCK AND ATTEMPTS. Measured at this run's own claim: round.py recovered the dead 09:57 claim and archived it to RUN-HISTORY.json (71.9 min, ended_source last heartbeat) but never wrote the closed record back to RUN.json - it still held started_ts 1798259259 (09:57) and ended_ts null - so _run_record('start') took its _open branch and kept it: report.py printed 'slot 09:57 -> running 2h 25m' and '3 attempt(s)' for a run that claimed at 11:59 and recorded 2. Change: round.py, in the dead-record branch, writes _prev (already closed by _close_dead_record) back to RUN.json before _run_record('start'); and this run's own RUN.json record corrected to its true claim clock (started 11:59, started_ts 1798266584.9018648, attempts 2). Measured after: report.py header 'slot 11:59 -> running IST \u00b7 24 min', 'Document-moves this run 0 - 2 attempt(s)', self-check 'every field agrees with its second source'; round.py _attempts_this_run windows on started_ts and now reads 2 (was 3, the extra one the dead run's 10:55 repair). regress.py --check PASS."
    }
   ],
-  "last_attempt": "2026-12-26T06:51Z",
+  "last_attempt": "2026-12-26T06:54Z",
   "outcomes": [
+   "kept",
    "kept"
   ],
   "state": "open"

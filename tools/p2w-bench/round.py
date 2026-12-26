@@ -1823,6 +1823,18 @@ def claim(name):
                       "RUN-HISTORY.json and closed on TIMELINE.jsonl"
                       % (name, _prev.get("started") or "?",
                          _prev.get("ended_source") or "found dead", _mins))
+                # THE DEAD RECORD MUST BE CLOSED IN RUN.json TOO, NOT ONLY IN THE ARCHIVE.
+                #
+                # Measured 26 Dec: a dead 09:57 claim was recovered and archived, RUN.json was
+                # left with started_ts 09:57 and ended_ts null, and _run_record("start") below
+                # saw an OPEN record and kept it - so the run that claimed at 11:59 reported
+                # "slot 09:57 -> running 2h 25m", counted the dead run's attempt in its own
+                # attempts and inherited its clock. The archive is written here; the live
+                # record has to be closed at the same moment, before the new start is stamped.
+                try:
+                    _j.dump(_prev, open(_rp, "w", encoding="utf-8"), indent=1)
+                except Exception:
+                    pass
         except Exception:
             pass
         # A RE-ENTRY DOES NOT RESET THE LEDGER EITHER. RUN.json's attempts and agents are this

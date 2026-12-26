@@ -55,3 +55,41 @@ A scratch call of `skip.py --attempt --kept` on a throwaway row wrote `outcomes:
 its previous attempts were a debug-print sign fix, the `selfcheck.py` main-runner defect and a
 stale charter count. This is the same kind of work: a detector that reads a field its own
 recorder never wrote.
+
+---
+
+# `defect-group:audit` attempt 5/6 (same run): a recovered dead claim left its RUN.json record OPEN, so the new run inherited the dead run's clock and attempt count
+
+## The defect, measured at this run's own claim
+
+At 11:59 this run claimed a slot whose previous claim (09:57) had died. `round.py` recovered it:
+
+    recovered a dead fixer claim: it started 09:57, last heartbeat, ran 72 min -
+    archived to RUN-HISTORY.json and closed on TIMELINE.jsonl
+
+RUN-HISTORY.json got the record (started 09:57, duration 71.9, ended_source "last heartbeat").
+`RUN.json` did **not**: it still read `started_ts 1798259259` (09:57), `ended_ts null`. So
+`_run_record("start")` took its `_open` branch ("a re-claim of a run that is still working must
+not erase that run's work") and kept the dead record. The report then said:
+
+    **26 Dec 2026 · slot 09:57 → running IST · 2h 25m**
+    | Document-moves this run | **0** — 3 attempt(s), 0 kept |
+
+for a run that claimed at 11:59 and had recorded **2** attempts (the third was the dead run's
+10:55 repair, inside the 09:57 window).
+
+## The change
+
+* `round.py`, in the dead-record branch: after `_close_dead_record(_prev, ...)` and the archive,
+  write `_prev` back to `RUN.json` — before `_run_record("start", ts=_run_start)` runs.
+* this run's own `RUN.json` record corrected to its true claim clock: `started 11:59`,
+  `started_ts 1798266584.9018648`, `attempts 2`.
+
+## Measured after
+
+    slot 11:59 → running IST · 24 min
+    Document-moves this run | 0 — 2 attempt(s), 0 kept
+    Self-check | every field agrees with its second source
+
+`_attempts_this_run()` windows `ATTEMPTS.json` history on `started_ts` and now reads 2 (was 3).
+`regress.py --check` PASS.
