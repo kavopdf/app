@@ -459,6 +459,16 @@ def cmd_attempt(d, key, reason='', outcome='reverted'):
         # its numbers; it is not a free-text field and nothing reads it as one.
         'reason': (reason or '')[:4000],
     })
+    # THE OUTCOME LIST AND THE HISTORY ARE ONE LEDGER, AND skip.py WROTE ONLY ONE OF THEM.
+    #
+    # Measured 26 Dec: skip.py --attempt --kept wrote history[-1].outcome = 'kept' and left
+    # `outcomes` as ["reverted"] - so the 15 rows landed through skip.py carry a kept attempt in
+    # their history and no 'kept' in the field the rest of the pipeline reads. pending.py:1601
+    # gates the ratchet row on `"kept" in row.get("outcomes")`, so a class landed through
+    # skip.py never gets the ratchet item its landing earns; attempt.py:966 reads the same list
+    # for "is this class moving", so a landed class could read as stuck. attempt.py:1029 appends
+    # the outcome here; skip.py did not. One line, the same rule.
+    e.setdefault('outcomes', []).append(outcome)
     _lim = limit_for(key)
     # A PAGE-COUNT ROW IS NEVER PARKED WHILE A REFUSAL STANDS.
     #

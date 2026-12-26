@@ -1820,6 +1820,9 @@
    }
   ],
   "last_attempt": "2026-12-21T15:39Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "INSTRUMENT_lo_clean_count_read_an_empty_name_field": {
@@ -1841,6 +1844,9 @@
    }
   ],
   "last_attempt": "2026-12-21T15:39Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "INSTRUMENT_lo_store_row_carried_no_name": {
@@ -1862,6 +1868,9 @@
    }
   ],
   "last_attempt": "2026-12-21T15:39Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "INSTRUMENT_score_starvation": {
@@ -1882,6 +1891,9 @@
     "reason": "INSTRUMENT FIX, not a class attempt - attempt.py refuses this key because the ledger is keyed by benchmarks/DEFECT-CLASSES.md, and a scheduler bug has no user-visible class. Recorded here directly, in attempt.py's own schema, because OWNERSHIP 4b requires a landed change to be in this file in the run that landed it. COMMIT fffc0fd77. p2w.py's isolated retry was handed min(end,t_one+PER_DOC) seconds - as little as 12s - while _never_ran() judged that launch by SOFFICE_MIN_LAUNCH_S=10s. Measured 20 Dec on this pod, one soffice launch each: 041122-Account_Opening_Form needs 24.6s (9 pages), Account_Opening_Form_Fillable_filled needs 24.8s (9 pages). A launch given 12s therefore wrote no PDF, was charged as a DOCUMENT failure, and 2 charges reach SOFFICE_FAIL_LIMIT=2 - the document is skipped on every later call and gets no score at all. Fix: _never_ran's 'granted' half now tests PER_DOC=90 (the full window its own docstring names, and the window the retry is actually given), and prerender only launches a retry with PER_DOC left. Unit-proven, not argued: granted=90/ran=90 still CHARGED (a real failure is still detected - no detector silenced), granted=90/ran=0.2 not charged, granted=12 not charged, granted=24 not charged. regress.py --check PASS (244 docs, debt ratchet 169 frozen, none deepened), txt-gate PASS 244/244. Google clean 13 of 244, unchanged: this changes no emitted byte, it stops the scorer destroying measurements - the starvation that blocked patches/18-displacement-PGMAR-TOP-ONE-PAGE-GUARD-07DEC.patch.",
     "total": 244
    }
+  ],
+  "outcomes": [
+   "kept"
   ]
  },
  "TXT_COLUMN_REORDER": {
@@ -2016,6 +2028,9 @@
   ],
   "last_attempt": "2026-12-06T15:53Z",
   "last_outcome": "kept",
+  "outcomes": [
+   "kept"
+  ],
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
@@ -2040,7 +2055,10 @@
     "reason": "source side read a CMap-omitted code through the font /Encoding name and the published PDFBox glyph list. Full-corpus restamp 244/244: better 5, worse 0, same 239. eq-integral-04 and eq-mixed-06 CLEAN, eq-inline-01 down to t01, two scan rows stale-corrected. .txt clean 229->233. Traps: the trace answers U+FFFD not chr(90) (first cut decoded nothing); a 1-char key re-keyed into a flat string duplicated a line of eq-inline-01 - fixed by substituting at the ordinal among non-whitespace chars."
    }
   ],
-  "last_outcome": "kept"
+  "last_outcome": "kept",
+  "outcomes": [
+   "kept"
+  ]
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 2,
@@ -2466,7 +2484,8 @@
   "last_attempt": "2026-12-26T06:48Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
   "reasons": [
@@ -2681,7 +2700,8 @@
   "last_attempt": "2026-12-26T00:00Z",
   "last_engine": "7e51a9136",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "probe live key",
   "reasons": [
@@ -2855,7 +2875,8 @@
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
   "reasons": [
@@ -3050,6 +3071,9 @@
    }
   ],
   "last_attempt": "2026-12-23T13:27Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "defect-group-big:table": {
@@ -3215,12 +3239,15 @@
   ],
   "landed_at": "2026-12-24 18:13",
   "last_attempt": "2026-12-24T12:43Z",
+  "outcomes": [
+   "kept"
+  ],
   "reset_at": "2026-12-23T05:13Z",
   "state": "skipped",
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-24 11:35",
@@ -3236,9 +3263,17 @@
     "at": "2026-12-25 10:25",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/6 (25 Dec) - THE CHARTER EVERY RUN READS FIRST CARRIED A STALE SCORED COUNT, AND report.py's OWN SELF-CHECK WAS THE DETECTOR THAT SAID SO. Change: charter.py --write, one line - FIXER-BRIEF.md 'today 28 clean of 211 scored in Google' -> '212 scored'. Measured before: report.py Self-check row read '1 disagreement(s) - charter: FIXER-BRIEF says ... 211 scored ... vs the stores say 28 clean of 212 scored'. After: 'every field agrees with its second source'. charter.py --check exit 0: 'charter agrees with the stores: 244 PDFs, 28 clean of 212 in Google, 240 clean of 244 in txt'. No engine change; regress.py --check PASS. Kept, commit 551c544eb."
+   },
+   {
+    "at": "2026-12-26 12:21",
+    "outcome": "kept",
+    "reason": "ATTEMPT 4/6 (26 Dec, 12:2x IST slot) - skip.py --attempt --kept WROTE THE OUTCOME TO THE HISTORY AND NOT TO outcomes, AND pending.py:1601 GATES THE RATCHET ROW ON outcomes. Measured on the ledger: 15 rows carry a kept attempt in history[].outcome and no 'kept' in outcomes (INSTRUMENT_docx_gate_blind_to_the_change, INSTRUMENT_lo_clean_count_read_an_empty_name_field, INSTRUMENT_lo_store_row_carried_no_name, INSTRUMENT_score_starvation, TXT_DRAWN_MARKS, TXT_EQ_SYMBOLS, defect-group-big:encoding, :header-footer, :margin, :stamp, defect-group-closed:symbol, defect-group:txt-structure, regression:33_sans_nondefault_body, regression:35_four_typefaces_one_page, regression:eq-display-02) - attempt.py:1029 appends the outcome to outcomes, skip.py did not. So a class landed through skip.py never gets the ratchet item its landing earns and attempt.py:966 reads the same list to judge 'moving'. Change: one line in skip.py cmd_attempt (e.setdefault('outcomes', []).append(outcome)) + the backfill of the 15 rows from their own history. Measured before/after: pending.py 142 -> 142 rows, snapshot 68 frozen / 11 still open -> unchanged (0 of the 15 have a document failing their class key in the 244 Google verdicts, so the ratchet block adds no row - measured), a unit call of skip.py --attempt --kept on a scratch row now writes outcomes ['kept']; regress.py --check PASS, txt-gate PASS."
    }
   ],
-  "last_attempt": "2026-12-25T04:55Z",
+  "last_attempt": "2026-12-26T06:51Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "open"
  },
  "defect-group:colour": {
@@ -3454,6 +3489,9 @@
    }
   ],
   "last_attempt": "2026-12-25T13:51Z",
+  "outcomes": [
+   "kept"
+  ],
   "state": "skipped",
   "why": "reached 6 attempts without closing"
  },
@@ -6969,7 +7007,8 @@
   "last_moved_from": "google",
   "last_total": 42,
   "outcomes": [
-   "lead"
+   "lead",
+   "kept"
   ],
   "reason": "MEASURED, both gates, on the shipped bytes. LibreOffice matches the source almost exactly (35 lines both, first baseline 49.9 against 50.9, last 797.3 against 798.5, 1 sheet) - so the LibreOffice leg of this row is not the gap. Google 40/42: 18_displacement (source 0, render 1) and 59_shape_anchor (source 19 judged, render 1). 59_shape_anchor's own arithmetic says what that means: of 19 anchored runs this check could decide, 18 no longer sit in the same place inside the SAME box - it is not missing shapes (the .docx carries 11 wp:anchor) but anchoring that does not survive Google's layout. That is the same family as 18_displacement and it is one cause, not two. NOT LANDED: a general anchoring repair needs its own arm and a Google render per document that carries anchors, and this run had spent its measurement budget on row 1 of the queue. Next run: take the anchored-run placement, not the text flow - the text is already right in both renderers.",
   "reasons": [
@@ -7143,6 +7182,9 @@
    }
   ],
   "last_attempt": "2026-12-08T13:19Z",
+  "outcomes": [
+   "kept"
+  ],
   "skipped_at": "2026-12-24T18:38Z",
   "state": "skipped",
   "why": "reached its kind's limit: 5 attempts of 5 recorded (attempt 2 landed cc0e28669 and restored the 15 Nov baseline 2.19; the row is still listed because the document fails 18_displacement and 59_shape_anchor on this engine, 40/42). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."
@@ -7630,6 +7672,9 @@
    }
   ],
   "last_attempt": "2026-12-08T14:40Z",
+  "outcomes": [
+   "kept"
+  ],
   "skipped_at": "2026-12-24T18:38Z",
   "state": "skipped",
   "why": "reached its kind's limit: 5 attempts of 5 recorded (last 2026-12-08, attempt 5 reverted: the rowParts==1 hardening raised eq-display-02 2.35->17.58). The skip rule closes the row at the limit; history kept in ATTEMPTS.json, revisited in the last stage of the last cycle."

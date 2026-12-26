@@ -4292,3 +4292,9 @@
 {"t": 1798266873.1703193, "ist": "12:04:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798266924.438649, "ist": "12:05:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798267699.4977763, "ist": "12:18:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267780.9189725, "ist": "12:19:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267789.3007479, "ist": "12:19:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267814.8222857, "ist": "12:20:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267822.802883, "ist": "12:20:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267829.251965, "ist": "12:20:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798267908.6074235, "ist": "12:21:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
