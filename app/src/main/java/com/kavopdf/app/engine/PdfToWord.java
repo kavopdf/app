@@ -3361,8 +3361,17 @@ public final class PdfToWord {
             // preferred and the second is the old answer, so a page whose marks all agree -
             // nearly every page - reads exactly as it did.
             ColourMark behindSame = null, behindAny = null, ahead = null, loose = null;
+            // THE SAME TWO ANSWERS, ALSO RANKED BY THE ACROSS-BASELINE DISTANCE. behindPerp and
+            // samePerp are the marks whose |perp| is smallest in the tolerance band. They only
+            // BEAT the along answers when the two candidate marks are more than MARK_SEPARATION
+            // apart - see the note at the return below.
+            ColourMark behindPerp = null, samePerp = null;
             float sameAlong = Float.MAX_VALUE, behindAlong = Float.MAX_VALUE;
             float aheadAlong = Float.MAX_VALUE, looseDist = 60f;
+            float behindPerpAbs = Float.MAX_VALUE, samePerpAbs = Float.MAX_VALUE;
+            float behindAbs = Float.MAX_VALUE, sameAbs = Float.MAX_VALUE;
+            // TWO MARKS CLOSER THAN THIS ARE ONE MARK REDRAWN, NOT TWO BASELINES.
+            final float markSep = 1.0f;
             for (ColourMark m : marks) {
                 // 0 is BLACK, not "no colour": a mark of #000000 used to be dropped here, so
                 // the only mark left near a glyph could be an invisible white copy of the same
@@ -3412,9 +3421,16 @@ public final class PdfToWord {
                             // and when there is none the old nearest-behind answer stands
                             // unchanged. "Last drawn wins a tie" is kept inside each set: an
                             // operator paints the text that follows it.
-                            if (along <= behindAlong) { behindAlong = along; behindAny = m; }
+                            if (along <= behindAlong) { behindAlong = along; behindAny = m;
+                                behindAbs = Math.abs(perp); }
                             if (sameSize(m, size) && along <= sameAlong) {
-                                sameAlong = along; behindSame = m;
+                                sameAlong = along; behindSame = m; sameAbs = Math.abs(perp);
+                            }
+                            // the across-baseline answers, kept apart from the along ones
+                            float ap = Math.abs(perp);
+                            if (ap < behindPerpAbs) { behindPerpAbs = ap; behindPerp = m; }
+                            if (sameSize(m, size) && ap < samePerpAbs) {
+                                samePerpAbs = ap; samePerp = m;
                             }
                         } else if (-along < aheadAlong) {
                             aheadAlong = -along; ahead = m;
@@ -3426,8 +3442,40 @@ public final class PdfToWord {
                 float d = Math.abs(dx) + Math.abs(dy) * 4f;
                 if (d < looseDist) { looseDist = d; loose = m; }
             }
-            if (behindSame != null) return behindSame.rgb;
-            if (behindAny != null) return behindAny.rgb;
+            // THE ACROSS-BASELINE PREFERENCE, WITH A MARGIN: only two marks that are really two
+            // marks.
+            //
+            // A page that draws a line twice - a white copy 2 pt below the black one - puts both
+            // marks inside the tol band, and the along-only rule hands every glyph the copy that
+            // starts further right (the white one), so the line is written #FFFFFF. Preferring the
+            // smaller |perp| fixes that (attempt 4, FINDINGS/26DEC-COLOUR-ATTEMPT-4-...md).
+            //
+            // BUT IT ALSO RE-RANKED MARKS THAT ARE ONE MARK. On text-held-twice-shadow-text the
+            // 14 pt heading is drawn white at (45.354, 740.535) and #111111 at (45.704, 740.735):
+            // 0.35 pt along, 0.20 pt across - one operator redrawn, not two lines. Under the bare
+            // perp rule the white copy's glyphs took the white mark (|perp| 0 vs 0.2), the run
+            // flipped #111111 -> #FFFFFF, and because the .docx writes the two copies as ADJACENT
+            // inline runs of ONE paragraph the visible heading moved 291 pt right (45.5 -> 336.7)
+            // and wrapped: 3124 source ink px lost their nearest render ink and p2w share@5 rose
+            // 56.12 -> 59.95. Measured: the heading flip alone reads 69.74, the body flips alone
+            // 46.33.
+            //
+            // So the perp answer wins only when the mark it prefers and the mark the along rule
+            // prefers are more than markSep apart ON THE PAGE. The pairs this document turns on:
+            // heading 0.40 pt (must NOT fire), body block 2.83 pt (must fire), price block 1.58 pt
+            // (must fire - it is what brings the colour census back to the source's).
+            if (behindSame != null) {
+                if (samePerp != null && samePerp != behindSame && samePerpAbs < sameAbs
+                        && Math.hypot(samePerp.x - behindSame.x, samePerp.y - behindSame.y) > markSep)
+                    return samePerp.rgb;
+                return behindSame.rgb;
+            }
+            if (behindAny != null) {
+                if (behindPerp != null && behindPerp != behindAny && behindPerpAbs < behindAbs
+                        && Math.hypot(behindPerp.x - behindAny.x, behindPerp.y - behindAny.y) > markSep)
+                    return behindPerp.rgb;
+                return behindAny.rgb;
+            }
             if (ahead != null) return ahead.rgb;
             return loose == null ? -1 : loose.rgb;
         }

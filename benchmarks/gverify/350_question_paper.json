@@ -2,8 +2,8 @@
  "name": "350_question_paper",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:36:07",
- "docxml": "4e2923bb80a2504e0d11efe996aee11904a1a495bb10528a55f612aee533be05",
+ "at": "2026-12-26T08:45:23",
+ "docxml": "7f504d939f55041e09115a6444fe9bac0dfda1ab741c9b9a8a416f52c0370919",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -14,25 +14,25 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": -25.2,
+  "med_dy": -26.0,
   "worst_dy": 710.1,
   "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 96,
+  "runs_matched": 97,
   "pages": [
    {
     "page": 1,
-    "runs": 96,
-    "n_out": 94,
+    "runs": 97,
+    "n_out": 95,
     "budget": 5,
     "every_run_out": false,
     "worst_pt": 710.14,
     "worst_over_tolerance": 270.53
    }
   ],
-  "n_out": 94,
+  "n_out": 95,
   "out_runs": [
    {
     "abs_pt": 710.14,
@@ -215,6 +215,12 @@
     "text": "3b."
    },
    {
+    "abs_pt": 43.57,
+    "dy": -43.57,
+    "size": 8.0,
+    "text": "Differentiate between a clustered and a "
+   },
+   {
     "abs_pt": 42.36,
     "dy": -42.36,
     "size": 8.0,
@@ -267,15 +273,9 @@
     "dy": -35.56,
     "size": 8.0,
     "text": "highest average salary."
-   },
-   {
-    "abs_pt": 34.3,
-    "dy": -34.3,
-    "size": 8.0,
-    "text": "Explain the concept of normalisation wit"
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

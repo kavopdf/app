@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render": "/scratch/tmp/lo-one-n8te2kuf/55_sidebar_box_beside_body.pdf",
+  "render": "/scratch/tmp/lo-one-in25ntyd/55_sidebar_box_beside_body.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "42ec78fe9ea2afef",
+  "engine": "86cd59adce42ed88",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -445,5 +445,5 @@
   "document": "55_sidebar_box_beside_body",
   "name": "55_sidebar_box_beside_body",
   "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-n8te2kuf/55_sidebar_box_beside_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-in25ntyd/55_sidebar_box_beside_body.pdf"
 }

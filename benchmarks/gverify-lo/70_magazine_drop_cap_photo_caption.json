@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render": "/scratch/tmp/lo-one-_n_5on8y/70_magazine_drop_cap_photo_caption.pdf",
+  "render": "/scratch/tmp/lo-one-i9a1zqiq/70_magazine_drop_cap_photo_caption.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "42ec78fe9ea2afef",
+  "engine": "86cd59adce42ed88",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -378,5 +378,5 @@
   "document": "70_magazine_drop_cap_photo_caption",
   "name": "70_magazine_drop_cap_photo_caption",
   "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-_n_5on8y/70_magazine_drop_cap_photo_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-i9a1zqiq/70_magazine_drop_cap_photo_caption.pdf"
 }

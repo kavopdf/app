@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-26T05:15:17",
- "engine": "74430aba9+66a922379c",
+ "ran_at": "2026-12-26T09:23:28",
+ "engine": "5fff33114+b6c0a86afc",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,33 +16,45 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         10",
+    "  text-missing             22",
+    "  annotations-present      1",
+    "  none-identified          126",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[09:24:04]   content-loss    24 docs  median share@1px  67.1%",
+  "[09:24:04]   displacement   105 docs  median share@1px  39.2%",
+  "[09:24:04]   clean           83 docs  median share@1px   9.7%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
-  "within_noise": [
+  "improvements": [
    {
-    "document": "two-tables-stacked-with-no-gap",
-    "was": 2.8,
-    "now": 0.77,
-    "delta": -2.03
+    "document": "text-held-twice-shadow-text",
+    "was": 56.12,
+    "now": 46.33,
+    "delta": -9.79
    }
   ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 42ec78fe9ea2afef == tree 42ec78fe9ea2afef"
- ]
+ "verdict": "OK: no regressions against baseline"
 }

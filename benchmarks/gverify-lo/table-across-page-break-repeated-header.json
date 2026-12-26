@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-pbshn6fm/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-ocyx7hpy/table-across-page-break-repeated-header.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "42ec78fe9ea2afef",
+  "engine": "86cd59adce42ed88",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -352,5 +352,5 @@
   "document": "table-across-page-break-repeated-header",
   "name": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-pbshn6fm/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-ocyx7hpy/table-across-page-break-repeated-header.pdf"
 }

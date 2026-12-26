@@ -2,12 +2,11 @@
  "name": "text-held-twice-shadow-text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:54:23",
- "docxml": "e7cf18b6045d2fd18c285a378efa4b68987db5174885422c15b9296047af0441",
- "passed": 42,
+ "at": "2026-12-26T08:44:35",
+ "docxml": "6825ce64e45211d0284d8dddac8920944ad938a5bf27b29d030856ca98848e7a",
+ "passed": 43,
  "total": 47,
  "failed": [
-  "13_text_colours",
   "18_displacement",
   "25_invisible_text",
   "47_margins",
@@ -22,19 +21,19 @@
   "bad_pages": [
    0
   ],
-  "runs_matched": 45,
+  "runs_matched": 47,
   "pages": [
    {
     "page": 1,
-    "runs": 45,
-    "n_out": 41,
+    "runs": 47,
+    "n_out": 43,
     "budget": 3,
     "every_run_out": false,
     "worst_pt": 46.62,
     "worst_over_tolerance": 18.67
    }
   ],
-  "n_out": 41,
+  "n_out": 43,
   "out_runs": [
    {
     "abs_pt": 46.62,
@@ -235,6 +234,12 @@
     "text": "Change"
    },
    {
+    "abs_pt": 24.49,
+    "dy": 24.49,
+    "size": 9.0,
+    "text": "earlier rates, provided the goods are di"
+   },
+   {
     "abs_pt": 18.31,
     "dy": 18.31,
     "size": 9.0,
@@ -253,6 +258,12 @@
     "text": "frequently wrong, and a single transposi"
    },
    {
+    "abs_pt": 14.14,
+    "dy": 14.14,
+    "size": 9.0,
+    "text": "The prices in the table below supersede "
+   },
+   {
     "abs_pt": 12.97,
     "dy": 12.97,
     "size": 9.0,
@@ -263,21 +274,9 @@
     "dy": 12.69,
     "size": 9.0,
     "text": "Contemporary engines segment the page in"
-   },
-   {
-    "abs_pt": 12.41,
-    "dy": 12.41,
-    "size": 9.0,
-    "text": "frequently wrong, and a single transposi"
-   },
-   {
-    "abs_pt": 6.53,
-    "dy": -6.53,
-    "size": 6.4,
-    "text": "Circular SH/PR/2026/11  \u00b7  Sunrise Hardw"
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

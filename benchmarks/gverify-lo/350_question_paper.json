@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render": "/scratch/tmp/lo-one-t9czfn13/350_question_paper.pdf",
+  "render": "/scratch/tmp/lo-one-rqhldkf2/350_question_paper.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "42ec78fe9ea2afef",
+  "engine": "86cd59adce42ed88",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -46,7 +46,7 @@
     },
     "17_matched_runs": {
       "source": 104,
-      "render": 103,
+      "render": 104,
       "ok": true
     },
     "18_displacement": {
@@ -54,17 +54,17 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -17.0,
+        "med_dy": -16.7,
         "worst_dy": 712.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 103,
+        "runs_matched": 104,
         "pages": [
           {
             "page": 1,
-            "runs": 103,
+            "runs": 104,
             "n_out": 99,
             "budget": 6,
             "every_run_out": false,
@@ -99,6 +99,12 @@
             "text": "[04]"
           },
           {
+            "abs_pt": 467.1,
+            "dy": -467.1,
+            "size": 8.0,
+            "text": "Differentiate between a clustered and a "
+          },
+          {
             "abs_pt": 466.0,
             "dy": -466.0,
             "size": 8.0,
@@ -109,12 +115,6 @@
             "dy": -465.2,
             "size": 8.0,
             "text": "highest average salary."
-          },
-          {
-            "abs_pt": 387.9,
-            "dy": -387.9,
-            "size": 8.0,
-            "text": "Differentiate between a clustered and a "
           },
           {
             "abs_pt": 120.2,
@@ -510,5 +510,5 @@
   "document": "350_question_paper",
   "name": "350_question_paper",
   "source_file": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render_file": "/scratch/tmp/lo-one-t9czfn13/350_question_paper.pdf"
+  "render_file": "/scratch/tmp/lo-one-rqhldkf2/350_question_paper.pdf"
 }

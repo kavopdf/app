@@ -1,16 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render": "/scratch/tmp/lo-one-y0gwbicl/text-held-twice-shadow-text.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-y4wme7sk/text-held-twice-shadow-text.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
-    "13_text_colours",
     "18_displacement",
-    "25_invisible_text",
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "42ec78fe9ea2afef",
+  "engine": "86cd59adce42ed88",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -41,8 +39,7 @@
     "13_text_colours": {
       "source": 4,
       "render": 4,
-      "ok": false,
-      "detail": "the share of the text a colour carries moved: #FFFFFF +24.5 %, #111111 -24.5 %"
+      "ok": true
     },
     "14_filled_shapes": {
       "source": 0,
@@ -51,7 +48,7 @@
     },
     "17_matched_runs": {
       "source": 50,
-      "render": 45,
+      "render": 47,
       "ok": true
     },
     "18_displacement": {
@@ -65,19 +62,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 45,
+        "runs_matched": 47,
         "pages": [
           {
             "page": 1,
-            "runs": 45,
-            "n_out": 41,
+            "runs": 47,
+            "n_out": 43,
             "budget": 3,
             "every_run_out": false,
             "worst_pt": 46.75,
             "worst_over_tolerance": 18.05
           }
         ],
-        "n_out": 41,
+        "n_out": 43,
         "out_runs": [
           {
             "abs_pt": 46.75,
@@ -278,10 +275,22 @@
             "text": "304 line before the circular is released"
           },
           {
+            "abs_pt": 34.05,
+            "dy": 34.05,
+            "size": 9.0,
+            "text": "earlier rates, provided the goods are di"
+          },
+          {
             "abs_pt": 26.65,
             "dy": 26.65,
             "size": 9.0,
             "text": "frequently wrong, and a single transposi"
+          },
+          {
+            "abs_pt": 23.75,
+            "dy": 23.75,
+            "size": 9.0,
+            "text": "The prices in the table below supersede "
           },
           {
             "abs_pt": 23.45,
@@ -306,18 +315,6 @@
             "dy": 15.45,
             "size": 9.0,
             "text": "Contemporary engines segment the page in"
-          },
-          {
-            "abs_pt": 12.25,
-            "dy": 12.25,
-            "size": 9.0,
-            "text": "The extraction of reading order from mul"
-          },
-          {
-            "abs_pt": 10.87,
-            "dy": -10.87,
-            "size": 6.4,
-            "text": "Circular SH/PR/2026/11  \u00b7  Sunrise Hardw"
           }
         ]
       }
@@ -329,8 +326,8 @@
     },
     "25_invisible_text": {
       "source": 8,
-      "render": 12,
-      "ok": false
+      "render": 6,
+      "ok": true
     },
     "26_text_overlap": {
       "source": 12,
@@ -364,7 +361,7 @@
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 91,
+      "render": 85,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -546,5 +543,5 @@
   "document": "text-held-twice-shadow-text",
   "name": "text-held-twice-shadow-text",
   "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render_file": "/scratch/tmp/lo-one-y0gwbicl/text-held-twice-shadow-text.pdf"
+  "render_file": "/scratch/tmp/lo-one-y4wme7sk/text-held-twice-shadow-text.pdf"
 }
