@@ -3912,3 +3912,4 @@
 {"t": 1798247342.8033645, "ist": "06:39:02", "ev": "beat", "d": "p2w.py: scoring 58_header_rule_footer_rule (12 in this pass)"}
 {"t": 1798247356.2915452, "ist": "06:39:16", "ev": "beat", "d": "p2w.py: scoring academic-paper-ieee-2col-abs (2 in this pass)"}
 {"t": 1798247431.3752742, "ist": "06:40:31", "ev": "beat", "d": "p2w.py: scoring form16-part-b (2 in this pass)"}
+{"t": 1798247448.2401435, "ist": "06:40:48", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-01 (4 in this pass)"}
