@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render": "/scratch/tmp/lo-one-ne2_h_ij/magazine-2col-pullquote-spanning.pdf",
+  "render": "/scratch/tmp/lo-one-o21qcww9/magazine-2col-pullquote-spanning.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -290,5 +290,5 @@
   "document": "magazine-2col-pullquote-spanning",
   "name": "magazine-2col-pullquote-spanning",
   "source_file": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-ne2_h_ij/magazine-2col-pullquote-spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-o21qcww9/magazine-2col-pullquote-spanning.pdf"
 }

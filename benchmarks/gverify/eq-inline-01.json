@@ -2,8 +2,8 @@
  "name": "eq-inline-01",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:51:29",
- "docxml": "1fd1da263912333722d6e7187b858ac70374a7fbea5e2f0f115f1b414ddf56cf",
+ "at": "2026-12-26T11:47:29",
+ "docxml": "61ac157354eb00285b5d9bb98bb6d24e903016d50a07ca2ff908adb8e0036e2c",
  "passed": 32,
  "total": 42,
  "failed": [
@@ -21,8 +21,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 29.9,
-  "worst_dy": 225.1,
+  "med_dy": 29.3,
+  "worst_dy": 224.7,
   "med_dx": -2.5,
   "bad_pages": [
    0
@@ -32,150 +32,150 @@
    {
     "page": 1,
     "runs": 59,
-    "n_out": 56,
+    "n_out": 57,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 225.07,
-    "worst_over_tolerance": 80.38
+    "worst_pt": 224.69,
+    "worst_over_tolerance": 80.25
    }
   ],
-  "n_out": 56,
+  "n_out": 57,
   "out_runs": [
    {
-    "abs_pt": 225.07,
-    "dy": 225.07,
+    "abs_pt": 224.69,
+    "dy": 224.69,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 220.78,
-    "dy": 220.78,
+    "abs_pt": 220.4,
+    "dy": 220.4,
     "size": 10.9,
     "text": "is"
    },
    {
-    "abs_pt": 146.41,
-    "dy": 146.41,
+    "abs_pt": 145.84,
+    "dy": 145.84,
     "size": 10.9,
     "text": "with"
    },
    {
-    "abs_pt": 121.5,
-    "dy": 121.5,
+    "abs_pt": 120.92,
+    "dy": 120.92,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 109.2,
-    "dy": 109.2,
+    "abs_pt": 108.63,
+    "dy": 108.63,
     "size": 10.9,
     "text": "k"
    },
    {
-    "abs_pt": 109.2,
-    "dy": 109.2,
+    "abs_pt": 108.63,
+    "dy": 108.63,
     "size": 10.9,
     "text": "x"
    },
    {
-    "abs_pt": 109.2,
-    "dy": 109.2,
+    "abs_pt": 108.63,
+    "dy": 108.63,
     "size": 10.9,
     "text": " \u2212"
    },
    {
-    "abs_pt": 109.2,
-    "dy": 109.2,
+    "abs_pt": 108.63,
+    "dy": 108.63,
     "size": 10.9,
     "text": "kx"
    },
    {
-    "abs_pt": 87.2,
-    "dy": 87.2,
+    "abs_pt": 86.63,
+    "dy": 86.63,
     "size": 8.0,
     "text": "\u2212"
    },
    {
-    "abs_pt": 85.77,
-    "dy": 85.77,
+    "abs_pt": 85.19,
+    "dy": 85.19,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 85.43,
-    "dy": 85.43,
+    "abs_pt": 84.85,
+    "dy": 84.85,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 83.24,
-    "dy": 83.24,
+    "abs_pt": 82.67,
+    "dy": 82.67,
     "size": 10.9,
     "text": "h"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": "The kinetic energy of a mass"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": " m"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": " moving at speed"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": " v"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": " is"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": "mv"
    },
    {
-    "abs_pt": 81.47,
-    "dy": 81.47,
+    "abs_pt": 80.89,
+    "dy": 80.89,
     "size": 10.9,
     "text": ", while the gravitational potential"
    },
    {
-    "abs_pt": 66.84,
-    "dy": 66.84,
+    "abs_pt": 67.31,
+    "dy": 67.31,
     "size": 10.9,
     "text": "time"
    },
    {
-    "abs_pt": 66.84,
-    "dy": 66.84,
+    "abs_pt": 67.31,
+    "dy": 67.31,
     "size": 10.9,
     "text": "t"
    },
    {
-    "abs_pt": 66.84,
-    "dy": 66.84,
+    "abs_pt": 67.31,
+    "dy": 67.31,
     "size": 10.9,
     "text": "t"
    },
    {
-    "abs_pt": 66.84,
-    "dy": 66.84,
+    "abs_pt": 67.31,
+    "dy": 67.31,
     "size": 10.9,
     "text": "v"
    },
@@ -186,22 +186,16 @@
     "text": "."
    },
    {
-    "abs_pt": 54.49,
-    "dy": 54.49,
+    "abs_pt": 54.77,
+    "dy": 54.77,
     "size": 10.9,
     "text": "a"
    },
    {
-    "abs_pt": 54.49,
-    "dy": 54.49,
+    "abs_pt": 54.77,
+    "dy": 54.77,
     "size": 10.9,
     "text": "satis\u001ces"
-   },
-   {
-    "abs_pt": 54.17,
-    "dy": 54.17,
-    "size": 10.9,
-    "text": "\u03c0r"
    },
    {
     "abs_pt": 54.17,
@@ -216,32 +210,38 @@
     "text": "4"
    },
    {
-    "abs_pt": 33.63,
-    "dy": 33.63,
+    "abs_pt": 40.62,
+    "dy": 40.62,
+    "size": 10.9,
+    "text": "\u03c0r"
+   },
+   {
+    "abs_pt": 33.06,
+    "dy": 33.06,
     "size": 10.9,
     "text": "is"
    },
    {
-    "abs_pt": 29.87,
-    "dy": 29.87,
+    "abs_pt": 29.3,
+    "dy": 29.3,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 28.43,
-    "dy": -28.43,
+    "abs_pt": 27.96,
+    "dy": -27.96,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 28.1,
-    "dy": -28.1,
+    "abs_pt": 27.63,
+    "dy": -27.63,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 17.22,
-    "dy": 17.22,
+    "abs_pt": 17.69,
+    "dy": 17.69,
     "size": 10.9,
     "text": "at"
    },
@@ -276,13 +276,13 @@
     "text": "Elementary"
    },
    {
-    "abs_pt": 11.18,
-    "dy": 11.18,
+    "abs_pt": 10.61,
+    "dy": 10.61,
     "size": 10.9,
     "text": "a"
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

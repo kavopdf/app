@@ -2839,7 +2839,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2872,16 +2872,22 @@
     "at": "2026-12-26 05:43",
     "outcome": "reverted",
     "reason": "ATTEMPT 5/10 (26 Dec 05:20 IST slot) - THE sz<8 BORDER-INSET SCOPED TO ONE-LINE CELLS IS INERT IN BOTH RENDERERS ON ALL 77 DOCUMENTS IT MOVES. Change: DocxWriter.table() leftBorderTw subtracts lbSz*5/2 for 0<lbSz<8 only when the cell text fits ONE line at the narrow measure (new fitsOneLine() over wrapLinesOf, measureTw = spanTw - insetTw); sz>=8 branch untouched. Built engine afeb7b1b73846cc7 (7 s), corpus converted 244/244 (3.8 min). word/document.xml vs HEAD store docxml: 77 of 244 moved (attempt 4 moved 80 - the predicate blocks 3). GOOGLE (gcheck --tag p2w-margin5-26dec --suffix m5-26dec, 77 of 77 scored, 0 refused-or-failed): 0 gained, 0 lost, check-instances 3311 -> 3311, clean 28 -> 28. LIBREOFFICE (same 77, all on engine afeb7b1b73846cc7): 0 gained, 0 lost. The one-line scope is inert and, being narrower than attempt 4's wrap-count guard, it blocks the cell that gained 47_margins on table-with-rotated-header there. REVERTED: source to HEAD, engine 108b18688a15b3fc, corpus 244/244, both stores restored, regress.py --check PASS, gverify --report 0 refused both gates, google clean 28, LO clean 75. Finding: FINDINGS/26DEC-MARGIN-ATTEMPT-5-THE-ONE-LINE-SCOPE-IS-INERT-77-0-0-26DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-26 17:29",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (26 Dec, this run) - THE LEAD-TAB STOP LANDS 47_margins IN BOTH RENDERERS. A run that opens with spaces is placed by the space's advance in whatever face the renderer substitutes, and that advance is not the page's: 365_recipe_card's five METHOD steps are drawn at ink x 54.00 and rendered at 51.99 (2.01 pt left, 5 runs against a budget of 3), which is exactly what 47_margins convicts. Change: PdfToWord.Run gains x (page x of the run's first visible glyph, carried in runsOf via runInkX and kept by coalesceRuns), and DocxWriter.flowFromBox writes <w:tabs><w:tab w:val=left w:pos=round(r.x*20)></w:tabs> for the first run that opens with whitespace and has visible text after it, guarded on !ctx.inColumn && p.align==0 && tickStopTw<0 && r.x>0 and on the stop being ahead of the pen by max(before*0.5,1.0)*maxSize; the run is emitted through a new runXmlTabbed (space-before-tab, leading spaces stripped). Built engine 658d89848a3cca19, corpus converted 244/244, corpus-changed --record: 16 of 244 word/document.xml moved. GOOGLE measured for all 16 (gcheck release p2w-leadtab-26dec, suffixes lt26a/lt26b/lt26c, 16 of 16 scored, 0 refused at collect): 365_recipe_card 39/42 -> 40/42, gained 47_margins; the other 15 unchanged; 0 lost; pages unchanged. LIBREOFFICE (gverify.py --lo on all 16): 365_recipe_card 39/42 -> 41/42, gained 47_margins and 60_text_column_right_edge; the other 15 unchanged; 0 lost. Google clean 28 -> 28, LO clean 75 -> 75, refused 0/0 both. restamp_txt 244 scored 0 newly clean 0 newly failing; txt-gate PASS; LO store re-measured 244/244 on the tree engine; regress.py --stamp; regress.py --check PASS. Finding: FINDINGS/26DEC-MARGIN-ATTEMPT-7-THE-LEAD-TAB-STOP-PLACES-A-SPACE-LED-RUN-AND-LANDS-47-MARGINS-ON-365-RECIPE-CARD-26DEC-fixer.md"
    }
   ],
   "last": "26 Dec 00:25",
-  "last_attempt": "2026-12-26T00:13Z",
+  "last_attempt": "2026-12-26T11:59Z",
   "last_engine": "74430aba9",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "kept",
    "kept"
   ],
   "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",

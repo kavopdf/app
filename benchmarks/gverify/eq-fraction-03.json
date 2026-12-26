@@ -2,8 +2,8 @@
  "name": "eq-fraction-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:51:23",
- "docxml": "a31b7882070b8a7c186823775bfbc3824753eee4b5a052baafbc3f13a2f19d76",
+ "at": "2026-12-26T11:47:27",
+ "docxml": "d08f5d4bf2fdda878bf845e1f35f529ddcab4ce77b353e1c1f36bc191225250f",
  "passed": 33,
  "total": 42,
  "failed": [
@@ -21,7 +21,7 @@
  "pages": 1,
  "displacement": {
   "med_dy": 6.8,
-  "worst_dy": 260.5,
+  "worst_dy": 260.8,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -34,254 +34,254 @@
     "n_out": 74,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 260.48,
-    "worst_over_tolerance": 68.28
+    "worst_pt": 260.75,
+    "worst_over_tolerance": 68.35
    }
   ],
   "n_out": 74,
   "out_runs": [
    {
-    "abs_pt": 260.48,
-    "dy": 260.48,
+    "abs_pt": 260.75,
+    "dy": 260.75,
     "size": 10.9,
     "text": "b"
    },
    {
-    "abs_pt": 143.19,
-    "dy": 143.19,
+    "abs_pt": 143.46,
+    "dy": 143.46,
     "size": 10.9,
     "text": "="
    },
    {
-    "abs_pt": 119.84,
-    "dy": 119.84,
+    "abs_pt": 120.11,
+    "dy": 120.11,
     "size": 10.9,
     "text": "d"
    },
    {
-    "abs_pt": 116.73,
-    "dy": 116.73,
+    "abs_pt": 117.0,
+    "dy": 117.0,
     "size": 10.9,
     "text": "c"
    },
    {
-    "abs_pt": 110.07,
-    "dy": 110.07,
+    "abs_pt": 110.34,
+    "dy": 110.34,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 86.95,
-    "dy": 86.95,
+    "abs_pt": 87.21,
+    "dy": 87.21,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 86.36,
-    "dy": 86.36,
+    "abs_pt": 86.63,
+    "dy": 86.63,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 61.48,
-    "dy": 61.48,
+    "abs_pt": 61.75,
+    "dy": 61.75,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 61.43,
-    "dy": 61.43,
+    "abs_pt": 61.69,
+    "dy": 61.69,
     "size": 10.9,
     "text": "a"
    },
    {
-    "abs_pt": 61.4,
-    "dy": 61.4,
+    "abs_pt": 61.67,
+    "dy": 61.67,
     "size": 10.9,
     "text": "(5)"
    },
    {
-    "abs_pt": 61.28,
-    "dy": 61.28,
+    "abs_pt": 61.55,
+    "dy": 61.55,
     "size": 10.9,
     "text": " +"
    },
    {
-    "abs_pt": 61.21,
-    "dy": 61.21,
+    "abs_pt": 61.47,
+    "dy": 61.47,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 60.9,
-    "dy": 60.9,
+    "abs_pt": 61.16,
+    "dy": 61.16,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 61.16,
+    "dy": 61.16,
     "size": 10.9,
     "text": "Q"
    },
    {
-    "abs_pt": 60.89,
-    "dy": 60.89,
-    "size": 10.9,
-    "text": "a"
-   },
-   {
-    "abs_pt": 60.7,
-    "dy": 60.7,
+    "abs_pt": 60.96,
+    "dy": 60.96,
     "size": 10.9,
     "text": " +"
    },
    {
-    "abs_pt": 60.53,
-    "dy": 60.53,
+    "abs_pt": 60.8,
+    "dy": 60.8,
     "size": 10.9,
     "text": "P"
    },
    {
-    "abs_pt": 60.51,
-    "dy": 60.51,
+    "abs_pt": 60.78,
+    "dy": 60.78,
     "size": 8.0,
     "text": "0"
    },
    {
-    "abs_pt": 60.31,
-    "dy": 60.31,
+    "abs_pt": 60.58,
+    "dy": 60.58,
     "size": 10.9,
     "text": "a"
    },
    {
-    "abs_pt": 60.09,
-    "dy": 60.09,
+    "abs_pt": 60.35,
+    "dy": 60.35,
     "size": 10.9,
     "text": "b"
    },
    {
-    "abs_pt": 59.76,
-    "dy": 59.76,
+    "abs_pt": 60.03,
+    "dy": 60.03,
     "size": 10.9,
     "text": " +"
    },
    {
-    "abs_pt": 57.82,
-    "dy": 57.82,
+    "abs_pt": 58.09,
+    "dy": 58.09,
     "size": 10.9,
     "text": "bde"
    },
    {
-    "abs_pt": 57.58,
-    "dy": 57.58,
+    "abs_pt": 57.85,
+    "dy": 57.85,
     "size": 10.9,
     "text": "e"
    },
    {
-    "abs_pt": 57.29,
-    "dy": 57.29,
+    "abs_pt": 57.56,
+    "dy": 57.56,
     "size": 10.9,
     "text": "f"
    },
    {
-    "abs_pt": 57.1,
-    "dy": 57.1,
+    "abs_pt": 57.36,
+    "dy": 57.36,
     "size": 10.9,
     "text": "(4)"
    },
    {
-    "abs_pt": 56.11,
-    "dy": 56.11,
+    "abs_pt": 56.38,
+    "dy": 56.38,
     "size": 10.9,
     "text": "acf"
    },
    {
-    "abs_pt": 55.12,
-    "dy": 55.12,
+    "abs_pt": 55.39,
+    "dy": 55.39,
     "size": 10.9,
     "text": "\u00b7"
    },
    {
-    "abs_pt": 53.67,
-    "dy": 53.67,
+    "abs_pt": 53.94,
+    "dy": 53.94,
     "size": 10.9,
     "text": "a"
    },
    {
-    "abs_pt": 51.55,
-    "dy": 51.55,
+    "abs_pt": 51.82,
+    "dy": 51.82,
     "size": 10.9,
     "text": "bc"
    },
    {
-    "abs_pt": 40.31,
-    "dy": 40.31,
+    "abs_pt": 40.58,
+    "dy": 40.58,
     "size": 10.9,
     "text": "="
    },
    {
-    "abs_pt": 39.91,
-    "dy": 39.91,
+    "abs_pt": 40.18,
+    "dy": 40.18,
     "size": 10.9,
     "text": "(3)"
    },
    {
-    "abs_pt": 36.14,
-    "dy": -36.14,
-    "size": 10.9,
-    "text": "b"
-   },
-   {
-    "abs_pt": 36.1,
-    "dy": 36.1,
+    "abs_pt": 36.37,
+    "dy": 36.37,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 34.91,
-    "dy": 34.91,
+    "abs_pt": 35.87,
+    "dy": -35.87,
+    "size": 10.9,
+    "text": "b"
+   },
+   {
+    "abs_pt": 35.18,
+    "dy": 35.18,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 31.52,
-    "dy": 31.52,
+    "abs_pt": 31.78,
+    "dy": 31.78,
     "size": 10.9,
     "text": "a"
    },
    {
-    "abs_pt": 31.52,
-    "dy": 31.52,
+    "abs_pt": 31.78,
+    "dy": 31.78,
     "size": 10.9,
     "text": "ad"
    },
    {
-    "abs_pt": 24.69,
-    "dy": -24.69,
+    "abs_pt": 24.59,
+    "dy": 24.59,
+    "size": 10.9,
+    "text": "b"
+   },
+   {
+    "abs_pt": 24.43,
+    "dy": -24.43,
     "size": 10.9,
     "text": "="
    },
    {
-    "abs_pt": 24.32,
-    "dy": 24.32,
+    "abs_pt": 20.68,
+    "dy": -20.68,
     "size": 10.9,
     "text": "b"
    },
    {
-    "abs_pt": 20.95,
-    "dy": -20.95,
-    "size": 10.9,
-    "text": "b"
-   },
-   {
-    "abs_pt": 19.07,
-    "dy": 19.07,
+    "abs_pt": 19.34,
+    "dy": 19.34,
     "size": 8.0,
     "text": "3"
    },
    {
-    "abs_pt": 12.24,
-    "dy": 12.24,
+    "abs_pt": 12.36,
+    "dy": 12.36,
     "size": 10.9,
     "text": "1 +"
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

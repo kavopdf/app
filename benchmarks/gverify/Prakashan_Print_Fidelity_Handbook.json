@@ -2,8 +2,8 @@
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:49:51",
- "docxml": "e602003f6458fefb50b4fdb448fa44e93551a83999121f94ecc58bc5e664d2cf",
+ "at": "2026-12-26T11:43:39",
+ "docxml": "8180b7648723e3594d055f14f552b8942e4a84ed7a5b59a5b066709e8690c943",
  "passed": 29,
  "total": 47,
  "failed": [
@@ -103,11 +103,11 @@
    {
     "page": 7,
     "runs": 95,
-    "n_out": 95,
+    "n_out": 93,
     "budget": 5,
-    "every_run_out": true,
-    "worst_pt": 67.42,
-    "worst_over_tolerance": 27.13
+    "every_run_out": false,
+    "worst_pt": 62.08,
+    "worst_over_tolerance": 24.98
    },
    {
     "page": 8,
@@ -137,7 +137,7 @@
     "worst_over_tolerance": 64.27
    }
   ],
-  "n_out": 594,
+  "n_out": 592,
   "out_runs": [
    {
     "abs_pt": 413.34,
@@ -381,6 +381,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

@@ -7395,6 +7395,56 @@ public final class DocxWriter {
             sb.append("<w:pStyle w:val=\"Heading").append(Math.min(p.heading, 3)).append("\"/>");
         }
         int pIndentTw = Math.max(0, leftTw - bandLeftTw(ctx, p.column));
+        // A RUN THAT OPENS WITH SPACES IS PLACED BY A TAB STOP, NOT BY THE SPACE'S ADVANCE.
+        //
+        // The paragraph's pen is exact - w:ind w:left reproduces the page's x to 0.1 pt - but a
+        // run that opens with a space is placed by pen + the advance of that space in whatever
+        // face the renderer uses, and the substituted face's space is not the page's.
+        // Measured on 365_recipe_card, the five METHOD steps: the page draws "1." then
+        // " Mix the grated paneer..." at ink x 54.00, the render puts the text at 51.99 -
+        // 2.01 pt left, five runs against a budget of max(2, 5 % of the page's pairs) = 3, and
+        // 47_margins fails on exactly those five. A tab stop is a position: measured in Google
+        // Docs (FINDINGS 47_margins-GOOGLE-HONOURS-TABSTOPS-1815-f1x.md) a stop at 216.0 pt
+        // delivers the text at 216.00. The engine's w:pgMar is zero, so the stop's origin is
+        // the page edge and the page's own x can be written verbatim.
+        //
+        // Deliberately narrow, one run and one shape:
+        //   * a flow paragraph outside a column cell (w:ind is the page's frame only there),
+        //   * left-aligned, so the pen IS leftTw and nothing else moves the line,
+        //   * the FIRST run that opens with whitespace, and only if it has visible text after
+        //     it (a whitespace-only run is a separator, not a position),
+        //   * the stop is ahead of the pen by a conservative lower bound of what the runs
+        //     before it must have advanced (0.5 em a character), because a stop behind the pen
+        //     is skipped by Word for the next default stop 0.5 in away - a far bigger error
+        //     than the one being repaired,
+        //   * no tick stop in the same paragraph: one w:tabs element, written once.
+        int leadTabTw = -1, leadTabRun = -1;
+        int tickStopTw = tickTabTw(b, ctx);
+        if (!ctx.inColumn && p.align == 0 && tickStopTw < 0 && b.runs.size() > 1) {
+            int before = 0;
+            float maxSize = 0f;
+            for (int i = 0; i < b.runs.size(); i++) {
+                PdfToWord.Run r = b.runs.get(i);
+                int lead = 0;
+                while (lead < r.text.length()
+                        && (r.text.charAt(lead) == ' ' || r.text.charAt(lead) == '\t')) lead++;
+                // A STOP BEHIND THE PEN IS SKIPPED FOR THE NEXT DEFAULT STOP, 0.5 in AWAY.
+                // Measured on eq-integral-04, the one paragraph the first form of this guard
+                // let through with slack: pen 229.80, stop 233.90, the run ahead of it a single
+                // "∑" at 10.5 pt - one character, so 0.5 em a character said 5.25 pt of room
+                // and the face's own advance is more than 4.10 pt. Its 47_margins unregistered
+                // count went 20 -> 24 with the tab written and nothing gained.
+                float floor = Math.max(before * 0.5f, 1.0f) * Math.max(1f, maxSize);
+                if (i > 0 && lead > 0 && lead < r.text.length() && r.x > 0f
+                        && r.x >= leftTw / (float) TWIPS_PER_PT + floor) {
+                    leadTabTw = (int) Math.round(r.x * TWIPS_PER_PT);
+                    leadTabRun = i;
+                    break;
+                }
+                before += r.text.length();
+                maxSize = Math.max(maxSize, r.sizePt);
+            }
+        }
         // THE TICK IS PLACED BY A TAB STOP, NOT BY PADDING SPACES.
         //
         // It was placed by padding: `col` spaces, then the X. Measured on
@@ -7409,10 +7459,12 @@ public final class DocxWriter {
         //
         // A tab stop puts the X at the same x with ONE character instead of forty-eight.
         // w:pos is measured from the left margin, so it carries the paragraph's own w:ind.
-        int tickStopTw = tickTabTw(b, ctx);
         if (tickStopTw >= 0) {
             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+        } else if (leadTabTw >= 0) {
+            sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                    .append(leadTabTw).append("\"/></w:tabs>");
         }
         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
@@ -7423,9 +7475,11 @@ public final class DocxWriter {
         else if (p.align == 2) sb.append("<w:jc w:val=\"right\"/>");
         sb.append("</w:pPr>");
         int spacingTw = (p.align == 0 || placeByIndent) ? stretchTw(b) : 0;
-        for (PdfToWord.Run run : b.runs) {
+        for (int i = 0; i < b.runs.size(); i++) {
+            PdfToWord.Run run = b.runs.get(i);
             if (run.text.isEmpty()) continue;
-            runXml(sb, run, p.heading > 0, spacingTw, p.hidden);
+            if (i == leadTabRun) runXmlTabbed(sb, run, p.heading > 0, spacingTw, p.hidden);
+            else runXml(sb, run, p.heading > 0, spacingTw, p.hidden);
         }
         // A ticked checkbox the page DREW is written here, at the box's own column on this row,
         // by the tab stop above - see tickRuns.
@@ -7762,6 +7816,25 @@ public final class DocxWriter {
     /** One run with the properties the PDF drew it with. */
     private static void runXml(StringBuilder sb, PdfToWord.Run run) {
         runXml(sb, run, false);
+    }
+
+    /**
+     * The same run, with its leading spaces replaced by a {@code w:tab} to the paragraph's stop.
+     *
+     * <p>A space before the tab, not after it: Word discards white space immediately before a
+     * tab stop, so nothing moves on the page, and a reader that joins a paragraph's w:t
+     * elements (this project's own gate does) still sees the two words apart. That is the
+     * same pair flowRow writes, for the same reason.
+     */
+    private static void runXmlTabbed(StringBuilder sb, PdfToWord.Run run, boolean styleBold,
+                                     int spacingTw, boolean hidden) {
+        int lead = 0;
+        while (lead < run.text.length()
+                && (run.text.charAt(lead) == ' ' || run.text.charAt(lead) == '\t')) lead++;
+        PdfToWord.Run cut = new PdfToWord.Run(run.text.substring(lead), run.bold, run.italic,
+                run.sizePt, run.font, run.color);
+        sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+        runXml(sb, cut, styleBold, spacingTw, hidden);
     }
 
     private static void runXml(StringBuilder sb, PdfToWord.Run run, boolean styleBold) {

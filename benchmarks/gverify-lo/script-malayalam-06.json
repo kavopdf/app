@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render": "/scratch/tmp/lo-one-poyvkz6x/script-malayalam-06.pdf",
+  "render": "/scratch/tmp/lo-one-irp1_nks/script-malayalam-06.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -156,7 +156,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 90,
+      "render": 87,
       "ok": false
     },
     "44_header_footer": {
@@ -257,7 +257,7 @@
         {
           "page": 1,
           "unregistered": 17,
-          "worst_pt": 23.6
+          "worst_pt": 30.8
         }
       ]
     }
@@ -265,5 +265,5 @@
   "document": "script-malayalam-06",
   "name": "script-malayalam-06",
   "source_file": "/scratch/work/p2w/corpus/script-malayalam-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-poyvkz6x/script-malayalam-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-irp1_nks/script-malayalam-06.pdf"
 }

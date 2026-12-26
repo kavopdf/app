@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render": "/scratch/tmp/lo-one-xj6snxjn/eq-integral-04.pdf",
+  "render": "/scratch/tmp/lo-one-ged008il/eq-integral-04.pdf",
   "passed": 30,
   "total": 42,
   "failed": [
@@ -17,7 +17,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
     },
     "17_matched_runs": {
       "source": 191,
-      "render": 71,
+      "render": 73,
       "ok": false
     },
     "18_displacement": {
@@ -65,25 +65,25 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 25.4,
+        "med_dy": 22.6,
         "worst_dy": 215.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 71,
+        "runs_matched": 73,
         "pages": [
           {
             "page": 1,
-            "runs": 71,
-            "n_out": 53,
+            "runs": 73,
+            "n_out": 54,
             "budget": 4,
             "every_run_out": false,
             "worst_pt": 215.76,
             "worst_over_tolerance": 56.56
           }
         ],
-        "n_out": 53,
+        "n_out": 54,
         "out_runs": [
           {
             "abs_pt": 215.76,
@@ -134,6 +134,12 @@
             "text": "(6)"
           },
           {
+            "abs_pt": 83.47,
+            "dy": 83.47,
+            "size": 10.9,
+            "text": "r"
+          },
+          {
             "abs_pt": 79.17,
             "dy": 79.17,
             "size": 8.0,
@@ -144,12 +150,6 @@
             "dy": 75.99,
             "size": 10.9,
             "text": "1"
-          },
-          {
-            "abs_pt": 75.99,
-            "dy": 75.99,
-            "size": 10.9,
-            "text": "r"
           },
           {
             "abs_pt": 74.67,
@@ -365,7 +365,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 94,
+      "render": 95,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -375,7 +375,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 58,
+      "render": 59,
       "ok": false
     },
     "35_rotation": {
@@ -418,7 +418,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 82,
+      "render": 79,
       "ok": false
     },
     "44_header_footer": {
@@ -437,8 +437,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 0.6,
-      "render": 20,
+      "source": 0.7,
+      "render": 23,
       "ok": false
     },
     "48_image_area": {
@@ -512,13 +512,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 0.6,
-      "worst_unregistered": 20,
+      "worst_median_pt": 0.7,
+      "worst_unregistered": 23,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 20,
+          "unregistered": 23,
           "worst_pt": 140.2
         }
       ]
@@ -527,5 +527,5 @@
   "document": "eq-integral-04",
   "name": "eq-integral-04",
   "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
-  "render_file": "/scratch/tmp/lo-one-xj6snxjn/eq-integral-04.pdf"
+  "render_file": "/scratch/tmp/lo-one-ged008il/eq-integral-04.pdf"
 }

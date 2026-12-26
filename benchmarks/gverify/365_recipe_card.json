@@ -2,20 +2,19 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:42:44",
- "docxml": "6d84b4f28768fbed97495098696567a14dc3b4dd87b313592e380d27127d51c2",
- "passed": 39,
+ "at": "2026-12-26T11:42:22",
+ "docxml": "d090ff488826c3075b3c4c5453e25d6b68c619710e4ae0305d29a9d084b70645",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "47_margins",
   "60_text_column_right_edge"
  ],
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 0.4,
-  "worst_dy": 4.0,
+  "med_dy": 1.2,
+  "worst_dy": 17.4,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -25,15 +24,75 @@
    {
     "page": 1,
     "runs": 45,
-    "n_out": 6,
+    "n_out": 17,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 4.03,
-    "worst_over_tolerance": 1.35
+    "worst_pt": 17.42,
+    "worst_over_tolerance": 5.86
    }
   ],
-  "n_out": 6,
+  "n_out": 17,
   "out_runs": [
+   {
+    "abs_pt": 17.42,
+    "dy": 17.42,
+    "size": 8.5,
+    "text": "minutes. Serve hot with naan."
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "5."
+   },
+   {
+    "abs_pt": 16.23,
+    "dy": 16.23,
+    "size": 8.5,
+    "text": "Add the koftas, crush the kasuri methi o"
+   },
+   {
+    "abs_pt": 13.24,
+    "dy": 13.24,
+    "size": 8.5,
+    "text": "minutes."
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 8.5,
+    "text": "4."
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 8.5,
+    "text": "Add cream, garam masala, salt and 1 cup "
+   },
+   {
+    "abs_pt": 9.06,
+    "dy": 9.06,
+    "size": 8.5,
+    "text": "cook for 6 minutes."
+   },
+   {
+    "abs_pt": 7.87,
+    "dy": 7.87,
+    "size": 8.5,
+    "text": "3."
+   },
+   {
+    "abs_pt": 7.87,
+    "dy": 7.87,
+    "size": 8.5,
+    "text": "For the gravy, heat oil, add the tomato "
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "paper."
+   },
    {
     "abs_pt": 4.03,
     "dy": 4.03,
@@ -45,6 +104,18 @@
     "dy": 4.03,
     "size": 8.5,
     "text": "250 g"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 8.5,
+    "text": "2."
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 8.5,
+    "text": "Deep fry the balls on medium heat until "
    },
    {
     "abs_pt": 3.31,
@@ -59,12 +130,6 @@
     "text": "2 medium"
    },
    {
-    "abs_pt": 3.21,
-    "dy": 3.21,
-    "size": 8.5,
-    "text": "minutes. Serve hot with naan."
-   },
-   {
     "abs_pt": 3.09,
     "dy": -3.09,
     "size": 8.0,
@@ -72,6 +137,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

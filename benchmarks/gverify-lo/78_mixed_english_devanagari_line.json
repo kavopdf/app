@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render": "/scratch/tmp/lo-one-dh0xwfcj/78_mixed_english_devanagari_line.pdf",
+  "render": "/scratch/tmp/lo-one-xbpxogog/78_mixed_english_devanagari_line.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -11,7 +11,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -354,7 +354,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 4,
+      "render": 5,
       "ok": false
     },
     "48_image_area": {
@@ -429,12 +429,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 4,
+      "worst_unregistered": 5,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 4,
+          "unregistered": 5,
           "worst_pt": 36.8
         }
       ]
@@ -443,5 +443,5 @@
   "document": "78_mixed_english_devanagari_line",
   "name": "78_mixed_english_devanagari_line",
   "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
-  "render_file": "/scratch/tmp/lo-one-dh0xwfcj/78_mixed_english_devanagari_line.pdf"
+  "render_file": "/scratch/tmp/lo-one-xbpxogog/78_mixed_english_devanagari_line.pdf"
 }

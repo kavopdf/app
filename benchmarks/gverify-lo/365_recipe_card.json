@@ -1,14 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render": "/scratch/tmp/lo-one-o7jcrec9/365_recipe_card.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-2r50y0io/365_recipe_card.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "47_margins",
-    "60_text_column_right_edge"
+    "18_displacement"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -218,8 +216,8 @@
       }
     },
     "23_line_pitch": {
-      "source": 16.0,
-      "render": 17.7,
+      "source": 17.0,
+      "render": 19.3,
       "ok": true
     },
     "25_invisible_text": {
@@ -327,8 +325,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 5,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "48_image_area": {
       "source": 37400,
@@ -389,9 +387,9 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
+      "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "61_blank_not_filled": {
       "source": 0,
@@ -402,19 +400,13 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 5,
+      "worst_unregistered": 0,
       "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 5,
-          "worst_pt": 2.0
-        }
-      ]
+      "indent_bad": []
     }
   },
   "document": "365_recipe_card",
   "name": "365_recipe_card",
   "source_file": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-o7jcrec9/365_recipe_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-2r50y0io/365_recipe_card.pdf"
 }

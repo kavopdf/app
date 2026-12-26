@@ -2,8 +2,8 @@
  "name": "041122-Account_Opening_Form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T08:47:08",
- "docxml": "77a7e393847946af95d9f22cd2a2e66a7a4c71bdc32e774c7039e1d3f971b3d4",
+ "at": "2026-12-26T11:45:34",
+ "docxml": "8c207e78e62992bf3a9a572b86427c535ef08e9f15729a6e45bb4d20cbd7eea9",
  "passed": 26,
  "total": 47,
  "failed": [
@@ -374,6 +374,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

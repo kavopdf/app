@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render": "/scratch/tmp/lo-one-68gxs117/eq-inline-01.pdf",
+  "render": "/scratch/tmp/lo-one-knp9nhku/eq-inline-01.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -148,12 +148,6 @@
             "abs_pt": 49.43,
             "dy": 49.43,
             "size": 10.9,
-            "text": "\u03c0r"
-          },
-          {
-            "abs_pt": 49.43,
-            "dy": 49.43,
-            "size": 10.9,
             "text": "2"
           },
           {
@@ -161,6 +155,12 @@
             "dy": 42.86,
             "size": 8.0,
             "text": "1"
+          },
+          {
+            "abs_pt": 42.53,
+            "dy": 42.53,
+            "size": 8.0,
+            "text": "2"
           },
           {
             "abs_pt": 40.18,
@@ -172,13 +172,19 @@
             "abs_pt": 38.57,
             "dy": 38.57,
             "size": 10.9,
+            "text": "time"
+          },
+          {
+            "abs_pt": 38.57,
+            "dy": 38.57,
+            "size": 10.9,
             "text": "at"
           },
           {
-            "abs_pt": 34.8,
-            "dy": 34.8,
-            "size": 8.0,
-            "text": "2"
+            "abs_pt": 35.88,
+            "dy": 35.88,
+            "size": 10.9,
+            "text": "\u03c0r"
           },
           {
             "abs_pt": 25.69,
@@ -233,12 +239,6 @@
             "dy": 8.18,
             "size": 10.9,
             "text": "="
-          },
-          {
-            "abs_pt": 8.18,
-            "dy": 8.18,
-            "size": 10.9,
-            "text": "\u03c0r"
           },
           {
             "abs_pt": 8.18,
@@ -343,7 +343,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 80,
+      "render": 81,
       "ok": false
     },
     "35_rotation": {
@@ -386,7 +386,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 55,
+      "render": 59,
       "ok": false
     },
     "44_header_footer": {
@@ -405,8 +405,8 @@
       "ok": true
     },
     "47_margins": {
-      "source": 7.4,
-      "render": 80,
+      "source": 6.6,
+      "render": 79,
       "ok": false
     },
     "48_image_area": {
@@ -480,13 +480,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 7.4,
-      "worst_unregistered": 80,
+      "worst_median_pt": 6.6,
+      "worst_unregistered": 79,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 80,
+          "unregistered": 79,
           "worst_pt": 264.4
         }
       ]
@@ -495,5 +495,5 @@
   "document": "eq-inline-01",
   "name": "eq-inline-01",
   "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-68gxs117/eq-inline-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-knp9nhku/eq-inline-01.pdf"
 }

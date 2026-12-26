@@ -77,6 +77,16 @@ public final class PdfToWord {
         public final String font;
         /** 0xRRGGBB, or -1 when the page draws this run in the default black. */
         public final int color;
+        /**
+         * Page x of this run's FIRST VISIBLE glyph, or -1 when the pass did not measure it.
+         *
+         * <p>A run that opens with spaces is placed by whatever the renderer's space glyph
+         * advances, and the substituted face's space is not the page's: measured on
+         * 365_recipe_card, "1." then " Mix the grated paneer..." is drawn at x=54.00 and the
+         * render puts the text at 51.99, 2.01 pt left, on all five METHOD steps. The x the
+         * page used is a position, so it is what the writer can state.
+         */
+        public float x = -1f;
 
         Run(String text, boolean bold, boolean italic, float sizePt) {
             this(text, bold, italic, sizePt, "", -1);
@@ -6302,8 +6312,10 @@ public final class PdfToWord {
                 Run p = out.get(out.size() - 1);
                 if (p.bold == r.bold && p.italic == r.italic && p.color == r.color
                         && Math.abs(p.sizePt - r.sizePt) < 0.01f && p.font.equals(r.font)) {
-                    out.set(out.size() - 1, new Run(p.text + r.text, p.bold, p.italic,
-                            p.sizePt, p.font, p.color));
+                    Run joined = new Run(p.text + r.text, p.bold, p.italic,
+                            p.sizePt, p.font, p.color);
+                    joined.x = p.x;
+                    out.set(out.size() - 1, joined);
                     continue;
                 }
             }
@@ -6327,6 +6339,7 @@ public final class PdfToWord {
         String curKey = null;
         Glyph first = null, prev = null;
         char lastOut = 0;
+        float runInkX = -1f;
         for (Glyph g : line.glyphs) {
             String key = g.bold + "|" + g.italic + "|" + Math.round(g.size * 4f) + "|"
                     + g.font + "|" + g.color;
@@ -6334,11 +6347,14 @@ public final class PdfToWord {
                 curKey = key;
                 first = g;
             } else if (!key.equals(curKey)) {
-                out.add(new Run(cur.toString(), first.bold, first.italic, first.size,
-                        first.font, first.color));
+                Run done = new Run(cur.toString(), first.bold, first.italic, first.size,
+                        first.font, first.color);
+                done.x = runInkX;
+                out.add(done);
                 cur.setLength(0);
                 curKey = key;
                 first = g;
+                runInkX = -1f;
             }
             if (prev != null) {
                 float gap = g.x - (prev.x + prev.width);
@@ -6348,13 +6364,16 @@ public final class PdfToWord {
                     lastOut = ' ';
                 }
             }
+            if (runInkX < 0f && g.text != null && !g.text.trim().isEmpty()) runInkX = g.x;
             cur.append(g.text);
             if (g.text != null && !g.text.isEmpty()) lastOut = g.text.charAt(g.text.length() - 1);
             prev = g;
         }
         if (first != null) {
-            out.add(new Run(cur.toString(), first.bold, first.italic, first.size,
-                    first.font, first.color));
+            Run done = new Run(cur.toString(), first.bold, first.italic, first.size,
+                    first.font, first.color);
+            done.x = runInkX;
+            out.add(done);
         }
         StringBuilder all = new StringBuilder();
         for (Run r : out) all.append(r.text);

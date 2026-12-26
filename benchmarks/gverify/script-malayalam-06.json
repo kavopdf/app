@@ -2,8 +2,8 @@
  "name": "script-malayalam-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:57:09",
- "docxml": "2bc43e45def80d848874775aed0a2a877f53193effcc68592b791ff73467689a",
+ "at": "2026-12-26T11:47:54",
+ "docxml": "a10b6a2975f13bf79ba6e305424eace79aa82727fd08ed20b0d52b2b6ef61065",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -16,8 +16,8 @@
  "want": 1,
  "pages": 1,
  "displacement": {
-  "med_dy": 91.0,
-  "worst_dy": 405.3,
+  "med_dy": 91.6,
+  "worst_dy": 405.8,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -30,159 +30,159 @@
     "n_out": 31,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 405.26,
-    "worst_over_tolerance": 92.63
+    "worst_pt": 405.79,
+    "worst_over_tolerance": 92.75
    }
   ],
   "n_out": 31,
   "out_runs": [
    {
-    "abs_pt": 405.26,
-    "dy": 405.26,
+    "abs_pt": 405.79,
+    "dy": 405.79,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 221.16,
-    "dy": 221.16,
+    "abs_pt": 221.69,
+    "dy": 221.69,
     "size": 11.0,
     "text": "\u0d2a\u0d30\u0d3f\u0d2a\u0d3e\u0d1f\u0d3f\u0d15\u0d7e \u0d28\u0d1f\u0d24\u0d4d\u0d24\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d \u0d05\u0d35\u0d7c \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d3f"
    },
    {
-    "abs_pt": 206.8,
-    "dy": 206.8,
+    "abs_pt": 207.32,
+    "dy": 207.32,
     "size": 11.0,
     "text": "\u0d35\u0d30\u0d41\u0d02 \u0d26\u0d3f\u0d35\u0d38\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d7d \u0d38\u0d4d\u0d15\u0d42\u0d33\u0d41\u0d15\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d06\u0d36\u0d41\u0d2a\u0d24\u0d4d\u0d30"
    },
    {
-    "abs_pt": 206.8,
-    "dy": 206.8,
+    "abs_pt": 207.32,
+    "dy": 207.32,
     "size": 11.0,
     "text": "\u0d3f \u0d2a\u0d30\u0d3f\u0d38\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d38\u0d2e\u0d3e\u0d28\u0d2e\u0d3e\u0d2f \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
    },
    {
-    "abs_pt": 193.16,
-    "dy": 193.16,
+    "abs_pt": 193.68,
+    "dy": 193.68,
     "size": 11.0,
     "text": "\u0d35\u0d7c\u0d24\u0d4d\u0d24\u0d15\u0d7c\u0d15\u0d4d\u0d15\u0d4d \u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d28\u0d28\u0d4d\u0d26\u0d3f \u0d05\u0d31\u0d3f"
    },
    {
-    "abs_pt": 193.16,
-    "dy": 193.16,
+    "abs_pt": 193.68,
+    "dy": 193.68,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 178.22,
-    "dy": 178.22,
+    "abs_pt": 178.74,
+    "dy": 178.74,
     "size": 11.0,
     "text": "\u0d05\u0d35\u0d7c \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 178.22,
-    "dy": 178.22,
+    "abs_pt": 178.74,
+    "dy": 178.74,
     "size": 11.0,
     "text": "\u0d24\u0d4d\u0d2f\u0d3e\u0d36 \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 178.22,
-    "dy": 178.22,
+    "abs_pt": 178.74,
+    "dy": 178.74,
     "size": 11.0,
     "text": "\u0d15\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
    },
    {
-    "abs_pt": 163.28,
-    "dy": 163.28,
+    "abs_pt": 163.81,
+    "dy": 163.81,
     "size": 11.0,
     "text": "\u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
    },
    {
-    "abs_pt": 163.28,
-    "dy": 163.28,
+    "abs_pt": 163.81,
+    "dy": 163.81,
     "size": 12.5,
     "text": ". "
    },
    {
-    "abs_pt": 163.28,
-    "dy": 163.28,
+    "abs_pt": 163.81,
+    "dy": 163.81,
     "size": 11.0,
     "text": "\u0d2a\u0d2a\u0d4a\u0d24\u0d41\u0d1c\u0d28\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d38\u0d39\u0d15\u0d30\u0d23\u0d02 \u0d09\u0d23\u0d4d\u0d1f\u0d3e\u0d2f\u0d3e\u0d7d \u0d2a\u0d26\u0d4d\u0d27\u0d24\u0d3f \u0d35\u0d3f"
    },
    {
-    "abs_pt": 148.92,
-    "dy": 148.92,
+    "abs_pt": 149.44,
+    "dy": 149.44,
     "size": 11.0,
     "text": "\u0d19\u0d4d\u0d19\u0d7e \u0d06\u0d30\u0d02\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
    },
    {
-    "abs_pt": 120.34,
-    "dy": 120.34,
+    "abs_pt": 120.86,
+    "dy": 120.86,
     "size": 11.0,
     "text": "\u0d38\u0d28\u0d4d\u0d28\u0d26\u0d4d\u0d27\u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 105.4,
-    "dy": 105.4,
+    "abs_pt": 105.93,
+    "dy": 105.93,
     "size": 11.0,
     "text": "\u0d28\u0d7d\u0d15\u0d23\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
    },
    {
-    "abs_pt": 91.04,
-    "dy": 91.04,
+    "abs_pt": 91.56,
+    "dy": 91.56,
     "size": 11.0,
     "text": "\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 87.02,
-    "dy": 87.02,
+    "abs_pt": 87.54,
+    "dy": 87.54,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 77.4,
-    "dy": 77.4,
+    "abs_pt": 77.92,
+    "dy": 77.92,
     "size": 11.0,
     "text": "\u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 77.4,
-    "dy": 77.4,
+    "abs_pt": 77.92,
+    "dy": 77.92,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 49.97,
-    "dy": 49.97,
+    "abs_pt": 50.49,
+    "dy": 50.49,
     "size": 11.0,
     "text": "\u0d3e\u0d2e\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d15\u0d34\u0d3f\u0d1e\u0d4d\u0d1e \u0d06\u0d34\u0d4d\u0d1a \u0d12\u0d30\u0d41 \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
    },
    {
-    "abs_pt": 42.38,
-    "dy": 42.38,
+    "abs_pt": 42.9,
+    "dy": 42.9,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 36.9,
-    "dy": 36.9,
+    "abs_pt": 37.43,
+    "dy": 37.43,
     "size": 11.0,
     "text": "\u0d24\u0d3f\u0d30\u0d41\u0d35\u0d28\u0d28\u0d4d\u0d24\u0d2a\u0d41\u0d30\u0d02 "
    },
    {
-    "abs_pt": 36.9,
-    "dy": 36.9,
+    "abs_pt": 37.43,
+    "dy": 37.43,
     "size": 9.5,
     "text": "\u00b7"
    },
    {
-    "abs_pt": 36.9,
-    "dy": 36.9,
+    "abs_pt": 37.43,
+    "dy": 37.43,
     "size": 11.0,
     "text": " \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 36.9,
-    "dy": 36.9,
+    "abs_pt": 37.43,
+    "dy": 37.43,
     "size": 11.0,
     "text": "\u0d24\u0d3f\u0d28\u0d3f\u0d27\u0d3f"
    },
@@ -193,8 +193,8 @@
     "text": "\u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23 \u0d2f\u0d1c\u0d4d\u0d1e\u0d02 \u0d35\u0d3f\u0d1c\u0d2f\u0d15\u0d30\u0d2e\u0d3e\u0d2f\u0d3f \u0d2a\u0d42\u0d7c\u0d24\u0d4d\u0d24\u0d3f\u0d2f\u0d3e\u0d2f\u0d3f"
    },
    {
-    "abs_pt": 17.4,
-    "dy": -17.4,
+    "abs_pt": 16.88,
+    "dy": -16.88,
     "size": 12.5,
     "text": "."
    },
@@ -224,6 +224,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

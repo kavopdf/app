@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render": "/scratch/tmp/lo-one-8igdc3bt/76_devanagari_table.pdf",
+  "render": "/scratch/tmp/lo-one-otssq512/76_devanagari_table.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "34a_span_size_match",
     "47_margins"
   ],
-  "engine": "86cd59adce42ed88",
+  "engine": "658d89848a3cca19",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -315,5 +315,5 @@
   "document": "76_devanagari_table",
   "name": "76_devanagari_table",
   "source_file": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-8igdc3bt/76_devanagari_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-otssq512/76_devanagari_table.pdf"
 }

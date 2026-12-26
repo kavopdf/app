@@ -2,8 +2,8 @@
  "name": "academic-paper-ieee-2col-abstract",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T09:48:58",
- "docxml": "dd19099b141f07fdfed1ea7df4ebb5abb92ec857a37c8b01a656643f75f9a2c7",
+ "at": "2026-12-26T11:43:01",
+ "docxml": "219e1a34ae3c6342c7171b9b1ae32034e90a85eea91117d07b29081e35225d16",
  "passed": 38,
  "total": 47,
  "failed": [
@@ -20,9 +20,9 @@
  "want": 2,
  "pages": 2,
  "displacement": {
-  "med_dy": -40.8,
+  "med_dy": -36.0,
   "worst_dy": 144.9,
-  "med_dx": -0.3,
+  "med_dx": -0.2,
   "bad_pages": [
    0,
    1
@@ -44,8 +44,8 @@
     "n_out": 63,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 116.22,
-    "worst_over_tolerance": 41.51
+    "worst_pt": 111.42,
+    "worst_over_tolerance": 39.79
    }
   ],
   "n_out": 81,
@@ -75,8 +75,8 @@
     "text": "archive of IEEE conference proceedings, "
    },
    {
-    "abs_pt": 116.22,
-    "dy": -116.22,
+    "abs_pt": 111.42,
+    "dy": -111.42,
     "size": 8.0,
     "text": "2"
    },
@@ -105,16 +105,10 @@
     "text": "document conversion, reading order, colu"
    },
    {
-    "abs_pt": 94.72,
-    "dy": -94.72,
+    "abs_pt": 89.92,
+    "dy": -89.92,
     "size": 7.4,
     "text": "TR-2023-04, Document Engineering Group, "
-   },
-   {
-    "abs_pt": 91.44,
-    "dy": -91.44,
-    "size": 7.4,
-    "text": "[6] P. Nair, \"Line-level reordering for "
    },
    {
     "abs_pt": 89.43,
@@ -123,22 +117,22 @@
     "text": "the method fails."
    },
    {
-    "abs_pt": 89.29,
-    "dy": -89.29,
+    "abs_pt": 86.64,
+    "dy": -86.64,
+    "size": 7.4,
+    "text": "[6] P. Nair, \"Line-level reordering for "
+   },
+   {
+    "abs_pt": 84.49,
+    "dy": -84.49,
     "size": 7.4,
     "text": "2002, pp. 188\u2013199."
    },
    {
-    "abs_pt": 86.01,
-    "dy": -86.01,
+    "abs_pt": 81.2,
+    "dy": -81.2,
     "size": 7.4,
     "text": "[5] T. Breuel, \"Two geometric algorithms"
-   },
-   {
-    "abs_pt": 83.86,
-    "dy": -83.86,
-    "size": 7.4,
-    "text": "in Proc. ACL, 2021, pp. 88\u201397."
    },
    {
     "abs_pt": 80.83,
@@ -147,22 +141,22 @@
     "text": "the number of pages requiring manual cor"
    },
    {
-    "abs_pt": 80.58,
-    "dy": -80.58,
+    "abs_pt": 79.06,
+    "dy": -79.06,
+    "size": 7.4,
+    "text": "in Proc. ACL, 2021, pp. 88\u201397."
+   },
+   {
+    "abs_pt": 75.77,
+    "dy": -75.77,
     "size": 7.4,
     "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
    },
    {
-    "abs_pt": 78.43,
-    "dy": -78.43,
+    "abs_pt": 73.62,
+    "dy": -73.62,
     "size": 7.4,
     "text": "2020."
-   },
-   {
-    "abs_pt": 74.69,
-    "dy": -74.69,
-    "size": 7.4,
-    "text": "scanned periodicals,\" Int. J. Document A"
    },
    {
     "abs_pt": 72.23,
@@ -171,34 +165,16 @@
     "text": "documents the median line ordering accur"
    },
    {
-    "abs_pt": 72.04,
-    "dy": -72.04,
-    "size": 7.6,
-    "text": "TABLE I."
-   },
-   {
-    "abs_pt": 72.04,
-    "dy": -72.04,
-    "size": 7.6,
-    "text": " Line ordering accuracy by document clas"
-   },
-   {
-    "abs_pt": 71.41,
-    "dy": -71.41,
-    "size": 7.4,
-    "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
-   },
-   {
     "abs_pt": 70.23,
     "dy": -70.23,
     "size": 8.9,
     "text": "positive rate under three per cent on ou"
    },
    {
-    "abs_pt": 69.26,
-    "dy": -69.26,
+    "abs_pt": 69.89,
+    "dy": -69.89,
     "size": 7.4,
-    "text": "documents with complex layouts,\" in Proc"
+    "text": "scanned periodicals,\" Int. J. Document A"
    },
    {
     "abs_pt": 68.6,
@@ -207,16 +183,28 @@
     "text": "the full text width before it will cut a"
    },
    {
+    "abs_pt": 68.36,
+    "dy": -68.36,
+    "size": 7.6,
+    "text": "TABLE I."
+   },
+   {
+    "abs_pt": 68.36,
+    "dy": -68.36,
+    "size": 7.6,
+    "text": " Line ordering accuracy by document clas"
+   },
+   {
     "abs_pt": 66.97,
     "dy": -66.97,
     "size": 8.9,
     "text": "whitespace run of at least 2.4 times the"
    },
    {
-    "abs_pt": 65.98,
-    "dy": -65.98,
+    "abs_pt": 66.61,
+    "dy": -66.61,
     "size": 7.4,
-    "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+    "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
    },
    {
     "abs_pt": 65.35,
@@ -225,10 +213,10 @@
     "text": "have continued. In practice the detector"
    },
    {
-    "abs_pt": 63.83,
-    "dy": -63.83,
+    "abs_pt": 64.46,
+    "dy": -64.46,
     "size": 7.4,
-    "text": "112\u2013121."
+    "text": "documents with complex layouts,\" in Proc"
    },
    {
     "abs_pt": 63.72,
@@ -249,16 +237,22 @@
     "text": "The approach has an obvious cost: band b"
    },
    {
+    "abs_pt": 61.17,
+    "dy": -61.17,
+    "size": 7.4,
+    "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+   },
+   {
     "abs_pt": 60.47,
     "dy": -60.47,
     "size": 8.9,
     "text": "because the failure is now structural ra"
    },
    {
-    "abs_pt": 60.1,
-    "dy": -60.1,
+    "abs_pt": 59.03,
+    "dy": -59.03,
     "size": 7.4,
-    "text": "reading order,\" in Proc. ACM Symp. Docum"
+    "text": "112\u2013121."
    },
    {
     "abs_pt": 58.84,
@@ -273,25 +267,31 @@
     "text": "reduces variance: on the 39 pages with a"
    },
    {
-    "abs_pt": 56.81,
-    "dy": -56.81,
-    "size": 7.4,
-    "text": "[1] B. Lovegrove and D. Brailsford, \"A m"
-   },
-   {
     "abs_pt": 55.59,
     "dy": -55.59,
     "size": 8.9,
     "text": "two-column case with a spanning element."
    },
    {
-    "abs_pt": 55.3,
-    "dy": -55.3,
-    "size": 9.2,
-    "text": "References"
+    "abs_pt": 55.29,
+    "dy": -55.29,
+    "size": 7.4,
+    "text": "reading order,\" in Proc. ACM Symp. Docum"
+   },
+   {
+    "abs_pt": 53.97,
+    "dy": -53.97,
+    "size": 8.9,
+    "text": "largest exactly where the baseline is we"
+   },
+   {
+    "abs_pt": 53.37,
+    "dy": 53.37,
+    "size": 8.4,
+    "text": "The extraction of reading order from mul"
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "658d89848a3cca19",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }
