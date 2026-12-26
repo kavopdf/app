@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 09:57 → running IST · 58 min**
+**26 Dec 2026 · slot 09:57 → running IST · 1h 28m**
 
 
 ## Clean count
@@ -11,10 +11,9 @@
 | | |
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
-| **Clean - every check offered, derived by truthnow.py** | **0** of 244 |
+| **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 42ec78fe9ea2afef |
-| Age of that measurement | 10 min |
-| STALE | 28 row(s) carry a different engine |
+| Age of that measurement | 1 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -26,14 +25,13 @@
 
 | Check-instances passing | **9818** of 10639 (92.3%) on 244 documents |
 | Check-instances still failing | **821** |
-| Kept attempts vs documents clean | **25** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 0 were scored on the check code in the tree (sha1:a0450d9e7); the other -28 carry a verdict from an older check code |
+| Kept attempts vs documents clean | **25** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:a0450d9e7); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.4 h ago vs nothing re-measures it on a schedule; charter: FIXER-BRIEF says: today       28 clean of 243 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       0 clean of 2 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (57 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 243 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 244 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Queued for re-measure | gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.58%** — mean 6.71 → 14.94 |
@@ -57,6 +55,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -127,7 +127,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-26 04:31** - 6.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-26 11:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **240** (98.4%) |
 | Failing at least one check | **4** |
@@ -142,12 +142,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → running · 58 min |
+| Slot window | 09:57 → running · 1h 28m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 155 |
-| Longest silence | **10.3 min** — from 10:44:33, after `score-slice: scoring, 130 s in` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **21 min of 58 = 37%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 157 |
+| Longest silence | **12.4 min** — from 10:57:07, after `re-measuring the Google leg on the new engine (gverify --plan 0 --rest` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **34 min of 72 = 48%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -155,11 +155,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `###################` |
-| other - not attributed to a tool | **5 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 18m** | `####################` |
+| other - not attributed to a tool | **5 min** | `#` |
 
-The unattributed row is 15 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 119 min, found dead, no beat`
 - `Stage B: verifying the 25 Dec FOOTERGAP landing against the p2w table - form16-part-b share@5 reads 33.86 on t`
@@ -176,9 +176,9 @@ The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 145. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 144. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 145 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
