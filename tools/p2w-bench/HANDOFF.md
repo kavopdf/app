@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 142 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-07 | defect-group:colour | A | which of the 19 open frozen rows is closest to closable, and what is u | 21:49 | 22:12 | landed | FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
-| gverB-01 | gverify:docxml | B | does collect() stamp the bytes it measured, and where else does the re | 21:49 | 22:12 | landed | FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
 | defeA-08 | defect-group-big:text-position | A | the 8 refuted attempts and one untried arm (per-face em, cell path onl | 23:43 | 23:12 | running |  |
 | defeB-08 | defect-group-big:ledger | B | all 7 attempts were instrument fixes; no corpus patch ever applied; 3  | 23:43 | 23:12 | running |  |
 | defeB-01 | defect-group-big:gate | B | is the frozen snapshot count right and are any of the 18 open rows alr | 01:33 | split ledger keys found | landed | FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | headnext-arm-01 | header-footer | next-arm | is there ONE untried lever left for the 29 documents still failing 44_ | 04:32 | 04:38 | landed | tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md |
 | char44audit-01 | chars-missing | 44 single-page audit | what fails 44_header_footer on the 13 single-page documents of the 29 | 05:33 | dropped clause, footPart already runs, txbx hoist named | landed | FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md |
 | chartxbxhoist-01 | chars-missing | txbx hoist scope | is a scoped wps:txbx text hoist an untried evidence-backed arm | 05:33 | yes - 07DEC patch applies at HEAD, stamp flag + single-line scope untried | landed | FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md |
+| charA-01 | chars-missing | A | is there one guard (page-slack gate and/or placement guard) that makes | 12:26 | 12:10 | landed | FINDINGS/26DEC-charsmissing-attempt-7-guard-read-agent.md |
+| encoB-01 | encoding | B | is the /ActualText census rewrite one change to verify_txt.py, and is  | 12:26 | 12:10 | landed | FINDINGS/26DEC-encoding-actualtext-insertion-rule-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:11` agent deployed: defect-group-big:gate / A - which check each of the 5 arm-loss documents lost, and whether one paragraph pro
-- `08:11` agent deployed: defect-group-big:gate / B - why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower sco
-- `08:11` agent landed: defect-group-big:gate / A -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md
-- `08:12` agent landed: defect-group-big:gate / B -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md
 - `08:12` agent landed: defeB-03 /  -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md
 - `09:48` agent deployed: defect-group-big:measurement / A - why does a fresh variant-convert build differ from the product on table-across-p
 - `09:48` agent deployed: defect-group-big:chars-missing / B - what is the one unrefuted engine change in the chars-missing group
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:33` agent deployed: chars-missing / txbx hoist scope - is a scoped wps:txbx text hoist an untried evidence-backed arm
 - `05:33` agent landed: chars-missing / 44 single-page audit -> FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md
 - `05:33` agent landed: chars-missing / txbx hoist scope -> FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md
+- `12:26` agent deployed: chars-missing / A - is there one guard (page-slack gate and/or placement guard) that makes attempt 6
+- `12:26` agent deployed: encoding / B - is the /ActualText census rewrite one change to verify_txt.py, and is the insert
+- `12:26` agent landed: chars-missing / A -> FINDINGS/26DEC-charsmissing-attempt-7-guard-read-agent.md
+- `12:26` agent landed: encoding / B -> FINDINGS/26DEC-encoding-actualtext-insertion-rule-agent.md
 
 ## Where the rest of the state lives
 
