@@ -4448,3 +4448,4 @@
 {"t": 1798275392.4506373, "ist": "14:26:32", "ev": "beat", "d": "p2w.py: scoring 325_demat_holdings_statement (8 in this pass)"}
 {"t": 1798275404.2953131, "ist": "14:26:44", "ev": "beat", "d": "p2w.py: scoring 32_serif_nondefault_body (10 in this pass)"}
 {"t": 1798275417.665685, "ist": "14:26:57", "ev": "beat", "d": "p2w.py: scoring 331_pid_diagram (12 in this pass)"}
+{"t": 1798275440.241215, "ist": "14:27:20", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (2 in this pass)"}
