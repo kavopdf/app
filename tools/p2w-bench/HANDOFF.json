@@ -3,30 +3,6 @@
   {
    "angle": "A",
    "class": "defect-group-big:ledger",
-   "deployed": "04:39",
-   "deployed_at": "2026-12-25T04:39",
-   "expected": "",
-   "finding": "two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split",
-   "id": "defeA-01",
-   "landed_at": "2026-12-25T04:39",
-   "question": "are the 18 frozen rows' attempt counts keyed correctly - split keys, missing keys, limit by kind",
-   "status": "landed"
-  },
-  {
-   "angle": "A",
-   "class": "defect-group-big:chars-missing",
-   "deployed": "04:39",
-   "deployed_at": "2026-12-25T04:39",
-   "expected": "",
-   "finding": "levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far)",
-   "id": "defeA-02",
-   "landed_at": "2026-12-25T04:39",
-   "question": "which of chars-missing/column/field/margin has a concrete untried engine lever in its newest FINDINGS",
-   "status": "landed"
-  },
-  {
-   "angle": "A",
-   "class": "defect-group-big:ledger",
    "deployed": "05:17",
    "deployed_at": "2026-12-25T05:17",
    "expected": "05:00",
@@ -283,6 +259,28 @@
    "finding": "tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md",
    "deployed_at": "2026-12-26T15:30",
    "landed_at": "2026-12-26T15:31"
+  },
+  {
+   "id": "defeA-05",
+   "class": "defect-group-big:stamp",
+   "angle": "A",
+   "question": "which of the 9 open frozen rows closes by a measurement already in the stores (annotation precedent)",
+   "expected": "17:20",
+   "deployed": "17:32",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-26T17:32"
+  },
+  {
+   "id": "defeB-01",
+   "class": "defect-group-big:stamp",
+   "angle": "B",
+   "question": "is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the google_safe mark",
+   "expected": "17:35",
+   "deployed": "17:32",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-26T17:32"
   }
  ],
  "context": "STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 11 still open (was 12). 26 Dec run closed defect-group-big:header-footer at 10/10 (SKIPPED at limit) with attempt 10: the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit) - attempt 7's cap never bounded them. Variant A (engine 7546cb2ee2858d58, 16 docxml moved): 4 GAINED 44_header_footer (bank-statement-5-pages 43->44, form16-part-b 44->45, mutual-fund-statement 42->43, table-across-page-break-repeated-header 44->45) with 0 page-count change on those 4, but 3 NEW REFUSALS (041122-Account_Opening_Form 12p for 9, Account_Opening_Form_Fillable_filled 13p for 9, itr-computation-with-slab-table 2p for 1) and 382_architecture_diagram 40->39. Variant B (cap AUTOSCOPE-PAY + owed gap only; engine 2493c4306515db81): 2 gained, 0 lost, the same two nine-page forms still refused. Both reverted; engine 108b18688a15b3fc; regress.py --check PASS. Two agent reads landed: (1) the 13 single-page 44 documents fail the check's DROPPED clause (text never reaches Google's export) and footPart() already runs on all 13; (2) the scoped wps:txbx text hoist is the untried arm for defect-group-big:chars-missing (3/10) - FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch still applies cleanly at HEAD, site DocxWriter.java:8804 before 'int id = ctx.shapeSeq++', untried narrowings = the hoistable stamp flag (07DEC:68-73) and single-line/no-fill box (364_EVENT_TICKET 09DEC:136-137), ceiling 33 of 50 box-carriers clear 04 but 0 documents go clean on it alone. NEXT: that scoped hoist on defect-group-big:chars-missing (attempt 4/10).",
@@ -396,17 +394,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 140 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire",
  "next_class": "",
  "notes": [
-  {
-   "at": "19:40",
-   "text": "agent landed: field / A -> FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md"
-  },
-  {
-   "at": "21:49",
-   "text": "agent deployed: defect-group:colour / A - which of the 19 open frozen rows is closest to closable, and what is untried on "
-  },
   {
    "at": "21:49",
    "text": "agent deployed: gverify:docxml / B - does collect() stamp the bytes it measured, and where else does the record ident"
@@ -638,6 +628,14 @@
   {
    "at": "15:31",
    "text": "agent landed: defect-group-big:stamp / stampA -> tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md"
+  },
+  {
+   "at": "17:32",
+   "text": "agent deployed: defect-group-big:stamp / A - which of the 9 open frozen rows closes by a measurement already in the stores (a"
+  },
+  {
+   "at": "17:32",
+   "text": "agent deployed: defect-group-big:stamp / B - is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the goo"
   }
  ],
  "plan": "",
