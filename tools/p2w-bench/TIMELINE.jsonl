@@ -4179,3 +4179,4 @@
 {"t": 1798260636.1128929, "ist": "10:20:36", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (8 in this pass)"}
 {"t": 1798260644.0127318, "ist": "10:20:44", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (10 in this pass)"}
 {"t": 1798260651.8702788, "ist": "10:20:51", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (12 in this pass)"}
+{"t": 1798260659.738357, "ist": "10:20:59", "ev": "beat", "d": "p2w.py: scoring electricity-bill (2 in this pass)"}
