@@ -1041,3 +1041,19 @@ agent measured 20 candidate properties over the 17 loss documents and found 0 se
 run's attempt 8 closes the other named narrowing. No blocker stops the build or Drive: the JDK is
 at /scratch/work/.p2w-jdk, `build-engine.sh` 7 s, `corpus-convert.py` 1.8-3.7 min, and gcheck drove
 Google on 33 documents this run (4 releases created, 0 failures).
+
+## Watchdog pass, 26 Dec 21:11 IST — nothing stopped; fixer slot live on a fresh claim; truthnow STALE (216 min, limit 180); trend flat on Google clean; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine 658d89848a3cca19, measured 216 min ago - STALE against the 180-minute limit. Do not quote it as the current count. The newest measurement is the 17:36 IST restamp that followed the margin landing (11:59 UTC).
+
+**Stages (health.py; health.py --stalled exits 0, "nothing is stopped").** measure-google done 244 of 244, 3.6 h; matrix done 244 of 244, 3.6 h; classify superseded, 1.7 h; fix moving, 4 attempt(s) in 3 h, 0.3 h; txt moving, 241 clean, 3 failing, 3.6 h. round.py --phase: fix, round 1 of 3, 139 open classes.
+
+**The fixer slot is live - no release.** ROUND.json agents_for_claim is 15:30:52 UTC (21:00:52 IST), 8 min old at this pass; status.py reads SILENT because there is no beacon yet on the fresh claim. A claim age is not evidence a run died. round.py --release-fixer --force was NOT called. round.py --reopen is not applicable (phase is fix).
+
+**Wasted slots (STEP 2b).** RUN-HISTORY.json: the last two closed records both carry produced_nothing true - 18:56 -> never, "killed - never released the slot", 30.0 min, 1 attempt, 0 documents improved; 17:54 -> 18:26, "released the slot itself (forced)", 31.8 min, 1 attempt, 0 documents improved. The 14:31 UTC slot (20:01 IST) released at 15:25 UTC and left its BLOCKERS entry and report (commits 92b099e9a, 4004e51b1) but wrote no RUN-HISTORY record. The last slot that improved a document is 18:56 on 24 Dec.
+
+**Trend (STEP 2).** progress.py appended nothing - the 2026-12-26 row already existed. 25 -> 26 Dec: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 161 -> 160, .txt failing 4 -> 3. Google clean did not move.
+
+**Stall decision (STEP 5, stands).** The last slot that improved a document is 18:56 on 24 Dec; this pass is 50 h later. The approach was decided wrong on 25 Dec: the gate makes the frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is NOT met: Google clean 28 -> 28; snapshot.py holds 68 frozen, 8 still open (the margin row closed at its 10/10 limit in the 14:31 UTC slot); no document became clean through an attempt. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to 0 open.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
