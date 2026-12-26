@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-26 17:54
+# Fixer report - 2026-12-26 18:56
 
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 17:54 → 18:26 IST · 31 min**
+**26 Dec 2026 · slot 18:56 → running IST · 34 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 52 min |
+| Age of that measurement | 115 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -41,15 +41,19 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:margin` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:20 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, 17:50 IST slot) - THE TABLE-ROW RE-TELLING: a table row whose every line is already inside another kept table is a second reading of the same glyphs and is dropped (PdfToWord.dropRetellings, after the outer-box drop; drops whole tables fully held elsewhere and rows of a partial |
+| 19:26 | **reverted** | 2/None | ATTEMPT 8/10 (26 Dec, 18:5x IST slot) - THE LEAD-TAB STOP ON THE PARAGRAPH'S OWN FIRST RUN (i==0). The landed attempt 7 required i>0; a paragraph whose FIRST run opens with spaces has the same defect with no earlier run: the pen is w:ind w:left, the renderer advances it by the substituted face's spa |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage B. Google refused 0 of 244 and LibreOffice refused 0 of 244 (gverify.py --report), so the gate
 > is the frozen snapshot: 68 frozen, 9 still open before this run and 9 after it. classpick.py refuses
@@ -108,21 +112,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `encoA-01` | which clause of 13_text_colours fires on the Prakash | 18:23 | 18:23 | not recorded |
-| `regrB-01` | does regress.py --check catch a moved document that  | 18:23 | 18:23 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:54 → 18:26 · 31 min |
+| Slot window | 18:56 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
-| Longest silence | **19.7 min** — from 18:00:48, after `stage B: defect-group-big:encoding attempt 3 - the dropRetellings tabl` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **23 min of 31 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 25 |
+| Longest silence | **22.6 min** — from 19:00:50, after `stage B: read gate + last attempts; auditing regress.py baseline hole` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **27 min of 33 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,9 +131,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
-| build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| fix - diagnose and change the engine | **25 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -145,9 +145,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 143. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 144. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 143 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

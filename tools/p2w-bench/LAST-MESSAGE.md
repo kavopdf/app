@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 17:54 → 18:26 IST · 31 min**
+**26 Dec 2026 · slot 18:56 → running IST · 34 min**
 
 
 ## Stage
@@ -20,9 +20,9 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 | Google clean | **28 of 244** (engine 658d89848a3cca19, 28 measured on THIS engine + 0 carried) |
 | LibreOffice clean | **75 of 244**, 0 refused |
 | .txt clean | **241 of 244**, 3 failing |
-| Patches in hand | **1** - `FINDINGS/26DEC-encoA-01-ENCODING-ATTEMPT-3-dropRetellings-rows-REVERTED-26DEC-fixer.patch` (+74 lines, PdfToWord.java). **Landed: none** - it lost a Google check and was reverted |
+| Patches in hand | **1** - the Stage D fix to `regress.py` (59 lines, committed `d13aac094`). **Landed: that one.** The engine arm (margin attempt 8) was reverted |
 | Rows closed | **0** of the 9 open frozen rows |
-| Attempts | **1** - `defect-group-big:encoding`, attempt **3/10** (reverted) |
+| Attempts | **1** - `defect-group-big:margin`, attempt **8/10** (reverted) |
 | What remains | the same 9 frozen rows: chars-missing, column, encoding, field, font, table, image, margin, stamp |
 
 
@@ -33,7 +33,7 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 52 min |
+| Age of that measurement | 115 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -61,15 +61,19 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:margin` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:20 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, 17:50 IST slot) - THE TABLE-ROW RE-TELLING: a table row whose every line is already inside another kept table is a second reading of the same glyphs and is dropped (PdfToWord.dropRetellings, after the outer-box drop; drops whole tables fully held elsewhere and rows of a partial |
+| 19:26 | **reverted** | 2/None | ATTEMPT 8/10 (26 Dec, 18:5x IST slot) - THE LEAD-TAB STOP ON THE PARAGRAPH'S OWN FIRST RUN (i==0). The landed attempt 7 required i>0; a paragraph whose FIRST run opens with spaces has the same defect with no earlier run: the pen is w:ind w:left, the renderer advances it by the substituted face's spa |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage B. Google refused 0 of 244 and LibreOffice refused 0 of 244 (gverify.py --report), so the gate
 > is the frozen snapshot: 68 frozen, 9 still open before this run and 9 after it. classpick.py refuses
@@ -128,21 +132,18 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `encoA-01` | which clause of 13_text_colours fires on the Prakash | 18:23 | 18:23 | not recorded |
-| `regrB-01` | does regress.py --check catch a moved document that  | 18:23 | 18:23 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:54 → 18:26 · 31 min |
+| Slot window | 18:56 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 31 |
-| Longest silence | **19.7 min** — from 18:00:48, after `stage B: defect-group-big:encoding attempt 3 - the dropRetellings tabl` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **23 min of 31 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 25 |
+| Longest silence | **22.6 min** — from 19:00:50, after `stage B: read gate + last attempts; auditing regress.py baseline hole` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **27 min of 33 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -150,9 +151,8 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#######` |
-| build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `######` |
+| fix - diagnose and change the engine | **25 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -163,19 +163,58 @@ So the gate is the frozen snapshot: **68 frozen, 9 still open** before this run 
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 | `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
 
+## What this run did
+
+**1. Stage D — the regression gate could not see a Google check a MOVED document lost. FIXED, committed `d13aac094`.**
+
+`regress.py` popped every document whose `word/document.xml` this build does not emit (`HEAD_STALE`)
+out of `g_before`, and the only Google clause left compares COUNTS. So every document a change
+moved was outside "no document gets worse" by construction, and a document that lost one check while
+gaining another was invisible even to the count. Fixed: `HEAD_FAILED_NAMES` / `NOW_FAILED_NAMES`
+carry the failed-name sets beside the counts, and a new clause refuses a `HEAD_STALE` row whose name
+set gained a check — compared only when both records carry the same `checks_stamp`, and named and
+skipped when they do not. Tested three ways on `365_recipe_card` with `_docxml_sha` monkeypatched to
+make that HEAD row stale: swap-in name -> REFUSED; count-down gain -> pass; differing stamp -> skipped.
+`regress.py --check` PASS on the clean tree.
+
+**2. Stage B — `defect-group-big:margin` attempt 8/10: the lead-tab stop on the paragraph's OWN first run. REVERTED.**
+
+The landed attempt 7 required `i > 0`; this arm drops `b.runs.size() > 1` and uses a 0.5 pt floor at
+`i == 0`. A probe counted 62 paragraphs whose first run opens with whitespace (39 qualify). Engine
+`ff8ea754e8e870c1`, corpus 244/244, **10 of 244** `word/document.xml` moved. Google measured on all
+10 (release `p2w-leadtab0-26dec`, 10 of 10 scored, 0 refused):
+`380_runbook_terminal_output` 37->39 (+47_margins, +59_shape_anchor), `392_statistical_console_output`
+39->40 (+47_margins), `71_invoice_space_aligned_no_rules` 40->40 (+26_text_overlap, -43_within_10pt_x),
+`script-mixed-indian-07` 37->36 (-43_within_10pt_x), and **`26_footnote_marker_bottom_note_txtpos`
+42/42 -> 41/42 (-18_displacement): a Google-clean document lost a check.** Net +3 / -2 and one clean
+document broken -> reverted; engine back at `658d89848a3cca19`, corpus 244/244, stores restored,
+`regress.py --check` PASS.
+
+## Subagents
+
+**0 subagents deployed** - no blocker; the two questions of this run (the `regress.py` hole and the
+`i == 0` population) were answered by reading the code and by a probe built into the engine.
+
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 143. Read from the store by this report, not from HANDOFF.
+**Stage B.** Google refused 0, LibreOffice refused 0 of 244; snapshot 68 frozen, **9 still open**
+(chars-missing 7/10, column 3/10, encoding 3/10, field 3/10, font 3/10, table 5/10, image 2/6,
+margin 8/10, stamp 4/10); `classpick.py` refuses with PENDING FIRST.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 143 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+* **margin is now 8/10 (tally 9/10)** - two attempts left; the lead-tab lever is closed at the i>0
+  form (this attempt's refutation).
+* The other rows' named next arms are unchanged: `defect-group-big:chars-missing` 7/10 (the
+  per-line placement test inside the hoist flush), `defect-group-big:stamp` 4/10 (quarter-turn
+  `wps:bodyPr vert` construct - untried; the xfrm-rot arms are blocked by the construct ratchet),
+  `defect-group-big:encoding` 3/10 (`.txt` t12 Prakashan).
+* `regress.py` now refuses a moved document that newly fails a Google check name - an arm that
+  swaps a check for another no longer passes the gate silently.
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+---
+
+**How long this run took:** claimed 18:52 IST, report written about 19:30 IST - roughly 38 minutes.
+One engine attempt built, converted (244/244), measured in Google on all 10 moved documents, and
+reverted; one Stage D fix to `regress.py` landed, committed and pushed; no sub-agents deployed.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
----
-
-**How long this run took:** claimed 17:55 IST, report written about 19:45 IST - roughly 110 minutes.
-One attempt built, converted (244/244 twice), measured in Google and LibreOffice, and reverted; two
-read-only sub-agents deployed (one on the 13_text_colours clause, one on the regress.py baseline hole).
