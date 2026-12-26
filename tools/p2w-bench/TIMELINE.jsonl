@@ -4819,3 +4819,4 @@
 {"t": 1798287983.5335784, "ist": "17:56:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798288028.7907712, "ist": "17:57:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798288248.030367, "ist": "18:00:48", "ev": "beat", "d": "stage B: defect-group-big:encoding attempt 3 - the dropRetellings table predicate for Prakashan t12"}
+{"t": 1798289427.22419, "ist": "18:20:27", "ev": "beat", "d": "pending.py: reading the pending gate"}

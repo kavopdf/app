@@ -1,0 +1,127 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 8c1fc57a4..f8c098953 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -1442,6 +1442,27 @@ public final class PdfToWord {
+         }
+         tables = keepTables;
+ 
++        // A TABLE THAT OWNS NO LINE OF ITS OWN IS A SECOND READING OF THE SAME GLYPHS.
++        //
++        // Two whitespace readers work the same band: buildTables, which groups lines into bands
++        // and cells, and rowTables, which cuts every line at its own gaps and groups the cells by
++        // baseline. On a page drawn with no rules both run, and the guard above only asks whether
++        // half of the smaller RECTANGLE sits inside the other - which a re-reading of one column
++        // of a wider grid fails by construction, because its rect runs on past the grid's right
++        // edge while its ink does not. Measured on Prakashan_Print_Fidelity_Handbook page 10:
++        // the RECORD OF ISSUE field block is drawn with no rules at all, the band reader made a
++        // 4-column table reaching the right margin whose ink is only the right-hand column, the
++        // row reader made the same rows a correct 2-column table, the areas overlapped 0.22 and
++        // 0.29 against the 0.5 threshold, and the page emitted the right-hand field column twice
++        // (eight lines twice in the .txt, and DATE OF ISSUE / CLASSIFICATION / Confidential /
++        // REVIEW DUE four times each in the .docx).
++        //
++        // The rule is about ownership of ink, not about a document, a page, a row count or a
++        // column count: a table is dropped only when every line inside it is also inside a table
++        // that is kept. Tables are walked largest-ink-first so the fuller claim always survives
++        // and a tie between two identical readings keeps exactly one of them.
++        tables = dropRetellings(tables, lines);
++
+         // A table that does not account for the lines drawn inside it is not a table. A menu
+         // read as a two-row table swallowed fifty of its lines: they were marked consumed and
+         // the table never wrote them. Such a table is dropped and its lines handed back.
+@@ -10148,6 +10169,94 @@ public final class PdfToWord {
+      * positions across the whole run, and each cell is placed in the nearest column - which is
+      * why a missing value leaves a gap in the right place instead of shifting the row.
+      */
++    /**
++     * Drops every table whose every line is already owned by a kept table.
++     *
++     * <p>A table is a claim on glyphs. Two claims on the same glyphs are one table, and the claim
++     * to keep is the one that owns more - never the one that happens to be first in the list, and
++     * never "both, because they are shaped differently". Tables are therefore walked largest ink
++     * first: a table is dropped only when every one of its lines is held by a table that has
++     * already been kept, which makes a tie between two identical readings keep exactly one of them
++     * and makes two genuinely different tables (side by side, or stacked) disjoint in their ink
++     * and therefore both survive.
++     *
++     * <p>Only tables are compared, never a table against a paragraph: a table whose lines the
++     * writer would otherwise emit as prose is not a re-telling and is not touched here.
++     */
++    private static List<Table> dropRetellings(List<Table> tables, List<Line> lines) {
++        int n = tables.size();
++        if (n < 2) return tables;
++        final List<List<Line>> owns = new ArrayList<>();
++        for (Table t : tables) {
++            List<Line> mine = new ArrayList<>();
++            for (Line ln : lines) if (ln.inside(t)) mine.add(ln);
++            owns.add(mine);
++        }
++        Integer[] order = new Integer[n];
++        for (int i = 0; i < n; i++) order[i] = i;
++        java.util.Arrays.sort(order, new java.util.Comparator<Integer>() {
++            @Override
++            public int compare(Integer a, Integer b) {
++                int c = Integer.compare(owns.get(b).size(), owns.get(a).size());
++                return c != 0 ? c : Integer.compare(a, b);
++            }
++        });
++        boolean[] kept = new boolean[n];
++        final boolean dbg = System.getProperty("p2w.retellDbg") != null;
++        for (Integer a : order) {
++            List<Line> mine = owns.get(a);
++            boolean covered = !mine.isEmpty();
++            for (Line ln : mine) {
++                if (!heldElsewhere(ln, owns, kept, a, n)) { covered = false; break; }
++            }
++            if (dbg) System.err.println("RETELL t" + a + " rect=" + tables.get(a).left + "," + tables.get(a).top
++                    + "," + tables.get(a).right + "," + tables.get(a).bottom + " owns=" + mine.size()
++                    + (covered ? " DROPPED" : " kept"));
++            if (covered) continue;               // a re-telling of ink another table already holds
++            // A PARTIAL RE-TELLING: a row whose every line another kept table already holds is that
++            // table's row read a second time. On Prakashan_Print_Fidelity_Handbook page 10 the
++            // band reader's table holds the eight field lines the 8x2 grid already holds AND the
++            // seal caption below them, which belongs to no other table - so the table cannot be
++            // dropped whole, and the four field rows of it are dropped one by one instead.
++            Table t = tables.get(a);
++            int droppedRows = 0;
++            for (int r = t.rows.size() - 1; r >= 0; r--) {
++                boolean any = false, all = true;
++                for (Line ln : mine) {
++                    if (!rowHolds(t, r, ln)) continue;
++                    any = true;
++                    if (!heldElsewhere(ln, owns, kept, a, n)) { all = false; break; }
++                }
++                if (any && all) { dropRow(t, r); droppedRows++; }
++            }
++            if (dbg && droppedRows > 0) System.err.println("RETELL t" + a + " dropped " + droppedRows
++                    + " re-told row(s), " + t.rows.size() + " left");
++            if (droppedRows > 0 && t.rows.isEmpty()) continue;   // nothing left of it
++            kept[a] = true;
++        }
++        List<Table> ordered = new ArrayList<>();
++        for (int i = 0; i < n; i++) if (kept[i]) ordered.add(tables.get(i));
++        return ordered;
++    }
++
++    /** Is {@code ln} already owned by a table that has been kept? */
++    private static boolean heldElsewhere(Line ln, List<List<Line>> owns, boolean[] kept, int a, int n) {
++        for (int b = 0; b < n; b++) {
++            if (b == a || !kept[b]) continue;
++            for (Line other : owns.get(b)) if (other == ln) return true;
++        }
++        return false;
++    }
++
++    /** Removes row r of t from every per-row list the table carries, so the model stays aligned. */
++    private static void dropRow(Table t, int r) {
++        if (r < 0 || r >= t.rows.size()) return;
++        t.rows.remove(r);
++        List<?>[] perRow = new List<?>[]{t.paras, t.spanC, t.spanR, t.cellX, t.cellR,
++                                         t.cellXPage, t.cellY, t.fonts, t.sizes, t.colors, t.bolds, t.italics};
++        for (List<?> l : perRow) if (l != null && l.size() > r) l.remove(r);
++    }
++
+     private static List<Table> rowTables(List<Line> rawLines, List<Table> ruled, float pageWidth) {
+         List<Line> keep = new ArrayList<>(rawLines.size());
+         for (Line ln : rawLines) if (!ln.rotated) keep.add(ln);
