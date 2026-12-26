@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render": "/scratch/tmp/lo-one-h1es8r3f/363_warranty_card.pdf",
+  "render": "/scratch/tmp/lo-one-itl4v26s/363_warranty_card.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -337,5 +337,5 @@
   "document": "363_warranty_card",
   "name": "363_warranty_card",
   "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-h1es8r3f/363_warranty_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-itl4v26s/363_warranty_card.pdf"
 }

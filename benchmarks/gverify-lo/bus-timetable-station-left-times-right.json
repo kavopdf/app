@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-suq0tx72/bus-timetable-station-left-times-right.pdf",
+  "render": "/scratch/tmp/lo-one-_k_xfoay/bus-timetable-station-left-times-right.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -510,5 +510,5 @@
   "document": "bus-timetable-station-left-times-right",
   "name": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-suq0tx72/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-_k_xfoay/bus-timetable-station-left-times-right.pdf"
 }

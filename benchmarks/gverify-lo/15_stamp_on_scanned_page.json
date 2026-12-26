@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/15_stamp_on_scanned_page.pdf",
-  "render": "/scratch/tmp/lo-one-w4h3fmxv/15_stamp_on_scanned_page.pdf",
+  "render": "/scratch/tmp/lo-one-gsh85fm3/15_stamp_on_scanned_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -258,5 +258,5 @@
   "document": "15_stamp_on_scanned_page",
   "name": "15_stamp_on_scanned_page",
   "source_file": "/scratch/work/p2w/corpus/15_stamp_on_scanned_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-w4h3fmxv/15_stamp_on_scanned_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-gsh85fm3/15_stamp_on_scanned_page.pdf"
 }

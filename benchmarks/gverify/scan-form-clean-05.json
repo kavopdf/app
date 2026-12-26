@@ -2,7 +2,7 @@
  "name": "scan-form-clean-05",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-26T05:52:33",
+ "at": "2026-12-26T09:56:33",
  "docxml": "f8027066d7764c009a9053127cecc28cb5cffa67cdfd498dfaec6435cd2ea82b",
  "passed": 41,
  "total": 41,
@@ -19,6 +19,6 @@
   "n_out": 0,
   "out_runs": []
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

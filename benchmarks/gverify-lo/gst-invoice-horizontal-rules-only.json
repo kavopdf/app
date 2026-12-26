@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-dmzubkfh/gst-invoice-horizontal-rules-only.pdf",
+  "render": "/scratch/tmp/lo-one-im_v8l5l/gst-invoice-horizontal-rules-only.pdf",
   "passed": 37,
   "total": 42,
   "failed": [
@@ -520,5 +520,5 @@
   "document": "gst-invoice-horizontal-rules-only",
   "name": "gst-invoice-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-dmzubkfh/gst-invoice-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-im_v8l5l/gst-invoice-horizontal-rules-only.pdf"
 }

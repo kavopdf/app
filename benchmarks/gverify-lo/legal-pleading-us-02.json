@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render": "/scratch/tmp/lo-one-tmsmxsus/legal-pleading-us-02.pdf",
+  "render": "/scratch/tmp/lo-one-czx9849j/legal-pleading-us-02.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -521,5 +521,5 @@
   "document": "legal-pleading-us-02",
   "name": "legal-pleading-us-02",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-tmsmxsus/legal-pleading-us-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-czx9849j/legal-pleading-us-02.pdf"
 }

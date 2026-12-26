@@ -2,7 +2,7 @@
  "name": "414_transparency_softmask",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:39:53",
+ "at": "2026-12-26T09:45:19",
  "docxml": "4293d5b0277a58f38bc5e28fa05f05b855d4dd2ee9769a2871df2697bd60e5fd",
  "passed": 41,
  "total": 42,
@@ -46,6 +46,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

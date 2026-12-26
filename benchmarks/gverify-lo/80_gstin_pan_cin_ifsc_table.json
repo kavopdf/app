@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render": "/scratch/tmp/lo-one-l9x7z8a4/80_gstin_pan_cin_ifsc_table.pdf",
+  "render": "/scratch/tmp/lo-one-5cbpmlto/80_gstin_pan_cin_ifsc_table.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -300,5 +300,5 @@
   "document": "80_gstin_pan_cin_ifsc_table",
   "name": "80_gstin_pan_cin_ifsc_table",
   "source_file": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-l9x7z8a4/80_gstin_pan_cin_ifsc_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-5cbpmlto/80_gstin_pan_cin_ifsc_table.pdf"
 }

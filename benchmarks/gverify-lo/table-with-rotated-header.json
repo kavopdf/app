@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render": "/scratch/tmp/lo-one-_j1_3k2k/table-with-rotated-header.pdf",
+  "render": "/scratch/tmp/lo-one-zizjs6aq/table-with-rotated-header.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
@@ -280,5 +280,5 @@
   "document": "table-with-rotated-header",
   "name": "table-with-rotated-header",
   "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-_j1_3k2k/table-with-rotated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-zizjs6aq/table-with-rotated-header.pdf"
 }

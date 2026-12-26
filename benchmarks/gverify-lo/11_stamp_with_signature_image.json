@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render": "/scratch/tmp/lo-one-81avikua/11_stamp_with_signature_image.pdf",
+  "render": "/scratch/tmp/lo-one-9is7r7kq/11_stamp_with_signature_image.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "11_stamp_with_signature_image",
   "name": "11_stamp_with_signature_image",
   "source_file": "/scratch/work/p2w/corpus/11_stamp_with_signature_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-81avikua/11_stamp_with_signature_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-9is7r7kq/11_stamp_with_signature_image.pdf"
 }

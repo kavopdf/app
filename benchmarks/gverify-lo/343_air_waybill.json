@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render": "/scratch/tmp/lo-one-e_phctr4/343_air_waybill.pdf",
+  "render": "/scratch/tmp/lo-one-1a615ecr/343_air_waybill.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -433,5 +433,5 @@
   "document": "343_air_waybill",
   "name": "343_air_waybill",
   "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render_file": "/scratch/tmp/lo-one-e_phctr4/343_air_waybill.pdf"
+  "render_file": "/scratch/tmp/lo-one-1a615ecr/343_air_waybill.pdf"
 }

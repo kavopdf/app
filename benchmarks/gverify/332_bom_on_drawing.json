@@ -2,7 +2,7 @@
  "name": "332_bom_on_drawing",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:34:50",
+ "at": "2026-12-26T09:40:13",
  "docxml": "ec9c1c63d147ae209f5fdfb6713e67c449213b9fb5f3fd7bbaf3767c4e6c6090",
  "passed": 44,
  "total": 47,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

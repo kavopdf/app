@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render": "/scratch/tmp/lo-one-snu0zt4m/64_newspaper_uneven_columns_ad_boxes.pdf",
+  "render": "/scratch/tmp/lo-one-5yxwusim/64_newspaper_uneven_columns_ad_boxes.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -288,5 +288,5 @@
   "document": "64_newspaper_uneven_columns_ad_boxes",
   "name": "64_newspaper_uneven_columns_ad_boxes",
   "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render_file": "/scratch/tmp/lo-one-snu0zt4m/64_newspaper_uneven_columns_ad_boxes.pdf"
+  "render_file": "/scratch/tmp/lo-one-5yxwusim/64_newspaper_uneven_columns_ad_boxes.pdf"
 }

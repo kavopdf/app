@@ -2,7 +2,7 @@
  "name": "property-tax-receipt",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:51:54",
+ "at": "2026-12-26T09:55:21",
  "docxml": "fa9aff8d3f7d005e7c5e0dff6dd4b924476c1827848ac7f75615c358914bc997",
  "passed": 44,
  "total": 47,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

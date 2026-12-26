@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
-  "render": "/scratch/tmp/lo-one-dk4zsqdm/legal-indian-court-03.pdf",
+  "render": "/scratch/tmp/lo-one-svzmtvz0/legal-indian-court-03.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -521,5 +521,5 @@
   "document": "legal-indian-court-03",
   "name": "legal-indian-court-03",
   "source_file": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-dk4zsqdm/legal-indian-court-03.pdf"
+  "render_file": "/scratch/tmp/lo-one-svzmtvz0/legal-indian-court-03.pdf"
 }

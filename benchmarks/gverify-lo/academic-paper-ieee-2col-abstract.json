@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render": "/scratch/tmp/lo-one-5phjen9h/academic-paper-ieee-2col-abstract.pdf",
+  "render": "/scratch/tmp/lo-one-3ohitgwk/academic-paper-ieee-2col-abstract.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -552,5 +552,5 @@
   "document": "academic-paper-ieee-2col-abstract",
   "name": "academic-paper-ieee-2col-abstract",
   "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render_file": "/scratch/tmp/lo-one-5phjen9h/academic-paper-ieee-2col-abstract.pdf"
+  "render_file": "/scratch/tmp/lo-one-3ohitgwk/academic-paper-ieee-2col-abstract.pdf"
 }

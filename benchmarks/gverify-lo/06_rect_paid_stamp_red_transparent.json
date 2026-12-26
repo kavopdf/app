@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render": "/scratch/tmp/lo-one-x2jkui1r/06_rect_paid_stamp_red_transparent.pdf",
+  "render": "/scratch/tmp/lo-one-xt5gb8zf/06_rect_paid_stamp_red_transparent.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -343,5 +343,5 @@
   "document": "06_rect_paid_stamp_red_transparent",
   "name": "06_rect_paid_stamp_red_transparent",
   "source_file": "/scratch/work/p2w/corpus/06_rect_paid_stamp_red_transparent.pdf",
-  "render_file": "/scratch/tmp/lo-one-x2jkui1r/06_rect_paid_stamp_red_transparent.pdf"
+  "render_file": "/scratch/tmp/lo-one-xt5gb8zf/06_rect_paid_stamp_red_transparent.pdf"
 }

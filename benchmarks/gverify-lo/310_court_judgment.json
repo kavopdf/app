@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render": "/scratch/tmp/lo-one-ept13j3l/310_court_judgment.pdf",
+  "render": "/scratch/tmp/lo-one-u4z682wr/310_court_judgment.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "310_court_judgment",
   "name": "310_court_judgment",
   "source_file": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render_file": "/scratch/tmp/lo-one-ept13j3l/310_court_judgment.pdf"
+  "render_file": "/scratch/tmp/lo-one-u4z682wr/310_court_judgment.pdf"
 }

@@ -2,7 +2,7 @@
  "name": "79_inr_indian_digit_grouping_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:43:46",
+ "at": "2026-12-26T09:48:54",
  "docxml": "44c56701ba86ede25458278e561ce4ce3f36a651757e421157ff29254424dfc5",
  "passed": 40,
  "total": 42,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

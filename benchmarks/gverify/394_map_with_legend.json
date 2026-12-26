@@ -2,7 +2,7 @@
  "name": "394_map_with_legend",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:38:40",
+ "at": "2026-12-26T09:44:04",
  "docxml": "91fd15818e80329a66e6804da3b0936dfe249ce248f4d7654ec6cccda2beb6fc",
  "passed": 40,
  "total": 42,
@@ -119,6 +119,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

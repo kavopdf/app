@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render": "/scratch/tmp/lo-one-nr_agv_6/product-catalogue-code-left-price-right.pdf",
+  "render": "/scratch/tmp/lo-one-7ng47wyd/product-catalogue-code-left-price-right.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -524,5 +524,5 @@
   "document": "product-catalogue-code-left-price-right",
   "name": "product-catalogue-code-left-price-right",
   "source_file": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-nr_agv_6/product-catalogue-code-left-price-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-7ng47wyd/product-catalogue-code-left-price-right.pdf"
 }

@@ -2,7 +2,7 @@
  "name": "316_contract_with_schedules",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:33:50",
+ "at": "2026-12-26T09:39:05",
  "docxml": "2e5d3af6eec34dbd0c329e6fbe983ffea0c9f42d7a6916be6931ec868221b0f3",
  "passed": 46,
  "total": 47,
@@ -214,6 +214,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

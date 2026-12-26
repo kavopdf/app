@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/415_inline_images.pdf",
-  "render": "/scratch/tmp/lo-one-y3yktwkr/415_inline_images.pdf",
+  "render": "/scratch/tmp/lo-one-13yiff4m/415_inline_images.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
@@ -255,5 +255,5 @@
   "document": "415_inline_images",
   "name": "415_inline_images",
   "source_file": "/scratch/work/p2w/corpus/415_inline_images.pdf",
-  "render_file": "/scratch/tmp/lo-one-y3yktwkr/415_inline_images.pdf"
+  "render_file": "/scratch/tmp/lo-one-13yiff4m/415_inline_images.pdf"
 }

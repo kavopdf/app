@@ -2,7 +2,7 @@
  "name": "price-list-2col-dense-right-aligned",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:51:34",
+ "at": "2026-12-26T09:55:07",
  "docxml": "14214ff0402c38ef8223ca7edbfb783fc1cface6dac1aa1fc016adeaa5ef3c1e",
  "passed": 40,
  "total": 42,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

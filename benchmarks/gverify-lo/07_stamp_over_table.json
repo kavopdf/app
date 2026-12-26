@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-yrsctgey/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-5jeu4yss/07_stamp_over_table.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -417,5 +417,5 @@
   "document": "07_stamp_over_table",
   "name": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-yrsctgey/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-5jeu4yss/07_stamp_over_table.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-orj0abc5/price-list-2col-dense-right-aligned.pdf",
+  "render": "/scratch/tmp/lo-one-ksueqvp2/price-list-2col-dense-right-aligned.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -325,5 +325,5 @@
   "document": "price-list-2col-dense-right-aligned",
   "name": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-orj0abc5/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-ksueqvp2/price-list-2col-dense-right-aligned.pdf"
 }

@@ -2,7 +2,7 @@
  "name": "77_arabic_rtl_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:43:34",
+ "at": "2026-12-26T09:48:26",
  "docxml": "136f7c27f342f1210f4f41620c14279ce74fa9a2d913495212bdeb4fa5b3cfaf",
  "passed": 40,
  "total": 47,
@@ -142,6 +142,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

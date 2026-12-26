@@ -2,7 +2,7 @@
  "name": "65_two_col_full_width_figure_caption",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:42:31",
+ "at": "2026-12-26T09:47:41",
  "docxml": "2633aa81d330f5eb3c955e4660f2f7a122aab7da0e8a23c1b6557e5d971c4fe8",
  "passed": 34,
  "total": 42,
@@ -107,6 +107,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

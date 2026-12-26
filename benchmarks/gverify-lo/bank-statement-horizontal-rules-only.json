@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-8lqmtrep/bank-statement-horizontal-rules-only.pdf",
+  "render": "/scratch/tmp/lo-one-cg3picu4/bank-statement-horizontal-rules-only.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -510,5 +510,5 @@
   "document": "bank-statement-horizontal-rules-only",
   "name": "bank-statement-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-8lqmtrep/bank-statement-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-cg3picu4/bank-statement-horizontal-rules-only.pdf"
 }

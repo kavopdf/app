@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/hand-note-plain-02.pdf",
-  "render": "/scratch/tmp/lo-one-cptctb4_/hand-note-plain-02.pdf",
+  "render": "/scratch/tmp/lo-one-m84nxnmw/hand-note-plain-02.pdf",
   "passed": 41,
   "total": 41,
   "failed": [],
@@ -250,5 +250,5 @@
   "document": "hand-note-plain-02",
   "name": "hand-note-plain-02",
   "source_file": "/scratch/work/p2w/corpus/hand-note-plain-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-cptctb4_/hand-note-plain-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-m84nxnmw/hand-note-plain-02.pdf"
 }

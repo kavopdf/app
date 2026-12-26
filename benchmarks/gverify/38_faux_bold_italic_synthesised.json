@@ -2,7 +2,7 @@
  "name": "38_faux_bold_italic_synthesised",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:38:15",
+ "at": "2026-12-26T09:43:37",
  "docxml": "20ef7fd0bc0b51213f1f6647a0280a9503f8fbea2563dce864f316c134c1ce69",
  "passed": 38,
  "total": 42,
@@ -235,6 +235,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

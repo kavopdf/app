@@ -2,7 +2,7 @@
  "name": "salary-slip-factory-wages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:52:17",
+ "at": "2026-12-26T09:56:06",
  "docxml": "488b64d679ba98e2b0d3aba8138b2105c9a4bb2f45cbd9922ca45d2d696e1336",
  "passed": 45,
  "total": 47,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

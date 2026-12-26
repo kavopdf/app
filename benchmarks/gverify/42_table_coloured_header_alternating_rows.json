@@ -2,7 +2,7 @@
  "name": "42_table_coloured_header_alternating_rows",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T05:40:35",
+ "at": "2026-12-26T09:46:02",
  "docxml": "46e30d5d568d9674892ef6e05df703d9b3cc4d992764ccf2c00f524cc9c55766",
  "passed": 40,
  "total": 42,
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "42ec78fe9ea2afef",
+ "engine": "86cd59adce42ed88",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

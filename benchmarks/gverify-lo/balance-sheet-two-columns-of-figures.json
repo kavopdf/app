@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-itdqith9/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-ohkyx29y/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -331,5 +331,5 @@
   "document": "balance-sheet-two-columns-of-figures",
   "name": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-itdqith9/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-ohkyx29y/balance-sheet-two-columns-of-figures.pdf"
 }
