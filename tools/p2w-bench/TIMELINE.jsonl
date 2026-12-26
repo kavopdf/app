@@ -4104,3 +4104,4 @@
 {"t": 1798259566.6811078, "ist": "10:02:46", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1798259574.7922864, "ist": "10:02:54", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
 {"t": 1798259583.1710544, "ist": "10:03:03", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1798259602.7098773, "ist": "10:03:22", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
