@@ -1247,7 +1247,25 @@ def build(jobs, quiet=False, batch=10, force=False):
     # the flag said, so `corpus-convert.py --force` and `--ensure` did exactly the same thing and
     # a caller that had just rebuilt the engine could not ask for a re-conversion. Measured
     # 05 Dec: --force printed "243/244 already converted ... - resuming" and converted nothing.
-    todo = [p for p in pdfs if force or not doc_fresh(os.path.basename(p)[:-4], p, eng)]
+    # FORCE IS RESUME-ABLE BY THE .TXT's OWN MTIME, NOT "ALL 244 EVERY TIME".
+    # A forced rebuild is now reached by a TxtWriter-only change (see ensure()), and 244 documents at
+    # -j 2 is ~280 s against a 290 s call limit: a build killed at 280 s wrote no stamp, and the next
+    # --ensure started from zero and was killed again - the loop that made the cache look cold for
+    # ever. corpus-slice.py --force already answers this question by file time; the same answer here:
+    # a document whose .txt is newer than the newest engine source is this build's own output.
+    _txt_newest = 0.0
+    try:
+        _es = os.path.join(ROOT, "app", "src", "main", "java", "com", "kavopdf", "app", "engine")
+        for _n in os.listdir(_es):
+            if _n.endswith(".java"):
+                _txt_newest = max(_txt_newest, os.path.getmtime(os.path.join(_es, _n)))
+    except Exception:
+        _txt_newest = 0.0
+    def _txt_old(p):
+        t = os.path.join(CACHE, os.path.basename(p)[:-4] + ".txt")
+        return _txt_newest <= 0.0 or not os.path.exists(t) or os.path.getmtime(t) < _txt_newest
+    todo = [p for p in pdfs
+            if (force and _txt_old(p)) or not doc_fresh(os.path.basename(p)[:-4], p, eng)]
     _write_progress(eng)
     done = len(pdfs) - len(todo)
     if done and not quiet:
@@ -1459,7 +1477,19 @@ def ensure(jobs, quiet=False):
         if good != want:
             why.append("%d of %d .docx on disk are not readable documents" % (want - good, want))
     print("  rebuilding: %s" % "; ".join(why))
-    return build(jobs, quiet)
+    # A .TXT-ONLY ENGINE CHANGE MUST ACTUALLY REBUILD, NOT JUST RE-STAMP.
+    #
+    # Measured 26 Dec 2026: a TxtWriter-only patch (the .txt writer's re-telling drop) moved the
+    # .txt engine, this function printed "rebuilding: the .txt engine is ... the cache is ..." and
+    # called build() - and build()'s todo is `force or not doc_fresh(...)`, where doc_fresh() asks
+    # only about the DOCX engine (engine_now() excludes TxtWriter.java). Every document read as
+    # fresh, nothing was converted, and build() then wrote the stamp with the NEW txt_engine over
+    # the OLD .txt files. A restamp_txt --run after that scores the old .txt and reports it as the
+    # new engine's output - the measurement-lag defect in its purest form.
+    #
+    # The condition is the same one that put the reason in `why`: the .txt engine moved. Pass it to
+    # build() as force, which is the flag build() already honours for "convert every document".
+    return build(jobs, quiet, force=(st.get("txt_engine") != txt_eng))
 
 
 def status():
