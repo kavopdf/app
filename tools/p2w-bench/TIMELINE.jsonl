@@ -5328,3 +5328,4 @@
 {"t": 1798313362.975713, "ist": "00:59:22", "ev": "beat", "d": "Stage B: reading the encoding row's unbuilt duplicate-cell variant for Prakashan t12"}
 {"t": 1798313473.349659, "ist": "01:01:13", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1798313491.2611504, "ist": "01:01:31", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1798313501.4592068, "ist": "01:01:41", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
