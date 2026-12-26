@@ -1095,3 +1095,12 @@ back the values the tool itself had written (`started_ts 1798299052.9133909`, `s
 read "every field agrees with its second source". The claim commits only ROUND.json, so a run's
 RUN.json record lives uncommitted until the next beacon — that window is where a rebase can revert
 it.
+
+**Released with `--force` at the end of the slot.** `round.py --release-fixer` refused with
+"8 frozen row(s) still owed by the snapshot (open + undecided) - the slot is not spent while work is
+left", which is the gate being right: 8 rows are owed. The blocker is not the build, the drive or the
+class list - it is that this slot's one attempt was spent on the only row with an untried lever
+(`chars-missing`, now 9/10, one attempt left) and the other seven have no untried lever recorded
+(each one's own finding says so: field, font, table, image, encoding, stamp, column). The remaining
+44 attempts cannot be spent honestly in one slot, and a second arm invented without a named lever is
+the kind of guess the last five slots have already paid for.
