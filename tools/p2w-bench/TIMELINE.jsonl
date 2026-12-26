@@ -3864,3 +3864,4 @@
 {"t": 1798246541.2034295, "ist": "06:25:41", "ev": "beat", "d": "p2w.py: scoring 600_reviewed_invoice_with_an (10 in this pass)"}
 {"t": 1798246554.195343, "ist": "06:25:54", "ev": "beat", "d": "p2w.py: scoring 60_page_border (12 in this pass)"}
 {"t": 1798246567.8823318, "ist": "06:26:07", "ev": "beat", "d": "p2w.py: scoring 62_two_col_newsletter_pull_q (2 in this pass)"}
+{"t": 1798246579.8419242, "ist": "06:26:19", "ev": "beat", "d": "p2w.py: scoring 64_newspaper_uneven_columns_ (4 in this pass)"}
