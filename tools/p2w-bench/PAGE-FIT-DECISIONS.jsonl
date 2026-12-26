@@ -45,3 +45,13 @@
 {"key": "b9ededd440dbd9c667caa4e42e16d39f2c6e3ae117655414f4ba56c654aff2e9", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-25T20:09:51"}
 {"key": "150c489eaca8095729939adea9f70949c57a0d9cea99add1c135a8a766a6f818", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 76.58, "b": 76.2, "at": "2026-12-25T22:36:01"}
 {"key": "923638a2b9e980a483e849bfc43626b7b92eff30ac2b4404ce45c7bc114d6f26", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 68.61, "b": 68.16, "at": "2026-12-25T22:51:31"}
+{"key": "50c77abf73a33839bed517d78556bd2c9258e6d988a9193ea484536afd6a6771", "costs": true, "doc": "mutual-fund-statement", "a": 19.5, "b": 47.6, "at": "2026-12-25T23:37:42"}
+{"key": "5dcbe6b8f589383013afb073e9e17db248dc6769faafb7ac70123ddf5ede6c9f", "costs": true, "doc": "balance-sheet-and-profit-loss", "a": 2.79, "b": 38.1, "at": "2026-12-25T23:37:55"}
+{"key": "79934d9749593ff5c37b3f85968b548d9a469699c79bfc927ac873971c463d71", "costs": true, "doc": "form16-part-b", "a": 33.86, "b": 51.64, "at": "2026-12-25T23:38:27"}
+{"key": "0a3655157846a13b3d1ce91f5d6ed09b5f7f7a8a32eb5a87886deeeb51400752", "costs": true, "doc": "gst-invoice-multipage-item-table", "a": 28.55, "b": 34.36, "at": "2026-12-25T23:38:45"}
+{"key": "846b1a96f2f597b3c01d414727dec3dcba40d4bfc03832af5937171eb3459027", "costs": false, "doc": "Prakashan_Print_Fidelity_Handbook", "a": 66.07, "b": 65.69, "at": "2026-12-25T23:39:42"}
+{"key": "d4691ab89448f4f7e7e3b82f79b862771d78e2e79254bba6215a28ddeb6b4591", "costs": true, "doc": "bank-statement-5-pages", "a": 0.73, "b": 14.69, "at": "2026-12-25T23:39:47"}
+{"key": "e91aeb6820d98efa687d2ea06500ce03ac6de3edad1a7c707fe9b9bcdd7e7da2", "costs": true, "doc": "table-across-page-break-repeated-header", "a": 2.01, "b": 37.11, "at": "2026-12-25T23:40:15"}
+{"key": "d798ff454fc42adbf95497ade2fff4a32a966959173e2c003e32f29e986021c8", "costs": false, "doc": "041122-Account_Opening_Form", "a": 99.02, "b": 99.02, "at": "2026-12-25T23:40:52"}
+{"key": "6ec5b465ee2aecec15835fcfc73ccbba74e7f2d2c1ce8d21af7a48227e65e0a7", "costs": false, "doc": "Account_Opening_Form_Fillable_filled", "a": 99.02, "b": 99.02, "at": "2026-12-25T23:40:58"}
+{"key": "bc23f3feab9ed8c78de4e5bb1e9cb54acea2f6e536cf1d1327bc9088351b7359", "costs": true, "doc": "gst-invoice-multipage-item-table", "a": 28.55, "b": 34.36, "at": "2026-12-25T23:50:04"}

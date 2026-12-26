@@ -1,16 +1,14 @@
 {
  "agents": [
-  "chargapcap-discriminator-01",
-  "headnext-arm-01"
+  "char44 single-page audit-01",
+  "chartxbx hoist scope-01"
  ],
- "attempts": 2,
- "class": "",
+ "attempts": 1,
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "04:00",
- "started_ts": 1798237822.5934558
+ "started": "05:01",
+ "started_ts": 1798241474.045228,
+ "window_for_claim": 1798241474.045228
 }

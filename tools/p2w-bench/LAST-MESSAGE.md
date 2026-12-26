@@ -1,64 +1,57 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 04:00 → running IST · 39 min**
+**26 Dec 2026 · slot 05:01 → running IST · 32 min**
+
 
 ## Stage
 
 **STAGE B.** Both refusal counts read **0** (`gverify.py --report`: "refused (page count), both
-gates: google 0 of 244, libreoffice 0 of 244"), so Stage A is clear. `classpick.py` answers
-`PENDING FIRST: 12 frozen row(s) still open`; the gate is `snapshot.py`: **68 frozen, 12 still
-open** — the same twelve as the run before: chars-missing, column, encoding, field, font, table,
-audit, colour, header-footer, image, margin, stamp.
+gates: google 0 of 244, libreoffice 0 of 244"), so Stage A is clear. The gate is the frozen
+snapshot: `snapshot.py` read **68 frozen, 12 still open** at the start of the run and reads
+**68 frozen, 11 still open** now — `defect-group-big:header-footer` closed at its 10/10 limit.
 
-## The attempts this run — two, both reverted
+## Patches in hand — none landed; one frozen row closed
 
-**1. `defect-group-big:chars-missing` attempt 3/10 — the bandRow-gated gap-cap arm.** `gapCapTwEff`
-(`-Dp2w.gapcap=20000`, re-derived onto HEAD) plus a new `Ctx.bandRow` latched in `columnPage()`;
-`gapCapTwEff` returns the old `GAP_CAP_TW` on a band-row page. Engine `8bde57489fa5a25a`, 244
-converted. **Only 2 of 244 `word/document.xml` moved** — the gate blocks 8 of the 10 carriers,
-because the gainers are band-row pages too. Google (`gcheck` `p2w-gapcap-bandrow-26dec`, suffix
-`gcapbr26`, 2 of 2 scored, 0 refused): `330_cad_drawing_sheet` 43/47 → **45/47**;
-`Prakashan_Print_Fidelity_Handbook` 29/47 → **28/47** (LOST `23_line_pitch`). One document worse →
-reverted.
+**Attempt 10/10 on `defect-group-big:header-footer` — the 0.90 band floor carried to the shave
+sites BELOW FOOTERGAP.** Attempt 7's cap bounds the FOOTERGAP shave (`DocxWriter.java:2818-2832`)
+but not the sites under it: `AUTOSCOPE-PAY` (`shaveLastGap`, `:3416`), the owed-gap shave
+(`shaveGapThatCanPay`, `:2936`) and `shaveToFit` (`:3436`). Measured with `-Dp2w.debugFlow=1` on
+`form16-part-b`: page 1 FOOTERGAP gave 1177 (exactly the band room) then 698 more from the sites
+below; page 2 gave 177 then 2266 more — the foot row's `w:before` 4705 -> 5265 and 3742 -> 6008.
 
-**2. `defect-group-big:header-footer` attempt 9/10 — the multi-page section-footer hoist** (the
-lever the 26 Dec agent read named). `footPartMulti()`: per page, the last flow-text paragraph is a
-running foot when its digit-normalised text repeats on every page and it sits in the foot band; all
-are removed from the body and one footer part is emitted. Engine `68e2e26dceefaf72`, 4 of 244 moved.
-Google (`gcheck` `p2w-footpart-multi-26dec`, suffix `fpm26a`, 4 of 4 scored, 0 refused): **all four
-gained `44_header_footer` and all four lost `04_chars_missing` + `05_chars_extra`** —
-`form16-part-b` 44/47 → 43/47, `gst-invoice-multipage-item-table` 44/47 → 43/47,
-`mutual-fund-statement` 42/47 → 41/47, `table-across-page-break-repeated-header` 44/47 → 43/47.
-The footer part's text is not in Google's export text layer. Net −1 check on each → reverted.
+Engine `7546cb2ee2858d58`, 16 of 244 `word/document.xml` moved. Google (`gcheck --tag
+p2w-bandfloor-26dec --suffix bf26a`, 16 stems, 13 scored, 3 refused):
 
-**A duplicate attempt, recorded and then undone.** Before attempt 3 this run rebuilt the **ungated**
-gap-cap arm — exactly attempt 2/10 (25 Dec 19:36). I had read the 25 Dec agent finding, which
-predates attempt 2, and did not check the ledger's last history entry first. Same result at doses
-20000 and 4800 (`20_numbered_list` 6 → **0 CLEAN**; `newspaper-2col-fullwidth-headline` 1 → 2 pages
-and `Prakashan` 10 → 11 pages **REFUSED** at both doses). `skip.py --attempt` was called and undone
-(`git checkout HEAD -- ATTEMPTS.json`): the ledger stayed at 2 before attempt 3. Written up in
-`FINDINGS/26DEC-CHARS-MISSING-GAP-CAP-ARM-REPLICATED-SAME-AS-ATTEMPT-2-26DEC-fixer.md`.
+* **4 gained `44_header_footer`**: `bank-statement-5-pages` 43->44, `form16-part-b` 44->45,
+  `mutual-fund-statement` 42->43, `table-across-page-break-repeated-header` 44->45 — none of the
+  four changed page count.
+* **3 new page-count refusals**: `041122-Account_Opening_Form` 12 pages for 9,
+  `Account_Opening_Form_Fillable_filled` 13 for 9, `itr-computation-with-slab-table` 2 for 1.
+* **1 lost**: `382_architecture_diagram` 40/42 -> 39/42 (`59_shape_anchor`).
 
-Both arms reverted; the tree is at HEAD (`108b18688a15b3fc`), `regress.py --check` PASS.
+Narrowed variant B (cap AUTOSCOPE-PAY + the owed gap only, `shaveToFit` as HEAD; engine
+`2493c4306515db81`; `gcheck --tag p2w-bandfloorB-26dec --suffix bf26b`): **2 gained**
+(`bank-statement-5-pages`, `table-across-page-break-repeated-header`), **0 lost**, the same two
+nine-page forms still refused. The pinned-ratio discriminator attempt 7 used is true on gainers
+and refusers alike, so no scope separated them. **Both reverted**; engine back at
+`108b18688a15b3fc`, corpus reconverted 244/244, `regress.py --check` PASS, txt gate PASS.
 
-## Subagents — two, both read-only, both landed
+**Rows closed: 1** — `defect-group-big:header-footer`, attempt 10/10, `skip.py --attempt` auto-SKIPPED
+it at the limit. Still owed (11): chars-missing 3/10, column 3/10, encoding 1/10, field 3/10,
+font 3/10, table 5/10, audit 3/6, colour 3/6, image 2/6, margin 5/10, stamp 1/10.
 
-| Agent | Question | What it found |
-|---|---|---|
-| `chargapcap-discriminator-01` | is there a Ctx field / page property that separates the 7 gainers of the gap-cap arm from its 2 refusers? | **YES: the page is written by `columnPage()` as a fixed-height column-band layout-table row** (`w:cantSplit` + `w:hRule="exact"`), needs one `Ctx.bandRow`. Measured false by attempt 3 — the gainers are band-row pages too. |
-| `headnext-arm-01` | `defect-group-big:header-footer` — is there ONE untried lever left for the 29 documents still failing `44_header_footer`? | **YES: the multi-page section-footer hoist** — widen `footPart()` past its single-page guard with a per-page measured foot band. Acted on as attempt 9/10: it clears `44_header_footer` on 4 of 4 and costs `04`/`05` on the same 4. |
+**Attempts: 1 recorded** (two variants, one lever, one narrowed). Finding:
+`FINDINGS/26DEC-HEADER-FOOTER-ATTEMPT-10-THE-BAND-FLOOR-CAPS-THE-POST-FOOTERGAP-SHAVES-4-GAINED-3-REFUSED-26DEC-fixer.md`.
+Releases: `p2w-bandfloor-26dec`, `p2w-bandfloorB-26dec`.
 
-## What remains
+**Sub-agents: two, both read-only, both landed** — (1) the 13 single-page `44_header_footer`
+documents fail the check's completeness clause (`dropped`, not `lost`) and `footPart()` already
+runs on all 13; (2) the scoped `wps:txbx` text hoist is an untried, evidence-backed arm for
+`defect-group-big:chars-missing` (3/10): the 07 Dec patch is committed and still applies at HEAD,
+site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and the single-line box.
 
-12 frozen rows still open (unchanged). Attempts: chars-missing 3/10, column 3/10, encoding 1/10,
-field 3/10, font 3/10, table 5/10, audit 3/6, colour 3/6, header-footer 9/10, image 2/6,
-margin 5/10, stamp 1/10. Named next arms: the header-footer hoist must keep the foot text in the
-body (a body paragraph placed by a measured per-page `w:before`, not a footer part);
-`chars-missing` must not re-spend the ungated gap-cap (attempt 2), its dose sweep, or the bandRow
-gate (attempt 3).
-
-
-
+**What remains:** 11 frozen rows open. Named next arm: that scoped textbox hoist on
+`defect-group-big:chars-missing`, with the Google verdict taken before `regress.py --check`.
 
 ## Clean count
 
@@ -67,7 +60,8 @@ gate (attempt 3).
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 152 min |
+| Age of that measurement | 207 min |
+| STALE | newest measurement is 207 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -84,10 +78,10 @@ gate (attempt 3).
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries chargapcap-discr, headnext-arm-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries char44 single-pa, chartxbx hoist s - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (50 h ago); gate watermark: 12 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (51 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -102,15 +96,22 @@ gate (attempt 3).
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:28 | **reverted** | None/None | ATTEMPT 3/10 (26 Dec, this run) - THE BANDROW-GATED GAP-CAP ARM (new approach; attempt 2's ungated gap-cap refused 2 docs at every dose). Change: gapCapTwEff reading -Dp2w.gapcap plus a new Ctx.bandRow latched true in columnPage() (n>=2) and cleared in the per-page reset; gapCapTwEff returns the old |
-| 04:39 | **reverted** | None/None | ATTEMPT 8/10 (26 Dec, this run) - THE MULTI-PAGE SECTION-FOOTER HOIST (the lever the 26 Dec agent read named as the one untried arm; attempts 1-7 were all shave-cap variants). Change: footPartMulti() - for a multi-page document, split the body at the w:br w:type=page paragraphs, take each page's las |
+| 05:30 | **reverted** | None/None | ATTEMPT 10/10 - the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap + owed-gap shaveGapThatCanPay + shaveToFit), which attempt 7's FOOTERGAP cap never bounded. Measured on form16-part-b with -Dp2w.debugFlow: page1 FOOTERGAP gave=1177 (cap) then 698 more from th |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Why nothing moved this run.
+>
+> Stage B, 12 frozen rows open at the start. I took the row nearest its limit, defect-group-big:header-footer (9/10), and spent its last attempt on the one site no earlier attempt had touched: the 0.90 band floor that attempt 7 had landed on the FOOTERGAP shave was never carried to the shave sites BELOW it (AUTOSCOPE-PAY's shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit). Measured with -Dp2w.debugFlow on form16-part-b: the cap took 1177 tw on page 1 and the sites below took 698 more; page 2 took 177 then 2266. Carrying the floor to those sites does exactly what it says - it clears 44_header_footer on 4 of the 4 multi-page documents it touched, with no page-count change on any of them - and it breaks the two nine-page Account_Opening_Form documents (12 and 13 pages for 9) and itr-computation-with-slab-table (2 for 1). Narrowing the cap to the two sites that take the foot row's own gap removed the itr refusal and one lost check but the two forms still refused. The pinned-ratio discriminator attempt 7 used is true on the gainers and the refusers alike, so no scope this run found separates them: the shave that pushes the foot out of the band is the same shave that keeps those forms on nine pages.
+>
+> That is a measured answer, not a guess, and it is the last attempt the row's kind earns: the row is now SKIPPED at 10/10 and the snapshot reads 11 open instead of 12.
+>
+> What would have to be true for the next run to move a document: one frozen row needs a change that clears its own check on every document that fails it without losing a check anywhere else. The two agent reads this run name the candidate: defect-group-big:chars-missing (3/10), where the scoped wps:txbx text hoist is the one lever nobody has measured in Google on the documents it would reach. The 07 Dec port is committed as a patch and still applies cleanly at HEAD; the untried narrowings are the hoistable stamp flag and the single-line/no-fill box. Take the Google verdict on the same documents before regress.py --check, so the LO-proxy allowance can fire.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Why nothing moved this run.
@@ -145,6 +146,8 @@ gate (attempt 3).
 >
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
 
+Accounts share 16% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -160,19 +163,19 @@ gate (attempt 3).
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `chargapcap-discriminator-01` | is there a Ctx field or page property separating the | 04:32 | 04:32 | not recorded |
-| `headnext-arm-01` | is there ONE untried lever left for the 29 documents | 04:32 | 04:32 | not recorded |
+| `char44 single-page audit-01` | what fails 44_header_footer on the 13 single-page do | 05:33 | 05:33 | not recorded |
+| `chartxbx hoist scope-01` | is a scoped wps:txbx text hoist an untried evidence- | 05:33 | 05:33 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:00 → running · 39 min |
+| Slot window | 05:01 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **15.0 min** — from 04:13:13, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 38 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 28 |
+| Longest silence | **21.1 min** — from 05:02:26, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **30 min of 32 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -180,8 +183,8 @@ gate (attempt 3).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **12 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -194,11 +197,13 @@ gate (attempt 3).
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 145. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 144. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 145 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

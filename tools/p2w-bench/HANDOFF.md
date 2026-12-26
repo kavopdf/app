@@ -19,25 +19,23 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 04:00 |
+| started | 05:01 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
 
-> STAGE B (refusals google 0 of 244, libreoffice 0 of 244). Frozen snapshot: 68 frozen, 20 still open, 1 undecided (defect-group:header-footer) - that undecided row now has attempt 1 (24 Dec, reverted) and is decided. 24 Dec run: header-footer attempt 1 measured the FOOTERGAP shave in Google on balance-sheet-and-profit-loss - the shave gives cellGrowTw=4000 tw out of the foot band gap and Google lays the foot at 635.8 instead of 811.4 (frac 0.75), 4 band lines lost, 44_header_footer FAIL while the page count is 2. Byte arms through Drive: shave removed -> 3 pages REFUSED; page 1 capped to 940 tw + page 2 unshaved -> 2 pages, 44 PASS. Engine band cap (gaveTw capped at footBottomPt - 0.90*pageBudgetTw) built, 244 converted, 31 docx changed, balance-sheet measured: page 1 foot 782.0 in band (2 lines CLEARED), page 2 foot 740.7 frac 0.879 (2 lines still lost) - because ctx.footBottomPt is 816.46625 on BOTH pages while Google lays the continuation page 17 pt higher. Reverted (does not close the row, 31 docs on an unmeasured engine, regress refuses); corpus reconverted at HEAD f909929be1cbc03c, regress.py --check PASS. NEXT: the same cap plus a continuation-page top-gap term; FINDINGS/defect-group:header-footer-24DEC-THE-SHAVE-LIFTS-THE-FOOT-OUT-OF-THE-BAND-24DEC-fixer.md. Also measured: 58_header_rule_footer_rule's 44 failure is a DIFFERENT mechanism (page-2 footer 36 pt high from the dropped page-top gap, not the shave).
+> STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 11 still open (was 12). 26 Dec run closed defect-group-big:header-footer at 10/10 (SKIPPED at limit) with attempt 10: the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit) - attempt 7's cap never bounded them. Variant A (engine 7546cb2ee2858d58, 16 docxml moved): 4 GAINED 44_header_footer (bank-statement-5-pages 43->44, form16-part-b 44->45, mutual-fund-statement 42->43, table-across-page-break-repeated-header 44->45) with 0 page-count change on those 4, but 3 NEW REFUSALS (041122-Account_Opening_Form 12p for 9, Account_Opening_Form_Fillable_filled 13p for 9, itr-computation-with-slab-table 2p for 1) and 382_architecture_diagram 40->39. Variant B (cap AUTOSCOPE-PAY + owed gap only; engine 2493c4306515db81): 2 gained, 0 lost, the same two nine-page forms still refused. Both reverted; engine 108b18688a15b3fc; regress.py --check PASS. Two agent reads landed: (1) the 13 single-page 44 documents fail the check's DROPPED clause (text never reaches Google's export) and footPart() already runs on all 13; (2) the scoped wps:txbx text hoist is the untried arm for defect-group-big:chars-missing (3/10) - FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch still applies cleanly at HEAD, site DocxWriter.java:8804 before 'int id = ctx.shapeSeq++', untried narrowings = the hoistable stamp flag (07DEC:68-73) and single-line/no-fill box (364_EVENT_TICKET 09DEC:136-137), ceiling 33 of 50 box-carriers clear 04 but 0 documents go clean on it alone. NEXT: that scoped hoist on defect-group-big:chars-missing (attempt 4/10).
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 146 item(s) you can close - run pending.py and take them in its order before the class below. READ FIRST: FINDINGS/22DEC-THE-ROW-IS-A-FOOTER-AT-180PT-PLUS-A-DROPPED-TOP-GAP-PLUS-035PT-A-LINE-22DEC-fixer.md. Row 1 (open:balance-sheet-and-profit-loss) is now attempt 3 of 3 and its three mechanisms are separated and measured: the foot band is -180 pt (the FOOTERGAP shave, refuted as a standalone arm on 22 Dec), page 2 starts 40 pt high (the dropped page-top gap), and both pages' pitch is 0.35 pt per line loose. Line counts are IDENTICAL (173 vs 173) so this is not a flow-length defect. Pay them in the order pitch -> top gap -> foot; the pitch term is measurable on one document in one Drive round trip with gcheck --tag <new> --suffix <new> --keep, so do not spend a corpus conversion before it moves the exported PDF's per-line dy.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 144 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| txt-A-01 | txt-structure | A | is the .txt row-integrity metric structurally in conflict with any two | 19:39 | 10:05 | landed | FINDINGS/24DEC-AGENT-T16-ROW-INTEGRITY-IS-NOT-IN-CONFLICT-WITH-COLUMN-MAJOR-24DEC-agent.md |
-| fielA-01 | field | A | is there a landable change in defect-group-big:field that clears a Goo | 19:40 | 10:05 | landed | FINDINGS/24DEC-AGENT-FIELD-GROUP-OWNS-NO-GOOGLE-CHECK-24DEC-agent.md |
 | defeA-07 | defect-group:colour | A | which of the 19 open frozen rows is closest to closable, and what is u | 21:49 | 22:12 | landed | FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
 | gverB-01 | gverify:docxml | B | does collect() stamp the bytes it measured, and where else does the re | 21:49 | 22:12 | landed | FINDINGS/24DEC-defeA-07-gverB-01-TWO-AGENT-READS-FROZEN-ROW-READINESS-AND-THE-VERDICT-IDENTITY-AUDIT-24DEC-agent.md |
 | defeA-08 | defect-group-big:text-position | A | the 8 refuted attempts and one untried arm (per-face em, cell path onl | 23:43 | 23:12 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | is there a document-level property separating the 8 autoflow gainers f | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md |
 | chargapcap-discriminator-01 | chars-missing | gapcap-discriminator | is there a Ctx field or page property separating the 7 gap-cap gainers | 04:32 | 04:22 | landed | tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md |
 | headnext-arm-01 | header-footer | next-arm | is there ONE untried lever left for the 29 documents still failing 44_ | 04:32 | 04:38 | landed | tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md |
+| char44 single-page audit-01 | chars-missing | 44 single-page audit | what fails 44_header_footer on the 13 single-page documents of the 29 | 05:33 | dropped clause, footPart already runs, txbx hoist named | landed | FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md |
+| chartxbx hoist scope-01 | chars-missing | txbx hoist scope | is a scoped wps:txbx text hoist an untried evidence-backed arm | 05:33 | yes - 07DEC patch applies at HEAD, stamp flag + single-line scope untried | landed | FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:17` agent deployed: defect-group-big:ledger / A - does the attempt tally count every attempt a re-keyed group row has had, or are 
-- `05:17` agent deployed: defect-group-big:header-footer / B - is the construct ratchet w:before-any a quality check or a proxy that ignores th
-- `05:17` agent landed: defect-group-big:ledger / A -> FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md
-- `05:17` agent landed: defect-group-big:header-footer / B -> FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md
 - `08:11` agent deployed: defect-group-big:gate / A - which check each of the 5 arm-loss documents lost, and whether one paragraph pro
 - `08:11` agent deployed: defect-group-big:gate / B - why eq-matrix-05 renders 2 Google pages under the arm and whether a narrower sco
 - `08:11` agent landed: defect-group-big:gate / A -> FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:32` agent deployed: header-footer / next-arm - is there ONE untried lever left for the 29 documents still failing 44_header_foo
 - `04:32` agent landed: chargapcap-discriminator-01 /  -> tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md
 - `04:32` agent landed: headnext-arm-01 /  -> tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md
+- `05:33` agent deployed: chars-missing / 44 single-page audit - what fails 44_header_footer on the 13 single-page documents of the 29
+- `05:33` agent deployed: chars-missing / txbx hoist scope - is a scoped wps:txbx text hoist an untried evidence-backed arm
+- `05:33` agent landed: chars-missing / 44 single-page audit -> FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md
+- `05:33` agent landed: chars-missing / txbx hoist scope -> FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md
 
 ## Where the rest of the state lives
 
