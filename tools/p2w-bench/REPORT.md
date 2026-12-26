@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 13:56 → running IST · 1h 48m**
+**26 Dec 2026 · slot 13:56 → 15:46 IST · 1h 50m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 86cd59adce42ed88 |
-| Age of that measurement | 16 min |
+| Age of that measurement | 20 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -119,12 +119,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:56 → running · 1h 48m |
+| Slot window | 13:56 → 15:46 · 1h 50m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 148 |
+| Tool beats | 155 |
 | Longest silence | **23.6 min** — from 13:57:06, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **70 min of 106 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **72 min of 110 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,7 +132,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **1h 39m** | `####################` |
 ## Best results this round
 

@@ -15,14 +15,14 @@
 
 4. **`defect-group-big:stamp` attempt 2/10 — measured, REFUSED by the p2w ratchet, reverted.** The rot-only attribute arm (carry the angle in `wps:spPr/a:xfrm @rot` on the existing AABB box, 2-line change in `DocxWriter.stampBox`) moved `word/document.xml` on 2 of 244. Google (gcheck, release `p2w-stamp-rot-26dec`, 2 of 2 scored, 0 refused): `03_stamp_vertical_90deg` 36/44 -> **37/44**, `04_stamp_180deg_upside_down` 36/42 -> **37/42** (both +35_rotation), 0 lost. LibreOffice: 38/44 -> **39/44** and 39/42 -> **40/42** (+35_rotation), 0 lost. But the p2w table re-measured on the arm engine reads share@5 22.64 -> 25.85 (03) and 3.28 -> 6.94 (04) — inside the 6.8 noise floor, still a rise — and `regress.py --check` REFUSED (2 REGRESSION(S) share@5 up). Reverted: DocxWriter.java to HEAD, engine 86cd59adce42ed88, corpus 244/244, stores and tables restored, `regress.py --check` PASS.
 
-**What remains:** the 10 frozen rows — chars-missing 6/10, column 3/10, encoding 2/10, field 3/10, font 3/10, table 5/10, colour 5/6, image 2/6, margin 6/10, stamp 1/10. `defect-group:colour` has one attempt left; 33 of the 34 `13_text_colours` failures are the anchored `wps:wsp` text-box text Google does not export, and every construct that puts it back has been measured and refused.
+**What remains:** the 10 frozen rows — chars-missing 6/10, column 3/10, encoding 2/10, field 3/10, font 3/10, table 5/10, colour 5/6, image 2/6, margin 6/10, stamp 2/10. `defect-group:colour` has one attempt left; 33 of the 34 `13_text_colours` failures are the anchored `wps:wsp` text-box text Google does not export, and every construct that puts it back has been measured and refused.
 
 
 ---
 
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 13:56 → running IST · 1h 47m**
+**26 Dec 2026 · slot 13:56 → 15:46 IST · 1h 50m**
 
 
 ## Clean count
@@ -32,7 +32,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 86cd59adce42ed88 |
-| Age of that measurement | 16 min |
+| Age of that measurement | 19 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -138,12 +138,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:56 → running · 1h 47m |
+| Slot window | 13:56 → 15:46 · 1h 50m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 148 |
+| Tool beats | 155 |
 | Longest silence | **23.6 min** — from 13:57:06, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **70 min of 106 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **72 min of 110 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -151,7 +151,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **1h 39m** | `####################` |
 ## Best results this round
 
