@@ -2,15 +2,14 @@
  "name": "04_stamp_180deg_upside_down",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T11:58:25",
- "docxml": "896c6cdd02b0c0d82010dc333d9a897a42ba6d3e24dcef0c05c6ff583efc8eac",
- "passed": 36,
+ "at": "2026-12-26T21:44:06",
+ "docxml": "74f430b2de9aaf456c3b7f0439809a7a64c1b48ed2c3ab479e6699665f0d5fac",
+ "passed": 37,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "35_rotation",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
@@ -261,6 +260,6 @@
    }
   ]
  },
- "engine": "86cd59adce42ed88",
+ "engine": "a2bf1e37da63c69e",
  "checks_stamp": "sha1:a0450d9e7ef144a0"
 }

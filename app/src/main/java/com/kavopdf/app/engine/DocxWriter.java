@@ -8545,16 +8545,78 @@ public final class DocxWriter {
                 }
             }
         }
+        // A QUARTER OR HALF TURN IS THE SAME ONE-ANCHOR BOX, WITH ITS OUTLINE PRE-TURNED BACK.
+        //
+        // Attempt 4 (26 Dec) turned the custGeom outline by -lineAngle about the box centre inside
+        // the box the AABB path had already sized (the AABB of the TURNED frame) and clipped: the
+        // un-turned outline is wider than the turned frame's own bounding box, and pt() clamps to
+        // [0,cx]x[0,cy]. Measured 26 Dec: 03_stamp_vertical_90deg share@5 22.64 -> 23.89.
+        //
+        // The box is sized from the PRE-TURNED outline itself and centred on the turn's own centre
+        // (frame.cx, frame.cy), which anchorShape already writes as the box centre when lx = boxW/2.
+        // DrawingML rotates about the box centre, so the pre-turn about that same point puts the
+        // outline back exactly where the page drew it, and no point leaves [0,cx]x[0,cy].
+        // One anchor per stamp, as today - no construct is added (the split-anchor form of 26 Dec
+        // attempt 3 was refused by the construct ratchet for exactly that).
+        float turnA = ((lineAngle % 360f) + 360f) % 360f;
+        boolean turnBox = STAMP_ROT && !rotBox
+                && (Math.abs(turnA - 90f) <= 1f || Math.abs(turnA - 180f) <= 1f
+                    || Math.abs(turnA - 270f) <= 1f);
+        float turnW = 0f, turnH = 0f;
+        if (turnBox) {
+            Shape ms0 = frame.shape.mergedShape;
+            if (ms0 == null || ms0.freeform == null || ms0.freeform.isEmpty()) {
+                turnBox = false;
+            } else {
+                float mnx = Float.MAX_VALUE, mny = Float.MAX_VALUE;
+                float mxx = -Float.MAX_VALUE, mxy = -Float.MAX_VALUE;
+                for (float[] c : ms0.freeform) {
+                    if ((int) c[0] == 3) continue;
+                    float dx = c[1] - frame.cx, dy = c[2] - frame.cy;
+                    float qx = (float) (ux * dx + uy * dy) + frame.cx;
+                    float qy = (float) (-uy * dx + ux * dy) + frame.cy;
+                    mnx = Math.min(mnx, qx); mxx = Math.max(mxx, qx);
+                    mny = Math.min(mny, qy); mxy = Math.max(mxy, qy);
+                }
+                turnW = 2f * Math.max(mxx - frame.cx, frame.cx - mnx);
+                turnH = 2f * Math.max(mxy - frame.cy, frame.cy - mny);
+                if (!(turnW > 0.1f) || !(turnH > 0.1f)) turnBox = false;
+            }
+        }
         float boxX, boxY, boxW, boxH, boxRot;
-        if (rotBox) {
-            for (int i = 0; i < n; i++) {
-                float dxp = lx[i] - frame.cx, dyp = ly[i] - frame.cy;
-                lx[i] = (float) (ux * dxp + uy * dyp) + frame.w / 2f;
-                ly[i] = (float) (-uy * dxp + ux * dyp) + frame.h / 2f;
+        if (rotBox || turnBox) {
+            float hw = rotBox ? frame.w / 2f : turnW / 2f;
+            float hh = rotBox ? frame.h / 2f : turnH / 2f;
+            if (turnBox) {
+                // THE RUNS STAY IN PAGE COORDINATES FOR A QUARTER OR HALF TURN.
+                //
+                // LibreOffice rotates the frame but not the glyphs (D-16), so a run whose local
+                // x/y were turned into the frame axes is drawn a quarter turn away from where the
+                // page put it. Measured 27 Dec with the runs turned: 03_stamp_vertical_90deg LO
+                // 38/44 -> 36/44 (04_chars_missing 33 chars, 27_text_off_page, 28_clipped_at_edge)
+                // and the render shows the stamp text at the right edge of the sheet. So the box
+                // is grown to hold the runs as the page draws them, and only the outline is
+                // pre-turned - the form attempt 4 measured LO-neutral (39/44 on 03).
+                for (int i = 0; i < n; i++) {
+                    hw = Math.max(hw, Math.max(Math.abs(lx[i] - frame.cx),
+                                               Math.abs(lx[i] + Lr[i] - frame.cx)));
+                    hh = Math.max(hh, Math.max(Math.abs(ly[i] - LINE_BASE * lpt[i] - frame.cy),
+                                               Math.abs(ly[i] + lpt[i] - frame.cy)));
+                }
+                for (int i = 0; i < n; i++) {
+                    lx[i] = lx[i] - (frame.cx - hw);
+                    ly[i] = ly[i] - (frame.cy - hh);
+                }
+            } else {
+                for (int i = 0; i < n; i++) {
+                    float dxp = lx[i] - frame.cx, dyp = ly[i] - frame.cy;
+                    lx[i] = (float) (ux * dxp + uy * dyp) + hw;
+                    ly[i] = (float) (-uy * dxp + ux * dyp) + hh;
+                }
             }
             bx0 = 0f; by0 = 0f;
             boxX = frame.cx; boxY = frame.cy;
-            boxW = Math.max(0.1f, frame.w); boxH = Math.max(0.1f, frame.h);
+            boxW = Math.max(0.1f, 2f * hw); boxH = Math.max(0.1f, 2f * hh);
             boxRot = lineAngle;
         } else {
         // The box has to hold every run, and a centred run starts LEFT of the frame - so the
@@ -8582,11 +8644,22 @@ public final class DocxWriter {
             }
         });
 
-        Shape local = new Shape(0f, 0f, Math.max(0.1f, bw), Math.max(0.1f, bh));
+        Shape local = new Shape(turnBox ? frame.cx - boxW / 2f : 0f,
+                                turnBox ? frame.cy - boxH / 2f : 0f,
+                                Math.max(0.1f, bw), Math.max(0.1f, bh));
         local.kind = 2;
         java.util.List<float[]> cmds = new ArrayList<>();
         Shape merged = frame.shape.mergedShape;
-        if (merged != null && merged.freeform != null && !merged.freeform.isEmpty()) {
+        if (turnBox) {
+            for (float[] c : merged.freeform) {
+                int type = (int) c[0];
+                if (type == 3) { cmds.add(new float[]{3f}); continue; }
+                float dx = c[1] - frame.cx, dy = c[2] - frame.cy;
+                cmds.add(new float[]{type,
+                        (float) (ux * dx + uy * dy) + frame.cx,
+                        (float) (-uy * dx + ux * dy) + frame.cy});
+            }
+        } else if (merged != null && merged.freeform != null && !merged.freeform.isEmpty()) {
             for (float[] c : merged.freeform) {
                 int type = (int) c[0];
                 if (type == 3) { cmds.add(new float[]{3f}); continue; }
@@ -8645,7 +8718,8 @@ public final class DocxWriter {
         // cannot be the thing that spills.
         StringBuilder box = new StringBuilder(2048);
         anchorShape(box, ctx, boxX, boxY,
-                rotBox ? boxW / 2f : 0f, rotBox ? boxH / 2f : 0f, bw, bh, boxRot,
+                (rotBox || turnBox) ? boxW / 2f : 0f,
+                (rotBox || turnBox) ? boxH / 2f : 0f, bw, bh, boxRot,
                 geomXml, lnXml, inner.toString(), 0f, 0f);
         int runAt = box.indexOf("<w:r>");
         int runEnd = box.lastIndexOf("</w:r>");

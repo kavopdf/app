@@ -1,17 +1,18 @@
 {
   "source": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render": "/scratch/tmp/lo-one-x3n29cst/03_stamp_vertical_90deg.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-4cqla876/03_stamp_vertical_90deg.pdf",
+  "passed": 37,
   "total": 44,
   "failed": [
+    "04_chars_missing",
     "18_displacement",
-    "35_rotation",
+    "27_text_off_page",
     "59_shape_anchor",
     "60_text_column_right_edge",
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "658d89848a3cca19",
+  "engine": "a2bf1e37da63c69e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -21,8 +22,8 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 7,
+      "ok": false
     },
     "05_chars_extra": {
       "source": 0,
@@ -51,7 +52,7 @@
     },
     "17_matched_runs": {
       "source": 99,
-      "render": 98,
+      "render": 96,
       "ok": true
     },
     "18_displacement": {
@@ -65,7 +66,7 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 98,
+        "runs_matched": 96,
         "pages": [
           {
             "page": 1,
@@ -339,12 +340,12 @@
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "31_pages_lost_their_text": {
@@ -374,8 +375,8 @@
     },
     "35_rotation": {
       "source": 3,
-      "render": 0,
-      "ok": false
+      "render": 3,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -412,7 +413,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 97,
+      "render": 99,
       "ok": true
     },
     "44_header_footer": {
@@ -422,7 +423,7 @@
     },
     "45_char_accuracy": {
       "source": 100,
-      "render": 100,
+      "render": 99,
       "ok": true
     },
     "46_text_crossing_rule": {
@@ -525,5 +526,5 @@
   "document": "03_stamp_vertical_90deg",
   "name": "03_stamp_vertical_90deg",
   "source_file": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render_file": "/scratch/tmp/lo-one-x3n29cst/03_stamp_vertical_90deg.pdf"
+  "render_file": "/scratch/tmp/lo-one-4cqla876/03_stamp_vertical_90deg.pdf"
 }

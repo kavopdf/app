@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-pacdzynl/04_stamp_180deg_upside_down.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-czw44826/04_stamp_180deg_upside_down.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
-    "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "658d89848a3cca19",
+  "engine": "a2bf1e37da63c69e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.8,
-        "worst_dy": 10.9,
+        "worst_dy": 10.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,21 +69,21 @@
             "n_out": 21,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 10.89,
-            "worst_over_tolerance": 2.42
+            "worst_pt": 10.79,
+            "worst_over_tolerance": 2.4
           }
         ],
         "n_out": 21,
         "out_runs": [
           {
-            "abs_pt": 10.89,
-            "dy": 10.89,
+            "abs_pt": 10.79,
+            "dy": 10.79,
             "size": 17.0,
             "text": "DUPLICATE ISSUED"
           },
           {
-            "abs_pt": 10.84,
-            "dy": 10.84,
+            "abs_pt": 10.74,
+            "dy": 10.74,
             "size": 17.0,
             "text": "CANCELLED"
           },
@@ -257,8 +256,8 @@
     },
     "35_rotation": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "36_underline_rules": {
       "source": 0,
@@ -398,5 +397,5 @@
   "document": "04_stamp_180deg_upside_down",
   "name": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-pacdzynl/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-czw44826/04_stamp_180deg_upside_down.pdf"
 }

@@ -40,7 +40,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
 | table-of-contents-dot-leaders | 63.93 | 3.4 | 0.0 | 0.0 | 12.0% |
 | 12_stamp_across_page_break | 62.76 | 0.0 | 1.5 | 53.0 | 0.0% |
-| eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 15.0% |
+| eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 14.0% |
 | 350_question_paper | 58.84 | 0.0 | -10.6 | 2.0 | 9.0% |
 | eq-integral-04 | 58.77 | 4.8 | -1.4 | 1.0 | 16.0% |
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
@@ -51,7 +51,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
-| academic-paper-ieee-2col-abstract | 47.63 | 0.0 | 6.2 | 4.0 | 4.0% |
+| academic-paper-ieee-2col-abstract | 47.63 | -0.7 | 6.2 | 4.0 | 4.0% |
 | text-held-twice-shadow-text | 46.33 | 0.0 | -2.4 | 3.0 | 7.0% |
 | gst-invoice-horizontal-rules-only | 46.21 | 0.0 | 0.0 | 0.0 | 15.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
@@ -61,7 +61,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| Prakashan_Print_Fidelity_Handbook | 68.16 | 9 | 300 | 33 | 23231 | 10999 | 1280 | 316 |
+| Prakashan_Print_Fidelity_Handbook | 68.16 | 9 | 300 | 33 | 23231 | 11000 | 1280 | 316 |
 
 ## rules-not-tables (10 documents)
 
@@ -83,9 +83,9 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
 | 66_two_col_footnotes_bottom | 78.06 | 1 | 0 | 0 | 1802 | 1325 | 4 | 0 |
-| academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
-| eq-matrix-05 | 32.78 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
-| eq-inline-01 | 32.39 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
+| academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3411 | 14 | 24 |
+| eq-matrix-05 | 32.78 | 1 | 0 | 0 | 629 | 370 | 1 | 95 |
+| eq-inline-01 | 32.39 | 1 | 0 | 0 | 1191 | 801 | 5 | 0 |
 | 03_stamp_vertical_90deg | 22.64 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
 | 69_two_col_legal_numbered_clauses | 17.71 | 1 | 0 | 0 | 2068 | 665 | 3 | 0 |
 | 330_cad_drawing_sheet | 13.18 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
@@ -115,24 +115,24 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| Account_Opening_Form_Fillable_fill | 99.02 | 8 | 1 | 1 | 48936 | 46051 | 2534 | 699 |
-| 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 45804 | 2534 | 659 |
+| Account_Opening_Form_Fillable_fill | 99.02 | 8 | 1 | 1 | 48936 | 46052 | 2534 | 699 |
+| 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 45805 | 2534 | 659 |
 | itr-computation-with-slab-table | 77.77 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 77_arabic_rtl_document | 73.12 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | legal-indian-court-03 | 71.5 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |
 | script-tamil-01 | 71.03 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |
-| eq-mixed-06 | 70.67 | 1 | 0 | 0 | 826 | 829 | 12 | 0 |
+| eq-mixed-06 | 70.67 | 1 | 0 | 0 | 826 | 830 | 12 | 0 |
 | product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
-| 78_mixed_english_devanagari_line | 67.24 | 1 | 0 | 0 | 814 | 755 | 0 | 0 |
+| 78_mixed_english_devanagari_line | 67.24 | 1 | 0 | 0 | 814 | 756 | 0 | 0 |
 | 312_affidavit_stamp_paper | 64.13 | 1 | 0 | 0 | 1387 | 1297 | 4 | 0 |
 | legal-pleading-us-02 | 64.03 | 1 | 0 | 0 | 1758 | 1571 | 8 | 0 |
 | table-of-contents-dot-leaders | 63.93 | 1 | 0 | 0 | 3358 | 3215 | 2 | 0 |
 | 12_stamp_across_page_break | 62.76 | 2 | 0 | 0 | 2861 | 2856 | 10 | 0 |
-| eq-display-02 | 59.82 | 1 | 0 | 0 | 809 | 802 | 6 | 12 |
+| eq-display-02 | 59.82 | 1 | 0 | 0 | 809 | 803 | 6 | 12 |
 | 350_question_paper | 58.84 | 1 | 0 | 0 | 3090 | 3054 | 1 | 0 |
-| eq-integral-04 | 58.77 | 1 | 0 | 0 | 688 | 667 | 7 | 0 |
+| eq-integral-04 | 58.77 | 1 | 0 | 0 | 688 | 670 | 7 | 0 |
 | 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1183 | 2 | 2 |
-| eq-fraction-03 | 57.1 | 1 | 0 | 0 | 824 | 787 | 25 | 9 |
+| eq-fraction-03 | 57.1 | 1 | 0 | 0 | 824 | 788 | 25 | 9 |
 | 40_devanagari_shaping_font | 55.64 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
 | 360_restaurant_menu | 52.24 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
