@@ -4879,3 +4879,8 @@
 {"t": 1798291637.0168426, "ist": "18:57:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798291701.8667078, "ist": "18:58:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798291850.8856742, "ist": "19:00:50", "ev": "beat", "d": "stage B: read gate + last attempts; auditing regress.py baseline hole"}
+{"t": 1798293208.0744796, "ist": "19:23:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798293351.287225, "ist": "19:25:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1798293351.3205416, "ist": "19:25:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293357.905879, "ist": "19:25:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293364.4866238, "ist": "19:26:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
