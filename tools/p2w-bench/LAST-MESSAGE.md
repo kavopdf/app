@@ -55,6 +55,8 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 
 
 
+## Clean count
+
 | | |
 |---|---:|
 | **Documents clean in Google (every applicable check)** | **28** |
