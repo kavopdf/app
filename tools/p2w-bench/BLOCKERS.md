@@ -967,3 +967,25 @@ recorded as refuted (chars-missing, column, field, font, table, image, margin) o
 left with no untried lever (colour), and each new engine attempt costs a full 244-document re-measure
 of both legs (about 60 minutes) that the slot no longer has. No blocker stops the build or the Drive:
 gcheck and gverify Drive calls work from this sandbox.
+
+## Fixer run, 26 Dec 15:56 IST slot — released with --force; 9 frozen rows still owed, one measured attempt (refuted)
+
+One attempt, measured on the full corpus: `defect-group-big:chars-missing` attempt 7/10 — the
+attempt-6 hoist arm (reconstructed from prose) plus the page-slack guard the refusal-discriminator
+agent named. Google measured on all 34 moved documents: 27 gained a check, 2 lost
+(`60_page_border` 39->38, `eq-matrix-05` 31->30) and **3 became page-count refused**
+(`330_cad_drawing_sheet` 2 pages for 1, `Prakashan_Print_Fidelity_Handbook` 11 for 10,
+`magazine-2col-pullquote-spanning`). Refusals 0 -> 3: reverted, source at HEAD, engine
+86cd59adce42ed88, corpus 244/244 reconverted, the 34 records restored, `regress.py --check` PASS.
+
+A second rebuild of the same arm prints 0 `SLACK skip` on 330 and magazine, so the guard is **inert**
+there and the refusals come from the arm's own bytes; an independent rebuild of the same prose recipe
+produced a different 330 docxml (`f7ef3e44…` against this arm's `00179ac9…`). The attempt-4/5/6 arm
+is not uniquely determined by prose — the exact bytes are saved as
+`FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch` so the next run does not re-derive it.
+
+Why forced: the remaining 9 frozen rows have no untried lever recorded (column, field, font, table,
+image, margin, stamp) or need a new construct (chars-missing's per-line placement test inside the
+hoist flush; encoding's .txt text loss on `eq-inline-01`, whose missing "= u2 + 2as, which is" is
+absent from the .docx as well, so it is a PdfToWord extraction gap, not TxtWriter). No blocker stops
+the build or Drive: gcheck, gverify and corpus-fetch all worked from this sandbox this run.
