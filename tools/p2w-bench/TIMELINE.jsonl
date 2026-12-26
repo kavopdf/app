@@ -5103,3 +5103,19 @@
 {"t": 1798303984.480552, "ist": "22:23:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798303990.905423, "ist": "22:23:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1798303990.9271836, "ist": "22:23:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304308.9006753, "ist": "22:28:28", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304308.926937, "ist": "22:28:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304315.5636122, "ist": "22:28:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304315.5846372, "ist": "22:28:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304350.158955, "ist": "22:29:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798304366.7618072, "ist": "22:29:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798304390.160747, "ist": "22:29:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304390.192131, "ist": "22:29:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304396.6642118, "ist": "22:29:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304396.6982062, "ist": "22:29:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304406.3987212, "ist": "22:30:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304406.4272325, "ist": "22:30:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304412.93076, "ist": "22:30:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798304412.9585853, "ist": "22:30:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798304454.0164473, "ist": "22:30:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798304470.3699088, "ist": "22:31:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

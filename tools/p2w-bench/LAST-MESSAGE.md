@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:00 → running IST · 38 min**
+**26 Dec 2026 · slot 21:55 → running IST · 34 min**
 
 
 ## Stage
@@ -12,18 +12,18 @@
 | Google refused (page count) | **0 of 244** |
 | LibreOffice refused (page count) | **0 of 244** |
 
-So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 8 still open** (unchanged this
-run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
+So the gate is the frozen snapshot: `snapshot.py` reads **68 frozen, 7 still open** (was 8), and
+`classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 
 | | |
 |:--|:--|
 | Google clean | **28 of 244** (engine 658d89848a3cca19) |
 | LibreOffice clean | **75 of 244**, 0 refused |
 | .txt clean | **241 of 244**, 3 failing |
-| Patches in hand | **0** - the one arm built this run was refused and reverted |
-| Rows closed | **0** of the 8 open frozen rows |
-| Attempts | **1** - `defect-group-big:chars-missing` 9/10 (reverted) |
-| What remains | 8 frozen rows: chars-missing (9/10), column (3/10), encoding (3/10), field (3/10), font (3/10), table (5/10), image (2/6), stamp (4/10) |
+| Patches in hand | **1** - measured, **reverted**, 0 landed |
+| Rows closed | **1** - `defect-group-big:chars-missing` at 10/10, SKIPPED |
+| Attempts | **1** - `defect-group-big:chars-missing` 10/10 (reverted) |
+| What remains | 7 frozen rows: column (3/10), encoding (3/10), field (3/10), font (3/10), table (5/10), image (2/6), stamp (4/10) |
 | Subagents | **2**, both read-only, both answered the question they were given |
 
 ## Clean count
@@ -33,8 +33,8 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 243 min |
-| STALE | newest measurement is 243 min old (limit 180) |
+| Age of that measurement | 294 min |
+| STALE | newest measurement is 294 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -52,7 +52,7 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 8 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
@@ -68,9 +68,45 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:31 | **reverted** | None/None | ATTEMPT 9/10 (26 Dec, 15:26 UTC slot) - THE PER-LINE PLACEMENT TEST IN THE HOIST FLUSH: 36 GOOGLE CHECKS GAINED, 5 LOST, AND GOOGLE PAGE-COUNT REFUSALS 0 -> 6. Base FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch at HEAD + one predicate in flushHoist0: before flowFromBox/flowRow, hTop = min ov |
+| 22:22 | **reverted** | None/None | ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw // writtenTw |
 
 ## Why nothing moved, in this run's own words
+
+> One attempt, measured and reverted, on the last frozen row that still had a mechanism to try.
+>
+> **`defect-group-big:chars-missing` attempt 10/10 — the hoist as a page-fit decision.**
+> Base: `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch` with its page-slack guard removed
+> (attempt 6's arm). New lever: the engine already writes each page once in `ctx.measuring` mode, so
+> the page's own need is known there — after that pass, a page that hoisted a box and does not fit the
+> paper (`needTw > pageBudgetTw || writtenTw > pageBudgetTw`) is measured again with a new
+> `Ctx.hoistOff` and written **as HEAD writes it** (anchored `wps:txbx` boxes, not flowed lines).
+>
+> Why this and not another box predicate: attempts 7, 8 and 9 each tried to separate the refusing page
+> by a predicate over the box (page-slack guard, single-line scope, per-line placement withhold) and
+> got 3, 3 and 6 refusals. This stops predicting and measures the page. The sub-agent
+> `FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md` measured 202 leftover boxes against
+> 13 gainer boxes and brute-forced 10 features × 2 signs × all pairs: no predicate separates them.
+>
+> Measured: engine `d473ca2f9d66d6d3`, corpus 244/244 converted, 29 of 244 `word/document.xml` moved.
+> Google, all 29 measured (release `p2w-hoist-pagefit-26dec`, suffixes hp26a/hp26b):
+> **24 documents gain a check, 2 lose one, Google clean 28 → 29, Google refused 0 → 2**
+> (330_cad_drawing_sheet, magazine-2col-pullquote-spanning), **LO refused 0 → 1** (Prakashan 11 for 10).
+> **Prakashan is cleared in Google** — 11 pages for 10 → 10 pages, 29/47 scored; that was attempt 6's
+> only refusal, so the page's own measured flow IS the discriminator. `regress.py --check` refused on
+> the 7 newly failing Google checks and the two refusals, so it was reverted: engine back to
+> `658d89848a3cca19`, corpus reconverted, stores restored, `gverify.py --report` google 28 /
+> libreoffice 75 / refused 0 of 244 both gates, `regress.py --check` PASS.
+>
+> The row is at **10 of 10 — its kind's limit — and is SKIPPED**. The frozen snapshot reads
+> **7 still open (was 8)**.
+>
+> The second sub-agent (`FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md`) ranked the 7
+> rows that remain: **no untried engine lever is recorded in FINDINGS for any of them**, every named
+> lever is spent and refuted, and no one of them fixed alone makes a document clean. Stage B from here
+> is attempt-limit work: column 3/10, encoding 3/10, field 3/10, font 3/10, table 5/10, stamp 4/10,
+> image 2/6.
+
+### The run before this one said
 
 > One attempt, reverted, on the last frozen row that still had an untried lever named in a finding.
 >
@@ -112,6 +148,8 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 > their limits and the clean count will still read 28: the gate that stands between Stage B and Stage
 > C is a class that is skipped, not a row that is frozen.
 
+Accounts share 36% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -127,18 +165,19 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeA-02` | Explore | 21:35 | - | not recorded |
-| `defeB-03` | Explore | 21:35 | - | not recorded |
+| `defeA-02` | which box predicate separates the 3 hoist page-count | 22:29 | 22:30 | 1 min |
+| `defeB-03` | rank the 7 remaining frozen rows by untried engine l | 22:29 | 22:30 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:00 → running · 38 min |
+| Slot window | 21:55 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 3 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 52 |
+| Longest silence | **12.0 min** — from 21:57:30, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **28 min of 34 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,7 +185,8 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -159,9 +199,9 @@ run), and `classpick.py` still refuses with PENDING FIRST. Stage C is not open.
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 142. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 141. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 142 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
