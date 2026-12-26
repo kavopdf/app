@@ -4744,3 +4744,4 @@
 {"t": 1798282349.4934795, "ist": "16:22:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798285005.8052037, "ist": "17:06:45", "ev": "beat", "d": "margin row attempt: applying lead-tab arm from agent read (13 docs predicted)"}
 {"t": 1798286363.8123522, "ist": "17:29:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798286437.3269732, "ist": "17:30:37", "ev": "beat", "d": "stamp attempt 3 measured and reverted; writing report"}
