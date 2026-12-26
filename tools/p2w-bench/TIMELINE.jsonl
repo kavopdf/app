@@ -4133,3 +4133,4 @@
 {"t": 1798259921.0925233, "ist": "10:08:41", "ev": "beat", "d": "p2w.py: scoring 362_price_list_dense (2 in this pass)"}
 {"t": 1798260039.5527477, "ist": "10:10:39", "ev": "beat", "d": "score-slice: slice 1 starting, 169 to go"}
 {"t": 1798260049.627692, "ist": "10:10:49", "ev": "beat", "d": "p2w.py: scoring 364_event_ticket (2 in this pass)"}
+{"t": 1798260057.8326328, "ist": "10:10:57", "ev": "beat", "d": "p2w.py: scoring 36_embedded_subset_font (4 in this pass)"}
