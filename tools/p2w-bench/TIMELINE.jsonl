@@ -4686,3 +4686,4 @@
 {"t": 1798284570.1923785, "ist": "16:59:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798285710.3343146, "ist": "17:18:30", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
 {"t": 1798285723.6562161, "ist": "17:18:43", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1798285735.4618015, "ist": "17:18:55", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
