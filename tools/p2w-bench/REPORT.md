@@ -1,10 +1,11 @@
-# Fixer report - 2026-12-26 21:55
+# Fixer report - 2026-12-26 22:54
 
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 21:55 → 22:33 IST · 38 min**
+**26 Dec 2026 · slot 22:54 → running IST · 26 min**
 
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -13,8 +14,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 341 min |
-| STALE | newest measurement is 341 min old (limit 180) |
+| Age of that measurement | 345 min |
+| STALE | newest measurement is 345 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -31,9 +32,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 44 scored in Google;  241 clean of 244 in txt vs the stores say: ['today       28 clean of 44 scored in Google;  242 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,20 +43,68 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:column` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:22 | **reverted** | None/None | ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw // writtenTw |
+| 22:57 | **reverted** | None/None | ATTEMPT 4/10 (26 Dec, 16:53 UTC slot) - THE .TXT WRITER'S OWN RE-TELLING DROP: TxtWriter drops a table row whose every non-empty line an OVERLAPPING earlier table on the same page already wrote (geometry gate: 041122's repeated D-D-M-M-Y-Y-Y-Y date boxes are kept). Prakashan page 10 RECORD OF ISSUE  |
+| 23:16 | **kept** | None/None | ATTEMPT 4/10 (26 Dec, 17:20 UTC slot) - THE HOIST GUARD: TxtWriter.hoistLastPara hoists a paragraph the model parked at the end of the page only when its own top is strictly ABOVE its predecessor's top (blocks.get(last-1)); a page that simply ENDS with its last drawn paragraph is not out of order. l |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> STAGE B: Google refused 0 of 244 and LibreOffice refused 0 of 244, and the gate is the frozen
+> snapshot (68 frozen, 7 still open). The one thing that moved this run is the .txt product:
+> **241 -> 242 clean of 244**.
+>
+> **`defect-group-big:column` attempt 4/10 - THE HOIST GUARD - KEPT (commit 45f4cc867).**
+> `TxtWriter.hoistLastPara()` hoisted a paragraph the model parked at the end of a page above every
+> line of that page. It now hoists only when that paragraph's own top is strictly ABOVE its
+> predecessor's top (`blocks.get(last-1)`). The hoist was written for 305's letter-spaced seal ring
+> (top 270.9, appended after a footer at 781.9); legal-pleading-us-02 simply ENDS with its notary
+> block (rule 412, "Notary Public" 436) and was hoisted above every numbered line:
+> `t08_line_order source=18 txt=17 FAIL -> PASS` (8/12 applicable, 8 passed).
+>
+> The lever is new for this row because it is **TxtWriter-only**. Attempts 1-3 were all in
+> `PdfToWord.mergeRaisedFragments` (the shared model), so every one of them moved .docx bytes and lost
+> Google checks; `scope.py: scope txt` proves this change cannot move a .docx byte.
+>
+> Measured, whole corpus: 244/244 .txt reconverted (corpus-slice.py --force, 3 slices); 6 of 244 .txt
+> changed; restamp_txt 244 scored, **1 newly clean, 0 newly failing**; .txt clean 241 -> 242 of 244
+> (99.2%); txt gate (regress-txt-gate.sh) PASS, IMPROVED 2 (legal-pleading-us-02 t08 fail->pass,
+> 400_comic_page_speech_bubbles rows 14->15), 0 worse; regress.py --check PASS; Google clean 28 and
+> LibreOffice clean 75 untouched; refused 0 on both gates.
+>
+> **Rows closed on the snapshot: 0.** `defect-group-big:column` stays open - the group's own Google
+> checks still fail (60_text_column_right_edge 55 of 244, 62_table_columns 5 of 244). Attempt budgets
+> left: column 6, encoding 6, field 7, font 7, table 5, stamp 6, image 4.
+>
+> **Subagents (2), both landed as FINDINGS files.** `txtwriter-t08`: can t08 on legal-pleading-us-02
+> be fixed inside TxtWriter.java alone? YES - hoistLastPara :738-762, guard top >= prevTop; the
+> inversion is the notary block, not a torn row (that became the attempt). `eqinline-t01`: who owns
+> eq-inline-01's t01_word_accuracy? NONE of the 7 frozen rows - the diagnosis sits in chars-missing
+> (10/10, closed), the fault is two dropped page-1 source lines in PdfToWord (:5771-5782 / :5867), so
+> no .txt-only lever; no attempt spent.
+>
+> **Stage D.** selfcheck.py: 219 tools, 0 broken; selfcheck.py --save exit 0 after this run's commits.
+> Repaired: RUN.json had reverted to the dead previous run's record across the rebase (started 21:55,
+> agents defeA-02/defeB-03) - restored to this run's values; charter.py --write refreshed the stale
+> charter line (txt 241 -> 242) report.py flagged; the two agent findings renamed so the id is in the
+> filename (report.py self-check: "every field agrees with its second source").
+>
+> A second fixer run (claimed 16:53 UTC) was active in the same window and pushed its own encoding
+> attempt 4/10 (reverted); the rebase was resolved by cherry-picking onto origin (34fa5349a), which is
+> why the report's attempt count reads 2 - one of them is that run's.
+>
+> What remains: the same 7 frozen rows, Stage C still shut. The .txt half is one document from its
+> goal: Prakashan_Print_Fidelity_Handbook (t01 + t12, encoding row) and eq-inline-01 (t01,
+> chars-missing at 10/10). Google clean 28 of 244 and LibreOffice clean 75 of 244 did not move.
 
 ### The run before this one said
 
+>
+>
 > STAGE B, 7 frozen rows open. The attempt on `defect-group-big:encoding` fixed a real .txt check
 > (t12 on Prakashan, 89 surplus characters to 0) with 0 documents newly failing, and the .txt gate
 > refused it on the t08 partner population 268 -> 263. No document became clean: Prakashan still
@@ -107,6 +156,8 @@
 > was added and no state changed; the snapshot still reads 7 open. `selfcheck.py --save` after this
 > run's commits: 0 tools broken.
 
+Accounts share 26% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -122,19 +173,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `defeA-02` | which box predicate separates the 3 hoist page-count | 22:29 | 22:30 | 1 min |
-| `defeB-03` | rank the 7 remaining frozen rows by untried engine l | 22:29 | 22:30 | 1 min |
+| `txtwriter-t08` | Explore | 23:18 | - | not recorded |
+| `eqinline-t01` | Explore | 23:18 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:55 → 22:33 · 38 min |
+| Slot window | 22:54 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 65 |
-| Longest silence | **12.0 min** — from 21:57:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **28 min of 38 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **19.0 min** — from 22:57:01, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **19 min of 23 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -142,8 +193,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **2 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
