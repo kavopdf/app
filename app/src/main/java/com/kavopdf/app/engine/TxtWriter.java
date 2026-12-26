@@ -155,14 +155,17 @@ public final class TxtWriter {
                 // same way. Nothing is held across a table or the end of the page.
                 PdfToWord.Para held = null;
                 int[] heldOnly = null;
-                for (Object block : pageOrder(page)) {
+                List<Object> pageBlocks = pageOrder(page);
+                ReTold reTold = reToldCells(pageBlocks);
+                for (Object block : pageBlocks) {
                     if (block instanceof PdfToWord.Table) {
                         lastY = flushHeld(sb, held, heldOnly, charW, pitch, lastY, snap, lastLine, ticks);
                         held = null;
                         heldOnly = null;
                         lastY = floats.flush(sb, charW, pitch, lastY, snap, lastLine, ticks);
                         if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
-                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap, pushed, page.width);
+                        appendTable(sb, (PdfToWord.Table) block, charW, endSnap, pushed, page.width,
+                                    reTold.cells.get(block), reTold.lines.get(block));
                         // A TABLE HOLDS STRINGS, NOT BASELINES. Leaving lastY at the line ABOVE the
                         // table makes the next paragraph measure its gap across the table's whole
                         // height - measured 476 pt where the page left 18 pt, capped to 10 blanks by
@@ -1566,8 +1569,134 @@ public final class TxtWriter {
      * second paragraph joins the row's second line, in its own column. Nothing is welded
      * horizontally that the page did not put on one baseline.
      */
+    /**
+     * A CELL OR A LINE OF AN EARLIER TABLE THAT A LATER, OVERLAPPING TABLE WRITES AGAIN.
+     *
+     * <p>Prakashan_Print_Fidelity_Handbook page 10 draws one field block twice: a two-column grid
+     * (TBL#0, 39.7..406.1 x 168.8..265.5) whose right column is DATE OF ISSUE / 27 November 2026 /
+     * TIME, IST / 11:42 / CLASSIFICATION / ... and, over it, a one-column list (TBL#1,
+     * 307..555 x 158..429) that draws the same lines again. The .txt wrote both copies, so
+     * t12_word_invention counted 89 surplus characters.
+     *
+     * <p>Attempt 4 (26 Dec) dropped the LATER table's rows: t12 -> 0 but the txt gate refused the
+     * t08 partner population 268 -> 263. Attempt 6 (27 Dec) dropped the EARLIER table's duplicate
+     * cells: t12 -> 0 and the population GREW 268 -> 275, but the gate's `rows` metric refused 4
+     * rows the page drew on one baseline (381 -> 377 intact).
+     *
+     * <p>THIS IS THE THIRD READING, and it is the gate's own distinction: a cell that the page
+     * draws on the SAME BASELINE as another cell of its row is part of a row and must be written
+     * as that row (keep the cell, drop the retelling line); a cell that is NOT on a shared
+     * baseline is a separate reading and its duplicate cell can go (drop the cell, keep the later
+     * table's standalone line). The baseline test is the gate's own: its rows are keyed on
+     * round(baseline, 1) (txt-gate/gate_metrics.py _rows), so "shared" is |dy| < 0.15 pt - the
+     * four shared pairs measure 0.0 pt apart, the four unshared pairs 0.3 pt.
+     *
+     * <p>The gate is geometry, not text: the two tables must OVERLAP on the page. A text-only form
+     * of the same drop lost 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled a
+     * check on the D D M M Y Y Y Y date box, which the form draws in several places on one page
+     * (measured, 26 Dec, attempt 4).
+     */
+    private static final class ReTold {
+        /** Cells to leave out of an earlier table, keyed "ri,ci". */
+        final java.util.Map<PdfToWord.Table, java.util.Set<String>> cells =
+                new java.util.IdentityHashMap<>();
+        /** Lines to leave out of a later table, keyed by trimmed text. */
+        final java.util.Map<PdfToWord.Table, java.util.Set<String>> lines =
+                new java.util.IdentityHashMap<>();
+    }
+
+    private static ReTold reToldCells(List<Object> blocks) {
+        ReTold out = new ReTold();
+        if (blocks == null) return out;
+        List<PdfToWord.Table> tables = new ArrayList<>();
+        for (Object b : blocks) if (b instanceof PdfToWord.Table) tables.add((PdfToWord.Table) b);
+        for (int i = 0; i < tables.size(); i++) {
+            PdfToWord.Table a = tables.get(i);
+            if (a == null || a.rows == null) continue;
+            for (int j = i + 1; j < tables.size(); j++) {
+                PdfToWord.Table b = tables.get(j);
+                if (b == null || b.rows == null) continue;
+                if (!boxesOverlap(a, b)) continue;
+                java.util.Set<String> lines = new java.util.HashSet<>();
+                for (List<String> row : b.rows) {
+                    if (row == null) continue;
+                    for (String cell : row) {
+                        if (cell == null) continue;
+                        for (String ln : cell.split("\n")) {
+                            String s = ln.trim();
+                            if (!s.isEmpty()) lines.add(s);
+                        }
+                    }
+                }
+                if (lines.isEmpty()) continue;
+                for (int ri = 0; ri < a.rows.size(); ri++) {
+                    List<String> row = a.rows.get(ri);
+                    if (row == null) continue;
+                    for (int ci = 0; ci < row.size(); ci++) {
+                        String cell = row.get(ci);
+                        if (cell == null) continue;
+                        boolean any = false, all = true;
+                        for (String ln : cell.split("\n")) {
+                            String s = ln.trim();
+                            if (s.isEmpty()) continue;
+                            any = true;
+                            if (!lines.contains(s)) { all = false; break; }
+                        }
+                        if (!any || !all) continue;
+                        if (rowSharesBaseline(a, ri, ci)) {
+                            java.util.Set<String> d = out.lines.get(b);
+                            if (d == null) { d = new java.util.HashSet<>(); out.lines.put(b, d); }
+                            for (String ln : cell.split("\n")) {
+                                String s = ln.trim();
+                                if (!s.isEmpty()) d.add(s);
+                            }
+                        } else {
+                            java.util.Set<String> d = out.cells.get(a);
+                            if (d == null) { d = new java.util.HashSet<>(); out.cells.put(a, d); }
+                            d.add(ri + "," + ci);
+                        }
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Is this cell drawn on the same baseline as another, non-empty cell of its row? */
+    private static boolean rowSharesBaseline(PdfToWord.Table t, int ri, int ci) {
+        if (t.cellY == null || ri >= t.cellY.size()) return false;
+        List<Float> ys = t.cellY.get(ri);
+        if (ys == null || ci >= ys.size()) return false;
+        Float y = ys.get(ci);
+        if (y == null || Float.isNaN(y)) return false;
+        List<String> row = t.rows.get(ri);
+        for (int c2 = 0; c2 < ys.size(); c2++) {
+            if (c2 == ci) continue;
+            Float y2 = ys.get(c2);
+            if (y2 == null || Float.isNaN(y2)) continue;
+            if (row == null || c2 >= row.size()) continue;
+            String s2 = row.get(c2);
+            if (s2 == null || s2.trim().isEmpty()) continue;
+            if (Math.abs(y - y2) < 0.15f) return true;
+        }
+        return false;
+    }
+
+    /** Do two tables' boxes overlap on the page? Unknown geometry is never an overlap. */
+    private static boolean boxesOverlap(PdfToWord.Table a, PdfToWord.Table b) {
+        if (Float.isNaN(a.top) || Float.isNaN(a.bottom) || Float.isNaN(a.left)
+                || Float.isNaN(a.right)) return false;
+        if (Float.isNaN(b.top) || Float.isNaN(b.bottom) || Float.isNaN(b.left)
+                || Float.isNaN(b.right)) return false;
+        if (a.right <= b.left || b.right <= a.left) return false;
+        if (a.bottom <= b.top || b.bottom <= a.top) return false;
+        return true;
+    }
+
     private static void appendTable(StringBuilder sb, PdfToWord.Table t, float charW,
-                                    int[] endSnap, Displaced pushed, float pageWidthPt) {
+                                    int[] endSnap, Displaced pushed, float pageWidthPt,
+                                    java.util.Set<String> drop,
+                                    java.util.Set<String> dropLines) {
         if (t.rows == null) return;
         // ONE END COLUMN PER TABLE COLUMN, NOT ONE PER CELL.
         //
@@ -1599,6 +1728,7 @@ public final class TxtWriter {
             for (int ci = 0; ci < row.size() && ci < ncol; ci++) {
                 String cell = row.get(ci);
                 if (cell == null) continue;
+                if (drop != null && drop.contains(ri + "," + ci)) continue;
                 String[] parts = cell.split("\n");
                 for (int pi = 0; pi < parts.length; pi++) {
                     String c = parts[pi].trim();
@@ -1625,7 +1755,17 @@ public final class TxtWriter {
             int npart = 1;
             for (int ci = 0; ci < row.size(); ci++) {
                 String cell = row.get(ci);
-                parts[ci] = cell == null ? new String[]{""} : cell.split("\n");
+                if (cell == null || (drop != null && drop.contains(ri + "," + ci))) {
+                    parts[ci] = new String[]{""};
+                } else {
+                    String[] sp = cell.split("\n");
+                    if (dropLines != null && !dropLines.isEmpty()) {
+                        List<String> keep = new ArrayList<>();
+                        for (String ln : sp) if (!dropLines.contains(ln.trim())) keep.add(ln);
+                        sp = keep.isEmpty() ? new String[]{""} : keep.toArray(new String[0]);
+                    }
+                    parts[ci] = sp;
+                }
                 if (parts[ci].length > npart) npart = parts[ci].length;
             }
             for (int pi = 0; pi < npart; pi++) {

@@ -2490,7 +2490,7 @@
   "state": "open"
  },
  "defect-group-big:encoding": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -2529,10 +2529,15 @@
     "at": "2026-12-27 01:15",
     "outcome": "reverted",
     "reason": "ATTEMPT 6/10 (27 Dec 00:56 IST slot) - THE DUPLICATE-CELL DROP, the other half of attempt 4's pair (attempt 4 dropped the LATER table's rows; this drops the EARLIER table's duplicate cells and keeps the later table's standalone lines). Change: TxtWriter.java only, reToldCells(pageBlocks) + boxesOverlap (geometry gate) + appendTable(..., Set<String> drop) skipping the marked cells in both passes; 98 lines. On Prakashan page 10 TBL#0's right column (DATE OF ISSUE / 27 November 2026 / TIME, IST / 11:42 / CLASSIFICATION / REVIEW DUE) is dropped and TBL#1's standalone lines kept = the source's own reading order. Engine 59a8787ea100fa25 (docx 658d89848a3cca19 unchanged, scope txt), corpus 244/244 re-converted, restamp_txt --run --apply: 244 scored | 1 check newly clean, 0 newly failing | .txt clean 242 -> 242 (Prakashan t12_word_invention FAIL->PASS, t01 still fails). regress.py --check PASS. txt-gate FAIL: Prakashan rows 381/471 -> 377/471 intact, 4 rows became broken (p9 y168.8 DOCUMENT TITLE DATE OF ISSUE, y180.8, y196.9, y208.9); t08 population 268 -> 275 and t02 699 -> 706 both GREW (INFO), so attempt 4's population refusal is NOT repeated - the refusal is rows. Proved: the retelling is load-bearing for two gates at once - rows needs the grid row, t08 needs the standalone line, t12 counts the surplus; both directions refused by the txt gate. REVERTED, TxtWriter at HEAD, engine rebuilt 05cd904280b00261, corpus re-converted 244/244, restamp 244 unchanged, regress PASS."
+   },
+   {
+    "at": "2026-12-27 01:28",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (27 Dec 00:56 IST slot) - THE BASELINE-SHARED CELL DISTINCTION: a cell the page draws on the same baseline as another non-empty cell of its row stays in its row (its retelling line is dropped from the later table), a cell drawn on its own baseline is dropped from the earlier table and the later table's standalone line kept. Change: TxtWriter.java only - ReTold (cells/lines identity maps) + reToldCells + rowSharesBaseline (|dy| < 0.15 pt, the gate's own round(baseline,1) rule; shared pairs 0.0 pt, unshared 0.3 pt) + appendTable(..., drop, dropLines). Measured: engine txt 05cd904280b00261 -> 83eae0ab75e3ebc8 (docx 658d89848a3cca19 unchanged, scope txt), corpus 244/244 re-converted, restamp_txt --run --apply 244 scored | 1 check newly clean, 0 newly failing | .txt clean 242 -> 242 (Prakashan t12_word_invention FAIL->PASS; t01 98.6 still fails), regress.py --check PASS, txt-gate GATE: PASS (244 compared, no document worse on rows, t02, t13, t08 or pushed cells; t08 population 268->275 grew, rows 381/471 intact). LANDED."
    }
   ],
   "last": "24 Dec 04:15",
-  "last_attempt": "2026-12-26T19:45Z",
+  "last_attempt": "2026-12-26T19:58Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "reverted",
@@ -2540,7 +2545,8 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
   "reasons": [
