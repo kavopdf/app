@@ -270,7 +270,7 @@
    "expected": "18:37",
    "deployed": "00:22",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md",
+   "finding": "FINDINGS/defeA-03-26DEC-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md",
    "deployed_at": "2026-12-27T00:22",
    "landed_at": "2026-12-27T00:22"
   },
@@ -282,7 +282,7 @@
    "expected": "18:37",
    "deployed": "00:22",
    "status": "landed",
-   "finding": "tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md",
+   "finding": "FINDINGS/defeB-04-26DEC-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md",
    "deployed_at": "2026-12-27T00:22",
    "landed_at": "2026-12-27T00:23"
   }

@@ -6,12 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 26 Dec 19:25 | fixer | build-engine | started |
-| 26 Dec 19:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 26 Dec 19:26 | fixer | build-engine | started |
-| 26 Dec 19:26 | fixer | build-engine | engine unchanged, compile skipped |
-| 26 Dec 19:26 | fixer | build-engine | started |
-| 26 Dec 19:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 26 Dec 19:26 | fixer | attempt | defect-group-big:margin -> reverted (2/? moved) |
 | 26 Dec 19:28 | fixer | build-engine | started |
 | 26 Dec 19:28 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +400,9 @@
 | 27 Dec 00:26 | ? | build-engine | engine unchanged, compile skipped |
 | 27 Dec 00:26 | ? | build-engine | started |
 | 27 Dec 00:26 | ? | build-engine | engine unchanged, compile skipped |
+| 27 Dec 00:26 | ? | build-engine | started |
+| 27 Dec 00:26 | ? | build-engine | engine unchanged, compile skipped |
+| 27 Dec 00:27 | ? | build-engine | started |
+| 27 Dec 00:27 | ? | build-engine | engine unchanged, compile skipped |
+| 27 Dec 00:27 | ? | build-engine | started |
+| 27 Dec 00:27 | ? | build-engine | engine unchanged, compile skipped |
