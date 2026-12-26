@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 01:54 → running IST · 22 min**
+**27 Dec 2026 · slot 01:54 → running IST · 26 min**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 521 min |
+| Age of that measurement | 525 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -28,7 +28,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Queued for re-measure | gate watermark: 7 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | gate watermark: 6 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-121.97%** — mean 6.71 → 14.90 |
@@ -104,6 +104,21 @@
 > **State left:** engine docx `658d89848a3cca19`, txt `6c484e951aeb6c7e` (unchanged this run);
 > Google clean 28 of 244, LibreOffice clean 75 of 244, both refused 0 of 244; `.txt` 242 of 244;
 > snapshot 7 open; `regress.py --check` PASS; `selfcheck.py --save` exit 0.
+> **Stage B closed one row by measurement: `defect-group-big:encoding` (7 of 10).** Its own check is
+> `t06_encoding` - the only live check id carrying the group key in `verify_txt.py` CHECKS - and it
+> fails on **0 of 244** in the .txt store (`RANKING-TXT.csv`, 244 rows, `restamp_txt.py --apply`
+> 2026-12-27 01:27: scored 244, clean 242, failing 2 - both `t01_word_accuracy`). Its subject check
+> `t12_word_invention` also fails on **0 of 244**: attempt 7 landed in the 00:56 slot
+> (`TxtWriter` `ReTold`/`reToldCells`/`rowSharesBaseline`, Prakashan t12 89 -> 0, .txt clean 241 ->
+> 242, txt gate PASS). No attempt can close what the store already measures clean, so the row was
+> closed the way `defect-group-big:annotation` was: `skip.py --skip` with the measurement in the
+> reason. **`snapshot.py` now reads 68 frozen, 6 still open** (was 7). The row stays in
+> `ATTEMPTS.json`, re-openable with `skip.py --reset`.
+>
+> `defect-group:image` (2 of 6) was NOT closed: its files name no live check, so "0 of 244" over an
+> empty check set is vacuous. Its subject checks in the Google registry - `08_image_count`,
+> `39_image_position`, `48_image_area` - are each 0 of 244 failing, but the group's own files never
+> name them, and its findings are about page-count and drawing defects.
 
 ## The txt
 
@@ -127,12 +142,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 22 min |
+| Slot window | 01:54 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
+| Tool beats | 42 |
 | Longest silence | **11.9 min** — from 01:58:51, after `Stage B: 7 frozen rows open (column encoding field font table image st` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 22 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 26 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,8 +155,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `##########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -154,9 +169,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 139. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 138. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 139 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 138 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
