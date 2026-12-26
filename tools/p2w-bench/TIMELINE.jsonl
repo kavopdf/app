@@ -4757,3 +4757,27 @@
 {"t": 1798286565.0496926, "ist": "17:32:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798286599.6206236, "ist": "17:33:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798286615.685068, "ist": "17:33:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798286671.2140586, "ist": "17:34:31", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1798286688.562693, "ist": "17:34:48", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1798286689.287271, "ist": "17:34:49", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1798286689.9662323, "ist": "17:34:49", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1798286712.71613, "ist": "17:35:12", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1798286713.3473933, "ist": "17:35:13", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1798286713.9918826, "ist": "17:35:13", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1798286714.6155958, "ist": "17:35:14", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1798286715.2596307, "ist": "17:35:15", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1798286715.9519036, "ist": "17:35:15", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1798286716.6623356, "ist": "17:35:16", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1798286717.390347, "ist": "17:35:17", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1798286718.788477, "ist": "17:35:18", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1798286726.2334802, "ist": "17:35:26", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1798286726.8028045, "ist": "17:35:26", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1798286731.2294438, "ist": "17:35:31", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1798286736.2298908, "ist": "17:35:36", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1798286760.830324, "ist": "17:36:00", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1798286760.977062, "ist": "17:36:00", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1798286761.090823, "ist": "17:36:01", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1798286762.4229574, "ist": "17:36:02", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1798286762.534631, "ist": "17:36:02", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1798286762.5948758, "ist": "17:36:02", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1798286782.4570956, "ist": "17:36:22", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
