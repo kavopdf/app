@@ -5280,3 +5280,4 @@
 {"t": 1798311221.3550441, "ist": "00:23:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1798311239.7824144, "ist": "00:23:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798311246.6915958, "ist": "00:24:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798311301.752476, "ist": "00:25:01", "ev": "beat", "d": "Stage B: encoding attempt 5 recorded; looking for the next frozen-row attempt"}
