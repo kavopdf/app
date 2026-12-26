@@ -2490,7 +2490,7 @@
   "state": "open"
  },
  "defect-group-big:encoding": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2519,14 +2519,20 @@
     "at": "2026-12-26 22:57",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (26 Dec, 16:53 UTC slot) - THE .TXT WRITER'S OWN RE-TELLING DROP: TxtWriter drops a table row whose every non-empty line an OVERLAPPING earlier table on the same page already wrote (geometry gate: 041122's repeated D-D-M-M-Y-Y-Y-Y date boxes are kept). Prakashan page 10 RECORD OF ISSUE retelling (TBL#1 307..555 x 158..429 over TBL#0 39.7..406.1 x 168.8..265.5) removed: t12_word_invention 89 -> 0, 244 .txt re-scored: 1 newly clean (check), 0 newly failing, 243 unchanged; .txt clean 241 -> 241 (t01_word_accuracy 98.6 still fails). REVERTED: the .txt gate (regress-txt-gate.sh) FAILED on a t08_line_order population shrink, partners 268 -> 263 - the 5 standalone source lines (DATE OF ISSUE, TIME IST, CLASSIFICATION, REVIEW DUE, 11:42 ...) now exist only inside the kept grid lines. A first, ungated form of the same drop (text-only, no box overlap) lost 3 documents (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled t01; 80_gstin_pan_cin_ifsc_table t01+t07) and was replaced by the geometry gate before any record. regress.py --check PASS on the gated arm (txt only); corpus and tables restored to HEAD, engine 658d89848a3cca19."
+   },
+   {
+    "at": "2026-12-27 00:18",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (26 Dec 18:4x UTC slot) - THE t08 READER CANNOT SEE A ROW LINE'S CELLS, AND WIDENING IT REFUTES ITSELF. Change: tools/p2w-bench/verify_txt.py only - the t08 txt_seq is built by a new _t08_txt_seq(lines, src_by_text) that splits a multi-cell row line into one piece per cell (the split _txt_pieces_by_page already does for t02) ONLY when every cell that resolves to exactly one source line sits on one source baseline (max(by)-min(by) <= 0.25*max(size)); any other line stays whole as at HEAD. Built (python import clean), 244 .txt re-scored with restamp_txt.py --run on the tree: '244 scored | 0 newly clean, 3 newly failing, 241 unchanged'. NEWLY FAILING t08_line_order: 315_gazette_notification (partners 26 -> 34, in_order 33), magazine-2col-pullquote-spanning (38 -> 40, in_order 39), report-2col-table-spanning-both-columns (34 -> 74, in_order 72). 6 documents improve (abstain -> judged: bank-statement-5-pages, one-page-rotated-180-degrees, table-across-page-break-repeated-header, table-with-rotated-header, text-held-twice-shadow-text, very-long-single-column-table) and 2 lose partners (26_footnote_marker_bottom_note_txtpos 21 -> 20, 27_two_column_left_short_txtpos 33 -> 31). The 3 inversions are REAL: e.g. 315_gazette_notification puts 'months\", the words \"one month\" shall be' at bucket 50 position 1 where the source draws it at position 9. The naive pieces reader (no baseline gate) is worse still: same 3 documents fail. So the t08 population drop attempt 4 was refused on is NOT a reader bug that can be fixed: the reader is right, the 3 documents really are out of order. .txt clean would fall 242 -> 239. REVERTED (verify_txt.py back to HEAD, restamp 244 scored / 0 newly failing, state files restored). Next: the row's t12 fix needs the .txt line order on those 3 fixed first (a different row), or the population rule argued - both out of this row's reach."
    }
   ],
   "last": "24 Dec 04:15",
-  "last_attempt": "2026-12-26T17:27Z",
+  "last_attempt": "2026-12-26T18:48Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted"
   ],
