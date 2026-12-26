@@ -123,3 +123,30 @@ text-held-twice-shadow-text) read as "changed" against the manifest while all 5 
 current Google verdict on the bytes this tree emits (`docxml` match verified). `corpus-changed.py
 --record` rotated the manifest; `--list` is now 0. Without it the next arm would have paid for five
 Google measurements that cannot produce a different verdict.
+
+---
+
+## CORRECTION (same slot, after a second agent read and a rebuild)
+
+A second read-only agent rebuilt the same prose recipe and reported that the page-slack guard
+withholds **nothing** on `330_cad_drawing_sheet` (0 of 10 offers) or `magazine-2col-pullquote-spanning`
+(0 of 74 offers) — `FINDINGS/26DEC-hoist-pageslack-refusal-agent.md`. I rebuilt this arm again and
+reproduced that: **0 `SLACK skip` lines** on both documents, the guard's own operand reading
+11650 tw against a 11904 tw budget on 330 (254 tw slack) and 15796 against 16836 on magazine, and
+the rebuild reproduces the refused docxml `00179ac9...` for 330.
+
+So the headline claim of this finding is too strong and is corrected here:
+
+* the three Google page-count refusals measured on this arm are **not caused by the guard** — the
+  guard is inert on those two documents and the arm's bytes for them are the all-hoist bytes;
+* the refusals come from the arm's own bytes. The agent's independent rebuild of the same prose
+  recipe produced a **different** 330 docxml (`f7ef3e44...` against this arm's `00179ac9...`), so
+  the attempt-4/5/6 hoist arm is **not uniquely determined by the prose** in the attempt-5 and
+  attempt-6 findings;
+* the exact bytes this attempt measured are saved as
+  `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch` (394 lines, `git apply` at HEAD
+  `86cd59adce42ed88`). The next run must start from that patch and not re-derive the arm from prose.
+
+The refutation stands on the measured bytes (Google refusals 0 -> 3 on this arm), and the page-slack
+lever is closed as inert: it cannot be the mechanism that clears Prakashan because it never fires
+there.
