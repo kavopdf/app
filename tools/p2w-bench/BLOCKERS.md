@@ -1005,3 +1005,39 @@ the build or Drive: gcheck, gverify and corpus-fetch all worked from this sandbo
 **Stall decision (STEP 5, stands).** The last slot that improved a document is 18:56 on 24 Dec; this pass is 47 h later. The approach was decided wrong on 25 Dec (the gate makes the frozen rows the only selectable work while 18_displacement is locked out). Its overturn condition is NOT met: google clean 28 -> 28 - the 28 were re-rendered on the new engine, not made clean by an attempt; the margin landing at 17:29 moved one document one check (39/42 -> 40/42) and closed no document; snapshot.py reads 13 open, not 0. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to 0 open.
 
 **No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Fixer run, 26 Dec 14:31 UTC slot — released with --force; 8 frozen rows still owed, two measured attempts (both refuted), one frozen row CLOSED at its limit
+
+**State read from the tools, not from prose.** `gverify.py --report`: 244 verified, 28 pass every
+check offered, 0 refused (page count) on google and on libreoffice. `snapshot.py`: 68 frozen,
+**8 still open** (was 9 at the start of this run). `classpick.py` still refuses with PENDING FIRST,
+so Stage C is not open. `.txt`: 241 of 244 clean, 3 failing (`Prakashan_Print_Fidelity_Handbook`
+t01+t12, `eq-inline-01` t01, `legal-pleading-us-02` t08).
+
+**Attempt 1 — `defect-group-big:margin` 10/10 (the row's last), REVERTED, row CLOSED.**
+The off-centre centred line in a substituted face, placed by `w:ind` (DocxWriter.java:7153-7163).
+Engine `be5a9dce9617ac46`, corpus 244/244; docxml hash vs the store: exactly 1 of 244 moved
+(`332_bom_on_drawing`). Google `gcheck --tag p2w-margin10-26dec --suffix m10a26`: 44/47 -> 45/47,
+GAINED `47_margins` + `60_text_column_right_edge`, LOST `61_blank_not_filled`; LibreOffice 45/47
+unchanged. `regress.py --check` REFUSED on the lost check. Reverted. The row reached 10/10 and is
+`SKIPPED` at its limit — snapshot 9 -> 8 open.
+
+**Attempt 2 — `defect-group-big:chars-missing` 8/10, REVERTED.**
+Base `FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch` + the untried narrowing "single-line
+box only" (`txbxParas(inner) > 1` -> do not hoist). Engine `22434326fff3e90b`, corpus 244/244;
+32 of 244 docxml moved. Google measured on all 32 (`gcheck --tag p2w-hoist-oneline-26dec`, suffixes
+ol8a26/ol8b26/ol8c26/ol8d26): **119 checks gained across 30 documents, 13 lost across 8, and three
+page-count refusals** (`330_cad_drawing_sheet` 2 pages for 1, `Prakashan_Print_Fidelity_Handbook`
+11 for 10, `magazine-2col-pullquote-spanning` 1 page refused). Refusals 0 -> 3 is the blocker.
+The scope blocked 2 of 34 documents and none of the three refusers, so the single-line scope is
+NOT the refusal's discriminator.
+
+**Why forced.** The remaining 8 frozen rows: a read-only sub-agent read each one's findings and
+attempt history and found no untried lever recorded for column, field, font, table, image, stamp or
+encoding (encoding's .txt lever landed on 26 Dec at 12:18 and `script-telugu-03` now passes t12;
+its engine lever dropRetellings was reverted on 13_text_colours). chars-missing is at 8/10 with the
+named next arm — a per-line placement test inside the hoist flush — unbuilt: the loss-discriminator
+agent measured 20 candidate properties over the 17 loss documents and found 0 separators, and this
+run's attempt 8 closes the other named narrowing. No blocker stops the build or Drive: the JDK is
+at /scratch/work/.p2w-jdk, `build-engine.sh` 7 s, `corpus-convert.py` 1.8-3.7 min, and gcheck drove
+Google on 33 documents this run (4 releases created, 0 failures).
