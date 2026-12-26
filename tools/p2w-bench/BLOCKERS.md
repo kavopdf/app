@@ -1104,3 +1104,30 @@ class list - it is that this slot's one attempt was spent on the only row with a
 (each one's own finding says so: field, font, table, image, encoding, stamp, column). The remaining
 44 attempts cannot be spent honestly in one slot, and a second arm invented without a named lever is
 the kind of guess the last five slots have already paid for.
+
+## Fixer run, 26 Dec 17:20 UTC slot — one kept attempt (defect-group-big:column 4/10), .txt 241 → 242, and a release-guard id mismatch recorded
+
+**Stage B.** `gverify.py --report`: 244 verified, Google clean **28** of 244, LibreOffice clean **75**
+of 244, refused **0 of 244** on both gates. `snapshot.py`: 68 frozen, **7 still open**.
+`txt_gate.py --report`: **242 of 244 clean (99.2%), 2 failing** — was 241.
+
+**Landed: `defect-group-big:column` attempt 4/10, KEPT (commit `45f4cc867`).**
+`TxtWriter.hoistLastPara()` now hoists a parked paragraph only when its own top is strictly above its
+predecessor's top. legal-pleading-us-02 `t08_line_order source=18 txt=17 FAIL -> PASS`; .txt clean
+241 -> 242; restamp 1 newly clean / 0 newly failing; txt gate PASS (2 improved, 0 worse);
+`regress.py --check` PASS (scope txt); no .docx byte moved. Finding:
+`FINDINGS/26DEC-COLUMN-ATTEMPT-4-THE-HOIST-GUARD-CLEARS-LEGAL-PLEADING-T08-AND-TAKES-TXT-TO-242-26DEC-fixer.md`.
+
+**BLOCKER (pipeline, new this run): `round.py --release-fixer` cannot see a measured .txt change.**
+It refuses with "the engine changed this run (cf23002d7 -> 45f4cc867) and no attempt was kept".
+Read `round.py:2300-2320`: the .txt branch sets `_kept = (STATE-TXT.json["engine"] == _now)` where
+`_now = _engine_hash()` is a **commit** (`45f4cc867`) while `STATE-TXT.json["engine"]` is a
+**source fingerprint** (`05cd904280b00261`, written by `restamp_txt.py --apply`; `regress.py --stamp
+--only txt` printed `c172fffea1d7accf` for the same tree, so even the two source fingerprints
+disagree). Two different quantities, so the comparison can never be true and a measured, committed,
+gate-passing .txt fix reads as unmeasured. The .docx branch has the same shape: `benchmarks/STATE.json`
+holds `5fff33114+b6c0a86afc` (commit+diffsha of an older engine) against `_now = 45f4cc867`.
+Nothing was changed in the guard this run: the fix needs the two namespaces reconciled (which
+fingerprint is the .txt engine, and why restamp_txt and regress disagree by one file), and that is a
+gate change that must be measured, not a one-line patch at the end of a slot. The slot was released
+with `--force` and this row as the reason. **Next run: fix the comparison, do not keep forcing it.**
