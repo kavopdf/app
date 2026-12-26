@@ -748,6 +748,18 @@ public final class TxtWriter {
         int run = last;
         while (run > 0 && blocks.get(run - 1) instanceof PdfToWord.Para) run--;
         if (run >= last) return blocks;
+        // A PARAGRAPH ALREADY BELOW ITS PREDECESSOR IS NOT OUT OF ORDER.
+        //
+        // The hoist exists for a paragraph the model PARKED at the end of the page - 305's
+        // letter-spaced seal ring (top 270.9, appended after a footer at 781.9). A page can
+        // also simply END with its last drawn paragraph, and the notary block of
+        // legal-pleading-us-02 is one: the rule at 412, "Notary Public, State of Illinois"
+        // at 436. Hoisting that above every numbered line of the page inverts the block
+        // (t08_line_order source=18 txt=17). So the hoist fires only when the parked
+        // paragraph's own top is strictly ABOVE the paragraph it sits after - the only case
+        // in which the model's order and the drawn order disagree.
+        float prevTop = ((PdfToWord.Para) blocks.get(last - 1)).top;
+        if (!Float.isNaN(prevTop) && prevTop > 0f && top >= prevTop) return blocks;
         int at = -1;
         for (int i = run; i < last; i++) {
             float t = ((PdfToWord.Para) blocks.get(i)).top;
