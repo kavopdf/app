@@ -5580,3 +5580,4 @@
 {"t": 1798328176.5282974, "ist": "05:06:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798328185.4914653, "ist": "05:06:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798329445.023008, "ist": "05:27:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798329484.0012898, "ist": "05:28:04", "ev": "beat", "d": "column attempt 5 landed (60 false positive on 3 docs); restamping the other 189 Google records onto the new check code"}
