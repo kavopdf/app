@@ -3960,3 +3960,4 @@
 {"t": 1798250001.4393046, "ist": "07:23:21", "ev": "beat", "d": "Stage B: defect-group-big:chars-missing attempt 4/10 - applying the scoped txbx hoist (stamp path guarded)"}
 {"t": 1798250302.5896978, "ist": "07:28:22", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
 {"t": 1798250345.487333, "ist": "07:29:05", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1798250358.8062007, "ist": "07:29:18", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
