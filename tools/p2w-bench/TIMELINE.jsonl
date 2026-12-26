@@ -4168,3 +4168,4 @@
 {"t": 1798260546.4914358, "ist": "10:19:06", "ev": "beat", "d": "re-measuring the p2w table on the tree engine (138/243 scored)"}
 {"t": 1798260553.761012, "ist": "10:19:13", "ev": "beat", "d": "score-slice: slice 1 starting, 105 to go"}
 {"t": 1798260563.8160658, "ist": "10:19:23", "ev": "beat", "d": "p2w.py: scoring 71_invoice_space_aligned_no_ (2 in this pass)"}
+{"t": 1798260571.7039633, "ist": "10:19:31", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (4 in this pass)"}
