@@ -3958,3 +3958,4 @@
 {"t": 1798249919.7373817, "ist": "07:21:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798249947.9158134, "ist": "07:22:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798250001.4393046, "ist": "07:23:21", "ev": "beat", "d": "Stage B: defect-group-big:chars-missing attempt 4/10 - applying the scoped txbx hoist (stamp path guarded)"}
+{"t": 1798250302.5896978, "ist": "07:28:22", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
