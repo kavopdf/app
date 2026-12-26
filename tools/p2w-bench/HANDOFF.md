@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 140 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeB-01 | defect-group-big:gate | B | is the frozen snapshot count right and are any of the 18 open rows alr | 01:33 | split ledger keys found | landed | FINDINGS/25DEC-GATE-ATTEMPT-9-THE-TIGHT-GUARD-ON-THE-FIXED-PRODUCT-PATH-CLEARS-8-LOSES-5-AND-ADDS-A-REFUSAL-25DEC-fixer.md |
-| defeC-01 | defect-group-big:measurement | C | is the 18_displacement check measuring the right quantity on the 44 on | 01:33 | real defect with a 7-document fringe | running |  |
 | defeA-01 | defect-group-big:ledger | A | are the 18 frozen rows' attempt counts keyed correctly - split keys, m | 04:39 |  | landed | two rows mis-keyed: defect-group-big:header-footer split 1+1 (gate reads 1); defect-group-big:margin has no defect-group-big: key (attempt sits under defect-group:margin); stamp no longer split |
 | defeA-02 | defect-group-big:chars-missing | A | which of chars-missing/column/field/margin has a concrete untried engi | 04:39 |  | landed | levers named: GAPCAP re-derive (patch no longer applies at DocxWriter.java:395); TXT-P2-RAISED predicate narrowed off math faces; TXT-P3-JUSTIFIED (PdfToWord outlier floor) applies clean; margin class fix = w:lineRule=auto + first-line ink ascent (only hand-edited probes so far) |
 | defeA-09 | defect-group-big:ledger | A | does the attempt tally count every attempt a re-keyed group row has ha | 05:17 | 05:00 | landed | FINDINGS/25DEC-defeA-09-THE-ATTEMPT-TALLY-READS-ONE-KEY-OF-A-REKEYED-ROW-25DEC-agent.md |
@@ -60,17 +58,14 @@ unfinished work, not as a result.
 | encoB-01 | encoding | B | is the /ActualText census rewrite one change to verify_txt.py, and is  | 12:26 | 12:10 | landed | FINDINGS/26DEC-encoding-actualtext-insertion-rule-agent.md |
 | frozA-01 | frozen-rows | A | is any of the 11 frozen rows closable without an engine build or a Goo | 13:14 | 13:03 | landed | FINDINGS/frozA-01-26DEC-CLOSABILITY-ELEVEN-FROZEN-ROWS-NO-MEASUREMENT-ROUTE-EXCEPT-BOOKKEEPING-agent.md |
 | tallB-01 | tally | B | does any tool read an attempt tally from one ledger key instead of the | 13:14 | 13:03 | landed | FINDINGS/tallB-01-26DEC-SPLIT-KEY-ATTEMPT-TALLY-AUDIT-ONE-LIVE-DEFECT-AT-PENDING-2137-agent.md |
+| defecolourA-01 | defect-group:colour | colourA | why share@5 rose after the per-baseline colour pick, and a narrower ru | 15:29 | 15:20 | landed | tools/p2w-bench/FINDINGS/26DEC-COLOUR-ATTEMPT-5-THE-1PT-MARK-SEPARATION-LANDS-AND-THE-RATCHET-PASSES-26DEC-fixer.md |
+| defestampA-01 | defect-group-big:stamp | stampA | what a landable rotation arm for 35_rotation would look like | 15:30 | 15:26 | landed | tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:34` agent deployed: textposition / B - what is the one next unrefuted arm for defect-group-big:text-position
-- `12:34` agent landed: measA-01 /  -> tools/p2w-bench/FINDINGS/25DEC-MEASUREMENT-ATTEMPT-8-THE-DECISION-RECORD-IS-UNTRACKED-SO-EVERY-CLONE-RE-DERIVES-IT-25DEC-fixer.md
-- `12:34` agent landed: textB-01 /  -> tools/p2w-bench/FINDINGS/25DEC-TEXT-POSITION-ATTEMPT-9-THE-PER-FACE-BOX-WITH-THE-PAGE-SUM-CLEARS-THREE-AND-LOSES-ONE-25DEC-fixer.md
-- `18:34` agent deployed: defect-group-big:header-footer ratchet audit / A - does google_safe --check refuse the w:before-any rise 69->70 / 62->63 and is --m
-- `18:34` agent deployed: header-footer cap discriminator / B - is there a Ctx field in the FOOTERGAP block that separates balance-sheet (gain) 
 - `20:42` agent deployed: header-footer / A - is there a Ctx field in the FOOTERGAP block that separates balance-sheet-and-pro
 - `20:42` agent deployed: gate / B - is there a document-level property separating the 8 autoflow gainers from the 5 
 - `20:42` agent landed: header-footer / A -> tools/p2w-bench/FINDINGS/25DEC-headB-01-HEADER-FOOTER-CAP-DISCRIMINATOR-pageNo-AND-PINNED-RATIO-25DEC-agent.md
@@ -91,6 +86,11 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:14` agent deployed: tally / B - does any tool read an attempt tally from one ledger key instead of the sibling s
 - `13:14` agent landed: frozA-01 /  -> FINDINGS/26DEC-CLOSABILITY-ELEVEN-FROZEN-ROWS-NO-MEASUREMENT-ROUTE-EXCEPT-BOOKKEEPING-agent.md
 - `13:14` agent landed: tallB-01 /  -> FINDINGS/26DEC-SPLIT-KEY-ATTEMPT-TALLY-AUDIT-ONE-LIVE-DEFECT-AT-PENDING-2137-agent.md
+- `15:29` agent deployed: defect-group:colour / colourA - why share@5 rose after the per-baseline colour pick, and a narrower rule
+- `15:30` agent deployed: defect-group-big:stamp / stampA - what a landable rotation arm for 35_rotation would look like
+- `15:30` attempt 5/6 defect-group:colour LANDED (kept): 1.0 pt mark-separation margin; Google 42->43/47, LO 42->44/47, share@5 56.12->46.33; corpus re-measured 244/244 both legs; regress PASS
+- `15:31` agent landed: defect-group:colour / colourA -> tools/p2w-bench/FINDINGS/26DEC-COLOUR-ATTEMPT-5-THE-1PT-MARK-SEPARATION-LANDS-AND-THE-RATCHET-PASSES-26DEC-fixer.md
+- `15:31` agent landed: defect-group-big:stamp / stampA -> tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md
 
 ## Where the rest of the state lives
 
