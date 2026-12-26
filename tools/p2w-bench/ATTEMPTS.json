@@ -2772,7 +2772,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2800,10 +2800,15 @@
     "at": "2026-12-26 01:02",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (26 Dec 00:1x IST slot) - THE sz<8 BORDER-INSET WITH A NO-REWRAP GUARD, a second build of the same idea the concurrent 00:25 run recorded. Change: DocxWriter.table() after the landed sz>=8 subtraction, when 0 < lbSz < 8 subtract lbSz*5/2 only if textWrapLines(cell, cellSz, (spanTw-cand)/20) <= textWrapLines(... insetTw ...) - a greedy half-em-per-char wrap count, the same model clampWrapInset uses. Built (engine 2f28c16f675650e8), corpus converted 244/244 (3.9 min); word/document.xml moved on 80 of 244 (the unguarded form moved 82 - the guard blocks 2). ALL 80 measured in Google through gcheck release p2w-marginsz4-25dec suffix msz4a: GAINED 1 check (table-with-rotated-header 42/47 -> 43/47, 47_margins), LOST 1 check (table-with-merged-cells 46/47 -> 45/47, 23_line_pitch), 78 unchanged, 0 refused. REVERTED. WHAT IT PROVED: the loss is NOT a re-wrap - diffing word/document.xml between HEAD's build and the arm's shows 77 paragraphs changed, every one a w:ind w:left down by 10 twips in a 980-tw cell whose measure therefore GREW by 0.5 pt; 23_line_pitch pairs baselines inside a column bucket round(x/2)*2, so the 0.5 pt x shift moves a line to the neighbouring bucket and the median gap crosses the 1.0 pt threshold. A wrap-count guard cannot see a bucket flip, so the sz<8 extension is closed for this lever."
+   },
+   {
+    "at": "2026-12-26 05:43",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (26 Dec 05:20 IST slot) - THE sz<8 BORDER-INSET SCOPED TO ONE-LINE CELLS IS INERT IN BOTH RENDERERS ON ALL 77 DOCUMENTS IT MOVES. Change: DocxWriter.table() leftBorderTw subtracts lbSz*5/2 for 0<lbSz<8 only when the cell text fits ONE line at the narrow measure (new fitsOneLine() over wrapLinesOf, measureTw = spanTw - insetTw); sz>=8 branch untouched. Built engine afeb7b1b73846cc7 (7 s), corpus converted 244/244 (3.8 min). word/document.xml vs HEAD store docxml: 77 of 244 moved (attempt 4 moved 80 - the predicate blocks 3). GOOGLE (gcheck --tag p2w-margin5-26dec --suffix m5-26dec, 77 of 77 scored, 0 refused-or-failed): 0 gained, 0 lost, check-instances 3311 -> 3311, clean 28 -> 28. LIBREOFFICE (same 77, all on engine afeb7b1b73846cc7): 0 gained, 0 lost. The one-line scope is inert and, being narrower than attempt 4's wrap-count guard, it blocks the cell that gained 47_margins on table-with-rotated-header there. REVERTED: source to HEAD, engine 108b18688a15b3fc, corpus 244/244, both stores restored, regress.py --check PASS, gverify --report 0 refused both gates, google clean 28, LO clean 75. Finding: FINDINGS/26DEC-MARGIN-ATTEMPT-5-THE-ONE-LINE-SCOPE-IS-INERT-77-0-0-26DEC-fixer.md"
    }
   ],
   "last": "26 Dec 00:25",
-  "last_attempt": "2026-12-25T19:32Z",
+  "last_attempt": "2026-12-26T00:13Z",
   "last_engine": "74430aba9",
   "last_moved": 0,
   "last_moved_from": "proxy",
