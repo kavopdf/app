@@ -4437,3 +4437,4 @@
 {"t": 1798275240.076235, "ist": "14:24:00", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
 {"t": 1798275252.0715795, "ist": "14:24:12", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
 {"t": 1798275267.3339858, "ist": "14:24:27", "ev": "beat", "d": "p2w.py: scoring 304_package_insert_small_pri (2 in this pass)"}
+{"t": 1798275280.8813672, "ist": "14:24:40", "ev": "beat", "d": "p2w.py: scoring 306_clinical_protocol_synops (4 in this pass)"}
