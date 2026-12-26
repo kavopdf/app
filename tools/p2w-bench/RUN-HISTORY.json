@@ -1,27 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "class": "18_displacement",
-  "counted": [
-   [
-    "18_displacement",
-    7
-   ]
-  ],
-  "docs_improved": 7,
-  "ended": "(never)",
-  "ended_ts": 1797915823.0316265,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "09:54",
-  "started_ts": 1797913498.501175,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 38.7
- },
- {
   "started_ts": 1797931697.0504565,
   "started": "14:58",
   "window_for_claim": 1797931697.0504565,
@@ -1191,5 +1169,24 @@
   "duration_min": 85.8,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "hoist page-budget: does the page fit budget see the hoisted ",
+   "hoist discriminator: which stored number separates the 5 ref"
+  ],
+  "attempts": 1,
+  "docs_improved": 0,
+  "ended": "07:57",
+  "ended_ts": 1798252020.8797855,
+  "kept": 0,
+  "started": "07:20",
+  "started_ts": 1798249843.2554464,
+  "window_for_claim": 1798249843.2554464,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 36.3,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
