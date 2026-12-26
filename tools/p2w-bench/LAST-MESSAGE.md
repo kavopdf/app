@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 00:56 → running IST · 34 min**
+**27 Dec 2026 · slot 00:56 → running IST · 36 min**
 
-> **STAGE B, two attempts on `defect-group-big:encoding` (5 -> 7 of 10) and the second LANDED: the baseline-shared cell distinction in `TxtWriter.java` fixes Prakashan `t12_word_invention` 89 -> 0 with rows 381/471 intact and t08 population 268 -> 275 - txt gate PASS, regress PASS. Google clean 28, LibreOffice clean 75, .txt 242 of 244, refused 0 of 244 on both gates, snapshot 7 open.**
+> **STAGE B, two attempts on `defect-group-big:encoding` (5 -> 7 of 10) and the second LANDED: the baseline-shared cell distinction in `TxtWriter.java` fixes Prakashan `t12_word_invention` 89 -> 0 with rows 381/471 intact and t08 population 268 -> 275 - txt gate PASS, regress PASS. Stage D: the release guard compared STATE-TXT.json's .txt fingerprint to a commit hash and could never see a kept .txt change - fixed. Google clean 28, LibreOffice clean 75, .txt 242 of 244, refused 0 of 244 on both gates, snapshot 7 open.**
 
 
 ## Clean count
@@ -12,8 +12,8 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 658d89848a3cca19 |
-| Age of that measurement | 474 min |
-| STALE | newest measurement is 474 min old (limit 180) |
+| Age of that measurement | 477 min |
+| STALE | newest measurement is 477 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -97,6 +97,15 @@
 >    HEAD is attempt 3's split anchor, refused by the construct ratchet. **No fifth arm** — the row
 >    is waiting on an owner ruling, not on a lever.
 >
+> **Stage D (pipeline, same slot):** `round.py --release-fixer` refused the landed `.txt` change with
+> "the engine changed this run (45f4cc867 -> 870690bea) and no attempt was kept" — the release guard
+> compared `STATE-TXT.json["engine"]`, which is the `.txt` FINGERPRINT
+> (`regress.engine_fingerprint("txt")`), to a commit hash, so no kept `.txt` attempt could ever
+> satisfy it (RUN-HISTORY: the last twelve released runs all read "released the slot itself
+> (forced)"). Fixed in `round.py`: the STATE-TXT branch now compares the tree's own `.txt`
+> fingerprint. The refusal is gone; the release gate now reaches its correct next refusal
+> (7 frozen rows still owed). Finding: `FINDINGS/27DEC-THE-RELEASE-GUARD-COULD-NOT-SEE-A-KEPT-TXT-CHANGE-...`.
+>
 > **State left:** engine docx `658d89848a3cca19`, txt `83eae0ab75e3ebc8`; Google clean 28 of 244,
 > LibreOffice clean 75 of 244, both refused 0; .txt 242 of 244; snapshot 7 open; `regress.py --check`
 > PASS; `selfcheck.py --save` clean (exit 0).
@@ -123,12 +132,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:56 → running · 34 min |
+| Slot window | 00:56 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 93 |
+| Tool beats | 95 |
 | Longest silence | **7.7 min** — from 01:14:56, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 33 = 33%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **13 min of 35 = 38%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,8 +145,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| build - compiling the engine | **19 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
+| build - compiling the engine | **19 min** | `############` |
 | measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#####` |
 ## Best results this round
 
