@@ -4504,3 +4504,4 @@
 {"t": 1798276250.2339041, "ist": "14:40:50", "ev": "beat", "d": "p2w.py: scoring delivery-challan (8 in this pass)"}
 {"t": 1798276262.0998592, "ist": "14:41:02", "ev": "beat", "d": "p2w.py: scoring eq-display-02 (10 in this pass)"}
 {"t": 1798276275.4894726, "ist": "14:41:15", "ev": "beat", "d": "p2w.py: scoring eq-inline-01 (12 in this pass)"}
+{"t": 1798276287.2910736, "ist": "14:41:27", "ev": "beat", "d": "p2w.py: scoring eq-matrix-05 (2 in this pass)"}
