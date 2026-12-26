@@ -4429,3 +4429,4 @@
 {"t": 1798275128.4027827, "ist": "14:22:08", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
 {"t": 1798275142.2543554, "ist": "14:22:22", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
 {"t": 1798275154.0554483, "ist": "14:22:34", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1798275167.3691912, "ist": "14:22:47", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
