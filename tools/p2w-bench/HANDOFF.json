@@ -288,11 +288,6 @@
  "context": "STAGE B, refusals google 0 of 244 and libreoffice 0 of 244. Frozen snapshot: 68 frozen, 11 still open (was 12). 26 Dec run closed defect-group-big:header-footer at 10/10 (SKIPPED at limit) with attempt 10: the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit) - attempt 7's cap never bounded them. Variant A (engine 7546cb2ee2858d58, 16 docxml moved): 4 GAINED 44_header_footer (bank-statement-5-pages 43->44, form16-part-b 44->45, mutual-fund-statement 42->43, table-across-page-break-repeated-header 44->45) with 0 page-count change on those 4, but 3 NEW REFUSALS (041122-Account_Opening_Form 12p for 9, Account_Opening_Form_Fillable_filled 13p for 9, itr-computation-with-slab-table 2p for 1) and 382_architecture_diagram 40->39. Variant B (cap AUTOSCOPE-PAY + owed gap only; engine 2493c4306515db81): 2 gained, 0 lost, the same two nine-page forms still refused. Both reverted; engine 108b18688a15b3fc; regress.py --check PASS. Two agent reads landed: (1) the 13 single-page 44 documents fail the check's DROPPED clause (text never reaches Google's export) and footPart() already runs on all 13; (2) the scoped wps:txbx text hoist is the untried arm for defect-group-big:chars-missing (3/10) - FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch still applies cleanly at HEAD, site DocxWriter.java:8804 before 'int id = ctx.shapeSeq++', untried narrowings = the hoistable stamp flag (07DEC:68-73) and single-line/no-fill box (364_EVENT_TICKET 09DEC:136-137), ceiling 33 of 50 box-carriers clear 04 but 0 documents go clean on it alone. NEXT: that scoped hoist on defect-group-big:chars-missing (attempt 4/10).",
  "history": [
   {
-   "at": "05:28",
-   "how": "forced",
-   "plan": ""
-  },
-  {
    "at": "11:16",
    "how": "forced",
    "plan": ""
@@ -384,6 +379,11 @@
   },
   {
    "at": "17:38",
+   "how": "forced",
+   "plan": ""
+  },
+  {
+   "at": "18:26",
    "how": "forced",
    "plan": ""
   }
@@ -643,7 +643,7 @@
  "plan": "",
  "run": {
   "started": "17:55",
-  "ended": null,
-  "ended_how": null
+  "ended": "18:26",
+  "ended_how": "forced"
  }
 }
