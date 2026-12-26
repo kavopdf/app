@@ -4451,3 +4451,4 @@
 {"t": 1798275440.241215, "ist": "14:27:20", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (2 in this pass)"}
 {"t": 1798275453.6602647, "ist": "14:27:33", "ev": "beat", "d": "p2w.py: scoring 335_msds_safety_data_sheet (4 in this pass)"}
 {"t": 1798275465.5610273, "ist": "14:27:45", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (6 in this pass)"}
+{"t": 1798275478.8229673, "ist": "14:27:58", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (8 in this pass)"}
