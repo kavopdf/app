@@ -1,17 +1,16 @@
 {
- "agents": [
-  "charA-01",
-  "encoB-01"
- ],
- "attempts": 3,
+ "started_ts": 1798270114.1217282,
+ "started": "12:58",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "12:28",
- "ended_ts": 1798268287.7714741,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [
+  "frozA-01",
+  "tallB-01"
+ ],
  "obstacles_cleared": 0,
- "started": "11:59",
- "started_ts": 1798266584.9018648,
- "window_for_claim": 1798266584.9018648
+ "needs_human": 0
 }

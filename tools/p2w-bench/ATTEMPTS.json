@@ -3247,7 +3247,7 @@
   "why": "re-opened 2026-12-23T05:13Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 1 attempts without closing"
  },
  "defect-group:audit": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-24 11:35",
@@ -3273,14 +3273,21 @@
     "at": "2026-12-26 12:24",
     "outcome": "kept",
     "reason": "ATTEMPT 5/6 (26 Dec, 12:3x IST slot) - A RECOVERED DEAD CLAIM LEFT ITS RUN.json RECORD OPEN, SO THE NEW RUN INHERITED THE DEAD RUN'S CLOCK AND ATTEMPTS. Measured at this run's own claim: round.py recovered the dead 09:57 claim and archived it to RUN-HISTORY.json (71.9 min, ended_source last heartbeat) but never wrote the closed record back to RUN.json - it still held started_ts 1798259259 (09:57) and ended_ts null - so _run_record('start') took its _open branch and kept it: report.py printed 'slot 09:57 -> running 2h 25m' and '3 attempt(s)' for a run that claimed at 11:59 and recorded 2. Change: round.py, in the dead-record branch, writes _prev (already closed by _close_dead_record) back to RUN.json before _run_record('start'); and this run's own RUN.json record corrected to its true claim clock (started 11:59, started_ts 1798266584.9018648, attempts 2). Measured after: report.py header 'slot 11:59 -> running IST \u00b7 24 min', 'Document-moves this run 0 - 2 attempt(s)', self-check 'every field agrees with its second source'; round.py _attempts_this_run windows on started_ts and now reads 2 (was 3, the extra one the dead run's 10:55 repair). regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-26 13:12",
+    "outcome": "kept",
+    "reason": "ATTEMPT 6/6 (26 Dec, 12:5x IST slot) - pending.py's PRINTED ATTEMPT TALLY READ ONE LEDGER KEY, AND IT LIED TO THE FIXER. defect-group-big:margin printed 'attempts: 5 of 10' while skip.py --status printed 6/10: the ledger holds 5 under defect-group-big:margin and 1 under defect-group:margin (the group was re-keyed when its size tier changed). _attempts_for() (pending.py:135) already sums the sibling keys through skip.py's own attempts_for() and was wired into the ordering at :278 but never into the printed line at :2137, which read _skip_state().get(id)['attempts']. CHANGE: that line now reads _attempts_for(it, _sk_all); a row with no ledger record still prints nothing, so the 128 rows with no record are untouched. MEASURED: pending.py output before vs after differs in EXACTLY ONE LINE - margin 'attempts: 5 of 10' -> '6 of 10', now equal to skip.py --status; 141 pending rows unchanged, pending.py --json 141 rows, snapshot.py 11 open unchanged, regress.py --check PASS (nothing worse in either format, google-leg all 244 on the tree engine). Committed 71dc10277, pushed. No engine change, so no document moves; this closes defect-group:audit at its 6/6 limit."
    }
   ],
-  "last_attempt": "2026-12-26T06:54Z",
+  "last_attempt": "2026-12-26T07:42Z",
   "outcomes": [
+   "kept",
    "kept",
    "kept"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 6 attempts without closing"
  },
  "defect-group:colour": {
   "attempts": 4,

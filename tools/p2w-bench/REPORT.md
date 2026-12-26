@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-26 11:59
+# Fixer report - 2026-12-26 12:58
 
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 11:59 → 12:28 IST · 28 min**
+**26 Dec 2026 · slot 12:58 → running IST · 2 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 42ec78fe9ea2afef |
-| Age of that measurement | 64 min |
+| Age of that measurement | 96 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries charA-01, encoB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.58%** — mean 6.71 → 14.94 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,20 +43,14 @@
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 12:18 | **kept** | None/None | ATTEMPT 2/10 (26 Dec, 12:0x IST slot) - THE /ActualText GLYPH THE SUBSTITUTION SWALLOWED IS INSERTED FROM A CONTENT-ORDER WALK (rule 4 in verify_txt.glyph_truth), AND IT LANDS: .txt clean 240 -> 241, script-telugu-03 t12_word_invention FAIL -> PASS, 0 newly failing, regress.py --check PASS, txt-gate |
-| 12:21 | **kept** | None/None | ATTEMPT 4/6 (26 Dec, 12:2x IST slot) - skip.py --attempt --kept WROTE THE OUTCOME TO THE HISTORY AND NOT TO outcomes, AND pending.py:1601 GATES THE RATCHET ROW ON outcomes. Measured on the ledger: 15 rows carry a kept attempt in history[].outcome and no 'kept' in outcomes (INSTRUMENT_docx_gate_blind |
-| 12:24 | **kept** | None/None | ATTEMPT 5/6 (26 Dec, 12:3x IST slot) - A RECOVERED DEAD CLAIM LEFT ITS RUN.json RECORD OPEN, SO THE NEW RUN INHERITED THE DEAD RUN'S CLOCK AND ATTEMPTS. Measured at this run's own claim: round.py recovered the dead 09:57 claim and archived it to RUN-HISTORY.json (71.9 min, ended_source last heartbea |
-
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -111,21 +105,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `charA-01` | is there one guard (page-slack gate and/or placement | 12:26 | 12:26 | not recorded |
-| `encoB-01` | is the /ActualText census rewrite one change to veri | 12:26 | 12:26 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:59 → 12:28 · 28 min |
+| Slot window | 12:58 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
-| Longest silence | **9.9 min** — from 12:08:23, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **12 min of 28 = 44%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 12 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,8 +123,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **18 min** | `###############` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -147,9 +136,9 @@
 
 ## Next run
 
-**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 142. Read from the store by this report, not from HANDOFF.
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 141. Read from the store by this report, not from HANDOFF.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 142 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 141 item(s) you can close - run pending.py and take them in its order before the class below. defect-group-big:chars-missing (3/10): build the scoped wps:txbx text hoist from FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch with the hoistable stamp flag; take the Google verdict on the same documents (gcheck) before regress.py --check so the LO-proxy allowance at regress.py:1734-1743 can fire
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

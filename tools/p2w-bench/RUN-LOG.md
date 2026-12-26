@@ -1,7 +1,6 @@
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:09 | fixer | slot claimed - fixer running |
-| 24 Dec 23:09 | fixer | slot claimed - fixer running |
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
 | 24 Dec 23:37 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 26 Dec 09:58 | fixer | slot claimed - fixer running |
 | 26 Dec 12:00 | fixer | slot claimed - fixer running |
 | 26 Dec 12:28 | fixer | slot FORCED released - Stage B: refused google 0 of 244 / libreoffice 0 of 244; snapshot 68 frozen, 11 still open (unchanged count). Three measured attempts landed this run: defect-group-big:encoding attempt 2/10 (verify_tx |
+| 26 Dec 12:58 | fixer | slot claimed - fixer running |
