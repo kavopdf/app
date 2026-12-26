@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 05:01 |
+| started | 07:21 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -58,8 +58,8 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | is there a document-level property separating the 8 autoflow gainers f | 20:42 | 20:37 | landed | tools/p2w-bench/FINDINGS/25DEC-gateB-01-AUTOFLOW-GAIN-LOSS-SEPARATOR-NONE-IN-THE-RECORD-25DEC-agent.md |
 | chargapcap-discriminator-01 | chars-missing | gapcap-discriminator | is there a Ctx field or page property separating the 7 gap-cap gainers | 04:32 | 04:22 | landed | tools/p2w-bench/FINDINGS/26DEC-gapcap-discriminator-agent.md |
 | headnext-arm-01 | header-footer | next-arm | is there ONE untried lever left for the 29 documents still failing 44_ | 04:32 | 04:38 | landed | tools/p2w-bench/FINDINGS/26DEC-headerfooter-next-arm-agent.md |
-| char44 single-page audit-01 | chars-missing | 44 single-page audit | what fails 44_header_footer on the 13 single-page documents of the 29 | 05:33 | dropped clause, footPart already runs, txbx hoist named | landed | FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md |
-| chartxbx hoist scope-01 | chars-missing | txbx hoist scope | is a scoped wps:txbx text hoist an untried evidence-backed arm | 05:33 | yes - 07DEC patch applies at HEAD, stamp flag + single-line scope untried | landed | FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md |
+| char44audit-01 | chars-missing | 44 single-page audit | what fails 44_header_footer on the 13 single-page documents of the 29 | 05:33 | dropped clause, footPart already runs, txbx hoist named | landed | FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md |
+| chartxbxhoist-01 | chars-missing | txbx hoist scope | is a scoped wps:txbx text hoist an untried evidence-backed arm | 05:33 | yes - 07DEC patch applies at HEAD, stamp flag + single-line scope untried | landed | FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
