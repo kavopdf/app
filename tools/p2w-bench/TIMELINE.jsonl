@@ -5456,3 +5456,8 @@
 {"t": 1798316787.7939625, "ist": "01:56:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798316836.5300212, "ist": "01:57:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798316931.2149458, "ist": "01:58:51", "ev": "beat", "d": "Stage B: 7 frozen rows open (column encoding field font table image stamp); reading the row evidence"}
+{"t": 1798317644.4115138, "ist": "02:10:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798317652.9058812, "ist": "02:10:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798317661.7197838, "ist": "02:11:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798317794.7831192, "ist": "02:13:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798317814.9018416, "ist": "02:13:34", "ev": "beat", "d": "pending.py: reading the pending gate"}

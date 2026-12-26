@@ -3183,7 +3183,7 @@
   "state": "open"
  },
  "defect-group-big:table": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3209,9 +3209,17 @@
     "at": "2026-12-26 01:02",
     "outcome": "reverted",
     "reason": "ATTEMPT 5/10 (26 Dec 01:1x IST slot) - THE V2 PRE-TABLE SPACER WITH THE ANCHORED-PICTURE GATE the 21 Dec finding named: w:line written as 1 twip with w:before untouched (the 21 Dec v2 form), WITHHELD on a page carrying an anchored picture (Ctx.pageHasPicture = pagePictures(page) > 0, set beside pageRuledRowCount). Built (engine 608635dfa8502275), corpus converted 244/244 (4.3 min); word/document.xml moved on 127 of 244 (ungated 21 Dec form: 138 - the gate withholds 11). ALL 127 measured in Google through gcheck release p2w-tablespacer-v2gate-25dec suffix tsv2a: GAINED 11 checks on 10 documents, LOST 13 checks, and 3 DOCUMENTS NEWLY PAGE-COUNT REFUSED IN GOOGLE (330_cad_drawing_sheet, 344_customs_declaration, 406_passport_mrz_page, 2 pages against 1). REVERTED - refusals 0 -> 3 is forbidden outright. WHAT IT PROVED: the anchored-picture gate is NOT the discriminator - 9 of the 13 losses are 59_shape_anchor on pages the gate let through, so the v2 spacer form moves the shape-anchor verdict whether a picture is on the page or not. The v2 spacer lever is closed."
+   },
+   {
+    "at": "2026-12-27 02:13",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6/10 (27 Dec 01:50 IST slot) - THE CHECK-SIDE FALSE POSITIVE THE 26 DEC TABLE FINDING NAMED, BUILT AND MEASURED ON THE FULL CORPUS. Change: tools/p2w-bench/tablechecks.py - _page_rects split a lattice rectangle on the rules the page draws inside it (_page_walls/_cut/_walls from tablegrid._segments) and on the glyph bands its text occupies (_page_bands), replacing the bounding-box cells; measure() builds ptabs through TG.page_spans/page_tables/fill_text so the page side carries _spans/_vw/_hw. Measured: tablechecks.checks_for over all 244 documents before and after - 15 documents fail any of 62-66 both sides, and EXACTLY ONE document changes: 75_merged_header_cell_three_columns 65_table_span_down False->True and 66_table_cell_width True->False. The 65 false positive is real and cleared; but the same change charges a NEW failure of 66 on the same document (its row-0/1 gridSpan=2 cell covers a rule the page draws at x=456 - a true defect the old bounding box hid), so the document loses a check: 43/47 -> 43/47 with 65 out and 66 in. REFUSED - OWNERSHIP 4d, a document may not lose a check - and reverted. The strictly-smaller row-band-only variant (no walls) measured the same 66 flip. PROVED: the page reader is wrong about 65 and the docx is wrong about 64/66 at once; no change to the measurer alone clears this document, and the engine lever (emit two cells for the last two header columns) is a rule for one document."
    }
   ],
-  "last_attempt": "2026-12-25T19:32Z",
+  "last_attempt": "2026-12-26T20:43Z",
+  "outcomes": [
+   "reverted"
+  ],
   "state": "open"
  },
  "defect-group-big:text-position": {

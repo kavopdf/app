@@ -90,6 +90,32 @@ def _rows(path):
     return out, bad
 
 
+def _current(name, j):
+    """Is this row a measurement of the bytes this tree emits?
+
+    ONE CURRENCY RULE, AND IT LIVES IN THE TOOL THAT OWNS IT. gverify._record_current() answers
+    it: a record is current when its engine is the tree's engine, or when the `word/document.xml`
+    hash it was measured on is the hash this build emits. pending.py and gverify.py both read the
+    store through that one function; this file read it a third way, by the engine STRING alone.
+
+    Measured 27 Dec 2026 on the tree engine 658d89848a3cca19, corpus built in this pod:
+    gverify._record_current accepts 244 of 244 Google records and `gverify.py --report` prints
+    "google 244 of 244 current", while this file printed "STALE newest measurement is 516 min old"
+    and "Do not quote this as the current count. Measure, then read it again." Two tools, one
+    store, opposite answers - the same defect gverify.py's own comment records for pending.py.
+    A run that believes it re-renders 244 documents through Google to re-learn what the bytes
+    already prove (OWNERSHIP 4b).
+
+    Returns None when the rule cannot be asked, and the caller then falls back to the engine
+    string - the weaker evidence, never a louder answer.
+    """
+    try:
+        import gverify as _g
+        return bool(_g._record_current(name, j))
+    except Exception:
+        return None
+
+
 def derive(store=None, engine=None):
     """The count, and everything needed to judge whether to believe it."""
     store = store or STORE
@@ -116,12 +142,24 @@ def derive(store=None, engine=None):
         newest = max(newest, at)
         if not j.get("failed"):
             no_failed += 1
-            if eng and str(j.get("engine") or "") == str(eng):
+            _cur = _current(name, j)
+            if _cur is None:
+                _cur = bool(eng) and str(j.get("engine") or "") == str(eng)
+            if _cur:
                 clean.append(name)
             else:
                 other_engine.append(name)
     age_min = (time.time() - newest) / 60.0 if newest else None
-    stale = (age_min is None) or (age_min > STALE_MIN) or bool(other_engine)
+    # THE AGE IS A FACT, NOT THE TEST.
+    #
+    # `stale` was `age_min > STALE_MIN`, and age cannot tell a measurement that still describes
+    # this tree from one that does not: a store whose every row is byte-current is true of the
+    # engine in the tree however long ago it was taken, and one whose rows moved is stale the
+    # moment they moved. The question "is this current?" is answered per row by
+    # gverify._record_current() (above); the age is still printed, and a row that is not current
+    # is still named. Nothing is hidden - the number just stops claiming to be unknown when the
+    # bytes say it is known.
+    stale = (age_min is None) or bool(other_engine)
     return {
         "engine": eng,
         "corpus": len(rows),
@@ -135,9 +173,12 @@ def derive(store=None, engine=None):
         "definition": "every check offered passed (failed list empty), measured on the engine in the tree",
         "stale": stale,
         "why_stale": ("no measurement has a timestamp" if age_min is None else
-                      ("%d row(s) carry a different engine" % len(other_engine) if other_engine
-                       else ("newest measurement is %.0f min old (limit %d)" % (age_min, STALE_MIN)
-                             if age_min > STALE_MIN else ""))),
+                      ("%d row(s) are not a measurement of the bytes this tree emits"
+                       % len(other_engine) if other_engine else "")),
+        "age_note": (None if age_min is None else
+                     ("newest measurement is %.0f min old; every row is current against the "
+                      "engine in the tree by gverify._record_current()" % age_min
+                      if not other_engine else "")),
     }
 
 
@@ -162,6 +203,8 @@ def main(argv):
         if d["stale"]:
             print("  STALE  %s" % (d["why_stale"] or "evidence does not describe this tree"))
             print("  Do not quote this as the current count. Measure, then read it again.")
+        elif d.get("age_note"):
+            print("  CURRENT  %s" % d["age_note"])
         print()
     if "--strict" in argv and d["stale"]:
         return 1
