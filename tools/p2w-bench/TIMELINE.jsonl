@@ -4113,3 +4113,4 @@
 {"t": 1798259734.3213134, "ist": "10:05:34", "ev": "beat", "d": "re-measuring the p2w table on the tree engine (36/243 scored)"}
 {"t": 1798259742.0689769, "ist": "10:05:42", "ev": "beat", "d": "score-slice: slice 1 starting, 207 to go"}
 {"t": 1798259752.156878, "ist": "10:05:52", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1798259760.6930022, "ist": "10:06:00", "ev": "beat", "d": "p2w.py: scoring 313_power_of_attorney (4 in this pass)"}
