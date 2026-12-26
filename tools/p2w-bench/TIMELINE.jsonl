@@ -4530,3 +4530,4 @@
 {"t": 1798276635.7683182, "ist": "14:47:15", "ev": "beat", "d": "p2w.py: scoring table-with-merged-cells (8 in this pass)"}
 {"t": 1798276647.5271127, "ist": "14:47:27", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (10 in this pass)"}
 {"t": 1798276660.8413563, "ist": "14:47:40", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (12 in this pass)"}
+{"t": 1798276724.798898, "ist": "14:48:44", "ev": "beat", "d": "p2w.py: scoring 57_centred_title_page_left_b (2 in this pass)"}
