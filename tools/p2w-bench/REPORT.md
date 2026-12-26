@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 09:57 → running IST · 1h 28m**
+**26 Dec 2026 · slot 09:57 → running IST · 1h 30m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 42ec78fe9ea2afef |
-| Age of that measurement | 1 min |
+| Age of that measurement | 3 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       28 clean of 243 scored in Google;  240 clean of 244 in txt vs the stores say: ['today       28 clean of 244 scored in Google;  240 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -51,10 +51,47 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Why nothing moved this run.
+>
+> Stage B, 11 frozen rows open at the start and 11 at the end. I did not spend a frozen-row attempt:
+> the run went to a defect the gate could not see.
+>
+> Re-measured the whole p2w table on the tree engine (score-slice, 243 of 243 scored). The committed
+> table was the 25 Dec 11:54 table, engine 7e51a9136+29942e2546. The 25 Dec 15:33 FOOTERGAP landing
+> (74430aba9) changed DocxWriter.java and was STAMPED, not measured - so regress.py --check passed for
+> two days while the truth was that form16-part-b had gone from share@5 3.74 to 33.86 (page 2 max_pt
+> 4.32 -> 11.04). rank.py then said REGRESSION: 1 document(s) worse than baseline, and the gate
+> refused.
+>
+> The mechanism, -Dp2w.debugFlow on form16-part-b: the shave cap lands on page 2 as 177 tw of a
+> 2400-tw charge and leaves autoTw 17106 against a 16836 budget - a page the writer itself says does
+> not fit. The shave exists to bring the page back inside the budget; a cap that stops short of that
+> is not a cap, it is a new overflow.
+>
+> Narrowed instead of reverted: if (autoTw - shaveBudgetTw > pageBudgetTw) shaveBudgetTw =
+> min(cellGrowTw, max(shaveBudgetTw, overrunTw)). Engine 42ec78fe9ea2afef, corpus 244/244, 2 of 244
+> docx moved (form16-part-b, mutual-fund-statement). Google: form16-part-b 44/47 unchanged,
+> mutual-fund-statement 42/47 unchanged; balance-sheet-and-profit-loss is byte-identical to HEAD so
+> the 44_header_footer check the landing gained is kept. p2w: form16-part-b back to 3.74,
+> mutual-fund-statement 19.50 = committed. regress.py --check PASS, refused 0/0.
+>
+> Then the measurement was carried to the engine it describes: LO leg re-measured for all 244
+> (gverify --lo-stale 242 -> 0 stale) and the Google leg re-measured for all 244 through a release
+> (p2w-restamp-26dec, 244 assets, 7 chunks of gcheck). Before that the report read "0 measured on this
+> engine + 28 carried"; now it reads 28 measured on this engine + 0 carried, and truthnow.py agrees
+> with gverify.py --report.
+>
+> What would have to be true for the next run to move a document: the same as before this run - one
+> frozen row needs a change that clears its own check on every document that fails it without losing a
+> check anywhere else. The frozen rows still owed are the 11 the snapshot names. What this run adds is
+> that a landing is not finished when its gverify checks are green: the p2w table is a separate
+> measurement and it has to be taken on the engine that wrote the bytes, or a 30-point regression sits
+> in the tree under a PASS.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -123,6 +160,8 @@
 >
 > Accounts share 61% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
+Accounts share 19% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -142,7 +181,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:57 → running · 1h 28m |
+| Slot window | 09:57 → running · 1h 30m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 157 |
 | Longest silence | **12.4 min** — from 10:57:07, after `re-measuring the Google leg on the new engine (gverify --plan 0 --rest` |
@@ -156,8 +195,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 18m** | `####################` |
-| other - not attributed to a tool | **5 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 02m** | `###################` |
+| other - not attributed to a tool | **5 min** | `##` |
 
 The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
