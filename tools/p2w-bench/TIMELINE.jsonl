@@ -4091,3 +4091,4 @@
 {"t": 1798259312.0690272, "ist": "09:58:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798259323.5741122, "ist": "09:58:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798259430.8136544, "ist": "10:00:30", "ev": "beat", "d": "Stage B: verifying the 25 Dec FOOTERGAP landing against the p2w table - form16-part-b share@5 reads 33.86 on the tree engine, table says 3.74"}
+{"t": 1798259462.512803, "ist": "10:01:02", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
