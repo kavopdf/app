@@ -3060,7 +3060,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:stamp": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-23 18:57",
@@ -3068,11 +3068,17 @@
     "outcome_corrected_at": "2026-12-26 08:1x IST by the fixer run that found it",
     "outcome_corrected_why": "The reason string on this same entry says LANDED and \"Committed 2449c5171 + 6cfe2fd88, pushed\", and the change IS in the tree: git log -S STAMP_ROT finds 2449c5171 and DocxWriter.java:503 STAMP_ROT is default ON (only -Dp2w.stampRot=0 turns it off). The outcome field read \"reverted\", so report.py counted 0 kept and the row looked un-landed. Recorded outcome only - no attempt was added, no state changed.",
     "reason": "LANDED, first attempt on this row. The group's findings said the tilt is drawn as an a:custGeom parallelogram and DocxWriter.stampBox passes rotDeg=0, so 35_rotation read kept 0 of 2 on 02_stamp_rotated_15deg_upleft. patches/stamp-angle-in-xfrm-rot-22DEC.patch applies to HEAD (offsets 38) and writes the frame's own rectangle with <a:xfrm rot=lineAngle>, re-expressing each run in the frame's axes, guarded by |sin.cos|>1e-3 (no quarter/half turn) and by no run starting left of the frame. It was held opt-in because 15_stamp_on_scanned_page lost 2 LibreOffice checks; OWNERSHIP 4t settles that the other way because Google IMPROVED on that same document (33/42->34/42). Default ON now, -Dp2w.stampRot=0 turns it off. Measured on engine ded5e02b6021dfbd, both renderers, the whole corpus: GOOGLE 10 documents +10 checks, 0 lost (01 37->38, 02 37->38, 06 37->38, 07 35->36, 08 35->36, 09 38->39, 11 37->38, 13 35->36, 15 33->34, 43 38->39), every one 35_rotation gained and no other check changed; LibreOffice 9 of the 10 gain it and 15 loses 43_within_10pt_x + 59_shape_anchor on the document Google improved. Exactly 11 documents change word/document.xml, 233 byte-identical. regress.py --check PASS on the full corpus (google 244/244, libreoffice 244/244 on this engine); txt gate PASS, 1 improved, none worse. Committed 2449c5171 + 6cfe2fd88, pushed."
+   },
+   {
+    "at": "2026-12-26 15:43",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 2/10 (26 Dec 13:56 IST slot) - THE ROT-ONLY ATTRIBUTE ARM: +35_rotation IN BOTH RENDERERS ON 03/04, ZERO CHECKS LOST, AND THE p2w RATCHET REFUSES IT. Change: DocxWriter.stampBox() keeps the AABB box and the run placement exactly as today for a quarter or half turn (|ux*uy| <= 1e-3, |lineAngle| > 1e-3) and sets boxRot = lineAngle, calling anchorShape(boxX+bw/2, boxY+bh/2, boxW/2, boxH/2, ...) so posOffset stays byte-identical; the horizontal clamp widened from rotDeg == 0f to also accept exact multiples of 90 so 03 keeps today's clamp. Engine 98200be5d1171d0c, corpus 244/244, word/document.xml moved on 2 of 244 (03_stamp_vertical_90deg, 04_stamp_180deg_upside_down). GOOGLE (gcheck --tag p2w-stamp-rot-26dec --suffix stamp2-26dec, 2 of 2 scored, 0 refused): 03 36/44 -> 37/44 (+35_rotation), 04 36/42 -> 37/42 (+35_rotation), 0 lost. LIBREOFFICE: 03 38/44 -> 39/44, 04 39/42 -> 40/42 (+35_rotation), 0 lost. p2w table re-measured 243 of 243 on the arm engine: share@5 03 22.64 -> 25.85 (+3.21), 04 3.28 -> 6.94 (+3.66), both inside the 6.8 noise floor but a rise - regress.py --check REFUSED (docx: 2 REGRESSION(S) share@5 up; debt ratchet: 2 documents move the debt and are NOT justified). REVERTED: DocxWriter.java to HEAD, engine 86cd59adce42ed88, corpus 244/244, both stores and tables restored, regress.py --check PASS, gverify report 28 Google clean / 75 LO clean, 0 refused both gates."
    }
   ],
-  "last_attempt": "2026-12-23T13:27Z",
+  "last_attempt": "2026-12-26T10:13Z",
   "outcomes": [
-   "kept"
+   "kept",
+   "reverted"
   ],
   "state": "open"
  },
