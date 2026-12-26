@@ -1,23 +1,5 @@
 [
  {
-  "agents": [
-   "openA-01"
-  ],
-  "attempts": 1,
-  "class": "open:balance-sheet-and-profit-loss",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": 1797941894.0773687,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "17:20",
-  "started_ts": 1797940205.600106,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "last heartbeat",
-  "duration_min": 28.1
- },
- {
   "started_ts": 1797945892.2269225,
   "started": "18:54",
   "ended_ts": 1797946653.3891497,
@@ -1195,5 +1177,21 @@
   "duration_min": 119.4,
   "produced_nothing": true,
   "why_nothing": "2 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798263573.171823,
+  "kept": 0,
+  "started": "09:57",
+  "started_ts": 1798259259.2783983,
+  "window_for_claim": 1798259259.2783983,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 71.9,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
 ]
