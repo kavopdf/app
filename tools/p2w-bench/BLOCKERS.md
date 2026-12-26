@@ -955,3 +955,15 @@ none is named in the record as of this run.
 **Stall decision (STEP 5, stands).** The last slot that improved a document is 18:56 on 24 Dec; this pass is 44 h later. The approach was decided wrong on 25 Dec (the gate makes the frozen rows the only selectable work while 18_displacement is locked out). Its overturn condition is NOT met: no document became clean in Google on the engine in the tree through an attempt, and the frozen rows stay open. What would overturn it: a document becoming clean in Google on the engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to 0 open. No state file was edited by this pass beyond the progress row amendment, the documents table rebuild and this entry.
 
 **No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. tool_search for a cron operation returns only unrelated Hugging Face, Netlify, Google Drive and Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Fixer run, 26 Dec 13:56 IST slot — released with --force at 2h07m; 10 frozen rows still owed, every remaining lever refuted or unmeasured
+
+Two attempts were made and both were measured on the full corpus in this slot: defect-group:colour
+attempt 5/6 LANDED (text-held-twice-shadow-text Google 42->43/47, LO 42->44/47, share@5 56.12->46.33,
+244/244 re-measured both legs); defect-group-big:stamp attempt 2/10 measured and REFUSED by the p2w
+ratchet (Google 36->37/44 and 36->37/42, +35_rotation, 0 lost; share@5 22.64->25.85 and 3.28->6.94),
+reverted. The slot is released forced with 10 frozen rows open because every remaining row's lever is
+recorded as refuted (chars-missing, column, field, font, table, image, margin) or has one attempt
+left with no untried lever (colour), and each new engine attempt costs a full 244-document re-measure
+of both legs (about 60 minutes) that the slot no longer has. No blocker stops the build or the Drive:
+gcheck and gverify Drive calls work from this sandbox.
