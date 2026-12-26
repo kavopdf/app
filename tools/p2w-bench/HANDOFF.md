@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:33` agent deployed: chars-missing / 44 single-page audit - what fails 44_header_footer on the 13 single-page documents of the 29
 - `05:33` agent deployed: chars-missing / txbx hoist scope - is a scoped wps:txbx text hoist an untried evidence-backed arm
 - `05:33` agent landed: chars-missing / 44 single-page audit -> FINDINGS/26DEC-44-HEADER-FOOTER-THE-13-SINGLE-PAGE-DOCS-FAIL-THE-DROPPED-CLAUSE-26DEC-agent.md
 - `05:33` agent landed: chars-missing / txbx hoist scope -> FINDINGS/26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-26DEC-agent.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:23` agent deployed: regress / B - does regress.py --check catch a moved document that loses a Google check name
 - `18:23` agent landed: encoding / A -> (no file)
 - `18:23` agent landed: regress / B -> (no file)
+- `19:26` attempt 7 on defect-group-big:margin -> reverted
 
 ## Where the rest of the state lives
 

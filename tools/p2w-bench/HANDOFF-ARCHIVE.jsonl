@@ -2101,3 +2101,4 @@
 {"_list": "agents", "_entry": {"angle": "B", "class": "defect-group-big:header-footer", "deployed": "05:17", "deployed_at": "2026-12-25T05:17", "expected": "05:05", "finding": "FINDINGS/25DEC-defeB-02-THE-CONSTRUCT-RATCHET-IS-A-PROXY-THAT-IGNORES-THE-VERDICT-25DEC-agent.md", "id": "defeB-02", "landed_at": "2026-12-25T05:17", "question": "is the construct ratchet w:before-any a quality check or a proxy that ignores the Google verdict", "status": "landed"}}
 {"_list": "notes", "_entry": {"at": "23:43", "text": "agent deployed: defect-group-big:ledger / B - all 7 attempts were instrument fixes; no corpus patch ever applied; 3 angles lef"}}
 {"_list": "notes", "_entry": {"at": "01:16", "text": "attempt 4 on defect-group-big:gate -> lead"}}
+{"_list": "notes", "_entry": {"at": "01:21", "text": "attempt 2 on defect-group-big:measurement -> lead"}}

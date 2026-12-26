@@ -400,10 +400,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "01:21",
-   "text": "attempt 2 on defect-group-big:measurement -> lead"
-  },
-  {
    "at": "01:33",
    "text": "agent deployed: defect-group-big:gate / B - is the frozen snapshot count right and are any of the 18 open rows already close"
   },
@@ -638,6 +634,10 @@
   {
    "at": "18:23",
    "text": "agent landed: regress / B -> (no file)"
+  },
+  {
+   "at": "19:26",
+   "text": "attempt 7 on defect-group-big:margin -> reverted"
   }
  ],
  "plan": "",

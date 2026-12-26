@@ -4884,3 +4884,10 @@
 {"t": 1798293351.3205416, "ist": "19:25:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798293357.905879, "ist": "19:25:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798293364.4866238, "ist": "19:26:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293381.997401, "ist": "19:26:21", "ev": "attempt", "d": "defect-group-big:margin -> reverted"}
+{"t": 1798293382.0224068, "ist": "19:26:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798293382.0464988, "ist": "19:26:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293388.568248, "ist": "19:26:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798293390.135897, "ist": "19:26:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293398.7675955, "ist": "19:26:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798293455.5695167, "ist": "19:27:35", "ev": "beat", "d": "pending.py: reading the pending gate"}

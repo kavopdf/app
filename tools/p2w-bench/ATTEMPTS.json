@@ -2845,7 +2845,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2898,7 +2898,7 @@
    }
   ],
   "last": "26 Dec 19:26",
-  "last_attempt": "2026-12-26T11:59Z",
+  "last_attempt": "2026-12-26T13:56Z",
   "last_engine": "cf23002d7",
   "last_moved": 0,
   "last_moved_from": "proxy",
