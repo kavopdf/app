@@ -4203,3 +4203,4 @@
 {"t": 1798261024.6375055, "ist": "10:27:04", "ev": "beat", "d": "p2w.py: scoring scan-receipt-07 (2 in this pass)"}
 {"t": 1798261033.6147554, "ist": "10:27:13", "ev": "beat", "d": "p2w.py: scoring script-bengali-02 (4 in this pass)"}
 {"t": 1798261041.6675963, "ist": "10:27:21", "ev": "beat", "d": "p2w.py: scoring script-gujarati-04 (6 in this pass)"}
+{"t": 1798261049.5550666, "ist": "10:27:29", "ev": "beat", "d": "p2w.py: scoring script-malayalam-06 (8 in this pass)"}
