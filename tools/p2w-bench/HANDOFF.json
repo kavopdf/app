@@ -258,7 +258,7 @@
    "landed_at": "2026-12-26T04:32"
   },
   {
-   "id": "char44 single-page audit-01",
+   "id": "char44audit-01",
    "class": "chars-missing",
    "angle": "44 single-page audit",
    "question": "what fails 44_header_footer on the 13 single-page documents of the 29",
@@ -270,7 +270,7 @@
    "landed_at": "2026-12-26T05:33"
   },
   {
-   "id": "chartxbx hoist scope-01",
+   "id": "chartxbxhoist-01",
    "class": "chars-missing",
    "angle": "txbx hoist scope",
    "question": "is a scoped wps:txbx text hoist an untried evidence-backed arm",
