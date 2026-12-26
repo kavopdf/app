@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-kmszo4sp/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-pd9nyd6p/04_stamp_180deg_upside_down.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -398,5 +398,5 @@
   "document": "04_stamp_180deg_upside_down",
   "name": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-kmszo4sp/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-pd9nyd6p/04_stamp_180deg_upside_down.pdf"
 }

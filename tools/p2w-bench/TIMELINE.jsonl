@@ -4700,3 +4700,4 @@
 {"t": 1798285896.082585, "ist": "17:21:36", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
 {"t": 1798285907.9049237, "ist": "17:21:47", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
 {"t": 1798285921.478319, "ist": "17:22:01", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1798286348.251603, "ist": "17:29:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
