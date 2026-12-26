@@ -4,7 +4,22 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "07:52",
+        "claim": 1798249843.2554464,
+        "result": "The hypothesis is wrong in detail: the hoisted lines ARE charged (flowFromBox calls fitPage, ctx.flowTw, googleExtraTw, spacingTw). What breaks is placement: flushed after the page's last block, pitch is negative and beforeTw clamps to 0, so the line is written below the last block and its whole height (googleLineExcessTw ~246 tw at 11pt) lands on top of a full page; BREAK_WHEN_UNFITTABLE=false emits it over the paper and Google answers with a second sheet. Feeding height into the budget is a no-op; the fix is an in-place flush before the block whose top is below the hoisted y (blockTop() at DocxWriter.java:4117), or promoting hoisted lines into real PdfToWord.Para blocks (which also fixes pageFits at :6528). Risk: the re-anchor path (:7218/:7255) is what made the +24 w:drawing; in-place flushing makes it MORE likely to trip the zero-gap anchor rule (:7334-7366); and touching page.blocks moves the .txt leg (TxtWriter walks the same list).",
+        "role": "Explore",
+        "title": "hoist page-budget: does the page fit budget see the hoisted lines"
+      },
+      {
+        "at": "07:52",
+        "claim": 1798249843.2554464,
+        "result": "No stored field separates them: tested every numeric field in benchmarks/gverify/*.json (passed, total, nfailed, pages/want, med_dy, worst_dy, med_dx, n_out/runs_matched, budget, worst_pt, worst_over_tolerance), GOOGLE-PAGES.json, GOOGLE-PREDICT.json and failed-check membership - refused {322,330,331,eq-matrix-05,magazine-2col} overlap the gainers on all of them (e.g. worst_pt 12.78-400.85 refused vs 84.56-301.05 gained). The number the question needs is the room left on the page below its lowest ink: pageBudgetTw - round(pageInkBottomPt*20), already computed at DocxWriter.java:3090 and :3242 and clamped against PAGE_ROOM_MIN_TW=1531 (:1735, measured 330 at 254 tw vs 406 at 2614). Take that per-page measurement for the 13 documents before the next build (the -Dp2w.debugFlow probe prints it only on the last sheet and only when writtenTw <= pageBudgetTw).",
+        "role": "Explore",
+        "title": "hoist discriminator: which stored number separates the 5 refused from the 8 gained"
+      }
+    ],
     "agents_for_claim": 1798249843.2554464
   },
   "fixer_doing": "chars-missing attempt 4/10: txbx hoist measured - 8 docs improved (20_numbered 36->42) but 5 new Google page-count refusals; probing the hoist on the refused docs",

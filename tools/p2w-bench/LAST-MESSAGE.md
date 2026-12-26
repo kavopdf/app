@@ -1,58 +1,6 @@
 # P2W Fixer - Run Report
 
-**26 Dec 2026 · slot 05:01 → running IST · 35 min**
-
-
-## Stage
-
-**STAGE B.** Both refusal counts read **0** (`gverify.py --report`: "refused (page count), both
-gates: google 0 of 244, libreoffice 0 of 244"), so Stage A is clear. The gate is the frozen
-snapshot: `snapshot.py` read **68 frozen, 12 still open** at the start of the run and reads
-**68 frozen, 11 still open** now — `defect-group-big:header-footer` closed at its 10/10 limit.
-
-## Patches in hand — none landed; one frozen row closed
-
-**Attempt 10/10 on `defect-group-big:header-footer` — the 0.90 band floor carried to the shave
-sites BELOW FOOTERGAP.** Attempt 7's cap bounds the FOOTERGAP shave (`DocxWriter.java:2818-2832`)
-but not the sites under it: `AUTOSCOPE-PAY` (`shaveLastGap`, `:3416`), the owed-gap shave
-(`shaveGapThatCanPay`, `:2936`) and `shaveToFit` (`:3436`). Measured with `-Dp2w.debugFlow=1` on
-`form16-part-b`: page 1 FOOTERGAP gave 1177 (exactly the band room) then 698 more from the sites
-below; page 2 gave 177 then 2266 more — the foot row's `w:before` 4705 -> 5265 and 3742 -> 6008.
-
-Engine `7546cb2ee2858d58`, 16 of 244 `word/document.xml` moved. Google (`gcheck --tag
-p2w-bandfloor-26dec --suffix bf26a`, 16 stems, 13 scored, 3 refused):
-
-* **4 gained `44_header_footer`**: `bank-statement-5-pages` 43->44, `form16-part-b` 44->45,
-  `mutual-fund-statement` 42->43, `table-across-page-break-repeated-header` 44->45 — none of the
-  four changed page count.
-* **3 new page-count refusals**: `041122-Account_Opening_Form` 12 pages for 9,
-  `Account_Opening_Form_Fillable_filled` 13 for 9, `itr-computation-with-slab-table` 2 for 1.
-* **1 lost**: `382_architecture_diagram` 40/42 -> 39/42 (`59_shape_anchor`).
-
-Narrowed variant B (cap AUTOSCOPE-PAY + the owed gap only, `shaveToFit` as HEAD; engine
-`2493c4306515db81`; `gcheck --tag p2w-bandfloorB-26dec --suffix bf26b`): **2 gained**
-(`bank-statement-5-pages`, `table-across-page-break-repeated-header`), **0 lost**, the same two
-nine-page forms still refused. The pinned-ratio discriminator attempt 7 used is true on gainers
-and refusers alike, so no scope separated them. **Both reverted**; engine back at
-`108b18688a15b3fc`, corpus reconverted 244/244, `regress.py --check` PASS, txt gate PASS.
-
-**Rows closed: 1** — `defect-group-big:header-footer`, attempt 10/10, `skip.py --attempt` auto-SKIPPED
-it at the limit. Still owed (11): chars-missing 3/10, column 3/10, encoding 1/10, field 3/10,
-font 3/10, table 5/10, audit 3/6, colour 3/6, image 2/6, margin 5/10, stamp 1/10.
-
-**Attempts: 1 recorded** (two variants, one lever, one narrowed). Finding:
-`FINDINGS/26DEC-HEADER-FOOTER-ATTEMPT-10-THE-BAND-FLOOR-CAPS-THE-POST-FOOTERGAP-SHAVES-4-GAINED-3-REFUSED-26DEC-fixer.md`.
-Releases: `p2w-bandfloor-26dec`, `p2w-bandfloorB-26dec`.
-
-**Sub-agents: two, both read-only, both landed** — (1) the 13 single-page `44_header_footer`
-documents fail the check's completeness clause (`dropped`, not `lost`) and `footPart()` already
-runs on all 13; (2) the scoped `wps:txbx` text hoist is an untried, evidence-backed arm for
-`defect-group-big:chars-missing` (3/10): the 07 Dec patch is committed and still applies at HEAD,
-site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and the single-line box.
-
-**What remains:** 11 frozen rows open. Named next arm: that scoped textbox hoist on
-`defect-group-big:chars-missing`, with the Google verdict taken before `regress.py --check`.
-
+**26 Dec 2026 · slot 07:20 → running IST · 33 min**
 
 
 ## Clean count
@@ -62,8 +10,8 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 108b18688a15b3fc |
-| Age of that measurement | 209 min |
-| STALE | newest measurement is 209 min old (limit 180) |
+| Age of that measurement | 347 min |
+| STALE | newest measurement is 347 min old (limit 180) |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -82,7 +30,7 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
 | Restamp proof | 202 restamped row(s): 202 carry the word/document.xml this tree builds, so each verdict is true of this engine by the byte proof OWNERSHIP.md 4b allows |
-| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (51 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Queued for re-measure | oldest Google verdict 2026-12-23T20:42:18 (54 h ago); gate watermark: 11 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.70%** — mean 6.71 → 14.95 |
@@ -94,13 +42,49 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 | Classes solved | 0 of 36 clear — 36 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## Stage, and the arm this run carried
+
+**STAGE B - the frozen rows.** Both refusal counts read **0** (Google 0 of 244, LibreOffice 0 of
+244), so no `[page-count]` row is the work; `snapshot.py` reports 68 frozen, **11 still open**, 133
+deferred and `classpick.py` exits 3 with `PENDING FIRST`, so Stage C is shut. Row taken:
+`defect-group-big:chars-missing` (3/10 -> **4/10 attempts**).
+
+**The arm.** The one untried scope the 26 Dec agent read named: the ported `wps:txbx` text hoist
+(`FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch`, still applies at HEAD) with the hoistable flag
+**false on the stamp path** - `Ctx.inStamp` set around `stampBox()`'s own `anchorShape()` call and
+read by the hoist gate. Built (engine `a369942878d3bf83`), corpus converted 244/244, **32 of 244**
+`word/document.xml` moved; Google measured on **all 32** (release `p2w-txbxhoist-stampguard-26dec`,
+`gcheck.py --suffix hx26`).
+
+**It does not land.** Google page-count refusals **0 -> 5** (322_mutual_fund_factsheet,
+330_cad_drawing_sheet, 331_pid_diagram, eq-matrix-05, magazine-2col-pullquote-spanning - all 2 pages
+for 1, clean at HEAD), and the google-safe ratchet refuses: `w:drawing`/`wp:anchor` 2653 -> 2677 on
+041122-Account_Opening_Form and 2656 -> 2680 on Account_Opening_Form_Fillable_filled (+24 each).
+
+**What it cleared.** 8 documents gained checks and one went clean -
+`20_numbered_list_separate_column_txtpos` **36 -> 42/42**; 311_fir_police_form 42 -> 44;
+323_credit_card_statement 36 -> 40; 69_two_col_legal_numbered_clauses 31 -> 35;
+gst-invoice-horizontal-rules-only 32 -> 35; 80_gstin_pan_cin_ifsc_table 35 -> 37;
+66_two_col_footnotes_bottom 35 -> 36; 65_two_col_full_width_figure_caption 34 -> 35. Two lost
+checks: 400_comic_page_speech_bubbles 35 -> 33, legal-lineno-table-04 39 -> 38. LO: 05_round_
+company_seal_curved_text share@5 0.78 -> 3.18.
+
+**State.** Engine reverted, corpus reconverted at `108b18688a15b3fc` (0 of 244 changed),
+`regress.py --check` PASS. Finding: `tools/p2w-bench/FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-4-...md`,
+recorded with `skip.py --attempt defect-group-big:chars-missing --reverted`. Patches in hand: 0.
+Landed: 0. Stage D: `selfcheck.py` found no broken tool, so nothing owed there.
+
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:30 | **reverted** | None/None | ATTEMPT 10/10 - the 0.90 band floor carried to the shave sites BELOW FOOTERGAP (AUTOSCOPE-PAY shaveLastGap + owed-gap shaveGapThatCanPay + shaveToFit), which attempt 7's FOOTERGAP cap never bounded. Measured on form16-part-b with -Dp2w.debugFlow: page1 FOOTERGAP gave=1177 (cap) then 698 more from th |
+| 07:47 | **reverted** | None/None | --reverted |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Why nothing moved this run.
 >
@@ -109,9 +93,8 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 > That is a measured answer, not a guess, and it is the last attempt the row's kind earns: the row is now SKIPPED at 10/10 and the snapshot reads 11 open instead of 12.
 >
 > What would have to be true for the next run to move a document: one frozen row needs a change that clears its own check on every document that fails it without losing a check anywhere else. The two agent reads this run name the candidate: defect-group-big:chars-missing (3/10), where the scoped wps:txbx text hoist is the one lever nobody has measured in Google on the documents it would reach. The 07 Dec port is committed as a patch and still applies cleanly at HEAD; the untried narrowings are the hoistable stamp flag and the single-line/no-fill box. Take the Google verdict on the same documents before regress.py --check, so the LO-proxy allowance can fire.
-
-### The run before this one said
-
+>
+>
 > Why nothing moved this run.
 >
 > Stage B, 12 frozen rows open at the start. I took the row nearest its limit, defect-group-big:header-footer (9/10), and spent its last attempt on the one site no earlier attempt had touched: the 0.90 band floor that attempt 7 had landed on the FOOTERGAP shave was never carried to the shave sites BELOW it (AUTOSCOPE-PAY's shaveLastGap, the owed-gap shaveGapThatCanPay, shaveToFit). Measured with -Dp2w.debugFlow on form16-part-b: the cap took 1177 tw on page 1 and the sites below took 698 more; page 2 took 177 then 2266. Carrying the floor to those sites does exactly what it says - it clears 44_header_footer on 4 of the 4 multi-page documents it touched, with no page-count change on any of them - and it breaks the two nine-page Account_Opening_Form documents (12 and 13 pages for 9) and itr-computation-with-slab-table (2 for 1). Narrowing the cap to the two sites that take the foot row's own gap removed the itr refusal and one lost check but the two forms still refused. The pinned-ratio discriminator attempt 7 used is true on the gainers and the refusers alike, so no scope this run found separates them: the shave that pushes the foot out of the band is the same shave that keeps those forms on nine pages.
@@ -158,8 +141,8 @@ site `DocxWriter.java:8804`, untried narrowings the `hoistable` stamp flag and t
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
-
-Accounts share 61% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 61% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -176,19 +159,19 @@ Accounts share 61% of their significant words - **the same blocker, named twice*
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `char44audit-01` | what fails 44_header_footer on the 13 single-page do | 05:33 | 05:33 | not recorded |
-| `chartxbxhoist-01` | is a scoped wps:txbx text hoist an untried evidence- | 05:33 | 05:33 | not recorded |
+| `hoist page-budget: does the page fit budget see the hoisted ` |  | - | - | not recorded |
+| `hoist discriminator: which stored number separates the 5 ref` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:01 → running · 35 min |
+| Slot window | 07:20 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **21.1 min** — from 05:02:26, after `pending.py: reading the pending gate` |
+| Tool beats | 35 |
+| Longest silence | **10.3 min** — from 07:33:33, after `chars-missing attempt 4/10: txbx hoist+stamp guard built (engine a3699` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **30 min of 34 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **18 min of 27 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -196,8 +179,15 @@ Accounts share 61% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `###################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 86 min, last heartbeat`
+- `Stage B: defect-group-big:chars-missing attempt 4/10 - applying the scoped txbx hoist (stamp path guarded)`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

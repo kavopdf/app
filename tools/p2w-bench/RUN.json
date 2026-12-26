@@ -1,11 +1,14 @@
 {
- "started_ts": 1798249843.2554464,
- "started": "07:20",
- "window_for_claim": 1798249843.2554464,
- "ended_ts": null,
+ "agents": [
+  "hoist page-budget: does the page fit budget see the hoisted ",
+  "hoist discriminator: which stored number separates the 5 ref"
+ ],
+ "attempts": 1,
+ "docs_improved": 0,
  "ended": null,
- "attempts": 0,
+ "ended_ts": null,
  "kept": 0,
- "agents": [],
- "docs_improved": 0
+ "started": "07:20",
+ "started_ts": 1798249843.2554464,
+ "window_for_claim": 1798249843.2554464
 }

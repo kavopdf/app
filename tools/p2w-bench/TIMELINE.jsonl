@@ -3978,3 +3978,12 @@
 {"t": 1798250613.204813, "ist": "07:33:33", "ev": "beat", "d": "chars-missing attempt 4/10: txbx hoist+stamp guard built (engine a369942878d3bf83), 32 docs changed, scoring"}
 {"t": 1798251232.7294333, "ist": "07:43:52", "ev": "beat", "d": "chars-missing attempt 4/10: txbx hoist measured - 8 docs improved (20_numbered 36->42) but 5 new Google page-count refusals; probing the hoist on the refused docs"}
 {"t": 1798251436.22188, "ist": "07:47:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798251475.4649, "ist": "07:47:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798251822.9938414, "ist": "07:53:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798251838.9376493, "ist": "07:53:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798251840.3573525, "ist": "07:54:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798251856.3628922, "ist": "07:54:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798251861.5772502, "ist": "07:54:21", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798251877.404824, "ist": "07:54:37", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798251895.0695283, "ist": "07:54:55", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798251910.8324413, "ist": "07:55:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
