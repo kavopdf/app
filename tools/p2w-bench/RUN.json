@@ -1,7 +1,16 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "coluB-03",
+  "fielB-01"
+ ],
+ "attempts": 1,
  "class": "defect-group-big:column",
+ "counted": [
+  [
+   "defect-group-big:column",
+   2
+  ]
+ ],
  "docs_improved": 2,
  "ended": null,
  "ended_ts": null,
@@ -9,11 +18,5 @@
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "17:03",
- "started_ts": 1798371209.6697595,
- "counted": [
-  [
-   "defect-group-big:column",
-   2
-  ]
- ]
+ "started_ts": 1798371209.6697595
 }

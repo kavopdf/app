@@ -1,10 +1,11 @@
-# Fixer report - 2026-12-27 14:19
+# Fixer report - 2026-12-27 17:03
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 14:19 → running IST · 1h 34m**
+**27 Dec 2026 · slot 17:03 → running IST · 52 min**
 
+> **2 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -13,26 +14,26 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 199 min |
+| Age of that measurement | 8 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **50** documents - one class fix finishes each outright |
-| 2 checks from clean | 51 documents |
-| 3 or more | 115 documents |
+| 2 checks from clean | 52 documents |
+| 3 or more | 114 documents |
 
 ## Progress
 
-| Check-instances passing | **9841** of 10639 (92.5%) on 244 documents |
-| Check-instances still failing | **798** |
+| Check-instances passing | **9843** of 10639 (92.5%) on 244 documents |
+| Check-instances still failing | **796** |
 | Kept attempts vs documents clean | **46** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:772f4b9e2); the other 0 carry a verdict from an older check code |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:7f52ee3e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries fontA-01, coluB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.6 h ago vs nothing re-measures it on a schedule |
 | Queued for re-measure | gate watermark: 3 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **2** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.04%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,20 +42,26 @@
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `defect-group-big:column` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:48 | **reverted** | None/None | ATTEMPT 5/10 (27 Dec) - THE EPSILON SNAP IN halfPointsDown: floor(sizePt*2f + 1e-3f) so a size the page drew at 16.0 but the engine holds at 15.999756 (Tf 21.333008 under a 0.75 cm) writes w:sz 32, not 31. 1 of 244 word/document.xml moved (Prakashan, 6 sizes: 7.0/10.0/11.0/16.0/19.0/29.0). GOOGLE (r |
+| 17:49 | **kept** | 2/244 | ATTEMPT 9/10 (27 Dec) - THE SOURCE-SIDE GUTTER SPLIT: verify_google.py page_lines_tf(page, src) splits a SOURCE line at max(GUTTER=2.0, 0.5*span size) instead of a fixed 2.0 pt (render side unchanged). The source draws eq-* word-per-span (eq-display-02 page 1: 13 spans, 3.61-3.62 pt gaps at 10.91 pt |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The clean count did not move because the arm was check-side and its two gains are not one-check-from-clean documents: eq-display-02 still fails six checks and table-of-contents-dot-leaders still fails 18_displacement. The clean count only moves when a document's LAST failing check clears, and the largest remaining class (18_displacement, 208 of 244) is not this row's work.
+>
+> The row did move: 60_text_column_right_edge failures fell 41 -> 39 of 244, with 0 documents losing a check across the full 244-document Google and LibreOffice re-measure.
+>
+> Stage B is still shut because the frozen snapshot names 3 rows: column (now 9 of 10 attempts), field (3 of 10), font (5 of 10). Both sub-agent audits this run say field and font have no untried lever left, so those two are attempt-limit work, and column has one attempt left (the untried +-10 pt y-window drop in _subst_explains pairing, coluB-01).
 
 ### The run before this one said
 
+>
+>
 > Both frozen-row attempts this run were reverted after measurement, and the row they belonged to
 > (defect-group-big:table) is now SKIPPED at its 10-attempt limit. The reason nothing became clean
 > is structural, not a mistake in the arm.
@@ -82,11 +89,13 @@
 >
 > Accounts share 4% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-27 09:20** - 6.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-27 09:20** - 8.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -97,19 +106,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `fontA-01` | is the near-half-point glyph size truncated by halfP | 15:51 | - | - |
-| `coluB-02` | is the 22-document over leg of 60_text_column_right_ | 15:51 | - | - |
+| `coluB-03` | falsify the check-60 source-side gutter split: can i | 17:53 | - | - |
+| `fielB-01` | is there any untried lever left in defect-group-big: | 17:54 | 17:54 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:19 → running · 1h 34m |
+| Slot window | 17:03 → running · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 146 |
-| Longest silence | **16.2 min** — from 14:33:07, after `heartbeat from a run that does not hold fixer: gverify: stage fix, not` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **52 min of 92 = 57%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 32 |
+| Longest silence | **44.3 min** — from 17:04:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **46 min of 50 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,8 +126,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 25m** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| fix - diagnose and change the engine | **44 min** | `###################` |
+| record - attempt, handoff, class rows | **3 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
