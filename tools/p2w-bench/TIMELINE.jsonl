@@ -5835,3 +5835,4 @@
 {"t": 1798345943.1854277, "ist": "10:02:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798345960.7460217, "ist": "10:02:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798345967.3856575, "ist": "10:02:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798348797.833473, "ist": "10:49:57", "ev": "beat", "d": "column attempt 7 KEPT (n=2 face group, 3 docs gain 60), restamping the store"}
