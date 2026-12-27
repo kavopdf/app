@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 11:57 → running IST · 48 min**
+**27 Dec 2026 · slot 11:57 → running IST · 51 min**
 
 
 ## Stage, and the two refusal counts that decide it
@@ -20,7 +20,7 @@ start until those four close. The live pending list is not the work order.
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 11 min |
+| Age of that measurement | 14 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -118,6 +118,7 @@ each emit fewer table rows than the page's rules enclose); `font` 6 left, no lev
 
 ### The run before this one said
 
+>
 
 ## The txt
 
@@ -141,12 +142,12 @@ each emit fewer table rows than the page's rules enclose); `font` 6 left, no lev
 
 | | |
 |:--|:--|
-| Slot window | 11:57 → running · 48 min |
+| Slot window | 11:57 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 23 |
+| Tool beats | 25 |
 | Longest silence | **33.7 min** — from 12:03:38, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **45 min of 48 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **45 min of 49 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -154,8 +155,8 @@ each emit fewer table rows than the page's rules enclose); `font` 6 left, no lev
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **9 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
