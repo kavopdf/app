@@ -6143,3 +6143,4 @@
 {"t": 1798366068.1691794, "ist": "15:37:48", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (2 in this pass)"}
 {"t": 1798366088.3701131, "ist": "15:38:08", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (4 in this pass)"}
 {"t": 1798366110.5928261, "ist": "15:38:30", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (6 in this pass)"}
+{"t": 1798366139.780165, "ist": "15:38:59", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
