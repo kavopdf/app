@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-27 13:31
+# Fixer report - 2026-12-27 14:19
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 13:31 → running IST · 37 min**
+**27 Dec 2026 · slot 14:19 → running IST · 1h 34m**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 94 min |
+| Age of that measurement | 199 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,11 +30,11 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries clas60page-01-01, clas326slab-01-0 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries fontA-01, coluB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 3 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.03%** — mean 6.71 → 14.91 |
+| Corpus improvement vs 15 Nov | **-122.04%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
@@ -47,10 +47,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:41 | **reverted** | None/None | ATTEMPT 9/10 (27 Dec, this run) - THE 'RULED OUTER GRID WINS OVER ITS UNRULED SUBSET' ARM, the row-set lever the 27 Dec sub-agent named (FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md section 4). Change: PdfToWord.keepTables (line ~1464) dropped any table that CONTAINED a smaller table |
-| 14:02 | **reverted** | None/None | ATTEMPT 10/10 (27 Dec, this run) - THE ADJACENCY-GATED WORD-CUT JOIN in tableFromCells (PdfToWord.java:9082), the lever the 27 Dec agent trace named (FINDINGS/27DEC-TABLE-326-RULED-PASS-LOSES-THE-SLAB-LATTICE-27DEC-agent.md): the ruled slab lattice IS found (4x10) and thrown away by the word-cut gua |
+| 15:48 | **reverted** | None/None | ATTEMPT 5/10 (27 Dec) - THE EPSILON SNAP IN halfPointsDown: floor(sizePt*2f + 1e-3f) so a size the page drew at 16.0 but the engine holds at 15.999756 (Tf 21.333008 under a 0.75 cm) writes w:sz 32, not 31. 1 of 244 word/document.xml moved (Prakashan, 6 sizes: 7.0/10.0/11.0/16.0/19.0/29.0). GOOGLE (r |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Both frozen-row attempts this run were reverted after measurement, and the row they belonged to
 > (defect-group-big:table) is now SKIPPED at its 10-attempt limit. The reason nothing became clean
@@ -71,20 +74,19 @@
 > 8/10, field 3/10, font 4/10) have no untried lever on record; and Stage C stays shut behind them.
 > The one pipeline defect this run did find - the gate reading a stale partial pod build as
 > evidence - is fixed and tested.
-
-### The run before this one said
-
 >
 >
 >
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-27 09:20** |
+| Measured | **2026-12-27 09:20** - 6.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -95,19 +97,19 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `clas60page-01-01` | 60_page_border: Google failures are the 47 anchored  | 14:07 | - | - |
-| `clas326slab-01-01` | where the ruled pass loses the 326 slab lattice: Pdf | 14:07 | - | - |
+| `fontA-01` | is the near-half-point glyph size truncated by halfP | 15:51 | - | - |
+| `coluB-02` | is the 22-document over leg of 60_text_column_right_ | 15:51 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:31 → running · 37 min |
+| Slot window | 14:19 → running · 1h 34m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 19 |
-| Longest silence | **21.6 min** — from 13:41:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **34 min of 35 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 146 |
+| Longest silence | **16.2 min** — from 14:33:07, after `heartbeat from a run that does not hold fixer: gverify: stage fix, not` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **52 min of 92 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,8 +117,8 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 25m** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

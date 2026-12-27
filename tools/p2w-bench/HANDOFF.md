@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-05 | defect-group-big:stamp | A | which of the 9 open frozen rows closes by a measurement already in the | 17:32 | 17:20 | landed | defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md |
-| defeB-01 | defect-group-big:stamp | B | is the split-anchor stamp arm sound: 35_rotation, LO text, Google risk | 17:32 | 17:35 | landed | defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md |
 | encoA-01 | encoding | A | which clause of 13_text_colours fires on the Prakashan dropRetellings  | 18:23 | 18:40 | landed |  |
 | regrB-01 | regress | B | does regress.py --check catch a moved document that loses a Google che | 18:23 | 19:15 | landed |  |
 | defeA-01 | defect-group-big:margin | A | is there ONE untried evidence-backed engine lever for 47_margins on th | 20:34 | no - all 42 Google 47_margins failures also fail 18_displacement or 43_within_10pt_x; only untouched construct is the off-centre centred line | landed | FINDINGS/26DEC-AGENT-MARGIN-NEXT-LEVER-THE-LEVER-SPACE-IS-CLOSED-26DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | defeB-07 | defect-group-big:table | B | is any remaining table-check failure a provable checker false positive | 12:45 | 12:10 | landed | tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md |
 | clas60page-01-01 | class | 60page-01 | 60_page_border: Google failures are the 47 anchored text boxes (53 cha | 14:07 | 13:25 | running |  |
 | clas326slab-01-01 | class | 326slab-01 | where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 w | 14:07 | 14:10 | running |  |
+| fontA-01 | font | A | is the near-half-point glyph size truncated by halfPointsDown and what | 15:51 | Prakashan only: engine holds 15.999756 for a page that drew 16.0 (Tf 21.333008 under 0.75 cm); 1 of 244 docx moves; 10_font_sizes would go common 10 -> 13 of need 12 | running |  |
+| coluB-02 | column | B | is the 22-document over leg of 60_text_column_right_edge a true overru | 15:51 | false positive on eq-display-02 (source column edge is a heading, not the column) and 600 (page draws an annotation the text layer lacks); eq-inline-01 is a TRUE overrun; arm: source-side gutter split at max(2.0, 0.5*span size) clears 60 on 2 docs, 0 lost | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:15` agent deployed: defect-group-big:table / A - is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of 
-- `02:15` agent deployed: defect-group-big:stamp / B - is the share@5 refusal of the rot-only stamp arm a true visual regression and is
 - `02:15` agent landed: defeA-04 /  -> FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md
 - `02:15` agent landed: defeB-05 /  -> FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md
 - `04:11` agent deployed: stamp / A - does anchorShape put the rotation centre on frame.cx,frame.cy and can the symmet
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:45` agent landed: defeB-07 /  -> tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md
 - `14:07` agent deployed: class / 60page-01 - 60_page_border: Google failures are the 47 anchored text boxes (53 chars); capti
 - `14:07` agent deployed: class / 326slab-01 - where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 word-cut gu
+- `15:51` agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl
+- `15:51` agent deployed: column / B - is the 22-document over leg of 60_text_column_right_edge a true overrun or a sho
 
 ## Where the rest of the state lives
 

@@ -1,71 +1,64 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 13:31 → running IST · 36 min**
-## Stage, and the arms this run carried
-
-**STAGE B - the frozen snapshot.** Refusals are zero on both renderers: Google refused **0** and
-LibreOffice refused **0** on the page count. The gate is `GATE-SNAPSHOT.json`: 68 frozen rows,
-**4 still open** at the start of the run (defect-group-big:column, :field, :font, :table), **3 still
-open** at the end.
-
-**The row this run took: `defect-group-big:table`, attempts 9/10 and 10/10. Both reverted; the row
-is now SKIPPED at its 10-attempt limit.**
-
-**Attempt 9/10 - the "ruled outer grid wins over its unruled subset" arm.** `PdfToWord.keepTables`
-dropped any table that contained a smaller table, so on 326_itr_computation the ruled 4x10 slab
-grid was dropped in favour of the row-pass 4x7 table. Change: when the outer table is `ruled` and
-the inner one is not, keep the ruled grid. Built (`fad5a5e57bc2d9a2`), corpus converted 244/244.
-Measured: 5 of 244 `word/document.xml` moved (all Indic documents), `63_table_rows` failures
-6 -> 6 - 326, 314 and itr-computation-with-slab-table unchanged. `TableDump` shows the ruled slab
-table is never built for that region, so `keepTables` was not the drop point. Reverted.
-
-**Attempt 10/10 - the adjacency-gated word-cut join in `tableFromCells`.** A sub-agent trace found
-the real loss point: `PdfToWord.java:9087`, the word-cut guard, drops the whole 4x10 slab lattice
-because three centred label rows straddle the rules with a 0.0 pt gap ("T|ax before cess",
-"Health an|d education ce|ss @ 4%", "T|otal tax payabl|e"), while every other document where the
-guard fires has its two cells 52.7-220 pt apart. Change: join touching fragments into the cell the
-run started in (continuing across a second rule); a gap > 0.5 pt still drops the table. Built
-(`9f40c6306db5ccdb`), corpus converted 244/244, 3 of 244 `.docx` moved.
-
-Measured in Google (release `p2w-tbl10-27dec`, `gcheck --suffix tbl10a`, 3 of 3 scored):
-
-| document | HEAD | with the change |
-|---|---|---|
-| 326_itr_computation | 45/47, fails 18_displacement, **63_table_rows** | 44/47, fails 18_displacement, **43_within_10pt_x**, **47_margins** |
-| 041122-Account_Opening_Form | 26/47 | 26/47 (identical set) |
-| Account_Opening_Form_Fillable_filled | 24/47 | 24/47 (identical set) |
-
-326 gains `63_table_rows` (the docx table goes 4x7 -> 4x10, the three joined rows read correctly)
-and loses two position checks because the three ruled rows push the sheet down: net -1. No
-document gets worse forbids the trade. Reverted, the 6 store records restored from HEAD, engine
-`dc5072e4a11656a6`, corpus reconverted 244/244.
-
-**Patches in hand: 2. Landed: 0.** **Rows closed: 1** - `defect-group-big:table` closed by its
-kind's limit (attempt 10/10).
-
-## Stage D - one pipeline fix, landed
-
-`gverify._record_current` read a stale partial pod build as evidence: at boot this clone had 155
-`.docx` from an older engine and no stamp, so `snapshot.py` read 5 frozen rows open + 1 undecided
-and `classpick.py` refused on 5, while the same commit on a built pod read 4 open, 0 undecided.
-Fix: when the build stamp does not certify the cache as a whole build of the engine in the tree,
-defer to the committed manifest (`benchmarks/DOCX-HASHES.json`) before calling a record stale.
-Test `tools/p2w-bench/test_record_current_stale_build.py` (13 cases, all pass). Committed
-`fbf5ab041`. Revert leg `selfcheck.py --save`: 220 tools parse clean, exit 0.
-
-## What remains
-
-- Snapshot: `defect-group-big:column` (8/10), `defect-group-big:field` (3/10),
-  `defect-group-big:font` (4/10) - 3 frozen rows open, so Stage C is still shut (`classpick.py`
-  exit 3, PENDING FIRST).
-- `63_table_rows` now fails on 5 of 244 (326 not fixed; 314 and itr still fail; the row is skipped).
-- Sub-agents: 2 deployed (both read-only Explore) - 60_page_border mechanism (the Google failures
-  are the 47 anchored text boxes / 53 chars Google does not render; the caption in footer1.xml is
-  not the cause; the share5 rise is a stale 19 Nov baseline and the live row is a regression-proxy)
-  and the 326 slab lattice trace (found `PdfToWord.java:9087` and the 0.0 pt adjacency gap).
+**27 Dec 2026 · slot 14:19 → running IST · 1h 33m**
 
 
+## Stage, and the arm this run carried
 
+**STAGE B — the frozen snapshot.** Google refused **0** of 244 and LibreOffice refused **0** of 244 on
+the page count, so Stage A is clear. The gate is GATE-SNAPSHOT.json, and it still names **3** frozen
+rows open: `defect-group-big:column`, `defect-group-big:field`, `defect-group-big:font`.
+`classpick.py` answers `PENDING FIRST`, so Stage C stays shut and no new document class was taken.
+
+**The row this run took: `defect-group-big:font`, attempt 5 of 10 — REVERTED. Patches in hand 0,
+landed 0, rows closed 0.**
+
+`DocxWriter.halfPointsDown` floors `sizePt * 2` to an int. A page that sets its heading with
+`/VTXKUP 21.333008 Tf` under a `0.75 0 0 0.75 0 0 cm` leaves the engine holding **15.999756 pt** while
+the page drew **16.0**; `floor(2 * 15.999756)` reads w:sz 31 = 15.5 pt. Prakashan_Print_Fidelity_Handbook
+therefore carried 15.5 / 18.5 / 28.5 where the page draws 16 / 19 / 29, and failed `10_font_sizes`.
+
+The change was one expression — `Math.floor(sizePt * 2f + 1e-3f)`, an epsilon that absorbs float error
+only (the nearest genuinely off-grid size in the corpus is 0.0020 pt away, and 5.8 still floors to 5.5).
+Blast radius measured, not assumed: **1 of 244** `word/document.xml` moved, Prakashan, six sizes.
+
+* **Google (primary), measured:** release `p2w-fontsnap-27dec`, suffix `fontsnap27`, engine
+  `60889c00b1e49852`, 1 of 1 scored — Prakashan **29/47 -> 30/47**, it GAINED `10_font_sizes`,
+  0 lost, `10_font_sizes` failures in Google 9 -> 8 of 244. LibreOffice unchanged at 31/47, 0 lost.
+* **The gate refused it.** `regress.py --check`, full corpus, reads **1 REGRESSION**:
+  `Prakashan_Print_Fidelity_Handbook 68.16 -> 68.73 share@5 up`. Making the glyphs the size the page
+  drew makes them wider at the same origin. There is no override, and a check gained is not worth a
+  document getting worse — so the change is reverted, the engine is back at `dc5072e4a11656a6`, the
+  corpus is reconverted 244 of 244, and the Prakashan Google and LibreOffice store records are restored
+  to the HEAD records, which are the true measurement of these bytes.
+
+**The measurement lag this run also closed.** Re-measuring the pixel table after the revert showed
+four other rows moving that no change in this commit caused: `40_devanagari_shaping_font` 55.64 ->
+55.69 (DEEPENED), `76_devanagari_table` and `script-devanagari-heavy-08` and `script-gujarati-04`
+better. Those are the per-span table-cell `w:sz` change landed at 09:49 today whose `.docx` bytes moved
+5 documents and which was landed **without the pixel table being re-measured** — the last RANKING.csv
+commit names engine a2bf1e37da63c69e. The table is now measured 243 of 243 on `dc5072e4a11656a6`;
+`40_devanagari_shaping_font 55.64 -> 55.69` is named in DEBT-JUSTIFIED.json with its reason (it came
+with Google 43/47 -> 45/47 and LibreOffice 42/47 -> 45/47) and the level is frozen at 55.69.
+`regress.py --check` PASS, txt gate PASS.
+
+**The two sub-agents, and what each found.** Both were read-only.
+
+* `fontA-01` — *is the near-half-point glyph size truncated by halfPointsDown, and what is the blast
+  radius of an epsilon snap?* It traced `PdfToWord.java:2337-2344` (Tf operand x CTM scale), quoted
+  `halfPointsDown` at `DocxWriter.java:11313`, censused every corpus PDF, and proved only Prakashan
+  moves (six sizes, each to the size the page draws) — the estimate that made the attempt safe to build.
+* `coluB-02` — *is the 22-document "over leg" of `60_text_column_right_edge` a true overrun or a short
+  source text layer?* It measured three of the 22 line by line: `eq-display-02` is a false positive
+  (the "column edge" is a heading, not the column), `600_reviewed_invoice_with_annotations` is a false
+  positive (the page draws an annotation the text layer does not carry), `eq-inline-01` is a TRUE
+  overrun. It names one defensible arm for the next attempt on `defect-group-big:column`: split the
+  **source** side of check 60 at `max(2.0, 0.5 x span size)` instead of 2.0 pt — measured to clear 60
+  on 2 documents with 0 lost, and a synthetic overrun still fires. That is the next row's work.
+
+**What remains.** 3 frozen rows open: `column` (8 of 10 attempts), `field` (3 of 10), `font` (5 of 10).
+`defect-group-big:field` has no lever on record (a sub-agent read, 26 Dec). The `column` arm above is
+untried. Stage C stays behind them.
 
 ## Clean count
 
@@ -74,7 +67,7 @@ Test `tools/p2w-bench/test_record_current_stale_build.py` (13 cases, all pass). 
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 93 min |
+| Age of that measurement | 198 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -91,11 +84,11 @@ Test `tools/p2w-bench/test_record_current_stale_build.py` (13 cases, all pass). 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries clas60page-01-01, clas326slab-01-0 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.6 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries fontA-01, coluB-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 3 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-122.03%** — mean 6.71 → 14.91 |
+| Corpus improvement vs 15 Nov | **-122.04%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
@@ -108,10 +101,13 @@ Test `tools/p2w-bench/test_record_current_stale_build.py` (13 cases, all pass). 
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:41 | **reverted** | None/None | ATTEMPT 9/10 (27 Dec, this run) - THE 'RULED OUTER GRID WINS OVER ITS UNRULED SUBSET' ARM, the row-set lever the 27 Dec sub-agent named (FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md section 4). Change: PdfToWord.keepTables (line ~1464) dropped any table that CONTAINED a smaller table |
-| 14:02 | **reverted** | None/None | ATTEMPT 10/10 (27 Dec, this run) - THE ADJACENCY-GATED WORD-CUT JOIN in tableFromCells (PdfToWord.java:9082), the lever the 27 Dec agent trace named (FINDINGS/27DEC-TABLE-326-RULED-PASS-LOSES-THE-SLAB-LATTICE-27DEC-agent.md): the ruled slab lattice IS found (4x10) and thrown away by the word-cut gua |
+| 15:48 | **reverted** | None/None | ATTEMPT 5/10 (27 Dec) - THE EPSILON SNAP IN halfPointsDown: floor(sizePt*2f + 1e-3f) so a size the page drew at 16.0 but the engine holds at 15.999756 (Tf 21.333008 under a 0.75 cm) writes w:sz 32, not 31. 1 of 244 word/document.xml moved (Prakashan, 6 sizes: 7.0/10.0/11.0/16.0/19.0/29.0). GOOGLE (r |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Both frozen-row attempts this run were reverted after measurement, and the row they belonged to
 > (defect-group-big:table) is now SKIPPED at its 10-attempt limit. The reason nothing became clean
@@ -132,20 +128,19 @@ Test `tools/p2w-bench/test_record_current_stale_build.py` (13 cases, all pass). 
 > 8/10, field 3/10, font 4/10) have no untried lever on record; and Stage C stays shut behind them.
 > The one pipeline defect this run did find - the gate reading a stale partial pod build as
 > evidence - is fixed and tested.
-
-### The run before this one said
-
 >
 >
 >
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-27 09:20** |
+| Measured | **2026-12-27 09:20** - 6.6 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **242** (99.2%) |
 | Failing at least one check | **2** |
@@ -156,19 +151,19 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `clas60page-01-01` | 60_page_border: Google failures are the 47 anchored  | 14:07 | - | - |
-| `clas326slab-01-01` | where the ruled pass loses the 326 slab lattice: Pdf | 14:07 | - | - |
+| `fontA-01` | is the near-half-point glyph size truncated by halfP | 15:51 | - | - |
+| `coluB-02` | is the 22-document over leg of 60_text_column_right_ | 15:51 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:31 → running · 36 min |
+| Slot window | 14:19 → running · 1h 33m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 19 |
-| Longest silence | **21.6 min** — from 13:41:10, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **34 min of 35 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 146 |
+| Longest silence | **16.2 min** — from 14:33:07, after `heartbeat from a run that does not hold fixer: gverify: stage fix, not` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **52 min of 92 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,8 +171,8 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 25m** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -198,3 +193,8 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

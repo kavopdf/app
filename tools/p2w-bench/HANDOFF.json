@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-05",
-   "class": "defect-group-big:stamp",
-   "angle": "A",
-   "question": "which of the 9 open frozen rows closes by a measurement already in the stores (annotation precedent)",
-   "expected": "17:20",
-   "deployed": "17:32",
-   "status": "landed",
-   "finding": "defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md",
-   "deployed_at": "2026-12-26T17:32",
-   "landed_at": "2026-12-26T17:39"
-  },
-  {
-   "id": "defeB-01",
-   "class": "defect-group-big:stamp",
-   "angle": "B",
-   "question": "is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the google_safe mark",
-   "expected": "17:35",
-   "deployed": "17:32",
-   "status": "landed",
-   "finding": "defeB-01-26DEC-IS-THE-SPLIT-ANCHOR-STAMP-ARM-SOUND-26DEC-agent.md",
-   "deployed_at": "2026-12-26T17:32",
-   "landed_at": "2026-12-26T17:39"
-  },
-  {
    "id": "encoA-01",
    "class": "encoding",
    "angle": "A",
@@ -281,6 +257,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-27T14:07"
+  },
+  {
+   "id": "fontA-01",
+   "class": "font",
+   "angle": "A",
+   "question": "is the near-half-point glyph size truncated by halfPointsDown and what is the blast radius of an epsilon snap",
+   "expected": "Prakashan only: engine holds 15.999756 for a page that drew 16.0 (Tf 21.333008 under 0.75 cm); 1 of 244 docx moves; 10_font_sizes would go common 10 -> 13 of need 12",
+   "deployed": "15:51",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-27T15:51"
+  },
+  {
+   "id": "coluB-02",
+   "class": "column",
+   "angle": "B",
+   "question": "is the 22-document over leg of 60_text_column_right_edge a true overrun or a short source text layer",
+   "expected": "false positive on eq-display-02 (source column edge is a heading, not the column) and 600 (page draws an annotation the text layer lacks); eq-inline-01 is a TRUE overrun; arm: source-side gutter split at max(2.0, 0.5*span size) clears 60 on 2 docs, 0 lost",
+   "deployed": "15:51",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-27T15:51"
   }
  ],
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
@@ -397,14 +395,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 132 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:26",
-   "text": "agent landed: chars-missing / A -> FINDINGS/26DEC-charsmissing-attempt-7-guard-read-agent.md"
-  },
-  {
-   "at": "12:26",
-   "text": "agent landed: encoding / B -> FINDINGS/26DEC-encoding-actualtext-insertion-rule-agent.md"
-  },
   {
    "at": "13:14",
    "text": "agent deployed: frozen-rows / A - is any of the 11 frozen rows closable without an engine build or a Google render"
@@ -636,6 +626,14 @@
   {
    "at": "14:07",
    "text": "agent deployed: class / 326slab-01 - where the ruled pass loses the 326 slab lattice: PdfToWord.java:9087 word-cut gu"
+  },
+  {
+   "at": "15:51",
+   "text": "agent deployed: font / A - is the near-half-point glyph size truncated by halfPointsDown and what is the bl"
+  },
+  {
+   "at": "15:51",
+   "text": "agent deployed: column / B - is the 22-document over leg of 60_text_column_right_edge a true overrun or a sho"
   }
  ],
  "plan": "",
