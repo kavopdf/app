@@ -15,7 +15,7 @@ Every other class table comes from `RANKING.csv`, a soffice render — a rendere
 
 `round.py --close-round` reads this file. A round cannot close while a row here says OPEN.
 
-Last regenerated: 2026-12-27 12:52 IST
+Last regenerated: 2026-12-27 18:45 IST
 
 ## Classes, ranked by gap (Google fails − LibreOffice fails)
 
@@ -30,7 +30,7 @@ Last regenerated: 2026-12-27 12:52 IST
 | `59_shape_anchor` | 59_shape_anchor | 75 | OPEN | 26 | 49 | 75 |
 | `44_header_footer` | 44_header_footer | 29 | OPEN | 17 | 12 | 29 |
 | `25_invisible_text` | 25_invisible_text | 15 | OPEN | 10 | 5 | 15 |
-| `60_text_column_right_edge` | 60_text_column_right_edge | 41 | OPEN | 7 | 34 | 41 |
+| `60_text_column_right_edge` | 60_text_column_right_edge | 39 | OPEN | 7 | 32 | 39 |
 | `43_within_10pt_x` | 43_within_10pt_x | 33 | OPEN | 7 | 26 | 33 |
 | `47_margins` | 47_margins | 42 | OPEN | 6 | 36 | 42 |
 | `10_font_sizes` | 10_font_sizes | 9 | OPEN | 5 | 4 | 9 |
