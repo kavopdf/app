@@ -6105,3 +6105,4 @@
 {"t": 1798365322.4235876, "ist": "15:25:22", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (8 in this pass)"}
 {"t": 1798365334.3119135, "ist": "15:25:34", "ev": "beat", "d": "p2w.py: scoring electricity-bill (10 in this pass)"}
 {"t": 1798365347.6280913, "ist": "15:25:47", "ev": "beat", "d": "p2w.py: scoring eq-fraction-03 (12 in this pass)"}
+{"t": 1798365412.3173754, "ist": "15:26:52", "ev": "beat", "d": "Stage B font attempt 5: epsilon snap built+measured (Prakashan 29/47->30/47 Google, +10_font_sizes, 0 lost); re-measuring the corpus table on the new engine (166/243)"}
