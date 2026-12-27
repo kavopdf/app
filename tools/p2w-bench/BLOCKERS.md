@@ -1501,3 +1501,48 @@ two check codes, which is the report disagreement OWNERSHIP 4f forbids.
 
 What would unblock it: a fresh slot (the next fixer run takes attempt 10 first thing), or a
 measurement path that re-scores stored Google exports without a new Drive round-trip.
+
+## Watchdog pass, 27 Dec 18:05 IST — nothing stopped; the fixer slot is free after a run that kept an attempt and improved 2 documents; the trend row is flat on all four columns; the clean count is CURRENT at 28 of 244; snapshot 3 frozen rows open; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine dc5072e4a11656a6, measured 16 min ago,
+CURRENT — newest measurement is 16 min old; every row is current against the engine in the tree.
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google done 244 of
+244, 0.3 h; matrix done 244 of 244, 0.3 h; classify superseded, 0.3 h; fix moving, 2 attempt(s) in
+3 h, 0.3 h; txt moving, 242 clean, 2 failing, 8.7 h. round.py --phase: fix. docs-rank.py was run: the
+documents table had gone STALE and now reads up to date.
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present and
+appended nothing: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 160 -> 160, .txt
+failing 2 -> 2. No change from the 2026-12-26 row.
+
+**The slot is free, so STEP 4 D does not apply.** ROUND.json fixer_started 0, fixer_last_beat
+1798373996.21 (17:49 IST). The last run closed at 17:58 IST with "released the slot itself
+(forced)" after 55.3 min: 1 attempt, docs_improved 2, kept 1 — defect-group-big:column attempt 9 of
+10 KEPT (60 failures 41 -> 39; eq-display-02 and table-of-contents-dot-leaders gained the check in
+Google and LO, 0 lost; all 244 re-measured on the new check code). round.py --release-fixer --force
+was NOT called. round.py --reopen does not apply: the phase is fix and documents are failing.
+
+**Wasted slots (STEP 2b): not two in a row.** RUN-HISTORY.json, last five closed records: 10:01
+killed - never released the slot, 1 attempt, 0 docs, produced_nothing true; 11:57 same, 1 attempt,
+0 docs, true; 13:31 same, 2 attempts, 0 docs, true; 14:19 same, 1 attempt, 0 docs, true; 17:03
+released the slot itself (forced), 1 attempt, 2 docs, produced_nothing false. The last record
+produced documents, so the two-consecutive-empty condition is not met. The four empty records before
+it stand as the stall record.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 3 still open — defect-group-big:column,
+defect-group-big:field, defect-group-big:font.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec. Its overturn condition
+is NOT met: Google clean 28 -> 28 on the trend row, no document became clean through an attempt.
+What would overturn it: a document becoming clean in Google on the engine in the tree through an
+attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to no
+open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
