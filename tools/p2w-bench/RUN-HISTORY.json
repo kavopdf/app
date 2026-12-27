@@ -1251,7 +1251,7 @@
   "obstacles_cleared": 0,
   "started": "22:16",
   "started_ts": 1798389998.471795,
-  "ended_how": "released the slot itself (forced)",
+  "ended_how": "released by a later run",
   "ended_source": "its own release",
   "duration_min": 52.1,
   "produced_nothing": true,
