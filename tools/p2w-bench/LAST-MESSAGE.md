@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-27 22:16
+
+```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 22:16 → running IST · 50 min**
+**28 Dec 2026 · slot 22:16 → 23:08 IST · 52 min**
 
 
 ## Clean count
@@ -10,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
-| Age of that measurement | 239 min |
+| Age of that measurement | 307 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -48,59 +51,15 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 > Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
 > selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
 > script-telugu-03 34a_span_size_match). Every term that widens the scope past the measured
 > 44-document population picks up a new loser, so the scope is fitted to a measurement rather than to
 > a mechanism. No document gets worse, so the arm was reverted.
-
-## What I did
-
-**One attempt, `defect-group-big:gate` 10/10, reverted.** No patch landed: the arm loses a check on
-two documents, and no document gets worse. With this attempt the row reached its limit (10 of 10)
-and the snapshot's frozen queue fell from 3 open rows to 2 (`field`, `font`).
-
-The lead: attempt 9's document-level floor scope cut the 25 Dec autoflow arm's losses 6 → 1 and took
-8 documents Google-clean, but it had been applied to the arm's bytes post-hoc. **This attempt built
-it in the engine**: `DocxWriter.write` probes the document with the construct withheld
-(`Ctx.autoFlowOff`) and `docWithholdsAuto(plain)` decides — (a) every top-level flow paragraph is
-`w:lineRule="exact"` with `w:line <= 13` (a floored paragraph is `auto` and falls out of the same
-term), (b) no top-level table with more than one row. The scope is read off the **default
-construct's own bytes**; the first build asked it of the autoflow output, where every paragraph is
-`auto`, and withheld the construct from all 244 — caught by the byte comparison, not by a test.
-
-Engine `4433fd05bb6e6b53`, corpus converted 244/244, **21 of 244 `word/document.xml` differ from
-HEAD**, 226 are the product bytes byte for byte. Google measured on all 21, 0 refused, 21 of 21
-scored (releases `p2w-af0-27dec` suffix `table17-27dec`, `p2w-docscope8-27dec` suffix
-`docscope8-27dec`, `p2w-docscope7-27dec` suffix `docscope7-27dec`): **7 newly clean, 12 gained a
-check, 2 LOST** — `script-mixed-indian-07` 37/42 → 36/42 (`44_header_footer`) and
-`script-telugu-03` 36/42 → 35/42 (`34a_span_size_match`). An earlier, wider scope also lost
-`334_patent_document` (`59_shape_anchor`) and `product-catalogue-code-left-price-right`
-(`43_within_10pt_x`); `76_devanagari_table` (`47_margins`, indent clause, 10 unregistered pairs,
-worst 9.9 pt) is excluded only by the table term. So the scope is fitted to a measurement, not to a
-mechanism — REVERTED: `DocxWriter.java` and the store restored to HEAD, engine rebuilt at
-`60fe837710dee002`, corpus reconverted 244/244, `regress.py --check` PASS, txt gate PASS.
-
-**Two sub-agents, both read-only, both named a result.** `defeA-01` read `DocxWriter`'s write path
-and returned the document-level scope design (the two-pass probe, the `Ctx` state that must be
-reset, the JVM-lifetime counters that must be restored) — this attempt's implementation follows it.
-`defeB-01` audited the `field` row: **0 documents fail `51_field_values` for a field-specific
-reason** — all 3 (601, checkbox-acroform-08, Account_Opening_Form_Fillable_filled) fail on the
-class-level flow displacement, so the row cannot close by measurement either.
-
-## What remains
-
-* `defect-group-big:field` 3 of 10 and `defect-group-big:font` 6 of 10 — the snapshot's two open
-  rows, and the whole of Stage B. Stage C is not open.
-* Both refusals stay at 0; the snapshot is the gate.
-
-**A second, inert change was tried and reverted: the scope as an instrument.** The same
-`docWithholdsAuto` scope was re-applied behind `-Dp2w.docScope=1`, default OFF — 244 of 244
-`word/document.xml` byte-identical to HEAD, corpus reconverted, `regress.py --check` — and the gate
-REFUSED it: an engine change needs the LibreOffice leg re-measured on the new engine stamp even when
-every byte is the same. Not worth a full LO re-measure for a flag no document uses, so it was
-reverted and the engine is back at `60fe837710dee002`. The design is in the finding and in the
-sub-agent's report; recreating it is a ten-minute job for the next run.
 
 ## The txt
 
@@ -124,12 +83,12 @@ sub-agent's report; recreating it is a ten-minute job for the next run.
 
 | | |
 |:--|:--|
-| Slot window | 22:16 → running · 50 min |
+| Slot window | 22:16 → 23:08 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 58 |
 | Longest silence | **35.7 min** — from 22:17:39, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **38 min of 44 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **45 min of 52 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -137,7 +96,7 @@ sub-agent's report; recreating it is a ten-minute job for the next run.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 

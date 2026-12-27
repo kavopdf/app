@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 22:16 → running IST · 50 min**
+**28 Dec 2026 · slot 22:16 → 23:08 IST · 52 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
-| Age of that measurement | 240 min |
+| Age of that measurement | 307 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,7 +30,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -50,6 +50,10 @@
 | 22:53 | **reverted** | None/None | ATTEMPT 10/10 (27 Dec, fixer slot 16:46 IST) - THE DOCUMENT-LEVEL SCOPE, BUILT IN THE ENGINE, SELECTS 21 DOCUMENTS AND LOSES TWO. Implemented in DocxWriter.write: a probe pass with the construct withheld (Ctx.autoFlowOff), docWithholdsAuto(plain) decides - (a) every top-level flow paragraph is w:lin |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
 > selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
@@ -79,12 +83,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:16 → running · 50 min |
+| Slot window | 22:16 → 23:08 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
+| Tool beats | 58 |
 | Longest silence | **35.7 min** — from 22:17:39, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **38 min of 44 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **45 min of 52 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,7 +96,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
 ## Best results this round
 
