@@ -6444,3 +6444,4 @@
 {"t": 1798386511.522651, "ist": "21:18:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798386513.305353, "ist": "21:18:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798386625.7157214, "ist": "21:20:25", "ev": "beat", "d": "Stage B: reading gate row state and starting attempt 9 on defect-group-big:gate"}
+{"t": 1798388235.4049594, "ist": "21:47:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
