@@ -6023,3 +6023,4 @@
 {"t": 1798361428.3896286, "ist": "14:20:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798363159.6928115, "ist": "14:49:19", "ev": "beat", "d": "Stage B: font row attempt 5 - epsilon snap in halfPointsDown; sub-agents done (2)"}
 {"t": 1798364061.6427383, "ist": "15:04:21", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1798364074.842343, "ist": "15:04:34", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
