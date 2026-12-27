@@ -5688,3 +5688,8 @@
 {"t": 1798336557.5425649, "ist": "07:25:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798336576.4716418, "ist": "07:26:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1798336576.4984503, "ist": "07:26:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798336593.6905317, "ist": "07:26:33", "ev": "attempt", "d": "defect-group-big:column -> kept"}
+{"t": 1798336593.7147317, "ist": "07:26:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798336593.7385957, "ist": "07:26:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798336600.1904798, "ist": "07:26:40", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1798336607.176167, "ist": "07:26:47", "ev": "beat", "d": "column attempt 6 KEPT (60: 52->45); restamping the store onto the new check code"}

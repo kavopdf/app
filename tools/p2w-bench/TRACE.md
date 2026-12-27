@@ -6,17 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:20 | fixer | build-engine | started |
-| 27 Dec 00:20 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:20 | fixer | build-engine | started |
-| 27 Dec 00:20 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:21 | fixer | build-engine | started |
-| 27 Dec 00:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:23 | fixer | build-engine | started |
-| 27 Dec 00:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:23 | fixer | build-engine | started |
-| 27 Dec 00:23 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 00:23 | fixer | build-engine | started |
 | 27 Dec 00:23 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 00:24 | fixer | build-engine | started |
 | 27 Dec 00:24 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +395,14 @@
 | 27 Dec 07:07 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 07:20 | fixer | build-engine | started |
 | 27 Dec 07:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:26 | fixer | build-engine | started |
+| 27 Dec 07:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:26 | fixer | build-engine | started |
+| 27 Dec 07:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:26 | fixer | build-engine | started |
+| 27 Dec 07:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:26 | fixer | build-engine | started |
+| 27 Dec 07:26 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 07:26 | fixer | attempt | defect-group-big:column -> kept (7/244 moved) |
+| 27 Dec 07:26 | fixer | build-engine | started |
+| 27 Dec 07:26 | fixer | build-engine | engine unchanged, compile skipped |
