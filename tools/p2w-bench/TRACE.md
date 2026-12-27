@@ -6,10 +6,6 @@
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
 | 24 Dec 19:35 | fixer | build-engine | started |
 | 24 Dec 19:35 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 08:49 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 08:49 | fixer | build-engine | started |
-| 27 Dec 08:49 | fixer | build-engine | engine unchanged, compile skipped |
-| 27 Dec 08:49 | fixer | attempt | defect-group-big:font -> kept (4/244 moved) |
 | 27 Dec 08:49 | fixer | build-engine | started |
 | 27 Dec 08:49 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 08:49 | fixer | build-engine | started |
@@ -404,5 +400,9 @@
 | 27 Dec 15:18 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 15:18 | fixer | build-engine | started |
 | 27 Dec 15:18 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 15:19 | fixer | build-engine | started |
+| 27 Dec 15:19 | fixer | build-engine | engine unchanged, compile skipped |
+| 27 Dec 15:19 | fixer | build-engine | started |
+| 27 Dec 15:19 | fixer | build-engine | engine unchanged, compile skipped |
 | 27 Dec 15:19 | fixer | build-engine | started |
 | 27 Dec 15:19 | fixer | build-engine | engine unchanged, compile skipped |
