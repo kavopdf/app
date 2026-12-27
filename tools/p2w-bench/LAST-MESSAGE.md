@@ -1,68 +1,22 @@
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:15 → running IST · 4h 23m**
+**28 Dec 2026 · slot 23:15 → running IST · 4h 24m**
 
-## Stage, and the two refusal counts that decide it
-
-**STAGE B** - the gate is the frozen snapshot. Refusals: **Google refused 0 of 244, LibreOffice refused 0 of 244**
-(`gverify.py --report`), so Stage A is clear. `snapshot.py` reads **2 of 68 frozen rows still open**:
-`defect-group-big:field` (ledger 6 of 10) and `defect-group-big:font` (ledger 7 of 10). `classpick.py`
-answers `PENDING FIRST`. Stage C is not open.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **30** of 244 |
-| **Documents clean in LibreOffice** | **75** of 244 |
-| Refused (page count), both renderers | **0** google / **0** libreoffice |
-
-## What this run measured
-
-The row was `defect-group-big:field`, attempt **5 of 10** by this run's own ledger entry. The arm:
-the form-widget scope for the auto line box **with the floor guard** that attempt 4 did not have -
-`DocxWriter.spacing()` takes the exact branch when `autoWidgetScope() && beforeTw + lineTw < boxTw`
-(`boxTw` hoisted above the branch), `PdfToWord.Report.widgets` counts `PDAnnotationWidget`, and
-`autoFlowLines()` gains `LINE_MODE == 0 && docWidgets > 0 && docSourcePages == 1`.
-
-* The guard had to be scoped: written `if (!auto || ...)` it moved **79 of 244** word/document.xml
-  (ctx.autoPage also sets `auto`, `DocxWriter.java:2767`). Scoped to `autoWidgetScope()` it moves
-  **exactly 2 of 244** - `601_fillable_admission_form` 3d345e0f -> 62385b2d, `checkbox-acroform-08`
-  b73ace93 -> 8fde38c6, the same bytes attempt 4 emitted.
-* Built engine `aecc8707c6c80619`; corpus 244/244 converted; `score-slice` 243/243; txt restamp 244
-  scored (0 newly clean, 0 newly failing, 244 unchanged); LO leg 244/244 re-measured.
-* **Google** (`gcheck --tag p2w-fieldguard-27dec --suffix fieldguard27`, 2 of 2 scored, 0 refused):
-  601 **38/42 -> 42/42**, checkbox **39/42 -> 42/42** - both newly clean. Google clean **28 -> 30**.
-* **share@5px unchanged**: 601 **0.00 -> 0.00**, checkbox **0.32 -> 0.32** (attempt 4 without the
-  guard read 1.86 / 0.84 and the ratchet refused it). LO checks unchanged (601 42/42, checkbox 41/42
-  `14_filled_shapes`).
-* `regress.py --check` **PASS**; `txt-gate/regress-txt-gate.sh` **PASS**.
-
-## What happened to it
-
-While this run was scoring the corpus (243/243, ~25 min), a **concurrent fixer run** claimed the slot
-at 03:03 IST and landed a different attempt 5 for the same row - the **ASCENT box** - which clears
-both documents in Google and leaves 601 at share@5 **0.61** (justified in DEBT-JUSTIFIED.json); it
-then spent attempt 6 (widget scope widened to every widget-carrying document) and reverted it.
-`round.py --claim-fixer` now answers "fixer busy - last activity 11 min ago", so this run did not
-claim the slot again and did not touch ATTEMPTS.json.
-
-The measurement is committed as a FINDINGS file and the code as branch `attempt5-floor-guard-28dec`
-(commit `5a108802d`): **the floor-guard variant gives the same Google result at share@5 0.00 / 0.32
-- no debt to justify.** That is a lead for paying the 0.61 down on the next field attempt.
-
-## Sub-agents
-
-Two deployed, both read-only audits, both answered **no**:
-1. `field` narrow-scope audit - is there a narrower variant of the attempt-4 arm that keeps the
-   Google gains and does not raise share@5? Answer: no free narrowing on the 1.15-em box (the
-   floored paragraph carries 16.6 pt of Google displacement against a 5.6 pt tail clause) - and the
-   measurement above shows the floor guard is that narrowing after all.
-2. `font` residual audit - is the 69-span `Noto-Nastaliq-Urdu` bold face-name rule a landable arm?
-   Answer: **no** - the only weight check (`34c_span_weight_match`) already passes on the one
-   affected document, so the ceiling is **0 checks**, against share@5 68.16 and zero tolerance.
-
-## Progress
+| **Documents clean in Google (every applicable check)** | **30** |
+| **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
+| Engine the count describes | 04d72245eaacb503 |
+| Age of that measurement | 136 min |
+| Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **53** documents - one class fix finishes each outright |
+| 2 checks from clean | 51 documents |
+| 3 or more | 110 documents |
 
 ## Progress
 
@@ -86,11 +40,18 @@ Two deployed, both read-only audits, both answered **no**:
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What remains
+## What was tried
 
-Stage B: `defect-group-big:field` 6 of 10, `defect-group-big:font` 7 of 10 - 4 and 3 attempts to the
-limit. Stage C is closed until the snapshot clears. Stage D: `selfcheck.py` 221 tools, 0 broken.
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 00:06 | **reverted** | None/None | ATTEMPT 4/10 (27 Dec, fixer slot 22:59 IST) - THE FORM-WIDGET SCOPE FOR THE AUTO LINE BOX IS REFUTED BY THE DEBT RATCHET EVEN THOUGH IT CLEARS EVERY GOOGLE CHECK. Change: PdfToWord.Report.widgets counts PDAnnotationWidget annotations in readAnnotationAppearances; DocxWriter.docWidgets (set in write( |
+| 00:20 | **kept** | None/None | ATTEMPT 7/10 (27 Dec, fixer slot claimed 23:11 IST) - PER-PIECE FACE AND SIZE INSIDE BORDERLESS TABLE CELLS. PdfToWord.CellSpan gains a face; sizeSpansOf/sizeSpansOfGlyphs cut on the glyph's face (after DocxWriter.faceName) as well as its size and accept a split when either differs; the borderless c |
+| 02:22 | **kept** | None/None | ATTEMPT 5/10 (28 Dec, fixer slot 00:54 IST) - THE ASCENT BOX: the auto line box's baseline sits one ASCENT (0.905 em) below its top where the hairline-exact box puts it 0.8 of 0.55 pt below its top, so attempt 4's full 1.15 em taken out of w:before moved every baseline down 0.245 em (3.7 pt on 601's |
+| 03:25 | **reverted** | None/None | ATTEMPT 6/10 (28 Dec, fixer slot 03:0x IST) - THE WIDGET AUTO SCOPE WIDENED TO EVERY WIDGET-CARRYING DOCUMENT IS REFUTED IN GOOGLE: it removes the one-sheet term from DocxWriter.widgetAuto() (LINE_MODE==0 && docWidgets>0), so the ascent box of attempt 5 also lands on Account_Opening_Form_Fillable_fi |
 
+## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
@@ -103,16 +64,20 @@ limit. Stage C is closed until the snapshot clears. Stage D: `selfcheck.py` 221 
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 2 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:15 → running · 4h 23m |
+| Slot window | 23:15 → running · 4h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 237 |
+| Tool beats | 240 |
 | Longest silence | **47.2 min** — from 00:09:03, after `fixer released (forced) (dead claim, not this run's)` |
-| Silences over 2 min | 10 |
-| Time with no tool call | **148 min of 208 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 11 |
+| Time with no tool call | **150 min of 211 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,11 +85,11 @@ limit. Stage C is closed until the snapshot clears. Stage D: `selfcheck.py` 221 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **21 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **22 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **2h 54m** | `###################` |
 | other - not attributed to a tool | **10 min** | `#` |
 
-The unattributed row is 16 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced) (dead claim, not this run's)`
 - `fixer: dead claim cleared by a new claim - ran 103 min, found dead, no beat`
