@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-01 | defect-group-big:margin | A | is there ONE untried evidence-backed engine lever for 47_margins on th | 20:34 | no - all 42 Google 47_margins failures also fail 18_displacement or 43_within_10pt_x; only untouched construct is the off-centre centred line | landed | FINDINGS/26DEC-AGENT-MARGIN-NEXT-LEVER-THE-LEVER-SPACE-IS-CLOSED-26DEC-agent.md |
-| defeB-02 | defect-group-big:chars-missing | B | which open frozen row has an untried lever, and does any row close by  | 20:34 | chars-missing is the only row with an untried engine lever (per-line placement test in the hoist flush); no row closes by measurement; stamp NOT closable on the gate's rules | landed | FINDINGS/26DEC-AGENT-FROZEN-ROWS-NEXT-ATTEMPT-AND-CLOSABILITY-26DEC-agent.md |
 | defeA-02 | defect-group-big:chars-missing | A | which box predicate separates the 3 hoist page-count refusers | 22:29 | 22:05 | landed | FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md |
 | defeB-03 | defect-group-big:table | B | rank the 7 remaining frozen rows by untried engine lever | 22:29 | 22:40 | landed | FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md |
 | defeA-03 | defect-group-big:encoding | A | is the t08 partner-population rule a false refusal and what is the nar | 00:22 | 18:37 | landed | FINDINGS/defeA-03-26DEC-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | coluB-02 | column | B | is the 22-document over leg of 60_text_column_right_edge a true overru | 15:51 | false positive on eq-display-02 (source column edge is a heading, not the column) and 600 (page draws an annotation the text layer lacks); eq-inline-01 is a TRUE overrun; arm: source-side gutter split at max(2.0, 0.5*span size) clears 60 on 2 docs, 0 lost | running |  |
 | coluB-03 | column | B | falsify the check-60 source-side gutter split: can it excuse a genuine | 17:53 | read-only audit | landed | FINDINGS/27DEC-coluB-03-CHECK60-GUTTER-SPLIT-FALSIFIED-SOURCE-SELF-PAIR-11-OF-24-27DEC-agent.md |
 | fielB-01 | field | B | is there any untried lever left in defect-group-big:field or is the ro | 17:54 | read-only audit | landed | FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md |
+| gateA-01 | gate | A | what separates the 8 autoflow winners from the 6 losers | 22:03 | 22:0x | running |  |
+| gateB-01 | gate | B | what moved on 76_devanagari_table and is there a mechanism gate | 22:03 | 22:0x | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:07` agent deployed: defect-group-big:font / 10_font_sizes - which sizes are missing on the 10 10_font_sizes docs and is there an untried eng
-- `06:07` agent landed: defe60 leg-01 /  -> FINDINGS/27DEC-AGENT-COLUMN-60-FAILING-LEG-UNDER-IS-THE-SUBSTITUTED-FACE-NO-UNTRIED-LEVER-27DEC-agent.md
 - `06:07` agent landed: defe10_font_sizes-01 /  -> FINDINGS/27DEC-AGENT-FONT-10-FONT-SIZES-MISSING-SETS-ENGINE-AND-RENDERER-NO-UNTRIED-LEVER-27DEC-agent.md
 - `07:26` attempt 6 on defect-group-big:column -> kept (7/244 moved)
 - `07:56` attempt 8 on defect-group-big:table -> kept (1/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:54` agent deployed: field / B - is there any untried lever left in defect-group-big:field or is the row attempt-
 - `17:54` agent landed: column / B -> FINDINGS/27DEC-coluB-03-CHECK60-GUTTER-SPLIT-FALSIFIED-SOURCE-SELF-PAIR-11-OF-24-27DEC-agent.md
 - `17:54` agent landed: field / B -> FINDINGS/27DEC-fieldB-04-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md
+- `22:03` agent deployed: gate / A - what separates the 8 autoflow winners from the 6 losers
+- `22:03` agent deployed: gate / B - what moved on 76_devanagari_table and is there a mechanism gate
 
 ## Where the rest of the state lives
 
