@@ -1017,6 +1017,26 @@ def collect(name, url, docx=None, docxml=None):
     # returned. This records a fact, it changes no verdict.
     rec["want"] = want
     rec["pages"] = got
+    # THE DETAIL OF EVERY FAILING CHECK, SO THE NEXT RUN CAN READ *WHY* WITHOUT RE-MEASURING.
+    #
+    # verify_google.py already computes the evidence a fixer needs - 47_margins puts the page and
+    # both edges in DETAIL["47_margins"] (margin_bad / indent_bad), and its own comment says "a
+    # failure can be read without re-running" - and `detail` is in its output json. This record kept
+    # only `passed`/`total`/`failed`, so the evidence was thrown away: measured 27 Dec 2026, a
+    # sub-agent reading 76_devanagari_table's 47_margins failure could not find WHICH margin, WHICH
+    # page or HOW MANY POINTS anywhere in the repository, and the only way back to it was to upload
+    # the document to Google again. Failing checks only, so a clean document carries nothing.
+    _det = d.get("detail") or {}
+    if _det:
+        _fd = {k: _det[k] for k in fails if k in _det}
+        if _fd:
+            _s = json.dumps(_fd)
+            if len(_s) > 4000:                      # a long list is cut, never the whole field
+                for _k, _v in list(_fd.items()):
+                    if isinstance(_v, dict):
+                        _fd[_k] = {kk: (vv[:10] if isinstance(vv, list) else vv)
+                                   for kk, vv in _v.items()}
+            rec["detail"] = _fd
     disp = ((d.get("checks") or {}).get("18_displacement") or {}).get("detail")
     if disp:
         rec["displacement"] = disp
