@@ -4,30 +4,15 @@
   "classifier_last_beat": 1798165211.8332062,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "19:28",
-        "claim": 1798378085.4876175,
-        "result": "name test + CM codes agree with the source on 25,219 of 25,288 spans (99.73%); residual 69 bold spans, one doc (Prakashan, Noto-Nastaliq-Urdu); descriptor-driven test moves 1,320 spans / 86 docs and fixes 0 of 69 - not landable. Finding tools/p2w-bench/FINDINGS/27DEC-AGENT-FONT-STYLE-NAME-CENSUS-RESIDUAL-69-SPANS-ONE-DOC-DESCRIPTOR-ARM-NOT-LANDABLE-27DEC-agent.md",
-        "role": "Explore",
-        "title": "font style-name census after attempt 6"
-      },
-      {
-        "at": "19:28",
-        "claim": 1798378085.4876175,
-        "result": "attempt 4 is attempt-limit work: no untried narrow arm. 601 38/42, checkbox 39/42, Account 24/47; 601 enclosed_1 is position-bound not a face issue; U+2713 tick arm untried but dead (4 docs, 7 runs, moves nothing); floating table needs 3/6/14 placements on page 1 against a measured one-per-page limit. Finding tools/p2w-bench/FINDINGS/27DEC-AGENT-FIELD-ATTEMPT-4-IS-ATTEMPT-LIMIT-WORK-U2713-DEAD-TBLPR-POPULATION-CLOSED-27DEC-agent.md",
-        "role": "Explore",
-        "title": "field row attempt 4 - any untried narrow arm"
-      }
-    ],
-    "agents_for_claim": 1798378085.4876175
+    "agents": [],
+    "agents_for_claim": 1798381890.6264374
   },
   "fixer_doing": "Stage B: 2 frozen rows open (field 3/10, font 5/10); reading DocxWriter anchorShape for font attempt 6",
   "fixer_doing_since": 1798378367.6919641,
   "fixer_engine_at_claim": "e62d3309d",
   "fixer_engine_at_claim_note": "corrected 25 Dec 02:3x by the run that found the cause again. The field held e6ee73929, a FINDINGS-only commit with no engine file in it; `git diff e6ee73929 HEAD -- app/src/main/java/com/kavopdf/app/engine/` is EMPTY, so the engine was identical all along (7e51a9136) and round.py --release-fixer refused the release with 'the engine changed this run and no attempt was kept' on a run that changed no engine source. Cause: a path-scoped `git log -1 -- <path>` in a SHALLOW clone returns the tip. This is the THIRD time this false refusal is recorded and the note already in this field said 'step.py now unshallows before asking' - grep found no unshallow anywhere. Now written: round.py:_engine_hash() and step.py:engine_hash() unshallow first and return 'unknown' rather than a tree tip, and the release guard no longer treats 'unknown' as evidence of a change.",
   "fixer_last_beat": 1798378367.6919644,
-  "fixer_started": 1798378085.4876175,
+  "fixer_started": 1798381890.6264374,
   "history": [
     {
       "at": "2026-12-04 22:08",
