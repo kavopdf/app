@@ -6811,3 +6811,4 @@
 {"t": 1798406420.700001, "ist": "02:50:20", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1798406421.4243777, "ist": "02:50:21", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1798406438.0892203, "ist": "02:50:38", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1798406485.823751, "ist": "02:51:25", "ev": "release", "d": "classifier released"}
