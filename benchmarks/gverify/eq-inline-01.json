@@ -2,7 +2,7 @@
  "name": "eq-inline-01",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:52:19",
+ "at": "2026-12-27T01:55:00",
  "docxml": "61ac157354eb00285b5d9bb98bb6d24e903016d50a07ca2ff908adb8e0036e2c",
  "passed": 32,
  "total": 42,
@@ -284,5 +284,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

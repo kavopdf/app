@@ -2,14 +2,13 @@
  "name": "317_rti_response",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:47:49",
+ "at": "2026-12-27T01:52:08",
  "docxml": "3f630674477b17ede9d6575616e00c1f0fee0969e067439ba84887017860ea42",
- "passed": 39,
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
-  "60_text_column_right_edge"
+  "23_line_pitch"
  ],
  "want": 1,
  "pages": 1,
@@ -193,5 +192,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

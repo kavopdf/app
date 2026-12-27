@@ -2,9 +2,9 @@
  "name": "401_trifold_brochure",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:50:38",
+ "at": "2026-12-27T01:52:35",
  "docxml": "793a17943731dfa6521603bc8e988cb2c7579b1dc470cde76a31a4a13a368ef8",
- "passed": 35,
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
@@ -12,8 +12,7 @@
   "18_displacement",
   "23_line_pitch",
   "45_char_accuracy",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
+  "59_shape_anchor"
  ],
  "want": 1,
  "pages": 1,
@@ -155,5 +154,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

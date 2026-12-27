@@ -2,14 +2,13 @@
  "name": "363_warranty_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:49:03",
+ "at": "2026-12-27T01:52:28",
  "docxml": "20e681241b3d44034c5fe504355f018aae4a24568c2e18715f469e4af6e438b8",
- "passed": 39,
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
+  "59_shape_anchor"
  ],
  "want": 1,
  "pages": 1,
@@ -193,5 +192,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

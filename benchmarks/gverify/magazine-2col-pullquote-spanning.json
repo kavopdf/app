@@ -2,7 +2,7 @@
  "name": "magazine-2col-pullquote-spanning",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:54:07",
+ "at": "2026-12-27T01:55:15",
  "docxml": "0751691a991ccebdaba2dedef69e0b3bdd8dcc888cae76c2cb60d19a1cc8668f",
  "passed": 33,
  "total": 42,
@@ -73,5 +73,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

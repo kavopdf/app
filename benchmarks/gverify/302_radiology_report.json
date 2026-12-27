@@ -2,13 +2,12 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:47:33",
+ "at": "2026-12-27T01:52:02",
  "docxml": "48b51562332806fcfae78f953267bfac806207be576bca4b1f37f54430224bb9",
- "passed": 40,
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "60_text_column_right_edge"
+  "18_displacement"
  ],
  "want": 1,
  "pages": 1,
@@ -216,5 +215,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

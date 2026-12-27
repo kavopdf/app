@@ -2,16 +2,15 @@
  "name": "335_msds_safety_data_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:48:33",
+ "at": "2026-12-27T01:52:20",
  "docxml": "0ae488e6fb4460bea46a92bde25eeb49773d80ad3ba5c12301aad4551e285aef",
- "passed": 42,
+ "passed": 43,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch",
   "25_invisible_text",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
+  "59_shape_anchor"
  ],
  "want": 1,
  "pages": 1,
@@ -279,5 +278,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

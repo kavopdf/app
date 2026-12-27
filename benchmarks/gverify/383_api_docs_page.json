@@ -2,7 +2,7 @@
  "name": "383_api_docs_page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:50:27",
+ "at": "2026-12-27T01:52:31",
  "docxml": "120cc6b65b0739b1e09151186467017246403d88c1970bea5566c7a51047bfd7",
  "passed": 40,
  "total": 47,
@@ -281,5 +281,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

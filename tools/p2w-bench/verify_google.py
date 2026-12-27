@@ -3137,7 +3137,27 @@ def extra_checks2(src, gd, docx_path=None):
                 continue
             cand = [sb for sb in smap.get(k, []) if abs(sb[1] - b[1]) <= 10]
             if not cand:
-                continue
+                # THE PAIR CAN ALSO BE MISSING BECAUSE THE WHOLE DOCUMENT IS DISPLACED.
+                #
+                # MEASURED 27 DEC 2026 (Google export of the tree's .docx, P2W_DBG60) on
+                # 317_rti_response, 350_question_paper, 373_leave_application_form: the guard
+                # returns False at `pairs=0 of gcol=23` / `pairs=1 of gcol=16` - not one line
+                # of the column is paired, because every line sits more than 10 pt from its
+                # source twin (18_displacement). The substitution is there to be seen: 317's
+                # 23 of 23 lines are drawn in ArialMT where the .docx declares dejavuserif.
+                #
+                # THE FALLBACK IS UNAMBIGUOUS OR IT DOES NOT FIRE, the same test attempt 5
+                # used for the widest line alone: the source key must occur exactly once on
+                # the page AND exactly once in this render column. A repeated line (a
+                # "Total", a row label) still convicts. Every other condition the guard
+                # demands (>= 3 pairs, the per-face median, the widest line's own ratio
+                # within SUBST_SPREAD of its group, the predicted edge) is unchanged.
+                ks = smap.get(k) or []
+                kg = [bb for bb in gcol if _key(gmap[bb][0]) == k]
+                if len(ks) == 1 and len(kg) == 1:
+                    cand = ks
+                else:
+                    continue
             sb = min(cand, key=lambda c: abs(c[1] - b[1]))
             if sb[2] - sb[0] > 5:
                 pairs.append((sb, b, "/".join(sorted({f.split("+")[-1] for f in gmap[b][1] if f}))))
