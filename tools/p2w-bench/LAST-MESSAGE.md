@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:15 → running IST · 4h 12m**
+**28 Dec 2026 · slot 23:15 → running IST · 4h 24m**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 04d72245eaacb503 |
-| Age of that measurement | 123 min |
+| Age of that measurement | 136 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -53,22 +53,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
->
->
->
->
->
-> Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
-> selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
-> script-telugu-03 34a_span_size_match). Every term that widens the scope past the measured
-> 44-document population picks up a new loser, so the scope is fitted to a measurement rather than to
-> a mechanism. No document gets worse, so the arm was reverted.
-
 ## The txt
 
 | | |
@@ -88,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:15 → running · 4h 12m |
+| Slot window | 23:15 → running · 4h 24m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 234 |
+| Tool beats | 240 |
 | Longest silence | **47.2 min** — from 00:09:03, after `fixer released (forced) (dead claim, not this run's)` |
-| Silences over 2 min | 9 |
-| Time with no tool call | **117 min of 176 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 11 |
+| Time with no tool call | **150 min of 211 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -101,11 +85,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **19 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 46m** | `###################` |
+| setup - claim, housekeeping, reading the gate | **22 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **2h 54m** | `###################` |
 | other - not attributed to a tool | **10 min** | `#` |
 
-The unattributed row is 16 distinct beat(s) that matched no phase. They said:
+The unattributed row is 17 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced) (dead claim, not this run's)`
 - `fixer: dead claim cleared by a new claim - ran 103 min, found dead, no beat`
