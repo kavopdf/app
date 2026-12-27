@@ -6901,3 +6901,18 @@
 {"t": 1798413253.9230433, "ist": "04:44:13", "ev": "beat", "d": "post-attempt: ledger record repair for font attempt 1"}
 {"t": 1798413289.6536436, "ist": "04:44:49", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1798413306.3858254, "ist": "04:45:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798413325.3509035, "ist": "04:45:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413334.0459907, "ist": "04:45:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413342.72933, "ist": "04:45:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413351.7772331, "ist": "04:45:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413361.4003718, "ist": "04:46:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413368.5218077, "ist": "04:46:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413378.5870373, "ist": "04:46:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413385.6769292, "ist": "04:46:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413407.5765266, "ist": "04:46:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413414.6819203, "ist": "04:46:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413435.956049, "ist": "04:47:15", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1798413435.9784951, "ist": "04:47:15", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798413435.999711, "ist": "04:47:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798413471.4891443, "ist": "04:47:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798413488.4581544, "ist": "04:48:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

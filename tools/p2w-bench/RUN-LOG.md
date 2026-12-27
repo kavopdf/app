@@ -198,3 +198,4 @@
 | 28 Dec 00:09 | fixer | slot FORCED released - watchdog 00:1x IST pass: fixer claim 23:15:06 IST (commit 7bfe5a4db), no beat since 21:20:25 (origin/beacon-fixer f3bf7365f) - 54 min with no beat, past the 45-min stale window and the 25-min beacon c |
 | 28 Dec 02:50 | classifier | slot claimed - classifier running |
 | 28 Dec 04:22 | fixer | slot claimed - fixer running |
+| 28 Dec 04:47 | fixer | slot FORCED released - slot's attempt spent: defect-group-big:font attempt 9/10 measured and reverted (floating table with both narrowings: WORSE 5 / BETTER 0 / SAME 26 on the LibreOffice leg); the field floor-guard lead is |

@@ -52,12 +52,12 @@ Two deployed, both read-only audits, both returned within this turn:
 
 | | |
 |:--|:--|
-| Slot window | 04:22 → running · 22 min |
+| Slot window | 04:22 → 04:47 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
+| Tool beats | 41 |
 | Longest silence | **10.4 min** — from 04:29:19, after `Stage B: font row attempt 9 (tblpPr narrowing) - reading the anchor pa` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 21 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **15 min of 24 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -65,15 +65,20 @@ Two deployed, both read-only audits, both returned within this turn:
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **10 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##########` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 308 min, found dead, no beat`
 - `post-attempt: ledger record repair for font attempt 1`
+- `fixer released (forced)`
 
+
+## Ledger record repair (Stage D, no engine change)
+
+`ATTEMPTS.json` -> `defect-group-big:font`: attempt 1 (23 Dec) carried an **empty `reason`** and the row's `outcomes` list held 6 entries for 9 attempts (`round.py` reads `outcomes[-1]`, so a stale list can read the wrong last outcome). Backfilled attempt 1's reason from `FINDINGS/23DEC-THE-CHEAPEST-LANDABLE-FONT-PATCH-REFUSES-TWO-DOCUMENTS-MEASURED-23DEC-fixer.md` and rebuilt `outcomes` one-per-attempt from the history (9 entries, last = `reverted`). `selfcheck.py`: 221 tools, 0 broken.
 
 ## Progress
 
@@ -99,4 +104,4 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## How long the run took
 
-Claimed 04:22 IST, reported ~05:50 IST — about **88 minutes**: one engine attempt (build, 244/244 corpus conversion, 31-document measurement, revert and reconvert), two sub-agent audits, two findings committed.
+Claimed 04:22 IST, reported ~05:50 IST — about **120 minutes**: one engine attempt (build, 244/244 corpus conversion, 31-document measurement, revert and reconvert), two sub-agent audits, two findings committed.
