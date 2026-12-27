@@ -1,27 +1,6 @@
 [
  {
   "agents": [
-   "defeA-03",
-   "defeB-03"
-  ],
-  "attempts": 1,
-  "class": "defect-group-big:encoding",
-  "docs_improved": 0,
-  "ended": "04:32",
-  "ended_ts": 1798066925.938264,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "04:02",
-  "started_ts": 1798065128.202497,
-  "ended_how": "released the slot itself (forced)",
-  "ended_source": "its own release",
-  "duration_min": 30.0,
-  "produced_nothing": true,
-  "why_nothing": "1 attempt(s), 0 document(s) improved"
- },
- {
-  "agents": [
    "defeA-04",
    "defeB-04"
   ],
@@ -1255,6 +1234,27 @@
   "ended_source": "last heartbeat",
   "ended_how": "killed - released by a later run",
   "duration_min": 4.7,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "gateA-01",
+   "gateB-01"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798386625.7159805,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "21:16",
+  "started_ts": 1798386417.0734298,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 3.5,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
