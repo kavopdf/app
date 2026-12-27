@@ -6941,3 +6941,4 @@
 {"t": 1798414307.027138, "ist": "05:01:47", "ev": "beat", "d": "corpus-slice: 30 of 32 converted"}
 {"t": 1798414317.032722, "ist": "05:01:57", "ev": "beat", "d": "corpus-slice: 32 of 32 converted"}
 {"t": 1798414330.17602, "ist": "05:02:10", "ev": "beat", "d": "Stage B: font row attempt 10 - reading 53_embedded_faces detail on script-tamil-01 and Prakashan"}
+{"t": 1798414568.5409377, "ist": "05:06:08", "ev": "beat", "d": "Stage B: font attempt 10 - CellPara per-piece face change built; converting corpus 244"}
