@@ -1294,3 +1294,57 @@ cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs"
 cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 27 Dec 09:10 IST — nothing stopped; the trend row is flat on all four columns; the last closed fixer record produced documents (the empty-slot streak is broken); the clean count is STALE after the engine moved at 08:50 IST; fixer slot live; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine dc5072e4a11656a6, measured 33 min ago,
+STALE — 28 row(s) pass every check but were measured on another engine and are not counted. The
+engine moved with the kept fixer attempt at 03:20 UTC (08:50 IST), defect-group-big:font attempt
+4/10 (4 of 244 docxml moved, Google deva 40->41, 0 lost, Google clean 28/244). So the 28 clean rows
+describe the previous build until the next Google measurement restamps them; 0 of 244 is not a
+regression, it is "no row yet measured on this engine".
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google unreadable,
+5 of 244, 0.3 h — 239 of 244 verdicts carry a hash whose .docx is not on this pod; the corpus is not
+built here, not a stage that stopped; matrix done 244 of 244, 0.3 h; classify waiting, 0.4 h; fix
+moving, 4 attempt(s) in 3 h, 0.3 h; txt moving, 242 clean, 2 failing, 7.7 h. round.py --phase: fix;
+round.py --status: round 1 of 3, 243 of 244 documents scored, 138 open classes. docs-rank.py was
+run: the documents table had gone STALE and now reads "wrote benchmarks/DOCS-RANKING-GOOGLE.md -
+211 failing, 28 clean, 0 refused, 5 stale".
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present
+(appended by the 06:05 pass) and appended nothing: Google clean 28 -> 28, Google measured 244 -> 244,
+.docx open 160 -> 160, .txt failing 2 -> 2. No change from the 2026-12-26 row.
+
+**Wasted slots (STEP 2b): the stall condition is NOT met.** RUN-HISTORY.json: the last closed fixer
+record (07:02 -> 08:09 IST) released the slot itself (forced), attempts 2, docs_improved 8,
+produced_nothing false — the first record since 24 Dec 18:56 with documents improved above zero.
+The one before it, 06:17, ended killed - never released the slot, produced_nothing true. The last
+two closed records are therefore not both empty.
+
+**The fixer slot is live — no release, no reopen.** ROUND.json fixer_started 1798339949.3
+(02:52 UTC, 08:22 IST), fixer_last_beat 1798341552.4 (03:19 UTC, 08:49 IST), 21 min old at this
+pass and inside BEACON_MAX_MIN (25). The holder committed on main at 03:20 UTC (08:50 IST):
+a673afedc attempt defect-group-big:font -> kept (4 of 244); RUN.json reads attempts 2,
+docs_improved 4, kept 1, class defect-group-big:font. So this is a live run, not a dead slot:
+round.py --release-fixer --force was NOT called. round.py --reopen does not apply (phase is fix).
+The baseline slot claimed at 03:39 UTC (09:09 IST), its normal turn.
+
+**Watch next pass.** The fixer's last beat is inside the beacon contract and the holder committed a
+minute before it. If the next pass reads the same claim with no newer beat and no newer commit, the
+release is the correct call.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec. Its overturn condition
+is NOT met: Google clean 28 -> 28 on the trend row, and truthnow's 0 of 244 is STALE so it cannot
+overturn anything either way. What would overturn it: a document becoming clean in Google on the
+engine in the tree through an attempt; a kept attempt on a frozen row that makes a document clean;
+or snapshot.py closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google
+Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs",
+cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
