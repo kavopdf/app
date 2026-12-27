@@ -2,7 +2,7 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:00:05",
+ "at": "2026-12-27T02:01:05",
  "docxml": "36b7a78e1c75afd9a6ee1db692a63a5a0e748ccb1155cefd83bbfafffb9448c7",
  "passed": 36,
  "total": 42,
@@ -280,5 +280,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

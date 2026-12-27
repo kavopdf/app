@@ -2,7 +2,7 @@
  "name": "52_one_cm_margin_wide_body",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:09:52",
+ "at": "2026-12-27T02:10:43",
  "docxml": "2c5289ca7a272d49c49ae87bd394246eaec3f2ae1fcf4ae5d9278cfd341b33d7",
  "passed": 40,
  "total": 42,
@@ -192,5 +192,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

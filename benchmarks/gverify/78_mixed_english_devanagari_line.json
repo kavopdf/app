@@ -2,7 +2,7 @@
  "name": "78_mixed_english_devanagari_line",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:11:46",
+ "at": "2026-12-27T02:11:23",
  "docxml": "16b26248690965bc53b15344c217bb4eb198b6c84e3de9d4934819a640bfce4e",
  "passed": 36,
  "total": 42,
@@ -220,5 +220,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

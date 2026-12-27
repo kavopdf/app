@@ -2,7 +2,7 @@
  "name": "landscape-page-inside-portrait-document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:15:41",
+ "at": "2026-12-27T02:16:38",
  "docxml": "5be325745599b775bf222275b492b45e5d686458b03d4c1ccfbe5a5f2b9dd9c8",
  "passed": 46,
  "total": 47,
@@ -285,5 +285,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

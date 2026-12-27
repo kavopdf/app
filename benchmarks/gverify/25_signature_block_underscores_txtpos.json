@@ -2,7 +2,7 @@
  "name": "25_signature_block_underscores_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:01:40",
+ "at": "2026-12-27T02:01:44",
  "docxml": "8a85872b26c320184b63bea224c957ff75c2b3825e75ea4d057b2b1bb1d95157",
  "passed": 41,
  "total": 42,
@@ -191,5 +191,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

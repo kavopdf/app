@@ -2,7 +2,7 @@
  "name": "script-kannada-05",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:19:27",
+ "at": "2026-12-27T02:18:09",
  "docxml": "c4c712cb9ce15058788fbafa8beda8f8286f0a973cec807159330a3af6ab5ddc",
  "passed": 34,
  "total": 42,
@@ -234,5 +234,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

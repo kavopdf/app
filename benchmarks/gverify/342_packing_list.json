@@ -2,7 +2,7 @@
  "name": "342_packing_list",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:04:30",
+ "at": "2026-12-27T02:05:59",
  "docxml": "183a2be94afde80a05780c27ec75dd1c083d3054d514b6c312204dca173c8085",
  "passed": 46,
  "total": 47,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

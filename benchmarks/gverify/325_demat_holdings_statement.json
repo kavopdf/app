@@ -2,7 +2,7 @@
  "name": "325_demat_holdings_statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:03:38",
+ "at": "2026-12-27T02:02:35",
  "docxml": "a41a806b4f8df7c59e02d139c806471bc53caf8a1d71ad7878a157e9d6727d2d",
  "passed": 46,
  "total": 47,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

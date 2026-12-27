@@ -2,7 +2,7 @@
  "name": "62_two_col_newsletter_pull_quote",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T00:10:48",
+ "at": "2026-12-27T02:11:03",
  "docxml": "699534ec131c8f4af6f6e2e42e99b8889630ecd6306cc6fb36cfe9d2cb9cfe63",
  "passed": 42,
  "total": 42,
@@ -27,5 +27,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

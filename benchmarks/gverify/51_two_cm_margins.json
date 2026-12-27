@@ -2,7 +2,7 @@
  "name": "51_two_cm_margins",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-27T00:09:46",
+ "at": "2026-12-27T02:10:42",
  "docxml": "354c46bbfc1003e42a848fb955d2755a4a896029f82cf6da82f0177ceb7b6ac1",
  "passed": 42,
  "total": 42,
@@ -20,5 +20,5 @@
   "out_runs": []
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

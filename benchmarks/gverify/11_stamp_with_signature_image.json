@@ -2,7 +2,7 @@
  "name": "11_stamp_with_signature_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:00:27",
+ "at": "2026-12-27T02:01:13",
  "docxml": "5363a813c6fad6e6147b09e044173dbafa04627d250b7f3bf0d35e50224062ba",
  "passed": 38,
  "total": 42,
@@ -25,5 +25,5 @@
   "out_runs": []
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

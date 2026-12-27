@@ -2,7 +2,7 @@
  "name": "script-devanagari-heavy-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:19:22",
+ "at": "2026-12-27T02:18:07",
  "docxml": "1b92ff0295585c58227b893c3263fd8030298103c17779dcd019642a8a143ec0",
  "passed": 40,
  "total": 47,
@@ -179,5 +179,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

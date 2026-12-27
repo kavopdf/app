@@ -2,7 +2,7 @@
  "name": "64_newspaper_uneven_columns_ad_boxes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:10:58",
+ "at": "2026-12-27T02:11:06",
  "docxml": "aefacbad4289adb137624c2d405d832cf99f3bb79d2d4272c1e9dff31282bc8e",
  "passed": 40,
  "total": 42,
@@ -276,5 +276,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

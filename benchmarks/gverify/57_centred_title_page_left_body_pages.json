@@ -2,7 +2,7 @@
  "name": "57_centred_title_page_left_body_pages",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:10:14",
+ "at": "2026-12-27T02:10:51",
  "docxml": "220e89d38c2e0b1a00f1e6c2067b1771b6d10f6b0410595396ad34cd91f2300e",
  "passed": 40,
  "total": 42,
@@ -126,5 +126,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

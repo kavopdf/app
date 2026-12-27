@@ -2,7 +2,7 @@
  "name": "374_org_chart",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:06:11",
+ "at": "2026-12-27T02:06:33",
  "docxml": "320b4c1218788d32ef6c8efeb37056904c6376c1882fcd2cef1e3f62b0bf9ab8",
  "passed": 41,
  "total": 42,
@@ -155,5 +155,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

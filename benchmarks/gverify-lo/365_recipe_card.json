@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render": "/scratch/tmp/lo-one-qt85p7rd/365_recipe_card.pdf",
+  "render": "/scratch/tmp/lo-one-u_xhk32x/365_recipe_card.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
@@ -408,5 +408,5 @@
   "document": "365_recipe_card",
   "name": "365_recipe_card",
   "source_file": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-qt85p7rd/365_recipe_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-u_xhk32x/365_recipe_card.pdf"
 }

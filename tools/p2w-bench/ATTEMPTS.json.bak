@@ -2362,7 +2362,7 @@
   "why": "VERIFIED CLOSED by measurement on the engine in the tree (108b18688a15b3fc): the group's own check is 50_annotation_text - the only check id carrying the group key - and it fails on 0 of 244 documents in the Google store (244 records with a failed list, 0 name it). The only corpus document that carries annotation text is 600_reviewed_invoice_with_annotations (census in FINDINGS/23DEC-CHECK-50-GRADES-THE-PRINTED-ANNOTATION...: 'docs with annotation content: 1'), and its record is 39 of 44 with 50_annotation_text passing since attempt 1 of this row landed on 23 Dec. So the defect the group's 24 files describe is measured absent from the corpus; the 15 documents the files name still fail other checks (18_displacement, 04_chars_missing, ...) which belong to other rows. This is the same verified-closed skip the pipeline recorded for defect-group-closed:line-order on 23 Dec."
  },
  "defect-group-big:chars-missing": {
-  "attempts": 7,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-23 23:47",
@@ -2405,15 +2405,33 @@
     "at": "2026-12-26 16:27",
     "outcome": "reverted",
     "reason": "ATTEMPT 7/10 (26 Dec, 15:56 IST slot) - THE PAGE-SLACK GUARD ON THE HOIST IS REFUTED IN GOOGLE: IT ADDS TWO NEW PAGE-COUNT REFUSALS AND DOES NOT CLEAR PRAKASHAN. Change: the attempt-6 arm reconstructed from prose (FINDINGS/TXBX-HOIST-PORTED-07DEC-fixer.patch + Ctx.inStamp around stampBox's anchorShape call and '&& !ctx.inStamp' on the hoist gate + the in-place flush in the pageBody block loop under blockTop(block)>=0 && hoistTopY(ctx)<blockTop(block) && hoistTopY(ctx)>=flowTopPt(ctx) + hoistTopY helper + '&& !ctx.inHoist' on both ZERO_GAP_ANCHOR conditions + hoistRuns(inner,size,b) carrying the box's own rFonts/b/i/color/sz) PLUS the named next arm: a page-slack guard in hoistTxbx(), 'if (ctx.budgetTw > 0 && ctx.flowTw + beforeTw + lineTw > ctx.budgetTw) return false;' so a hoisted line the page has no flow room for leaves the box a box. Built engine 4e055ca1eb8e10d9, corpus converted 244/244 (3.8 min); corpus-changed --record: 34 of 244 word/document.xml moved (attempt 6's 32 plus 350_question_paper and text-held-twice-shadow-text, which carry no w:txbxContent and are the colour-5 landing the manifest had not rotated - see the bookkeeping fix in this commit). GOOGLE measured on all 34 (release p2w-hoist-slack-26dec, gcheck --suffix sl26a/sl26b/sl26c, 31 of 34 scored): 27 documents GAINED a check - 20_numbered_list_separate_column_txtpos 36->42/42 CLEAN, 322 35->45, 323 36->45, academic-paper 38->42, legal-pleading-us-02 39->41, newspaper 39->41, 69 31->36, 65 34->37, 80 35->38, policy-2col 32->36, gst-invoice 32->36, 311 42->45, 318 40->42, 353 42->44, 371 36->39, 66 35->36, 400 35->36, 331 33->35, 041122 26->28, 305 39->40, 312 37->38, 352 37->38, 05_round 37->38, admit-card 42->43, eq-inline-01 32->33, legal-lineno-table-04 39->40, Account_Opening_Form_Fillable_filled 24->26. BUT: Google refused 0 -> 3 - 330_cad_drawing_sheet (43/47 -> 2 pages for 1), Prakashan_Print_Fidelity_Handbook (29/47 -> 11 pages for 10), magazine-2col-pullquote-spanning (33/42 -> 1 page refused); and 2 documents LOST a check: 60_page_border 39->38, eq-matrix-05 31->30. WHAT IT PROVES: (1) the page-slack guard does NOT clear Prakashan - the +975 tw overrun on page 10 is still there at Google, so the guard's per-line test against ctx.flowTw at hoist time is not the page's final flow; (2) withholding a hoist on a page that already has hoists is worse than either extreme for the page count - 330 and magazine were fine hoisted (attempt 6: 330 43->45, magazine 33->38) and are fine at HEAD, and only the partially-hoisted page refuses; so the page-slack lever is closed. REVERTED: DocxWriter.java to HEAD, engine 86cd59adce42ed88, corpus reconverted 244/244, the 34 Google records restored from HEAD (git checkout benchmarks/), gverify --report google clean 28, LO clean 75, refused 0/0 both gates, snapshot 10 frozen rows still open. Finding: FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-7-THE-PAGE-SLACK-GUARD-ADDS-THREE-REFUSALS-AND-DOES-NOT-CLEAR-PRAKASHAN-26DEC-fixer.md || CORRECTION (26 Dec, later in the same slot, after a second agent read and a rebuild): the page-slack guard does NOT fire on 330_cad_drawing_sheet or magazine-2col-pullquote-spanning - a rebuild of this exact arm prints 0 'SLACK skip' on both (max flowTw+beforeTw+lineTw 11650 vs budget 11904 on 330, 15796 vs 16836 on magazine) and reproduces the refused docxml 00179ac9... for 330. So the three refusals measured on this arm are NOT caused by the guard: they come from the arm's own bytes, and an independent rebuild of the same prose recipe (agent 26DEC-hoist-pageslack-refusal-agent.md) produced a different 330 docxml (f7ef3e44...) - the attempt-4/5/6 arm is NOT uniquely determined by the prose, so the next run must start from FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch (the exact bytes this attempt measured) rather than re-derive it. The refutation stands (refusals 0->3 on the measured bytes) and the guard lever is closed as inert."
+   },
+   {
+    "at": "2026-12-26 20:50",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (26 Dec, this run) - THE HOIST SCOPED TO SINGLE-LINE BOXES: STILL 3 PAGE-COUNT REFUSALS, 119 CHECKS GAINED, 13 LOST. Base: FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch (applies clean at HEAD), plus the untried narrowing named in FINDINGS/chartxbxhoist-01-26DEC-TXBX-HOIST-SCOPED-IS-THE-UNTRIED-ARM-FOR-CHARS-MISSING-agent.md (364_EVENT_TICKET 09DEC:136-137): hoistTxbx() returns false when the txbxContent holds more than one w:p (new helper txbxParas). Built engine 22434326fff3e90b (7 s), corpus converted 244/244 (3.7 min); docxml hash vs the gverify store: 32 of 244 moved (attempt 7 moved 34 - the scope blocks 2). GOOGLE, all 32 measured (gcheck --tag p2w-hoist-oneline-26dec, suffixes ol8a26/ol8b26/ol8c26/ol8d26, 29 scored + 3 REFUSED): 119 checks GAINED across 30 documents, 13 checks LOST across 8 documents, and THREE PAGE-COUNT REFUSALS - 330_cad_drawing_sheet (2 pages for 1), Prakashan_Print_Fidelity_Handbook (11 for 10), magazine-2col-pullquote-spanning (1 page refused). The single-line scope does NOT stop the refusals: all three refused documents still carry hoisted multi-line text elsewhere, so the refusal is not a multi-line-box construct. Losses: 60_page_border 39->38 (-18_displacement), eq-matrix-05 31->30 (-26_text_overlap), 66_two_col_footnotes_bottom -23_line_pitch, 69_two_col_legal_numbered_clauses -23_line_pitch -26_text_overlap, policy-2col-spanning-section-heading -23_line_pitch -26_text_overlap -47_margins, gst-invoice-horizontal-rules-only -26_text_overlap, legal-lineno-table-04 -28_clipped_at_edge -59_shape_anchor, 322_mutual_fund_factsheet -26_text_overlap. Biggest gains: 20_numbered_list_separate_column_txtpos 36->42/42 CLEAN, 322_mutual_fund_factsheet 35->45, 323_credit_card_statement 36->45, 311_fir_police_form 42->45, 69_two_col_legal_numbered_clauses 31->36, 65_two_col 34->37. REVERTED: Google refusals 0 -> 3 is the blocker and no document gets worse. WHAT IT PROVED: the single-line scope is not the discriminator for the refusal; the three refusers refuse with the hoist as a whole, multi-line or not."
+   },
+   {
+    "at": "2026-12-26 21:31",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (26 Dec, 15:26 UTC slot) - THE PER-LINE PLACEMENT TEST IN THE HOIST FLUSH: 36 GOOGLE CHECKS GAINED, 5 LOST, AND GOOGLE PAGE-COUNT REFUSALS 0 -> 6. Base FINDINGS/26DEC-HOIST-ARM-ATTEMPT7-RECONSTRUCTED.patch at HEAD + one predicate in flushHoist0: before flowFromBox/flowRow, hTop = min over the group of (b.y - LINE_BASE*hairlinePt(b.size)), hPlace = flowTopPt(ctx); where ctx.flowY >= 0 && !ctx.newPage && (hPlace - hTop) >= ZERO_GAP_FLOOR_PT the group is withheld and written with anchorBox (the box HEAD writes) instead of a flowed line. Rationale: the arm turns ZERO_GAP_ANCHOR off for hoisted lines (!ctx.inHoist at both sites) and that escape is the only one for a NEGATIVE gap, so a hoisted line above the flow lands low by the whole overshoot. Built engine 118f257dd2e6ab53 (8 s), corpus converted 244/244 (4.0 min), corpus-changed --record: 32 of 244 word/document.xml moved (same 32 as attempt 8). GOOGLE measured on all 32 (release p2w-hoist-withhold-26dec, gcheck --suffix hw26a/b/c/d, jobs 4; 26 scored, 6 REFUSED): 322_mutual_fund_factsheet (2 pages for 1), 330_cad_drawing_sheet (2 for 1), Prakashan_Print_Fidelity_Handbook (11 for 10), academic-paper-ieee-2col-abstract (3 for 2), legal-lineno-table-04 (2 for 1), magazine-2col-pullquote-spanning (2 for 1). Gains 36 checks on 13 documents (323 36->42, 69 31->35, policy-2col 32->36, gst-invoice 32->36, 65 34->37, 311 42->44, 041122 26->28, Fillable 24->26, 80 35->37, 331 33->35, 66 35->36, 322 refused, 318 scored); losses 5 (66_two_col -23_line_pitch, 69 -23_line_pitch, eq-matrix-05 -26_text_overlap, gst-invoice -26_text_overlap, policy-2col -47_margins). LibreOffice on the same 26: 11 documents move, 8 lose (05_round -18/-59, 305 -18/-59, 311 -18, 318 -18, 331 -04, 352 -18, 371 -18/-59, 400 -04, 60_page_border -18/-59, policy-2col -26/-43/-47/-59) and 3 gain. regress.py --check REFUSED on the 5 lost Google checks. REVERTED: DocxWriter.java and benchmarks/ back to HEAD, engine 658d89848a3cca19, corpus reconverted 244/244 (1.8 min), gverify --report google 28 / libreoffice 75 / refused 0 of 244 both gates, regress.py --check PASS. WHAT IT PROVED: the withhold makes the page count WORSE, not better - 6 refusals against attempt 8's 3 and attempt 6's 1 - so the negative-gap lines are not the refusal mechanism and the withheld boxes cost more pages than the hoisted lines they replace; the loss set only shrinks from 8 documents to 5."
+   },
+   {
+    "at": "2026-12-26 22:22",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (26 Dec, 16:22 UTC slot) - THE HOIST AS A PAGE-FIT DECISION. Base: attempt-7 reconstructed patch with its page-slack guard removed (= attempt 6's arm) + new Ctx.hoistOff/hoistCount: after the page's ctx.measuring pass, if the page hoisted any box and (needTw > pageBudgetTw || writtenTw > pageBudgetTw) the measuring pass is undone exactly as the auto-construct rewrite undoes it, hoistOff is set and the page is written as HEAD writes it (anchored wps:txbx boxes). Built engine d473ca2f9d66d6d3, corpus 244/244, corpus-changed: 29 of 244 docxml moved (attempt 6: 32). GOOGLE all 29 measured (release p2w-hoist-pagefit-26dec, gcheck --suffix hp26a/hp26b, jobs 4; 27 scored + 2 REFUSED): 24 documents GAIN a check, 2 LOSE one (60_page_border 39->38 -18_displacement, eq-matrix-05 31->30 -26_text_overlap), Google clean 28 -> 29 (20_numbered_list_separate_column_txtpos 36->42/42), and Google page-count refusals 0 -> 2 (330_cad_drawing_sheet 2 pages for 1, magazine-2col-pullquote-spanning 2 for 1). PRAKASHAN IS CLEARED IN GOOGLE: 11 pages for 10 -> 10 pages, 29/47 scored (attempt 6's only refusal) - the page's own measured flow IS the discriminator no box predicate was. It is still refused by LibreOffice (11 for 10, gverify-lo), and 330/magazine refuse at every arm that hoists them (attempts 8,9,10) because flowFromBox re-anchors their hoisted lines by the pitch-gap branch so the page's flow never crosses the budget. regress.py --check REFUSED (7 documents newly fail a Google check + the 2 refusals). REVERTED: DocxWriter.java and benchmarks/ back to HEAD, engine 658d89848a3cca19, corpus reconverted 244/244, gverify --report google 28 / libreoffice 75 / refused 0 of 244 both gates, regress PASS. Row reaches 10 of 10 = the kind's limit, no landed change: SKIPPED."
    }
   ],
   "last": "26 Dec 09:13",
-  "last_attempt": "2026-12-26T10:57Z",
+  "last_attempt": "2026-12-26T16:52Z",
   "last_engine": "74430aba9",
   "last_moved": 15,
   "last_moved_from": "google",
   "last_total": 32,
   "outcomes": [
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted",
    "reverted"
   ],
@@ -2421,10 +2439,11 @@
   "reasons": [
    "ATTEMPT 6/10 (26 Dec, 08:23 IST slot) - THE HOISTED RUN KEEPS THE BOX'S OWN RUN PROPERTIES (rPr). Attempt 5 variant A (07 Dec ported hoist + Ctx.inStamp + in-place flush with hoistTopY/flowTopPt/blockTop + '&& !ctx.inHoist' on the four gap-cap anchor branches) plus a new hoistRuns(inner, size, b): the box's own <w:r> elements are parsed back out of inner (w:rFonts/@w:ascii, w:b, w:i, w:color/@w:val, w:sz/@w:val) and one PdfToWord.Run is built per box run, where the old code wrote ONE synthetic Run(text,false,false,size) with font='' and color=-1 so runXml emitted w:sz only. Built engine 736f9da051a34265, corpus converted 244/244, corpus-changed --record: 32 of 244 word/document.xml moved (same 32 as attempts 4 and 5). GOOGLE measured for all 32 (release p2w-hoist-rpr-26dec, gcheck --suffix hr26a/hr26b/hr26c; 32 of 32 scored, 0 refused at collect): 53_embedded_faces lost on 0 documents (attempt 5 lost it on 4), 34b_span_colour_match lost on 0 (attempt 5 lost 3), 13_text_colours GAINED on 6 and lost on 0, Google clean 28 -> 29 on the arm (20_numbered_list_separate_column_txtpos 36->42/42), legal-lineno 39->39 and Fillable 24->24 no longer lose. STILL NOT LANDABLE: Google refused 0->1 (Prakashan_Print_Fidelity_Handbook 11 pages for 10 - the refusal variant A already had, untouched by rPr) and SEVEN documents still lose a check on 26_text_overlap and/or 23_line_pitch: 400 35->36 (-26,-47), 65 34->36 (-23,-26), 66 35->40 (-23), 69 31->36 (-26), eq-matrix-05 31->30 (-26), gst-invoice 32->38 (-26), magazine 33->38 (-47). Gains: 323 36->42, 322 35->40, 330 43->45, 311 42->44, policy-2col 32->34, 80 35->37, 331 33->34. regress.py --check refuses on the first loss. REVERTED: DocxWriter.java back to HEAD, engine 108b18688a15b3fc, corpus reconverted 244/244, 0 changed, the 32 Google records restored from HEAD, regress.py --check PASS. Two agent reads named the next arms: FINDINGS/26DEC-hoist-inplace-losses-agent.md (the rPr mechanism, spent by this attempt) and FINDINGS/26DEC-hoist-inplace-refusal-discriminator-agent.md (Prakashan ends +975 tw over its sheet on page 10, next worst of the other 31 is +6 tw -> a page-slack guard). Finding: FINDINGS/26DEC-CHARS-MISSING-ATTEMPT-6-THE-HOISTED-RUN-KEEPS-THE-BOXS-OWN-RPR-CLEARS-THE-FACE-AND-COLOUR-LOSSES-AND-STILL-REFUSES-PRAKASHAN-26DEC-fixer.md"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 3,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2447,17 +2466,38 @@
     "at": "2026-12-26 01:19",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (26 Dec, this run) - THE LAST UNTRIED ARM IN THIS ROW IS INERT ON THE WHOLE CORPUS. Applied FINDINGS/TXT-P2-RAISED.patch (162 lines, PdfToWord.mergeRaisedFragments + its call site in toLines, the raised-superscript merge the 25 Dec next-arm audit named as untried), built engine 8b4165abfc7767c2, corpus-converted 244/244 in 1.7 min. corpus-changed.py --record: 0 of 244 word/document.xml changed. The .txt half measured directly: sha256 of all 244 .txt from the patched build vs the HEAD build (engine 108b18688a15b3fc, reconverted 244/244) - 0 of 244 differ. restamp_txt.py --run + --report on the patched .txt: 244 scored, 0 newly clean, 0 newly failing, 244 unchanged. So the predicate isRaisedFragment fires on no document in this corpus, including journal-2col-with-footnotes, the document the patch was written for. .txt clean stays 240 of 244, Google 28, LO 75, refused 0/0. REVERTED: patch dropped, engine rebuilt at HEAD 108b18688a15b3fc, corpus reconverted 244/244."
+   },
+   {
+    "at": "2026-12-26 23:16",
+    "outcome": "kept",
+    "reason": "ATTEMPT 4/10 (26 Dec, 17:20 UTC slot) - THE HOIST GUARD: TxtWriter.hoistLastPara hoists a paragraph the model parked at the end of the page only when its own top is strictly ABOVE its predecessor's top (blocks.get(last-1)); a page that simply ENDS with its last drawn paragraph is not out of order. legal-pleading-us-02 (notary block: rule 412, 'Notary Public' 436) no longer has 'Notary Public' hoisted above every numbered line: t08_line_order source=18 txt=17 FAIL -> PASS. TxtWriter-only, so no .docx byte moves (scope.py: scope txt; corpus 244/244 reconverted, .txt changed on 6 of 244, docx body hashes unchanged on 242 of 244 - the 2 that differ are the known nondeterministic 041122 pair and their document.xml was NOT touched by this change). restamp_txt: 244 scored, 1 newly clean, 0 newly failing. .txt clean 241 -> 242 of 244 (99.2%), 2 failing. txt gate: PASS, 2 improved (legal-pleading-us-02 t08 fail->pass, 400_comic_page_speech_bubbles rows 14->15), 0 worse. regress.py --check PASS (scope txt). Committed 45f4cc867, pushed."
+   },
+   {
+    "at": "2026-12-27 05:27",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/10 (27 Dec 05:20 IST slot) - THE SUBSTITUTED-FACE GUARD'S WIDEST-LINE PAIR IS MISSING ONLY BECAUSE OF THE 10 PT Y WINDOW. Change: tools/p2w-bench/verify_google.py _subst_explains - when the widest source line has no pair (hit empty) it is paired with the one render line in the column carrying the same text key, ONLY when the source key is unique on the page and the render key is unique in the column; the guard's own three facts (sub>=0.8*len(gcol), >=3 pairs in the widest line's face group, uniform ratio, widest line's own ratio within SUBST_SPREAD, predicted edge >= rg - RIGHT_UNDERRUN - slack) are unchanged. Measured: Google export of the tree's .docx (engine a2bf1e37da63c69e) for the 7 documents failing exactly 18_displacement+60, P2W_DBG60: 301 rs=478.29 rg=415.82 slack=30.29, 302, 381 all stop at hit empty with the substitution ratio groups already built (Verdana-Bold n=3 med 1.006, Verdana n=4 med 1.015); LO passes 60 on 381 and 365 on the same .docx (the independent control). Full-corpus measure: the 55 documents that failed 60 re-measured in Google through gcheck (release p2w-col60pair-27dec, suffix col60p27, 55 of 55 measured): 3 gained 60_text_column_right_edge and NO document lost a check - 343_air_waybill 39->40, 365_recipe_card 40->41, 381_incident_report_timeline 45->46; 60 failures 55 -> 52; Google clean stays 28 of 244 (none of the three is near clean), LO 75, refused 0/0. Falsified: the check still convicts a genuinely narrowed column - prove_checks.mut_column_narrow on 381's Google export (28% narrower, left edges kept) reads 60 FAIL 41/47. regress.py --check PASS, txt gate PASS. Committed."
+   },
+   {
+    "at": "27 Dec 07:26",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 7,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "24 Dec 03:49",
-  "last_attempt": "2026-12-25T19:49Z",
+  "last_attempt": "2026-12-26T23:57Z",
   "last_engine": "6ba32cd79",
   "last_moved": 3,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept",
+   "kept"
   ],
+  "pending_moved": 7,
   "reason": "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary.",
   "reasons": [
    "ATTEMPT 2 (24 Dec, this run) - THE GOOGLE LEG THE LAST ATTEMPT COULD NOT TAKE, TAKEN: THE COLUMN PATCH DOES NOT LAND. Applied FINDINGS/TXT-RESIDUAL-REBASED-05DEC-fixer.patch (81 lines, PdfToWord.mergeRaisedFragments) to HEAD, built engine ccade969f338f0fb, corpus-converted 244/244, corpus-changed --record: 25 of 244 word/document.xml moved. Measured all 25 in GOOGLE through the release-asset path (release p2w-col-ccade96-24dec, gcheck.py --suffix colccade96 --jobs 4, 25 of 25 measured, each verdict on engine ccade969f338f0fb) and in LibreOffice. GOOGLE: 3 documents gained a check (legal-pleading-us-02 3f->1f gained 04_chars_missing + 45_char_accuracy; eq-mixed-06 11f->10f gained 26_text_overlap; legal-lineno-table-04 8f->7f gained 43_within_10pt_x), 15 unchanged, and 7 LOST a check: 20_numbered_list_separate_column_txtpos lost 43_within_10pt_x + 47_margins, 352_certificate_ornate_border lost 43_within_10pt_x + 47_margins, table-of-contents-dot-leaders lost 26_text_overlap + 43_within_10pt_x, 331_pid_diagram lost 23_line_pitch, legal-pleading-us-01 lost 47_margins, and TWO documents that were CLEAN in Google became unclean: 70_magazine_drop_cap_photo_caption 0f->1f (18_displacement) and checkbox-mixed-07 0f->1f (18_displacement). 0 documents became clean. NO DOCUMENT GETS WORSE: reverted, engine rebuilt at HEAD (f909929be1cbc03c), corpus re-converted 244/244 and 244 of 244 word/document.xml match the HEAD manifest byte for byte, the 25 Google and LibreOffice verdicts restored from HEAD (same bytes, same measurement), regress.py --check PASS. The .txt gain the last attempt measured (legal-pleading-us-02 t08_line_order) is real but the docx leg it rides on costs 7 Google checks and 2 clean documents, and Google is primary."
@@ -2465,7 +2505,7 @@
   "state": "open"
  },
  "defect-group-big:encoding": {
-  "attempts": 3,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -2489,23 +2529,49 @@
     "at": "2026-12-26 18:20",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (26 Dec, 17:50 IST slot) - THE TABLE-ROW RE-TELLING: a table row whose every line is already inside another kept table is a second reading of the same glyphs and is dropped (PdfToWord.dropRetellings, after the outer-box drop; drops whole tables fully held elsewhere and rows of a partial re-telling, keeping the per-row lists aligned). Built engine e071e5f47a3d6cd9, corpus converted 244/244, corpus-changed: 1 of 244 word/document.xml moved (Prakashan_Print_Fidelity_Handbook only, 8180b764 -> 8d7091b1). The .txt gain is real: verify_txt on Prakashan t12_word_invention 89 surplus chars -> 0 (restamp_txt --run: 244 scored, Prakashan no longer fails t12), 0 documents newly failing, txt clean unchanged at 241 (the document still fails t01_word_accuracy 98.6). GOOGLE: Prakashan 29/47 -> 28/47, 13_text_colours newly FAILING (the mass clause: #1A1A1A share moved -10.8 %, the floor is 10 %; a read-only sub-agent measured the clause and found the render holds 11,740 of the source's 22,333 characters and no narrower variant of this change clears it - keeping the caption in a cell is 0.00 points). LIBREOFFICE: 30/47 unchanged. NOT LANDED: a Google check lost. Reverted: PdfToWord.java to HEAD, engine rebuilt 658d89848a3cca19, corpus reconverted 244/244, both gverify records restored, restamp_txt clean (0 newly clean), gverify --report google 28, LO 75, refused 0/0 both. Patch kept: FINDINGS/26DEC-ENCODING-ATTEMPT-3-dropRetellings-rows-REVERTED-26DEC-fixer.patch. WHAT IT PROVED: the duplicate field block on Prakashan p10 is a row-level re-telling and CAN be removed at the model, but its removal crosses 13_text_colours' 10 % colour-mass floor."
+   },
+   {
+    "at": "2026-12-26 22:57",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 4/10 (26 Dec, 16:53 UTC slot) - THE .TXT WRITER'S OWN RE-TELLING DROP: TxtWriter drops a table row whose every non-empty line an OVERLAPPING earlier table on the same page already wrote (geometry gate: 041122's repeated D-D-M-M-Y-Y-Y-Y date boxes are kept). Prakashan page 10 RECORD OF ISSUE retelling (TBL#1 307..555 x 158..429 over TBL#0 39.7..406.1 x 168.8..265.5) removed: t12_word_invention 89 -> 0, 244 .txt re-scored: 1 newly clean (check), 0 newly failing, 243 unchanged; .txt clean 241 -> 241 (t01_word_accuracy 98.6 still fails). REVERTED: the .txt gate (regress-txt-gate.sh) FAILED on a t08_line_order population shrink, partners 268 -> 263 - the 5 standalone source lines (DATE OF ISSUE, TIME IST, CLASSIFICATION, REVIEW DUE, 11:42 ...) now exist only inside the kept grid lines. A first, ungated form of the same drop (text-only, no box overlap) lost 3 documents (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled t01; 80_gstin_pan_cin_ifsc_table t01+t07) and was replaced by the geometry gate before any record. regress.py --check PASS on the gated arm (txt only); corpus and tables restored to HEAD, engine 658d89848a3cca19."
+   },
+   {
+    "at": "2026-12-27 00:18",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 5/10 (26 Dec 18:4x UTC slot) - THE t08 READER CANNOT SEE A ROW LINE'S CELLS, AND WIDENING IT REFUTES ITSELF. Change: tools/p2w-bench/verify_txt.py only - the t08 txt_seq is built by a new _t08_txt_seq(lines, src_by_text) that splits a multi-cell row line into one piece per cell (the split _txt_pieces_by_page already does for t02) ONLY when every cell that resolves to exactly one source line sits on one source baseline (max(by)-min(by) <= 0.25*max(size)); any other line stays whole as at HEAD. Built (python import clean), 244 .txt re-scored with restamp_txt.py --run on the tree: '244 scored | 0 newly clean, 3 newly failing, 241 unchanged'. NEWLY FAILING t08_line_order: 315_gazette_notification (partners 26 -> 34, in_order 33), magazine-2col-pullquote-spanning (38 -> 40, in_order 39), report-2col-table-spanning-both-columns (34 -> 74, in_order 72). 6 documents improve (abstain -> judged: bank-statement-5-pages, one-page-rotated-180-degrees, table-across-page-break-repeated-header, table-with-rotated-header, text-held-twice-shadow-text, very-long-single-column-table) and 2 lose partners (26_footnote_marker_bottom_note_txtpos 21 -> 20, 27_two_column_left_short_txtpos 33 -> 31). The 3 inversions are REAL: e.g. 315_gazette_notification puts 'months\", the words \"one month\" shall be' at bucket 50 position 1 where the source draws it at position 9. The naive pieces reader (no baseline gate) is worse still: same 3 documents fail. So the t08 population drop attempt 4 was refused on is NOT a reader bug that can be fixed: the reader is right, the 3 documents really are out of order. .txt clean would fall 242 -> 239. REVERTED (verify_txt.py back to HEAD, restamp 244 scored / 0 newly failing, state files restored). Next: the row's t12 fix needs the .txt line order on those 3 fixed first (a different row), or the population rule argued - both out of this row's reach."
+   },
+   {
+    "at": "2026-12-27 01:15",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6/10 (27 Dec 00:56 IST slot) - THE DUPLICATE-CELL DROP, the other half of attempt 4's pair (attempt 4 dropped the LATER table's rows; this drops the EARLIER table's duplicate cells and keeps the later table's standalone lines). Change: TxtWriter.java only, reToldCells(pageBlocks) + boxesOverlap (geometry gate) + appendTable(..., Set<String> drop) skipping the marked cells in both passes; 98 lines. On Prakashan page 10 TBL#0's right column (DATE OF ISSUE / 27 November 2026 / TIME, IST / 11:42 / CLASSIFICATION / REVIEW DUE) is dropped and TBL#1's standalone lines kept = the source's own reading order. Engine 59a8787ea100fa25 (docx 658d89848a3cca19 unchanged, scope txt), corpus 244/244 re-converted, restamp_txt --run --apply: 244 scored | 1 check newly clean, 0 newly failing | .txt clean 242 -> 242 (Prakashan t12_word_invention FAIL->PASS, t01 still fails). regress.py --check PASS. txt-gate FAIL: Prakashan rows 381/471 -> 377/471 intact, 4 rows became broken (p9 y168.8 DOCUMENT TITLE DATE OF ISSUE, y180.8, y196.9, y208.9); t08 population 268 -> 275 and t02 699 -> 706 both GREW (INFO), so attempt 4's population refusal is NOT repeated - the refusal is rows. Proved: the retelling is load-bearing for two gates at once - rows needs the grid row, t08 needs the standalone line, t12 counts the surplus; both directions refused by the txt gate. REVERTED, TxtWriter at HEAD, engine rebuilt 05cd904280b00261, corpus re-converted 244/244, restamp 244 unchanged, regress PASS."
+   },
+   {
+    "at": "2026-12-27 01:28",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (27 Dec 00:56 IST slot) - THE BASELINE-SHARED CELL DISTINCTION: a cell the page draws on the same baseline as another non-empty cell of its row stays in its row (its retelling line is dropped from the later table), a cell drawn on its own baseline is dropped from the earlier table and the later table's standalone line kept. Change: TxtWriter.java only - ReTold (cells/lines identity maps) + reToldCells + rowSharesBaseline (|dy| < 0.15 pt, the gate's own round(baseline,1) rule; shared pairs 0.0 pt, unshared 0.3 pt) + appendTable(..., drop, dropLines). Measured: engine txt 05cd904280b00261 -> 83eae0ab75e3ebc8 (docx 658d89848a3cca19 unchanged, scope txt), corpus 244/244 re-converted, restamp_txt --run --apply 244 scored | 1 check newly clean, 0 newly failing | .txt clean 242 -> 242 (Prakashan t12_word_invention FAIL->PASS; t01 98.6 still fails), regress.py --check PASS, txt-gate GATE: PASS (244 compared, no document worse on rows, t02, t13, t08 or pushed cells; t08 population 268->275 grew, rows 381/471 intact). LANDED."
    }
   ],
   "last": "24 Dec 04:15",
-  "last_attempt": "2026-12-26T12:50Z",
+  "last_attempt": "2026-12-26T19:58Z",
   "last_engine": "6ba32cd79",
   "outcomes": [
    "reverted",
    "kept",
-   "reverted"
+   "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
+   "kept"
   ],
   "reason": "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing.",
   "reasons": [
    "ATTEMPT 1 (24 Dec) - THE LAST t12 FAILURE IS A CENSUS GAP, AND THE /ActualText SUBSTITUTION RULE MANGLES THE CENSUS. Change: verify_txt.glyph_truth took a span the declaration page could not carry from the page's own /ActualText (new _actualtext_at, keyed by the span's Tm x). Measured all 244 .txt with verify_txt.compare before and after: script-telugu-03 census 1028 -> 1037 chars and the word became '\u0c2a\u0c3f\u0c32\u0c4d\u0c32\u0c42\u0c21\u0c3e' (51 of the page's 57 spans miss the declaration for unrelated reasons and the x key maps them to the wrong declaration); t12 still 1 invented. Reverted; corpus back to 240 clean / 4 failing."
   ],
   "requeues": 0,
-  "state": "open",
-  "status": "OPEN"
+  "skipped_at": "2026-12-26T20:50Z",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "VERIFIED CLOSED by measurement on the engine in the tree (docx 658d89848a3cca19, txt 6c484e951aeb6c7e): the group's own check is t06_encoding - the only live check id carrying the group key in verify_txt.py CHECKS - and it fails on 0 of 244 documents in the .txt store (tools/p2w-bench/txt/RANKING-TXT.csv, 244 rows, restamp_txt.py --apply 2026-12-27 01:27: scored 244, clean 242, failing 2 - both t01_word_accuracy). Its subject check t12_word_invention also fails on 0 of 244 (attempt 7 landed, 26 Dec 01:28: TxtWriter ReTold/reToldCells/rowSharesBaseline, Prakashan t12 89->0, .txt clean 241->242, txt gate PASS). No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-ENCODING-ROW-CLOSED-BY-MEASUREMENT-ITS-OWN-CHECK-t06_encoding-FAILS-ON-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:field": {
   "attempts": 3,
@@ -2845,7 +2911,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:margin": {
-  "attempts": 6,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-25 15:33",
@@ -2883,24 +2949,45 @@
     "at": "2026-12-26 17:29",
     "outcome": "kept",
     "reason": "ATTEMPT 7/10 (26 Dec, this run) - THE LEAD-TAB STOP LANDS 47_margins IN BOTH RENDERERS. A run that opens with spaces is placed by the space's advance in whatever face the renderer substitutes, and that advance is not the page's: 365_recipe_card's five METHOD steps are drawn at ink x 54.00 and rendered at 51.99 (2.01 pt left, 5 runs against a budget of 3), which is exactly what 47_margins convicts. Change: PdfToWord.Run gains x (page x of the run's first visible glyph, carried in runsOf via runInkX and kept by coalesceRuns), and DocxWriter.flowFromBox writes <w:tabs><w:tab w:val=left w:pos=round(r.x*20)></w:tabs> for the first run that opens with whitespace and has visible text after it, guarded on !ctx.inColumn && p.align==0 && tickStopTw<0 && r.x>0 and on the stop being ahead of the pen by max(before*0.5,1.0)*maxSize; the run is emitted through a new runXmlTabbed (space-before-tab, leading spaces stripped). Built engine 658d89848a3cca19, corpus converted 244/244, corpus-changed --record: 16 of 244 word/document.xml moved. GOOGLE measured for all 16 (gcheck release p2w-leadtab-26dec, suffixes lt26a/lt26b/lt26c, 16 of 16 scored, 0 refused at collect): 365_recipe_card 39/42 -> 40/42, gained 47_margins; the other 15 unchanged; 0 lost; pages unchanged. LIBREOFFICE (gverify.py --lo on all 16): 365_recipe_card 39/42 -> 41/42, gained 47_margins and 60_text_column_right_edge; the other 15 unchanged; 0 lost. Google clean 28 -> 28, LO clean 75 -> 75, refused 0/0 both. restamp_txt 244 scored 0 newly clean 0 newly failing; txt-gate PASS; LO store re-measured 244/244 on the tree engine; regress.py --stamp; regress.py --check PASS. Finding: FINDINGS/26DEC-MARGIN-ATTEMPT-7-THE-LEAD-TAB-STOP-PLACES-A-SPACE-LED-RUN-AND-LANDS-47-MARGINS-ON-365-RECIPE-CARD-26DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-26 19:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "26dec fixer: defect-group-big:margin attempt 7/10 LANDED - a run that opens with spaces is"
+    },
+    "completed": null,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 8/10 (26 Dec, 18:5x IST slot) - THE LEAD-TAB STOP ON THE PARAGRAPH'S OWN FIRST RUN (i==0). The landed attempt 7 required i>0; a paragraph whose FIRST run opens with spaces has the same defect with no earlier run: the pen is w:ind w:left, the renderer advances it by the substituted face's space, the page drew ink at r.x. Change: the outer guard loses '&& b.runs.size() > 1' and the floor for i==0 is 0.5 pt (the pen IS the indent exactly, so only 'ahead of the pen at all' is required; i>0 keeps its exact expression). A probe (p2w.debugLeadTab, file writer) counted 62 paragraphs in the corpus whose first run opens with whitespace: 53 single-run not in a column, 6 single-run in a column, 3 multi-run in a column; 39 qualify. Built engine ff8ea754e8e870c1, corpus converted 244/244; corpus-changed: 10 of 244 word/document.xml moved. GOOGLE measured on all 10 (gcheck release p2w-leadtab0-26dec, suffixes lt0a26/lt0b26, 10 of 10 scored, 0 refused): 380_runbook_terminal_output 37->39 (+47_margins +59_shape_anchor), 392_statistical_console_output 39->40 (+47_margins), 71_invoice_space_aligned_no_rules 40->40 (gained 26_text_overlap, LOST 43_within_10pt_x), script-mixed-indian-07 37->36 (LOST 43_within_10pt_x), 26_footnote_marker_bottom_note_txtpos 42/42 -> 41/42 (LOST 18_displacement - a GOOGLE-CLEAN DOCUMENT LOST A CHECK). 5 unchanged. REVERTED: source to HEAD, engine 658d89848a3cca19, corpus 244/244, stores restored to HEAD, regress.py --check PASS. WHAT IT PROVED: the i==0 lead-tab form is NOT inert (10 docs move, +3 checks) but it is a net loss and breaks a clean document, so the lead-tab lever stops at the i>0 form that landed; the guard's runs.size()>1 was load-bearing.",
+    "total": null
+   },
+   {
+    "at": "2026-12-26 20:27",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 10/10 (26 Dec, this run) - THE OFF-CENTRE CENTRED LINE IN A SUBSTITUTED FACE, PLACED BY w:ind. The landed 07 Dec construct (DocxWriter.flowFromBox, the p.align==1 branch) places a line by indent only when it is centred ON THE PAPER (|centre - pageWidth/2| <= 2 pt). A line centred inside a band (rightTw set, w:jc center still emitted) delegates its left edge to the reader's substituted width in exactly the same way. Change: in the offCentre sub-branch set placeByIndent=true when faceSubstituted(b) is true (DocxWriter.java:7153-7163), so the measured w:ind w:left carries the position and w:jc center is dropped; rightTw stays as it was. BUILT engine be5a9dce9617ac46 (8 s), corpus converted 244/244 (1.9 min); docxml hash vs benchmarks/gverify/*.json: exactly 1 of 244 moved - 332_bom_on_drawing (ec9c1c63 -> decd02a0). GOOGLE (gcheck --tag p2w-margin10-26dec --suffix m10a26, 1 of 1 scored, 0 refused): 332_bom_on_drawing 44/47 -> 45/47, GAINED 47_margins AND 60_text_column_right_edge, LOST 61_blank_not_filled (failed set HEAD {18_displacement,47_margins,60_text_column_right_edge} -> arm {18_displacement,61_blank_not_filled}). LIBREOFFICE (gverify --lo, same doc): 45/47 -> 45/47, unchanged ({18_displacement,59_shape_anchor}). Google clean 28 -> 28, LO clean 75 -> 75, refused 0 both gates. regress.py --check REFUSES: '332_bom_on_drawing newly fails 61_blank_not_filled' - a document that gained two checks still lost one it passed, and no document gets worse. REVERTED. WHAT IT PROVED: the off-centre centred line in a DejaVu face IS reachable (1 doc) and 47_margins there is NOT inert - the subagent prediction of 0 gained / 0 lost was wrong - but the lever costs 61_blank_not_filled on the same document. This was the row's 10th and last attempt: defect-group-big:margin is now SKIPPED at its limit (10/10)."
    }
   ],
-  "last": "26 Dec 00:25",
-  "last_attempt": "2026-12-26T11:59Z",
-  "last_engine": "74430aba9",
+  "last": "26 Dec 19:26",
+  "last_attempt": "2026-12-26T14:57Z",
+  "last_engine": "cf23002d7",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "reverted",
    "kept",
-   "kept"
+   "kept",
+   "reverted",
+   "reverted"
   ],
-  "reason": "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
+  "reason": "ATTEMPT 8/10 (26 Dec, 18:5x IST slot) - THE LEAD-TAB STOP ON THE PARAGRAPH'S OWN FIRST RUN (i==0). The landed attempt 7 required i>0; a paragraph whose FIRST run opens with spaces has the same defect with no earlier run: the pen is w:ind w:left, the renderer advances it by the substituted face's space, the page drew ink at r.x. Change: the outer guard loses '&& b.runs.size() > 1' and the floor for i==0 is 0.5 pt (the pen IS the indent exactly, so only 'ahead of the pen at all' is required; i>0 keeps its exact expression). A probe (p2w.debugLeadTab, file writer) counted 62 paragraphs in the corpus whose first run opens with whitespace: 53 single-run not in a column, 6 single-run in a column, 3 multi-run in a column; 39 qualify. Built engine ff8ea754e8e870c1, corpus converted 244/244; corpus-changed: 10 of 244 word/document.xml moved. GOOGLE measured on all 10 (gcheck release p2w-leadtab0-26dec, suffixes lt0a26/lt0b26, 10 of 10 scored, 0 refused): 380_runbook_terminal_output 37->39 (+47_margins +59_shape_anchor), 392_statistical_console_output 39->40 (+47_margins), 71_invoice_space_aligned_no_rules 40->40 (gained 26_text_overlap, LOST 43_within_10pt_x), script-mixed-indian-07 37->36 (LOST 43_within_10pt_x), 26_footnote_marker_bottom_note_txtpos 42/42 -> 41/42 (LOST 18_displacement - a GOOGLE-CLEAN DOCUMENT LOST A CHECK). 5 unchanged. REVERTED: source to HEAD, engine 658d89848a3cca19, corpus 244/244, stores restored to HEAD, regress.py --check PASS. WHAT IT PROVED: the i==0 lead-tab form is NOT inert (10 docs move, +3 checks) but it is a net loss and breaks a clean document, so the lead-tab lever stops at the i>0 form that landed; the guard's runs.size()>1 was load-bearing.",
   "reasons": [
-   "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS."
+   "ATTEMPT 4/10 (25 Dec 23:5x IST slot) - THE sz 1-7 CASE WITH A NO-REWRAP GUARD, MEASURED INERT IN GOOGLE. Change: DocxWriter.table() after the landed sz>=8 subtraction, borderSubTw = leftBorderTw, and when that is 0 and lbSz>0 the same indTw subtraction is applied ONLY when wrapLinesOf(cell, cellSz, spanTw-cand) == wrapLinesOf(cell, cellSz, spanTw-insetTw) - the guard asks the same 0.5-em arithmetic clampWrapInset asks, so a cell whose line count would change is left alone. pIndA[q] uses borderSubTw. BUILT (engine 2594a7176c06eea0), corpus reconverted 244/244 in 1.7 min: 79 word/document.xml moved vs the HEAD manifest (engine 108b18688a15b3fc). MEASURED IN GOOGLE: gcheck release p2w-margininset-sz4-25dec suffix msz4a, all 79 of 79 measured, 0 refused. Every one of the 79 HEAD store rows described HEAD's own bytes (docxml == HEAD manifest hash), so this is a clean A/B: GOOGLE 0 checks gained, 0 lost, 0 documents became clean (clean 28 -> 28). LIBREOFFICE 1 gained (76_devanagari_table 47_margins), 0 lost. Per OWNERSHIP 4t a LibreOffice gain with Google flat is reverted. REVERTED, engine back at 108b18688a15b3fc, corpus reconverted 244/244, store restored to HEAD (verdicts identical so the HEAD rows still describe HEAD's bytes), regress.py --check PASS.",
+   "ATTEMPT 8/10 (26 Dec, 18:5x IST slot) - THE LEAD-TAB STOP ON THE PARAGRAPH'S OWN FIRST RUN (i==0). The landed attempt 7 required i>0; a paragraph whose FIRST run opens with spaces has the same defect with no earlier run: the pen is w:ind w:left, the renderer advances it by the substituted face's space, the page drew ink at r.x. Change: the outer guard loses '&& b.runs.size() > 1' and the floor for i==0 is 0.5 pt (the pen IS the indent exactly, so only 'ahead of the pen at all' is required; i>0 keeps its exact expression). A probe (p2w.debugLeadTab, file writer) counted 62 paragraphs in the corpus whose first run opens with whitespace: 53 single-run not in a column, 6 single-run in a column, 3 multi-run in a column; 39 qualify. Built engine ff8ea754e8e870c1, corpus converted 244/244; corpus-changed: 10 of 244 word/document.xml moved. GOOGLE measured on all 10 (gcheck release p2w-leadtab0-26dec, suffixes lt0a26/lt0b26, 10 of 10 scored, 0 refused): 380_runbook_terminal_output 37->39 (+47_margins +59_shape_anchor), 392_statistical_console_output 39->40 (+47_margins), 71_invoice_space_aligned_no_rules 40->40 (gained 26_text_overlap, LOST 43_within_10pt_x), script-mixed-indian-07 37->36 (LOST 43_within_10pt_x), 26_footnote_marker_bottom_note_txtpos 42/42 -> 41/42 (LOST 18_displacement - a GOOGLE-CLEAN DOCUMENT LOST A CHECK). 5 unchanged. REVERTED: source to HEAD, engine 658d89848a3cca19, corpus 244/244, stores restored to HEAD, regress.py --check PASS. WHAT IT PROVED: the i==0 lead-tab form is NOT inert (10 docs move, +3 checks) but it is a net loss and breaks a clean document, so the lead-tab lever stops at the i>0 form that landed; the guard's runs.size()>1 was load-bearing."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-big:measurement": {
   "attempts": 10,
@@ -3078,7 +3165,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:stamp": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-23 18:57",
@@ -3101,19 +3188,27 @@
     "at": "2026-12-26 17:31",
     "outcome": "reverted",
     "reason": "ATTEMPT 4/10 (26 Dec, 16:51 IST slot) - THE SINGLE-ANCHOR PRE-TURNED OUTLINE: keep ONE box (no extra w:drawing), set a:xfrm rot=lineAngle on it and turn the custGeom outline by -lineAngle about the box centre so the renderer's own rotation puts the outline back where the page drew it. Built (engine 80d34ca90b6f56ae, corpus 244/244, word/document.xml moved on exactly 2 of 244: 03, 04; w:drawing unchanged at 22 and 16, rot=270 and rot=180 written). LIBREOFFICE: 03 38/44 -> 39/44, 04 39/42 -> 40/42, 0 lost. share@5 (benchmarks/p2w.py measure_doc): 04 3.28 -> 3.28 exact, but 03 22.64 -> 23.89 - the box is the AABB of the turned frame (108.45 x 121.5 pt) and the un-turned frame (121.5 x 108.45 pt) does not fit inside it, so pt() clamps the outline to [0,cx]x[0,cy] and clips it (render diff: ink 94938 HEAD vs 94023 arm, 7041 xor px in the stamp region). The extent cannot be widened without moving the rotation centre. Google not measured - the arm is refused on the ink number alone. Reverted; engine 86cd59adce42ed88, corpus 244/244, regress.py --check PASS."
+   },
+   {
+    "at": "2026-12-27 04:10",
+    "outcome": "kept",
+    "reason": "ATTEMPT 5/10 (27 Dec 02:53 IST slot) - THE QUARTER/HALF TURN TAKES THE ONE-ANCHOR rotBox WITH ITS OUTLINE PRE-TURNED: DocxWriter.stampBox turnBox for 90/180/270 - the outline pre-turned by -lineAngle about (frame.cx, frame.cy), the box the symmetric AABB about that centre of the pre-turned outline AND the runs, the runs left in PAGE coordinates (LO ignores a:xfrm rot for glyphs: with the runs turned, LO 03 38/44 -> 36/44, 04_chars_missing 33 chars). Built engine a2bf1e37da63c69e, corpus 244/244, word/document.xml moved on 2 of 244 (03, 04). GOOGLE (gcheck release p2w-turnboxB-27dec suffix turnbox27b, 2 of 2 scored): 03 36/44 -> 37/44, 04 36/42 -> 37/42, 35_rotation PASS on both, 0 checks lost. LIBREOFFICE: 04 39/42 -> 40/42 (+35_rotation), 03 38/44 -> 37/44 (35_rotation clears; 04_chars_missing render 7 + 27_text_off_page 2 because the wider box no longer wraps the stamp text at the old 108.45 pt width). share@5 unchanged 22.64 / 3.28. OWNERSHIP 4t allows the LO drop on 03 because Google improved on the same document; net +3/-1. Gate: score-slice 243/243 on a2bf1e37da63c69e, rank.py, gverify --lo-stale 242 re-measured, regress --stamp --only docx, regress --check PASS, txt gate PASS. Committed 46c5b58b7, pushed. Finding: FINDINGS/27DEC-STAMP-ATTEMPT-5-THE-QUARTER-HALF-TURN-BOX-PRE-TURNED-OUTLINE-LANDS-35-ROTATION-ON-BOTH-DOCS-27DEC-fixer.md"
    }
   ],
-  "last_attempt": "2026-12-26T12:01Z",
+  "last_attempt": "2026-12-26T22:40Z",
   "outcomes": [
    "kept",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "state": "open"
+  "skipped_at": "2026-12-27T01:37Z",
+  "state": "skipped",
+  "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own check is 35_rotation and it fails on 0 of 244 in the Google store and 0 of 244 in the LibreOffice store (244 records each, both stores 244 of 244 current on the tree engine per gverify.py --report). 35_rotation is not vacuous: verify_google.py:3762 passes only when the source draws no rotated run (len(s_rot)==0), a drawn rotated run is either measured at its angle or fails (:3722-3725). Ownership proved by three measurements, not by the key: no registry check id carries 'stamp' (so closed_is_measured's key test cannot name it - stated as the one deviation), the group's own census of 22 Dec names the check and counts 12 of 244 failing (FINDINGS/35-ROTATION-CUSTGEOM-MECHANISM-22DEC-agent.md:59), attempt 1 (kept, 23 Dec) gained 35_rotation on 10 stamp documents (01,02,06,07,08,09,11,13,15,43) and attempt 5 (kept, 27 Dec) on 03 and 04 - 10+2 = the 12. No non-stamp document ever failed it. No attempt can close what the store already measures clean. Finding: FINDINGS/27DEC-STAMP-ROW-CLOSED-BY-MEASUREMENT-35-ROTATION-FAILS-0-OF-244-27DEC-fixer.md. Re-open with skip.py --reset."
  },
  "defect-group-big:table": {
-  "attempts": 5,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-20 03:11",
@@ -3139,9 +3234,23 @@
     "at": "2026-12-26 01:02",
     "outcome": "reverted",
     "reason": "ATTEMPT 5/10 (26 Dec 01:1x IST slot) - THE V2 PRE-TABLE SPACER WITH THE ANCHORED-PICTURE GATE the 21 Dec finding named: w:line written as 1 twip with w:before untouched (the 21 Dec v2 form), WITHHELD on a page carrying an anchored picture (Ctx.pageHasPicture = pagePictures(page) > 0, set beside pageRuledRowCount). Built (engine 608635dfa8502275), corpus converted 244/244 (4.3 min); word/document.xml moved on 127 of 244 (ungated 21 Dec form: 138 - the gate withholds 11). ALL 127 measured in Google through gcheck release p2w-tablespacer-v2gate-25dec suffix tsv2a: GAINED 11 checks on 10 documents, LOST 13 checks, and 3 DOCUMENTS NEWLY PAGE-COUNT REFUSED IN GOOGLE (330_cad_drawing_sheet, 344_customs_declaration, 406_passport_mrz_page, 2 pages against 1). REVERTED - refusals 0 -> 3 is forbidden outright. WHAT IT PROVED: the anchored-picture gate is NOT the discriminator - 9 of the 13 losses are 59_shape_anchor on pages the gate let through, so the v2 spacer form moves the shape-anchor verdict whether a picture is on the page or not. The v2 spacer lever is closed."
+   },
+   {
+    "at": "2026-12-27 02:13",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 6/10 (27 Dec 01:50 IST slot) - THE CHECK-SIDE FALSE POSITIVE THE 26 DEC TABLE FINDING NAMED, BUILT AND MEASURED ON THE FULL CORPUS. Change: tools/p2w-bench/tablechecks.py - _page_rects split a lattice rectangle on the rules the page draws inside it (_page_walls/_cut/_walls from tablegrid._segments) and on the glyph bands its text occupies (_page_bands), replacing the bounding-box cells; measure() builds ptabs through TG.page_spans/page_tables/fill_text so the page side carries _spans/_vw/_hw. Measured: tablechecks.checks_for over all 244 documents before and after - 15 documents fail any of 62-66 both sides, and EXACTLY ONE document changes: 75_merged_header_cell_three_columns 65_table_span_down False->True and 66_table_cell_width True->False. The 65 false positive is real and cleared; but the same change charges a NEW failure of 66 on the same document (its row-0/1 gridSpan=2 cell covers a rule the page draws at x=456 - a true defect the old bounding box hid), so the document loses a check: 43/47 -> 43/47 with 65 out and 66 in. REFUSED - OWNERSHIP 4d, a document may not lose a check - and reverted. The strictly-smaller row-band-only variant (no walls) measured the same 66 flip. PROVED: the page reader is wrong about 65 and the docx is wrong about 64/66 at once; no change to the measurer alone clears this document, and the engine lever (emit two cells for the last two header columns) is a rule for one document."
+   },
+   {
+    "at": "2026-12-27 06:31",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 7/10 (27 Dec, fixer slot 06:17 IST) - THE PAGE READER'S BOUNDING BOX READ AS A CELL. Applied the 27DEC tablechecks page-reader correction (FINDINGS/27DEC-defeA-04-...): _walls/_cut/_page_bands/_page_rects + measure() takes page_spans per page. Control before patch reproduces the stored 62-66 failed lists exactly on all 244 (source PDF + tree .docx; tablechecks reads no render): 62:5 63:6 64:1 65:3 66:8, 0 mismatches. After: exactly 2 verdicts change, on 1 document - 75_merged_header_cell_three_columns 65_table_span_down (1,1,False)->(1,0,True) and 66_table_cell_width (1,0,True)->(1,1,False); 62:5 63:6 64:1 65:2 66:9; the other 243 documents unchanged; the document stays 43/47 with its failed set swapped 64,65 -> 64,66. REVERTED: it clears a proven false positive (65) only by making a check that passed (66) newly fail on the same document - the .docx really does fuse two columns the page draws apart at x=456 in row 1, so 66's pass today was vacuous and the swap is a name change, not a gain. No document becomes clean from it, and the tree's regress name clause does not see the swap only because it is scoped to HEAD_STALE (a scope bug recorded this run). checks_stamp is sha1(verify_google.py) only, so a tablechecks change leaves all 244 records reading current - a second hole recorded this run."
    }
   ],
-  "last_attempt": "2026-12-25T19:32Z",
+  "last_attempt": "2026-12-27T01:01Z",
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
   "state": "open"
  },
  "defect-group-big:text-position": {
@@ -3418,7 +3527,9 @@
   "history": [
    {
     "at": "2026-12-24 00:51",
-    "outcome": "reverted",
+    "outcome": "kept",
+    "outcome_corrected_at": "2026-12-26 22:5x IST by the fixer run that found it",
+    "outcome_corrected_why": "The reason string on this same entry says LANDED, and the change IS in the tree: git log -S FIXED_ZIP_TIME -- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java finds 6ba32cd79 (\"fixer 24 Dec: land zip-clock determinism\") and DocxWriter.java:2045 defines FIXED_ZIP_TIME (315532800000L, 1980-01-01Z) used at :2050. The outcome field read \"reverted\", so report.py counted 0 kept for a change that shipped. Recorded outcome only - no attempt was added, no state changed. Same defect as the defect-group-big:stamp entry corrected the same day.",
     "reason": "Applied FINDINGS/docx-zip-clock-reproducibility-30NOV.patch (DocxWriter.entry() + FIXED_ZIP_TIME=1980-01-01Z, 27 added lines). Measured same PDF converted twice 2s apart: HEAD ded5e02b gave two different sha256 (bcf65fe4 vs ee125305), patched f909929b gave the SAME sha256 (36d234c1) both runs. corpus-changed.py --record: 0 of 244 .docx moved; regress.py --stamp then --check exit 0, no new debt, google-safe clean. LANDED. The group owns no Google check, so no document can go clean from it - but this removes the timestamp that made every before/after instrument answer 'changed' for all 244 documents regardless of content."
    },
    {
@@ -3441,6 +3552,7 @@
   "last_moved_from": "google",
   "last_total": 6,
   "outcomes": [
+   "kept",
    "lead"
   ],
   "ratchet_at": "24 Dec 01:12",
@@ -3449,7 +3561,9 @@
   "reasons": [
    "zip-clock determinism landed (DocxWriter.entry + FIXED_ZIP_TIME). Same PDF twice 2s apart: HEAD gave bcf65fe4/ee125305, patched gives 36d234c1 both runs. 0 of 244 .docx moved; regress --stamp + --check exit 0, no new debt. Group owns no Google check so no document goes clean from it; the gain is that every before/after instrument now compares content, not a build timestamp."
   ],
-  "state": "open"
+  "skipped_at": "2026-12-27T01:01Z",
+  "state": "skipped",
+  "why": "VERIFIED CLOSED by measurement on the engine in the tree (a2bf1e37da63c69e): the group's own checks are the four Google check ids carrying the key 'image' - 08_image_count, 39_image_position, 48_image_area, 54_image_dpi - each emitted unconditionally in verify_google.py (no abstain branch) and each failing on 0 of 244 documents in the Google store (244 of 244 records on a2bf1e37da63c69e) and 0 of 244 in the LibreOffice store; page-count refusals 0 of 244 on both gates, so the group's page-count subject is gone too. Same test as defect-group-big:annotation and defect-group-big:encoding."
  },
  "defect-group:instrument_failure_retirement": {
   "attempts": 1,

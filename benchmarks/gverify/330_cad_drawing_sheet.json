@@ -2,7 +2,7 @@
  "name": "330_cad_drawing_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:03:53",
+ "at": "2026-12-27T02:02:39",
  "docxml": "e73e861363256523da61799d3520db17dbd5ccc047a98f9919a11b8be952a29f",
  "passed": 43,
  "total": 47,
@@ -260,5 +260,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

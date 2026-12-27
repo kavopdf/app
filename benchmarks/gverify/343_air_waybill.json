@@ -2,7 +2,7 @@
  "name": "343_air_waybill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-26T23:48:45",
+ "at": "2026-12-27T02:06:01",
  "docxml": "bd9e69971709d91e8dc915173dc9cb8e3426197708da3caaefad8f9d41edafd8",
  "passed": 40,
  "total": 42,
@@ -210,5 +210,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

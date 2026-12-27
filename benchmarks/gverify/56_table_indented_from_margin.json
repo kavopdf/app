@@ -2,7 +2,7 @@
  "name": "56_table_indented_from_margin",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:10:11",
+ "at": "2026-12-27T02:10:50",
  "docxml": "86f25c200c8163e9d118789529baf113b0f7d5d7e5a5638838fde40852841fe7",
  "passed": 40,
  "total": 42,
@@ -264,5 +264,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

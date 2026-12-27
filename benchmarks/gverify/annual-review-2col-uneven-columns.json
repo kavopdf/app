@@ -2,7 +2,7 @@
  "name": "annual-review-2col-uneven-columns",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:12:22",
+ "at": "2026-12-27T02:11:31",
  "docxml": "0cc0566b7400ff0b1861b4c6e13058ab3cb402ab153ba2eb3a0690768ad0104a",
  "passed": 41,
  "total": 42,
@@ -275,5 +275,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

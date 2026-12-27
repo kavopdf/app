@@ -2,7 +2,7 @@
  "name": "legal-indian-court-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:15:43",
+ "at": "2026-12-27T02:16:40",
  "docxml": "13c56186f155106c7bf6d09f47768373f32e019bda63b0c236ba6dfe4677aa55",
  "passed": 40,
  "total": 42,
@@ -286,5 +286,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }

@@ -2,7 +2,7 @@
  "name": "legal-pleading-us-02",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-27T00:15:52",
+ "at": "2026-12-27T02:16:44",
  "docxml": "b0e98edb502324e58f007735ba4954d440ebae84055a9b5569cec11dc91f8813",
  "passed": 39,
  "total": 42,
@@ -241,5 +241,5 @@
   ]
  },
  "engine": "a2bf1e37da63c69e",
- "checks_stamp": "sha1:a51383bba7177e00"
+ "checks_stamp": "sha1:96fd2c1e969ca23b"
 }
