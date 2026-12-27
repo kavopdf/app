@@ -2600,7 +2600,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2616,9 +2616,33 @@
     "at": "2026-12-26 01:33",
     "outcome": "reverted",
     "reason": "ATTEMPT 3/10 (26 Dec, this run) - HUNK 1 ALONE (the glyph-field scaling) of FINDINGS/22DEC-041122-THE-TEXT-IS-WRITTEN-AT-1PT-BECAUSE-Tf-IS-NOT-THE-SIZE is REFUTED IN BOTH RENDERERS: IT TAKES GOOGLE REFUSALS 0 -> 2 AND LO REFUSALS 0 -> 2. Change: one line in PdfToWord's glyph parse loop, 'if (g.size > 0f && g.sizePt >= 2f * g.size) g.size = g.sizePt;' - the half the 25 Dec attempt 2 removed (that attempt kept drawnPt and its three emission sites and dropped this line). Built engine dec7cec8506b7c36, corpus converted 244/244 (3.3 min). word/document.xml vs the manifest: exactly 2 of 244 moved - 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled. GOOGLE (gcheck --tag p2w-fonthunk1-25dec --suffix fonth1-26dec, 2 of 2 measured, both REFUSED): 041122 renders 12 pages against the source's 9 (pages 10-12: 579/125/0 words), Fillable the same 12 vs 9. LO (gverify --lo on both): both page_count_refused; 041122 29/47 (HEAD 29/47) with 01_page_count,14_filled_shapes,32_stroke_lines,55_orientation_mix lost and 23_line_pitch,25_invisible_text,34a_span_size_match,42_justification_edges gained; Fillable 27/47 (HEAD 28/47) losing one. So the whole 22DEC patch refuses the pair in Google too - the sizePt/size split is not a page-fit lever at any dose: emission alone refuses LO (attempt 2), field scaling alone refuses both. REVERTED: PdfToWord.java and the 4 store records restored from HEAD, engine rebuilt at 108b18688a15b3fc, corpus reconverted 244/244."
+   },
+   {
+    "at": "2026-12-27 08:49",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "27dec fixer: Stage B defect-group-big:font attempt 4/10 KEPT - per-span w:sz in a single-p"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "kept",
+    "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
+    "total": 244
    }
   ],
+  "last": "27 Dec 08:49",
   "last_attempt": "2026-12-25T20:03Z",
+  "last_engine": "f696187fe",
+  "last_moved": 4,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
+  "reasons": [
+   "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md"
+  ],
   "state": "open"
  },
  "defect-group-big:gate": {
