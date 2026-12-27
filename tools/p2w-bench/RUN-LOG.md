@@ -1,4 +1,3 @@
-| 25 Dec 01:16 | fixer | attempt defect-group-big:gate -> lead (0/? moved) |
 | 25 Dec 01:21 | fixer | attempt defect-group-big:measurement -> lead (0/? moved) |
 | 25 Dec 01:30 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 27 Dec 17:58 | fixer | slot FORCED released - no reason given |
 | 27 Dec 18:18 | fixer | slot claimed - fixer running |
 | 27 Dec 18:59 | fixer | slot claimed - fixer running |
+| 27 Dec 20:51 | classifier | slot claimed - classifier running |
