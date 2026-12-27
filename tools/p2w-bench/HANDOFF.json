@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-04",
-   "class": "defect-group-big:table",
-   "angle": "A",
-   "question": "is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of tablechecks.py's page reader and what minimal change fixes it",
-   "expected": "yes/no + exact change",
-   "deployed": "02:15",
-   "status": "landed",
-   "finding": "FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md",
-   "deployed_at": "2026-12-27T02:15",
-   "landed_at": "2026-12-27T02:15"
-  },
-  {
-   "id": "defeB-05",
-   "class": "defect-group-big:stamp",
-   "angle": "B",
-   "question": "is the share@5 refusal of the rot-only stamp arm a true visual regression and is there a variant that clears 35_rotation without raising it",
-   "expected": "true/false + variant",
-   "deployed": "02:15",
-   "status": "landed",
-   "finding": "FINDINGS/27DEC-stampB-THE-SHARE5-REFUSAL-IS-A-TRUE-REGRESSION-AND-NO-LANDABLE-STAMP-VARIANT-27DEC-agent.md",
-   "deployed_at": "2026-12-27T02:15",
-   "landed_at": "2026-12-27T02:15"
-  },
-  {
    "id": "stamA-01",
    "class": "stamp",
    "angle": "A",
@@ -276,6 +252,30 @@
    "finding": "FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md",
    "deployed_at": "2026-12-28T03:45",
    "landed_at": "2026-12-28T03:45"
+  },
+  {
+   "id": "fielC2-01",
+   "class": "field",
+   "angle": "C2",
+   "question": "is the widened floor-guard widget scope a defensible next arm",
+   "expected": "no - guard is a no-op on both one-sheet forms, finding self-contradictory",
+   "deployed": "04:42",
+   "status": "landed",
+   "finding": "FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md",
+   "deployed_at": "2026-12-28T04:42",
+   "landed_at": "2026-12-28T04:42"
+  },
+  {
+   "id": "fontC2-01",
+   "class": "font",
+   "angle": "C2",
+   "question": "is any defensible arm left for attempts 9 and 10",
+   "expected": "yes - the tblpPr narrowing scoped to three upright docs",
+   "deployed": "04:42",
+   "status": "landed",
+   "finding": "FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md",
+   "deployed_at": "2026-12-28T04:42",
+   "landed_at": "2026-12-28T04:42"
   }
  ],
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
@@ -392,22 +392,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 132 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "18:23",
-   "text": "agent landed: regress / B -> (no file)"
-  },
-  {
-   "at": "19:26",
-   "text": "attempt 7 on defect-group-big:margin -> reverted"
-  },
-  {
-   "at": "20:34",
-   "text": "agent deployed: defect-group-big:margin / A - is there ONE untried evidence-backed engine lever for 47_margins on this row"
-  },
-  {
-   "at": "20:34",
-   "text": "agent deployed: defect-group-big:chars-missing / B - which open frozen row has an untried lever, and does any row close by measuremen"
-  },
   {
    "at": "20:35",
    "text": "agent landed: defect-group-big:margin / A -> FINDINGS/26DEC-AGENT-MARGIN-NEXT-LEVER-THE-LEVER-SPACE-IS-CLOSED-26DEC-agent.md"
@@ -631,6 +615,22 @@
   {
    "at": "03:45",
    "text": "agent landed: font / fontC-01 -> FINDINGS/28DEC-fontC-01-FONT-ROW-NO-UNTRIED-LEVER-LEFT-AFTER-ATTEMPT-8-28DEC-agent.md"
+  },
+  {
+   "at": "04:42",
+   "text": "agent deployed: field / C2 - is the widened floor-guard widget scope a defensible next arm"
+  },
+  {
+   "at": "04:42",
+   "text": "agent deployed: font / C2 - is any defensible arm left for attempts 9 and 10"
+  },
+  {
+   "at": "04:42",
+   "text": "agent landed: field / C2 -> FINDINGS/28DEC-fielC-02-WIDENED-FLOOR-GUARD-WIDGET-SCOPE-IS-NOT-A-DEFENSIBLE-ARM-28DEC-agent.md"
+  },
+  {
+   "at": "04:42",
+   "text": "agent landed: font / C2 -> FINDINGS/28DEC-fontC-02-ONE-ARM-LEFT-THE-TBLPR-NARROWING-SCOPED-TO-THREE-DOCS-28DEC-agent.md"
   }
  ],
  "plan": "",

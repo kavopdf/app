@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-27 23:15
+# Fixer report - 2026-12-28 04:22
 
 ```
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:15 → running IST · 4h 31m**
+**28 Dec 2026 · slot 04:22 → running IST · 21 min**
 
 
 ## Clean count
@@ -13,7 +13,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 04d72245eaacb503 |
-| Age of that measurement | 142 min |
+| Age of that measurement | 199 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -30,9 +30,9 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries fielfielC-01-01, fontfontC-01-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries fielC2-01, fontC2-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.08%** — mean 6.71 → 14.91 |
 | Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,18 +47,11 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:06 | **reverted** | None/None | ATTEMPT 4/10 (27 Dec, fixer slot 22:59 IST) - THE FORM-WIDGET SCOPE FOR THE AUTO LINE BOX IS REFUTED BY THE DEBT RATCHET EVEN THOUGH IT CLEARS EVERY GOOGLE CHECK. Change: PdfToWord.Report.widgets counts PDAnnotationWidget annotations in readAnnotationAppearances; DocxWriter.docWidgets (set in write( |
-| 00:20 | **kept** | None/None | ATTEMPT 7/10 (27 Dec, fixer slot claimed 23:11 IST) - PER-PIECE FACE AND SIZE INSIDE BORDERLESS TABLE CELLS. PdfToWord.CellSpan gains a face; sizeSpansOf/sizeSpansOfGlyphs cut on the glyph's face (after DocxWriter.faceName) as well as its size and accept a split when either differs; the borderless c |
-| 02:22 | **kept** | None/None | ATTEMPT 5/10 (28 Dec, fixer slot 00:54 IST) - THE ASCENT BOX: the auto line box's baseline sits one ASCENT (0.905 em) below its top where the hairline-exact box puts it 0.8 of 0.55 pt below its top, so attempt 4's full 1.15 em taken out of w:before moved every baseline down 0.245 em (3.7 pt on 601's |
-| 03:25 | **reverted** | None/None | ATTEMPT 6/10 (28 Dec, fixer slot 03:0x IST) - THE WIDGET AUTO SCOPE WIDENED TO EVERY WIDGET-CARRYING DOCUMENT IS REFUTED IN GOOGLE: it removes the one-sheet term from DocxWriter.widgetAuto() (LINE_MODE==0 && docWidgets>0), so the ascent box of attempt 5 also lands on Account_Opening_Form_Fillable_fi |
-| 03:40 | **reverted** | None/None | ATTEMPT 8/10 (28 Dec, fixer slot 03:5x IST) - THE DUPLICATE TEXT LAYER IS REFUTED ON PAGE COUNT: the one untried arm left by the 27 Dec font audit (write the wps:txbx runs a second time as a flow paragraph) built in DocxWriter.stampBox (single-line boxes) and DocxWriter.anchorBox (the general text-b |
+| 04:39 | **reverted** | None/None | ATTEMPT 9/10 (28 Dec, fixer slot 04:22 IST) - THE FLOATING TABLE (w:tblpPr) WITH BOTH NAMED NARROWINGS: re-added DocxWriter.anchorTable() (never committed on 21 Dec, so written from the finding) reached from anchorBox when tableEligible (upright, not in a table cell, one per page) PLUS the two narro |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
 
 ## The txt
 
@@ -75,19 +68,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `fielfielC-01-01` | which levers remain for 51_field_values on Account_O | 03:45 | 03:45 | not recorded |
-| `fontfontC-01-01` | which levers remain for 10_font_sizes after attempt  | 03:45 | 03:45 | not recorded |
+| `fielC2-01` | is the widened floor-guard widget scope a defensible | 04:42 | 04:42 | not recorded |
+| `fontC2-01` | is any defensible arm left for attempts 9 and 10 | 04:42 | 04:42 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:15 → running · 4h 31m |
+| Slot window | 04:22 → running · 21 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 244 |
-| Longest silence | **47.2 min** — from 00:09:03, after `fixer released (forced) (dead claim, not this run's)` |
-| Silences over 2 min | 11 |
-| Time with no tool call | **157 min of 216 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 27 |
+| Longest silence | **10.4 min** — from 04:29:19, after `Stage B: font row attempt 9 (tblpPr narrowing) - reading the anchor pa` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **15 min of 20 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -95,15 +88,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **25 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **2h 58m** | `##################` |
-| other - not attributed to a tool | **10 min** | `#` |
-
-The unattributed row is 16 distinct beat(s) that matched no phase. They said:
-
-- `fixer released (forced) (dead claim, not this run's)`
-- `fixer: dead claim cleared by a new claim - ran 103 min, found dead, no beat`
-- `score-slice: slice 1 starting, 243 to go`
+| setup - claim, housekeeping, reading the gate | **8 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

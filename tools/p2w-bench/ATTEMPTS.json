@@ -2653,7 +2653,7 @@
   "state": "open"
  },
  "defect-group-big:font": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-23 21:59",
@@ -2701,10 +2701,15 @@
     "at": "2026-12-28 03:40",
     "outcome": "reverted",
     "reason": "ATTEMPT 8/10 (28 Dec, fixer slot 03:5x IST) - THE DUPLICATE TEXT LAYER IS REFUTED ON PAGE COUNT: the one untried arm left by the 27 Dec font audit (write the wps:txbx runs a second time as a flow paragraph) built in DocxWriter.stampBox (single-line boxes) and DocxWriter.anchorBox (the general text-box path). Engine 60d67bcd57378dc0, corpus 244/244 converted; word/document.xml moved on 24 of 244 beyond the 15 already moved by kept attempts 5-7. GOOGLE (release p2w-txbxdup-28dec, gcheck --suffix txbxdup28 --jobs 4): 16 of 24 scored, 8 REFUSED on page count - 041122 12 for 9, Prakashan 18 for 10, 322_mutual_fund 2 for 1, 330_cad 2 for 1, 65_two_col_full_width 2 for 1, 69_two_col_legal 2 for 1, legal-lineno-table-04 2 for 1, magazine-2col 2 for 1 (Google refusals 0 -> 8). The 16 scored: 58 check-instances gained, 29 lost (28_clipped_at_edge, 43_within_10pt_x, 47_margins, 42_justification_edges, 23_line_pitch); 10_font_sizes gained on 331_pid_diagram, 400_comic_page_speech_bubbles, policy-2col-spanning-section-heading; 311_fir_police_form 42/42 CLEAN -> 41/42. REVERTED: engine back to 04d72245eaacb503, corpus reconverted 244/244, the 24 Google and LO store records restored to HEAD; Google clean 30 of 244, LO 75, refused 0/0. Finding: FINDINGS/28DEC-FONT-ATTEMPT-8-THE-DUPLICATE-TEXT-LAYER-REFUSES-8-OF-24-DOCUMENTS-28DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-28 04:39",
+    "outcome": "reverted",
+    "reason": "ATTEMPT 9/10 (28 Dec, fixer slot 04:22 IST) - THE FLOATING TABLE (w:tblpPr) WITH BOTH NAMED NARROWINGS: re-added DocxWriter.anchorTable() (never committed on 21 Dec, so written from the finding) reached from anchorBox when tableEligible (upright, not in a table cell, one per page) PLUS the two narrowings the 21 Dec finding named: the cell is widened to the character-count estimate (chars*0.60 em + 2 em, max with the box width) and only a box that ends above the 0.90*pageHeight foot band is converted. Built engine 5f9792da8c20cae5; corpus 244/244 converted; word/document.xml moved on 31 of 244; 25 floating tables written. LibreOffice share@5 on all 31 moved documents (p2w.measure_doc, before = RANKING.csv): WORSE 5, BETTER 0, SAME 26. Worse: 20_numbered_list_separate_column_txtpos 0.02->3.75, 69_two_col_legal_numbered_clauses 17.71->20.96, eq-inline-01 33.09->33.97, policy-2col-spanning-section-heading 6.38->6.84, eq-matrix-05 33.40->33.48. The widening did not change the outcome: 20_numbered_list's table is 486 pt wide (tblW 9728) and still lands at exactly the 21 Dec number (0.02->3.75), so the drift is the floating table as a body block, not a wrapped line. Refuted under the no-document-worse rule; reverted, engine 04d72245eaacb503, corpus reconverted 244/244, regress.py --check PASS, Google clean 30 of 244 / LO 75 / refused 0/0."
    }
   ],
   "last": "27 Dec 08:49",
-  "last_attempt": "2026-12-27T22:10Z",
+  "last_attempt": "2026-12-27T23:09Z",
   "last_engine": "f696187fe",
   "last_moved": 4,
   "last_moved_from": "google",
@@ -2714,6 +2719,7 @@
    "reverted",
    "kept",
    "kept",
+   "reverted",
    "reverted"
   ],
   "reason": "ATTEMPT 4/10 (27 Dec) - ONE RUN PER SIZE IN A SINGLE-PARAGRAPH TABLE CELL: PdfToWord.Table gains CellSpan/cellSpans, filled by sizeSpansOf/sizeSpansOfGlyphs (the same gap/word-boundary walk as textOf/glyphText; returns null unless the pieces join to the cell's own text exactly and logicalOrder leaves it alone), and DocxWriter's cell emission writes one w:r per span with its own w:sz. 5 of 244 word/document.xml moved (Account_Opening_Form_Fillable_filled, 40_devanagari_shaping_font, 76_devanagari_table, script-gujarati-04, script-devanagari-heavy-08). GOOGLE 5 of 5 re-measured (release p2w-fontspan-dc5072-27dec, suffix fontspan27): deva 40/47->41/47 (10_font_sizes), 40_devanagari 43/47->45/47 (17_matched_runs, 38_list_markers), 76_devanagari_table 44/47->45/47 (17_matched_runs), gujarati 37/47 unchanged, Account form 24/47 unchanged; 0 lost. LO 244 of 244 re-measured on dc5072e4a11656a6: deva 44->45, 40_deva 42->45, 76_deva 44->46, gujarati 45->46, Account 28->28; 0 lost. 10_font_sizes failures Google 10->9. Google clean 28 of 244, LO clean 75 of 244, refused 0/0. regress.py --check PASS, txt gate PASS. KEPT. Finding: FINDINGS/27DEC-FONT-ATTEMPT-4-PER-SPAN-CELL-SIZES-CLEARS-10-FONT-SIZES-ON-DEVA-27DEC-fixer.md",
