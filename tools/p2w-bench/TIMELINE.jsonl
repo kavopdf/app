@@ -6113,3 +6113,4 @@
 {"t": 1798365503.5984159, "ist": "15:28:23", "ev": "beat", "d": "p2w.py: scoring hand-note-plain-02 (10 in this pass)"}
 {"t": 1798365515.9454024, "ist": "15:28:35", "ev": "beat", "d": "p2w.py: scoring hand-note-stamp-04 (12 in this pass)"}
 {"t": 1798365529.9895895, "ist": "15:28:49", "ev": "beat", "d": "p2w.py: scoring invoice-line-items-qty-rate- (2 in this pass)"}
+{"t": 1798365541.8039663, "ist": "15:29:01", "ev": "beat", "d": "p2w.py: scoring journal-2col-with-footnotes (4 in this pass)"}
