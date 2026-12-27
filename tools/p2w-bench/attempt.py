@@ -1339,6 +1339,22 @@ def main(argv):
                          "renderer the user opens")
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args(argv[1:])
+    # A REASON THAT IS A FLAG IS NOT A REASON.
+    #
+    # Measured 27 Dec 2026 in ATTEMPTS.json: defect-group-big:gate carries two history entries
+    # dated 2026-12-25 21:25 and 21:43 whose entire reason is the string "--outcome" and whose
+    # outcome is "reverted". A shell quoting slip put the next flag where the reason text goes,
+    # and the ledger recorded it as a real attempt: the row went 8 -> 10 attempts and was skipped
+    # at its limit, while the only measured-good Google lever (clean 0 -> 8, 12 documents losing
+    # a check) was still unlanded. Two slots were taken by two typos.
+    #
+    # The ledger is what the next run reads to decide what has been tried. A row whose reason is
+    # a flag tells it nothing and costs a try. Refuse it here, where the text arrives.
+    if (a.reason or "").strip().startswith("--"):
+        print("REFUSED: --reason is the flag itself (%r). The ledger would record a typo as an "
+              "attempt and burn one of this class's tries. Pass the sentence that says what was "
+              "tried and what it measured." % a.reason)
+        return 1
     if not a.engine:
         # THE RULE HAS NO TEETH OTHERWISE. The brief says "always pass --engine" twice, and the
         # tool accepted an empty string - so every attempt recorded without it lost its provenance
