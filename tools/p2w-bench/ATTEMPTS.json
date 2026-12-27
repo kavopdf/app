@@ -2443,7 +2443,7 @@
   "why": "reached 10 attempts without closing"
  },
  "defect-group-big:column": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-24 00:46",
@@ -2496,16 +2496,22 @@
     "outcome": "kept",
     "reason": "ATTEMPT 6/10 (27 Dec) - THE UNIQUE-KEY PAIR FALLBACK: verify_google.py _subst_explains, when the +-10 pt window finds no candidate for a render line, pair it with the source line of the same text key only when that key occurs exactly once on the source page AND exactly once in the render column (the uniqueness test attempt 5 used for the widest line alone, now for every line). Control: HEAD over the 52 Google exports of the tree's .docx reproduces the stored failed lists exactly (52 of 52, 0 mismatches). After: 60_text_column_right_edge 52 -> 45 of 244; 7 documents gained the check (302 40->41, 312 41->42, 317 39->40, 335 42->43, 340 41->42, 363 41->42, 401 40->41), 0 lost. LO: 35 records failing 60 re-rendered and re-scored, 0 changed. Google clean 28 of 244, LO 75, refused 0/0. regress.py --check PASS, txt gate PASS. Committed 0477f4f61. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-6-THE-UNIQUE-KEY-PAIR-FALLBACK-CLEARS-60-ON-7-DOCS-27DEC-fixer.md",
     "total": 244
+   },
+   {
+    "at": "2026-12-27 10:50",
+    "outcome": "kept",
+    "reason": "ATTEMPT 7/10 (27 Dec) - THE TWO-PAIR FACE GROUP: verify_google.py _subst_explains, the per-face pair floor 3->2, with a two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, ratio = midpoint; a bare n>=2 makes med=rr[1]=the larger ratio so abs(r0-med)=0 and predicted collapses onto the render's own edge). Measured on the 45 Google documents that fail 60 (the only population the guard can touch), Google exports of the tree's .docx: control HEAD reproduces the stored failed lists 45 of 45, LO control 35 of 35; after: 301_lab_report_panel 45->46, 326_itr_computation 44->45, 373_leave_application_form 44->45, all gaining 60_text_column_right_edge, 0 lost; 60 failures 45->42 of 244; LO 35 re-rendered 0 changed; Google clean 28 of 244, LO 75, refused 0/0; regress PASS, txt gate PASS. n=1 variant REFUTED (301 41/42, 318 34/42, 383 36/42, script-gujarati-04 32/42). Committed d31695677. Finding: FINDINGS/27DEC-COLUMN-ATTEMPT-7-THE-TWO-PAIR-FACE-GROUP-CLEARS-60-ON-3-DOCS-27DEC-fixer.md"
    }
   ],
   "last": "27 Dec 07:26",
-  "last_attempt": "2026-12-26T23:57Z",
+  "last_attempt": "2026-12-27T05:20Z",
   "last_engine": "46c5b58b7",
   "last_moved": 7,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "kept",
    "kept",
    "kept",
    "kept"
