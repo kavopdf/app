@@ -6940,3 +6940,4 @@
 {"t": 1798414297.9353404, "ist": "05:01:37", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
 {"t": 1798414307.027138, "ist": "05:01:47", "ev": "beat", "d": "corpus-slice: 30 of 32 converted"}
 {"t": 1798414317.032722, "ist": "05:01:57", "ev": "beat", "d": "corpus-slice: 32 of 32 converted"}
+{"t": 1798414330.17602, "ist": "05:02:10", "ev": "beat", "d": "Stage B: font row attempt 10 - reading 53_embedded_faces detail on script-tamil-01 and Prakashan"}
