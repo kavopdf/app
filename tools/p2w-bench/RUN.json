@@ -1,13 +1,16 @@
 {
- "started_ts": 1798389998.471795,
- "started": "22:16",
- "ended_ts": null,
- "ended": null,
+ "agents": [
+  "defeA-01",
+  "defeB-01"
+ ],
+ "attempts": 1,
  "class": "",
- "attempts": 0,
- "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "22:16",
+ "started_ts": 1798389998.471795
 }

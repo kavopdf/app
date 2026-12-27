@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 134 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| defeA-02 | defect-group-big:chars-missing | A | which box predicate separates the 3 hoist page-count refusers | 22:29 | 22:05 | landed | FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md |
-| defeB-03 | defect-group-big:table | B | rank the 7 remaining frozen rows by untried engine lever | 22:29 | 22:40 | landed | FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md |
 | defeA-03 | defect-group-big:encoding | A | is the t08 partner-population rule a false refusal and what is the nar | 00:22 | 18:37 | landed | FINDINGS/defeA-03-26DEC-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md |
 | defeB-04 | defect-group-big:encoding | B | design a narrow t08 rule that sees a row line's cells without inventin | 00:22 | 18:37 | landed | FINDINGS/defeB-04-26DEC-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md |
 | defeA-04 | defect-group-big:table | A | is the 64/65 failure on 75_merged_header_cell_three_columns a false po | 02:15 | yes/no + exact change | landed | FINDINGS/27DEC-tableA-IS-THE-64-65-TABLE-FAILURE-A-FALSE-POSITIVE-65-YES-64-NO-AND-NO-MEASURER-ONLY-FIX-27DEC-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | fielB-01 | field | B | is there any untried lever left in defect-group-big:field or is the ro | 17:54 | read-only audit | landed | FINDINGS/27DEC-fielB-01-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md |
 | gateA-01 | gate | A | what separates the 8 autoflow winners from the 6 losers | 22:03 | 22:0x | running |  |
 | gateB-01 | gate | B | what moved on 76_devanagari_table and is there a mechanism gate | 22:03 | 22:0x | running |  |
+| defeA-01 | defect-group-big:gate | A | minimal DocxWriter source change making the autoflow construct documen | 22:57 | 17:25 | landed | FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md |
+| defeB-01 | defect-group-big:field | B | does any document fail 51_field_values for a field-specific reason | 22:57 | 17:40 | landed | FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:07` agent landed: defe10_font_sizes-01 /  -> FINDINGS/27DEC-AGENT-FONT-10-FONT-SIZES-MISSING-SETS-ENGINE-AND-RENDERER-NO-UNTRIED-LEVER-27DEC-agent.md
-- `07:26` attempt 6 on defect-group-big:column -> kept (7/244 moved)
-- `07:56` attempt 8 on defect-group-big:table -> kept (1/244 moved)
-- `08:05` agent deployed: defect-group-big:table / A - is there a landable variant of the page-reader correction (band test scoped to 6
 - `08:05` agent deployed: defect-group-big:font / B - blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 lines, cl
 - `08:49` attempt 4 on defect-group-big:font -> kept (4/244 moved)
 - `11:20` agent deployed: column / A - falsify the n=2 face-group relaxation: does it excuse a column that genuinely mo
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:54` agent landed: field / B -> FINDINGS/27DEC-fieldB-04-DEFECT-GROUP-BIG-FIELD-HAS-NO-LEVER-ATTEMPT-LIMIT-WORK-27DEC-agent.md
 - `22:03` agent deployed: gate / A - what separates the 8 autoflow winners from the 6 losers
 - `22:03` agent deployed: gate / B - what moved on 76_devanagari_table and is there a mechanism gate
+- `22:57` agent deployed: defect-group-big:gate / A - minimal DocxWriter source change making the autoflow construct document-scoped
+- `22:57` agent deployed: defect-group-big:field / B - does any document fail 51_field_values for a field-specific reason
+- `22:57` agent landed: defect-group-big:gate / A -> FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md
+- `22:57` agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md
 
 ## Where the rest of the state lives
 

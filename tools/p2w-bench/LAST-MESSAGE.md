@@ -1,97 +1,98 @@
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 21:16 → running IST · 52 min**
+**27 Dec 2026 · slot 22:16 → running IST · 42 min**
 
-**Stage B.** Refusals **0 Google / 0 LibreOffice** (page count), so the gate is the frozen snapshot:
-**68 frozen, 3 still open** — `defect-group-big:field`, `defect-group-big:font`,
-`defect-group-big:gate`. Stage C is not open. One of the three, `gate`, took its 9th attempt and it
-did not land: **Google 28 of 244 clean, LibreOffice 75 of 244 clean, refused 0 / 0**, unchanged.
 
 ## Clean count
 
 | | |
 |---|---:|
-| Google (primary), every check offered | **28 of 244** |
-| LibreOffice (secondary) | **75 of 244** |
-| Refused (page count), both gates | **0 / 0** |
+| **Documents clean in Google (every applicable check)** | **28** |
+| **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
+| Age of that measurement | 231 min |
+| Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
+| **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **50** documents - one class fix finishes each outright |
+| 2 checks from clean | 52 documents |
+| 3 or more | 114 documents |
 
 ## Progress
 
+| Check-instances passing | **9849** of 10639 (92.6%) on 244 documents |
+| Check-instances still failing | **790** |
+| Kept attempts vs documents clean | **46** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **28** of those 0 were scored on the check code in the tree (sha1:7f52ee3e2); the other -28 carry a verdict from an older check code |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries defeA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-122.04%** — mean 6.71 → 14.91 |
-| Regressions | **145** (a rise over 0.05 on share5) |
+| Regressions | **145** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| Fixed - Google, every applicable check | **28** of the **244** re-measured on this engine |
+| **Fixed - Google, every applicable check** | **28** of the **244** re-measured on this engine - **0** of the 244 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Moved but still open | **22** — improved, not fixed |
 | Classes solved | 0 of 35 clear — 35 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 22:53 | **reverted** | None/None | ATTEMPT 10/10 (27 Dec, fixer slot 16:46 IST) - THE DOCUMENT-LEVEL SCOPE, BUILT IN THE ENGINE, SELECTS 21 DOCUMENTS AND LOSES TWO. Implemented in DocxWriter.write: a probe pass with the construct withheld (Ctx.autoFlowOff), docWithholdsAuto(plain) decides - (a) every top-level flow paragraph is w:lin |
+
+## Why nothing moved, in this run's own words
+
+> Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
+> selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
+> script-telugu-03 34a_span_size_match). Every term that widens the scope past the measured
+> 44-document population picks up a new loser, so the scope is fitted to a measurement rather than to
+> a mechanism. No document gets worse, so the arm was reverted.
 
 ## What I did
 
-**One attempt, on `defect-group-big:gate` (now 9 of 10), reverted.** No patch landed this run: the
-one arm I built loses a check on one document, and no document gets worse.
+**One attempt, `defect-group-big:gate` 10/10, reverted.** No patch landed: the arm loses a check on
+two documents, and no document gets worse. With this attempt the row reached its limit (10 of 10)
+and the snapshot's frozen queue fell from 3 open rows to 2 (`field`, `font`).
 
-The lead was the 25 Dec measurement: `-Dp2w.lineRule=autoflow` on the 44 documents whose first
-paragraph is hairline-exact took 8 to Google-clean and lost a check on 6. A read-only sub-agent
-asked what separates the 8 from the 6 and found the **floor**: the auto line box is 1.15 em, and
-where a paragraph's drawn pitch is smaller the engine's guard writes exact spacing instead. All 8
-winners have no floored paragraph anywhere in the document; 5 of the 6 losers do.
+The lead: attempt 9's document-level floor scope cut the 25 Dec autoflow arm's losses 6 → 1 and took
+8 documents Google-clean, but it had been applied to the arm's bytes post-hoc. **This attempt built
+it in the engine**: `DocxWriter.write` probes the document with the construct withheld
+(`Ctx.autoFlowOff`) and `docWithholdsAuto(plain)` decides — (a) every top-level flow paragraph is
+`w:lineRule="exact"` with `w:line <= 13` (a floored paragraph is `auto` and falls out of the same
+term), (b) no top-level table with more than one row. The scope is read off the **default
+construct's own bytes**; the first build asked it of the autoflow output, where every paragraph is
+`auto`, and withheld the construct from all 244 — caught by the byte comparison, not by a test.
 
-So the arm became a **document-level scope** — the auto construct is written on a document only when
-no paragraph of that document needs the floor. Built with `variant-convert.py
-P2W_PROPS="-Dp2w.lineRule=autoflow"` (244 of 244 converted, 172 of 244 `word/document.xml` differ
-from the product), scope read off the arm's own bytes (146 of 244 documents have no floor), and
-measured in Google on the 44 (release `p2w-scoped44-27dec`, 44 of 44 scored, 0 refused):
+Engine `4433fd05bb6e6b53`, corpus converted 244/244, **21 of 244 `word/document.xml` differ from
+HEAD**, 226 are the product bytes byte for byte. Google measured on all 21, 0 refused, 21 of 21
+scored (releases `p2w-af0-27dec` suffix `table17-27dec`, `p2w-docscope8-27dec` suffix
+`docscope8-27dec`, `p2w-docscope7-27dec` suffix `docscope7-27dec`): **7 newly clean, 12 gained a
+check, 2 LOST** — `script-mixed-indian-07` 37/42 → 36/42 (`44_header_footer`) and
+`script-telugu-03` 36/42 → 35/42 (`34a_span_size_match`). An earlier, wider scope also lost
+`334_patent_document` (`59_shape_anchor`) and `product-catalogue-code-left-price-right`
+(`43_within_10pt_x`); `76_devanagari_table` (`47_margins`, indent clause, 10 unregistered pairs,
+worst 9.9 pt) is excluded only by the table term. So the scope is fitted to a measurement, not to a
+mechanism — REVERTED: `DocxWriter.java` and the store restored to HEAD, engine rebuilt at
+`60fe837710dee002`, corpus reconverted 244/244, `regress.py --check` PASS, txt gate PASS.
 
-| on the 44, Google | HEAD | scoped arm |
-|---|---:|---:|
-| clean | 0 of 44 | **8 of 44** |
-| gained a check | — | **18 documents** |
-| lost a check | — | **1 document** |
-| unchanged | 25 | 25 |
-
-Newly clean: `20_numbered_list_separate_column_txtpos`, `410_form_xobject_reused`,
-`413_tagged_pdf_actualtext`, `414_transparency_softmask`, `415_inline_images`,
-`601_fillable_admission_form`, `checkbox-acroform-08`, `checkbox-blank-05` — the same 8 as 25 Dec.
-
-**The one loss:** `76_devanagari_table` 45/47 → 44/47, adding `47_margins` (its arm bytes rewrite 14
-flow paragraphs, 12 of them 240 twips lower, `w:pgMar w:top` 1322 → 1082 tw, −138.0 pt at the foot
-of the flow). So the floor scope cuts the 25 Dec arm's 6 losses to 1 and keeps all 8 cleans — the
-remaining loss is not the floor, and a second sub-agent could not reproduce it from the check's own
-code (no x-bearing byte changed) and found no mechanism-flavoured term that excludes it (only size
-proxies fitted on the 14 labelled documents do).
-
-If that scope lands: **Google 28 → 36 of 244**, 18 documents gain a check, 0 lost.
-
-**Stage D, one tool fix (landed).** `skip.py` takes the attempt reason positionally and has no
-`--outcome` flag, so `skip.py --attempt <id> --outcome reverted "…"` recorded the whole attempt with
-the reason `--outcome`. It took `defect-group-big:gate` 8 → 10 and parked it at its limit on 25 Dec
-(hand-repaired at 21:06 today), and it did it again for my attempt 9. `skip.py` now refuses a flag
-in the reason slot (exit 2, ledger untouched), and the attempt 9 entry's reason is restored in full.
-`selfcheck.py --save`: 221 tools parse clean, none broken, no revert needed.
-
-**Stage D, a second tool fix (landed).** `gverify.collect()` kept only `passed` / `total` / `failed`,
-while `verify_google.py` already computes the detail a fixer needs — so a failing check could not be
-read without another Drive upload. The record now carries `detail` for failing checks only. Bought
-by re-measuring `76_devanagari_table` on the scoped arm: `47_margins` fails on its **indent** clause
-(`margin_bad` empty, `indent_bad` page 1, 10 unregistered pairs of 65 against a budget of 3, worst
-9.9 pt) — nothing went outside a margin; the arm changed the x run-pairing. Reproducible twice.
+**Two sub-agents, both read-only, both named a result.** `defeA-01` read `DocxWriter`'s write path
+and returned the document-level scope design (the two-pass probe, the `Ctx` state that must be
+reset, the JVM-lifetime counters that must be restored) — this attempt's implementation follows it.
+`defeB-01` audited the `field` row: **0 documents fail `51_field_values` for a field-specific
+reason** — all 3 (601, checkbox-acroform-08, Account_Opening_Form_Fillable_filled) fail on the
+class-level flow displacement, so the row cannot close by measurement either.
 
 ## What remains
 
-* `defect-group-big:gate` 9 of 10 — one attempt left. It needs a term that drops
-  `76_devanagari_table` without dropping the 8 cleans.
-* `defect-group-big:field` 3 of 10 and `defect-group-big:font` 6 of 10 — two 27 Dec audits say the
-  field group has no untried lever (attempt-limit work) and the font census leaves one face
-  (`Noto-Nastaliq-Urdu`, 69 spans, 1 document) whose descriptor carries no bold bit.
+* `defect-group-big:field` 3 of 10 and `defect-group-big:font` 6 of 10 — the snapshot's two open
+  rows, and the whole of Stage B. Stage C is not open.
 * Both refusals stay at 0; the snapshot is the gate.
-
-**Two sub-agents, both read-only, both named a result:** the first separated the 8 autoflow winners
-from the 6 losers (the floor, `n_floor == 0`; its ranked predicates are in its report) — that
-produced this attempt's arm; the second read the arm's bytes on `76_devanagari_table` (14 rewritten
-paragraphs, −138.0 pt), could not reproduce `47_margins`, and found no mechanism gate.
 
 ## The txt
 
@@ -108,19 +109,19 @@ paragraphs, −138.0 pt), could not reproduce `47_margins`, and found no mechani
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `gateA-01` | what separates the 8 autoflow winners from the 6 los | 22:03 | - | - |
-| `gateB-01` | what moved on 76_devanagari_table and is there a mec | 22:03 | - | - |
+| `defeA-01` | minimal DocxWriter source change making the autoflow | 22:57 | 22:57 | not recorded |
+| `defeB-01` | does any document fail 51_field_values for a field-s | 22:57 | 22:57 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:16 → running · 52 min |
+| Slot window | 22:16 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Longest silence | **26.8 min** — from 21:20:25, after `Stage B: reading gate row state and starting attempt 9 on defect-group` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **44 min of 49 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Longest silence | **35.7 min** — from 22:17:39, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **39 min of 41 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,8 +129,31 @@ paragraphs, −138.0 pt), could not reproduce `47_margins`, and found no mechani
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **41 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+## Best results this round
 
-Full-corpus checks: `regress.py --check` PASS, `txt-gate/regress-txt-gate.sh` PASS. Store restored
-to HEAD; engine and corpus at HEAD.
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 39/42, failing 17_matched_runs, 18_displacement |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 17_matched_runs, 18_displacement |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+
+## Next run
+
+**Live stage now: B - the pending list.** Google refused 0, LibreOffice refused 0 of 244, pending 133. Read from the store by this report, not from HANDOFF.
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.

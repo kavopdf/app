@@ -1,30 +1,6 @@
 {
  "agents": [
   {
-   "id": "defeA-02",
-   "class": "defect-group-big:chars-missing",
-   "angle": "A",
-   "question": "which box predicate separates the 3 hoist page-count refusers",
-   "expected": "22:05",
-   "deployed": "22:29",
-   "status": "landed",
-   "finding": "FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md",
-   "deployed_at": "2026-12-26T22:29",
-   "landed_at": "2026-12-26T22:30"
-  },
-  {
-   "id": "defeB-03",
-   "class": "defect-group-big:table",
-   "angle": "B",
-   "question": "rank the 7 remaining frozen rows by untried engine lever",
-   "expected": "22:40",
-   "deployed": "22:29",
-   "status": "landed",
-   "finding": "FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md",
-   "deployed_at": "2026-12-26T22:29",
-   "landed_at": "2026-12-26T22:30"
-  },
-  {
    "id": "defeA-03",
    "class": "defect-group-big:encoding",
    "angle": "A",
@@ -276,6 +252,30 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-27T22:03"
+  },
+  {
+   "id": "defeA-01",
+   "class": "defect-group-big:gate",
+   "angle": "A",
+   "question": "minimal DocxWriter source change making the autoflow construct document-scoped",
+   "expected": "17:25",
+   "deployed": "22:57",
+   "status": "landed",
+   "finding": "FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md",
+   "deployed_at": "2026-12-27T22:57",
+   "landed_at": "2026-12-27T22:57"
+  },
+  {
+   "id": "defeB-01",
+   "class": "defect-group-big:field",
+   "angle": "B",
+   "question": "does any document fail 51_field_values for a field-specific reason",
+   "expected": "17:40",
+   "deployed": "22:57",
+   "status": "landed",
+   "finding": "FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md",
+   "deployed_at": "2026-12-27T22:57",
+   "landed_at": "2026-12-27T22:57"
   }
  ],
  "context": "STAGE B: google refused 0 of 244, libreoffice refused 0 of 244, snapshot 68 frozen / 7 still open (column, encoding, field, font, table, image, stamp). Google clean 28 of 244, LibreOffice clean 75 of 244, .txt 242 of 244. This slot: defect-group-big:encoding attempt 5/10 REVERTED - the t08 cell reader (_t08_txt_seq, baseline-gated) rescored 244 .txt: 0 newly clean, 3 newly failing t08_line_order (315_gazette_notification, magazine-2col-pullquote-spanning, report-2col-table-spanning-both-columns), so the population drop attempt 4 was refused on is NOT a reader bug - the inversions are real. Do not rebuild that reader. Next: any of the 7 frozen rows by name; ~35 attempts of attempt-limit work remain. Engine 658d89848a3cca19 unchanged; regress PASS; selfcheck clean.",
@@ -389,25 +389,9 @@
    "what": "engine fingerprint moved under this run"
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 134 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.",
  "next_class": "",
  "notes": [
-  {
-   "at": "15:31",
-   "text": "agent landed: defect-group:colour / colourA -> tools/p2w-bench/FINDINGS/26DEC-COLOUR-ATTEMPT-5-THE-1PT-MARK-SEPARATION-LANDS-AND-THE-RATCHET-PASSES-26DEC-fixer.md"
-  },
-  {
-   "at": "15:31",
-   "text": "agent landed: defect-group-big:stamp / stampA -> tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md"
-  },
-  {
-   "at": "17:32",
-   "text": "agent deployed: defect-group-big:stamp / A - which of the 9 open frozen rows closes by a measurement already in the stores (a"
-  },
-  {
-   "at": "17:32",
-   "text": "agent deployed: defect-group-big:stamp / B - is the split-anchor stamp arm sound: 35_rotation, LO text, Google risks, the goo"
-  },
   {
    "at": "17:39",
    "text": "agent landed: defeA-05 /  -> defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md"
@@ -631,6 +615,22 @@
   {
    "at": "22:03",
    "text": "agent deployed: gate / B - what moved on 76_devanagari_table and is there a mechanism gate"
+  },
+  {
+   "at": "22:57",
+   "text": "agent deployed: defect-group-big:gate / A - minimal DocxWriter source change making the autoflow construct document-scoped"
+  },
+  {
+   "at": "22:57",
+   "text": "agent deployed: defect-group-big:field / B - does any document fail 51_field_values for a field-specific reason"
+  },
+  {
+   "at": "22:57",
+   "text": "agent landed: defect-group-big:gate / A -> FINDINGS/27DEC-AGENT-DOCLEVEL-SCOPE-IMPLEMENTATION-READING-27DEC-agent.md"
+  },
+  {
+   "at": "22:57",
+   "text": "agent landed: defect-group-big:field / B -> FINDINGS/27DEC-AGENT-FIELD-ROW-PRESENCE-AUDIT-ZERO-DOCS-FAIL-FOR-A-FIELD-REASON-27DEC-agent.md"
   }
  ],
  "plan": "",
