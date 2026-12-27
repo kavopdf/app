@@ -1,21 +1,5 @@
 [
  {
-  "started_ts": 1798021662.0512245,
-  "started": "15:57",
-  "window_for_claim": 1798021662.0512245,
-  "ended_ts": 1798021935.622598,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat",
-  "duration_min": 4.6,
-  "produced_nothing": true,
-  "why_nothing": "killed with 0 attempts - the release gate at release() cannot fire for a run that never releases"
- },
- {
   "agents": [],
   "attempts": 1,
   "docs_improved": 0,
@@ -1246,5 +1230,35 @@
   "duration_min": 45.6,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "defeA-06",
+   "defeB-06"
+  ],
+  "attempts": 2,
+  "class": "defect-group-big:table",
+  "counted": [
+   [
+    "defect-group-big:column",
+    7
+   ],
+   [
+    "defect-group-big:table",
+    1
+   ]
+  ],
+  "docs_improved": 8,
+  "ended": "08:09",
+  "ended_ts": 1798339167.2035513,
+  "kept": 2,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "07:02",
+  "started_ts": 1798335171.5261824,
+  "ended_how": "released the slot itself (forced)",
+  "ended_source": "its own release",
+  "duration_min": 66.6,
+  "produced_nothing": false
  }
 ]
