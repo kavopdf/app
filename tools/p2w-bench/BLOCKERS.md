@@ -1348,3 +1348,67 @@ cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs"
 cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
 cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
 cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 27 Dec 12:04 IST — nothing stopped; trend row flat on all four columns beside 1 attempt(s) in 3 h; truthnow CURRENT clean 28 of 244 after the 11:14 IST restamp; last two closed fixer records produced documents; fixer slot live on a claim 7 min old; snapshot 4 frozen rows open; three of today's four kept attempts changed the check, not the engine; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 28 of 244, engine dc5072e4a11656a6, measured 49.8 min ago,
+CURRENT — every row is current against the engine in the tree by gverify._record_current(). The
+09:10 pass read STALE clean 0 of 244 on the same engine; the fixer restamped the whole Google store
+onto the check code in the tree at 05:44 UTC (11:14 IST), 244 of 244 rows carry the stamp, and the
+count is back to 28.
+
+**Stages** (health.py; health.py --stalled exits 0, "nothing is stopped"): measure-google done 244 of
+244, 0.8 h; matrix done 244 of 244, 0.8 h; classify moving, 2.3 h; fix moving, 1 attempt(s) in 3 h,
+1.2 h; txt moving, 242 clean, 2 failing, 2.7 h. round.py --phase: fix. docs-rank.py was run: the
+documents table had gone STALE and now reads 216 failing, 28 clean, 0 refused.
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present (appended
+by the 06:05 pass) and appended nothing: Google clean 28 -> 28, Google measured 244 -> 244, .docx open
+160 -> 160, .txt failing 2 -> 2. No change from the 2026-12-26 row. The fixer's attempt count beside
+it: health.py reads 1 attempt(s) in 3 h; ATTEMPTS.json records 11 attempts today, 7 kept —
+defect-group-big:column attempt 7/10 at 10:50 IST (60_text_column_right_edge 45 -> 42, 3 documents
+gain the check, 0 lost), defect-group-big:font attempt 4/10 at 08:49 IST (4 of 244),
+defect-group-big:table attempt 8/10 at 07:56 IST (1 of 244), defect-group-big:column attempt 6/10 at
+07:26 IST (7 of 244), defect-group-big:stamp attempt 5/10 at 04:10 IST, defect-group-big:encoding
+attempt 7/10 at 01:28 IST, defect-group-big:column attempt 5/10 at 05:27 IST — with Google clean 28
+before and after them.
+
+**Wasted slots (STEP 2b): the stall condition is NOT met.** RUN-HISTORY.json: the last two closed
+fixer records both produced documents — 07:02 -> 08:09 IST, released the slot itself (forced),
+attempts 2, docs_improved 8, produced_nothing false; 08:22 -> never, killed - never released the
+slot, attempts 2, docs_improved 4, produced_nothing false.
+
+**The fixer slot is live — no release, no reopen.** ROUND.json fixer_started 1798352852.1 (06:27 UTC,
+11:57 IST), fixer_last_beat 1798348797.8 (05:19 UTC, 10:49 IST) — the beat predates the claim, so the
+claim is inside the start-up grace (CLAIM_NO_BEAT_GRACE_MIN, 25 min) and is 7 min old at this pass.
+origin's beacon-fixer head is 5fa1255d0 at 05:19:57 UTC. That is a fresh live claim, not a dead slot,
+so round.py --release-fixer --force was NOT called. round.py --reopen does not apply: the phase is
+fix.
+
+**Check-side attempts (observation, no action).** Three of today's four kept attempts changed the
+check code, not the engine: table attempt 8/10 (tablechecks.py, 02:26 UTC), column attempt 6/10
+(verify_google.py, 01:56 UTC) and column attempt 7/10 (verify_google.py, 05:19 UTC). The one engine
+change today is font attempt 4/10 (03:20 UTC). The Google store was restamped onto the new check code
+at 02:20 UTC and 05:44 UTC. Google clean is 28 -> 28 before and after all of them: the moved check
+count (60_text_column_right_edge 45 -> 42) is a check change, not a document becoming clean. Not a
+stop; the fixer's record calls the check guard a false positive and each change is committed with a
+finding. What would overturn this as harmless: a check edit that raises Google clean without an engine
+change.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 4 still open (6 at the 09:10 pass):
+defect-group-big:column, defect-group-big:field, defect-group-big:font, defect-group-big:table.
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec: the gate makes the
+frozen rows the only selectable work while 18_displacement is locked out. Its overturn condition is
+NOT met: Google clean 28 -> 28 on the trend row, no document became clean through an attempt. What
+would overturn it: a document becoming clean in Google on the engine in the tree through an attempt;
+a kept attempt on a frozen row that makes a document clean; or snapshot.py closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returns only unrelated Netlify, Google Drive, Google
+Sheets and Hugging Face operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was
+created, paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6") and cron(action="runs",
+cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D"); for a zombie cron(action="delete", cron_id=...) then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at
+cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
