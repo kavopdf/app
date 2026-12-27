@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-27 10:01
+# Fixer report - 2026-12-27 11:57
 
 ```
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 10:01 → running IST · 1h 21m**
+**27 Dec 2026 · slot 11:57 → running IST · 48 min**
 
 
 ## Clean count
@@ -13,20 +13,20 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | dc5072e4a11656a6 |
-| Age of that measurement | 9 min |
+| Age of that measurement | 11 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **49** documents - one class fix finishes each outright |
-| 2 checks from clean | 52 documents |
+| **1 check from clean** | **50** documents - one class fix finishes each outright |
+| 2 checks from clean | 51 documents |
 | 3 or more | 115 documents |
 
 ## Progress
 
-| Check-instances passing | **9840** of 10639 (92.5%) on 244 documents |
-| Check-instances still failing | **799** |
+| Check-instances passing | **9841** of 10639 (92.5%) on 244 documents |
+| Check-instances still failing | **798** |
 | Kept attempts vs documents clean | **46** classes with a kept attempt, **28** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:7724978f4); the other 0 carry a verdict from an older check code |
+| **Clean against the full current set** | **28** of those 28 were scored on the check code in the tree (sha1:772f4b9e2); the other 0 carry a verdict from an older check code |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
@@ -47,11 +47,14 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:50 | **kept** | None/None | ATTEMPT 7/10 (27 Dec) - THE TWO-PAIR FACE GROUP: verify_google.py _subst_explains, the per-face pair floor 3->2, with a two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, ratio = midpoint; a bare n>=2 makes med=rr[1]=the larger ratio so abs(r0-med)=0 and predicted collapses onto the render's own  |
+| 12:37 | **kept** | None/None | ATTEMPT 8/10 (27 Dec) - THE LINE-TEXT KEY IGNORES NON-PRINTING GLYPHS: verify_google.py check-60 _key now maps Cc/Cf to a space after the six zero-width characters it already stripped. False positive proven on a named line: balance-sheet-two-columns-of-figures was charged over by the centred header  |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -68,19 +71,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `coluA-01` | falsify the n=2 face-group relaxation: does it excus | 11:20 | 11:21 | 1 min |
-| `coluB-01` | next untried arm after attempt 7, and is there any u | 11:20 | 11:21 | 1 min |
+| `defeA-07` | next untried arm after attempt 7 and whether any eng | 12:45 | 12:45 | not recorded |
+| `defeB-07` | is any remaining table-check failure a provable chec | 12:45 | 12:45 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 10:01 → running · 1h 21m |
+| Slot window | 11:57 → running · 48 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **47.2 min** — from 10:02:47, after `pending.py: reading the pending gate` |
+| Tool beats | 23 |
+| Longest silence | **33.7 min** — from 12:03:38, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **76 min of 79 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **45 min of 48 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,14 +91,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 12m** | `####################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 27 min, last heartbeat`
-- `column attempt 7 KEPT (n=2 face group, 3 docs gain 60), restamping the store`
+| setup - claim, housekeeping, reading the gate | **9 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 133 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 134 item(s) you can close - run pending.py and take them in its order before the class below. STAGE B: 7 frozen rows still open. Take defect-group-big:table (5/10, nearest the limit) or defect-group-big:column/encoding/field/font (3/10 each). NOTE from 26 Dec attempt 10: the page's own measured flow (ctx.measuring pass, needTw/writtenTw vs pageBudgetTw) is the one quantity that separated the hoist's refusing page; no box predicate did (attempts 7-9). The hoist arm is now SKIPPED at 10/10 - do not re-open it without a new mechanism.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| frozA-01 | frozen-rows | A | is any of the 11 frozen rows closable without an engine build or a Goo | 13:14 | 13:03 | landed | FINDINGS/frozA-01-26DEC-CLOSABILITY-ELEVEN-FROZEN-ROWS-NO-MEASUREMENT-ROUTE-EXCEPT-BOOKKEEPING-agent.md |
-| tallB-01 | tally | B | does any tool read an attempt tally from one ledger key instead of the | 13:14 | 13:03 | landed | FINDINGS/tallB-01-26DEC-SPLIT-KEY-ATTEMPT-TALLY-AUDIT-ONE-LIVE-DEFECT-AT-PENDING-2137-agent.md |
 | defecolourA-01 | defect-group:colour | colourA | why share@5 rose after the per-baseline colour pick, and a narrower ru | 15:29 | 15:20 | landed | tools/p2w-bench/FINDINGS/26DEC-COLOUR-ATTEMPT-5-THE-1PT-MARK-SEPARATION-LANDS-AND-THE-RATCHET-PASSES-26DEC-fixer.md |
 | defestampA-01 | defect-group-big:stamp | stampA | what a landable rotation arm for 35_rotation would look like | 15:30 | 15:26 | landed | tools/p2w-bench/FINDINGS/26DEC-STAMP-ROT-ONLY-ARM-MEASURED-LO-NEUTRAL-GOOGLE-UNMEASURED-26DEC-fixer.md |
 | defeA-05 | defect-group-big:stamp | A | which of the 9 open frozen rows closes by a measurement already in the | 17:32 | 17:20 | landed | defeA-05-26DEC-WHICH-FROZEN-ROW-CLOSES-BY-MEASUREMENT-26DEC-agent.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | defeB-06 | defect-group-big:font | B | blast radius of the per-span w:sz lever in cellParaXml - 10 docs / 106 | 08:05 | 08:58 | running |  |
 | coluA-01 | column | A | falsify the n=2 face-group relaxation: does it excuse a column that ge | 11:20 | 10:20 | landed | RISKY, not refuted: the three clearances (301/326/373) are corroborated by the LO control, but at n=2 med=rr[1]=max(r0,r1) makes abs(r0-med)=0 and the predicted edge collapse onto the render's own edge; concrete counterexample shows a 45pt-narrow column clearing. Prescribed the two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, midpoint) which this run adopted. |
 | coluB-01 | column | B | next untried arm after attempt 7, and is there any untried engine leve | 11:20 | 11:20 | landed | column next arm: drop the +-10pt y window in _subst_explains pairing (verify_google.py:3138), exact-text pairs at any baseline distance; untried (attempts 5-7 went around the window). font: no lever left - 3 engine-fault docs are the Tf-vs-drawn-size field already reverted twice, 6 are renderer-fault (text inside w:txbxContent dropped by Google). |
+| defeA-07 | defect-group-big:column | A | next untried arm after attempt 7 and whether any engine lever is left | 12:45 | 12:10 | landed | tools/p2w-bench/FINDINGS/27DEC-COLUMN-NEXT-ARM-AFTER-ATTEMPT-7-27DEC-agent.md |
+| defeB-07 | defect-group-big:table | B | is any remaining table-check failure a provable checker false positive | 12:45 | 12:10 | landed | tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:30` agent landed: defeA-02 /  -> FINDINGS/26DEC-agent-HOIST-REFUSER-DISCRIMINATOR-26DEC-agent.md
-- `22:30` agent landed: defeB-03 /  -> FINDINGS/26DEC-agent-ROW-RANK-7-FROZEN-ROWS-26DEC-agent.md
-- `00:22` agent deployed: defect-group-big:encoding / A - is the t08 partner-population rule a false refusal and what is the narrowest non
-- `00:22` agent deployed: defect-group-big:encoding / B - design a narrow t08 rule that sees a row line's cells without inventing an inver
 - `00:22` agent landed: defect-group-big:encoding / A -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-POPULATION-RULE-IS-A-FALSE-REFUSAL-AND-THE-PIECES-READER-IS-REFUTED-26DEC-agent.md
 - `00:23` agent landed: defect-group-big:encoding / B -> tools/p2w-bench/FINDINGS/26DEC-AGENT-T08-ROW-CELL-BASELINE-PREDICATE-26DEC-agent.md
 - `02:15` agent deployed: defect-group-big:table / A - is the 64/65 failure on 75_merged_header_cell_three_columns a false positive of 
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:20` agent deployed: column / B - next untried arm after attempt 7, and is there any untried engine lever left on 
 - `11:21` agent landed: coluA-01 /  -> RISKY, not refuted: the three clearances (301/326/373) are corroborated by the LO control, but at n=2 med=rr[1]=max(r0,r1) makes abs(r0-med)=0 and the predicted edge collapse onto the render's own edge; concrete counterexample shows a 45pt-narrow column clearing. Prescribed the two-pair agreement test (rr[1]-rr[0] <= SUBST_SPREAD, midpoint) which this run adopted.
 - `11:21` agent landed: coluB-01 /  -> column next arm: drop the +-10pt y window in _subst_explains pairing (verify_google.py:3138), exact-text pairs at any baseline distance; untried (attempts 5-7 went around the window). font: no lever left - 3 engine-fault docs are the Tf-vs-drawn-size field already reverted twice, 6 are renderer-fault (text inside w:txbxContent dropped by Google).
+- `12:45` agent deployed: defect-group-big:column / A - next untried arm after attempt 7 and whether any engine lever is left
+- `12:45` agent deployed: defect-group-big:table / B - is any remaining table-check failure a provable checker false positive, and what
+- `12:45` agent landed: defeA-07 /  -> tools/p2w-bench/FINDINGS/27DEC-COLUMN-NEXT-ARM-AFTER-ATTEMPT-7-27DEC-agent.md
+- `12:45` agent landed: defeB-07 /  -> tools/p2w-bench/FINDINGS/27DEC-TABLE-NEXT-ARM-AFTER-ATTEMPT-8-27DEC-agent.md
 
 ## Where the rest of the state lives
 
