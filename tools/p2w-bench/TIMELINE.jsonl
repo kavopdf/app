@@ -6928,3 +6928,11 @@
 {"t": 1798413977.8577163, "ist": "04:56:17", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1798413988.066702, "ist": "04:56:28", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
 {"t": 1798413998.5715106, "ist": "04:56:38", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1798414127.728494, "ist": "04:58:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414134.6628146, "ist": "04:58:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414144.0589547, "ist": "04:59:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414153.9318466, "ist": "04:59:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414176.4735515, "ist": "04:59:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414185.2171829, "ist": "04:59:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414194.1846278, "ist": "04:59:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798414287.01027, "ist": "05:01:27", "ev": "beat", "d": "corpus-slice: 10 of 32 converted"}
