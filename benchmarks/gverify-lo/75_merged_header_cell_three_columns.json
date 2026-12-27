@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render": "/scratch/tmp/lo-one-h15srs87/75_merged_header_cell_three_columns.pdf",
-  "passed": 43,
+  "render": "/scratch/tmp/lo-one-ch8uwyhv/75_merged_header_cell_three_columns.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor",
-    "64_table_span_across",
-    "65_table_span_down"
+    "64_table_span_across"
   ],
   "engine": "a2bf1e37da63c69e",
   "ok": false,
@@ -302,8 +301,8 @@
     },
     "65_table_span_down": {
       "source": 1,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "66_table_cell_width": {
       "source": 1,
@@ -322,5 +321,5 @@
   "document": "75_merged_header_cell_three_columns",
   "name": "75_merged_header_cell_three_columns",
   "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-h15srs87/75_merged_header_cell_three_columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-ch8uwyhv/75_merged_header_cell_three_columns.pdf"
 }

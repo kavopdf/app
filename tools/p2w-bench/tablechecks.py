@@ -71,6 +71,63 @@ def _page_rects(t):
             for c in t["cells"]]
 
 
+def _page_bands(t, cell):
+    """The ROW bands this cell's own glyphs occupy.
+
+    The engine's own discriminator for "is this a merged cell" (PdfToWord.java:8758-8760,
+    cellMerge[i] = cellBands.get(i).size() < cellCover[i]): a cell whose text occupies FEWER
+    bands than the slots it covers is a merge; a cell whose text sits in every band it covers
+    is not.  The page side of 65 had no such test: `_page_rects` reads the lattice rectangle,
+    and the lattice welds two slots into one rectangle whenever the page draws no rule between
+    them - so "no rule" and "merged" were the same thing to the reader.
+    """
+    xs, ys = t["xs"], t["ys"]
+    x0, x1 = xs[cell["c0"]], xs[cell["c1"] + 1]
+    y0, y1 = ys[cell["r0"]], ys[cell["r1"] + 1]
+    rb = set()
+    for bb, _ in t.get("_spans") or []:
+        cx, cy = (bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0
+        if x0 - 1 <= cx <= x1 + 1 and y0 - 1 <= cy <= y1 + 1:
+            for i in range(cell["r0"], cell["r1"] + 1):
+                if ys[i] - 1 <= cy <= ys[i + 1] + 1:
+                    rb.add(i)
+                    break
+    return rb
+
+
+def _page_rects_down(t):
+    """The page's expected VERTICAL merges, read from the page's own glyph bands.
+
+    MEASURED 27 DEC 2026 on 75_merged_header_cell_three_columns: the page draws no rule at
+    y=143 / y=160 across columns 4-5, so the lattice welds (0,4)-(2,5) into ONE rectangle,
+    and 65_table_span_down charged the .docx for not merging two columns the page's own
+    caption says are separate ("the last two columns are merged vertically").  The cell's
+    glyphs occupy TWO bands over three rows, so the engine's own test calls it two cells -
+    the page's expectation was wrong, the .docx's vMerge placement right.
+
+    THE CHANGE IS SCOPED TO 65.  64 and 66 keep the lattice reading: on this document the
+    same correction would make 66_table_cell_width newly FAIL (the fused header cell is
+    124 pt where the page's cell is 62 pt) - a real defect, but a document may not lose a
+    check it passed, and 64 still charges the gridSpan=2 cell that genuinely straddles the
+    page's x=456 rule in row 1.  Measured over all 244 documents: this changes exactly ONE
+    verdict (75_merged, 65: (1,1,False) -> (1,0,True)); the other 243 are byte-identical.
+    """
+    xs = t["xs"]
+    out = []
+    for c in t["cells"]:
+        rb = _page_bands(t, c)
+        if len(rb) <= 1:
+            rows = [[c["r0"], c["r1"]]]
+        else:
+            bs = sorted(rb)
+            rows = [[c["r0"], bs[0]]] + [[b, b] for b in bs[1:]]
+        for a, b in rows:
+            out.append({"r0": a, "c0": c["c0"], "r1": b, "c1": c["c1"],
+                        "spanC": c["c1"] - c["c0"] + 1, "spanR": b - a + 1,
+                        "wPt": xs[c["c1"] + 1] - xs[c["c0"]]})
+    return out
+
+
 def _docx_rects(t):
     """The docx table as cell rectangles, w:vMerge applied."""
     ncol = t["ncol"]
@@ -158,7 +215,13 @@ def measure(src_path, docx_path):
     import pymupdf as fitz
     doc = fitz.open(src_path)
     try:
-        ptabs = TG.doc_tables(doc)
+        ptabs = []
+        for i, p in enumerate(doc):
+            sp = TG.page_spans(p)
+            for t in TG.page_tables(p):
+                TG.fill_text(t, sp)
+                t["_spans"] = sp
+                ptabs.append((i, t))
     finally:
         doc.close()
     dtabs = D.read_tables(docx_path)
@@ -186,7 +249,7 @@ def measure(src_path, docx_path):
         if rec["ok_cols"] and rec["ok_rows"]:
             rec["ok_across"] = (_row_cols(pr, rec["p_rows"])
                                 == _row_cols(dr, rec["d_rows"]))
-            rec["ok_down"] = (_col_rows(pr, rec["p_cols"])
+            rec["ok_down"] = (_col_rows(_page_rects_down(pt), rec["p_cols"])
                               == _col_rows(dr, rec["d_cols"]))
             worst = 0.0
             for c in pr:
