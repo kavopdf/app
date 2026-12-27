@@ -1,24 +1,24 @@
 # P2W Watchdog - Run Report
 
-**27 Dec 2026 · 21:12 IST**
+**28 Dec 2026 · 00:12 IST**
 
 > **The fixer slot was held by a dead claim; this pass released it.** The fix stage read stopped before the action and nothing is stopped after it.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine 60fe837710dee002, newest measurement 125 min ago. 28 rows pass every check but were measured on another engine and are not counted. **STALE** — 28 rows are not a measurement of the bytes this tree emits: do not quote this as the current count.
+truthnow.py: **clean 0 of 244** on engine 60fe837710dee002, newest measurement 19:07 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 6 of 244 | 1.9 h |
-| matrix | done | 244 of 244 | 1.9 h |
-| classify | waiting |  | 0.4 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.1 h |
-| txt | moving | 242 clean, 2 failing | 1.6 h |
+| measure-google | unreadable | 6 of 244 | 4.8 h |
+| matrix | done | 244 of 244 | 4.8 h |
+| classify | waiting |  | 3.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 1.2 h |
+| txt | moving | 242 clean, 2 failing | 4.5 h |
 
-health.py read fix stopped before the action and health.py --stalled exited 1; after it, health.py --stalled exits 0 and fix reads moving. measure-google is unreadable because the corpus is not built on this pod, so its store cannot be compared to the engine in the tree — that is not a stop. round.py --phase: fix.
+health.py read fix stopped before the action and health.py --stalled exited 1; after it, health.py --stalled exits 0 and fix reads moving. measure-google is unreadable because the corpus is not built on this pod, so its store cannot be compared to the engine in the tree - that is not a stop. round.py --phase: fix.
 
 ## Trend
 
@@ -33,9 +33,9 @@ progress.py found today's row already present and appended nothing. Flat on all 
 
 ## What this pass did
 
-**The fixer claim was dead, so it was released.** ROUND.json fixer_started was 20:01 (commit 7957e2dcb) and the last beat 19:02 (origin/beacon-fixer 5700e56cb): the claim was past the stale window with no beat after it. status.py read LIKELY DEAD, health.py read fix stopped, and RUN.json still held the 18:58 run open. I ran round.py --release-dead-fixer --force with the reason recorded in BLOCKERS.md. It freed the slot (fixer_started is now 0) and closed the dead 18:58 run as killed - released by a later run in RUN-HISTORY.json. It warned that the engine moved under the dead run and does not revert it.
+**The fixer claim was dead, so it was released.** ROUND.json fixer_started was 23:15 (commit 7bfe5a4db) and the last beat 21:20 (origin/beacon-fixer f3bf7365f): the claim was past the stale window with no beat after it. status.py read LIKELY DEAD, health.py read fix stopped, and no claim commit followed the 23:15 one. I ran round.py --release-dead-fixer --force with the reason recorded in BLOCKERS.md. It freed the slot (fixer_started is now 0) and rewrote the 22:16 run record as released by a later run in RUN-HISTORY.json.
 
-**Wasted slots (STEP 2b): the last two closed runs both produced nothing.** RUN-HISTORY.json: 18:18 killed - never released the slot, 0 attempts, 0 docs, produced_nothing true; 18:58 killed - released by a later run, 1 attempt, 0 docs, produced_nothing true. Before them, 17:03 released the slot itself (forced), 1 attempt, 2 docs, produced_nothing false.
+**Wasted slots (STEP 2b): the last three closed runs all produced nothing.** RUN-HISTORY.json: 18:58 killed - released by a later run, 1 attempt, 0 docs, produced_nothing true; 21:16 killed - never released the slot, 1 attempt, 0 docs, produced_nothing true; 22:16 released by a later run, 1 attempt, 0 docs, produced_nothing true.
 
 ## Not available
 

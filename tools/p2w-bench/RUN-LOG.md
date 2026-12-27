@@ -199,3 +199,4 @@
 | 27 Dec 21:17 | fixer | slot claimed - fixer running |
 | 27 Dec 22:17 | fixer | slot claimed - fixer running |
 | 27 Dec 23:08 | fixer | slot FORCED released - no reason given |
+| 28 Dec 00:09 | fixer | slot FORCED released - watchdog 00:1x IST pass: fixer claim 23:15:06 IST (commit 7bfe5a4db), no beat since 21:20:25 (origin/beacon-fixer f3bf7365f) - 54 min with no beat, past the 45-min stale window and the 25-min beacon c |

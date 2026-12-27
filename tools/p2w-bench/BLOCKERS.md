@@ -1612,3 +1612,60 @@ paused or resumed. The exact calls that are not available: cron(action="list");
 cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
 cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
 next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
+
+## Watchdog pass, 28 Dec 00:10 IST — fix read stopped on a dead fixer claim and the dead claim was released (round.py --release-dead-fixer --force); the trend row is flat on all four columns; the clean count is STALE at 0 of 244 on engine 60fe837710dee002; the last three closed fixer records produced nothing; snapshot 6 frozen rows open; stall decision stands; no cron tool
+
+**Clean count.** truthnow.py: TRUTH clean 0 of 244, engine 60fe837710dee002, measured 302 min ago,
+STALE — 28 rows pass every check but were measured on another engine and are not counted. Do not
+quote 0 as the current count.
+
+**Stages** (health.py): measure-google unreadable 6 of 244, 4.8 h — 238 of 244 verdicts carry a
+word/document.xml hash whose .docx is not on this pod, so this pod cannot compare the store to the
+engine in the tree; that is a corpus not built here, not a stage that stopped. matrix done 244 of
+244, 4.8 h. classify waiting, 3.3 h. fix stopped, 2 attempt(s) in 3 h, 1.2 h. txt moving, 242
+clean, 2 failing, 4.5 h. health.py --stalled exited 1, STOPPED: fix, before the action below;
+after it, exit 0 and fix reads moving. round.py --phase: fix.
+
+**Trend (STEP 2): flat on all four columns.** progress.py found today's row already present and
+appended nothing: Google clean 28 -> 28, Google measured 244 -> 244, .docx open 160 -> 160, .txt
+failing 2 -> 2. Unchanged from the previous row, with health.py reading 2 attempt(s) in 3 h on the
+fix stage beside it.
+
+**What was stopped, and what I did (STEP 4 D).** The fixer claim was 23:15:06 IST (ROUND.json
+fixer_started, commit 7bfe5a4db) with the last beat 21:20:25 IST (origin/beacon-fixer f3bf7365f):
+53 min with no beat after the claim, past CLAIM_STALE_MIN of 45. status.py read LIKELY DEAD;
+health.py read fix stopped. No claim commit was taken after 23:15:06, so the :50 fixer fire found
+the claim still inside the window. I ran round.py --release-dead-fixer --force --reason "watchdog
+00:1x IST pass: fixer claim 23:15:06 IST (commit 7bfe5a4db), no beat since 21:20:25
+(origin/beacon-fixer f3bf7365f) - 54 min with no beat, past the 45-min stale window and the
+25-min beacon contract; status.py LIKELY DEAD, health.py fix stopped; releasing the dead claim so
+the next claim is not blocked". It released the dead claim (claimed 23:15, last activity 53 min
+ago), set fixer_started to 0 (commit ebf2f4daa), and rewrote the 22:16 run record's ended_how to
+"released by a later run" in RUN-HISTORY.json (commit da43d63c5). The 23:15 claim left no RUN.json
+record: the previous run closed at 23:08.
+
+**Wasted slots (STEP 2b): three in a row produced nothing.** RUN-HISTORY.json, last three closed
+records: 18:58 killed - released by a later run, 4.7 min, 1 attempt, 0 docs, produced_nothing
+true; 21:16 killed - never released the slot, 3.5 min, 1 attempt, 0 docs, produced_nothing true;
+22:16 released by a later run, 52.1 min, 1 attempt, 0 docs, produced_nothing true.
+
+**Snapshot.** snapshot.py --status: 68 frozen, 6 still open — defect-group-big:field,
+defect-group-big:font, regression:60_page_border,
+regression:itr-computation-with-slab-table, regression:332_bom_on_drawing,
+regression:333_datasheet_spec_tables. 3 frozen rows carry no attempt record at all:
+page-count:60_page_border, regression:332_bom_on_drawing, regression:333_datasheet_spec_tables.
+defect-group-big:gate is no longer listed (closed at its 10/10 limit in the 22:53 reverted attempt).
+
+**Stall decision (STEP 5, stands).** The approach was decided wrong on 25 Dec. Its overturn
+condition is NOT met: Google clean 28 -> 28 on the trend row, no document became clean through an
+attempt. What would overturn it: a document becoming clean in Google on the engine in the tree
+through an attempt; a kept attempt on a frozen row that makes a document clean; or snapshot.py
+closing to no open rows.
+
+**No `cron` tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. tool_search for a cron operation returned only unrelated Hugging Face, Google Drive and
+Google Sheets operations, so STEP 3 and STEP 4 A/B did not run and could not. No cron was created,
+paused or resumed. The exact calls that are not available: cron(action="list");
+cron(action="runs", cron_id=<fixer id from HEALTH-BRIEF>); for a zombie cron(action="delete",
+cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale
+next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
