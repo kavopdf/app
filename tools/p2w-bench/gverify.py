@@ -356,6 +356,27 @@ def _manifest_docxml(name):
     return _MANIFEST_CACHE["map"].get(name)
 
 
+_STAMP_PATH = "/scratch/work/p2w/.stamp"
+
+
+def _local_build_certified():
+    """True only when the pod's .docx cache is a WHOLE build of the engine in the tree.
+
+    corpus-convert.py writes CACHE/.stamp (engine fingerprint + document count) only after every
+    conversion in the batch succeeded, so a stamp naming the tree's engine and the whole corpus is
+    the one certificate a local .docx has that it is what this tree emits. Anything else - no
+    stamp, a partial build, a build of another engine - is a fact about the pod, not about the tree,
+    and `_record_current` must not read it as "the bytes moved".
+    """
+    try:
+        import json as _json
+        st = _json.load(open(_STAMP_PATH, encoding="utf-8"))
+        return (st.get("engine") == _engine_now()
+                and (st.get("documents") or 0) >= 244)
+    except Exception:
+        return False
+
+
 def _record_current(name, d):
     """Does this stored record describe the document as this build emits it now?
 
@@ -392,8 +413,31 @@ def _record_current(name, d):
     was = d.get("docxml")
     if was:
         now = _docxml_sha(name)
+        if now == was:
+            return True
+        # A STALE OR PARTIAL BUILD ON THIS POD IS NOT EVIDENCE ABOUT THE TREE.
+        #
+        # Measured 27 Dec 2026 on this clone at boot: /scratch/work/p2w/out held 155 .docx built by
+        # an OLDER engine and no stamp, so `_docxml_sha` answered a real hash for the other 89 - the
+        # stale one - and the `now == was` test below returned False for every record whose docxml
+        # is the hash the tree emits. `snapshot.py` then read 5 frozen rows open + 1 undecided and
+        # `classpick.py` refused on 5, while the SAME COMMIT on a built pod (and on a fresh clone,
+        # which takes the manifest path) read 4 open and 0 undecided. The gate was a property of the
+        # pod again - the exact defect the committed manifest was added to end on 25 Dec - only now
+        # for the pod that holds a partial build instead of the pod that holds none.
+        #
+        # The stamp is what certifies the cache: corpus-convert writes CACHE/.stamp with the engine
+        # fingerprint and the document count only after a whole build succeeded. When the stamp does
+        # not name the engine in the tree, the local bytes are a build of something else and the
+        # committed manifest (which `_manifest_docxml` trusts only when it is at or after the newest
+        # engine commit) is the better evidence. When the stamp DOES certify the cache, the bytes
+        # decide exactly as they did before.
+        if not _local_build_certified():
+            mf = _manifest_docxml(name)
+            if mf:
+                return mf == was
         if now:
-            return now == was
+            return False
         # THE DOCUMENT IS NOT BUILT ON THIS POD, SO THE BYTE CHECK CANNOT RUN - AND "CANNOT RUN"
         # IS NOT "THE BYTES MOVED".
         #
