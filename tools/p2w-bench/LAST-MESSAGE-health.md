@@ -1,42 +1,37 @@
 # P2W Watchdog - Run Report
 
-**28 Dec 2026 · 00:12 IST**
+**28 Dec 2026 · 03:05 IST**
 
-> **The fixer slot was held by a dead claim; this pass released it.** The fix stage read stopped before the action and nothing is stopped after it.
+> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+
+Nothing was stopped this pass. The flat trend row moved: a kept fixer attempt made the one-sheet form documents clean in Google, and I amended today's row so it no longer disagrees with the live tables. That overturns the previous day's stall decision. No cron was touched - this run has no cron tool - and that is recorded in BLOCKERS.md.
 
 ## Clean count
 
-truthnow.py: **clean 0 of 244** on engine 60fe837710dee002, newest measurement 19:07 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
+truthnow.py: **clean 2 of 244** on engine 04d72245eaacb503, newest measurement 01:24 IST. 28 row(s) pass every check but were measured on another engine and are not counted. **STALE** - 28 row(s) are not a measurement of the bytes this tree emits: do not quote this as the current count; measure, then read it again.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 6 of 244 | 4.8 h |
-| matrix | done | 244 of 244 | 4.8 h |
-| classify | waiting |  | 3.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 1.2 h |
-| txt | moving | 242 clean, 2 failing | 4.5 h |
-
-health.py read fix stopped before the action and health.py --stalled exited 1; after it, health.py --stalled exits 0 and fix reads moving. measure-google is unreadable because the corpus is not built on this pod, so its store cannot be compared to the engine in the tree - that is not a stop. round.py --phase: fix.
+| measure-google | unreadable | 2 of 244 | 0.6 h |
+| matrix | done | 244 of 244 | 0.6 h |
+| classify | waiting |  | 0.2 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 242 clean, 2 failing | 0.6 h |
 
 ## Trend
 
 | | 2026-12-26 | 2026-12-27 | |
 |:--|--:|--:|:--|
-| Google clean | 28 | **28** | no change |
+| Google clean | 28 | **30** | +2 |
 | Google measured | 244 | **244** | no change |
 | .docx open | 160 | **160** | no change |
 | .txt failing | 2 | **2** | no change |
 
-progress.py found today's row already present and appended nothing. Flat on all four columns; recorded in BLOCKERS.md with the fixer's attempt count beside it.
-
 ## What this pass did
 
-**The fixer claim was dead, so it was released.** ROUND.json fixer_started was 23:15 (commit 7bfe5a4db) and the last beat 21:20 (origin/beacon-fixer f3bf7365f): the claim was past the stale window with no beat after it. status.py read LIKELY DEAD, health.py read fix stopped, and no claim commit followed the 23:15 one. I ran round.py --release-dead-fixer --force with the reason recorded in BLOCKERS.md. It freed the slot (fixer_started is now 0) and rewrote the 22:16 run record as released by a later run in RUN-HISTORY.json.
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
 
-**Wasted slots (STEP 2b): the last three closed runs all produced nothing.** RUN-HISTORY.json: 18:58 killed - released by a later run, 1 attempt, 0 docs, produced_nothing true; 21:16 killed - never released the slot, 1 attempt, 0 docs, produced_nothing true; 22:16 released by a later run, 1 attempt, 0 docs, produced_nothing true.
-
-## Not available
-
-This watchdog has no cron tool, so STEP 3 and STEP 4 A/B could not run: a paused or zombie cron cannot be moved by automation. No cron was created, paused or resumed. The exact calls that are not available: cron(action="list"); cron(action="runs", cron_id=<fixer id>); for a zombie cron(action="delete", cron_id=...) then cron(action="create", name=<same>, schedule=<same>, prompt=<same>); for a stale next_fire_at cron(action="pause", cron_id=...) then cron(action="resume", cron_id=...).
