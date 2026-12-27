@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**28 Dec 2026 · slot 23:15 → running IST · 3h 13m**
+**28 Dec 2026 · slot 23:15 → running IST · 3h 16m**
 
 
 ## Clean count
@@ -10,7 +10,7 @@
 | **Documents clean in Google (every applicable check)** | **30** |
 | **Clean - every check offered, derived by truthnow.py** | **30** of 244 |
 | Engine the count describes | 04d72245eaacb503 |
-| Age of that measurement | 64 min |
+| Age of that measurement | 67 min |
 | Clean across **all** engines | **30** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -56,6 +56,8 @@
 
 >
 >
+>
+>
 > Why nothing moved: the document-level autoflow scope, built in the engine for the first time,
 > selects 21 documents and LOSES a check on two of them (script-mixed-indian-07 44_header_footer,
 > script-telugu-03 34a_span_size_match). Every term that widens the scope past the measured
@@ -81,12 +83,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:15 → running · 3h 13m |
+| Slot window | 23:15 → running · 3h 16m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 202 |
+| Tool beats | 205 |
 | Longest silence | **47.2 min** — from 00:09:03, after `fixer released (forced) (dead claim, not this run's)` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **84 min of 139 = 60%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **86 min of 142 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,41 +125,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
----
-
-## This run - Stage B, defect-group-big:field attempt 5/10 KEPT
-
-| | |
-|---|---:|
-| Stage | **B** - refusals Google 0 of 244, LibreOffice 0 of 244; snapshot 2 of 68 frozen rows still open |
-| Google clean | **30 of 244** (was 28), engine 04d72245eaacb503 |
-| LibreOffice clean | **75 of 244** (unchanged) |
-| .txt | 242 of 244 clean, 244 restamped on this engine, 0 newly clean, 0 newly failing |
-| Attempt | defect-group-big:field 5 of 10 - KEPT |
-| Patch landed | the ASCENT box for the one-sheet form scope (DocxWriter + PdfToWord) |
-| Documents newly clean in Google | 2 - 601_fillable_admission_form 38/42 -> 42/42, checkbox-acroform-08 39/42 -> 42/42 |
-| Rows closed | 0 of 2 frozen (field 4 -> 5 of 10; the row stays open) |
-| Documents moved | exactly 2 of 244 word/document.xml; the other 242 byte-identical |
-| Debt | 601 share@5 0.00 -> 0.61 justified in DEBT-JUSTIFIED.json this commit and frozen; checkbox 0.32 -> 0.00 |
-| Gate | regress.py --check PASS, txt gate PASS, selfcheck --save 0 broken |
-| Subagents | 0 - the two next-arm audits (field, font) were already in FINDINGS from 27 Dec and were read instead |
-
-### What was tried
-
-Attempt 4 (27 Dec) took the full 1.15 em auto line box out of w:before on the one-sheet form
-scope: it cleared both documents in Google and the share@5px ratchet refused it (601 0.00 -> 1.86).
-The cause it never named: a lineRule="auto" box is one line height (1.15 em) but its baseline sits
-one ASCENT (0.905 em) below its top, where the hairline-exact box puts the baseline 0.8 of a
-0.55 pt box below its top - so the full box moves every baseline down 0.245 em (3.7 pt on 601's
-15 pt heading). This arm takes only the ASCENT out of w:before and shrinks w:line to the multiple
-of the line height that equals it (take 0.905 em, divisor 1.14, the rounding of the integer w:line
-paid out of w:before), so the pitch is the page's own to the twip. Scope unchanged:
-PdfToWord.Report.widgets counts PDAnnotationWidget, DocxWriter.docWidgets,
-autoFlowLines() = LINE_MODE==0 && widgets>0 && pages==1.
-
-### What remains
-
-Stage B: field is 5 of 10, font is 7 of 10; classpick.py still answers PENDING FIRST, so Stage C
-has not opened. The next field attempt has to reach Account_Opening_Form_Fillable_filled
-(352 widgets / 9 pages, withheld by the one-sheet term). Google clean 30 of 244 against 243.
