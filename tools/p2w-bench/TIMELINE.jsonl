@@ -6983,3 +6983,4 @@
 {"t": 1798415728.3189363, "ist": "05:25:28", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (6 in this pass)"}
 {"t": 1798415800.048894, "ist": "05:26:40", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (2 in this pass)"}
 {"t": 1798415813.6664824, "ist": "05:26:53", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (4 in this pass)"}
+{"t": 1798415826.563842, "ist": "05:27:06", "ev": "beat", "d": "p2w.py: scoring 344_customs_declaration (6 in this pass)"}
