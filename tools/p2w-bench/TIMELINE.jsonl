@@ -6944,3 +6944,4 @@
 {"t": 1798414568.5409377, "ist": "05:06:08", "ev": "beat", "d": "Stage B: font attempt 10 - CellPara per-piece face change built; converting corpus 244"}
 {"t": 1798414586.0899599, "ist": "05:06:26", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1798414604.0881293, "ist": "05:06:44", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1798414614.263092, "ist": "05:06:54", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
