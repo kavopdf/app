@@ -1,6 +1,26 @@
+# P2W Fixer — Stage B, one landed attempt, two frozen rows still open
+
+**27 Dec 2026 · slot 18:58 → running IST · 33 min**
+
+**Stage: B** (the frozen snapshot). Refusals on both renderers: **Google 0 of 244, LibreOffice 0 of 244** — Stage A is clear. The gate (`snapshot.py`) reads **68 frozen, 2 still open: `defect-group-big:field` (3/10), `defect-group-big:font` (6/10)**; `classpick.py` refuses with PENDING FIRST, so Stage C is closed.
+
+**Clean counts, side by side:** Google **28 of 244**, LibreOffice **75 of 244** (engine in the tree `60fe837710dee002`; 0 refused on either).
+
+**One attempt, and it landed.** `defect-group-big:font` attempt 6/10 — the Computer Modern name code is the style. `PdfToWord.GlyphCollector.processTextPosition` (`:2348-2350`) now reads the TeX face codes (`cmmi`/`cmsy`/`cmti`/`cmsl` → italic, `cmbx` → bold, subset prefix stripped). 6 of 244 `word/document.xml` moved (the six `eq-*`). Google **and** LibreOffice: all six gain `34c_span_weight_match`, 0 lost, page count unchanged; 34c failing documents **7 → 1**. `regress.py --check` PASS, txt gate PASS. Commit `dabb102b0`.
+
+**No document became clean** — the six already fail 10-13 other checks each; Google 28 and LO 75 before and after.
+
+**Stage D, one tool fixed.** `charter.py` counted a Google record as this engine's only if its `engine` field matched, so after the attempt moved 6 documents it wrote "today 0 clean of 6 scored in Google" at the top of FIXER-BRIEF while `gverify.py --report` said 28 of 244. It now asks `gverify._record_current` (the docxml-hash rule that owns currency); both read 28 of 244. Commit `a07694ce6`.
+
+**Sub-agents: 2 deployed**, both read-only audits, both landed in FINDINGS. (1) font style-name census: the name test plus this run's CM codes agree with the source on 25,219 of 25,288 spans (99.73%); residual 69 bold spans, one document (Prakashan, Noto-Nastaliq-Urdu); a descriptor-driven test moves 1,320 spans across 86 documents and fixes 0 of the 69 — not landable. (2) field row: attempt 4 is attempt-limit work — 601 38/42, checkbox 39/42, Account 24/47; the U+2713 tick arm is dead (4 documents, 7 runs, moves nothing); the floating table needs 3/6/14 placements on page 1 against a measured one-per-page limit.
+
+**What remains:** the two frozen rows. Font has 4 attempts to the limit, field 7; both audits say no untried narrow arm is left on either, so the rest is attempt-limit work, then Stage C opens.
+
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**27 Dec 2026 · slot 18:58 → running IST · 31 min**
+**27 Dec 2026 · slot 18:58 → running IST · 33 min**
 
 
 ## Clean count
@@ -10,7 +30,7 @@
 | **Documents clean in Google (every applicable check)** | **28** |
 | **Clean - every check offered, derived by truthnow.py** | **28** of 244 |
 | Engine the count describes | 60fe837710dee002 |
-| Age of that measurement | 21 min |
+| Age of that measurement | 24 min |
 | Clean across **all** engines | **28** of 244 - the tree-engine number above plus 0 row(s) still carrying an older engine |
 | **Documents clean in LibreOffice** | **75** on the engine in the tree, **75** across all engines, 0 refused |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
@@ -27,7 +47,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries font style-name , field row attemp - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       28 clean of 244 scored in Google;  242 clean of 244 in txt vs the stores say: ['today       0 clean of 6 scored in Google;  242 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Queued for re-measure | gate watermark: 2 of 68 frozen row(s) still open (taken 2026-12-07 17:06) |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **33** of the 243 compared (corpus 244) |
@@ -48,7 +68,28 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The attempt landed and no document became clean, because the six documents it repaired were
+> already failing other checks.
+>
+> What moved: 34c_span_weight_match on the six eq-* documents (Google 36/33/32/31/31/31 -> 37/34/33/
+> 32/32/32, LibreOffice the same +1 each, 0 lost, page count 1 page before and after). 34c failing
+> documents 7 -> 1 (305_vaccination_certificate, whose faces the name test already reads correctly).
+>
+> Why no clean document: the eq-* documents fail 10-13 other checks each (17_matched_runs,
+> 18_displacement, 23_line_pitch, 43_within_10pt_x, 47_margins, 60_text_column_right_edge), so one
+> more passing check does not finish any of them. The one document the census says still disagrees
+> with the source on style (Prakashan, 69 bold spans, Noto-Nastaliq-Urdu) already passes 34c.
+>
+> The two frozen rows still open are defect-group-big:field (3/10) and defect-group-big:font (6/10
+> after this attempt). Both audits this run say the same thing: no untried narrow arm remains -
+> field attempt 4 is attempt-limit work (U+2713 tick arm dead, tblpPr population closed), and the
+> font style-name census says the name test now agrees with the source on 25,219 of 25,288 spans
+> with a descriptor-driven test moving 1,320 spans across 86 documents and fixing 0 of the 69.
+
+### The run before this one said
+
+
+Accounts share 1% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -72,7 +113,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:58 → running · 31 min |
+| Slot window | 18:58 → running · 33 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 19 |
 | Longest silence | **16.6 min** — from 19:02:47, after `Stage B: 2 frozen rows open (field 3/10, font 5/10); reading DocxWrite` |
@@ -85,8 +126,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
