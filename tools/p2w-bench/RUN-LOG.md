@@ -1,5 +1,3 @@
-| 25 Dec 01:21 | fixer | attempt defect-group-big:measurement -> lead (0/? moved) |
-| 25 Dec 01:30 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
 | 25 Dec 01:31 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 27 Dec 18:59 | fixer | slot claimed - fixer running |
 | 27 Dec 20:51 | classifier | slot claimed - classifier running |
 | 27 Dec 21:12 | fixer | slot FORCED released - watchdog 21:1x pass: fixer claim 20:01:30 IST, no beat since 19:02:47 (70 min, past the 45-min stale window and the 25-min beacon contract, status.py LIKELY DEAD); the 20:52-21:06 fixer work was done  |
+| 27 Dec 21:17 | fixer | slot claimed - fixer running |

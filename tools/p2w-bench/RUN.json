@@ -1,21 +1,13 @@
 {
- "agents": [
-  "font style-name census after attempt 6",
-  "field row attempt 4 - any untried narrow arm"
- ],
- "attempts": 1,
+ "started_ts": 1798386417.0734298,
+ "started": "21:16",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "(never)",
- "ended_ts": 1798378367.6919644,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:58",
- "started_ts": 1798378085.4876175,
- "ended_source": "last heartbeat",
- "ended_how": "killed - released by a later run",
- "duration_min": 4.7,
- "produced_nothing": true,
- "why_nothing": "1 attempt(s), 0 document(s) improved"
+ "needs_human": 0
 }
