@@ -5837,3 +5837,20 @@
 {"t": 1798345967.3856575, "ist": "10:02:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1798348797.833473, "ist": "10:49:57", "ev": "beat", "d": "column attempt 7 KEPT (n=2 face group, 3 docs gain 60), restamping the store"}
 {"t": 1798348832.0650134, "ist": "10:50:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350360.8318183, "ist": "11:16:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350369.6691391, "ist": "11:16:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350378.8470595, "ist": "11:16:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350416.3125012, "ist": "11:16:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798350416.3346949, "ist": "11:16:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350648.3331604, "ist": "11:20:48", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798350648.3663561, "ist": "11:20:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350655.1412823, "ist": "11:20:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798350655.1762366, "ist": "11:20:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350665.49204, "ist": "11:21:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798350665.521681, "ist": "11:21:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350672.157753, "ist": "11:21:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1798350672.1948133, "ist": "11:21:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1798350732.6414924, "ist": "11:22:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798350749.777511, "ist": "11:22:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1798350787.3724325, "ist": "11:23:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1798350804.3370578, "ist": "11:23:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
