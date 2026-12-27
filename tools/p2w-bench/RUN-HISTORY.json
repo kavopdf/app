@@ -1,27 +1,5 @@
 [
  {
-  "started_ts": 1798036177.6385245,
-  "started": "19:59",
-  "ended_ts": 1798039806.0,
-  "ended": "21:00",
-  "class": "",
-  "attempts": 2,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [
-   "textA-01",
-   "tablB-02"
-  ],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "released the slot itself",
-  "ended_source": "release commit f54b2a3e7 at 15:30:06Z",
-  "duration_min": 60.5,
-  "produced_nothing": true,
-  "why_nothing": "2 attempt(s), 0 document(s) improved",
-  "corrected": "23 Dec 21:0x watchdog: this record was sealed 'found dead, no beat' at 20:03, 3.4 min into a run that was still working. Its own live record (RUN.json, same started_ts) carried attempts 2 and agents textA-01/tablB-02, and it committed four times between 20:18 and 20:59, the last being 'release: fixer frees the slot'. attempts, agents, ended_ts, duration and ended_how are restored from that record; docs_improved stays 0 as the run recorded it."
- },
- {
   "agents": [],
   "attempts": 1,
   "docs_improved": 0,
@@ -1259,6 +1237,27 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 48.4,
+  "produced_nothing": true,
+  "why_nothing": "1 attempt(s), 0 document(s) improved"
+ },
+ {
+  "agents": [
+   "defeA-07",
+   "defeB-07"
+  ],
+  "attempts": 1,
+  "class": "",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1798355255.6332638,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "11:57",
+  "started_ts": 1798352852.093383,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 40.1,
   "produced_nothing": true,
   "why_nothing": "1 attempt(s), 0 document(s) improved"
  }
